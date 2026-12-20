@@ -1,0 +1,5 @@
+'MF25.Replay.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Replay.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.Classify32.cover_with_hypersurface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.minimal_cost_degree_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.minimal_cost_degree_thirty_one' depends on axioms: [propext, Classical.choice, Quot.sound]

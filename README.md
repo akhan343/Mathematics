@@ -6,6 +6,7 @@ Some mathematical results I found with AI. Project pages explain which results a
 
 | Paper | Research and verification status | Materials |
 | --- | --- | --- |
+| A degree obstruction for polynomial evaluation with a fixed product budget | Lean disproves MF-25 Conjecture 1 by proving $d(m)<m(m-1)$ for every $m\ge19$. An explicit target is separated in Euclidean coefficient distance. An external certificate proves local six-product coverage along every line through $x^{32}$. The exact value of $d(6)$ remains open. | [Project](polynomial-evaluation/README.md) · [PDF](polynomial-evaluation/mf25.pdf) · [LaTeX](polynomial-evaluation/mf25.tex) · [Lean](polynomial-evaluation/lean/MF25.lean) · [Audit](polynomial-evaluation/REPORT.md) · [Axioms](polynomial-evaluation/logs/axioms.txt) |
 | Beyond the Baaijens–Draisma conjecture for symplectic matrix approximation | Proposed SP-03 counterexample. The manuscript and two finite-sum evaluators give $D_4=31{,}392$. Lean verifies selected steps and conditional arithmetic. Independent root checks certify 31,186 simple points. | [Project](symplectic-ed/README.md) · [PDF](symplectic-ed/symplectic.pdf) · [LaTeX](symplectic-ed/symplectic.tex) · [Axioms](symplectic-ed/logs/axioms.txt) · [Report](symplectic-ed/REPORT.md) |
 | Recursive refreshing and two-sided estimation for HODLR approximation | Partial progress on RE-03. The manuscript gives a nonadaptive upper bound with a logarithmic gap in the depth at fixed accuracy. Lean verifies the oracle model, baseline bounds, separability and parts of the new analysis. The full randomized bounds have written proofs. | [Project](hodlr-query/README.md) · [PDF](hodlr-query/hodlr.pdf) · [LaTeX](hodlr-query/hodlr.tex) · [Axioms](hodlr-query/logs/axioms.txt) · [Report](hodlr-query/REPORT.md) |
 | Positive semidefinite rank near the symmetric dimension bound for subset-intersection matrices | Partial progress on PF-01. Lean excludes all size-four factorizations at order nine and proves $5\le r(9)\le6$. It also restricts the factor spans at eight and verifies a general graph upper bound. The paper gives further results at seven and near triangular numbers. | [Project](subset-intersection/README.md) · [PDF](subset-intersection/subset-intersection-psd-rank.pdf) · [LaTeX](subset-intersection/subset-intersection-psd-rank.tex) · [Axioms](subset-intersection/logs/axioms.txt) · [Report](subset-intersection/REPORT.md) |
@@ -26,6 +27,7 @@ The default build checks the libraries listed in the Lake configuration. The aud
 
 | Library | Lean entry point | Build command |
 | --- | --- | --- |
+| `MF25` | [MF25.lean](polynomial-evaluation/lean/MF25.lean) | `lake build MF25` |
 | `SP03` | [SP03.lean](symplectic-ed/lean/SP03.lean) | `lake build SP03` |
 | `RE03` | [RE03.lean](hodlr-query/lean/RE03.lean) | `lake build RE03` |
 | `PF01` | [PF01.lean](subset-intersection/lean/PF01.lean) | `lake build PF01` |

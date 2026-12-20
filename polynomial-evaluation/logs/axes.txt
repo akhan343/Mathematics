@@ -1,0 +1,44 @@
+j= 3 s= 1 pivot=20   PASS
+j= 5 s= 1 pivot=20   PASS
+j= 6 s= 1 pivot=20   PASS
+j= 6 s=-1 pivot=24   PASS
+j= 7 s= 1 pivot=20   PASS
+j= 8 s= 1 pivot=24   PASS
+j= 8 s=-1 pivot=24   PASS
+j= 9 s= 1 pivot=20   PASS
+j=10 s= 1 pivot=20   PASS
+j=10 s=-1 pivot=20   PASS
+j=11 s= 1 pivot=16   PASS
+j=12 s= 1 pivot=20   PASS
+j=12 s=-1 pivot=20   PASS
+j=13 s= 1 pivot=20   PASS
+j=14 s= 1 pivot=20   PASS
+j=14 s=-1 pivot=24   PASS
+j=15 s= 1 pivot=20   PASS
+j=16 s= 1 pivot=20   PASS
+j=16 s=-1 pivot=24   PASS
+j=17 s= 1 pivot=24   PASS
+j=18 s= 1 pivot=20   PASS
+j=18 s=-1 pivot=20   PASS
+j=19 s= 1 pivot=20   PASS
+j=20 s= 1 pivot=24   PASS
+j=20 s=-1 pivot=16   PASS
+j=21 s= 1 pivot=20   PASS
+j=22 s= 1 pivot=20   PASS
+j=22 s=-1 pivot=20   PASS
+j=23 s= 1 pivot=20   PASS
+j=24 s= 1 pivot=20   PASS
+j=24 s=-1 pivot=20   PASS
+j=25 s= 1 pivot=24   PASS
+j=26 s= 1 pivot=24   PASS
+j=26 s=-1 pivot=20   PASS
+j=27 s= 1 pivot=24   PASS
+j=28 s= 1 pivot=24   PASS
+j=28 s=-1 pivot=20   PASS
+j=29 s= 1 pivot=20   PASS
+j=30 s= 1 pivot=20   PASS
+j=30 s=-1 pivot=24   PASS
+j=31 s= 1 pivot=20   PASS
+41 exact checks. Source radius 2^-80. Target radius 2^-120.
+All preconditioned defects <= 1/4, displacements <= 2^-120,
+preconditioner norms <= 2^32, Taylor majorants <= 2^36.

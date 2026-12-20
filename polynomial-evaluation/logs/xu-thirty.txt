@@ -1,0 +1,5 @@
+31 x 31 rational preconditioner is nonsingular modulo 101 after clearing denominators.
+Lipschitz upper bound 150535536026752455641 / 2^80
+Center image displacement bound 3066595643 / 2^80
+Worst-case image displacement 75482991212 / 2^80 < 562949953421312 / 2^80
+Verified target radius = 2^(-56).

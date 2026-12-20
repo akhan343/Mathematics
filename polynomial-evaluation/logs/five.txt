@@ -1,0 +1,5 @@
+w = 5/12 denominator = 15/4 j = -2707/1620
+Q0 coefficients: 0 -5/8 3/8 3/4 1/6 -1/2 -1/2 0 1
+F coefficients: -17015/3072 523/48 5/4
+F(0)<0 and leading coefficient positive.
+Possible degrees above 20 after five steps: [24, 32]

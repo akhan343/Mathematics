@@ -1,0 +1,42 @@
+def MF25.initial : (K : Type) → [inst : Field K] → MF25.Space K :=
+fun K [Field K] => K ∙ 1 ⊔ K ∙ Polynomial.X
+def MF25.extend : {K : Type} → [inst : Field K] → MF25.Space K → Polynomial K → MF25.Space K :=
+fun {K} [Field K] V u => V ⊔ K ∙ u
+inductive MF25.Reach : {K : Type} → [inst : Field K] → ℕ → MF25.Space K → Prop
+number of parameters: 2
+constructors:
+MF25.Reach.start : ∀ {K : Type} [inst : Field K], MF25.Reach 0 (MF25.initial K)
+MF25.Reach.step : ∀ {K : Type} [inst : Field K] {n : ℕ} {V : MF25.Space K},
+  MF25.Reach n V → ∀ {f g : Polynomial K}, f ∈ V → g ∈ V → MF25.Reach (n + 1) (MF25.extend V (f * g))
+def MF25.Can : {K : Type} → [inst : Field K] → ℕ → Polynomial K → Prop :=
+fun {K} [Field K] m p => ∃ n ≤ m, ∃ V, MF25.Reach n V ∧ p ∈ V
+def MF25.outputs : ℕ → (r : ℕ) → Set (MF25.Vec r) :=
+fun m r => {y | ∃ p, MF25.Can m p ∧ p.degree = ↑r ∧ ∀ (i : Fin (r + 1)), p.coeff ↑i = y i}
+def MF25.Covered : ℕ → ℕ → Prop :=
+fun m r => ∀ (y : MF25.Vec r), y (Fin.last r) ≠ 0 → y ∈ closure (MF25.outputs m r)
+def MF25.d : ℕ → ℕ :=
+fun m => sSup {r | MF25.Covered m r}
+def MF25.Obstruction : ℕ → ℕ → Prop :=
+fun m r => ∃ q, q ≠ 0 ∧ ∀ y ∈ MF25.outputs m r, (MvPolynomial.aeval y) q = 0
+def MF25.root : ℕ → ℝ :=
+fun r => 2 ^ (↑(r + 1))⁻¹
+def MF25.witness : (r : ℕ) → MF25.Vec r :=
+fun r i => Real.exp (MF25.root r ^ ↑i)
+def MF25.euclidean : (r : ℕ) → EuclideanSpace ℝ (Fin (r + 1)) ≃ₜ MF25.Vec r :=
+fun r => PiLp.homeomorph 2 fun x => ℝ
+MF25.maximum (m : ℕ) : IsGreatest {r | MF25.Covered m r} (MF25.d m)
+MF25.equation {m r : ℕ} (hm : 19 ≤ m) (hr : m * (m - 1) ≤ r) : MF25.Obstruction m r
+MF25.noncoverage {m r : ℕ} (hm : 19 ≤ m) (hr : m * (m - 1) ≤ r) : ¬MF25.Covered m r
+MF25.upper {m : ℕ} (hm : 19 ≤ m) : MF25.d m < m * (m - 1)
+MF25.counterexample : MF25.d 19 < 342
+MF25.conjecture_false : ¬∀ (m : ℕ), 4 ≤ m → MF25.d m = m ^ 2 - m
+MF25.excluded {m r : ℕ} (hm : 19 ≤ m) (hr : m * (m - 1) ≤ r) :
+  MF25.witness r (Fin.last r) ≠ 0 ∧ MF25.witness r ∉ closure (MF25.outputs m r)
+MF25.explicit_counterexample : MF25.witness 342 (Fin.last 342) ≠ 0 ∧ MF25.witness 342 ∉ closure (MF25.outputs 19 342)
+MF25.separation {m r : ℕ} (hm : 19 ≤ m) (hr : m * (m - 1) ≤ r) :
+  ∃ ε, 0 < ε ∧ ∀ y ∈ MF25.outputs m r, ε ≤ dist ((MF25.euclidean r).symm (MF25.witness r)) ((MF25.euclidean r).symm y)
+MF25.History.count : MF25.History.candidates.length = 70
+MF25.History.complete {p : Polynomial ℝ} (can : MF25.Can 6 p) (deg : p.degree = 32) :
+  ∃ l V, MF25.History.Trace l V ∧ p ∈ V ∧ l.reverse ∈ MF25.History.candidates
+MF25.History.in_table {l : List ℕ} {V : MF25.Space ℝ} {p : Polynomial ℝ} (h : MF25.History.Trace l V)
+  (len : l.length = 6) (hp : p ∈ V) (deg : p.natDegree = 32) : l.reverse ∈ MF25.History.table

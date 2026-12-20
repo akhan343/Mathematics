@@ -1,0 +1,5 @@
+41 coefficient maps and 41 Jacobians agree modulo 1000000007
+Direct six-product evaluation, reverse derivatives and 33-point interpolation.
+Rejected corrupted input: zero pivot
+Rejected corrupted input: center displacement
+Rejected corrupted input: shape

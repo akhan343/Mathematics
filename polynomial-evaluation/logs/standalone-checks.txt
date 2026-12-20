@@ -1,0 +1,230 @@
+ℹ [7403/7405] Replayed MF25
+info: lean/MF25.lean:4:0: 'MF25.generic_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:5:0: 'MF25.Frame.overshoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:6:0: 'MF25.Reach.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:7:0: 'MF25.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:8:0: 'MF25.noncoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:9:0: 'MF25.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:10:0: 'MF25.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:11:0: 'MF25.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:12:0: 'MF25.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:13:0: 'MF25.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:14:0: 'MF25.explicit_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:15:0: 'MF25.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:16:0: 'MF25.History.count' depends on axioms: [propext, Quot.sound]
+info: lean/MF25.lean:17:0: 'MF25.History.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:18:0: 'MF25.History.in_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7405 jobs).
+Checked 309 declarations in 8 project modules.
+'MF25.generic_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Frame.overshoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Reach.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.noncoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.explicit_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.History.count' depends on axioms: [propext, Quot.sound]
+'MF25.History.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.History.in_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MF25.initial : (K : Type) → [inst : Field K] → MF25.Space K :=
+fun K [Field K] => K ∙ 1 ⊔ K ∙ Polynomial.X
+def MF25.extend : {K : Type} → [inst : Field K] → MF25.Space K → Polynomial K → MF25.Space K :=
+fun {K} [Field K] V u => V ⊔ K ∙ u
+inductive MF25.Reach : {K : Type} → [inst : Field K] → ℕ → MF25.Space K → Prop
+number of parameters: 2
+constructors:
+MF25.Reach.start : ∀ {K : Type} [inst : Field K], MF25.Reach 0 (MF25.initial K)
+MF25.Reach.step : ∀ {K : Type} [inst : Field K] {n : ℕ} {V : MF25.Space K},
+  MF25.Reach n V → ∀ {f g : Polynomial K}, f ∈ V → g ∈ V → MF25.Reach (n + 1) (MF25.extend V (f * g))
+def MF25.Can : {K : Type} → [inst : Field K] → ℕ → Polynomial K → Prop :=
+fun {K} [Field K] m p => ∃ n ≤ m, ∃ V, MF25.Reach n V ∧ p ∈ V
+def MF25.outputs : ℕ → (r : ℕ) → Set (MF25.Vec r) :=
+fun m r => {y | ∃ p, MF25.Can m p ∧ p.degree = ↑r ∧ ∀ (i : Fin (r + 1)), p.coeff ↑i = y i}
+def MF25.Covered : ℕ → ℕ → Prop :=
+fun m r => ∀ (y : MF25.Vec r), y (Fin.last r) ≠ 0 → y ∈ closure (MF25.outputs m r)
+def MF25.d : ℕ → ℕ :=
+fun m => sSup {r | MF25.Covered m r}
+def MF25.Obstruction : ℕ → ℕ → Prop :=
+fun m r => ∃ q, q ≠ 0 ∧ ∀ y ∈ MF25.outputs m r, (MvPolynomial.aeval y) q = 0
+def MF25.root : ℕ → ℝ :=
+fun r => 2 ^ (↑(r + 1))⁻¹
+def MF25.witness : (r : ℕ) → MF25.Vec r :=
+fun r i => Real.exp (MF25.root r ^ ↑i)
+def MF25.euclidean : (r : ℕ) → EuclideanSpace ℝ (Fin (r + 1)) ≃ₜ MF25.Vec r :=
+fun r => PiLp.homeomorph 2 fun x => ℝ
+MF25.maximum (m : ℕ) : IsGreatest {r | MF25.Covered m r} (MF25.d m)
+MF25.equation {m r : ℕ} (hm : 19 ≤ m) (hr : m * (m - 1) ≤ r) : MF25.Obstruction m r
+MF25.noncoverage {m r : ℕ} (hm : 19 ≤ m) (hr : m * (m - 1) ≤ r) : ¬MF25.Covered m r
+MF25.upper {m : ℕ} (hm : 19 ≤ m) : MF25.d m < m * (m - 1)
+MF25.counterexample : MF25.d 19 < 342
+MF25.conjecture_false : ¬∀ (m : ℕ), 4 ≤ m → MF25.d m = m ^ 2 - m
+MF25.excluded {m r : ℕ} (hm : 19 ≤ m) (hr : m * (m - 1) ≤ r) :
+  MF25.witness r (Fin.last r) ≠ 0 ∧ MF25.witness r ∉ closure (MF25.outputs m r)
+MF25.explicit_counterexample : MF25.witness 342 (Fin.last 342) ≠ 0 ∧ MF25.witness 342 ∉ closure (MF25.outputs 19 342)
+MF25.separation {m r : ℕ} (hm : 19 ≤ m) (hr : m * (m - 1) ≤ r) :
+  ∃ ε, 0 < ε ∧ ∀ y ∈ MF25.outputs m r, ε ≤ dist ((MF25.euclidean r).symm (MF25.witness r)) ((MF25.euclidean r).symm y)
+MF25.History.count : MF25.History.candidates.length = 70
+MF25.History.complete {p : Polynomial ℝ} (can : MF25.Can 6 p) (deg : p.degree = 32) :
+  ∃ l V, MF25.History.Trace l V ∧ p ∈ V ∧ l.reverse ∈ MF25.History.candidates
+MF25.History.in_table {l : List ℕ} {V : MF25.Space ℝ} {p : Polynomial ℝ} (h : MF25.History.Trace l V)
+  (len : l.length = 6) (hp : p ∈ V) (deg : p.natDegree = 32) : l.reverse ∈ MF25.History.table
+w = 5/12 denominator = 15/4 j = -2707/1620
+Q0 coefficients: 0 -5/8 3/8 3/4 1/6 -1/2 -1/2 0 1
+F coefficients: -17015/3072 523/48 5/4
+F(0)<0 and leading coefficient positive.
+Possible degrees above 20 after five steps: [24, 32]
+Strict paths listed as pairs of degrees
+(1, 1) (1, 2) (1, 3) (4, 4) (8, 8) (16, 16)
+(1, 1) (1, 2) (2, 2) (4, 4) (8, 8) (16, 16)
+(1, 1) (1, 2) (2, 3) (3, 5) (8, 8) (16, 16)
+(1, 1) (1, 2) (3, 3) (2, 6) (8, 8) (16, 16)
+(1, 1) (2, 2) (1, 4) (4, 4) (8, 8) (16, 16)
+(1, 1) (2, 2) (2, 4) (2, 6) (8, 8) (16, 16)
+(1, 1) (2, 2) (2, 4) (4, 4) (8, 8) (16, 16)
+(1, 1) (2, 2) (2, 4) (4, 6) (6, 10) (16, 16)
+(1, 1) (2, 2) (2, 4) (6, 6) (4, 12) (16, 16)
+(1, 1) (2, 2) (4, 4) (1, 8) (8, 8) (16, 16)
+(1, 1) (2, 2) (4, 4) (2, 8) (8, 8) (16, 16)
+(1, 1) (2, 2) (4, 4) (4, 8) (4, 12) (16, 16)
+(1, 1) (2, 2) (4, 4) (4, 8) (8, 8) (16, 16)
+(1, 1) (2, 2) (4, 4) (4, 8) (8, 12) (12, 20)
+(1, 1) (2, 2) (4, 4) (4, 8) (12, 12) (8, 24)
+(1, 1) (2, 2) (4, 4) (8, 8) (1, 16) (16, 16)
+(1, 1) (2, 2) (4, 4) (8, 8) (2, 16) (16, 16)
+(1, 1) (2, 2) (4, 4) (8, 8) (4, 16) (16, 16)
+(1, 1) (2, 2) (4, 4) (8, 8) (8, 16) (8, 24)
+(1, 1) (2, 2) (4, 4) (8, 8) (8, 16) (16, 16)
+Duplicate schedules before reduction by the old space
+(1, 1) (1, 1) (2, 2) (4, 4) (8, 8) (16, 16)
+(1, 1) (2, 2) (2, 2) (4, 4) (8, 8) (16, 16)
+(1, 1) (2, 2) (4, 4) (4, 4) (8, 8) (16, 16)
+(1, 1) (2, 2) (4, 4) (8, 8) (8, 8) (16, 16)
+(1, 1) (2, 2) (4, 4) (8, 8) (16, 16) (16, 16)
+Chronological pivot histories, with '-' for a redundant step
+- 2 4 8 16 32
+2 - 4 8 16 32
+2 3 4 8 16 32
+2 3 5 8 16 32
+2 3 6 8 16 32
+2 4 - 8 16 32
+2 4 3 8 16 32
+2 4 5 8 16 32
+2 4 6 8 16 32
+2 4 6 10 16 32
+2 4 6 12 16 32
+2 4 8 - 16 32
+2 4 8 3 16 32
+2 4 8 5 16 32
+2 4 8 6 16 32
+2 4 8 7 16 32
+2 4 8 9 16 32
+2 4 8 10 16 32
+2 4 8 12 16 32
+2 4 8 12 20 32
+2 4 8 12 24 32
+2 4 8 16 - 32
+2 4 8 16 3 32
+2 4 8 16 5 32
+2 4 8 16 6 32
+2 4 8 16 7 32
+2 4 8 16 9 32
+2 4 8 16 10 32
+2 4 8 16 11 32
+2 4 8 16 12 32
+2 4 8 16 13 32
+2 4 8 16 14 32
+2 4 8 16 15 32
+2 4 8 16 17 32
+2 4 8 16 18 32
+2 4 8 16 20 32
+2 4 8 16 24 32
+2 4 8 16 32 -
+2 4 8 16 32 3
+2 4 8 16 32 5
+2 4 8 16 32 6
+2 4 8 16 32 7
+2 4 8 16 32 9
+2 4 8 16 32 10
+2 4 8 16 32 11
+2 4 8 16 32 12
+2 4 8 16 32 13
+2 4 8 16 32 14
+2 4 8 16 32 15
+2 4 8 16 32 17
+2 4 8 16 32 18
+2 4 8 16 32 19
+2 4 8 16 32 20
+2 4 8 16 32 21
+2 4 8 16 32 22
+2 4 8 16 32 23
+2 4 8 16 32 24
+2 4 8 16 32 25
+2 4 8 16 32 26
+2 4 8 16 32 27
+2 4 8 16 32 28
+2 4 8 16 32 29
+2 4 8 16 32 30
+2 4 8 16 32 31
+2 4 8 16 32 33
+2 4 8 16 32 34
+2 4 8 16 32 36
+2 4 8 16 32 40
+2 4 8 16 32 48
+2 4 8 16 32 64
+70 possible histories in the enlarged set
+All 70 chronological records agree with the explicit Lean table.
+Growth bound verified on the enlarged state sets for k <= 6 and 1 <= r <= 64.
+j= 3 s= 1 pivot=20   PASS
+j= 5 s= 1 pivot=20   PASS
+j= 6 s= 1 pivot=20   PASS
+j= 6 s=-1 pivot=24   PASS
+j= 7 s= 1 pivot=20   PASS
+j= 8 s= 1 pivot=24   PASS
+j= 8 s=-1 pivot=24   PASS
+j= 9 s= 1 pivot=20   PASS
+j=10 s= 1 pivot=20   PASS
+j=10 s=-1 pivot=20   PASS
+j=11 s= 1 pivot=16   PASS
+j=12 s= 1 pivot=20   PASS
+j=12 s=-1 pivot=20   PASS
+j=13 s= 1 pivot=20   PASS
+j=14 s= 1 pivot=20   PASS
+j=14 s=-1 pivot=24   PASS
+j=15 s= 1 pivot=20   PASS
+j=16 s= 1 pivot=20   PASS
+j=16 s=-1 pivot=24   PASS
+j=17 s= 1 pivot=24   PASS
+j=18 s= 1 pivot=20   PASS
+j=18 s=-1 pivot=20   PASS
+j=19 s= 1 pivot=20   PASS
+j=20 s= 1 pivot=24   PASS
+j=20 s=-1 pivot=16   PASS
+j=21 s= 1 pivot=20   PASS
+j=22 s= 1 pivot=20   PASS
+j=22 s=-1 pivot=20   PASS
+j=23 s= 1 pivot=20   PASS
+j=24 s= 1 pivot=20   PASS
+j=24 s=-1 pivot=20   PASS
+j=25 s= 1 pivot=24   PASS
+j=26 s= 1 pivot=24   PASS
+j=26 s=-1 pivot=20   PASS
+j=27 s= 1 pivot=24   PASS
+j=28 s= 1 pivot=24   PASS
+j=28 s=-1 pivot=20   PASS
+j=29 s= 1 pivot=20   PASS
+j=30 s= 1 pivot=20   PASS
+j=30 s=-1 pivot=24   PASS
+j=31 s= 1 pivot=20   PASS
+41 exact checks. Source radius 2^-80. Target radius 2^-120.
+All preconditioned defects <= 1/4, displacements <= 2^-120,
+preconditioner norms <= 2^32, Taylor majorants <= 2^36.
+41 coefficient maps and 41 Jacobians agree modulo 1000000007
+Direct six-product evaluation, reverse derivatives and 33-point interpolation.
+Rejected corrupted input: zero pivot
+Rejected corrupted input: center displacement
+Rejected corrupted input: shape

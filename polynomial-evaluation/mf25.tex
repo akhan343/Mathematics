@@ -1,0 +1,790 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfglyphtounicode{mapsto}{21A6}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfgentounicode=1
+\fi
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{16,65,102}
+\usepackage[colorlinks=true,allcolors=linkblue,pdftitle={A degree obstruction for polynomial evaluation with a fixed product budget}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Span}{\operatorname{span}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\trdeg}{trdeg}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1em}
+\title[Degree obstruction for polynomial evaluation]{A degree obstruction for polynomial evaluation\\ with a fixed product budget}
+\date{December 20, 2026}
+\subjclass[2020]{Primary 68W30, 65F60; Secondary 68Q17, 12F20}
+\keywords{Nonscalar multiplication, polynomial evaluation, straight-line program, algebraic independence, Euclidean closure}
+\begin{document}
+
+\begin{abstract}
+Let $d(m)$ be the greatest degree at which real polynomials evaluable
+with $m$ nonscalar products are dense among real polynomials of that
+same degree. We prove $d(m)<m(m-1)$ for every $m\ge19$, disproving
+Conjecture~1 of MF-25. For every $r\ge m(m-1)$ the exact-degree outputs
+satisfy a nonzero rational polynomial equation. We give a specific
+excluded real vector. The proof counts scalar parameters while following
+the degrees of an echelon basis. A product with many free parameters
+forces rapid degree growth. When a final cancellation involves a factor
+above the target degree, a polynomial remainder removes the other factor
+from the count. Lean~4 verifies these results for arbitrary programs.
+Separately, exact arithmetic and a contraction argument show that every
+line through $x^{32}$ contains a segment about $x^{32}$ evaluable in six
+products. This second result gives no uniform radius. The choice between
+$d(6)=30$ and $d(6)=32$ remains open.
+\end{abstract}
+\maketitle
+
+\section{Result and setting}\label{sec:intro}
+Start with $V_0=\Span_{\R}\{1,x\}$. A step chooses $f_j,g_j\in V_{j-1}$
+and adjoins one product,
+\[
+ V_j=V_{j-1}+\R f_jg_j .
+\]
+Let $\PP_m$ comprise all elements of all spaces obtained in at most
+$m$ steps. The use of spans gives arbitrary real linear combinations at
+no cost and allows repeated use of every intermediate result. A product
+by a scalar is redundant. One can pad any run to length $m$.
+
+Write $\Pi_r$ for the polynomials of degree exactly $r$, identified
+with the open set $y_r\ne0$ in $\R^{r+1}$ by increasing monomial
+coefficients. As in MF-25~\cite{mf}, put
+\[
+ \cc_{m,r}=\PP_m\cap\Pi_r,\qquad
+ d(m)=\max\{r\in\N:\Pi_r\subseteq\overline{\cc_{m,r}}\}.
+\]
+Here $\N$ includes zero and the bar is Euclidean closure in
+$\R^{r+1}$. Constants give a nonempty set of degrees and each product
+at most doubles the largest degree. No monotonicity of the density
+condition in $r$ is assumed.
+
+\begin{theorem}\label{thm:main}
+Let $m\ge19$ and $r\ge m(m-1)$. There is a nonzero
+$Q\in\Q[Y_0,\ldots,Y_r]$ vanishing on $\cc_{m,r}$. In particular,
+\[
+ \boxed{d(m)\le m(m-1)-1\qquad(m\ge19).}
+\]
+For $\alpha=2^{1/(r+1)}$, the real polynomial
+\begin{equation}\label{eq:explicit}
+ P_r(x)=\sum_{i=0}^r\exp(\alpha^i)x^i
+\end{equation}
+has strictly positive coefficient distance from $\cc_{m,r}$, in the
+sense that some $\varepsilon>0$ bounds $\|P_r-p\|_2$ from below for
+every $p\in\cc_{m,r}$.
+\end{theorem}
+
+In particular $d(19)\le341$, whereas Conjecture~1 of~\cite{mf}
+predicts $342$. The excluded target $P_{342}$ has coefficients
+$\exp(2^{i/343})$. The theorem rules out every higher degree as well.
+It gives neither an optimal threshold nor an exact formula for $d$.
+The equation is existential. The target is explicit and the positive
+separation is qualitative.
+
+\begin{theorem}[Companion result, computer-assisted]\label{thm:lines}
+For every real polynomial $q$ of degree at most $32$ there is a
+$\delta(q)>0$ such that
+\[
+ x^{32}+tq(x)\in\cc_{6,32}\qquad(|t|<\delta(q)).
+\]
+\end{theorem}
+
+The first theorem, including the explicit obstruction, is proved in
+Sections~\ref{sec:generic}--\ref{sec:final}. It has an independent kernel
+proof and uses no numerical certificates. The second is proved in
+Sections~\ref{sec:six}--\ref{sec:lines} with externally checked integer
+inequalities. Its scope is explained at the end of Section~\ref{sec:lines}.
+
+\subsection{Context}
+The Paterson--Stockmeyer block construction~\cite{ps} gives
+$d(m)\ge\lfloor(m+2)^2/4\rfloor$. Indeed, if $a+b=m+2$, precompute
+through $x^a$ in $a-1$ products and use Horner evaluation in $x^a$
+for degree $ab$. The leading block is scalar, leaving $b-1$ products.
+Balancing $a,b$ gives the bound. Their preconditioned construction
+improves the leading cost to $\sqrt{2n}+\log_2 n+O(1)$ at degree $n$.
+
+Jarlebring and Lorentzon~\cite{jl} parameterize products by linear
+combinations of previously computed polynomials. They reduce the
+parameters using changes of generators and prove that the unrestricted
+output variety has dimension $m^2$ for $m>2$ (Theorem~4.2). This
+implies $d(m)\le m^2-1$. Their section~5 gives the four-product
+construction and numerical experiments including real degree $30$ and
+complex degree $32$ with six products. Their closure in \S2.2 and
+(5.1) is ambient and Zariski. A regular real point yields an open
+image. Global Euclidean density requires a further argument. Numerical
+stability and savings for particular schemes are studied
+in~\cite{stable,tool}. Scalar preprocessing, stability and matrix size
+do not enter our cost model.
+
+The repository~\cite{mf} records $d(4)=12$ and $d(5)=20$, the latter
+using a Laurent expansion at infinity and coefficient matching. It also
+gives an upper bound of $32$ for six products. Xu~\cite{xu,xucode}
+proves exact costs six and seven in degrees $30$ and $31$ respectively,
+so $d(6)\in\{30,32\}$. The distinction between the two closures is
+concrete here. Xu's unrestricted six-product Euclidean closure contains
+every degree-$31$ target although no six-product output has that degree.
+Webb's value $47$ concerns seven products with complex coefficients and
+ambient Zariski closure~\cite{webb}. The corresponding six-product
+calculation by QwersykBot~\cite{bot} also concerns the ambient problem.
+
+Hernandez~\cite{hernandez} constructs real evaluations via a local
+inverse and scaling, obtaining $d(m)/m^2\to1$ and a lower bound
+$m^2-(6+o(1))m^2/\log_2 m$. Theorem~\ref{thm:main} is compatible with that
+limit. The relevant loss here comes from how often a program can use
+both of its highest degrees while keeping a fixed output degree.
+
+\section{From real outputs to one independent output}\label{sec:generic}
+
+All scalar choices in an actual program are arbitrary reals.
+The field $\Q$ below is the base for counting transcendence degree.
+It imposes no restriction on the scalar choices.
+
+\begin{lemma}\label{lem:generic}
+If no nonzero rational polynomial vanishes on $\cc_{m,r}$, then
+there is a field extension $K$ of $\R$ with an $m$-step program
+over $K$ producing a degree-$r$ polynomial $p$ whose coefficients
+$p_0,\ldots,p_r$ are algebraically independent over $\Q$.
+\end{lemma}
+\begin{proof}
+Index by the finite subsets $I$ of $\Q[Y_0,\ldots,Y_r]$, ordered by
+inclusion. At each $I$ the product of the nonzero members is nonzero,
+including the empty product. Choose $p_I\in\cc_{m,r}$ avoiding that
+product and choose a padded program for it. Take an ultrafilter
+$\mathcal U$ containing all final segments of this directed set and
+let $K$ be the ultrapower of $\R$.
+
+To see explicitly that the coefficientwise classes form a program,
+at every step express the two factors as linear combinations of $1,x$
+and the earlier products, doing the same for the final output. Take
+the classes of the scalar entries in these fixed-length lists.
+Induction gives the coefficient classes at every step, since a product
+coefficient is a finite convolution. This also works when the dimensions
+of the intermediate spans depend on $I$. Every coefficient beyond $r$
+vanishes. Each nonzero rational relation is avoided on a final segment,
+so it evaluates to a nonzero class. This includes $Y_r$, proving the
+degree assertion.
+\end{proof}
+
+Equivalently one could study a finite set of equations for each circuit
+format. The construction above permits the program and its degree drops
+to vary at every index. In the resulting field, if all the coefficients
+of $p$ belong to $\Q(S)$ for a finite $S\subset K$, then
+\begin{equation}\label{eq:dimension}
+    r+1\le\trdeg_{\Q}\Q(S)\le |S|.
+\end{equation}
+Every parameter count below bounds the size of such a set. The
+parameters need not be independent or bounded.
+
+\section{The parameter count and the growth of pivots}\label{sec:degrees}
+
+For a reachable $K$-space $V$ let $D$ be its set of degrees of nonzero
+members. It contains $0,1$. Choose a monic $B_i\in V$ of degree $i$
+for each $i\in D$, with $B_0=1$. These form a basis by distinct degrees
+and descending subtraction. We keep a finite $S\subset K$ such that all
+the $B_i$ have coefficients in $\Q(S)$. Call such a basis recorded.
+Write
+\[
+ t=|D|,\quad s=|S|,\quad h_D(b)=\#\{i\in D:i>b\},\quad
+ \nu_D(a)=\#\{i\in D:0<i<a\}.
+\]
+For $0<a\in D$,
+\begin{equation}\label{eq:fee}
+ \nu_D(a)=t-2-h_D(a).
+\end{equation}
+
+\begin{lemma}[One step]\label{lem:step}
+From a recorded basis, adjoining the product of two members of positive
+degrees $a,b$ requires at most $\nu_D(a)+\nu_D(b)$ additional scalars
+for a recorded basis of the new space. The pivot set only grows, by at
+most one element. If $a+b>\max D$, the new pivot is $a+b$.
+\end{lemma}
+\begin{proof}
+Write the first factor as $\lambda F+\beta$, with $\lambda\ne0$ and
+\[
+ F=B_a+\sum_{\substack{i\in D\\0<i<a}}u_i B_i .
+\]
+This follows by expanding in the basis and dividing by its top
+coefficient. The constant $\beta$ is the weight on $B_0$ before
+normalization. In the same way the second factor is $\mu G+\gamma$.
+The original product differs from $\lambda\mu FG$ by an old vector.
+Adjoin the displayed weights and their counterparts for $G$ to $S$.
+
+Reduce $FG$ by subtracting multiples of old monic basis members while
+its leading degree is an old pivot. Each subtraction strictly decreases
+degree or ends at zero. In the nonzero case divide by the new leading
+coefficient. These operations take place in the recorded field and
+preserve the enlarged span. A zero result means no new pivot. Otherwise
+the new monic polynomial has a distinct degree, and its addition to
+the basis gives precisely the new pivot set. When $a+b>\max D$, the
+first leading term cannot be removed. A zero or scalar factor can always
+be treated as an idle step, with no cost in parameters.
+\end{proof}
+
+The argument also permits \emph{replacing} any one pivot representative
+by an arbitrary monic member of that same degree. If the new member is
+recorded, a general vector modulo its line then needs only $t-1$
+additional scalars. An unrestricted vector needs at most $t$.
+
+\begin{lemma}[Growth bound]\label{lem:growth}
+Fix $r\ge1$. After $k$ products one can choose a recorded basis with
+\[
+ t\le k+2,\qquad s\le k(k-1).
+\]
+Moreover there are $c\in\N$ and $y,x\in D$ such that
+\begin{align}
+ y<x\le r,\qquad &2^c\le x^2,\qquad c=0\text{ or }x\le2y,
+       \label{eq:pair}\\
+ s+2t&\le k(k-1)+4+c+2h_D(r). \label{eq:bound}
+\end{align}
+\end{lemma}
+\begin{proof}
+Start with $S=\varnothing$, $D=\{0,1\}$, $c=0$, $x=1$, $y=0$.
+Each step adds at most one pivot and at most $2k$ scalars by
+Equation~\ref{eq:fee} and Lemma~\ref{lem:step}. The first two bounds follow because
+$(k+1)k-k(k-1)=2k$.
+
+An idle step preserves the witnesses. If a step adds at most $2k-2$
+scalars, it increases $s+2t$ by at most $2k$, and $h_D(r)$ cannot
+decrease. Keep the same witnesses. For any remaining step take positive
+operand degrees $a\ge b$. Then
+\[
+ 2k-2<\nu_D(a)+\nu_D(b)\le2k-h_D(a)-h_D(b).
+\]
+Consequently $a$ is the largest pivot and $b$ is at least the
+second largest. In particular $a\ge x$ and $b\ge y$. This inference
+uses the rank of the pivots in the \emph{current} basis, regardless
+of their order of creation. The new degree $z=a+b$ exceeds every old
+degree. If $z>r$, then $h_D(r)$ increases by one, accounting for
+the extra two units on the left of \eqref{eq:bound}.
+
+Suppose $z\le r$. Replace $(x,y)$ by $(z,a)$, so $z\le2a$.
+For $a=b$, increase $c$ by two, which is possible since $z\ge2x$.
+For $a>b$, the step uses at most $2k-1$ scalars. Increasing $c$ by
+one suffices. If the old $c$ was positive, $z\ge x+y\ge3x/2$,
+so $z^2\ge2x^2$. If it was zero, $z\ge2$ suffices. This proves
+both invariants by induction.
+\end{proof}
+
+For example, $s+t\le k^2+2$ always suffices for a final readout.
+This crude count is enough below. The additional information in
+\eqref{eq:bound} is that a step using almost the full allowance must
+either grow the witnessed degrees rapidly or create an extra high pivot.
+
+\section{The last product and the obstruction}\label{sec:final}
+
+\begin{proposition}\label{prop:necessary}
+Let $m=k+1$ with $k\ge2$, and $r\ge k(k+1)$. If $\cc_{m,r}$ has no
+nonzero rational equation, then there is an integer $c\ge0$ with
+\begin{equation}\label{eq:necessary}
+ 2^c\le r^2,\qquad k\le c+1,\qquad r\le(k+1)^2+1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take the independent output $p$ of Lemma~\ref{lem:generic}.
+The crude count after $m$ products gives $r+1\le m^2+2$ by
+\eqref{eq:dimension}. Apply Lemma~\ref{lem:growth} to the first $k$
+products, with space $V$. If $p\in V$, the count $s+t\le k^2+2$
+contradicts $r+1\ge k^2+k+1$. Thus
+\[
+ p=v+\lambda fg,\qquad v,f,g\in V,\quad \lambda\ne0,
+ \qquad a=\deg f>0,\quad b=\deg g>0 .
+\]
+
+\smallskip\noindent\emph{A factor exceeds the target.}
+By exchanging the factors suppose $a>r$. The leading term of $fg$
+must cancel against $v$, so $\deg v=a+b>a$. Thus $h_D(a)\ge1$.
+Normalize $f=\mu F+\beta$ as in Lemma~\ref{lem:step}. Since $F$ is monic
+of degree $a>r$,
+\begin{equation}\label{eq:rem}
+      p=(v+\lambda\beta g)\bmod F .
+\end{equation}
+The cost of $F$ is at most $t-3$ by \eqref{eq:fee}. The expression
+in parentheses belongs to $V$. Replace $B_a$ by $F$ and record the
+other $t-1$ coordinates of that expression. Its $F$ coordinate is
+irrelevant to \eqref{eq:rem}. Polynomial division by a monic polynomial
+stays in the field of the recorded coefficients. In particular there
+is no need to record either the factor $g$ or the output weight
+separately. This gives the contradiction
+\[
+ r+1\le s+(t-3)+(t-1)\le k(k-1)+2(k+2)-4=k(k+1)\le r .
+\]
+
+\smallskip\noindent\emph{Both factors have degree at most $r$.}
+Set $h=h_D(r)$. Each normalized factor needs at most $t-2-h$
+coordinates, and the enlarged space takes at most $t+1$ coordinates
+to read. Even if the product degree repeats an old pivot, the bound
+in Lemma~\ref{lem:step} applies. Hence
+\begin{align*}
+ r+1 &\le s+2(t-2-h)+(t+1)\\
+     &=(s+2t-2h)+t-3\\
+     &\le k(k-1)+4+c+(k+2)-3=k^2+3+c .
+\end{align*}
+We can save one further unit or increase the growth index by one.
+Let $x$ be the degree witnessing \eqref{eq:pair}. If $2x\le r$,
+take $c'=c+1$. Then $2^{c'}\le 2x^2\le r^2$ and
+$r+1\le k^2+2+c'$. Otherwise take $c'=c$. If either factor has
+degree below $x$, that factor has at least $h+1$ higher pivots, since
+$x\le r$. This saves one scalar in its normalization. If both degrees
+are at least $x$, then $fg$ has degree at least $2x>r$. The enlarged
+space therefore has a pivot above $r$. Its coefficient in the echelon
+expansion of $p$ must be zero, saving one scalar in the readout.
+In either case $r+1\le k^2+2+c'$ with $2^{c'}\le r^2$.
+Since $r+1\ge k^2+k+1$, we get $k\le c'+1$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose there is no equation. By Proposition~\ref{prop:necessary},
+$c\ge m-2\ge17$ and
+\[
+ 2^c\le r^2\le\big((c+2)^2+1\big)^2 .
+\]
+At $c=17$ this would give $131072\le131044$.
+For $c\ge17$ we have
+$3((c+3)^2+1)\le4((c+2)^2+1)$, so the right side grows by a
+factor at most $16/9<2$ at each step. The contradiction proves
+existence of a nonzero rational equation $Q$.
+
+Its real zero set is closed, hence contains the closure of
+$\cc_{m,r}$. If it contained all vectors with $Y_r\ne0$, the polynomial
+$Y_r Q$ would vanish everywhere over the infinite field $\R$, which
+is impossible. This proves the assertion about $d(m)$.
+
+For the explicit witness, $X^{r+1}-2$ is irreducible over $\Q$
+by Eisenstein at $2$. Consequently $1,\alpha,\ldots,\alpha^r$ are
+linearly independent over $\Q$. By Lindemann--Weierstrass
+\cite{lw,tauceti}, their exponentials are algebraically independent
+over $\Q$. Indeed distinct monomials evaluate to exponentials of
+distinct algebraic numbers. Thus $Q$ does not vanish at the vector
+in \eqref{eq:explicit}. Its leading entry is positive. The open
+complement of the zero set supplies the required Euclidean ball.
+\end{proof}
+
+\begin{remark}
+All the normalization and division arguments concern a single program
+over a field. There is no uniform lower bound on a pivot coefficient
+and no compactness assumption on scalar parameters. The equation
+obtained at the end holds on the entire fixed-degree output set.
+It persists along every convergent sequence of outputs, including one
+whose parameters diverge or whose pivot pattern changes.
+\end{remark}
+
+\section{What remains at six products}\label{sec:six}
+
+\subsection{The three charts}
+We recall Xu's classification~\cite{xucode} to locate the scope of
+our construction. The separate Lean replay described in Section~\ref{sec:check}
+checks the full classification implication. A chart specifies the two
+leading operand degrees at every step, with independent real lower
+weights. For density at degree $32$ it suffices, and is necessary, to
+consider the union of the three charts in Table~\ref{tab:charts}.
+
+\begin{table}[ht]
+\centering
+\caption{Six-product charts from~\cite{xucode}. The first four degree
+pairs are $(1,1),(2,2),(4,4),(4,8)$. The final column is a replayed
+$33$-row minor for the uncentered output map, reduced modulo $101$.}
+\label{tab:charts}
+\begin{tabular}{ccccc}
+\toprule
+Chart & $s$ & Fifth pair & Sixth pair & Minor\\
+\midrule
+A & 0 & $(4,12)$ & $(16,16)$ & 48\\
+B & 1 & $(8,12)$ & $(12,20)$ & 30\\
+C & 2 & $(12,12)$ & $(8,24)$ & 59\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is the combinatorial reduction. Five strict increases in the
+maximum degree are necessary. If there are only five, all are doublings.
+A sixth product whose coefficient must be zero can be discarded.
+For a nongrowing extra step, the earlier degrees are powers of two.
+After discarding scalar factors, both its factors use only basis
+members strictly below the degree of their product, by the distinct
+leading degrees. Move it before all larger earlier products. If its
+degree repeats a power of two, it duplicates the degree pair of that
+doubling. Keep the difference of the two monic products, allowing the
+difference to vanish or to drop by any amount. Otherwise there is a
+strictly increasing path. With six increases, a last maximum above
+$32$ can only contribute with zero output coefficient. For strictly
+increasing paths ending at $32$ the following recursion is exhaustive.
+Start with $(0,1)$ and append the sum of any two positive entries,
+allowing repetition, if it exceeds the last entry, is at most $32$,
+and could reach $32$ by doubling at every remaining step. This gives
+twenty paths counting operand choices, in addition to the five
+possible duplicate degrees. The pruned tests are necessary by the
+maximum-degree bound.
+
+We also checked a chronological enumeration independently of the
+reordering argument. Begin at $D=\{0,1\}$. At step $j$, record zero
+for an unchanged space. For a pivot sum $a+b\notin D$, record the new
+degree $a+b$. For $a+b\in D$, permit every missing degree below it.
+By Lemma~\ref{lem:step} these rules exhaust the possibilities. Prune
+whenever $2\max D<2^j$ after the step, since the remaining $6-j$
+doublings could not reach $32$. At the end keep histories with
+$32\in D$. The enlarged list has $70$ entries. This count identifies
+operand choices giving the same pivot history. It includes potential
+drops without asserting their realizability. The Lean statements
+\texttt{History.complete}, \texttt{History.count} and
+\texttt{History.in\_table} verify coverage, size and membership
+in the explicit table. A separate integer enumeration reproduces it.
+
+Xu's further reductions bound all the omitted images by a single
+proper algebraic hypersurface. They use monic reduction of the new
+product, a separate count for two degree-eight generators, and a
+bound on the top ten output coefficients in the low-depth cases.
+The formal statement is a cover of \emph{all} outputs by the three
+charts and the zero set. Since this zero set has empty interior, a
+nonempty open omission from the closure of the three charts would
+leave a nonempty open omission from the closure of all outputs.
+Each listed chart has dimension $33$ by its minor and the real inverse
+function theorem. These local tests alone give no density conclusion.
+
+\subsection{Effective centered coordinates}\label{sub:chart}
+For a monic polynomial, centering means killing the coefficient of
+$x^{31}$ by translation. In each chart the degree-four generator
+can be reduced to $x^4+g x^3$. The next-to-leading coefficient
+of a product of monic factors is the sum of their next-to-leading
+coefficients. All later factors have a gap of at least two to the next
+lower pivot. Thus the degree-$31$ output coefficient after leading
+normalization is $8g$. For centered outputs we may take
+\[
+ B_0=1,\quad B_1=x,\quad B_2=x^2,\quad B_3=x^4,\qquad
+ B_4=H=x^8+u x^6+v x^5+w x^3 .
+\]
+In fact $x^2,x^4$ take two products. For the third use
+\[
+ (x^4+a x^2+b x)(x^4+c x^2+d x)-ac x^4-bd x^2=H,
+\]
+where $a=(u+1)/2$, $c=(u-1)/2$, $b=av-w$, $d=v-b$.
+This gives $a+c=u$, $b+d=v$, $ad+bc=w$, without a nonvanishing
+condition on the target. Conversely every normalized octic product
+has this form modulo the first four basis elements. This is the
+centered version of the reduction in~\cite{xucode}.
+
+Use a \emph{fresh} list of weights in every occurrence of
+$L_j=B_j+\sum_{i=1}^{j-1}t_i B_i$. Form the last three products
+and output
+\begin{align}
+ B_5&=L_3 L_4,\qquad B_6=L_{3+s}L_5,\qquad
+ B_7=L_{6-s}L_6,\label{eq:chart}\\
+ T&=B_7+z_4B_4+z_5B_5+z_6B_6 .\notag
+\end{align}
+The repeated index in $L_6L_6$ or $L_5L_5$ allows distinct factors.
+The full vector of parameters, denoted $z$, is ordered as $u,v,w$,
+then the lower weights in gate order, left before right and increasing
+index within a factor, then $z_4,z_5,z_6$ (these last subscripts
+refer to basis members). There are
+$3+5+(6+s)+(10-s)+3=27$ entries.
+
+The free final span of $1,x,x^2,x^4$ leaves precisely the rows
+\[
+ I=\{3\}\cup\{5,\ldots,30\},\qquad
+ F_s(z)=([x^i]T)_{i\in I}\in\R^{27}.
+\]
+This prescription defines the coefficient polynomials and their
+symbolic Jacobian by the ordinary sum and product rules. All the
+coefficients of each component as a polynomial in $z$ are nonnegative
+integers. For the computation this property is used on the
+\emph{effective} octic $H$ above. The real factorization implementing
+$H$ need not have positive weights.
+
+\begin{remark}[The monomial fibre]
+As in Xu's weighted analysis~\cite{xucode}, assign a lower weight in
+$L_j$ the degree difference of its two basis elements, assign $u,v,w$
+weights $2,3,5$, and assign the last three output weights the
+corresponding differences from $32$. Then $F_{s,i}$ is homogeneous
+of weight $32-i$. A nonzero zero of $F_s$ has a nonconstant scaling
+curve through it with nonzero derivative in the kernel. At zero,
+the row of weight $29$ has no linear term. Thus none of these square
+maps has a regular zero. We use regular points over other targets.
+\end{remark}
+
+\section{Certified neighborhoods of sparse targets}\label{sec:axes}
+
+Write $e_j$ for the unit vector of row $j\in I$ and set
+\[
+ b_*=\left([x^i]\big((x-1/32)^{32}+(x-1/32)^{31}\big)\right)_{i\in I}.
+\]
+The list $\mathcal B$ consists of $e_j$ for odd $j\in I$, both signs
+of $e_j$ for even $j\in I$, and $b_*$. There are $41$ entries.
+
+\begin{lemma}[Integer certificates]\label{lem:boxes}
+For each $b\in\mathcal B$ there is an $s\in\{0,1,2\}$ such that
+the closed sup-norm ball of radius $2^{-120}$ about $b$ is contained
+in $F_s(\R^{27})$.
+\end{lemma}
+\begin{proof}
+The file \texttt{certificates/axes.json} supplies a chart and a vector
+$z$ of dyadics with denominator $D=2^{160}$ for each entry.
+The program \texttt{code/verify.py} verifies the following inequalities
+by integer arithmetic, with $F=F_s$, $J=DF(z)$, and a rational matrix
+$A$ reconstructed by fixed-point elimination. Matrix norms are maximum
+absolute row sums. Absolute values of vectors are componentwise.
+\begin{align}
+ \|A(F(z)-b)\|_\infty&\le2^{-120},&
+ \|I_{27}-AJ\|_\infty&\le\tfrac14,\label{eq:cert}\\
+ \|A\|_\infty&\le 2^{32},&
+ M:=\max_{i\in I} F_i(|z|+\mathbf1)&\le2^{36}.\notag
+\end{align}
+The arithmetic can be reproduced without any root finder. For clarity,
+write $F(z)-b=B/d$, $J=U/d$ and $A=V/D$ with integer arrays and a
+common positive $d$, a power of $D$. For each coordinate $\ell$,
+substitution of $z+\epsilon e_\ell$ with $\epsilon^2=0$ gives column
+$\ell$ of $U$ using polynomial convolution. The code checks
+$2^{120}\|VB\|_\infty\le Dd$, $4\|Dd I_{27}-VU\|_\infty\le Dd$,
+$\|V\|_\infty\le2^{32}D$ and the bound on $dM$. Thus rounding while
+choosing $V$ cannot invalidate the verification. Two certificates use
+chart A, twenty-seven use B and twelve use C.
+
+Here is the analytic implication of these checks. Expand
+$F_i(z+h)=\sum_\beta a_{i,\beta}h^\beta$. Nonnegative coefficients of
+$F_i$ and the binomial theorem give $\sum_\beta|a_{i,\beta}|\le M$.
+On $\|h\|_\infty\le\rho=2^{-80}$, a monomial of total degree
+$n\ge2$ contributes at most $n\rho^{n-1}\le2\rho$ times its absolute
+coefficient to the derivative row sum. Therefore
+\[
+ \|DF(z+h)-J\|_\infty\le2\rho M .
+\]
+For $\|y-b\|_\infty\le2^{-120}$ use $G(u)=u-A(F(u)-y)$. On the closed
+$\rho$-ball about $z$, its Lipschitz constant is at most
+$1/4+2\rho\,2^{32}2^{36}<1/2$, by the derivative bound along each
+segment. Also $\|G(z)-z\|_\infty\le(1+2^{32})2^{-120}<\rho/2$.
+It maps this complete ball into itself and has a fixed point by
+contraction. Since $\|I_{27}-AJ\|_\infty<1$, the square matrix $A$
+is invertible. The fixed point solves $F(u)=y$ exactly.
+\end{proof}
+
+Changing $x$ to $-x$ gives the omitted signs for odd $j$ and changes
+the sign of the uncentered $x^{31}$ term. Every such substitution, as
+well as translation, nonzero dilation and scalar multiplication of the
+output, preserves the product budget. Indeed one can replace the input
+$x$ by any affine form at no cost and keep the list of gates.
+
+\begin{corollary}\label{cor:dominance}
+Let $p$ be centered monic of degree $32$, with coefficients $c_i$.
+If some $j\in I$ satisfies $c_j\ne0$ and
+\[
+  |c_i|\le 2^{-120}|c_j|^{(32-i)/(32-j)}
+        \qquad(i\in I,\ i\ne j),
+\]
+then $p\in\cc_{6,32}$. The entries at $0,1,2,4$ are unrestricted.
+\end{corollary}
+\begin{proof}
+Put $L=|c_j|^{1/(32-j)}$. Apply Lemma~\ref{lem:boxes} to $L^{-32}p(Lx)$,
+using reflection if needed. Add the four free coefficients and
+undo the scaling.
+\end{proof}
+
+\section{Line segments and the missing uniformity}\label{sec:lines}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lines}]
+Write $q=\sum_{i=0}^{32}q_i x^i$. For small $t$, divide by
+$1+tq_{32}$ and put $u=t/(1+tq_{32})$. The result is
+$x^{32}+u\sum_{i<32}q_i x^i$. Center it by substituting
+$x-uq_{31}/32$ for $x$. Its coefficients $c_i(u)$ in rows $i\in I$
+are polynomials vanishing at $u=0$ with linear term $u q_i$.
+For a nonzero $c_i$ put
+\[
+ \lambda_i=\frac{\ord_0 c_i}{32-i};
+\]
+give an identically zero row the value $+\infty$. If there is a unique
+finite minimum at $j$, then for all other active rows
+\[
+ \frac{|c_i(u)|}{|c_j(u)|^{(32-i)/(32-j)}}\longrightarrow0
+                 \qquad(u\to0).
+\]
+Thus Corollary~\ref{cor:dominance} applies on both sides for sufficiently small
+nonzero $u$.
+
+Suppose first that some $q_i$ with $i\in I$ is nonzero. Let $k$ be
+the smallest such index. Then $\lambda_k=1/(32-k)$ and every higher
+active row has strictly larger ratio. For $5\le i<k$ the only
+contributions come from translating the leading term or terms of
+degree at least $k$, so the vanishing order is at least $k-i+1$.
+We have
+\[
+ (k-i+1)(32-k)-(32-i)=(k-i)(31-k)>0 .
+\]
+If $k>3$, the same estimate works at $i=3$ except for the possible
+contribution from $q_4$. That contribution is
+$-q_4 q_{31}u^2/8$. When nonzero it gives precisely $\lambda_3=2/29$,
+since $k\ge5$. This cannot equal $1/(32-k)$. In every case the minimum
+is unique.
+
+It remains to consider $q_i=0$ on $I$. If $q_{31}=0$, repeated
+squaring through $x^{32}$ already supplies $x^2,x^4$ and uses only
+five products. If $q_{31}q_4\ne0$, the cubic has ratio $2/29$ and
+all higher active rows have ratio at least one. Finally, if
+$q_{31}\ne0$ and $q_4=0$, take $L=uq_{31}\ne0$ before centering.
+After $p(x)\mapsto L^{-32}p(Lx)$ the polynomial is $x^{32}+x^{31}$
+plus a quadratic or lower terms. Translation by $-1/32$ gives exactly
+$b_*$ on $I$. Apply Lemma~\ref{lem:boxes}, restore the free terms and
+invert the affine changes. At $t=0$ repeated squaring suffices.
+\end{proof}
+
+Xu proved the line statement for nonzero cubic direction, and exact
+coverage for even targets~\cite{xu,xucode}. The additional certificates
+handle the other exponents, including the translated degree-$31$
+case. More generally, the same argument works on any centered real
+analytic arc with a unique least finite ratio $\lambda_i$.
+
+The difference between these statements and an open neighborhood
+is essential. For example, the complement of
+$\{(a,b):0<a<1,\ a^2<b<2a^2\}$ contains a segment about the origin
+on every line through it, yet omits open sets arbitrarily close to
+zero. In the current problem, the rescalings $L^{-32}p(Lx)$ for
+$L\to\infty$ of an arbitrary centered monic target approach the
+monomial along a curve on which \emph{all} nonzero active rows have
+equal weighted order. There is no inference from Theorem~\ref{thm:lines} to
+density on such curves. The question whether $d(6)=32$ is unresolved
+here.
+
+\section{Verification scope}\label{sec:check}
+The Lean files under \texttt{lean/MF25} prove Theorem~\ref{thm:main}.
+The definitions \texttt{Reach}, \texttt{Can}, \texttt{outputs},
+\texttt{Covered} and \texttt{d} use the reachable subspace, an explicit
+upper bound on the step count, exact polynomial degree and the closure
+of the coefficient image in a finite product of real lines.
+\texttt{maximum} proves attainment. \texttt{separation} uses the
+homeomorphism with the Euclidean $2$-norm space. The principal
+dependency chain is as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declaration in \texttt{MF25}\\
+\midrule
+Lemma~\ref{lem:generic} & \texttt{generic\_output}\\
+Equation~\ref{eq:dimension} & \texttt{Known.count}\\
+Lemma~\ref{lem:step} & \texttt{Frame.gate}, \texttt{Frame.adjoin\_any}\\
+Lemma~\ref{lem:growth} & \texttt{Reach.account}\\
+Equation~\ref{eq:rem} & \texttt{Frame.overshoot}\\
+Proposition~\ref{prop:necessary} & \texttt{necessary}\\
+Theorem~\ref{thm:main} & \texttt{equation}, \texttt{upper}, \texttt{excluded}, \texttt{separation}\\
+Failure of the conjecture & \texttt{counterexample}, \texttt{conjecture\_false}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The standard axioms reported by Lean are propositional extensionality,
+classical choice and quotient soundness. The exponentials use the
+Tau Ceti proof of Lindemann--Weierstrass~\cite{tauceti}.
+
+A separate replay ports the required modules of Xu's pinned
+development to Lean~4.37.0-rc1. The file \texttt{lean/Bridge.lean}
+proves equivalence of the program models, equality of the exact-degree
+output sets at positive degrees for six products, the dichotomy for
+$d(6)$ and its equivalence at $32$ to the three-chart density test.
+These results are independent of the proof of Theorem~\ref{thm:main}.
+The second theorem has a written proof with a Python integer check,
+outside the Lean formalization. An additional diagnostic uses direct
+six-gate evaluation, reverse differentiation and interpolation at
+$33$ points over a prime field to compare coefficients and Jacobians.
+The modular check is ancillary. The certificate inequalities themselves
+are verified over the integers. The repository includes the dyadics,
+discovery inputs, commands, dependency revisions and logs.
+
+\section*{Declaration of AI assistance}
+GPT-6, used through OpenAI Codex, developed the arguments, generated
+the manuscript and Lean formalization, wrote and ran the computational
+experiments and checks, and prepared the compatibility changes for
+replaying Xu's work. The research question and requested standards
+were supplied by the user. No independent human verification of the
+new results is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{stable}
+J.~M. Alonso, J. Sastre, J. Ib\'a\~nez and E. Defez,
+\emph{A systematic framework for stable and cost-efficient matrix
+polynomial evaluation}, preprint, 2026,
+\href{https://arxiv.org/abs/2603.23143}{arXiv:2603.23143}.
+
+\bibitem{lw}
+J.-H. Evertse, \emph{Transcendence results}, Chapter~4 of lecture notes on
+Diophantine approximation, \S4.2,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio14-4.pdf}{Leiden University}.
+
+\bibitem{hernandez}
+D. Hernandez,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mf25-2026-12-01/SOLUTION.md}{\emph{MF-25 asymptotic solution}},
+OpenProblemsInNLA, December 1, 2026, with accompanying Lean source and
+arithmetic checks.
+
+\bibitem{tool}
+J. Ib\'a\~nez, J. Sastre, J.~M. Alonso and E. Defez,
+\emph{A MATLAB tool for generating stable matrix polynomial evaluation
+schemes with two-product savings}, preprint, 2026,
+\href{https://arxiv.org/abs/2607.28286}{arXiv:2607.28286}.
+
+\bibitem{jl}
+E. Jarlebring and G. Lorentzon,
+\emph{The polynomial set associated with a fixed number of matrix-matrix
+multiplications}, SIAM J. Appl. Algebra Geom. \textbf{10} (2026), 549--581,
+\href{https://doi.org/10.1137/25M1779036}{doi:10.1137/25M1779036}.
+\href{https://github.com/GustafLorentzon/polynomial-set-paper}{Companion code}.
+
+\bibitem{mf}
+Open Problems in Numerical Linear Algebra,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md}{\emph{MF-25}},
+problem statement, updates through December 7, 2026,
+and proofs in \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/398}{PR~398}
+and \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/402}{PR~402}.
+
+\bibitem{ps}
+M.~S. Paterson and L.~J. Stockmeyer, \emph{On the number of nonscalar
+multiplications necessary to evaluate polynomials}, SIAM J. Comput.
+\textbf{2} (1973), 60--66,
+\href{https://doi.org/10.1137/0202007}{doi:10.1137/0202007}.
+
+\bibitem{bot}
+QwersykBot, \href{https://github.com/QwersykBot/six-product-closure/tree/61426df9115228e69820a5d218fd729c11cbc859}{\emph{The complex polynomial closure degree for six products is 34}},
+2026, revision \texttt{61426df}, as cited in~\cite{xu}.
+
+\bibitem{tauceti}
+The Tau Ceti contributors,
+\href{https://github.com/TauCetiProject/TauCeti/blob/e0e414ce57522ba17560057ad0d7f2edab91bf0c/TauCeti/NumberTheory/Transcendental/Lindemann/Theorem.lean}{\emph{The Lindemann--Weierstrass theorem}},
+Lean formalization, revision \texttt{e0e414c}, 2026.
+
+\bibitem{webb}
+M. Webb, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/webb-mf14-degree47-2026-09-17/proof.pdf}{\emph{The exact seven-product closure degree is forty-seven}},
+OpenProblemsInNLA, MF-14, September 17, 2026.
+
+\bibitem{xu}
+M. Xu, \emph{Real polynomial evaluation with six products: exact costs
+and Euclidean closure}, version~2, 2026,
+\href{https://doi.org/10.5281/zenodo.24690891}{doi:10.5281/zenodo.24690891}.
+
+\bibitem{xucode}
+M. Xu,
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/f9a29f6b804ae5a03f105dfb6c8f448d879fd647/MultiplicationBudget}{\emph{MultiplicationBudget}}
+and \href{https://github.com/nuodeng33/open-math-lean-studies/tree/f9a29f6b804ae5a03f105dfb6c8f448d879fd647/MatrixFormal}{\emph{MatrixFormal}},
+revision \texttt{f9a29f6}, especially the degree-$32$ classification,
+weighted fibre and cubic certificates, 2026.
+
+\end{thebibliography}
+\end{document}

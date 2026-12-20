@@ -1,0 +1,6 @@
+Preconditioner rank modulo 101: 33
+Center error <= 2136 / 2^80
+Contraction factor <= 580226194220600339741156 / 2^80
+Preconditioner infinity norm = 228908110928064975364982995 / 2^80
+Displacement <= 6731077574324244995 / 2^80 < 6917529027641081856 / 2^80
+Verified all 33 monomial coefficients within 2^-26 of the sparse target.

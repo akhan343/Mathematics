@@ -1,0 +1,442 @@
+{
+  "Degree30Conclusion.lean": [
+    "d115d7efef0ddaa5b5dd89238e3dc97df9803d7abe945c1254e84ce8fb0e8773",
+    []
+  ],
+  "Degree30Membership.lean": [
+    "2159bbf9f4fb386eb660ad12f72be10b9be6dea2a9fd9870247d9cc877835688",
+    [
+      [
+        45,
+        46,
+        "  repeat' first | with_reducible assumption | apply Submodule.add_mem | apply Submodule.smul_mem)\n"
+      ],
+      [
+        47,
+        48,
+        "set_option maxHeartbeats 5000000 in\n"
+      ]
+    ]
+  ],
+  "Degree30Result.lean": [
+    "3706441de3afae8fdbbbc415722507104355789979ed48cad51fa6cb6413db92",
+    []
+  ],
+  "Degree30Tools.lean": [
+    "7c67d525f292bc897dbf1fa1633eaf6aeab810d8bd3f515f56dc75bc31e4fff5",
+    [
+      [
+        41,
+        42,
+        "        exact add_le_add_left (mul_le_mul_of_nonneg_left ((mem _).mp hx) K.coe_nonneg) _\n"
+      ]
+    ]
+  ],
+  "Degree31Result.lean": [
+    "3bdad258a0030e1ca3dbef76fad1a419bdedda2b3700a1754180f36eac66da71",
+    []
+  ],
+  "Interval.lean": [
+    "dadb22afed102d5a8f617bb03cbb4200ee476068b30353a8826aa096c9346883",
+    []
+  ],
+  "IntervalBounds.lean": [
+    "7b20c04250b919cd1fd525cf39579911c1f225b9b919ecca835b863f4ce12594",
+    []
+  ],
+  "IntervalRoot.lean": [
+    "3a1c195b480049171ba6244cf2238cd01962f6ce0bd869c73544cbe27833eca9",
+    []
+  ],
+  "MultiplicationChart.lean": [
+    "03c52b1cece1f6375fc6a5a22fc63d203df601e8393d07557fe7e39a77504667",
+    []
+  ],
+  "MultiplicationChartDimension.lean": [
+    "7f24041622947aee8ab6666d87308bc0b16c3127cd4f2b49a40f2467e6f98f75",
+    [
+      [
+        30,
+        31,
+        "  exact ev\n"
+      ]
+    ]
+  ],
+  "MultiplicationChartDiscard.lean": [
+    "fa9a41f01aaeab9ade7f197e4e6a8708635860b4e98d5dc1191abee35c6b4d4f",
+    [
+      [
+        35,
+        36,
+        "      exact (closure_minimal (show B ⊆ {x | eval x P = 0} from fun _ hx => hb _ hx) (isClosed_eq (MvPolynomial.continuous_eval _) continuous_const))\n"
+      ]
+    ]
+  ],
+  "MultiplicationClassifyResult.lean": [
+    "a778c02165298bc7cbc8712e7aeff25663c3aa6c58122d548eb900e076cd9a1f",
+    []
+  ],
+  "MultiplicationClassifyStart.lean": [
+    "f7e0a82cd35ffab4c54cbb7b7b267ebc26f5c43341b0b3ae3827891c2f681ca2",
+    []
+  ],
+  "MultiplicationClassifyTree.lean": [
+    "378820fc223876874ffa5c08335d94734aee60e3f8c02e4e5154eac8c9566cba",
+    []
+  ],
+  "MultiplicationDegree.lean": [
+    "f058fe0e85db7168ceeba628172579917a220e0104177fc9210aceb19ab2bbfc",
+    [
+      [
+        138,
+        139,
+        "      exact max_le_max (natDegree_mul_le.trans (add_le_add_left hu _))\n"
+      ]
+    ]
+  ],
+  "MultiplicationDepthSafety.lean": [
+    "bb2d2c59286cf7190aa078e90e9d51a386042cf04687e015bd9735dfb1191a37",
+    []
+  ],
+  "MultiplicationDichotomy.lean": [
+    "13d17c71be5688378457d3e2c508b2e63fc5a345d0253d54e3e3001db2dfecb2",
+    []
+  ],
+  "MultiplicationDualEight.lean": [
+    "fface1b55620ae8f755cd56d15c921fc380c64bad9773db9d105b3bbd62ac144",
+    [
+      [
+        90,
+        91,
+        ""
+      ]
+    ]
+  ],
+  "MultiplicationFinalists.lean": [
+    "3bca404b0d7d3c8ccb6724fb7de698aabc439a7c605986c19e164122eb5f047c",
+    []
+  ],
+  "MultiplicationHighStrip.lean": [
+    "ac96ef05e408e027457513a3c4b2355d1f5cc0b83b93ad05fafffb98650a6fb9",
+    [
+      [
+        50,
+        51,
+        "  · simpa only [word,pow_zero,one_mul] using! member g h 0\n"
+      ],
+      [
+        52,
+        53,
+        "    · simpa only [word,pow_zero,one_mul] using! member g h 1\n"
+      ]
+    ]
+  ],
+  "MultiplicationLocal.lean": [
+    "fcb3f42c5fa4b31ce637d3d9157bde4856357273d145bebae277acee09210606",
+    [
+      [
+        40,
+        41,
+        "    simpa only [zero_add] using! (hasStrictFDerivAt_const (x := (0 : R33)) ((point i : ℕ) : ℝ)).add\n"
+      ],
+      [
+        73,
+        74,
+        ""
+      ]
+    ]
+  ],
+  "MultiplicationLower.lean": [
+    "bfe077d672c768b2c0d218e6c340961ae5d21e6bfc258b37bca66506038d60e3",
+    []
+  ],
+  "MultiplicationNormalizedFactors.lean": [
+    "04dd977c5aad26d1116087545bbe9a766918ff8b9f4570c93f11789484dcb264",
+    [
+      [
+        126,
+        126,
+        "  change u*v ∈ S\n"
+      ],
+      [
+        127,
+        128,
+        "  dsimp [S,w]\n"
+      ]
+    ]
+  ],
+  "MultiplicationOcticBasis.lean": [
+    "097e977f45c9dbdd7c2a17735b7d82391e7d2736095bd7d0534e777c58e338d7",
+    []
+  ],
+  "MultiplicationOcticComplete.lean": [
+    "366e861343a4e43dc614fbe8554b340c69b8bd61d670f1107b4c28cf31d2db80",
+    []
+  ],
+  "MultiplicationOcticSection.lean": [
+    "3448dc1c216aeb3ff92e5ef4ee8c8d44c78d82ec83ad5680b921b2ac4a0cd700",
+    []
+  ],
+  "MultiplicationPivotCount.lean": [
+    "81c292c58b5e00d437ed12818ea50e79ab67f9d2af9927a557f2e4f68eb39315",
+    []
+  ],
+  "MultiplicationRank32Coefficients.lean": [
+    "9dadf59d00a82efd86a00dada5ab64acb371128f810dddf7b57ac898f2879f56",
+    []
+  ],
+  "MultiplicationRank32Membership.lean": [
+    "369e3bea84f6072815a9e59b15c03bbaf85b29ef116dab1e4a5e24cc9331f40c",
+    [
+      [
+        8,
+        9,
+        "set_option maxHeartbeats 5000000\n"
+      ],
+      [
+        18,
+        19,
+        "local macro \"avail32\" : tactic => `(tactic| repeat' first | with_reducible assumption | apply Submodule.add_mem | apply scaled)\n"
+      ]
+    ]
+  ],
+  "MultiplicationRank32Model.lean": [
+    "530005b71fec9f495d2423efa0d3ac1f5aa9d23574ddced139c40ffab016173b",
+    [
+      [
+        79,
+        80,
+        "  simpa only [zero_add] using! (hasStrictFDerivAt_const (x :=(0:R33)) ((origin i:ℕ):ℝ)).add\n"
+      ],
+      [
+        96,
+        97,
+        ""
+      ]
+    ]
+  ],
+  "MultiplicationScaling.lean": [
+    "4ef66a68a5d2fbd467f854033958c6d2a92c4609ba06e0e13989ab7ebba0e45c",
+    [
+      [
+        6,
+        7,
+        "noncomputable def inputs (K : Type*) [Field K] : Space K := Submodule.span K {1, X}\n"
+      ],
+      [
+        70,
+        71,
+        "    simp [q, AddMonoidAlgebra.coeff_smul_apply]\n"
+      ],
+      [
+        101,
+        102,
+        "    simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, comp_C_mul_X_coeff, cf, inv_pow]\n"
+      ]
+    ]
+  ],
+  "MultiplicationSmallTrees.lean": [
+    "cb9e076a6450d8dae150fcc78564ec6f6a2632952032f3e3820989ca2692eab0",
+    []
+  ],
+  "MultiplicationSparseGate.lean": [
+    "aa7f03c9069afd9df799cf0bc4d6307abec1d9d629af548faf2c12ffc7919b53",
+    []
+  ],
+  "MultiplicationSparseSymbolic.lean": [
+    "7e254dba1ae5fba40ddaa11980c87282df02fccf195681afe22f063703c9e7f7",
+    []
+  ],
+  "MultiplicationSpecialGate.lean": [
+    "510e3d6bff8f56ddc688b25e6ebcbb42056606b2c609fc11b73889d3a23b3b1b",
+    []
+  ],
+  "MultiplicationSymbolicCharts.lean": [
+    "3487c66990b1cbd7f1e4729de36d1e5ff8885f2216d4831984af3743e7398ab6",
+    []
+  ],
+  "MultiplicationThirty.lean": [
+    "21c47749483a7db5ed4f4729810d2e76c8fc0f3ba5f0d513190e824bbcfb7aaa",
+    []
+  ],
+  "MultiplicationThirtyBounds.lean": [
+    "01acda1f810b3fea6a7c51b76da95597a052a50f7b501cea3c3571ee61d81d74",
+    []
+  ],
+  "MultiplicationThirtyBounds0.lean": [
+    "52a0457cb50a7c618cfc237a2408c4a80df223f5126c3c1bba7936b8b5ee1808",
+    []
+  ],
+  "MultiplicationThirtyBounds1.lean": [
+    "b52b7497c69dacf6166bcf4cbcda5a07e6d8bcc04eae34ef6b262d438904b7e9",
+    []
+  ],
+  "MultiplicationThirtyBounds2.lean": [
+    "50326ebf0581b6f2df145e3542652d5d5a28c26743d82cf1399d0e3d79d16269",
+    []
+  ],
+  "MultiplicationThirtyBounds3.lean": [
+    "e3d5403ba8c0ab008834d4d0c6be166cde3743cb4fdd10a6b79408ad116bff67",
+    []
+  ],
+  "MultiplicationThirtyCertified.lean": [
+    "5fb211f15af03d2a460c45272cfad73986c9e54cd3a427ae2db4c182f136fb75",
+    []
+  ],
+  "MultiplicationThirtyChecked.lean": [
+    "1d75ff35fa38fec83197d1c27fffe71b54635996ee55880b42d28e595efd033e",
+    []
+  ],
+  "MultiplicationThirtyData.lean": [
+    "3b5b74b484eb36cfd09c0f3e2e3322bc3c5fff39b132679fc656fbedc9f9ce1a",
+    []
+  ],
+  "MultiplicationThirtyModel.lean": [
+    "a95fcd6714fac4ff7f06e6d2ccb3880d6be9df8057707ede50fff66c77bba4d5",
+    []
+  ],
+  "MultiplicationThirtyRel.lean": [
+    "cd27f5503fe811493bd3dc58619c23da74bad9bf42f14472e5505e11c498cb18",
+    []
+  ],
+  "MultiplicationThirtyRoot.lean": [
+    "25c6e1df1df4fed18bdd8d3178e5b11c3663c68febe4e4d902417605cfe3333d",
+    []
+  ],
+  "MultiplicationThirtyRows/R00.lean": [
+    "6ed5b0da363e08f1f8882b8fef9f48e24eaba5110c358740512487d7fd8a5d64",
+    []
+  ],
+  "MultiplicationThirtyRows/R01.lean": [
+    "a0fb00bc101a36a64cbf9ef494a062e01e65dca95da144729e948123aef9b4ef",
+    []
+  ],
+  "MultiplicationThirtyRows/R02.lean": [
+    "a7a6f266db3786098dfe8ae405fde4b8ad46361934ea58ac3e04e2175146b042",
+    []
+  ],
+  "MultiplicationThirtyRows/R03.lean": [
+    "ab9201bcba7773eef172ef1a1a3feccc466850f17bfb7abc42c6b62fc09d057a",
+    []
+  ],
+  "MultiplicationThirtyRows/R04.lean": [
+    "ada95748e7c31d17c34f421a5c74eadd057afd502057c1cbe2ef179015cba936",
+    []
+  ],
+  "MultiplicationThirtyRows/R05.lean": [
+    "b23997175533d570bd363173f2306f10482eef40a89e87d04278db200c81c927",
+    []
+  ],
+  "MultiplicationThirtyRows/R06.lean": [
+    "f2e69be28a88c02c83540b2a4535377db942b22c5d9167850c81a58938544c39",
+    []
+  ],
+  "MultiplicationThirtyRows/R07.lean": [
+    "18b6d9e3cf6cd3739b3acae2d12a53f82ecd20558309386c2ca42d79df3d6c96",
+    []
+  ],
+  "MultiplicationThirtyRows/R08.lean": [
+    "c56584ca29ffd0043820ac500dd5d92d837dcac3acda23eb399d8ea834f1c502",
+    []
+  ],
+  "MultiplicationThirtyRows/R09.lean": [
+    "f07ac58b85202b90fb31f45837ceeee4cb58da97261c8e7badc822604fe73127",
+    []
+  ],
+  "MultiplicationThirtyRows/R10.lean": [
+    "34064e3c4a86b811d0398c5aef60063b07a321832923a1a7d89c3537b1cfe052",
+    []
+  ],
+  "MultiplicationThirtyRows/R11.lean": [
+    "895e9c13b1a443094d3fa09ed279a9d85cdcf24e9e4f86ce3e5107bf3de5322c",
+    []
+  ],
+  "MultiplicationThirtyRows/R12.lean": [
+    "ff4e09b090d8bb7d67968a430641b628e89fa07c8b99136edbbfbc0d6737cdbe",
+    []
+  ],
+  "MultiplicationThirtyRows/R13.lean": [
+    "d30bc46295679591bdf464248940b247974239434147a33b3dadff6c79a85e17",
+    []
+  ],
+  "MultiplicationThirtyRows/R14.lean": [
+    "26034986b901e4766126eeda14b6043002db0a40fec2afea195d9a71102cbe58",
+    []
+  ],
+  "MultiplicationThirtyRows/R15.lean": [
+    "78f1116cdfa0b484e7038ca7bd037d36ff65bd05a6561fbd3cd52a326a7b2442",
+    []
+  ],
+  "MultiplicationThirtyRows/R16.lean": [
+    "afcc81cbeb04e21810ddc1d10e93c0d81ce9c973e5d715853fb72452ffaa599f",
+    []
+  ],
+  "MultiplicationThirtyRows/R17.lean": [
+    "fa0b3ec82288f36404493d9dc52f5b2250dc5ffe06a14443f383207d56da0e68",
+    []
+  ],
+  "MultiplicationThirtyRows/R18.lean": [
+    "760cf980786b142adcda923faaa32eb0d19b8e948601e2071cb79ebc4cf236af",
+    []
+  ],
+  "MultiplicationThirtyRows/R19.lean": [
+    "e9b53c8efd33837b5b11e9c4f8ca36f9e135e6d7f72e115b792bb6aacc20df89",
+    []
+  ],
+  "MultiplicationThirtyRows/R20.lean": [
+    "e8b48985e485402dbd5d48210a9dcf0dc9be63cf65a2d4e959f63b8e8ec4c9f1",
+    []
+  ],
+  "MultiplicationThirtyRows/R21.lean": [
+    "11ae68ace7cbeb35a8d001704e81a235c03f7a15eeedbb08bf035a6f4059cff3",
+    []
+  ],
+  "MultiplicationThirtyRows/R22.lean": [
+    "d5331b689e70e546bedf32d19a63e64e79c7de94b9d195537ab6bade5cc66281",
+    []
+  ],
+  "MultiplicationThirtyRows/R23.lean": [
+    "14305d479e0c5b68956633e64c7d463c5630bb0c5fd534ae914f682a2672415a",
+    []
+  ],
+  "MultiplicationThirtyRows/R24.lean": [
+    "765369c9181b637ce2b2b47df00b6de4d20b81e8f1b336523fc4fba569753fd5",
+    []
+  ],
+  "MultiplicationThirtyRows/R25.lean": [
+    "a783149123bd1915c6dc740ec79be865019e22768b41182b649f5b01f3a0b786",
+    []
+  ],
+  "MultiplicationThirtyRows/R26.lean": [
+    "85f0084652cfa2a5be78588d5358b6602395605c047b5d2cdd7bbba7d7767cdd",
+    []
+  ],
+  "MultiplicationThirtyRows/R27.lean": [
+    "ac85d6163a8ef50741781ef2d6e37eea67692b2a8bd442a6934abb7caf266b12",
+    []
+  ],
+  "MultiplicationThirtyRows/R28.lean": [
+    "c8af5a8a7624e9d188b5cc1411b7d32cf5621b6fadb58101a9f127d581a0d0af",
+    []
+  ],
+  "MultiplicationThirtyRows/R29.lean": [
+    "cab573f93e2dd89bee2bc683f949d2d9b917cab75b835fbb937a406c3b803166",
+    []
+  ],
+  "MultiplicationThirtyRows/R30.lean": [
+    "bb3b6f0b2068a5be330e09b0cd82b128403074d3b86fffefdde161783d35d831",
+    []
+  ],
+  "MultiplicationUpper.lean": [
+    "a4c8da88c9e11c47d19fe29ea9d95c2cfab157b46c871be8c3f70ea9d6a11b63",
+    []
+  ],
+  "MultiplicationUpperDegrees.lean": [
+    "523d6f7828c45f69328e9cc791c311ab92a2b7caf42f9a397f2cd99ba06982ea",
+    []
+  ],
+  "MultiplicationWordDepth.lean": [
+    "d45b8b91ee17e049d2560b635c04d6d4e155fc1062d89562ef1c51967186e1f0",
+    []
+  ]
+}

@@ -1,0 +1,24 @@
+r=0 q=1: degree n=    2, products used=  15 <= cost=  17, rank=2 of 2, derivative directions compared=3
+r=0 q=2: degree n=   20, products used=  27 <= cost=  29, rank=20 of 20, derivative directions compared=3
+r=1 q=1: degree n=    8, products used=  46 <= cost=  48, rank=8 of 8, derivative directions compared=3
+r=1 q=2: degree n=   68, products used=  64 <= cost=  66, rank=68 of 68, derivative directions compared=3
+r=2 q=1: degree n=   23, products used=  96 <= cost=  98, rank=23 of 23, derivative directions compared=3
+r=2 q=2: degree n=  176, products used= 120 <= cost= 122, rank=176 of 176, derivative directions compared=0
+r=1 q=3: degree n=  288, products used=  88 <= cost=  90, rank=288 of 288, derivative directions compared=0
+r=3 q=1: degree n=   54, products used= 172 <= cost= 174, rank=54 of 54, derivative directions compared=3
+r=3 q=2: degree n=  372, products used= 202 <= cost= 204, rank=372 of 372, derivative directions compared=0
+r=0 q=3: degree n=   90, products used=  43 <= cost=  45, rank=90 of 90, derivative directions compared=3
+
+Best guaranteed ratio (r^2+r+1) q^4 / m^2 with cost(r,q) <= m, exact integers:
+  m=10^4   r=  5  d(m)/m^2 >= 0.4651
+  m=10^8   r= 16  d(m)/m^2 >= 0.8325
+  m=10^12  r= 28  d(m)/m^2 >= 0.8999
+  m=10^16  r= 41  d(m)/m^2 >= 0.9289
+  m=10^20  r= 53  d(m)/m^2 >= 0.9452
+  m=10^24  r= 66  d(m)/m^2 >= 0.9555
+  m=10^28  r= 79  d(m)/m^2 >= 0.9626
+  m=10^32  r= 92  d(m)/m^2 >= 0.9677
+  m=10^36  r=104  d(m)/m^2 >= 0.9716
+  m=10^40  r=117  d(m)/m^2 >= 0.9747
+
+All exact checks passed.

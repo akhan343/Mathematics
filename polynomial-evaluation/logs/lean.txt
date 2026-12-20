@@ -1,0 +1,18 @@
+✔ [7401/7405] Built MF25.Witness (1.1s)
+ℹ [7403/7405] Built MF25 (731ms)
+info: polynomial-evaluation/lean/MF25.lean:4:0: 'MF25.generic_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:5:0: 'MF25.Frame.overshoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:6:0: 'MF25.Reach.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:7:0: 'MF25.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:8:0: 'MF25.noncoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:9:0: 'MF25.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:10:0: 'MF25.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:11:0: 'MF25.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:12:0: 'MF25.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:13:0: 'MF25.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:14:0: 'MF25.explicit_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:15:0: 'MF25.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:16:0: 'MF25.History.count' depends on axioms: [propext, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:17:0: 'MF25.History.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: polynomial-evaluation/lean/MF25.lean:18:0: 'MF25.History.in_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7405 jobs).

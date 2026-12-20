@@ -1,6 +1,6 @@
 name = "Mathematics"
 version = "0.1.0"
-defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27", "PF01", "RE03", "SP03"]
+defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27", "PF01", "RE03", "SP03", "MF25"]
 
 [[require]]
 name = "TauCeti"
@@ -34,3 +34,7 @@ srcDir = "hodlr-query/lean"
 [[lean_lib]]
 name = "SP03"
 srcDir = "symplectic-ed/lean"
+
+[[lean_lib]]
+name = "MF25"
+srcDir = "polynomial-evaluation/lean"
