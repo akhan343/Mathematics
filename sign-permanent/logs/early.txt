@@ -1,0 +1,29 @@
+1 0 explicit
+2 1 explicit
+3 1 explicit
+4 1 explicit
+5 2 ac11-bound 501 candidate at trial 1
+6 3 ac11-paired 601 candidate at trial 1
+7 3 ac11-bound 701 candidate at trial 2
+8 3 ac11-all 801 candidate at trial 1 calls 1
+9 3 ac11-all 901 candidate at trial 1 calls 1
+10 3 ac11-all 1001 candidate at trial 1 calls 1
+11 5 ac11-bound 1101 candidate at trial 1
+12 5 ac11-all 1201 candidate at trial 1 calls 1
+13 6 ac11-bound 1301 candidate at trial 1
+14 7 ac11-paired 1401 candidate at trial 1
+15 7 ac11-bound 1501 candidate at trial 1
+16 7 ac11-all 1601 candidate at trial 1 calls 1
+17 7 ac11-all 1701 candidate at trial 1 calls 1
+18 7 ac11-all 1801 candidate at trial 1 calls 1
+19 7 ac11-all 1901 candidate at trial 1 calls 1
+20 7 ac11-all 2001 candidate at trial 1 calls 1
+21 7 ac11-all 2101 candidate at trial 1 calls 1
+22 7 ac11-all 2201 candidate at trial 1 calls 1
+23 11 ac11-bound 2301 candidate at trial 5
+24 11 ac11-all 2401 candidate at trial 1 calls 1
+25 11 ac11-all 2501 candidate at trial 8 calls 8
+26 11 ac11-all 2601 candidate at trial 3 calls 2
+27 13 ac11-bound 2701 candidate at trial 9
+28 13 ac11-all 2801 candidate at trial 40 calls 40
+29 14 ac11-bound 2901 candidate at trial 19

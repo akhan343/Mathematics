@@ -1,0 +1,4 @@
+order 37 paired rows 24 states 272097792 seed 3734
+minors ready
+trial 1 calls 1 gcd 2 bound 813204300462340
+candidate at trial 218 calls 218

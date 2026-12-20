@@ -1,0 +1,2 @@
+order 31 paired rows 30 states 14348907 seed 3115
+candidate at trial 6

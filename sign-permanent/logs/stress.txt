@@ -1,0 +1,13 @@
+PASS gcd 1 1 samples 1
+PASS gcd 2 2 samples 1
+PASS gcd 3 2 samples 2
+PASS gcd 4 4 samples 2
+PASS gcd 5 8 samples 39
+PASS gcd 6 16 samples 205
+PASS gcd 7 16 samples 4002
+PASS gcd 8 32 samples 4002
+PASS gcd 9 64 samples 4002
+PASS gcd 10 128 samples 4002
+PASS free square blocks, completions examined 6390
+PASS nontrivial simultaneous row and column symmetries 72
+PASS counterexamples to stronger matching and border claims 2 8

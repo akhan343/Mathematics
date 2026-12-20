@@ -1,0 +1,55 @@
+lift15.txt pairs 0 ceiling 7 columns 0
+lift16.txt pairs 1 ceiling 7 columns 0
+lift3.txt pairs 1 ceiling 1 columns 1
+lift31.txt pairs 0 ceiling 15 columns 0
+lift32.txt pairs 1 ceiling 15 columns 0
+lift4.txt pairs 1 ceiling 1 columns 1
+lift7.txt pairs 0 ceiling 3 columns 1
+lift8.txt pairs 1 ceiling 3 columns 1
+max1.txt pairs 0 ceiling 0 columns 0
+max10.txt pairs 3 ceiling 3 columns 1
+max11.txt pairs 5 ceiling 5 columns 1
+max12.txt pairs 5 ceiling 5 columns 0
+max13.txt pairs 6 ceiling 6 columns 2
+max14.txt pairs 7 ceiling 7 columns 1
+max15.txt pairs 7 ceiling 7 columns 0
+max16.txt pairs 7 ceiling 7 columns 1
+max17.txt pairs 7 ceiling 7 columns 0
+max18.txt pairs 7 ceiling 7 columns 1
+max19.txt pairs 7 ceiling 7 columns 0
+max2.txt pairs 1 ceiling 1 columns 1
+max20.txt pairs 7 ceiling 7 columns 0
+max21.txt pairs 7 ceiling 7 columns 0
+max22.txt pairs 7 ceiling 7 columns 0
+max23.txt pairs 11 ceiling 11 columns 0
+max24.txt pairs 11 ceiling 11 columns 0
+max25.txt pairs 11 ceiling 11 columns 0
+max26.txt pairs 11 ceiling 11 columns 0
+max27.txt pairs 13 ceiling 13 columns 0
+max28.txt pairs 13 ceiling 13 columns 0
+max29.txt pairs 14 ceiling 14 columns 0
+max3.txt pairs 1 ceiling 1 columns 1
+max30.txt pairs 15 ceiling 15 columns 0
+max31.txt pairs 15 ceiling 15 columns 0
+max32.txt pairs 15 ceiling 15 columns 0
+max33.txt pairs 15 ceiling 15 columns 0
+max34.txt pairs 15 ceiling 15 columns 0
+max35.txt pairs 15 ceiling 15 columns 0
+max36.txt pairs 15 ceiling 15 columns 0
+max37.txt pairs 15 ceiling 15 columns 0
+max38.txt pairs 15 ceiling 15 columns 0
+max39.txt pairs 15 ceiling 15 columns 0
+max4.txt pairs 1 ceiling 1 columns 1
+max40.txt pairs 15 ceiling 15 columns 0
+max5.txt pairs 2 ceiling 2 columns 1
+max6.txt pairs 3 ceiling 3 columns 2
+max7.txt pairs 3 ceiling 3 columns 1
+max8.txt pairs 3 ceiling 3 columns 1
+max9.txt pairs 3 ceiling 3 columns 1
+new36.txt pairs 13 ceiling 15 columns 0
+new37.txt pairs 12 ceiling 15 columns 0
+new38.txt pairs 12 ceiling 15 columns 0
+All supplied witnesses pass the independent GF(2) filter
+PASS direct permutations, inclusion-exclusion, parity, matching, lifts, pair replacement, sparse boards, path and corruption tests
+Orders 108 sparse trials 2991
+Exact sparse hits [1, 2, 3, 4, 5, 6, 7]

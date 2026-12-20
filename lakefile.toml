@@ -1,11 +1,15 @@
 name = "Mathematics"
 version = "0.1.0"
-defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27", "PF01", "RE03", "SP03", "MF25"]
+defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27", "PF01", "RE03", "SP03", "AC11", "MF25"]
 
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti.git"
 rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "AC11"
+srcDir = "sign-permanent/lean"
 
 [[lean_lib]]
 name = "TridiscBohr"

@@ -1,0 +1,36 @@
+PASS signed permutation tests, repeated-row tests, malformed input
+PASS n= 1 permanent=1 types=1,1 row_distance=0 cofactor_gcd=1
+PASS n= 2 permanent=2 types=1,1 row_distance=0 cofactor_gcd=1
+PASS n= 3 permanent=2 types=2,2 row_distance=0 cofactor_gcd=1
+PASS n= 4 permanent=4 types=3,3 row_distance=0 cofactor_gcd=1
+PASS n= 5 permanent=8 types=3,3 row_distance=0 cofactor_gcd=2
+PASS n= 6 permanent=16 types=6,6 row_distance=1 cofactor_gcd=1
+PASS n= 7 permanent=16 types=7,6 row_distance=1 cofactor_gcd=1
+PASS n= 8 permanent=32 types=8,8 row_distance=1 cofactor_gcd=1
+PASS n= 9 permanent=64 types=9,9 row_distance=2 cofactor_gcd=1
+PASS n=10 permanent=128 types=10,9 row_distance=1 cofactor_gcd=1
+PASS n=11 permanent=256 types=11,11 row_distance=2 cofactor_gcd=1
+PASS n=12 permanent=512 types=12,12 row_distance=2 cofactor_gcd=1
+PASS n=13 permanent=1024 types=13,13 row_distance=2 cofactor_gcd=1
+PASS n=14 permanent=2048 types=14,14 row_distance=2 cofactor_gcd=1
+PASS n=15 permanent=2048 types=15,15 row_distance=2 cofactor_gcd=1
+PASS n=16 permanent=4096 types=16,16 row_distance=3 cofactor_gcd=1
+PASS n=17 permanent=8192 types=17,17 row_distance=4 cofactor_gcd=1
+PASS n=18 permanent=16384 types=18,18 row_distance=2 cofactor_gcd=1
+PASS n=19 permanent=32768 types=19,19 row_distance=2 cofactor_gcd=1
+PASS n=20 permanent=65536 types=20,20 row_distance=3 cofactor_gcd=1
+PASS n=21 permanent=131072 types=21,21 row_distance=3 cofactor_gcd=1
+PASS n=22 permanent=262144 types=22,22 row_distance=3 cofactor_gcd=1
+PASS n=23 permanent=524288 types=23,23 row_distance=5 cofactor_gcd=1
+PASS n=24 permanent=1048576 types=24,24 row_distance=4 cofactor_gcd=1
+PASS n=25 permanent=2097152 types=25,25 row_distance=5 cofactor_gcd=1
+PASS n=26 permanent=4194304 types=26,26 row_distance=6 cofactor_gcd=1
+PASS n=27 permanent=8388608 types=27,27 row_distance=7 cofactor_gcd=1
+PASS n=28 permanent=16777216 types=28,28 row_distance=7 cofactor_gcd=1
+PASS n=29 permanent=33554432 types=29,29 row_distance=4 cofactor_gcd=1
+PASS n=30 permanent=67108864 types=30,30 row_distance=5 cofactor_gcd=1
+PASS n=31 permanent=67108864 types=31,31 row_distance=7 cofactor_gcd=1
+PASS n=32 permanent=134217728 types=32,32 row_distance=7 cofactor_gcd=1
+PASS n=33 permanent=268435456 types=33,33 row_distance=7 cofactor_gcd=1
+PASS n=34 permanent=536870912 types=34,34 row_distance=8 cofactor_gcd=1
+PASS n=35 permanent=1073741824 types=35,35 row_distance=8 cofactor_gcd=1

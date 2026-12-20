@@ -1,0 +1,78 @@
+def AC11.Krauter : Prop :=
+∀ (n : ℕ), 1 ≤ n → IsLeast (positiveValues n) (q n)
+def AC11.positiveValues : ℕ → Set ℤ :=
+fun n => {z | 0 < z ∧ ∃ A, Sign A ∧ per A = z}
+def AC11.per : {n : ℕ} → Mat n → ℤ :=
+fun {n} A => ∑ σ, ∏ i, A i (σ i)
+def AC11.expQ : ℕ → ℕ :=
+fun n => n - level n
+def AC11.q : ℕ → ℤ :=
+fun n => 2 ^ expQ n
+def AC11.level : ℕ → ℕ :=
+fun n => Nat.log 2 (n + 1)
+def AC11.Sign : {n : ℕ} → Mat n → Prop :=
+fun {n} A => ∀ (i j : Fin n), A i j = 1 ∨ A i j = -1
+AC11.rook_formula {n : ℕ} (B : Mat n) :
+  per (board B) = ∑ k ∈ Finset.range (n + 1), (-2) ^ k * ↑(n - k).factorial * rooks B k
+AC11.minimum_iff (n : ℕ) : IsLeast (positiveValues n) (q n) ↔ ∃ A, Sign A ∧ per A = q n
+AC11.lower_bound {n : ℕ} {A : Mat n} (h : Sign A) (hp : 0 < per A) : q n ≤ per A
+AC11.normalized_parity {n : ℕ} {A : Mat n} (h : Sign A) : 2 ∣ per A / q n - lead (negatives A)
+AC11.odd_matching {n d : ℕ} {A : Mat n} (ha : Sign A) (hd : d = deficit n) : countSharp A d % 2 = 1
+AC11.matching_completion {n : ℕ} {A : Mat n} (ha : Sign A) (ρ κ : Equiv.Perm (Fin n)) :
+  ∃ x, Sign (matched A ρ κ x) ∧ Sharp (matched A ρ κ x)
+AC11.pairing_criterion {n : ℕ} {τ : Equiv.Perm (Fin n)} (ht : Function.Involutive ⇑τ) :
+  (∃ A, Sign A ∧ Sharp A ∧ paired A τ) ↔ need n ≤ (fixed τ).card
+AC11.paired_completion {n : ℕ} {τ : Equiv.Perm (Fin n)} (ht : Function.Involutive ⇑τ) {A : Mat n} (ha : Sign A)
+  (hp : paired A τ) (h : need n ≤ (fixed τ).card) :
+  ∃ M, Sign M ∧ Sharp M ∧ paired M τ ∧ ∀ (i : Fin n), τ i ≠ i → ∀ (j : Fin n), M i j = A i j
+AC11.table_limit {n : ℕ} {A : Mat n} (hl : 31 ≤ n) (hr : n ≤ 40) (ha : Sign A) (hs : |per A| = q n)
+  {τ : Equiv.Perm (Fin n)} (ht : Function.Involutive ⇑τ) {s : Fin n → ℤ} (hu : ∀ (i : Fin n), s i = 1 ∨ s i = -1)
+  (hp : paired (orient A s) τ) {p : ℕ} (hc : 2 * p + (fixed τ).card = n) : p ≤ 15
+AC11.lift_regular {n : ℕ} {A : Mat n} (ha : Sign A) (he : per A = q n) (ρ κ : Equiv.Perm (Fin n))
+  (hs : ∀ (i j : Fin n), A (ρ i) (κ j) = A i j) (ht : Function.Involutive ⇑ρ) (r : Fin n) (hr : ρ r = r)
+  (hf : ∀ (i : Fin n), ρ i = i → i = r) (hd : deficit (n + 1) ≠ 0) : IsLeast (positiveValues (n + 1)) (q (n + 1))
+AC11.lift_boundary {n : ℕ} {A : Mat n} (ha : Sign A) (he : per A = q n) (ρ κ : Equiv.Perm (Fin n))
+  (hs : ∀ (i j : Fin n), A (ρ i) (κ j) = A i j) (ht : Function.Involutive ⇑ρ) (hf : ∀ (i : Fin n), ρ i ≠ i)
+  (hd : deficit (n + 1) = 0) : IsLeast (positiveValues (n + 1)) (q (n + 1))
+AC11.Path.even_upper {n : ℕ} (hn : 6 ≤ n) (he : Even n) : 2 ^ n ∈ positiveValues n
+AC11.Seed.attach_sign {m t : ℕ} (ht : 0 < t) {A : Mat (m + 1)} (ha : Sign A) {u : Fin m → ℤ}
+  (hu : ∀ (j : Fin m), u j = 1 ∨ u j = -1) : Sign (Seed.attach t A u)
+AC11.Seed.attach_per {m : ℕ} (A : Mat (m + 1)) (t : ℕ) (u : Fin m → ℤ) (τ : Equiv.Perm (Fin m))
+  (hp : ∀ (i : Fin (m + 1)) (j : Fin m), A i (τ j).succ = A i j.succ) (hu : ∀ (j : Fin m), u (τ j) = -u j) :
+  per (Seed.attach t A u) = 2 ^ Path.size t * per A
+AC11.Seed.transfer {m : ℕ} (A : Mat (m + 1)) (t : ℕ) (ht : 0 < t) (ha : Sign A) (τ : Equiv.Perm (Fin m))
+  (hp : ∀ (i : Fin (m + 1)) (j : Fin m), A i (τ j).succ = A i j.succ) (hi : Function.Involutive ⇑τ)
+  (hf : ∀ (j : Fin m), τ j ≠ j) (hz : 0 < per A) : 2 ^ Path.size t * per A ∈ positiveValues (Path.size t + m)
+AC11.Seed.upper7 {n : ℕ} (hn : 12 ≤ n) (he : Even n) : 2 ^ (n - 2) ∈ positiveValues n
+AC11.Seed.upper15 {n : ℕ} (hn : 20 ≤ n) (he : Even n) : 2 ^ (n - 3) ∈ positiveValues n
+AC11.Seed.minimum15 : IsLeast (positiveValues 15) (q 15)
+AC11.Grouped.certify (k : ℕ) (A : Mat (2 * k + 1)) (z : ℤ) (ho : Grouped.ok k (Grouped.drop A) = true)
+  (hz :
+    ((Grouped.run k (Grouped.drop A) fun i => A i 0) - Grouped.run k (Grouped.drop A) fun i => -A i 0) =
+      2 ^ (2 * k + 1) * z) :
+  per A = z
+AC11.Grouped.correct {r : ℕ} (k s : ℕ) (A : Grouped.Rect r (2 * k + s)) (v : Fin r → ℤ)
+  (h : Grouped.tailOK k s A = true) : Grouped.probe A v = Grouped.evaluate k s A v
+AC11.Small.through15 {n : ℕ} (hl : 1 ≤ n) (hu : n ≤ 15) : IsLeast (positiveValues n) (q n)
+AC11.Seed.upper31 (value31 : per Seed.b31 = 2 ^ 26) {n : ℕ} (hn : 36 ≤ n) (he : Even n) : 2 ^ (n - 4) ∈ positiveValues n
+'AC11.divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.boundary_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.odd_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.matching_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.pairing_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.paired_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.table_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.lift_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.lift_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Path.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Path.path_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Path.even_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Small.n9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Small.through15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Seed.attach_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Seed.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Seed.upper7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Seed.upper15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Seed.minimum15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AC11.Seed.upper31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 587 declarations in 20 AC11 modules.

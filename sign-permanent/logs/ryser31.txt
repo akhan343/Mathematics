@@ -1,0 +1,1 @@
+PASS certificates/max31.txt n=31 pairs=15 states=28697814 limbs=0,0,67108864

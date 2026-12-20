@@ -1,0 +1,726 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{xcolor,tikz,enumitem}
+\definecolor{ink}{RGB}{15,63,92}
+\definecolor{tealblue}{RGB}{0,113,111}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=tealblue,
+ pdftitle={Paired rows and small positive permanents of sign matrices}]{hyperref}
+\setlist{itemsep=3pt,topsep=4pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\DeclareMathOperator{\per}{per}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pmone}{\{-1,1\}}
+\newcommand{\pop}{s_2}
+\newcommand{\norm}[1]{N(#1)}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hex}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\gh}{https://github.com/ajt60gaibb/OpenProblemsInNLA}
+\newcommand{\lean}[1]{\texttt{#1}}
+\title[Paired rows and small positive permanents]{Paired rows and small positive permanents\\of sign matrices}
+\date{20 December 2026}
+\subjclass[2020]{15A15, 05A05, 11A07, 68V15}
+\keywords{Permanent, sign matrix, rook polynomial, divisibility, Lean 4}
+\begin{document}
+\begin{abstract}
+Let $q_n=2^{n-\lfloor\log_2(n+1)\rfloor}$. We determine how many
+disjoint pairs of equal rows a sign matrix can have if its permanent
+divided by $q_n$ is odd. Every admissible pairing allows arbitrary
+prescribed values on the paired rows. Even at maximum pairing, the
+greatest common divisor of the positive values with odd quotient is
+$q_n$. A different construction takes a matrix of odd order $a$ with
+all but one column paired and multiplies its permanent by $2^{2t+4}$
+at order $a+2t+3$, for every $t\ge1$. An exact order-31 seed thus
+gives $p_n\le 2^{n-4}$ for every even $n\ge36$. We exhibit matrices
+with permanent $q_n$ and maximum pairing at all orders through 40.
+Lean verifies the pairing criterion and the transfer identity. Lean also
+proves $p_n\le 2^{n-3}$ for even $n\ge20$ and $p_n=q_n$ up to 15.
+The order-31 evaluation uses separate exact arithmetic. Attainment at
+every order remains open.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+For a positive integer $n$, put $\Omega_n=\pmone^{n\times n}$ and
+\[
+ \per A=\sum_{\sigma\in S_n}\prod_{i=1}^n A_{i,\sigma(i)},\qquad
+ p_n=\min\{\per A:A\in\Omega_n,\ \per A>0\}.
+\]
+The all-ones matrix $J_n$ has permanent $n!$. Negating any row
+changes the sign of the permanent. Write
+\[
+ k=k(n)=\lfloor\log_2(n+1)\rfloor,\qquad q_n=2^{n-k},\qquad
+ N(A)=\per A/q_n .
+\]
+The theorem of Kr\"auter and Seifter \cite{KS} says $N(A)\in\Z$.
+Problem AC-11 \cite{ac11} asks whether $p_n=q_n$ for all $n$,
+without a rank constraint. We call a matrix \emph{sharp in valuation}
+if $N(A)$ is odd. For example, $N(J_3)=3$. Thus this necessary
+condition leaves an absolute-value problem.
+
+Let $\pop(m)$ be the number of ones in the binary expansion of $m$. Define
+\begin{equation}\label{eq:parameters}
+ I_n=\{j:0\le j\le n,\ \pop(n-j)=k\},\qquad
+ r=\min I_n,\quad H=n-r,\quad P=\lfloor H/2\rfloor .
+\end{equation}
+A pair consists of two distinct equal rows, and all pairs being
+counted must be disjoint. Our main results are as follows.
+\begin{itemize}
+\item A prescribed set of $p$ row pairs occurs in a matrix sharp in
+valuation if and only if $p\le P$. The upper bound holds even for
+pairs equal up to sign. At $p=P$ the positive permanents sharp in
+valuation have gcd $q_n$ (Section~\ref{sec:pairs}).
+\item For each $1\le n\le40$ we give an exact witness to $p_n=q_n$
+with $P$ pairs. Two border identities explain how suitable symmetries
+permit the two distinct changes in $q_n$ (Sections~\ref{sec:border}
+and~\ref{sec:comp}).
+\item For all even $n\ge6$ we give a sign matrix with permanent $2^n$.
+By incorporating a fixed seed we obtain
+\begin{equation}\label{eq:upper}
+ 1\le p_n/q_n\le 2^{k(n)-4}\qquad(n\ge36,\ n\text{ even}).
+\end{equation}
+The right side is at most $(n+1)/16$. The construction is explicit
+and takes quadratic time to write down (Section~\ref{sec:path}).
+\end{itemize}
+Section~\ref{sec:audit} distinguishes the formal theorems from the
+written proofs and executable computations.
+
+\subsection*{Prior work}
+The conjecture appears in Kr\"auter's 1985 report \cite{K} according
+to the accounts in \cite{W,Lavi}. It is Conjecture 36 in Minc's
+survey \cite{Minc}. Wanless \cite[\S3]{W} gives Toeplitz examples
+through order 20. Budrevich, Guterman and Taranin \cite{BGT,GTB}
+study divisibility and optimality of the exponent. The title of
+\cite{BG} concerns a separate, resolved upper bound at specified rank.
+Ingram and Razborov \cite{IR} study the range and ask the minimum
+question explicitly in their preprint. Exponential anticoncentration
+\cite{HKS} implies exponentially many distinct values. It gives no
+lower bound on the probability of any one target.
+
+Colbrook's September 2026 paper and complete certificates through
+order 35 \cite{Col} provided the computational starting point. We
+independently reevaluated those matrices. Lavi's online account
+\cite{Lavi} also reports orders 36--48. We did not locate a linked
+matrix archive for that claim and do not use it as evidence.
+Our witnesses through 40 address the additional pairing constraint.
+We make no record or priority claim. The construction in
+Section~\ref{sec:path} adapts the link and cancellation method of
+Mira's AI-assisted zero-free encoding \cite{Mira}. We give the full
+argument for our sign matrices.
+
+\section{The two ends of the parity calculation}\label{sec:parity}
+The empty permanent is one. For a zero-one board $B$, let $r_j(B)$
+count placements of $j$ rooks on its ones with distinct rows and
+distinct columns. In particular $r_0=1$.
+
+\begin{lemma}\label{lem:rook}
+For $A=J_n-2B$ one has
+\begin{align}
+ \per A&=\sum_{j=0}^n(-2)^j(n-j)!\,r_j(B),\label{eq:rook}\\
+ q_n&\mid\per A,\qquad
+ N(A)\equiv\sum_{j\in I_n}r_j(B)\pmod2.\label{eq:lead}
+\end{align}
+\end{lemma}
+\begin{proof}
+In a product indexed by a permutation, choose the subset of rows
+where the second summand $-2B_{i,\sigma(i)}$ is taken. Its selected
+entries must form a rook placement. Each such partial injection
+extends by any bijection between the complements, giving $(n-j)!$
+terms. This proves \eqref{eq:rook} and also its weighted version,
+where a placement contributes the product of its board entries.
+
+Counting the multiples of each power of two in $m!$ gives
+$\nu_2(m!)=\sum_{b\ge1}\lfloor m/2^b\rfloor=m-\pop(m)$ by summing
+the binary digits. Consequently the valuation of the coefficient at
+$j$ is $n-\pop(n-j)$. The smallest integer with $b$ ones is $2^b-1$,
+so $\pop(n-j)\le k$ and equality is achieved at $n-j=2^k-1$.
+Dividing by $q_n$ and reducing modulo two proves both assertions.
+\end{proof}
+
+In particular $p_n\ge q_n$. The largest index of $I_n$ is
+$d=n+1-2^k$, whereas its smallest index can be computed by taking
+the largest of the integers
+\begin{equation}\label{eq:H}
+  2^{k+1}-1-2^h,\qquad h=0,\ldots,k,
+\end{equation}
+that does not exceed $n$, and subtracting that integer $H$ from $n$.
+Indeed there are exactly $k$ ones in $k+1$ places. For instance
+$r=0,d=2$ at $n=5$. At $n=2^k-1$ we have $I_n=\{0\}$, so every
+sign matrix has odd quotient. The logarithm changes precisely when
+passing from $2^k-2$ to $2^k-1$. Hence
+\begin{equation}\label{eq:step}
+ q_{n+1}/q_n=\begin{cases}1&n+2\text{ is a power of two},\\
+                            2&\text{otherwise}.\end{cases}
+\end{equation}
+
+\begin{thm}[Free matching]\label{thm:matching}
+Fix all entries outside any $d$ positions in distinct rows and
+columns. An odd number of assignments to the free positions give an
+odd quotient.
+\end{thm}
+\begin{proof}
+For $d=0$ the unique assignment works. Otherwise permute the first
+position into the northwest corner. With $A_+$ and $A_-$ denoting
+the two corner signs and $C$ the corresponding minor, expansion
+gives $\per A_+-\per A_-=2\per C$. Here $q_n=2q_{n-1}$.
+The sum modulo two of the two oddness indicators is therefore
+$N(C)\bmod 2$. Sum over the other positions and induct, since the
+new deficit is $d-1$. Equivalently, one may first complete $C$ to
+odd quotient and then take the unique successful corner sign.
+\end{proof}
+
+\subsection*{A polynomial-time test and a density bound}
+Over $\F$ the coefficient of $z^j$ in
+$\det(I+z B^{\mathsf T}B)$ equals $r_j(B)\bmod 2$. Expand in
+principal minors and apply Cauchy--Binet. Each minor of $B$ occurs
+squared, squaring is the identity on $\F$, and determinants equal
+permanents there. This yields a test using polynomial arithmetic
+modulo $z^{n+1}$. Every successive pivot has constant term one since
+the input is the identity at zero. Naive series arithmetic takes
+$O(n^5)$ bit operations per test, including series inversion by
+coefficient recurrence. The greedy construction in
+Theorem~\ref{thm:matching} needs at most $n$ such tests.
+
+\begin{prop}\label{prop:density}
+Fix all signs outside a $d\times d$ submatrix. The fraction of its
+completions sharp in valuation is at least
+$\alpha_d=\prod_{i=1}^d(1-2^{-i})>1/4$.
+Consequently some sign matrix has positive odd quotient and permanent
+at most $\sqrt{n!/\alpha_d}$.
+\end{prop}
+\begin{proof}
+Let $X$ denote the free binary submatrix. Expanding each placement
+by its rooks in $X$ expresses \eqref{eq:lead} as a linear combination
+of minors of $X$ over $\F$. For fixed internal row and column sets,
+the external choices are independent of the internal bijection.
+The coefficient of $\det X$ is one since $d=\max I_n$.
+The claimed weight bound is the square case of the affine
+Grassmann code bound \cite[Theorem 16]{BGH}. Here is a direct proof.
+
+The empty determinant gives the base case. Fix the first row $v$.
+The coefficients on the $(d-1)$-minors of the remaining rows,
+indexed by the omitted column, form $v+c$ for some fixed $c$.
+For all but one choice of $v$, choose a nonzero coefficient and
+fix the omitted column arbitrarily. All other minors then have
+smaller degree in the remaining square. Induct to obtain the
+factor $(1-2^{-d})\alpha_{d-1}$. The estimate on $\alpha_d$ follows
+by bounding the product from $i=2$ below by $1-\sum_{i=2}^d2^{-i}$.
+For independent uniform signs, $\mathbb E(\per A)^2=n!$ since
+distinct permutations have a sign occurring just once in their
+cross term. Condition on odd quotient and change a row sign if
+needed.
+\end{proof}
+
+\section{An exact threshold for repeated rows}\label{sec:pairs}
+An involution $\tau$ of the row set specifies its pairs by its
+two-cycles. Write $f$ for the number of fixed points. Call $A$
+paired under $\tau$ if $A_{\tau i,j}=A_{ij}$ for all $i,j$.
+
+\begin{lemma}[Replacement]\label{lem:replacement}
+Suppose $A,B\in\Omega_n$ are paired under the same involution and
+agree on the fixed rows. Then
+$\per A\equiv\per B\pmod{2q_n}$.
+\end{lemma}
+\begin{proof}
+Change one column at a time. In the changed column, take the old
+value on one row of each pair and the new value on its mate, obtaining
+$C$. Its row permutation by $\tau$ reverses the two choices.
+Column linearity and row invariance give
+$\per A+\per B=2\per C$. Thus $\per A-\per B=2(\per A-\per C)$,
+which is divisible by $2q_n$ by Lemma~\ref{lem:rook}.
+\end{proof}
+
+\begin{thm}[Pairing criterion]\label{thm:pairs}
+For a given $\tau$, a paired matrix sharp in valuation exists
+if and only if $f\ge r$. When this holds the entries on every
+two-cycle may be specified arbitrarily subject to equality on that
+pair. In particular no sign matrix with $|\per A|=q_n$ can have
+more than $P$ disjoint pairs of rows equal up to signs, and the same
+bound holds for columns.
+\end{thm}
+\begin{proof}
+Replace the paired rows by ones. The negative board is now
+supported on at most $f$ rows. If $f<r$, every rook number in
+\eqref{eq:lead} vanishes. Conversely choose $r$ fixed rows, put
+one negative entry in each in distinct columns and take every
+other entry positive. There is exactly one placement of size $r$
+and none larger. Apply Lemma~\ref{lem:replacement} to restore any
+prescribed paired rows. Finally row sign changes preserve absolute
+value, as does transposition, and $2p+f=n$ for $p$ pairs.
+\end{proof}
+
+For example, $H=31$ throughout $31\le n\le46$. At most 15
+pairs can occur in a witness anywhere in this interval. At $n=47$
+the ceiling rises to 23. At $2^k-2$ and $2^k-1$ the bound allows
+every row except a possible singleton to be paired. An independent
+restriction on exact equality is that three proportional rows are
+impossible, since after orientation the corresponding $S_3$ action
+on permutations makes the permanent divisible by three.
+
+\begin{thm}[Common divisor within the paired family]\label{thm:gcd}
+Fix any $P$ disjoint row pairs. Among sign matrices respecting them,
+the positive permanents with odd quotient have greatest common
+divisor $q_n$.
+\end{thm}
+\begin{proof}
+Put $s=n-2P\in\{r,r+1\}$. On the $s$ unpaired rows use the matrix
+$C$ of ones with $r$ negative entries in distinct rows and columns,
+as in Theorem~\ref{thm:pairs}. Every choice of the $P\times n$
+sign array $Y$ specifying the paired rows gives odd quotient.
+All these absolute values occur as positive values in the family,
+by negating a column if necessary. The power of two in their gcd
+is exactly $q_n$.
+
+Suppose an odd prime $\ell$ divided them all. Fix any $s$ columns
+$S$, and partition the complementary columns into designated pairs
+$\{a_i,b_i\}$ for $1\le i\le P$. Multiply each permanent by
+$\prod_iY_{i,a_i}Y_{i,b_i}$ and sum over $Y$. A summand with any
+unmatched variable cancels. Each surviving permutation sends both
+rows of pair $i$ to its designated columns in either order. Thus
+\[
+  \ell\mid 2^{Pn+P}\per C[:,S] .
+\]
+This holds for every $S$. There are $H=n-r$ all-positive columns
+of $C$, at least $s$ of them. Indeed $n\le 2(2^k-1)\le2H$,
+and equality $n=2H$ is impossible since at $n=2^{k+1}-2$ one has
+$H=n>0$. Hence $H\ge r+1$.
+
+Choose one distinct positive column as an alternative for each
+negative-bearing column, and, if $s=r+1$, keep one further positive
+column. Take alternating differences of these subpermanents over
+the $r$ choices of replacement. By multilinearity this leaves
+$r$ columns of the form $-2e_i$ and at most one all-ones column.
+The resulting permanent is $(-2)^r$, a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:gcd} excludes a fixed odd divisor even in this
+restricted class. A gcd need not occur as an element of the set.
+
+\begin{prop}[Two-sided pairing]\label{prop:six}
+For every $n$ there is a sign matrix with $P$ pairs on each side
+and $\gcd(N(A),6)=1$.
+\end{prop}
+\begin{proof}
+For $n\le2$ use $J_n$. For $n\ge3$, put full rectangles of negative
+entries on disjoint row and column sets and leave the rest positive.
+Take $r$ singleton rectangles and $P-1$ rectangles of size $2\times2$.
+If $H$ is odd add a $2\times1$ rectangle. If $H$ is even,
+\eqref{eq:H} forces $H=2^{k+1}-2=n$ and $r=0$.
+In both cases exactly $n-2$ columns are used and the two unused
+columns form the final column pair. The $2\times2$ rectangles,
+together with the last rectangle or the two unused rows, give $P$
+row pairs. Erasing those pairs leaves the $r$ singleton negatives,
+so the quotient is odd. The leading rook coefficient at degree
+$n-2$ is $2^P$ in the odd case and $2^{P-1}$ in the even case.
+All lower terms of \eqref{eq:rook} are multiples of three because
+of the factorial. The top term is prime to three, as is $q_n$.
+\end{proof}
+
+\section{Two border identities}\label{sec:border}
+For an $n\times n$ matrix $A$ let
+\[
+ D(z)=\begin{pmatrix}z&v^{\mathsf T}\\u&A\end{pmatrix}.
+\]
+Suppose $A_{\rho i,\kappa j}=A_{ij}$ for permutations $\rho,\kappa$,
+where $\rho$ is an involution. Put opposite signs in $u$ on each
+two-cycle of $\rho$.
+
+\begin{prop}\label{prop:border}
+If $\rho$ has no fixed points, take $v$ constant one. Then
+$\per D(1)=\per A$. If $\rho$ has exactly one fixed row $b$,
+take $u_b=1$ and $v_j=A_{bj}$. Then $\per D(1)=2\per A$.
+\end{prop}
+\begin{proof}
+Always $\per D(1)-\per D(-1)=2\per A$. In the first case,
+permuting the old rows and columns by $\rho,\kappa$ carries $D(1)$
+to $D(-1)$ with its first column negated. In the second case,
+apply those permutations to $D(-1)$ and swap the new row with $b$.
+The two rows agree off the first column since row $b$ is invariant
+under $\kappa$. The effect is to negate precisely the first column,
+so $\per D(-1)=0$.
+\end{proof}
+
+At the exceptional step of \eqref{eq:step} the first construction
+takes a witness to a witness. At an ordinary step the second does so.
+These are conditional implications. For example the preserving
+border on our order-30 matrix gives an order-31 matrix without
+any two proportional rows. For the doubling step to order 32 we
+use a separate order-31 seed. A proof that the outputs always
+supply the next required symmetry is missing.
+
+\section{A transfer identity for even orders}\label{sec:path}
+The following result turns a finite certificate into infinitely
+many attainable values. We give a single construction including
+the case of the $1\times1$ seed. The method is motivated by the
+four-column blocks, link pairs and cancellation in
+\cite[\S\S4--5]{Mira}. That work encodes counts using a larger
+alphabet containing $1/k$ for even $k\ge2$. Here we use one
+four-column block, a path of two-column blocks, and a paired
+input matrix. No fractional entry occurs.
+
+\begin{thm}[Transfer]\label{thm:transfer}
+Let $A$ have order $a=m+1$, with its first column distinguished and
+the $m$ other columns paired equally. Suppose every entry is a
+sign. For every $t\ge1$ there is an explicit sign matrix $M$ of
+order $n=m+2t+4$ with
+\begin{equation}\label{eq:transfer}
+                  \per M=2^{2t+4}\per A.
+\end{equation}
+\end{thm}
+\begin{proof}
+Represent a row by its linear form on column variables. Use four
+columns indexed by $(u,v)\in\pmone^2$ with variables $x_{uv}$,
+then $t$ pairs indexed by $(i,w)$ with $1\le i\le t$, $w\in\pmone$,
+and finally $m$ columns with variables $y_j$. Define
+\begin{align*}
+ (T,U,V,E)&=\sum_{u,v}x_{uv}(1,u,v,uv),&
+ (T_i,X_i)&=\sum_w x_{iw}(1,w),\\
+ X_0&=U,\qquad X_{t+1}=V,& Y&=\sum_{j=1}^m y_j .
+\end{align*}
+In the two sums the column sets are disjoint. For $0\le i\le t$,
+let $B_i$ be $Y$ plus the ordinary sums of blocks other than those
+of $X_i$ and $X_{i+1}$. Treat all four initial columns as one
+block. Order the $y$ columns so consecutive ones are paired, and
+let $\epsilon_j$ alternate on each pair. Index the distinguished
+column of $A$ by zero. The rows are given by
+\begin{align}
+ F_h &= A_{h0}\Big(T+\sum_{i=1}^t T_i\Big)
+          +\sum_{j=1}^m A_{hj} y_j &&(1\le h\le a),\nonumber\\
+ G &= -E+\sum_{i=1}^t X_i+\sum_{j=1}^m\epsilon_j y_j,\label{eq:rows}\\
+ L_i^\pm&=B_i\pm(X_i+X_{i+1}) &&(0\le i\le t).\nonumber
+\end{align}
+There are $a+1+2(t+1)=n$ rows. Since $t\ge1$, the two consecutive
+blocks of every link are distinct. Each column has coefficient $1$
+or $-1$ in every row.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.19cm,y=1cm,baseline,thick,
+ point/.style={circle,draw=ink,text=ink,minimum size=8.5mm,inner sep=1.6pt,fill=ink!4}]
+\node[point] (u) at (0,0) {$U$};
+\node[point] (a) at (1.4,0) {$X_1$};
+\node[point] (b) at (2.8,0) {$X_2$};
+\node[point] (c) at (4.2,0) {$X_3$};
+\node[point] (v) at (5.6,0) {$V$};
+\draw[ink] (u)--(a) (a)--(b) (b)--(c) (c)--(v);
+\draw[tealblue,dashed] (3.5,-.55)--(3.5,.65);
+\node[text=tealblue,font=\small] at (3.5,.87) {cut $2$};
+\draw[ink!65,thin] (0,-.5) -- (0,-.77) -- (5.6,-.77) -- (5.6,-.5);
+\node[text=ink,font=\small,fill=white] at (2.8,-.77) {same four columns};
+\end{tikzpicture}
+\caption{For $t=3$, the indicated permutation negates $U,X_1,X_2$
+and $E$. Only the link between $X_2$ and $X_3$ changes.}
+\label{fig:path}
+\end{figure}
+
+For any square matrix with row forms $\ell_h$, polarization gives
+\begin{equation}\label{eq:glynn}
+ 2^n\per M=\sum_{\delta\in\pmone^n}
+     \left(\prod_j\delta_j\right)\prod_h\ell_h(\delta).
+\end{equation}
+Indeed, on expanding the product, an omitted column makes the
+summand cancel under its sign flip. Every surviving choice uses
+each column once and contributes the same value on all signs.
+This is the full sum version of Glynn's formula \cite{Glynn}.
+
+The product of the two link forms at $i$ is
+$D_i=B_i^2-(X_i+X_{i+1})^2$. In \eqref{eq:glynn} average first
+over the identity and the simultaneous exchange within every
+$y$ pair. The weight and all other rows are unchanged, so the last
+sum in $G$ drops out. Next simultaneously send $(u,v)$ to $(-u,-v)$
+and interchange the columns of every internal pair. This negates
+all $X_i$ including the ends, preserves $E$ and every $D_i$, and
+reduces $G$ to $-E$.
+
+At cut $i$, send $(u,v)$ to $(-u,v)$ and swap the first $i$
+internal pairs. This negates $E$ and exactly $X_0,\ldots,X_i$.
+All $F_h$, all $B_j$ and the products on other links are unchanged.
+Averaging with this permutation replaces $D_i$ by
+\[
+ \frac{(B_i^2-(X_i+X_{i+1})^2)-(B_i^2-(-X_i+X_{i+1})^2)}2
+       = -2 X_i X_{i+1}.
+\]
+Other cuts preserve each mixed term.
+Iterating gives $(-2)^{t+1}UV\prod_{i=1}^t X_i^2$. In this product
+$T_iX_i^2=0$ on sign inputs, so every $F_h$ may now omit the $T_i$.
+
+For one internal pair the signed sum of $(x_+-x_-)^2$ is $-8$.
+For the four initial columns and any function $f$,
+\begin{equation}\label{eq:four}
+ \sum_{x\in\pmone^4}\Big(\prod x_{uv}\Big)EUV f(T)
+       =32\{f(2)-f(-2)\}.
+\end{equation}
+With zero, two or four negatives one of $E,U,V$ vanishes. With
+one negative each of four terms has weight $8$, and reversing
+all signs gives the other four terms.
+
+For each fixed choice of the tail signs, apply \eqref{eq:four} to
+\[
+ f(z)=\prod_h\left(A_{h0}z+\sum_j A_{hj}y_j\right).
+\]
+The sum of
+$f(2)-f(-2)$ with weight $\prod_j y_j$ is $2^a\cdot 2\per A$
+by \eqref{eq:glynn} for $A$ with its first column doubled.
+Consequently
+\[
+ 2^n\per M=-(-2)^{t+1}(-8)^t\,32\cdot 2^a\cdot 2\per A.
+\]
+Division by $2^n$ gives \eqref{eq:transfer}.
+\end{proof}
+
+\begin{cor}\label{cor:even}
+For every even $n\ge6$ the value $2^n$ is attainable. For
+$b=3,4,5$ and every even $n\ge 2^b+4$ the value $2^{n+1-b}$
+is attainable.
+\end{cor}
+\begin{proof}
+Use $A=(1)$ for the first assertion. For the second, take
+$a=2^b-1$, transpose the corresponding matrix in
+\texttt{max7.txt}, \texttt{max15.txt} or \texttt{max31.txt}
+from Section~\ref{sec:comp}, and move its unpaired column to the
+first position. Then $\per A=2^{a-b}$. Apply
+Theorem~\ref{thm:transfer} with $t=(n-a-3)/2$.
+\end{proof}
+Thus $2^{n-4}$ is twice $q_n$ for even $36\le n\le62$ and four
+times $q_n$ for even $64\le n\le126$. More generally the transfer
+sends \emph{every} input value under its pairing hypothesis to an
+attainable multiple. In this family, with $t\ge1$ and positive
+$\per A$, we always have
+$N(M)=2^{1+k(n)-k(a)}N(A)\ge2$. This explains exactly why this
+construction alone cannot prove AC-11.
+
+\begin{prop}[Three extra rows]\label{prop:three}
+For the same input of order $a$, the value $8\per A$ is attainable
+at order $a+3$.
+\end{prop}
+\begin{proof}
+With no internal pair, keep the $a$ rows $A_{h0}T+\sum_j A_{hj}y_j$.
+The three additional rows are $E+\sum_j\epsilon_j y_j$, $U+Y$ and $V+Y$.
+Swap all $y$ pairs to leave $E$ in the first. Flipping $u$ in the
+four-column block forces $U$ to be selected in the second, and
+flipping $v$ forces $V$ in the third. By \eqref{eq:four} the full
+polarization sum is $32\cdot2^a\cdot2\per A$, as required.
+\end{proof}
+For $a=31$ this gives an exact witness at 34. In contrast, formally
+putting $t=0$ in \eqref{eq:rows} would put $U$ and $V$ on the same
+link, producing coefficients outside the sign alphabet.
+
+\section{Exact computations and reproducibility}\label{sec:comp}
+\subsection*{A table with maximum pairing}
+Each text file contains $n$ and the claimed permanent, followed by
+the entire matrix in row order. The files \texttt{max1.txt} through
+\texttt{max40.txt} attain $q_n$ with $P$ consecutive equal pairs.
+The independent full-matrix checks described below, combined with
+Lemma~\ref{lem:rook} and Theorem~\ref{thm:pairs}, establish both
+minimality and maximality of the pairing count at these orders.
+Table~\ref{tab:orders} gives the last five. The trial number counts
+choices for the penultimate row, including those discarded by the
+gcd filter.
+\begin{table}[ht]
+\centering
+\caption{Two-row completions and independent subset counts.}
+\label{tab:orders}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $q_n$ & Pairs & Seed & Trial & Grouped subsets\\
+\midrule
+36 & $2^{31}$ &15&3615&61&918\,330\,048\\
+37 & $2^{32}$ &15&3715&1\,927&1\,836\,660\,096\\
+38 & $2^{33}$ &15&3815&803&3\,673\,320\,192\\
+39 & $2^{34}$ &15&3915&405&7\,346\,640\,384\\
+40 & $2^{35}$ &15&4015&1\,556&14\,693\,280\,768\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Discovery}
+For two final rows $x,y$ fix the first $n-2$ rows and let $C_{ij}$
+be the permanent after omitting columns $i,j$ from that rectangle
+when $i\ne j$, with $C_{ii}=0$. The complete permanent is
+$y^{\mathsf T}Cx$. A common polarization sweep computes the table.
+If $n$ is odd we reserve one all-positive row and sum over a third
+omitted column. In the even core, divide every signed column sum by
+two. A duplicate row pair then contributes one of three multiples
+$-1,0,1$ with signed weights $1,-2,1$. With one sign fixed in the
+polarization sum, the result is a half permanent. This costs
+$O(n^2 3^p2^s)$ arithmetic operations for $p$ grouped pairs and
+$s$ singles, by tabulating products with up to two omissions and
+their sums over one further omission. The code treats one pair as
+two singles when necessary.
+
+For each pseudorandom $x$, divide the cofactor table by $q_{n-2}$,
+apply gcd and parity tests, and search signed sums for $y$ by
+splitting the indices in half. Global negation permits one fixed
+sign and two targets. Gray code and hashing give expected
+$O(2^{n/2})$ lookup time and $O(2^{n/2})$ space per choice, in
+addition to the matrix-vector product. The search stores half
+permanents modulo $2^{128}$. For minors beyond order 34 the trivial
+factorial bound does not certify centered recovery. Such candidates
+are provisional until independently verified. We infer nothing
+from a miss. The single free row and last equal pair cases use,
+respectively, a linear and a quadratic signed sum. Full source and
+seeds are supplied. In the single-row case the final signed sum
+uses all first-order cofactors. In the equal-pair case the target
+is $2\sum_{i<j} C_{ij}x_ix_j$, which permits an exhaustive Gray
+code scan after fixing the global sign.
+
+\subsection*{Verifying whole matrices}
+For our paired table we use a shifted variant of Ryser's
+inclusion-exclusion \cite{Ryser}. For arbitrary $c_j$,
+\begin{equation}\label{eq:ryser}
+ \per A=\sum_{S\subseteq[n]}(-1)^{n-|S|}
+             \prod_j\left(c_j+\sum_{i\in S} A_{ij}\right).
+\end{equation}
+On expanding, a missing row cancels. A term using all rows must
+choose one entry from each, with no constant. Put
+$c_j=\#\{i:A_{ij}=-1\}-\lfloor n/2\rfloor$. Every factor now
+has magnitude at most $\lceil n/2\rceil$. Each equal pair permits
+zero, one or two selections, with multiplicities $1,2,1$.
+The cost is $O(n3^p2^{n-2p})$ operations. For $n\le42$ the verifier
+uses three products of at most 14 factors each, with
+$21^{14}<2^{63}$, and accumulates in unsigned limbs modulo $2^{192}$.
+The inequality $2\cdot42!<2^{192}$ certifies unique signed recovery,
+irrespective of intermediate wraparound.
+
+For the Colbrook files, the three-row extension at order 34 and
+the first path extension from 31 to 36, we use a complete sign sum \eqref{eq:glynn} fixing one sign by
+global symmetry. This gives $2^{n-1}\per A$ modulo
+$P_1=2^{64}-1$ and $P_2=2^{64}-3$. The moduli are odd and coprime.
+Here $36^{12}<2^{63}$, so three signed products suffice. Replacing
+$2^{64}$ by $1$ or $3$ in the three limbs of a product gives a
+reduced magnitude below $13\cdot 2^{64}$. Even $2^{35}$ such terms
+sum in absolute value to less than $2^{103}$. Divide modularly by
+$2^{n-1}q_n$ and recover $N(A)$ by the Chinese remainder theorem.
+The program checks $P_1P_2q_n>2n!$ at every order. At order 35 the
+moduli alone would be insufficient for unrestricted reconstruction
+of the permanent. Cofactor files play no role in this argument.
+
+Colbrook's matrices have no two proportional rows or columns at
+orders 11--35, as checked by orienting their first coordinates.
+This observation motivated the different pairing regime. At orders
+41 and 42, runs of 5,000 and 3,000 candidate first rows with one
+core apiece yielded no witnesses. These were bounded experiments.
+
+\subsection*{Structured experiments}
+For $0\le b\le P$ use $r$ singleton negative rectangles,
+$P-b$ rectangles of size $2\times2$, and $b$ of size $2\times1$,
+on disjoint row and column sets. Independence of rook placements
+gives the polynomial
+\[
+ (1+z)^r(1+4z+2z^2)^{P-b}(1+2z)^b .
+\]
+All are sharp in valuation by Theorem~\ref{thm:pairs} and its
+proof. Evaluating \eqref{eq:rook} for all 2,991 choices over orders
+1--100, 126--129 and 254--257 found absolute equality only through
+order seven. The separate two-sided examples of
+Proposition~\ref{prop:six} passed at every sampled order.
+For the path transfer, constructing and checking the pattern costs
+$O(n^2)$ operations for fixed seed, with the exponent determined
+by the identity. The tests materialize five series of examples
+through order 258. Large examples use the proved formula, not an
+exponential recalculation. Full direct comparisons include 81
+small randomized transfers with signed input permanents. Without the tail pairing, the seed with rows
+$(-1,-1,-1),(-1,-1,-1),(-1,-1,1)$ has permanent $-2$.
+Using the same row formulas with $t=1$ yields $-96$, whereas
+\eqref{eq:transfer} would predict $-128$.
+
+\section{Verification scope and the remaining question}\label{sec:audit}
+The Lean library \lean{AC11} uses integer matrices indexed by
+$\operatorname{Fin}(n)$ and a sum over permutations. It computes
+$k$ by \mbox{\lean{Nat.log 2 (n + 1)}}. The predicate \lean{Krauter} asks for
+the least element of the unrestricted positive range at each
+positive order. The library proves Lemma~\ref{lem:rook},
+Theorems~\ref{thm:matching} and~\ref{thm:pairs} for rows,
+Proposition~\ref{prop:border}, and Theorem~\ref{thm:transfer} with
+the distinguished column placed first. The kernel checks
+$p_n=q_n$ for $1\le n\le15$ using Colbrook's matrices through nine
+and our paired table thereafter. For paired columns the evaluator
+recursively combines the four sign choices into three weighted
+choices. With partial row sums $v$ and next column pair $c,c$ the
+three arguments are $v+2c,v,v-2c$ with weights $1,-2,1$.
+This verifies the order-15 seed and hence $p_n\le2^{n-3}$ for
+all even $n\ge20$ without a computational premise. The project audit
+checks 587 declarations across 20 modules and permits only
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+The larger computations use external integer arithmetic. In particular, the theorem for the order-31
+seed has $\per A=2^{26}$ as an explicit premise in Lean. The
+density, gcd, simultaneous pairing and three-row results have
+conventional proofs here.
+
+The maximum-pair examples suggest a more restrictive question.
+Does $q_n$ occur with $P$ pairs for every $n$? A positive answer
+would suffice for AC-11. A negative answer would still leave the
+unrestricted question. The valuation criterion permits arbitrary
+choices on paired rows, while the gcd calculation allows integer
+linear combinations of attainable permanents. Neither operation
+selects a single matrix with quotient one.
+
+\section*{Declaration of AI assistance}
+GPT-6, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments. The mathematical
+arguments and verification programs were developed and checked with
+AI assistance. No independent human verification of this manuscript
+or its accompanying code is claimed.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BGH} P. Beelen, S. R. Ghorpade and T. H{\o}holdt,
+\emph{Affine Grassmann codes}, \arxiv{0911.1298}.
+\bibitem{BG} M. V. Budrevich and A. E. Guterman,
+\emph{Kr\"auter conjecture on permanents is true}, J. Combin.
+Theory Ser. A \textbf{162} (2019), 306--343. \doi{10.1016/j.jcta.2018.11.009}.
+\bibitem{BGT} M. V. Budrevich, A. E. Guterman and K. A. Taranin,
+\emph{On the divisibility of permanents for $(\pm1)$-matrices},
+J. Math. Sci. \textbf{216} (2016), 738--745. \doi{10.1007/s10958-016-2937-4}.
+\bibitem{Col} M. J. Colbrook,
+\href{\gh/blob/main/references/colbrook-arithmetic-2026-09-11/manuscripts/AC-11-12.pdf}
+{\emph{Exact finite cases of two sign-matrix permanent problems}},
+11 September 2026. \href{\gh/tree/main/references/colbrook-arithmetic-2026-09-11}
+{Submission and certificates}.
+\bibitem{Glynn} D. G. Glynn, \emph{The permanent of a square matrix},
+European J. Combin. \textbf{31} (2010), 1887--1891.
+\doi{10.1016/j.ejc.2010.01.010}.
+\bibitem{GTB} A. E. Guterman, K. A. Taranin and M. V. Budrevich,
+\emph{On the Kr\"auter--Seifter theorem on permanent divisibility},
+J. Math. Sci. \textbf{232} (2018), 760--767. \doi{10.1007/s10958-018-3905-y}.
+\bibitem{HKS} Z. Hunter, M. Kwan and L. Sauermann,
+\emph{Exponential anticoncentration of the permanent}, \arxiv{2509.22577}.
+\bibitem{IR} D. Ingram and A. Razborov,
+\emph{On the range of the permanent of $(\pm1)$-matrices},
+Linear Algebra Appl. \textbf{743} (2026), 271--285.
+\doi{10.1016/j.laa.2026.04.027}. See also \arxiv{2507.09433v1}, \S6, Problem 3.
+\bibitem{K} A. R. Kr\"auter, \emph{Recent results on permanents of
+$(1,-1)$ matrices}, Berichte 249, Forschungszentrum Graz, 1985.
+Bibliographic attribution from secondary sources.
+\bibitem{KS} A. R. Kr\"auter and N. Seifter,
+\emph{On some questions concerning permanents of $(1,-1)$-matrices},
+Israel J. Math. \textbf{45} (1983), 53--62. \doi{10.1007/BF02760670}.
+\bibitem{Lavi} Y. Lavi, \href{https://yair-lavi.com/mincs-list/conjecture-36/}
+{\emph{Conjecture 36: Kr\"auter's minimum sign-matrix permanent}},
+Minc's list, accessed 20 December 2026.
+\bibitem{Minc} H. Minc, \emph{Theory of permanents 1982--1985},
+Linear Multilinear Algebra \textbf{21} (1987), 109--148.
+\doi{10.1080/03081088708817786}.
+\bibitem{Mira} Mira, \emph{Counting satisfying assignments with the
+permanent of a zero-free matrix}, \hex{2612.03295v1}, 17 December 2026.
+\bibitem{ac11} Open Problems in Numerical Linear Algebra,
+\href{\gh/blob/main/arithmetic-and-complexity/AC-11/README.md}
+{\emph{AC-11. The least positive permanent of a sign matrix}},
+accessed 20 December 2026.
+\bibitem{Ryser} H. J. Ryser, \emph{Combinatorial Mathematics},
+Carus Math. Monographs 14, Mathematical Association of America, 1963.
+\bibitem{W} I. M. Wanless, \emph{Permanents of matrices of signed ones},
+Linear Multilinear Algebra \textbf{53} (2005), 427--433.
+\doi{10.1080/03081080500093990}.
+\end{thebibliography}
+\end{document}

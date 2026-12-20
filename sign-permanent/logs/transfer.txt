@@ -1,0 +1,7 @@
+PASS paired transfer, independent full permanent computations 81
+PASS constructed all even orders 4 to 258 from 1
+PASS constructed all even orders 6 to 258 from 3
+PASS constructed all even orders 10 to 258 from 7
+PASS constructed all even orders 18 to 258 from 15
+PASS constructed all even orders 34 to 258 from 31
+PASS failure without paired hypothesis [[-1, -1, -1], [-1, -1, -1], [-1, -1, 1]] -2 -96

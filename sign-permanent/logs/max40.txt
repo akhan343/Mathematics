@@ -1,0 +1,7 @@
+order 40 paired rows 30 states 1836660096 seed 4015
+minors ready
+trial 1 calls 1 gcd 2 bound 205116417914421636
+trial 501 calls 501 gcd 2 bound 145567497234800132
+trial 1001 calls 1001 gcd 2 bound 185355913647793028
+trial 1501 calls 1501 gcd 2 bound 154308272316188964
+candidate at trial 1556 calls 1556

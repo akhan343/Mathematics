@@ -1,0 +1,6 @@
+PASS CRT endpoint tests and intermediate bounds through 36, shifted subset bounds through 42
+PASS transitions and binary formulas through 1024
+PASS 51 complete shifted-sum records and maximality of the 40 paired witnesses
+PASS seed34 full-matrix residue reconstruction and parity 536870912
+PASS path36 full-matrix residue reconstruction and parity 4294967296
+PASS source scan, stored build and replay markers and local document links

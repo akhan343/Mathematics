@@ -1,0 +1,4 @@
+PASS certificates/max32.txt n=32 pairs=15 states=57395628 limbs=0,0,134217728
+PASS certificates/max33.txt n=33 pairs=15 states=114791256 limbs=0,0,268435456
+PASS certificates/max34.txt n=34 pairs=15 states=229582512 limbs=0,0,536870912
+PASS certificates/max35.txt n=35 pairs=15 states=459165024 limbs=0,0,1073741824
