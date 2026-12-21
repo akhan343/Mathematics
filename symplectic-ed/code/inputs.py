@@ -15,11 +15,11 @@ dest = Path(sys.argv[1])
 dest.mkdir(exist_ok=True, parents=True)
 for record in (root / "SHA256SUMS").read_text().splitlines():
     expected, name = record.split()
-    target = (root if name == "extra.npz" else dest) / name
+    target = (root if name in {"extra.npz","expanded.npz","returned.npz"} else dest) / name
     if target.exists():
         buf = target.read_bytes()
     else:
-        if name == "extra.npz":
+        if name in {"extra.npz","expanded.npz","returned.npz"}:
             raise FileNotFoundError(target)
         with urlopen(source + name, timeout=90) as response:
             buf = response.read()

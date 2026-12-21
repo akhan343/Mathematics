@@ -1,0 +1,389 @@
+Staged builds of the orbit certificates, pole tests and modulus theorems.
+To check all final sources from the workspace root, use LEAN_NUM_THREADS=3 lake build SP03.
+Early stages have fewer jobs because the proofs were added successively.
+Stage ffbuild
+✔ [7928/7987] Built SP03.FlowOrbitPack (5.3s)
+✔ [7930/7987] Built SP03.FlowOrbitMatrix (1.2s)
+✔ [7932/7987] Built SP03.FlowFreeLane (1.0s)
+✔ [7934/7987] Built SP03.FlowFreeRun (967ms)
+✔ [7936/7987] Built SP03.FlowFreeBatch (754ms)
+✔ [7938/7987] Built SP03.FlowFreeDiagonal (708ms)
+✔ [7940/7987] Built SP03.FlowFreeData22 (20s)
+✔ [7941/7987] Built SP03.FlowFreeData20 (46s)
+✔ [7942/7987] Built SP03.FlowFreeData21 (46s)
+✔ [7943/7987] Built SP03.FlowFreeData19 (47s)
+✔ [7944/7987] Built SP03.FlowFreeData18 (56s)
+✔ [7945/7987] Built SP03.FlowFreeData16 (47s)
+✔ [7949/7987] Built SP03.FlowFreeData15 (47s)
+✔ [7950/7987] Built SP03.FlowFreeData17 (48s)
+✔ [7953/7987] Built SP03.FlowFreeData14 (90s)
+✔ [7954/7987] Built SP03.FlowFreeData11 (118s)
+✔ [7955/7987] Built SP03.FlowFreeData12 (118s)
+✔ [7956/7987] Built SP03.FlowFreeData13 (118s)
+✔ [7957/7987] Built SP03.FlowFreeData10 (74s)
+✔ [7958/7987] Built SP03.FlowFreeData08 (47s)
+✔ [7959/7987] Built SP03.FlowFreeData09 (47s)
+✔ [7960/7987] Built SP03.FlowFreeData07 (47s)
+✔ [7961/7987] Built SP03.FlowFreeData06 (41s)
+✔ [7962/7987] Built SP03.FlowFreeData04 (47s)
+✔ [7963/7987] Built SP03.FlowFreeData03 (47s)
+✔ [7966/7987] Built SP03.FlowFreeData05 (47s)
+✔ [7980/7987] Built SP03.FlowFreeData02 (49s)
+✔ [7982/7987] Built SP03.FlowFreeData00 (43s)
+✔ [7984/7987] Built SP03.FlowFreeData01 (43s)
+✔ [7986/7987] Built SP03.FlowFreeList (918ms)
+Build completed successfully (7987 jobs).
+Stage ffpack2
+✔ [8553/8849] Built SP03.FlowOrbitWRoots (3.7s)
+✔ [8572/8865] Built SP03.FlowOrbitW0 (40s)
+✔ [8577/8865] Built SP03.FlowOrbitW1 (40s)
+ℹ [8852/8865] Built SP03.FlowOrbitLift (1.4s)
+info: symplectic-ed/lean/SP03/FlowOrbitLift.lean:130:0: 'SP03.Triple.FourSplit.FlowOrbit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8854/8865] Built SP03.FlowOrbitW2 (39s)
+✔ [8856/8865] Built SP03.FlowOrbitVLabels (1.5s)
+✔ [8858/8865] Built SP03.FlowOrbitWLabels (1.6s)
+ℹ [8860/8865] Built SP03.FlowOrbitTwenty (1.5s)
+info: symplectic-ed/lean/SP03/FlowOrbitTwenty.lean:44:0: 'SP03.Triple.FourSplit.FlowOrbit.Asymmetric.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8862/8865] Built SP03.FlowOrbitV1 (45s)
+ℹ [8864/8865] Built SP03.FlowOrbitTwentySeven (1.4s)
+info: symplectic-ed/lean/SP03/FlowOrbitTwentySeven.lean:50:0: 'SP03.Triple.FourSplit.FlowOrbit.Symmetric.twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8865 jobs).
+Stage ffcon
+✔ [8124/9526] Built SP03.FlowTreeBasic (1.1s)
+ℹ [8280/9526] Built SP03.FlowFreeBound (1.5s)
+info: symplectic-ed/lean/SP03/FlowFreeBound.lean:120:0: 'SP03.FlowFreeBound.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8322/9526] Built SP03.FlowTreeRestrict (961ms)
+✔ [8330/9526] Built SP03.FlowFreeNumber (1.3s)
+✔ [8332/9526] Built SP03.FlowTreeResidue (1.1s)
+ℹ [8339/9526] Built SP03.FlowFreeMatrix (1.4s)
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:94:0: 'SP03.FlowFree.lhs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:95:0: 'SP03.FlowFree.applyJac_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8392/9526] Built SP03.FlowFreeScale (1.5s)
+✔ [8396/9526] Built SP03.FlowTreeTie (1.3s)
+✔ [8530/9526] Built SP03.FlowFreeSound (1.4s)
+ℹ [9140/9526] Replayed SP03.MirrorRouteFinite
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:69:0: 'SP03.Series.MirrorRoute.no_mirror_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:70:0: 'SP03.Series.MirrorRoute.off_block_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:71:0: 'SP03.Series.MirrorRoute.mirror_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:72:0: 'SP03.Series.MirrorRoute.mirror_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9142/9526] Replayed SP03.MirrorRouteFlip
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:228:0: 'SP03.Series.MirrorRoute.no_opposite_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:229:0: 'SP03.Series.MirrorRoute.opposite_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:230:0: 'SP03.Series.MirrorRoute.opposite_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:231:0: 'SP03.Series.MirrorRoute.opposite_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:232:0: 'SP03.Series.MirrorRoute.opposite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9282/9526] Replayed SP03.GlobalRoute
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:484:0: 'SP03.Series.Flags.Bridge.extension_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:485:0: 'SP03.Series.Flags.Bridge.extension_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:486:0: 'SP03.Series.Flags.Bridge.extension_differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:487:0: 'SP03.Series.Flags.Bridge.Presented.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9337/9526] Replayed SP03.FlowOrbitLift
+info: symplectic-ed/lean/SP03/FlowOrbitLift.lean:130:0: 'SP03.Triple.FourSplit.FlowOrbit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9346/9526] Replayed SP03.FlowOrbitTwenty
+info: symplectic-ed/lean/SP03/FlowOrbitTwenty.lean:44:0: 'SP03.Triple.FourSplit.FlowOrbit.Asymmetric.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9348/9526] Replayed SP03.FlowOrbitTwentySeven
+info: symplectic-ed/lean/SP03/FlowOrbitTwentySeven.lean:50:0: 'SP03.Triple.FourSplit.FlowOrbit.Symmetric.twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9349/9526] Built SP03.FlowTreeWalls (1.2s)
+✔ [9358/9526] Built SP03.FlowTreeFiber (1.0s)
+✔ [9364/9526] Built SP03.FlowFreeOrbitClass (1.4s)
+✔ [9366/9526] Built SP03.FlowTreeSum (952ms)
+ℹ [9369/9526] Built SP03.FlowFreeOrbitCount (1.3s)
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:104:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:105:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9374/9526] Built SP03.FlowTreeGeneric (1.1s)
+✔ [9378/9526] Built SP03.FlowPoleSeparation (1.7s)
+✔ [9382/9526] Built SP03.FlowTreeCapacity (1.1s)
+✔ [9386/9526] Built SP03.FlowPoleRanks (1.7s)
+✔ [9390/9526] Built SP03.FlowTreeQueue (1.3s)
+✔ [9394/9526] Built SP03.FlowPoleCenters (1.7s)
+✔ [9398/9526] Built SP03.FlowTreeWalk (1.5s)
+✔ [9402/9526] Built SP03.FlowTreeChains (1.2s)
+✔ [9406/9526] Built SP03.FlowTreeEval (1.5s)
+✔ [9410/9526] Built SP03.FlowTreeTensor (1.3s)
+✔ [9414/9526] Built SP03.FlowTreeState (1.2s)
+ℹ [9456/9526] Built SP03.FlowFreeFinal (5.8s)
+info: symplectic-ed/lean/SP03/FlowFreeFinal.lean:34:0: 'SP03.FlowFree.free_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9460/9526] Built SP03.FlowTreePath (1.3s)
+✔ [9462/9526] Built SP03.FlowPoleFixed (1.8s)
+✔ [9464/9526] Built SP03.FlowTreeReady (1.2s)
+✔ [9466/9526] Built SP03.FlowArcEnds (1.9s)
+✔ [9467/9526] Built SP03.FlowPoleScale (1.0s)
+✔ [9470/9526] Built SP03.FlowTreeScale (1.3s)
+✔ [9471/9526] Built SP03.FlowArcShear (1.9s)
+✔ [9474/9526] Built SP03.FlowPoleChart (1.0s)
+✔ [9476/9526] Built SP03.FlowTreeOrbit (1.4s)
+✔ [9478/9526] Built SP03.FlowArcTransit (1.8s)
+✔ [9479/9526] Built SP03.FlowPoleTwist (1.0s)
+ℹ [9482/9526] Built SP03.FlowTreePair (1.2s)
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:96:0: 'SP03.CaseFlow.Packed.Cover.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:97:0: 'SP03.CaseFlow.Packed.Cover.complete_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9483/9526] Built SP03.FlowArcLoop (1.8s)
+✔ [9486/9526] Built SP03.FlowPoleCount (1.7s)
+✔ [9488/9526] Built SP03.FlowTreeBudget (1.5s)
+✔ [9490/9526] Built SP03.FlowArcPath (1.9s)
+✔ [9491/9526] Built SP03.FlowPoleUnit (1.8s)
+✔ [9492/9526] Built SP03.FlowResidualTest (1.9s)
+✔ [9493/9526] Built SP03.FlowPoleSigns (1.7s)
+ℹ [9498/9526] Built SP03.FlowTreeChart (1.3s)
+info: symplectic-ed/lean/SP03/FlowTreeChart.lean:101:0: 'SP03.CaseFlow.Packed.chart_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9499/9526] Built SP03.FlowPoleBiEval (2.1s)
+✔ [9500/9526] Built SP03.FlowResidualChart (2.2s)
+✔ [9504/9526] Built SP03.FlowPoleSix (2.1s)
+✔ [9506/9526] Built SP03.FlowPoleBinary (1.9s)
+✔ [9508/9526] Built SP03.FlowPoleOrbit (1.8s)
+✔ [9510/9526] Built SP03.FlowResidualLift (2.2s)
+✔ [9512/9526] Built SP03.FlowPoleCut (1.5s)
+✔ [9514/9526] Built SP03.FlowArcTest (1.7s)
+✔ [9516/9526] Built SP03.FlowPoleConic (1.7s)
+✔ [9518/9526] Built SP03.FlowPoleSeven (1.7s)
+ℹ [9520/9526] Built SP03.FlowConclusion (2.3s)
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:142:0: 'SP03.Series.DiagPhase.PolynomialArc.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:143:0: 'SP03.Series.DiagPhase.PolynomialArc.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:144:0: 'SP03.Series.DiagPhase.PolynomialArc.at_most_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:145:0: 'SP03.Series.DiagPhase.PolynomialArc.via_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9522/9526] Built SP03.Main (1.8s)
+✔ [9524/9526] Built SP03 (1.3s)
+Build completed successfully (9526 jobs).
+Stage ffmodbuild
+ℹ [8051/9530] Replayed SP03.FlowFreeBound
+info: symplectic-ed/lean/SP03/FlowFreeBound.lean:120:0: 'SP03.FlowFreeBound.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8254/9530] Replayed SP03.FlowTreePair
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:96:0: 'SP03.CaseFlow.Packed.Cover.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:97:0: 'SP03.CaseFlow.Packed.Cover.complete_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8258/9530] Replayed SP03.FlowTreeChart
+info: symplectic-ed/lean/SP03/FlowTreeChart.lean:101:0: 'SP03.CaseFlow.Packed.chart_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8427/9530] Replayed SP03.FlowFreeMatrix
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:94:0: 'SP03.FlowFree.lhs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:95:0: 'SP03.FlowFree.applyJac_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8956/9530] Replayed SP03.MirrorRouteFinite
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:69:0: 'SP03.Series.MirrorRoute.no_mirror_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:70:0: 'SP03.Series.MirrorRoute.off_block_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:71:0: 'SP03.Series.MirrorRoute.mirror_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:72:0: 'SP03.Series.MirrorRoute.mirror_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8958/9530] Replayed SP03.MirrorRouteFlip
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:228:0: 'SP03.Series.MirrorRoute.no_opposite_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:229:0: 'SP03.Series.MirrorRoute.opposite_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:230:0: 'SP03.Series.MirrorRoute.opposite_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:231:0: 'SP03.Series.MirrorRoute.opposite_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:232:0: 'SP03.Series.MirrorRoute.opposite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9327/9530] Replayed SP03.GlobalRoute
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:484:0: 'SP03.Series.Flags.Bridge.extension_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:485:0: 'SP03.Series.Flags.Bridge.extension_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:486:0: 'SP03.Series.Flags.Bridge.extension_differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:487:0: 'SP03.Series.Flags.Bridge.Presented.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9394/9530] Replayed SP03.FlowOrbitLift
+info: symplectic-ed/lean/SP03/FlowOrbitLift.lean:130:0: 'SP03.Triple.FourSplit.FlowOrbit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9404/9530] Replayed SP03.FlowFreeOrbitCount
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:104:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:105:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9406/9530] Replayed SP03.FlowFreeFinal
+info: symplectic-ed/lean/SP03/FlowFreeFinal.lean:34:0: 'SP03.FlowFree.free_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9410/9530] Replayed SP03.FlowOrbitTwenty
+info: symplectic-ed/lean/SP03/FlowOrbitTwenty.lean:44:0: 'SP03.Triple.FourSplit.FlowOrbit.Asymmetric.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9414/9530] Replayed SP03.FlowOrbitTwentySeven
+info: symplectic-ed/lean/SP03/FlowOrbitTwentySeven.lean:50:0: 'SP03.Triple.FourSplit.FlowOrbit.Symmetric.twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9520/9530] Replayed SP03.FlowConclusion
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:142:0: 'SP03.Series.DiagPhase.PolynomialArc.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:143:0: 'SP03.Series.DiagPhase.PolynomialArc.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:144:0: 'SP03.Series.DiagPhase.PolynomialArc.at_most_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:145:0: 'SP03.Series.DiagPhase.PolynomialArc.via_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9522/9530] Built SP03.FlowResidualCoeff (7.0s)
+ℹ [9524/9530] Built SP03.FlowModuli (3.1s)
+info: symplectic-ed/lean/SP03/FlowModuli.lean:105:0: 'SP03.FlowModuli.equation14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:106:0: 'SP03.FlowModuli.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:107:0: 'SP03.FlowModuli.target_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9526/9530] Built SP03.Main (3.3s)
+✔ [9528/9530] Built SP03 (3.1s)
+Build completed successfully (9530 jobs).
+Stage fflast
+ℹ [8098/9534] Replayed SP03.FlowFreeBound
+info: symplectic-ed/lean/SP03/FlowFreeBound.lean:120:0: 'SP03.FlowFreeBound.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8328/9534] Replayed SP03.FlowTreePair
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:96:0: 'SP03.CaseFlow.Packed.Cover.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:97:0: 'SP03.CaseFlow.Packed.Cover.complete_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8332/9534] Replayed SP03.FlowTreeChart
+info: symplectic-ed/lean/SP03/FlowTreeChart.lean:101:0: 'SP03.CaseFlow.Packed.chart_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8552/9534] Replayed SP03.FlowFreeMatrix
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:94:0: 'SP03.FlowFree.lhs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:95:0: 'SP03.FlowFree.applyJac_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9024/9534] Replayed SP03.MirrorRouteFinite
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:69:0: 'SP03.Series.MirrorRoute.no_mirror_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:70:0: 'SP03.Series.MirrorRoute.off_block_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:71:0: 'SP03.Series.MirrorRoute.mirror_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:72:0: 'SP03.Series.MirrorRoute.mirror_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9026/9534] Replayed SP03.MirrorRouteFlip
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:228:0: 'SP03.Series.MirrorRoute.no_opposite_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:229:0: 'SP03.Series.MirrorRoute.opposite_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:230:0: 'SP03.Series.MirrorRoute.opposite_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:231:0: 'SP03.Series.MirrorRoute.opposite_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:232:0: 'SP03.Series.MirrorRoute.opposite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9320/9534] Replayed SP03.GlobalRoute
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:484:0: 'SP03.Series.Flags.Bridge.extension_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:485:0: 'SP03.Series.Flags.Bridge.extension_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:486:0: 'SP03.Series.Flags.Bridge.extension_differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:487:0: 'SP03.Series.Flags.Bridge.Presented.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9380/9534] Replayed SP03.FlowOrbitLift
+info: symplectic-ed/lean/SP03/FlowOrbitLift.lean:130:0: 'SP03.Triple.FourSplit.FlowOrbit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9385/9534] Replayed SP03.FlowFreeOrbitCount
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:104:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:105:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9389/9534] Replayed SP03.FlowOrbitTwenty
+info: symplectic-ed/lean/SP03/FlowOrbitTwenty.lean:44:0: 'SP03.Triple.FourSplit.FlowOrbit.Asymmetric.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9393/9534] Replayed SP03.FlowOrbitTwentySeven
+info: symplectic-ed/lean/SP03/FlowOrbitTwentySeven.lean:50:0: 'SP03.Triple.FourSplit.FlowOrbit.Symmetric.twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9498/9534] Replayed SP03.FlowFreeFinal
+info: symplectic-ed/lean/SP03/FlowFreeFinal.lean:34:0: 'SP03.FlowFree.free_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9522/9534] Replayed SP03.FlowConclusion
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:142:0: 'SP03.Series.DiagPhase.PolynomialArc.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:143:0: 'SP03.Series.DiagPhase.PolynomialArc.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:144:0: 'SP03.Series.DiagPhase.PolynomialArc.at_most_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:145:0: 'SP03.Series.DiagPhase.PolynomialArc.via_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9524/9534] Replayed SP03.FlowModuli
+info: symplectic-ed/lean/SP03/FlowModuli.lean:105:0: 'SP03.FlowModuli.equation14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:106:0: 'SP03.FlowModuli.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:107:0: 'SP03.FlowModuli.target_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9526/9534] Built SP03.FlowResidualStable (2.8s)
+ℹ [9528/9534] Built SP03.FlowResidualPath (1.0s)
+info: symplectic-ed/lean/SP03/FlowResidualPath.lean:86:0: 'SP03.Series.DiagPhase.Residual.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowResidualPath.lean:87:0: 'SP03.Series.DiagPhase.Residual.single_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9530/9534] Built SP03.Main (2.2s)
+✔ [9532/9534] Built SP03 (1.5s)
+Build completed successfully (9534 jobs).
+Stage ffseven1
+ℹ [9114/9151] Built SP03.FlowRayOrbit (1.7s)
+info: symplectic-ed/lean/SP03/FlowRayOrbit.lean:112:0: 'SP03.Series.DiagPhase.FlowPole.velocity_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9115/9151] Built SP03.FlowRayCut (2.3s)
+ℹ [9116/9151] Built SP03.FlowRayMap (1.2s)
+info: symplectic-ed/lean/SP03/FlowRayMap.lean:87:0: 'SP03.Series.DiagPhase.FlowPole.Hit.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayMap.lean:88:0: 'SP03.Series.DiagPhase.FlowPole.map_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayMap.lean:89:0: 'SP03.Series.DiagPhase.FlowPole.source_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9123/9151] Replayed SP03.FlowFreeMatrix
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:94:0: 'SP03.FlowFree.lhs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:95:0: 'SP03.FlowFree.applyJac_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9125/9151] Built SP03.FlowRayField (1.2s)
+ℹ [9129/9151] Built SP03.FlowRaySwap (1.4s)
+info: symplectic-ed/lean/SP03/FlowRaySwap.lean:84:0: 'SP03.Series.DiagPhase.FlowPole.moving_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9130/9151] Built SP03.FlowRayPencil (1.1s)
+✔ [9131/9189] Built SP03.FlowRayTransfer (1.2s)
+ℹ [9135/9189] Built SP03.FlowRayReplace (1.4s)
+info: symplectic-ed/lean/SP03/FlowRayReplace.lean:59:0: 'SP03.Series.DiagPhase.FlowPole.enlarge_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayReplace.lean:60:0: 'SP03.Series.DiagPhase.FlowPole.replace_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9141/9189] Replayed SP03.FlowFreeBound
+info: symplectic-ed/lean/SP03/FlowFreeBound.lean:120:0: 'SP03.FlowFreeBound.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9157/9189] Replayed SP03.FlowOrbitLift
+info: symplectic-ed/lean/SP03/FlowOrbitLift.lean:130:0: 'SP03.Triple.FourSplit.FlowOrbit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9163/9189] Replayed SP03.FlowFreeOrbitCount
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:104:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:105:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9178/9225] Replayed SP03.FlowFreeFinal
+info: symplectic-ed/lean/SP03/FlowFreeFinal.lean:34:0: 'SP03.FlowFree.free_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9184/9225] Replayed SP03.FlowOrbitTwenty
+info: symplectic-ed/lean/SP03/FlowOrbitTwenty.lean:44:0: 'SP03.Triple.FourSplit.FlowOrbit.Asymmetric.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9200/9225] Replayed SP03.FlowOrbitTwentySeven
+info: symplectic-ed/lean/SP03/FlowOrbitTwentySeven.lean:50:0: 'SP03.Triple.FourSplit.FlowOrbit.Symmetric.twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9202/9225] Replayed SP03.FlowConclusion
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:142:0: 'SP03.Series.DiagPhase.PolynomialArc.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:143:0: 'SP03.Series.DiagPhase.PolynomialArc.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:144:0: 'SP03.Series.DiagPhase.PolynomialArc.at_most_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:145:0: 'SP03.Series.DiagPhase.PolynomialArc.via_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9214/9225] Replayed SP03.FlowModuli
+info: symplectic-ed/lean/SP03/FlowModuli.lean:105:0: 'SP03.FlowModuli.equation14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:106:0: 'SP03.FlowModuli.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:107:0: 'SP03.FlowModuli.target_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9216/9225] Replayed SP03.FlowResidualPath
+info: symplectic-ed/lean/SP03/FlowResidualPath.lean:86:0: 'SP03.Series.DiagPhase.Residual.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowResidualPath.lean:87:0: 'SP03.Series.DiagPhase.Residual.single_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9218/9225] Built SP03.FlowRayExchange (955ms)
+ℹ [9220/9225] Built SP03.FlowRayAux (957ms)
+info: symplectic-ed/lean/SP03/FlowRayAux.lean:50:0: 'SP03.Series.DiagPhase.FlowPole.swappable_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9222/9225] Built SP03.FlowRaySeven (1.0s)
+info: symplectic-ed/lean/SP03/FlowRaySeven.lean:79:0: 'SP03.Series.DiagPhase.FlowPole.seven_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRaySeven.lean:80:0: 'SP03.Series.DiagPhase.FlowPole.seven_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRaySeven.lean:81:0: 'SP03.Series.DiagPhase.FlowPole.seven_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9224/9225] Built SP03.FlowRayPartial (1.2s)
+info: symplectic-ed/lean/SP03/FlowRayPartial.lean:126:0: 'SP03.Series.DiagPhase.FlowPole.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayPartial.lean:127:0: 'SP03.Series.DiagPhase.FlowPole.partial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayPartial.lean:128:0: 'SP03.Series.DiagPhase.FlowPole.one_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9225 jobs).
+Stage ffseven
+ℹ [8061/9564] Replayed SP03.FlowFreeBound
+info: symplectic-ed/lean/SP03/FlowFreeBound.lean:120:0: 'SP03.FlowFreeBound.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8348/9564] Replayed SP03.FlowFreeMatrix
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:94:0: 'SP03.FlowFree.lhs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:95:0: 'SP03.FlowFree.applyJac_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8833/9564] Replayed SP03.FlowTreePair
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:96:0: 'SP03.CaseFlow.Packed.Cover.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:97:0: 'SP03.CaseFlow.Packed.Cover.complete_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8837/9564] Replayed SP03.FlowTreeChart
+info: symplectic-ed/lean/SP03/FlowTreeChart.lean:101:0: 'SP03.CaseFlow.Packed.chart_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9211/9564] Replayed SP03.MirrorRouteFinite
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:69:0: 'SP03.Series.MirrorRoute.no_mirror_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:70:0: 'SP03.Series.MirrorRoute.off_block_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:71:0: 'SP03.Series.MirrorRoute.mirror_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:72:0: 'SP03.Series.MirrorRoute.mirror_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9213/9564] Replayed SP03.MirrorRouteFlip
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:228:0: 'SP03.Series.MirrorRoute.no_opposite_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:229:0: 'SP03.Series.MirrorRoute.opposite_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:230:0: 'SP03.Series.MirrorRoute.opposite_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:231:0: 'SP03.Series.MirrorRoute.opposite_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:232:0: 'SP03.Series.MirrorRoute.opposite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9322/9564] Replayed SP03.GlobalRoute
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:484:0: 'SP03.Series.Flags.Bridge.extension_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:485:0: 'SP03.Series.Flags.Bridge.extension_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:486:0: 'SP03.Series.Flags.Bridge.extension_differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:487:0: 'SP03.Series.Flags.Bridge.Presented.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9494/9564] Replayed SP03.FlowOrbitLift
+info: symplectic-ed/lean/SP03/FlowOrbitLift.lean:130:0: 'SP03.Triple.FourSplit.FlowOrbit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9504/9564] Replayed SP03.FlowFreeOrbitCount
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:104:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:105:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9506/9564] Replayed SP03.FlowFreeFinal
+info: symplectic-ed/lean/SP03/FlowFreeFinal.lean:34:0: 'SP03.FlowFree.free_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9510/9564] Replayed SP03.FlowOrbitTwenty
+info: symplectic-ed/lean/SP03/FlowOrbitTwenty.lean:44:0: 'SP03.Triple.FourSplit.FlowOrbit.Asymmetric.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9514/9564] Replayed SP03.FlowOrbitTwentySeven
+info: symplectic-ed/lean/SP03/FlowOrbitTwentySeven.lean:50:0: 'SP03.Triple.FourSplit.FlowOrbit.Symmetric.twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9524/9564] Replayed SP03.FlowRayMap
+info: symplectic-ed/lean/SP03/FlowRayMap.lean:87:0: 'SP03.Series.DiagPhase.FlowPole.Hit.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayMap.lean:88:0: 'SP03.Series.DiagPhase.FlowPole.map_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayMap.lean:89:0: 'SP03.Series.DiagPhase.FlowPole.source_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9526/9564] Replayed SP03.FlowRayOrbit
+info: symplectic-ed/lean/SP03/FlowRayOrbit.lean:112:0: 'SP03.Series.DiagPhase.FlowPole.velocity_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9536/9564] Replayed SP03.FlowRaySwap
+info: symplectic-ed/lean/SP03/FlowRaySwap.lean:84:0: 'SP03.Series.DiagPhase.FlowPole.moving_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9538/9564] Replayed SP03.FlowRayReplace
+info: symplectic-ed/lean/SP03/FlowRayReplace.lean:59:0: 'SP03.Series.DiagPhase.FlowPole.enlarge_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayReplace.lean:60:0: 'SP03.Series.DiagPhase.FlowPole.replace_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9540/9564] Replayed SP03.FlowRayAux
+info: symplectic-ed/lean/SP03/FlowRayAux.lean:50:0: 'SP03.Series.DiagPhase.FlowPole.swappable_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9544/9564] Replayed SP03.FlowConclusion
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:142:0: 'SP03.Series.DiagPhase.PolynomialArc.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:143:0: 'SP03.Series.DiagPhase.PolynomialArc.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:144:0: 'SP03.Series.DiagPhase.PolynomialArc.at_most_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:145:0: 'SP03.Series.DiagPhase.PolynomialArc.via_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9546/9564] Replayed SP03.FlowModuli
+info: symplectic-ed/lean/SP03/FlowModuli.lean:105:0: 'SP03.FlowModuli.equation14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:106:0: 'SP03.FlowModuli.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:107:0: 'SP03.FlowModuli.target_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9548/9564] Replayed SP03.FlowResidualPath
+info: symplectic-ed/lean/SP03/FlowResidualPath.lean:86:0: 'SP03.Series.DiagPhase.Residual.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowResidualPath.lean:87:0: 'SP03.Series.DiagPhase.Residual.single_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9550/9564] Replayed SP03.FlowRaySeven
+info: symplectic-ed/lean/SP03/FlowRaySeven.lean:79:0: 'SP03.Series.DiagPhase.FlowPole.seven_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRaySeven.lean:80:0: 'SP03.Series.DiagPhase.FlowPole.seven_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRaySeven.lean:81:0: 'SP03.Series.DiagPhase.FlowPole.seven_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9552/9564] Replayed SP03.FlowRayPartial
+info: symplectic-ed/lean/SP03/FlowRayPartial.lean:126:0: 'SP03.Series.DiagPhase.FlowPole.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayPartial.lean:127:0: 'SP03.Series.DiagPhase.FlowPole.partial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayPartial.lean:128:0: 'SP03.Series.DiagPhase.FlowPole.one_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9554/9564] Built SP03.FlowRayBracket (1.8s)
+ℹ [9556/9564] Built SP03.FlowRayEdge (1.6s)
+info: symplectic-ed/lean/SP03/FlowRayEdge.lean:126:0: 'SP03.Series.BoundaryRoute.edge_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayEdge.lean:127:0: 'SP03.Series.BoundaryRoute.forced_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayEdge.lean:128:0: 'SP03.Series.BoundaryRoute.edge_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9558/9564] Built SP03.FlowRayRequired (1.3s)
+info: symplectic-ed/lean/SP03/FlowRayRequired.lean:40:0: 'SP03.Series.DiagPhase.FlowPole.required_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayRequired.lean:41:0: 'SP03.Series.DiagPhase.FlowPole.required_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9560/9564] Built SP03.Main (1.2s)
+✔ [9562/9564] Built SP03 (900ms)
+Build completed successfully (9564 jobs).

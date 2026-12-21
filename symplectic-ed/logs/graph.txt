@@ -1,0 +1,16 @@
+python3 symplectic-ed/code/graph.py
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 numpy 2.5.5 python-flint 0.9.0
+Uniform residues modulo 65537 PCG64 with seed 120319 + m. Exact arithmetic.
+m 1 degree cutoff 8 rows 1335 columns 1287 rank mod p 1286 data SHA256 3826884237c081772b2dd1ced42c97abb4aa3dee4dd1410995a757500994f7c4
+wall seconds 0.911
+m=1 candidate support 118 monomials, signed lift pending independent verification
+m 4 degree cutoff 2 rows 2259 columns 2211 rank mod p 2211 data SHA256 7fbdeb2d98aae0bba9c7d6fb11a56cc95ee6756c00aa704c2b29fec44ed33279
+wall seconds 2.325
+No graph relation through total degree two. This gives no rank-four count.
+No root approximations or isolated roots. Peak RSS in Darwin bytes 436387840
+python3 symplectic-ed/code/check_graph.py
+Python 3.15.2 SymPy 1.14.0 deterministic integer and binary polynomial identities
+Verified 118 terms against the Lean formula and checked its scalar identity
+Specialized monic polynomial T**4 - 15*T**3 + 31*T**2 - 45*T + 9 irreducible mod 2
+Generic m=1 count 4 using GraphPlane.exact_graph_plane. No numerical roots used.
+seconds 0.074 peak RSS in Darwin bytes 72679424

@@ -1,0 +1,27 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.FlowRayAux SP03.FlowRayBracket SP03.FlowRayCut SP03.FlowRayEdge SP03.FlowRayExchange SP03.FlowRayField SP03.FlowRayMap SP03.FlowRayOrbit SP03.FlowRayPartial SP03.FlowRayPencil SP03.FlowRayReplace SP03.FlowRayRequired SP03.FlowRaySeven SP03.FlowRaySwap SP03.FlowRayTransfer SP03.FlowFreeSound SP03.FlowFreeFinal SP03.FlowPoleSeven SP03.FlowTreeChart SP03.FlowConclusion SP03.FlowModuli SP03.FlowResidualCoeff SP03.FlowResidualStable SP03.FlowResidualPath SP03.Main
+replaying SP03.Main
+replaying SP03.FlowResidualPath
+replaying SP03.FlowResidualStable
+replaying SP03.FlowResidualCoeff
+replaying SP03.FlowModuli
+replaying SP03.FlowConclusion
+replaying SP03.FlowTreeChart
+replaying SP03.FlowPoleSeven
+replaying SP03.FlowFreeFinal
+replaying SP03.FlowFreeSound
+replaying SP03.FlowRayTransfer
+replaying SP03.FlowRaySwap
+replaying SP03.FlowRaySeven
+replaying SP03.FlowRayRequired
+replaying SP03.FlowRayReplace
+replaying SP03.FlowRayPencil
+replaying SP03.FlowRayPartial
+replaying SP03.FlowRayOrbit
+replaying SP03.FlowRayMap
+replaying SP03.FlowRayField
+replaying SP03.FlowRayExchange
+replaying SP03.FlowRayEdge
+replaying SP03.FlowRayCut
+replaying SP03.FlowRayBracket
+replaying SP03.FlowRayAux
+Exit code 0

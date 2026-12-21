@@ -1,0 +1,20 @@
+3.15.2 Darwin python-flint 0.9.0
+Exact prime field. Zero-based indices. Deterministic. No root enumeration.
+degree 2 rank 95 free 205 seconds 0.019198333990061656
+degree 3 before 573 after 220
+degree 4 before 326 after 1
+degree 5 before 360 after 0
+{'prime': 1009, 'diagonal': [1, 5, 12, 70, 23, 68, 83, 37], 'marks': [(3, 0), (3, 1)], 'unmarked': [24, 205, 573, 326, 360], 'marked': [220, 1, 0]}
+seconds 5.111969708988909 maxrss (Darwin bytes, Linux KiB) 176128000
+3.15.2 Darwin python-flint 0.9.0
+linear nullity 22 quadratic rank 95
+degree 3 blocks 16 rank 1804 corank 220 nonzero functional entries 0
+degree 4 blocks 16 rank 12649 corank 1 nonzero functional entries 36
+coordinate fourth powers vanish termwise on 52 monomials
+degree 5 commutation rank 22 of 22 quotient zero
+All 64 fifth powers vanish in the homogeneous quotient. No affine root count.
+seconds 2.9035411670047324 maxrss (Darwin bytes, Linux KiB) 82919424
+3.15.2 Darwin python-flint 0.9.0
+linear pivots 42 quartic columns 946 pivots 945 raw products 22608 goals 52
+source quadrics 85
+seconds 1.6652242080017459 maxrss (Darwin bytes, Linux KiB) 253509632

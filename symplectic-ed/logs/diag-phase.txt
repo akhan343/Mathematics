@@ -1,0 +1,31 @@
+python3 code/diag_phase_jet.py
+Python 3.15.2 NumPy 2.5.5 python-flint 0.9.0
+prime 1009 i 469 diagonal in grouped order [253 548 758 464 720 188 294 828]
+leading rank 26
+chart widths 25 10
+Hessian widths 6 22 7
+g2 compat v length 35
+Q rank 7 constant 702 b [  0 188   0 718 494   0   0]
+critical coefficient 531
+seconds 0.24368204100755975
+peak RSS (Darwin bytes, Linux KiB) 40992768
+python3 code/diag_phase_border.py
+Python 3.15.2
+trace prime 373 i 104
+angle 28-minor 29-minor scalar
+54 229 317 52
+69 264 228 348
+304 264 145 25
+319 229 56 321
+stationary prime 4201 i 1154
+angle 28-minor 29-minor scalar
+532 346 1461 1793
+916 2057 707 3710
+1074 3772 1288 3279
+2034 2962 976 871
+2167 2962 3225 3330
+3127 3772 2913 922
+3285 2057 3494 491
+3669 346 2740 2408
+seconds 0.63481108302949
+peak RSS (Darwin bytes, Linux KiB) 16220160

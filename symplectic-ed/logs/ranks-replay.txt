@@ -1,0 +1,3 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SparseRanks
+replaying SP03.SparseRanks
+Exit code 0

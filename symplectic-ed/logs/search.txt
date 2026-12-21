@@ -1,0 +1,444 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 numpy 2.5.5 scipy 1.18.1 python-flint 0.9.0
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+macOS arm64, binary64. Each run used 5 worker threads. RSS in bytes. Method 1-8 is defined in code/schur.cpp. Run plans are in code/schur.py.
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 1
+numpy 2.5.5 seed 82541 binary64 512 40 scale 0.17 cap 350
+512 failed 165 different 161 contraction_failed 0 new 0 cost (median) 219.5 seconds 0.4093152080022264 maxrss 148013056
+candidate 2482 magnitude 61.7191700494505 r 1/140737488355328
+candidate 3656 magnitude 9.896022886893888 r 1/1125899906842624
+5632 failed 1636 different 1972 contraction_failed 0 new 2 cost (median) 208.5 seconds 3.743383207998704 maxrss 156106752
+candidate 10008 magnitude 25.126526955749934 r 1/281474976710656
+10752 failed 3070 different 3792 contraction_failed 0 new 3 cost (median) 208.0 seconds 7.069690417003585 maxrss 156286976
+candidate 11243 magnitude 1.9022173948948058 r 1/4503599627370496
+candidate 14993 magnitude 33.28722661536418 r 1/281474976710656
+15872 failed 4589 different 5634 contraction_failed 0 new 5 cost (median) 190.5 seconds 10.546162292012013 maxrss 156303360
+candidate 18369 magnitude 107.32158269906404 r 1/140737488355328
+candidate 19384 magnitude 2.330810452674768 r 1/4503599627370496
+20480 failed 5879 different 7287 contraction_failed 0 new 7 cost (median) 213.5 seconds 13.676192417013226 maxrss 156319744
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 2
+numpy 2.5.5 seed 93144 binary64 512 100 scale 0.04 cap 300
+512 failed 14 different 25 contraction_failed 0 new 0 cost (median) 58.0 seconds 0.19246241601649672 maxrss 148144128
+5632 failed 251 different 288 contraction_failed 0 new 0 cost (median) 58.0 seconds 1.4136609160050284 maxrss 152748032
+10752 failed 483 different 567 contraction_failed 0 new 0 cost (median) 57.0 seconds 2.6229961659992114 maxrss 152764416
+15872 failed 736 different 837 contraction_failed 0 new 0 cost (median) 57.0 seconds 3.8621737910143565 maxrss 152764416
+20992 failed 948 different 1108 contraction_failed 0 new 0 cost (median) 58.0 seconds 5.115535707998788 maxrss 152764416
+26112 failed 1194 different 1392 contraction_failed 0 new 0 cost (median) 55.0 seconds 6.411903166008415 maxrss 152764416
+31232 failed 1429 different 1664 contraction_failed 0 new 0 cost (median) 57.0 seconds 7.68069400000968 maxrss 152764416
+36352 failed 1654 different 1924 contraction_failed 0 new 0 cost (median) 57.0 seconds 8.956886500003748 maxrss 152764416
+41472 failed 1896 different 2174 contraction_failed 0 new 0 cost (median) 57.0 seconds 10.260704540996812 maxrss 152764416
+46592 failed 2154 different 2450 contraction_failed 0 new 0 cost (median) 60.0 seconds 11.582201707991771 maxrss 152764416
+51200 failed 2385 different 2666 contraction_failed 0 new 0 cost (median) 57.5 seconds 12.770038290997036 maxrss 152764416
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 3
+numpy 2.5.5 seed 815613 binary64 512 100 scale 0.36 cap 390
+512 failed 258 different 223 contraction_failed 0 new 0 cost (median) 391.0 seconds 0.5561233329935931 maxrss 148045824
+candidate 2519 magnitude 120.66242760331177 r 1/70368744177664
+5632 failed 2937 different 2385 contraction_failed 0 new 1 cost (median) 391.0 seconds 5.363636833004421 maxrss 156155904
+candidate 9061 magnitude 116.2883105422875 r 1/70368744177664
+10752 failed 5638 different 4537 contraction_failed 0 new 2 cost (median) 391.0 seconds 10.419735083007254 maxrss 156254208
+candidate 13404 magnitude 204.8566212864249 r 1/70368744177664
+15872 failed 8275 different 6765 contraction_failed 0 new 3 cost (median) 387.5 seconds 15.510298875014996 maxrss 156254208
+candidate 16046 magnitude 4.527502301988778 r 1/2251799813685248
+candidate 17772 magnitude 16.23209412434112 r 1/562949953421312
+candidate 18177 magnitude 9.896022886893888 r 1/1125899906842624
+20992 failed 10882 different 9014 contraction_failed 0 new 6 cost (median) 391.0 seconds 20.6695922910003 maxrss 156467200
+candidate 24776 magnitude 266.75884179911594 r 1/35184372088832
+candidate 24922 magnitude 281.0665855802917 r 1/35184372088832
+26112 failed 13538 different 11210 contraction_failed 0 new 8 cost (median) 391.0 seconds 25.883244083001046 maxrss 156467200
+candidate 29096 magnitude 103.76897404014173 r 1/70368744177664
+31232 failed 16198 different 13384 contraction_failed 0 new 9 cost (median) 391.0 seconds 31.098551583010703 maxrss 156467200
+candidate 32782 magnitude 107.13631476821729 r 1/70368744177664
+candidate 34986 magnitude 12.809469368515163 r 1/562949953421312
+candidate 36126 magnitude 130.1207758451386 r 1/70368744177664
+candidate 36144 magnitude 67.47279255090561 r 1/140737488355328
+36352 failed 18810 different 15643 contraction_failed 0 new 13 cost (median) 391.0 seconds 36.32576016601524 maxrss 156467200
+candidate 37279 magnitude 76.44725176293066 r 1/70368744177664
+41472 failed 21508 different 17811 contraction_failed 0 new 14 cost (median) 391.0 seconds 41.59135404101107 maxrss 156467200
+46592 failed 24159 different 20015 contraction_failed 0 new 14 cost (median) 391.0 seconds 46.84056420798879 maxrss 156467200
+candidate 48130 magnitude 45.108206506246646 r 1/140737488355328
+51200 failed 26516 different 22020 contraction_failed 0 new 15 cost (median) 391.0 seconds 52.140734665998025 maxrss 156467200
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 4
+numpy 2.5.5 seed 78145 binary64 512 130 scale 0.155 cap 270
+512 failed 278 different 90 contraction_failed 0 new 0 cost (median) 268.0 seconds 0.6192290420003701 maxrss 149028864
+candidate 1788 magnitude 103.76897404014173 r 1/70368744177664
+candidate 2295 magnitude 6.919466280765582 r 1/1125899906842624
+candidate 4063 magnitude 12.953472627875408 r 1/562949953421312
+candidate 5344 magnitude 75.8427130859292 r 1/140737488355328
+5632 failed 2911 different 1075 contraction_failed 0 new 4 cost (median) 220.0 seconds 4.010241500014672 maxrss 161382400
+candidate 6948 magnitude 2.330810452674768 r 1/4503599627370496
+10752 failed 5581 different 2073 contraction_failed 1 new 5 cost (median) 242.0 seconds 7.302158458012855 maxrss 161431552
+15872 failed 8322 different 2988 contraction_failed 1 new 5 cost (median) 271.0 seconds 10.594764417008264 maxrss 161431552
+candidate 15944 magnitude 83.3656694037773 r 1/70368744177664
+20992 failed 11083 different 3932 contraction_failed 1 new 6 cost (median) 262.5 seconds 13.915225333010312 maxrss 161480704
+candidate 23024 magnitude 9.2346021542914 r 1/1125899906842624
+candidate 24690 magnitude 12.809469368515163 r 1/562949953421312
+26112 failed 13833 different 4857 contraction_failed 1 new 8 cost (median) 257.0 seconds 17.235859917011112 maxrss 161480704
+candidate 29747 magnitude 9.896022886893888 r 1/1125899906842624
+31232 failed 16487 different 5865 contraction_failed 1 new 9 cost (median) 252.5 seconds 20.739727458014386 maxrss 161480704
+candidate 31651 magnitude 121.55087778849139 r 1/70368744177664
+36352 failed 19181 different 6812 contraction_failed 1 new 10 cost (median) 221.5 seconds 24.24492283302243 maxrss 161480704
+candidate 37075 magnitude 76.44725176293066 r 1/70368744177664
+41472 failed 21938 different 7786 contraction_failed 1 new 11 cost (median) 271.0 seconds 27.66552775001037 maxrss 161480704
+candidate 44880 magnitude 2.529785315820207 r 1/4503599627370496
+46592 failed 24665 different 8708 contraction_failed 1 new 12 cost (median) 263.5 seconds 31.06902954200632 maxrss 161480704
+candidate 47670 magnitude 107.32158269906404 r 1/140737488355328
+51712 failed 27351 different 9715 contraction_failed 1 new 13 cost (median) 219.0 seconds 34.47794729200541 maxrss 161480704
+56832 failed 30015 different 10681 contraction_failed 1 new 13 cost (median) 254.0 seconds 37.849225625017425 maxrss 161480704
+61952 failed 32768 different 11624 contraction_failed 1 new 13 cost (median) 252.0 seconds 41.24909395800205 maxrss 161480704
+66560 failed 35182 different 12489 contraction_failed 1 new 13 cost (median) 262.0 seconds 44.29128983299597 maxrss 161480704
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 5
+numpy 2.5.5 seed 1439 binary64 512 10 scale 0.033 cap 310
+512 failed 263 different 6 contraction_failed 0 new 0 cost (median) 306.5 seconds 2.258764958009124 maxrss 148258816
+candidate 3224 magnitude 121.55087778849139 r 1/70368744177664
+5120 failed 2550 different 97 contraction_failed 0 new 1 cost (median) 288.0 seconds 20.786287791997893 maxrss 156352512
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 6
+numpy 2.5.5 seed 31392 binary64 512 320 scale 0.225 cap 320
+512 failed 196 different 227 contraction_failed 0 new 0 cost (median) 255.5 seconds 0.42356470797676593 maxrss 148094976
+candidate 1507 magnitude 2.529785315820207 r 1/4503599627370496
+candidate 2290 magnitude 53.351222401654404 r 1/140737488355328
+5632 failed 1997 different 2430 contraction_failed 0 new 2 cost (median) 231.0 seconds 3.7831652909808327 maxrss 156418048
+candidate 6692 magnitude 4.527502301988778 r 1/2251799813685248
+10752 failed 3810 different 4628 contraction_failed 0 new 3 cost (median) 220.5 seconds 7.295580374979181 maxrss 156483584
+candidate 12619 magnitude 12.809469368515163 r 1/562949953421312
+15872 failed 5576 different 6810 contraction_failed 0 new 4 cost (median) 224.0 seconds 10.819474874995649 maxrss 156483584
+20992 failed 7325 different 9051 contraction_failed 0 new 4 cost (median) 211.5 seconds 14.361119915993186 maxrss 156483584
+candidate 25901 magnitude 17.85900648317446 r 1/562949953421312
+26112 failed 9024 different 11354 contraction_failed 0 new 5 cost (median) 214.5 seconds 17.969469832984032 maxrss 156499968
+candidate 27236 magnitude 8.113202572292256 r 1/1125899906842624
+candidate 27556 magnitude 16.23209412434112 r 1/562949953421312
+candidate 30217 magnitude 10.27023009518401 r 1/1125899906842624
+31232 failed 10799 different 13652 contraction_failed 0 new 8 cost (median) 228.0 seconds 21.696141915977933 maxrss 156631040
+candidate 31756 magnitude 94.43811159797653 r 1/70368744177664
+candidate 32065 magnitude 1.9022173948948058 r 1/4503599627370496
+36352 failed 12594 different 15902 contraction_failed 0 new 10 cost (median) 242.0 seconds 25.473914457979845 maxrss 156631040
+41472 failed 14395 different 18071 contraction_failed 0 new 10 cost (median) 216.5 seconds 29.180886374990223 maxrss 156631040
+46592 failed 16163 different 20282 contraction_failed 0 new 10 cost (median) 216.5 seconds 32.86055470799329 maxrss 156631040
+candidate 50240 magnitude 82.47901804072502 r 1/70368744177664
+51712 failed 17970 different 22502 contraction_failed 0 new 11 cost (median) 238.5 seconds 36.58121358297649 maxrss 156631040
+candidate 55157 magnitude 75.8427130859292 r 1/140737488355328
+56832 failed 19752 different 24745 contraction_failed 0 new 12 cost (median) 233.0 seconds 40.410828082996886 maxrss 156631040
+candidate 60512 magnitude 6.919466280765582 r 1/1125899906842624
+61952 failed 21573 different 26980 contraction_failed 0 new 13 cost (median) 212.5 seconds 44.22500412497902 maxrss 156631040
+candidate 63304 magnitude 12.953472627875408 r 1/562949953421312
+67072 failed 23361 different 29217 contraction_failed 0 new 14 cost (median) 223.0 seconds 47.943164875003276 maxrss 156631040
+72192 failed 25171 different 31471 contraction_failed 0 new 14 cost (median) 229.0 seconds 51.683996290987125 maxrss 156631040
+77312 failed 26997 different 33693 contraction_failed 0 new 14 cost (median) 230.0 seconds 55.40057458297815 maxrss 156631040
+candidate 80541 magnitude 113.49338907183113 r 1/70368744177664
+82432 failed 28786 different 35976 contraction_failed 0 new 15 cost (median) 225.0 seconds 59.13440387498122 maxrss 156631040
+candidate 84063 magnitude 2.330810452674768 r 1/4503599627370496
+candidate 87546 magnitude 88.30120937126692 r 1/140737488355328
+87552 failed 30606 different 38185 contraction_failed 0 new 17 cost (median) 224.0 seconds 63.1090122909809 maxrss 156631040
+candidate 88429 magnitude 76.44725176293066 r 1/70368744177664
+candidate 89482 magnitude 9.896022886893888 r 1/1125899906842624
+92672 failed 32412 different 40396 contraction_failed 0 new 19 cost (median) 225.0 seconds 67.18386550000287 maxrss 156631040
+candidate 95291 magnitude 67.47279255090561 r 1/140737488355328
+97792 failed 34200 different 42574 contraction_failed 0 new 20 cost (median) 220.0 seconds 71.02004912498523 maxrss 156631040
+candidate 98728 magnitude 78.13677704009301 r 1/140737488355328
+102912 failed 36047 different 44784 contraction_failed 0 new 21 cost (median) 221.0 seconds 75.11186379098217 maxrss 156631040
+108032 failed 37769 different 47030 contraction_failed 0 new 21 cost (median) 215.0 seconds 78.83981966599822 maxrss 156631040
+candidate 111203 magnitude 1.694238431822489 r 1/4503599627370496
+113152 failed 39566 different 49309 contraction_failed 0 new 22 cost (median) 223.5 seconds 82.67013629098074 maxrss 156631040
+candidate 116524 magnitude 3.005958139075351 r 1/2251799813685248
+candidate 116580 magnitude 9.2346021542914 r 1/1125899906842624
+118272 failed 41384 different 51500 contraction_failed 0 new 24 cost (median) 233.5 seconds 86.53671891600243 maxrss 156631040
+candidate 121509 magnitude 357.91472813966226 r 1/17592186044416
+candidate 122042 magnitude 340.11033790222257 r 1/17592186044416
+123392 failed 43169 different 53724 contraction_failed 0 new 26 cost (median) 221.0 seconds 90.3774501659791 maxrss 156631040
+128512 failed 44971 different 55943 contraction_failed 0 new 26 cost (median) 236.0 seconds 94.238935707981 maxrss 156631040
+candidate 133108 magnitude 543.6715419623365 r 1/17592186044416
+133632 failed 46819 different 58123 contraction_failed 0 new 27 cost (median) 222.5 seconds 98.2600589999929 maxrss 156631040
+138752 failed 48693 different 60282 contraction_failed 0 new 27 cost (median) 232.0 seconds 102.1030894999858 maxrss 156631040
+143872 failed 50409 different 62535 contraction_failed 0 new 27 cost (median) 214.0 seconds 106.13229433298693 maxrss 156631040
+148992 failed 52191 different 64783 contraction_failed 0 new 27 cost (median) 205.5 seconds 110.14229658298427 maxrss 156631040
+154112 failed 53954 different 67019 contraction_failed 0 new 27 cost (median) 233.0 seconds 113.93128341599368 maxrss 156631040
+159232 failed 55714 different 69257 contraction_failed 0 new 27 cost (median) 219.0 seconds 117.68258204098674 maxrss 156631040
+163840 failed 57348 different 71226 contraction_failed 0 new 27 cost (median) 219.5 seconds 121.12655429099686 maxrss 156631040
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 7
+numpy 2.5.5 seed 178211 binary64 512 56 scale 0.17 cap 380
+512 failed 338 different 105 contraction_failed 0 new 0 cost (median) 381.0 seconds 2.2153214999998454 maxrss 148258816
+candidate 1070 magnitude 10.27023009518401 r 1/1125899906842624
+candidate 5542 magnitude 149.59697359560676 r 1/70368744177664
+5632 failed 3695 different 1127 contraction_failed 0 new 2 cost (median) 382.0 seconds 24.572581540996907 maxrss 154222592
+candidate 5944 magnitude 78.13677704009301 r 1/140737488355328
+candidate 10087 magnitude 144.43126496621986 r 1/70368744177664
+candidate 10549 magnitude 6.919466280765582 r 1/1125899906842624
+10752 failed 7031 different 2142 contraction_failed 0 new 5 cost (median) 381.5 seconds 47.718446165992646 maxrss 154746880
+candidate 10878 magnitude 17.85900648317446 r 1/562949953421312
+candidate 13339 magnitude 376.0989992199444 r 1/35184372088832
+candidate 13653 magnitude 87.12801616681887 r 1/140737488355328
+candidate 15442 magnitude 79.08440362129402 r 1/140737488355328
+15872 failed 10390 different 3163 contraction_failed 0 new 9 cost (median) 382.0 seconds 71.20936837498448 maxrss 154746880
+candidate 20949 magnitude 30.345962521659192 r 1/281474976710656
+20992 failed 13736 different 4194 contraction_failed 0 new 10 cost (median) 382.0 seconds 95.42838887500693 maxrss 154746880
+candidate 24280 magnitude 91.04252548374957 r 1/140737488355328
+candidate 24484 magnitude 45.108206506246646 r 1/140737488355328
+26112 failed 17142 different 5181 contraction_failed 0 new 12 cost (median) 381.0 seconds 119.62371708298451 maxrss 154746880
+candidate 28041 magnitude 257.390212062795 r 1/35184372088832
+28672 failed 18832 different 5691 contraction_failed 0 new 13 cost (median) 382.0 seconds 131.85508658300387 maxrss 154746880
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 8
+numpy 2.5.5 seed 774421 binary64 512 256 scale 0.218 cap 440
+512 failed 110 different 264 contraction_failed 0 new 0 cost (median) 230.5 seconds 0.5063673339900561 maxrss 148471808
+candidate 1616 magnitude 340.2050136196654 r 1/35184372088832
+candidate 2507 magnitude 278.3315318267666 r 1/35184372088832
+candidate 2627 magnitude 149.59697359560676 r 1/70368744177664
+candidate 2810 magnitude 107.13631476821729 r 1/70368744177664
+candidate 3385 magnitude 89.2578871488424 r 1/140737488355328
+candidate 3982 magnitude 208.3652989714649 r 1/35184372088832
+5632 failed 1194 different 2998 contraction_failed 0 new 6 cost (median) 222.5 seconds 4.886148416990181 maxrss 157007872
+candidate 6739 magnitude 9.2346021542914 r 1/1125899906842624
+candidate 7026 magnitude 357.91472813966226 r 1/17592186044416
+candidate 7841 magnitude 3.005958139075351 r 1/2251799813685248
+10752 failed 2322 different 5741 contraction_failed 0 new 9 cost (median) 209.5 seconds 9.32376545900479 maxrss 157089792
+candidate 12426 magnitude 53.351222401654404 r 1/140737488355328
+candidate 14355 magnitude 42.9413100700111 r 1/281474976710656
+candidate 15378 magnitude 4.527502301988778 r 1/2251799813685248
+15872 failed 3462 different 8452 contraction_failed 0 new 12 cost (median) 207.5 seconds 13.814609624998411 maxrss 157089792
+candidate 18143 magnitude 67.47279255090561 r 1/140737488355328
+20992 failed 4571 different 11198 contraction_failed 0 new 13 cost (median) 210.0 seconds 18.295931125001516 maxrss 157106176
+candidate 21573 magnitude 10.27023009518401 r 1/1125899906842624
+candidate 22276 magnitude 2.330810452674768 r 1/4503599627370496
+candidate 22564 magnitude 94.43811159797653 r 1/70368744177664
+candidate 23192 magnitude 103.76897404014173 r 1/70368744177664
+candidate 23668 magnitude 87.12801616681887 r 1/140737488355328
+candidate 24785 magnitude 2.529785315820207 r 1/4503599627370496
+26112 failed 5730 different 13860 contraction_failed 0 new 19 cost (median) 209.0 seconds 22.906213292008033 maxrss 157122560
+candidate 27461 magnitude 76.44725176293066 r 1/70368744177664
+candidate 27563 magnitude 256.00457711870433 r 1/35184372088832
+31232 failed 6828 different 16673 contraction_failed 0 new 21 cost (median) 214.0 seconds 27.604347167012747 maxrss 157122560
+36352 failed 7952 different 19405 contraction_failed 0 new 21 cost (median) 209.0 seconds 32.17436624999391 maxrss 157122560
+candidate 37054 magnitude 97.13164003412238 r 1/70368744177664
+candidate 37072 magnitude 83.3656694037773 r 1/70368744177664
+candidate 37201 magnitude 202.54585672477737 r 1/35184372088832
+candidate 38506 magnitude 649.0691919395136 r 1/17592186044416
+41472 failed 9101 different 22137 contraction_failed 0 new 25 cost (median) 205.0 seconds 36.86973412500811 maxrss 157122560
+candidate 44476 magnitude 87.8620311206105 r 1/140737488355328
+candidate 44491 magnitude 99.41309429030991 r 1/140737488355328
+candidate 44678 magnitude 81.73494350550004 r 1/140737488355328
+46592 failed 10247 different 24884 contraction_failed 0 new 28 cost (median) 211.5 seconds 41.58835579198785 maxrss 157122560
+candidate 50068 magnitude 79.08440362129402 r 1/140737488355328
+51712 failed 11363 different 27623 contraction_failed 0 new 29 cost (median) 223.5 seconds 46.305308125010924 maxrss 157122560
+56832 failed 12434 different 30402 contraction_failed 0 new 29 cost (median) 223.0 seconds 51.07941741700051 maxrss 157122560
+candidate 57583 magnitude 75.8427130859292 r 1/140737488355328
+candidate 58926 magnitude 1.694238431822489 r 1/4503599627370496
+candidate 58959 magnitude 543.6715419623365 r 1/17592186044416
+candidate 59634 magnitude 25.126526955749934 r 1/281474976710656
+61952 failed 13546 different 33156 contraction_failed 0 new 33 cost (median) 223.5 seconds 55.93871291700634 maxrss 157122560
+candidate 64814 magnitude 1.9022173948948058 r 1/4503599627370496
+67072 failed 14675 different 35856 contraction_failed 0 new 34 cost (median) 238.0 seconds 60.74296995901386 maxrss 157122560
+candidate 68380 magnitude 6.919466280765582 r 1/1125899906842624
+72192 failed 15810 different 38541 contraction_failed 0 new 35 cost (median) 225.5 seconds 65.51702829200076 maxrss 157122560
+candidate 74674 magnitude 111.44658352254739 r 1/70368744177664
+77312 failed 16963 different 41246 contraction_failed 0 new 36 cost (median) 211.0 seconds 70.53286662499886 maxrss 157122560
+candidate 77583 magnitude 364.2017016270971 r 1/35184372088832
+candidate 77917 magnitude 99.6398964022479 r 1/70368744177664
+82432 failed 18103 different 43938 contraction_failed 0 new 38 cost (median) 208.0 seconds 75.42083937500138 maxrss 157122560
+candidate 83765 magnitude 82.47901804072502 r 1/70368744177664
+candidate 83952 magnitude 33.28722661536418 r 1/281474976710656
+candidate 85586 magnitude 241.55431773906855 r 1/35184372088832
+candidate 85819 magnitude 2912.1579647439503 r 1/1099511627776
+87552 failed 19194 different 46730 contraction_failed 0 new 42 cost (median) 234.0 seconds 80.37277466699015 maxrss 157122560
+candidate 87875 magnitude 322.8522909508463 r 1/35184372088832
+92672 failed 20392 different 49435 contraction_failed 0 new 43 cost (median) 217.0 seconds 85.29257733401028 maxrss 157122560
+candidate 96021 magnitude 65.3758798156032 r 1/140737488355328
+candidate 97449 magnitude 17.85900648317446 r 1/562949953421312
+97792 failed 21549 different 52121 contraction_failed 0 new 45 cost (median) 234.0 seconds 90.18291891700937 maxrss 157122560
+candidate 98141 magnitude 12.809469368515163 r 1/562949953421312
+candidate 100445 magnitude 12.953472627875408 r 1/562949953421312
+candidate 100977 magnitude 81.98550686897727 r 1/140737488355328
+102912 failed 22710 different 54837 contraction_failed 0 new 48 cost (median) 206.5 seconds 95.1836324169999 maxrss 157122560
+108032 failed 23855 different 57567 contraction_failed 0 new 48 cost (median) 215.5 seconds 99.9507491250115 maxrss 157122560
+candidate 111299 magnitude 8.113202572292256 r 1/1125899906842624
+113152 failed 25030 different 60283 contraction_failed 0 new 49 cost (median) 223.5 seconds 104.83448874999885 maxrss 157122560
+candidate 115326 magnitude 271.8660631759861 r 1/35184372088832
+candidate 117186 magnitude 305.14389744516114 r 1/35184372088832
+candidate 117866 magnitude 9.896022886893888 r 1/1125899906842624
+118272 failed 26192 different 62977 contraction_failed 0 new 52 cost (median) 232.5 seconds 109.79668595900876 maxrss 157122560
+123392 failed 27348 different 65704 contraction_failed 0 new 52 cost (median) 235.5 seconds 114.65971916701528 maxrss 157122560
+candidate 127811 magnitude 83.4948966237152 r 1/140737488355328
+128512 failed 28453 different 68437 contraction_failed 0 new 53 cost (median) 223.0 seconds 119.50576162501238 maxrss 157122560
+candidate 128806 magnitude 78.13677704009301 r 1/140737488355328
+131072 failed 29057 different 69786 contraction_failed 0 new 54 cost (median) 232.5 seconds 122.2969376250112 maxrss 157122560
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 9
+numpy 2.5.5 seed 293144 binary64 512 274 scale 0.176 cap 470
+candidate 135 magnitude 12.953472627875408 r 1/562949953421312
+512 failed 182 different 195 contraction_failed 0 new 1 cost (median) 350.0 seconds 0.815191583998967 maxrss 151502848
+candidate 1306 magnitude 30.345962521659192 r 1/281474976710656
+candidate 4822 magnitude 99.41309429030991 r 1/140737488355328
+5632 failed 2042 different 2090 contraction_failed 0 new 3 cost (median) 365.0 seconds 8.38943566699163 maxrss 155598848
+candidate 7071 magnitude 75.8427130859292 r 1/140737488355328
+candidate 7860 magnitude 111.44658352254739 r 1/70368744177664
+candidate 10603 magnitude 281.0665855802917 r 1/35184372088832
+10752 failed 3854 different 4039 contraction_failed 0 new 6 cost (median) 319.0 seconds 16.18774687498808 maxrss 155648000
+candidate 11374 magnitude 9.2346021542914 r 1/1125899906842624
+candidate 11721 magnitude 395.33996337183834 r 1/17592186044416
+candidate 13116 magnitude 8.113202572292256 r 1/1125899906842624
+candidate 13141 magnitude 72.13629320576374 r 1/140737488355328
+candidate 14163 magnitude 26.817075220902144 r 1/281474976710656
+15872 failed 5675 different 5998 contraction_failed 0 new 11 cost (median) 341.0 seconds 23.965114458987955 maxrss 155893760
+candidate 18070 magnitude 87.8620311206105 r 1/140737488355328
+candidate 18237 magnitude 2912.1579647439503 r 1/1099511627776
+candidate 18390 magnitude 25.126526955749934 r 1/281474976710656
+candidate 19012 magnitude 241.56925652698132 r 1/35184372088832
+candidate 19036 magnitude 16.23209412434112 r 1/562949953421312
+20992 failed 7556 different 7892 contraction_failed 0 new 16 cost (median) 367.5 seconds 32.66394233398023 maxrss 155893760
+candidate 22559 magnitude 120.66242760331177 r 1/70368744177664
+candidate 26105 magnitude 113.49338907183113 r 1/70368744177664
+26112 failed 9393 different 9828 contraction_failed 0 new 18 cost (median) 330.0 seconds 40.68421683399356 maxrss 155893760
+candidate 27461 magnitude 257.390212062795 r 1/35184372088832
+31232 failed 11170 different 11781 contraction_failed 0 new 19 cost (median) 338.5 seconds 48.47335508398828 maxrss 155893760
+candidate 33574 magnitude 87.12801616681887 r 1/140737488355328
+candidate 33704 magnitude 33.28722661536418 r 1/281474976710656
+candidate 34384 magnitude 81.98550686897727 r 1/140737488355328
+candidate 34659 magnitude 10.27023009518401 r 1/1125899906842624
+36352 failed 12999 different 13716 contraction_failed 0 new 23 cost (median) 371.0 seconds 56.67551066700253 maxrss 155893760
+candidate 38352 magnitude 4.527502301988778 r 1/2251799813685248
+candidate 39724 magnitude 83.4948966237152 r 1/140737488355328
+candidate 41294 magnitude 42.9413100700111 r 1/281474976710656
+41472 failed 14776 different 15691 contraction_failed 0 new 26 cost (median) 324.5 seconds 64.60520408398588 maxrss 155893760
+candidate 42245 magnitude 441.94042453138223 r 1/35184372088832
+candidate 43004 magnitude 144.43126496621986 r 1/70368744177664
+46592 failed 16612 different 17631 contraction_failed 0 new 28 cost (median) 341.5 seconds 72.66230641698348 maxrss 155893760
+51712 failed 18400 different 19609 contraction_failed 0 new 28 cost (median) 341.0 seconds 80.59032758398098 maxrss 155893760
+candidate 56723 magnitude 78.13677704009301 r 1/140737488355328
+56832 failed 20233 different 21577 contraction_failed 0 new 29 cost (median) 351.5 seconds 88.82746445899829 maxrss 155893760
+candidate 58252 magnitude 17.85900648317446 r 1/562949953421312
+candidate 60879 magnitude 340.2050136196654 r 1/35184372088832
+61952 failed 22047 different 23539 contraction_failed 0 new 31 cost (median) 352.0 seconds 96.84108945899061 maxrss 155893760
+candidate 63934 magnitude 81.73494350550004 r 1/140737488355328
+candidate 65887 magnitude 271.8660631759861 r 1/35184372088832
+67072 failed 23911 different 25478 contraction_failed 0 new 33 cost (median) 377.0 seconds 104.87206925000646 maxrss 155893760
+candidate 68681 magnitude 357.62684369010293 r 1/17592186044416
+candidate 72131 magnitude 53.351222401654404 r 1/140737488355328
+72192 failed 25746 different 27421 contraction_failed 0 new 35 cost (median) 351.5 seconds 112.99674866700661 maxrss 155893760
+77312 failed 27565 different 29416 contraction_failed 0 new 35 cost (median) 337.5 seconds 120.94921837499714 maxrss 155893760
+82432 failed 29372 different 31405 contraction_failed 0 new 35 cost (median) 323.5 seconds 128.93457283399766 maxrss 155893760
+candidate 83898 magnitude 158.8313095127747 r 1/35184372088832
+candidate 86866 magnitude 376.0989992199444 r 1/35184372088832
+87552 failed 31121 different 33430 contraction_failed 0 new 37 cost (median) 313.5 seconds 136.97805091697956 maxrss 155893760
+candidate 88065 magnitude 82.47901804072502 r 1/70368744177664
+candidate 91095 magnitude 89.2578871488424 r 1/140737488355328
+92672 failed 32952 different 35366 contraction_failed 0 new 39 cost (median) 355.0 seconds 145.09051091698348 maxrss 155893760
+candidate 96116 magnitude 1.694238431822489 r 1/4503599627370496
+97792 failed 34789 different 37321 contraction_failed 0 new 40 cost (median) 335.5 seconds 153.22298091699486 maxrss 155893760
+candidate 97879 magnitude 107.13631476821729 r 1/70368744177664
+candidate 98130 magnitude 94.43811159797653 r 1/70368744177664
+candidate 99060 magnitude 61.7191700494505 r 1/140737488355328
+candidate 99199 magnitude 88.30120937126692 r 1/140737488355328
+candidate 102200 magnitude 76.44725176293066 r 1/70368744177664
+102912 failed 36544 different 39350 contraction_failed 0 new 45 cost (median) 328.5 seconds 162.27443691698136 maxrss 155893760
+candidate 103132 magnitude 1.9022173948948058 r 1/4503599627370496
+108032 failed 38332 different 41332 contraction_failed 0 new 46 cost (median) 331.0 seconds 171.4539692089893 maxrss 155893760
+113152 failed 40139 different 43286 contraction_failed 0 new 46 cost (median) 359.0 seconds 180.54491666698596 maxrss 155893760
+candidate 117898 magnitude 151.68428304205528 r 1/70368744177664
+candidate 118005 magnitude 318.93439846907705 r 1/35184372088832
+candidate 118027 magnitude 45.108206506246646 r 1/140737488355328
+118272 failed 41956 different 45223 contraction_failed 0 new 49 cost (median) 343.0 seconds 189.90385450000758 maxrss 155893760
+123392 failed 43756 different 47196 contraction_failed 0 new 49 cost (median) 363.0 seconds 198.0806831670052 maxrss 155893760
+candidate 128003 magnitude 2.330810452674768 r 1/4503599627370496
+128512 failed 45613 different 49127 contraction_failed 0 new 50 cost (median) 340.0 seconds 206.28411854198202 maxrss 155893760
+candidate 128810 magnitude 103.76897404014173 r 1/70368744177664
+candidate 129074 magnitude 60.23401569982798 r 1/140737488355328
+candidate 131850 magnitude 202.54585672477737 r 1/35184372088832
+133632 failed 47389 different 51132 contraction_failed 0 new 53 cost (median) 327.0 seconds 214.35631695899065 maxrss 155893760
+candidate 135940 magnitude 12.809469368515163 r 1/562949953421312
+candidate 137977 magnitude 278.3315318267666 r 1/35184372088832
+138752 failed 49229 different 53109 contraction_failed 0 new 55 cost (median) 343.5 seconds 222.51737824999145 maxrss 155893760
+140288 failed 49775 different 53705 contraction_failed 0 new 55 cost (median) 326.5 seconds 224.94744341698242 maxrss 155893760
+VECLIB_MAXIMUM_THREADS=1 python3 code/schur.py 10
+numpy 2.5.5 seed 837121 binary64 512 210 scale 0.267 cap 560
+candidate 90 magnitude 180.13995545947938 r 1/70368744177664
+512 failed 127 different 309 contraction_failed 0 new 1 cost (median) 288.0 seconds 0.7536187910009176 maxrss 152256512
+candidate 895 magnitude 26.817075220902144 r 1/281474976710656
+5632 failed 1341 different 3436 contraction_failed 0 new 2 cost (median) 274.0 seconds 7.673060958011774 maxrss 156008448
+candidate 7276 magnitude 278.3315318267666 r 1/35184372088832
+candidate 7475 magnitude 208.3652989714649 r 1/35184372088832
+candidate 8075 magnitude 357.91472813966226 r 1/17592186044416
+candidate 8395 magnitude 42.9413100700111 r 1/281474976710656
+candidate 9651 magnitude 85.67101743853542 r 1/70368744177664
+candidate 10418 magnitude 82.47901804072502 r 1/70368744177664
+candidate 10659 magnitude 2.529785315820207 r 1/4503599627370496
+10752 failed 2583 different 6552 contraction_failed 0 new 9 cost (median) 291.0 seconds 15.424396125017665 maxrss 156368896
+candidate 14749 magnitude 9.2346021542914 r 1/1125899906842624
+15872 failed 3787 different 9730 contraction_failed 0 new 10 cost (median) 278.5 seconds 22.51042087501264 maxrss 156401664
+candidate 16351 magnitude 67.8717325759195 r 1/140737488355328
+candidate 18152 magnitude 89.2578871488424 r 1/140737488355328
+candidate 18295 magnitude 2.330810452674768 r 1/4503599627370496
+20992 failed 4982 different 12842 contraction_failed 0 new 13 cost (median) 286.5 seconds 29.692070999997668 maxrss 156401664
+candidate 21022 magnitude 2912.1579647439503 r 1/1099511627776
+candidate 24526 magnitude 83.4948966237152 r 1/140737488355328
+candidate 24989 magnitude 17.85900648317446 r 1/562949953421312
+26112 failed 6137 different 16000 contraction_failed 0 new 16 cost (median) 301.5 seconds 36.87841620799736 maxrss 156401664
+candidate 28225 magnitude 111.44658352254739 r 1/70368744177664
+candidate 29480 magnitude 12.809469368515163 r 1/562949953421312
+candidate 30964 magnitude 4.527502301988778 r 1/2251799813685248
+31232 failed 7373 different 19134 contraction_failed 0 new 19 cost (median) 274.0 seconds 44.14078904100461 maxrss 156401664
+candidate 31622 magnitude 87.8620311206105 r 1/140737488355328
+candidate 32631 magnitude 271.8660631759861 r 1/35184372088832
+candidate 32912 magnitude 340.2050136196654 r 1/35184372088832
+candidate 32957 magnitude 25.126526955749934 r 1/281474976710656
+candidate 34090 magnitude 166.8893754739629 r 1/35184372088832
+36352 failed 8587 different 22318 contraction_failed 0 new 24 cost (median) 286.5 seconds 51.41044425001019 maxrss 156401664
+candidate 36871 magnitude 12.953472627875408 r 1/562949953421312
+candidate 39045 magnitude 16.23209412434112 r 1/562949953421312
+candidate 39551 magnitude 83.3656694037773 r 1/70368744177664
+41472 failed 9774 different 25437 contraction_failed 0 new 27 cost (median) 301.0 seconds 58.672304375009844 maxrss 156401664
+candidate 42138 magnitude 10.27023009518401 r 1/1125899906842624
+candidate 43210 magnitude 8.113202572292256 r 1/1125899906842624
+candidate 44325 magnitude 87.12801616681887 r 1/140737488355328
+46592 failed 11000 different 28560 contraction_failed 0 new 30 cost (median) 288.0 seconds 66.05931924999459 maxrss 156401664
+candidate 48495 magnitude 340.11033790222257 r 1/17592186044416
+candidate 48733 magnitude 53.351222401654404 r 1/140737488355328
+candidate 50928 magnitude 1.694238431822489 r 1/4503599627370496
+candidate 51008 magnitude 204.8566212864249 r 1/70368744177664
+51712 failed 12239 different 31629 contraction_failed 0 new 34 cost (median) 281.5 seconds 73.54104224999901 maxrss 156401664
+candidate 54907 magnitude 76.44725176293066 r 1/70368744177664
+candidate 55054 magnitude 144.43126496621986 r 1/70368744177664
+56832 failed 13466 different 34785 contraction_failed 0 new 36 cost (median) 296.5 seconds 80.94009708301746 maxrss 156401664
+61952 failed 14665 different 37926 contraction_failed 0 new 36 cost (median) 295.0 seconds 88.17190487499465 maxrss 156401664
+67072 failed 15812 different 41108 contraction_failed 0 new 36 cost (median) 278.5 seconds 95.26607587499893 maxrss 156401664
+candidate 68862 magnitude 99.6398964022479 r 1/70368744177664
+candidate 69081 magnitude 61.7191700494505 r 1/140737488355328
+candidate 70582 magnitude 543.6715419623365 r 1/17592186044416
+72192 failed 17059 different 44242 contraction_failed 0 new 39 cost (median) 286.0 seconds 102.56923345799441 maxrss 156401664
+candidate 76791 magnitude 256.00457711870433 r 1/35184372088832
+77312 failed 18259 different 47401 contraction_failed 0 new 40 cost (median) 274.5 seconds 109.83615891600493 maxrss 156401664
+candidate 79811 magnitude 126.41350094486947 r 1/140737488355328
+candidate 80385 magnitude 45.108206506246646 r 1/140737488355328
+82432 failed 19433 different 50571 contraction_failed 0 new 42 cost (median) 296.0 seconds 117.11187950000749 maxrss 156401664
+candidate 86402 magnitude 88.30120937126692 r 1/140737488355328
+87552 failed 20623 different 53783 contraction_failed 0 new 43 cost (median) 299.5 seconds 124.46574949999922 maxrss 156401664
+candidate 89284 magnitude 113.49338907183113 r 1/70368744177664
+candidate 90871 magnitude 364.2017016270971 r 1/35184372088832
+92672 failed 21779 different 56956 contraction_failed 0 new 45 cost (median) 287.5 seconds 131.64713429100811 maxrss 156401664
+candidate 94438 magnitude 121.55087778849139 r 1/70368744177664
+candidate 94997 magnitude 148.80690566983859 r 1/70368744177664
+candidate 96033 magnitude 81.73494350550004 r 1/140737488355328
+97792 failed 22987 different 60108 contraction_failed 0 new 48 cost (median) 279.0 seconds 138.94374720801716 maxrss 156401664
+102912 failed 24207 different 63233 contraction_failed 0 new 48 cost (median) 290.0 seconds 146.16158283301047 maxrss 156401664
+candidate 105344 magnitude 3.005958139075351 r 1/2251799813685248
+candidate 105857 magnitude 78.13677704009301 r 1/140737488355328
+107520 failed 25306 different 66046 contraction_failed 0 new 50 cost (median) 289.0 seconds 152.667348707997 maxrss 156401664
+build/polar/t1.npz 7 added 7 total new 7
+build/polar/t3.npz 15 added 14 total new 21
+build/polar/t4.npz 13 added 7 total new 28
+build/polar/t5.npz 1 added 0 total new 28
+build/polar/t6.npz 27 added 14 total new 42
+build/polar/t7.npz 13 added 8 total new 50
+build/polar/t8.npz 54 added 23 total new 73
+build/polar/t9.npz 55 added 10 total new 83
+build/polar/t10.npz 50 added 6 total new 89
+25aacb5b56d2415d9b4c1c9d447a1357b13d49fe1f82aea2f3c72688985e067e  certificates/expanded.npz
+Replayed run 1 after consolidating methods in code/schur.cpp. Data and root arrays agree bit for bit.
+numpy 2.5.5 seed 82541 binary64 512 40 scale 0.17 cap 350
+512 failed 165 different 161 contraction_failed 0 new 0 cost (median) 219.5 seconds 0.5096327920036856 maxrss 149389312
+candidate 2482 magnitude 61.7191700494505 r 1/140737488355328
+candidate 3656 magnitude 9.896022886893888 r 1/1125899906842624
+5632 failed 1636 different 1972 contraction_failed 0 new 2 cost (median) 208.5 seconds 5.308736125007272 maxrss 156631040
+candidate 10008 magnitude 25.126526955749934 r 1/281474976710656
+10752 failed 3070 different 3792 contraction_failed 0 new 3 cost (median) 208.0 seconds 9.80577941701631 maxrss 160350208
+candidate 11243 magnitude 1.9022173948948058 r 1/4503599627370496
+candidate 14993 magnitude 33.28722661536418 r 1/281474976710656
+15872 failed 4589 different 5634 contraction_failed 0 new 5 cost (median) 190.5 seconds 13.96894516699831 maxrss 160350208
+candidate 18369 magnitude 107.32158269906404 r 1/140737488355328
+candidate 19384 magnitude 2.330810452674768 r 1/4503599627370496
+20480 failed 5879 different 7287 contraction_failed 0 new 7 cost (median) 213.5 seconds 17.585781250003492 maxrss 160415744
+

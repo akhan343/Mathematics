@@ -1,0 +1,44 @@
+VECLIB_MAXIMUM_THREADS=1 python3 -u code/alg_bridge_in.py
+SciPy 1.18.1, maxrss in bytes on this platform
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 NumPy 2.5.5
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+binary64, deterministic, no random seed, no certificates
+input 31318 halvings 16 plus endpoint, work cap per leg 350 threads 4
+D [0.0375+0.05j 0.1875+0.25j 0.45  +0.6j  2.625 +3.5j  0.8625+1.15j
+ 2.55  +3.4j  3.1125+4.15j 1.3875+1.85j]
+path seconds 233.81432187501923
+k 1 paths 19717 residual 19470 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [0 0 0 0 0 0]
+k 2 paths 14844 residual 14461 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [4341 1321 1122  942 1367 5368]
+k 3 paths 14403 residual 13921 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [4728 2451 1984 1258 1189 2311]
+k 4 paths 14240 residual 13760 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [3355 5678 2459  909  671  688]
+k 5 paths 14134 residual 13576 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [1661 9162 1825  466  262  200]
+k 6 paths 14100 residual 13565 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [  632 11569  1014   180    92    78]
+k 7 paths 14070 residual 13548 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [  192 12818   375    78    60    25]
+k 8 paths 14065 residual 13624 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [   72 13326   139    36    41    10]
+k 9 paths 14064 residual 13700 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [   29 13545    60    21    33    12]
+k 10 paths 14064 residual 13812 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [   10 13706    31    17    36    12]
+k 11 paths 14061 residual 13919 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [    0 13835    23    14    42     5]
+k 12 paths 14061 residual 13969 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [    0 13890    27    11    40     1]
+k 13 paths 14061 residual 13973 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [    0 13902    28     7    36     0]
+k 14 paths 14059 residual 13968 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [    0 13912    24     4    28     0]
+k 15 paths 14055 residual 13964 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [    0 13916    25     0    23     0]
+k 16 paths 14052 residual 13956 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [    0 13916    25     0    15     0]
+k 17 paths 13923 residual 13916 max-norm ratios at bin edges 0 .9 1.1 1.3 1.5 1.85 inf [    0 13916     0     0     0     0]
+heuristic clusters at diagonal 11758
+wall seconds 235.99971766700037 maxrss 786071552
+VECLIB_MAXIMUM_THREADS=1 python3 -u code/alg_bridge_probe.py
+found 13916 uncertified roots
+deterministic, binary64, NumPy 2.5.5
+max norm 2331.5521126138506
+tol 0.001 projected orbits 2704 sizes [(np.int64(1), 166), (np.int64(2), 270), (np.int64(4), 797), (np.int64(8), 570), (np.int64(16), 605), (np.int64(32), 296)] closure 27606
+tol 1e-05 projected orbits 2947 sizes [(np.int64(1), 180), (np.int64(2), 296), (np.int64(4), 882), (np.int64(8), 612), (np.int64(16), 640), (np.int64(32), 337)] closure 30220
+tol 1e-07 projected orbits 3042 sizes [(np.int64(1), 180), (np.int64(2), 297), (np.int64(4), 874), (np.int64(8), 623), (np.int64(16), 666), (np.int64(32), 402)] closure 32774
+large nonterminal 129
+quantiles of all final directions [0.00212568 0.0047842  0.00844193 0.0136306  0.06415914]
+quantiles of singular values [[2.15187423e+00 8.63320047e-01 5.21390043e-03 1.06963852e-03
+  1.28805953e-05 3.97589953e-06 3.26244119e-08 1.28100750e-08]
+ [2.35549500e+00 9.73627967e-01 6.37772503e-03 3.04882400e-03
+  2.51705426e-05 1.04547281e-05 7.14330867e-08 2.90513539e-08]
+ [2.36166827e+00 1.01087821e+00 1.30756712e-02 5.08559450e-03
+  2.32356090e-04 3.93500414e-05 2.64404452e-07 1.09874070e-07]]
+wall seconds 0.4513747919991147 maxrss 677265408

@@ -1,0 +1,492 @@
+SP03_DATA="$PWD/symplectic-ed/build/data" sh symplectic-ed/check.sh
+SP03_DATA points to the four local pinned inputs in symplectic-ed/build/data.
+Build completed successfully (8670 jobs).
+'SP03.Series.Gauge.Plane.Pole.Cut.Verify.slots_ok' does not depend on any axioms
+'SP03.Series.Gauge.Plane.Pole.Cut.Verify.cover_ok' does not depend on any axioms
+Audited 10583 declarations from SP03 modules. Module count 588.
+Audited 421 declarations from TauCeti modules. Module count 17.
+Audited 330 declarations from MathlibExt modules. Module count 4.
+rank 1 symbolic equations 4 Jacobian entries 16 passed
+rank 2 symbolic equations 16 Jacobian entries 256 passed
+rank 3 symbolic equations 36 Jacobian entries 1296 passed
+rank 4 symbolic equations 64 Jacobian entries 4096 passed
+duplicate rejected
+perturbed center rejected
+seconds 1.13591345801251 maxrss 100876288
+rank1.npz f11c9eae46a9bda451c6008ed54964b7acd7cd50b7f4bcfd385ecfe4b42c7e2a OK
+rank2.npz 9ba6cca852e3d22a2e4c2755972649d11324905b621cfd00ee31f6755e34e4d5 OK
+rank3.npz c3ca3ab27df838772c699bd07b57694cfa5f46fe7d999e985dc6d3e816c32a22 OK
+rank4.npz 2126da41dabc9e2bf92993dba888bc855c45ab9178177feb3e65a79d383c7768 OK
+extra.npz f2ef05b9b61caff8e655b9bd72b38f907e923f2655888d21708fb9c20ed24b65 OK
+rank1.npz f11c9eae46a9bda451c6008ed54964b7acd7cd50b7f4bcfd385ecfe4b42c7e2a 4 candidates
+distinct simple 4 seconds 0.008 maxrss 42008576
+rank2.npz 9ba6cca852e3d22a2e4c2755972649d11324905b621cfd00ee31f6755e34e4d5 24 candidates
+distinct simple 24 seconds 0.014 maxrss 42221568
+rank3.npz c3ca3ab27df838772c699bd07b57694cfa5f46fe7d999e985dc6d3e816c32a22 543 candidates
+distinct simple 543 seconds 1.417 maxrss 44253184
+rank4.npz 2126da41dabc9e2bf92993dba888bc855c45ab9178177feb3e65a79d383c7768 31183 candidates
+contracted 2500
+contracted 5000
+contracted 7500
+contracted 10000
+contracted 12500
+contracted 15000
+contracted 17500
+contracted 20000
+contracted 22500
+contracted 25000
+contracted 27500
+contracted 30000
+distinct simple 31183 seconds 283.623 maxrss 111198208
+new candidates 3
+contracted 0 radius 1/1125899906842624
+contracted 1 radius 1/70368744177664
+contracted 2 radius 1/35184372088832
+separated 31186 seconds 0.2932905839988962 maxrss 126550016
+0 s^2 = -221 det = -12071241/4
+1 s^2 = -29 det = -14256081/4
+2 s^2 = -2 det = 85050
+3 s^2 = -86/25 det = 406350
+Matching search seed 20261219 prime 10007 split quartics considered 3817
+Matching datum [9664, 5653, 9730, 3360, 10, 21, 924, 1982] candidate count 1216
+Matching certificate SHA256 83fcd0398bb125ce42a08a0cadfadbd4ff4ac2ae07cb00e1053ba1776c5e5c55
+Matching replay 1216 distinct nonsingular full-system roots modulo 10007
+Matching replay gives a lower bound only. No completeness test.
+Triple search 17 seed 31931392 trials 11252 candidate sets 4 simple seeds 4
+Python 3.15.2 python-flint 0.9.0 seconds 0.0893367090029642 maxrss 27721728
+Dense triple seed 12399 prime 17 trials 13685 candidates 2
+Dense triple seeds 4 across two data
+Python 3.15.2 python-flint 0.9.0 seconds 0.21222275000764057 maxrss 27656192
+Triple replay verified 8 simple seeds at three data and 288 Jacobian preimages mod 17.
+Triple replay gives no upper bound. The transport to independent data is in Lean.
+Python 3.15.2 seconds 0.03499312500935048 maxrss 16646144
+Verified four seeds, 144 preimages and 64 distinct images modulo 14564399
+Python 3.15.2 seconds 0.02117937500588596 maxrss 16629760
+Python 3.15.2 python-flint 0.9.0 Darwin
+F 1009 diagonal [1, 5, 12, 70, 23, 68]
+nonzero minors 48
+labels [edge0, edge1, product shift], colour = 2*h+t
+[0, 0, 0] n 9 delta and guard 982 446
+[0, 1, 0] n 9 delta and guard 716 914
+[0, 2, 0] n 9 delta and guard 309 777
+[0, 3, 0] n 9 delta and guard 903 560
+[1, 0, 0] n 9 delta and guard 788 807
+[1, 1, 0] n 9 delta and guard 452 778
+[1, 2, 0] n 9 delta and guard 278 868
+[1, 3, 0] n 9 delta and guard 307 1005
+[2, 0, 0] n 9 delta and guard 113 10
+[2, 1, 0] n 9 delta and guard 372 445
+[2, 2, 0] n 9 delta and guard 486 80
+[2, 3, 0] n 9 delta and guard 285 348
+[3, 0, 0] n 9 delta and guard 738 384
+[3, 1, 0] n 9 delta and guard 404 479
+[3, 2, 0] n 9 delta and guard 544 46
+[3, 3, 0] n 9 delta and guard 933 719
+[0, 0, 2] n 10 squared and linear 0 144
+[0, 1, 2] n 10 squared and linear 0 131
+[1, 0, 2] n 10 squared and linear 0 480
+[1, 1, 2] n 10 squared and linear 0 527
+[0, 0, 3] n 10 squared and linear 0 492
+[0, 1, 3] n 10 squared and linear 0 615
+[1, 0, 3] n 10 squared and linear 0 82
+[1, 1, 3] n 10 squared and linear 0 974
+[0, 0, 1] n 22 delta and guard 529 527
+Verified 19 stored inverse matrices. Characteristic-zero argument in TriangleTotal.
+elapsed seconds 0.012
+peak process RSS in platform units 27885568
+Python 3.15.2 SymPy 1.14.0 Darwin
+Y0 = 2*v*(-2*u**2*v*x - u**2*y**2 + u**2*z**2 + 2*u*v**2*x + 2*u*v*x**2 - 2*u*v*z**2 - v**2*x**2 + v**2*z**2)
+Y1 = -2*u*(-2*u**2*v*y + u**2*y**2 - u**2*z**2 + 2*u*v**2*y - 2*u*v*y**2 + 2*u*v*z**2 + v**2*x**2 - v**2*z**2)
+Y2 = -2*(u - v)*(2*u**2*v*z - u**2*y**2 + u**2*z**2 - 2*u*v**2*z + v**2*x**2 - v**2*z**2)
+Y3 = 2*v*(2*u**2*v*x - u**2*y**2 + u**2*z**2 - 2*u*v**2*x + 2*u*v*x**2 - 2*u*v*z**2 - v**2*x**2 + v**2*z**2)
+Y4 = -2*u*(2*u**2*v*y + u**2*y**2 - u**2*z**2 - 2*u*v**2*y - 2*u*v*y**2 + 2*u*v*z**2 + v**2*x**2 - v**2*z**2)
+Y5 = -2*(u - v)*(-2*u**2*v*z - u**2*y**2 + u**2*z**2 + 2*u*v**2*z + v**2*x**2 - v**2*z**2)
+T0 = -(-u*y - u*z + v*x + v*z)**2
+T1 = -(u*y + u*z + v*x - v*z)**2
+T2 = -(u*y - u*z + v*x + v*z)**2
+T3 = (-u*y + u*z + v*x - v*z)**2
+Multiply the last four entries by v/x for normalized products.
+Checked nine linear identities and the homogeneous neutral identity.
+elapsed seconds 3.973
+peak process RSS in platform units 77103104
+All four Lean inputs agree with the asymmetric certificate.
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] python-flint 0.9.0
+PacketSeed.lean numerator [2420, 1700, 2340, 4310, 3950, 4430] denominator 120 direction [6, -12, 4, 6, -3, 9]
+Verified the full line over Q and 36 Jacobian preimages modulo 17 at its origin. Matched Lean input.
+QuartetSeed.lean numerator [-1233, -1557, -1017, -1395, -1125, -963, -1773, -1017] denominator 324 direction [-6, -12, -2, -9, -6, -3, -18, -4]
+Verified the full line over Q and 64 Jacobian preimages modulo 17 at its origin. Matched Lean input.
+Elapsed seconds 0.02922991701052524 maxrss 29868032
+Prime test verified four universal identities, all boundary cubes, and Jacobian inverse -d mod 3.
+Prime test rank 1 datum diag(1,0) modulus 3 d 2 h 3 increments 4 4
+Python 3.15.2 SymPy 1.14.0 python-flint 0.9.0 seconds 0.5569412909972016 maxrss 74317824
+ternary trial 1871, cut t-X44, linear coordinates [7, 8, 9, 11, 12, 13, 14, 15]
+quadratic rows [1, 2, 3, 6, 7, 11, 17, 18, 19, 22, 27, 32, 33, 34, 35, 37, 39, 48, 49, 50, 51, 53]
+degree, reduced coordinates, surviving coordinates [(2, 64, 14), (3, 112, 8), (4, 64, 1), (5, 8, 0)]
+orbit pivots [0, 1, 2, 3, 4, 5, 6, 7] free [8, 9, 10, 11, 12, 13, 14, 15]
+quadratic rows [1, 2, 3, 6, 7, 11, 17, 18, 19, 22, 27, 32, 33, 34, 35, 37, 39, 48, 49, 50, 51, 53]
+matrix (990, 495) minor size 463 determinant 205
+matrix (2640, 792) minor size 792 determinant 88
+seconds 2.0431837500073016 maxrss 338214912
+orbit minor in alternate basis 535
+degree 4 columns 495 minor 463 det 205 mod 1009
+degree 4 selector rows 32
+degree 5 columns 792 minor 792 det 88 mod 1009
+seconds 0.1660180409962777 maxrss 31375360
+m=1 t**4 - 8*t**2 - 13*t - 5 discriminant -16075 saturated basis GroebnerBasis([13*t**3/25 - 6*t**2/25 - 104*t/25 + z - 23/5, t**4 - 8*t**2 - 13*t - 5], z, t, domain='QQ', order='lex') length 4
+m 1 Stein factors, metric constant and leading determinant OK symbolic regular signs 2
+m 2 Stein factors, metric constant and leading determinant OK symbolic regular signs 4
+m 3 Stein factors, metric constant and leading determinant OK Matrix([[0, 3, 0], [8, -3, -1], [4, 5, 0]]) regular signs 8
+m 4 Stein factors, metric constant and leading determinant OK Matrix([[8, -1, 2, 4], [-4, 3, -6, -2], [-6, -3, -7, -4], [-3, 7, 2, -2]]) regular signs 16
+rank 1 ordered Bell signed -1 prior bound 4 prediction 4
+rank 2 ordered Bell signed 3 prior bound 96 prediction 24
+rank 3 ordered Bell signed -13 prior bound 13952 prediction 544
+rank 4 ordered Bell signed 75 prior bound 12310528 prediction 65664
+rank 5 ordered Bell signed -541 prior bound 66017550336 prediction 33554944
+rank 6 ordered Bell signed 4683 prior bound 2152899920461824 prediction 68719478784
+seed 2309 exact SymPy 1.14.0 seconds 0.07478687498951331 maxrss 73449472
+h 0 shape (4, 15) rank 4 gains [1, 4, 11]
+h 1 shape (20, 35) rank 20 gains [1, 4, 7, 15]
+h 2 shape (60, 70) rank 54 gains [1, 3, 4, 6, 16]
+h 3 shape (140, 126) rank 108 gains [1, 3, 4, 4, 6, 18]
+h 4 shape (280, 210) rank 190 gains [1, 3, 4, 4, 4, 6, 20]
+stop m 1 d 2 h 3 degree 4
+seconds 0.244 maxrss 74809344
+Run python3 symplectic-ed/code/scalar.py
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 SymPy 1.14.0 python-flint 0.9.0
+All computations exact, deterministic, no root approximations or isolation balls.
+group m=1 over Q(Q,D), monic distance polynomial -16*D**3 + D**2*Q**2 + 48*D**2 - 2*D*Q**2 - 48*D + Q**2 - 3*Q*T**3 + T**4 + T**2*(D**2 - 20*D + 3*Q**2 - 8) + T*(-2*D**2*Q + 22*D*Q - Q**3 - 20*Q) + 16
+scaled initial polynomial (T-Q)^2 (T^2-Q*T+D^2)
+scaled discriminant order 2, leading coefficient -64*D**9*(2*D - Q)*(2*D + Q)
+3 exact identities modulo the quartic passed
+first m=4 r=1 integer datum [[-21, -3, 6, 6, -3, -21, -5, 2], [12, 6, -9, 10, 20, 21, 13, -4], [21, -9, -5, -10, 19, -4, 7, 9], [6, -5, 18, -11, -6, -10, 20, -2], [10, 18, 17, 7, -12, 3, 9, 6], [-10, 17, -8, 1, 1, -8, 17, -10], [-11, -8, -14, 14, -10, 0, 1, -7], [7, -14, -1, 3, -2, -16, 4, 15]]
+rank-one polynomial x^8 + (-56077)*x^7 + 1372792836*x^6 + (-19160950448611)*x^5 + 166767193471638955*x^4 + (-926737053770133815838)*x^3 + 3210885827625287984845833*x^2 + (-6341132074423767160568764922)*x + 5464706500199018291608464908819
+rank-one congruences passed for all 8 roots at one datum
+The specialized test alone does not prove generic completeness or give D4.
+Wall time 0.491 s
+Maximum resident set 75333632 bytes
+python3 symplectic-ed/code/graph.py
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 numpy 2.5.5 python-flint 0.9.0
+Uniform residues modulo 65537 PCG64 with seed 120319 + m. Exact arithmetic.
+m 1 degree cutoff 8 rows 1335 columns 1287 rank mod p 1286 data SHA256 3826884237c081772b2dd1ced42c97abb4aa3dee4dd1410995a757500994f7c4
+wall seconds 0.454
+m=1 candidate support 118 monomials, signed lift pending independent verification
+m 4 degree cutoff 2 rows 2259 columns 2211 rank mod p 2211 data SHA256 7fbdeb2d98aae0bba9c7d6fb11a56cc95ee6756c00aa704c2b29fec44ed33279
+wall seconds 1.57
+No graph relation through total degree two. This gives no rank-four count.
+No root approximations or isolated roots. Peak RSS in Darwin bytes 432537600
+python3 symplectic-ed/code/check_graph.py
+Python 3.15.2 SymPy 1.14.0 deterministic integer and binary polynomial identities
+Verified 118 terms against the Lean formula and checked its scalar identity
+Specialized monic polynomial T**4 - 15*T**3 + 31*T**2 - 45*T + 9 irreducible mod 2
+Generic m=1 count 4 using GraphPlane.exact_graph_plane. No numerical roots used.
+seconds 0.049 peak RSS in Darwin bytes 72515584
+python 3.15.2 numpy 2.5.5 mpmath 1.3.0 seed 190324 refinement digits 480
+starts 384 distinct candidates 24
+diagonal candidate regenerated 7906 bytes, seconds 5.974752041976899 peak RSS 42844160
+python 3.15.2 flint 0.9.0 numpy 2.5.5
+certificate SHA256 13a7f2a4923b32ab22d60f7566248ad3b685b5cdfdb2a452b928fb7cee73bcf0
+Squarefree degree 24, coordinate t, reciprocal units, both Stein systems, rational map and symplectic split equations verified.
+All 24 distinct specialized critical matrices are simple. No specialized upper bound inferred.
+seconds 3.508755957998801 peak RSS 83820544
+Frame exceptional test m=1 r=1 det=0, rank of pencil 3
+Frame example m=1 r=1 det=-136
+Frame example m=2 r=1 det=-5853330
+Frame example m=2 r=2 det=48013388029555320464
+Frame example m=3 r=1 det=-1142186005800
+Frame example m=3 r=2 det=-30194637335954597868800
+Frame example m=3 r=3 det=-989343993834238320202490837030857019289226992
+Frame example m=4 r=1 det=-4757473072282150968
+Frame example m=4 r=2 det=2769078106260622780115243673972250904228342073
+Frame example m=4 r=3 det=-20449659486834117984701949687052095888680854012268693589791959364
+Frame example m=4 r=4 det=497674557980560441040106754199145173718765764432872469146688170533231318299692805564878232366841980
+Frame check m=1 r=1 unknowns=2 detFull=544
+Frame check m=2 r=1 unknowns=2 detFull=23413320
+Frame check m=2 r=2 unknowns=8 detFull=-910302419091456
+Frame check m=3 r=1 unknowns=2 detFull=4568744023200
+Frame check m=3 r=2 unknowns=8 detFull=21567672153962184704
+Frame check m=3 r=3 unknowns=18 detFull=2100482397802973484087384735744
+Frame check m=4 r=1 unknowns=2 detFull=19029892289128603872
+Frame check m=4 r=2 unknowns=8 detFull=-8925498562758247642418108432116168552448
+Frame check m=4 r=3 unknowns=18 detFull=24227826262560090069742009952873102177253976440832
+Frame check m=4 r=4 unknowns=32 detFull=-2508079683483552069344884988795701517678504503336755104055296
+Frame checks passed for 10 points on 10 separate fibres. No completeness test.
+Four-cell table regenerated using rational arithmetic
+Python 3.15.2 seconds 0.0007183330017141998 maxrss 16629760
+Four-cell replay verified 64 regular normalized seeds per oriented support.
+The generic lower bound and the diagonal completeness proof are in Lean.
+SHA256 cfdabcb29c18c64d75a45a296926d9be0d60643aef5a9ad46003381dc8a61bcb
+Python 3.15.2 seconds 0.003312249988084659 maxrss 19398656
+Python 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] NumPy 2.5.5 python-flint 0.9.0
+pairs 2 trial 1 datum [32, 13, 6, 34] points 12
+pairs 3 trial 12 datum [34, 49, 37, 8, 48, 39] points 80
+seconds 11.187018458003877 maxrss 52625408
+Checked Lean inputs for 12 + 80 rank-two witnesses.
+Python 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] field F_103[i], i^2=-1
+planes.json sha256 d6f8fb7d4dfdfe379ec7a3c979ed63c2bdd61603877381af0fe2d88a61d5603a
+pairs 2 datum [32, 13, 6, 34] distinct simple modular witnesses 12 scalar K in residue field 0 preimages 288
+pairs 3 datum [34, 49, 37, 8, 48, 39] distinct simple modular witnesses 80 scalar K in residue field 16 preimages 2560
+Rejected damaged point and damaged inverse. No completeness assertion.
+seconds 0.3749908340105321 maxrss 40648704
+Python 3.15.2 SymPy 1.14.0 Darwin
+Exact polynomial identities and rational witnesses. No sampling or root search.
+Moment, signed and repeated determinants 2 1 172
+Signed solution [9, -17, 15] repeated solution [2755/43, -4572/43, 9571/43]
+Frame upper bounds 64 16
+Quartic at 2 = 12 weighted contribution 12
+Quartic at 3 = 116 weighted contribution 232
+Quartic at 4 = 520 weighted contribution 2080
+Quartic at 5 = 1560 weighted contribution 12480
+Arithmetic checks passed. Generic completeness is checked separately by Lean.
+Seconds 0.04934037500061095 maxrss 72286208
+3.15.2 Darwin sympy 1.14.0
+Exact. No random inputs, root search or root certificates.
+rank 1 parameters 2 unknowns and equations 4 orbit rank 2 minor -3
+sha256 511723554010170ca2d10e829bd1ec1707aa7658b455d8ce2e522f948be94f18
+symbolic quotient length 4
+seconds 0.025
+rank 2 parameters 4 unknowns and equations 16 orbit rank 8 minor 1440
+sha256 4855d517de55d77008503e4b81fee7df98fbf6d18e1cf585c8b30266357009d7
+quotient length unevaluated
+seconds 0.039
+rank 3 parameters 6 unknowns and equations 36 orbit rank 18 minor 685843200
+sha256 a4758b0eb328261805f1e5755b9aed3f7977110077fcef075841718d737fc742
+quotient length unevaluated
+seconds 0.151
+rank 4 parameters 16 unknowns and equations 64 orbit rank 32 minor 1334938372669440000
+sha256 9b2d53bbce4a654d94ba83d8eb6567821ef5cd12ee88ef569e1d566799b017e3
+quotient length unevaluated
+seconds 0.436
+maxrss (Darwin bytes, Linux KiB) 79740928
+3.15.2 Darwin sympy 1.14.0 python-flint 0.9.0
+Rational arithmetic. No random inputs or individual root claims.
+degree 3 rows 144 columns 165 rank 104 free by degree [1, 8, 19, 33]
+degree 3 rows 153 columns 165 rank 128 free by degree [1, 8, 10, 18]
+degree 3 rows 234 columns 165 rank 142 free by degree [1, 8, 10, 4]
+degree 4 rows 1170 columns 495 rank 471 free by degree [1, 8, 10, 4, 1]
+degree 5 rows 4239 columns 1287 rank 1263 free by degree [1, 8, 10, 4, 1, 0]
+Checked all commutators, basis columns and 16 equations.
+sha256 42d40e65874483b7d92ac3dad4367a673231c5f26c636932d1d0e47e5f1242a3
+Fixed diagonal quotient length 24
+seconds 2.5860925409942865 maxrss (Darwin bytes, Linux KiB) 474284032
+3.15.2 Darwin sympy 1.14.0
+Q(d), no random input or root enumeration
+rank 1 parameters 2 variables 2 quadrics 4 nodes 14 sha256 d2e2c1b093e6fa40848e75e2a5982a66bc02c2ff8d88b8e13859dad3daac192c seconds 0.019437333015957847
+rank 2 parameters 4 variables 8 quadrics 16 nodes 162 sha256 f0f92831241606b9a100e2d617d960fd7ccacaaeef6a551e78e60cefaba5231d seconds 0.04514129098970443
+rank 3 parameters 6 variables 18 quadrics 36 nodes 664 sha256 2a3ecbf2726ad84e21b6aeb4789bc4ebafa55419ead65a2e28b7f10bfdb81f87 seconds 0.18964466601028107
+rank 4 parameters 16 variables 32 quadrics 64 nodes 120062 sha256 d7745ddc957913c889a8d7583844c53f9dd7727c9e3608e947ac822d5a51a5dc seconds 0.7720628340030089
+maxrss (Darwin bytes, Linux KiB) 112721920
+3.15.2 Darwin python-flint 0.9.0
+Exact rational checks on two data per rank. No root count or randomness.
+rank 1 sha256 d2e2c1b093e6fa40848e75e2a5982a66bc02c2ff8d88b8e13859dad3daac192c
+trial 0 full orbit rank 2 monomials checked 6 in each of 4 rows
+trial 1 full orbit rank 2 monomials checked 6 in each of 4 rows
+change of generator determinant 4 seconds 0.0002582090091891587
+rank 2 sha256 f0f92831241606b9a100e2d617d960fd7ccacaaeef6a551e78e60cefaba5231d
+trial 0 full orbit rank 8 monomials checked 45 in each of 16 rows
+trial 1 full orbit rank 8 monomials checked 45 in each of 16 rows
+change of generator determinant 64 seconds 0.0008926249865908176
+rank 3 sha256 2a3ecbf2726ad84e21b6aeb4789bc4ebafa55419ead65a2e28b7f10bfdb81f87
+trial 0 full orbit rank 18 monomials checked 190 in each of 36 rows
+trial 1 full orbit rank 18 monomials checked 190 in each of 36 rows
+change of generator determinant 4096 seconds 0.004450500011444092
+rank 4 sha256 d7745ddc957913c889a8d7583844c53f9dd7727c9e3608e947ac822d5a51a5dc
+trial 0 full orbit rank 32 monomials checked 561 in each of 64 rows
+trial 1 full orbit rank 32 monomials checked 561 in each of 64 rows
+change of generator determinant 1048576 seconds 0.21808529199915938
+maxrss (Darwin bytes, Linux KiB) 84377600
+3.15.2 Darwin sympy 1.14.0
+Q(d), no random input or root enumeration
+rank 4 parameters 14 variables 32 quadrics 64 nodes 428996 sha256 87e16f56f7db0f7a369613bf5515a9140f006de6537408a023a3163379b01eab seconds 1.309467124985531
+maxrss (Darwin bytes, Linux KiB) 206716928
+3.15.2 Darwin python-flint 0.9.0
+Exact rational checks on two data per rank. No root count or randomness.
+rank 4 sha256 87e16f56f7db0f7a369613bf5515a9140f006de6537408a023a3163379b01eab
+trial 0 full orbit rank 32 monomials checked 561 in each of 64 rows
+trial 1 full orbit rank 32 monomials checked 561 in each of 64 rows
+change of generator determinant 1048576 seconds 0.912235083989799
+maxrss (Darwin bytes, Linux KiB) 215564288
+3.15.2 Darwin python-flint 0.9.0
+linear pivots 42 quartic columns 946 pivots 945 raw products 22608 goals 52
+source quadrics 85
+seconds 1.414354833017569 maxrss (Darwin bytes, Linux KiB) 253345792
+3.15.2 Darwin python-flint 0.9.0
+Exact prime field. Zero-based indices. Deterministic. No root enumeration.
+degree 2 rank 95 free 205 seconds 0.01577920897398144
+degree 3 before 573 after 220
+degree 4 before 326 after 1
+degree 5 before 360 after 0
+{'prime': 1009, 'diagonal': [1, 5, 12, 70, 23, 68, 83, 37], 'marks': [(3, 0), (3, 1)], 'unmarked': [24, 205, 573, 326, 360], 'marked': [220, 1, 0]}
+seconds 4.155109208979411 maxrss (Darwin bytes, Linux KiB) 174391296
+3.15.2 Darwin python-flint 0.9.0
+linear nullity 22 quadratic rank 95
+degree 3 blocks 16 rank 1804 corank 220 nonzero functional entries 0
+degree 4 blocks 16 rank 12649 corank 1 nonzero functional entries 36
+coordinate fourth powers vanish termwise on 52 monomials
+degree 5 commutation rank 22 of 22 quotient zero
+All 64 fifth powers vanish in the homogeneous quotient. No affine root count.
+seconds 2.2288542079913896 maxrss (Darwin bytes, Linux KiB) 83476480
+3.15.2 Darwin sympy 1.14.0
+Q(d), no random input or root enumeration
+rank 4 parameters 10 variables 32 quadrics 64 nodes 14252 sha256 8c309d550816c0339d413c46e27ecc4be76f631d26d4c3e90592a8211fbf8e2c seconds 0.6975335410097614
+maxrss (Darwin bytes, Linux KiB) 81510400
+3.15.2 Darwin python-flint 0.9.0
+Exact rational checks on two data per rank. No root count or randomness.
+rank 4 sha256 8c309d550816c0339d413c46e27ecc4be76f631d26d4c3e90592a8211fbf8e2c
+trial 0 full orbit rank 32 monomials checked 561 in each of 64 rows
+trial 1 full orbit rank 32 monomials checked 561 in each of 64 rows
+change of generator determinant 1048576 seconds 0.03621049999492243
+maxrss (Darwin bytes, Linux KiB) 36454400
+3.15.2 Darwin python-flint 0.9.0
+Prime 1009 diagonal 1,...,8. No random input or root claims.
+degree 2 rank 95 free 433 seconds 0.026959542010445148
+degree 3 rank 2879 free 3105 seconds 0.053101333003723994
+degree 4 rank 40736 free 11624 seconds 10.618990582996048
+rank through degree four 43710 filtered upper bound 15195
+distinct leading products 344159 degree five filtered upper bound 48028
+sha256 138b2fa28c24ecd5baccd8d25362f4e97f9ccce3fb4ba7979118c76fd5682e89
+seconds 10.9701730000088 maxrss (Darwin bytes, Linux KiB) 236535808
+3.15.2 Darwin python-flint 0.9.0
+sha256 138b2fa28c24ecd5baccd8d25362f4e97f9ccce3fb4ba7979118c76fd5682e89
+checked 2 95 pivots, elapsed seconds 0.03493954200530425
+checked 3 2879 pivots, elapsed seconds 0.06608595902798697
+checked 4 40736 pivots, elapsed seconds 12.825045625009807
+upper bounds on filtered dimensions 15195 48028
+No completeness assertion. No random input or numerical roots.
+seconds 12.947671542002354 maxrss (Darwin bytes, Linux KiB) 195788800
+3.15.2 Darwin python-flint 0.9.0
+SHA-256 138b2fa28c24ecd5baccd8d25362f4e97f9ccce3fb4ba7979118c76fd5682e89
+retained variables by parity Counter({0: 20, 1: 12})
+degree | columns even/odd | pivots even/odd | cumulative free even/odd
+0 | 1 0 | 0 0 | 1 0
+1 | 20 12 | 0 0 | 21 12
+2 | 288 240 | 59 36 | 250 216
+3 | 3100 2884 | 1511 1368 | 1839 1732
+4 | 26600 25760 | 20660 20076 | 7779 7416
+5 | 189924 187068 | 173219 170940 | 24484 23544
+odd deficit at the conjectured degree through degree five >= 8200
+No randomness or root search. Bounds on filtered pieces only.
+seconds 0.3287352080224082 maxrss (Darwin bytes, Linux KiB) 35274752
+1 1 12 -4*a*b*(a**2*b + a*b**2 + 12*a*b + 5*a + 5*b + 8)/((a - 1)**2*(b - 1)**2*(a*b - 1)**2)
+diagonal 32*x*(2*x**2 + 5*x + 1)/(x - 1)**5
+0 1 67 4*a*b*(3*a**2*b**2 + a*b**3 + 16*a*b**2 + 22*a*b + 3*a + 9*b + 10)/((a - 1)**2*(b - 1)**2*(a*b - 1)*(a*b**2 - 1))
+diagonal -8*x*(3*x + 5)*(4*x + 1)/(x - 1)**5
+0 0 453 -4*a*b*(3*a*b + 1)*(a**2*b + a*b**2 + 15*a*b - 2*a - 2*b - 13)/((a - 1)**2*(b - 1)**2*(a*b - 1)**3)
+diagonal 4*x*(3*x + 1)*(19*x + 13)/(x - 1)**5
+two-plane diagonal 4*x*(25*x**2 + 6*x + 1)/(x - 1)**5
+K and P tables agree with TwoBox.lean
+elapsed seconds 1.85, peak RSS 77299712 (Darwin bytes, Linux KiB)
+two-plane poles m=2 terms=64 B=-4 E=12
+two-plane poles m=3 terms=576 B=-44 E=116
+two-plane poles m=4 terms=2304 B=-280 E=520
+two-plane poles m=5 terms=6400 B=-1000 E=1560
+two-plane poles m=6 terms=14400 B=-2620 E=3700
+two-plane poles m=7 terms=28224 B=-5684 E=7532
+two-plane poles m=8 terms=50176 B=-10864 E=13776
+elapsed seconds 10.47, peak RSS 39665664 (Darwin bytes, Linux KiB)
+P,P size 1 symbolic identity passed 0.015
+N,N size 1 symbolic identity passed 0.018
+A,A size 1 symbolic identity passed 0.019
+P,P size 2 symbolic identity passed 0.034
+N,N size 2 symbolic identity passed 0.048
+A,A size 2 symbolic identity passed 0.054
+A,P symbolic identity passed 0.064
+A,N symbolic identity passed 0.075
+U residual symbolic identity passed 0.076
+SymPy 1.14.0 seconds 0.07642045800457709 maxrss 71663616
+flags through rank 4
+1 1 total records 4 local classes passed 2 single-plane integral -1
+2 1 total records 8 local classes passed 4 single-plane integral -1
+2 2 total records 22 local classes passed 4 single-plane integral -2
+3 1 total records 12 local classes passed 6 single-plane integral -1
+3 2 total records 126 local classes passed 12 single-plane integral -4
+3 3 total records 164 local classes passed 8 single-plane integral -4
+4 1 total records 16 local classes passed 8 single-plane integral -1
+4 2 total records 372 local classes passed 24 single-plane integral -6
+4 3 total records 1928 local classes passed 32 single-plane integral -12
+4 4 total records 1592 local classes passed 16 single-plane integral -8
+joint through rank 5
+1 1 total records 4 local classes passed 2 single-plane integral -1
+2 1 total records 8 local classes passed 4 single-plane integral -1
+2 2 total records 22 local classes passed 4 single-plane integral -2
+3 1 total records 12 local classes passed 6 single-plane integral -1
+3 2 total records 102 local classes passed 12 single-plane integral -4
+3 3 total records 164 local classes passed 8 single-plane integral -4
+4 1 total records 16 local classes passed 8 single-plane integral -1
+4 2 total records 276 local classes passed 24 single-plane integral -6
+4 3 total records 1544 local classes passed 32 single-plane integral -12
+4 4 total records 1592 local classes passed 16 single-plane integral -8
+5 1 total records 20 local classes passed 10 single-plane integral -1
+5 2 total records 580 local classes passed 40 single-plane integral -8
+5 3 total records 6080 local classes passed 80 single-plane integral -24
+5 4 total records 35220 local classes passed 80 single-plane integral -32
+5 5 total records 19232 local classes passed 32 single-plane integral -16
+seconds 6.055357207980705 maxrss 16334848
+m 1 r 1 pairs 4 B 2 C 2 E 2
+degree 1 4
+m 2 r 1 pairs 16 B 4 C 4 E 4
+m 2 r 2 pairs 324 B -4 C -20 E 12
+degree 2 24
+m 3 r 1 pairs 36 B 6 C 6 E 6
+m 3 r 2 pairs 7056 B -44 C -140 E 116
+m 3 r 3 pairs 24336 B 72 C 536 E 280
+degree 3 544
+seconds 3.432710458000656 maxrss 16465920
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+prime 100000007 seed 1234 torus [[825965, 472141, 132526, 17855], [105046, 856203, 620509, 46622]]
+m,r 1 1 pairs 4 input-sha256 bd4175bbd2ea107f1303c931ee98c1b88e6acf193ccabe5b6436a8bfbc52145f bundle 2 stratum 2 seconds 0.116
+m,r 2 1 pairs 16 input-sha256 925c1224e10e0cafaf70dcf4a5ab59f7f24c21dcb67bb19c70f625cff2a3626b bundle 4 stratum 4 seconds 0.016
+m,r 2 2 pairs 324 input-sha256 8ba41030b727ddbf9ecff9187c33bd19071c926fedfe4520499b5573a08e3f52 bundle 100000003 stratum 99999987 seconds 0.016
+m,r 3 1 pairs 36 input-sha256 185772be22aa375b04e67cf1002c7e0da9c5df95a72f510188e9ed70323719cc bundle 6 stratum 6 seconds 0.016
+m,r 3 2 pairs 11664 input-sha256 190e00420cc958807c857f1a790d4f91b2419356bcf46e0dea2e2972d4bf9dc7 bundle 99999963 stratum 99999867 seconds 0.022
+m,r 3 3 pairs 24336 input-sha256 ae2ad583adc8c2994902c7d9dc264521848f38e37be0839f6bc7860cfc3770e2 bundle 72 stratum 536 seconds 0.038
+m,r 4 1 pairs 64 input-sha256 c7250798d35895502db6cb35c0257cb46be16ab291b121914ef5228c23fc583b bundle 8 stratum 8 seconds 0.015
+m,r 4 2 pairs 104976 input-sha256 8a723b473c048629313acaa0408410186c8b75620d08cd4f3929ef2d2445b63b bundle 99999727 stratum 99999439 seconds 0.068
+m,r 4 3 pairs 3504384 input-sha256 84ae85accd77eef3bdbca0af30733b7cdce6199e5dec04ba320c1c664588b781 bundle 1056 stratum 8992 seconds 4.744
+m,r 4 4 pairs 2483776 input-sha256 d7492461bffa8d3263deb3ddfd4c3db2690a21ae370412e7486b015ff7000958 bundle 99996023 stratum 99968631 seconds 10.974
+residues [4, 24, 544, 31392] maxrss children 112934912
+prime 200000033 seed 57601 torus [[860355, 147633, 833892, 268069], [139437, 432141, 788788, 352932]]
+m,r 1 1 pairs 4 input-sha256 0755d507a31d3669f2bf90aa502026e9a4a909d899e374fefce25ffd8a94d44e bundle 2 stratum 2 seconds 0.066
+m,r 2 1 pairs 16 input-sha256 f06b815a7a56d1245b8d1ba0cc396de7df1ee597d54a38c97187d33b1c9ffad8 bundle 4 stratum 4 seconds 0.018
+m,r 2 2 pairs 324 input-sha256 a7a5848122432d2d2bb9271bef198a8e10577eb11ce5a112b07bad80044f1919 bundle 200000029 stratum 200000013 seconds 0.019
+m,r 3 1 pairs 36 input-sha256 eb012b9edfc405952248d626b724e800dd208df37e30df4cccb41e02cd253828 bundle 6 stratum 6 seconds 0.018
+m,r 3 2 pairs 11664 input-sha256 aaf654edfd4db3afede26600dd7c557f8022425c898289539bbbbe25c4ea4a66 bundle 199999989 stratum 199999893 seconds 0.024
+m,r 3 3 pairs 24336 input-sha256 807f51a0d472f9698af6146bcaf6f6c52213a6584afaf90e4756d36634721d96 bundle 72 stratum 536 seconds 0.041
+m,r 4 1 pairs 64 input-sha256 5fb265713377a91d9662659d68418882390038a1c7c1c4e288acf975e62c9765 bundle 8 stratum 8 seconds 0.019
+m,r 4 2 pairs 104976 input-sha256 c72f1cbc9557fa251fb6996b8428147648cdc2e4b7f5f01a455d693173c046f5 bundle 199999753 stratum 199999465 seconds 0.069
+m,r 4 3 pairs 3504384 input-sha256 eba97bc05840b56e8178203d8a4cc6c84607ad1860b803840adc641d0b45c798 bundle 1056 stratum 8992 seconds 4.401
+m,r 4 4 pairs 2483776 input-sha256 fc2d092e1c0daa3529055f04b395fc3d95571de1c05a2858243e581f8d2018cb bundle 199996049 stratum 199968657 seconds 10.114
+residues [4, 24, 544, 31392] maxrss children 113410048
+prime 90000049 seed 8219 torus [[310950, 394614, 543934, 618885], [246148, 638992, 195965, 683082]]
+m,r 1 1 pairs 4 input-sha256 76455e40358047823cbfb65db855f9dd09d30cc9f1ea302168898b26430eb9e3 bundle 2 stratum 2 seconds 0.063
+m,r 2 1 pairs 16 input-sha256 1383e2e38279609995d57ef4a140b03867a5a17c5e913847b9a4dd738ea8b388 bundle 4 stratum 4 seconds 0.015
+m,r 2 2 pairs 324 input-sha256 c851fb89c904ab730096a658690ffd54c7d58b509464d0ab3abd3362ffa326c9 bundle 90000045 stratum 90000029 seconds 0.015
+m,r 3 1 pairs 36 input-sha256 bff11215e10442cc2c7a1b1ac8e132a4dda5edc996150e25aba02d7a481a2a6a bundle 6 stratum 6 seconds 0.015
+m,r 3 2 pairs 11664 input-sha256 526f1eebd21cfb80e06a46dfea7eacc7792a403b5767a60a518b6a5e6296a424 bundle 90000005 stratum 89999909 seconds 0.021
+m,r 3 3 pairs 24336 input-sha256 ac4e29fe34c1cd66d0ba59a345ac36d6862c84624a9a0f20402a10f7cb7fd17b bundle 72 stratum 536 seconds 0.039
+m,r 4 1 pairs 64 input-sha256 07fb67ea6b0c70536053676f23ca79ff5a2e7ee83394a7ebd515020d17cb62a2 bundle 8 stratum 8 seconds 0.016
+m,r 4 2 pairs 104976 input-sha256 46ef4971c64d91a12e84c0d4c3b18eb1eccbbccc21d797669cb3af35205786f1 bundle 89999769 stratum 89999481 seconds 0.067
+m,r 4 3 pairs 3504384 input-sha256 cefb1bd249b67ed9b0716ac60025ef0053d6a466a5246cedfb1fd9114d52b9be bundle 1056 stratum 8992 seconds 4.371
+m,r 4 4 pairs 2483776 input-sha256 6f58b7cf8cea677f013aaa70908a5f5ab3598d8ba9c43570540d792edc96138e bundle 89996065 stratum 89968673 seconds 10.023
+residues [4, 24, 544, 31392] maxrss children 113410048
+modulus 1800001403000251090011319 degrees [4, 24, 544, 31392]
+claimed formula [4, 24, 544, 65664]
+1 1 998244353 2 4
+2 1 998244353 4 16
+2 2 998244353 998244349 324
+3 1 998244353 6 36
+3 2 998244353 998244309 7056
+3 3 998244353 72 24336
+4 1 998244353 8 64
+4 2 998244353 998244073 51984
+4 3 998244353 1056 2214144
+4 4 998244353 998240369 2483776
+Rc files read (in order):
+Latexmk: This is Latexmk, John Collins, 8 November 2026. Version 4.89.
+Latexmk: Nothing to do for 'symplectic.tex'.
+Latexmk: All targets (build/symplectic.pdf) are up-to-date
+Exit code 0
+Wall time 475.94 s
+Maximum child resident set on Darwin 2383495168 bytes

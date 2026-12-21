@@ -1,0 +1,4 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.JointUnmarked SP03.Main
+replaying SP03.Main
+replaying SP03.JointUnmarked
+Exit code 0

@@ -1,0 +1,17 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.PlaneVelocity SP03.PlaneLeading SP03.PlaneMirror SP03.PlanePole SP03.PlaneMinor SP03.PlaneNull SP03.PlaneEdge SP03.PlaneNode SP03.PlaneNeighbor SP03.PlaneEscape SP03.PlaneRoots SP03.PlaneCancel SP03.PlaneCurve SP03.PlaneUniform SP03.PlaneTransfer
+replaying SP03.PlaneTransfer
+replaying SP03.PlaneUniform
+replaying SP03.PlaneCurve
+replaying SP03.PlaneCancel
+replaying SP03.PlaneRoots
+replaying SP03.PlaneEscape
+replaying SP03.PlaneNeighbor
+replaying SP03.PlaneNode
+replaying SP03.PlaneEdge
+replaying SP03.PlaneNull
+replaying SP03.PlaneMinor
+replaying SP03.PlanePole
+replaying SP03.PlaneMirror
+replaying SP03.PlaneLeading
+replaying SP03.PlaneVelocity
+Exit code 0

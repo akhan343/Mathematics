@@ -1,0 +1,28 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.PlaneDegree SP03.TrioAlign SP03.TrioCell SP03.TrioCode SP03.TrioDefect SP03.TrioDistinct SP03.TrioDouble SP03.TrioFlip SP03.TrioFrame SP03.TrioInvariant SP03.TrioLinear SP03.TrioMass SP03.TrioMoment SP03.TrioRecord SP03.TrioRecover SP03.TrioRoot SP03.TrioRows SP03.TrioScalar SP03.TrioSigns SP03.TrioSingular SP03.TrioSlope SP03.TrioSpectrum SP03.TrioSplit SP03.TrioTriangle SP03.TrioUpper SP03.TrioWeights
+replaying SP03.TrioWeights
+replaying SP03.TrioUpper
+replaying SP03.TrioTriangle
+replaying SP03.TrioSplit
+replaying SP03.TrioSpectrum
+replaying SP03.TrioSlope
+replaying SP03.TrioSingular
+replaying SP03.TrioSigns
+replaying SP03.TrioScalar
+replaying SP03.TrioRows
+replaying SP03.TrioRoot
+replaying SP03.TrioRecover
+replaying SP03.TrioRecord
+replaying SP03.TrioMoment
+replaying SP03.TrioMass
+replaying SP03.TrioLinear
+replaying SP03.TrioInvariant
+replaying SP03.TrioFrame
+replaying SP03.TrioFlip
+replaying SP03.TrioDouble
+replaying SP03.TrioDistinct
+replaying SP03.TrioDefect
+replaying SP03.TrioCode
+replaying SP03.TrioCell
+replaying SP03.TrioAlign
+replaying SP03.PlaneDegree
+Exit code 0

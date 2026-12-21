@@ -1,0 +1,6 @@
+python 3.15.2 Darwin arm64 weights (1, 4, 16, 64) radix 4294967311 exact integers, no randomness
+r 3 exponent 25 records 1488 pairs 1107816 nonzero shapes checked 256 lower digits 0 signed digit 1056 seconds 33.543
+r 4 exponent 21 records 1576 pairs 1242676 nonzero shapes checked 120 lower digits 0 signed digit -3984 seconds 34.958
+degree residue 31392 odd dimension 14608
+elapsed 68.573 ru_maxrss 49840128
+Arithmetic cross-check only. No root search or completeness test.

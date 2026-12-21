@@ -35,14 +35,11 @@ theorem skew_diag_zero (M : Half m F)
     exact add_self_eq_zero.mp (eq_neg_iff_add_eq_zero.mp e)
   simpa only [v, diagonal_zero] using d
 
-theorem classify (v : Fin m → F)
-    (simple : Function.Injective fun i => v i ^ 2)
-    (A : Mat m F) (h : isPlaneRoot v A) :
-    ∃ w : Fin m → F, A = paired w ∧ ∀ i, w i ^ 2 = v i ^ 2 := by
-  obtain ⟨h1,h2⟩ := h
-  have c : A * squareData v = squareData v * A := by rw [← h2, Matrix.mul_assoc]
+theorem self_central (d : Fin m → F) (simple : Function.Injective d)
+    (A : Mat m F) (h1 : Aᵀ * std m F = std m F * A)
+    (c : A * paired d = paired d * A) : ∃ w, A = paired w := by
   rw [← fromBlocks_toBlocks A] at c h1
-  simp only [squareData, paired, halves, fromBlocks_multiply, Matrix.mul_zero,
+  simp only [paired, halves, fromBlocks_multiply, Matrix.mul_zero,
     Matrix.zero_mul, add_zero, zero_add, fromBlocks_inj] at c
   simp [std_blocks, fromBlocks_transpose, fromBlocks_multiply] at h1
   obtain ⟨c1,c2,c3,_⟩ := c
@@ -61,6 +58,15 @@ theorem classify (v : Fin m → F)
         rw [z,t,f]
         conv => lhs; arg 1; rw [a]
         conv => lhs; arg 4; rw [a,diagonal_transpose]
+  exact ⟨w,eq⟩
+
+theorem classify (v : Fin m → F)
+    (simple : Function.Injective fun i => v i ^ 2)
+    (A : Mat m F) (h : isPlaneRoot v A) :
+    ∃ w : Fin m → F, A = paired w ∧ ∀ i, w i ^ 2 = v i ^ 2 := by
+  obtain ⟨h1,h2⟩ := h
+  have c : A * squareData v = squareData v * A := by rw [← h2, Matrix.mul_assoc]
+  obtain ⟨w,eq⟩ := self_central _ simple _ h1 c
   refine ⟨w,eq,?_⟩
   rw [eq] at h2
   simp [squareData, paired, halves, diagonal_mul_diagonal] at h2

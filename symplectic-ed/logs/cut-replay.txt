@@ -1,0 +1,9 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.ThinDegree SP03.ThinTest SP03.CutRing SP03.CutTransfer SP03.CutIdeal SP03.CutTen SP03.Main
+replaying SP03.Main
+replaying SP03.CutTen
+replaying SP03.CutIdeal
+replaying SP03.CutTransfer
+replaying SP03.CutRing
+replaying SP03.ThinTest
+replaying SP03.ThinDegree
+Exit code 0

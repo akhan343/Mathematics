@@ -1,0 +1,24 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.FlagAxial SP03.FlagCross SP03.FlagFiberRank SP03.FlagResidue SP03.FlagCotangent SP03.FlagCommutator SP03.FlagField SP03.FlagVelocity SP03.FlagZeros SP03.PackBase SP03.PackComparison SP03.PackDecode SP03.PackGrid SP03.PackLimits SP03.PackLinear SP03.PackNetwork SP03.PackNorm SP03.PackPath SP03.PackResults SP03.PackSeries SP03.PackSound SP03.Main
+replaying SP03.Main
+replaying SP03.PackSound
+replaying SP03.PackSeries
+replaying SP03.PackResults
+replaying SP03.PackPath
+replaying SP03.PackNorm
+replaying SP03.PackNetwork
+replaying SP03.PackLinear
+replaying SP03.PackLimits
+replaying SP03.PackGrid
+replaying SP03.PackDecode
+replaying SP03.PackComparison
+replaying SP03.PackBase
+replaying SP03.FlagZeros
+replaying SP03.FlagVelocity
+replaying SP03.FlagField
+replaying SP03.FlagCommutator
+replaying SP03.FlagCotangent
+replaying SP03.FlagResidue
+replaying SP03.FlagFiberRank
+replaying SP03.FlagCross
+replaying SP03.FlagAxial
+Exit code 0

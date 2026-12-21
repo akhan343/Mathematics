@@ -68,7 +68,7 @@ def system(n, u, x):
     return d, P, Q, F, G
 
 
-def check(n, u, x, ex):
+def check(n, u, x, ex, record=None):
     N = n * n
     d, P, Q, F, G = system(n, u, x)
     # Only a proposal. The decisions below are all integer inequalities.
@@ -97,6 +97,8 @@ def check(n, u, x, ex):
             2 * eta * D * D + 2 * z * d * D + h * d * d < 2 * e * d * d * D
             and z * D + h * d < e * d * D
         ):
+            if record is not None:
+                record.append((d, e, D, eta, z, h // (4*n)))
             return Fraction(1, D)
     raise ValueError(("failed contraction", ex, eta, z, h, d, e))
 

@@ -1,0 +1,3 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.OrbitMinor
+replaying SP03.OrbitMinor
+Exit code 0

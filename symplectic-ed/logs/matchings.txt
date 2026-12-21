@@ -1,0 +1,12 @@
+Exact modular arithmetic only. No floating-point approximations.
+Python 3.15.2 python-flint 0.9.0
+python3 code/matchings.py --check
+Matching search seed 20261219 prime 10007 split quartics considered 3817
+Matching datum [9664, 5653, 9730, 3360, 10, 21, 924, 1982] candidate count 1216
+Matching certificate SHA256 83fcd0398bb125ce42a08a0cadfadbd4ff4ac2ae07cb00e1053ba1776c5e5c55
+Seconds 0.123
+python3 code/check_matchings.py
+Matching replay 1216 distinct nonsingular full-system roots modulo 10007
+Matching replay gives a lower bound only. No completeness test.
+Seconds 1.827
+Maximum child resident set on Darwin 29949952 bytes

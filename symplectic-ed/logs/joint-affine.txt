@@ -1,0 +1,71 @@
+$ python3 code/joint_bridge.py
+3.15.2 Darwin python-flint 0.9.0 exact arithmetic, no random parameters
+prime 1009 diagonal [1, 5, 12, 70, 23, 68, 83, 37] linear pivots 52 quadratic equations used 25 quartic pivots 117 goals 12
+all generated data agree with JointBridgeData.lean
+seconds 0.5845132910180837 maxrss (Darwin bytes, Linux KiB) 31424512
+$ python3 code/joint_affine.py
+3.15.2 Darwin python-flint 0.9.0 exact arithmetic 1009 paired prefixes of [1, 5, 12, 70, 23, 68, 83, 37]
+compiler Apple clang version 21.0.0 (clang-2100.4.1.1)
+rank 1 n 2 seeds [5309]
+d 2 dim 4 z 3 time 0.002274
+d 3 dim 4 z 4 time 0.002294
+seed 5309 degree 4 of 4 cpu 0.002303
+seed 5309 projected degree 4 valid 4 retained 4 total 4
+affine length upper bound 4
+rank 2 n 6 seeds [5309]
+d 2 dim 17 z 7 time 0.002431
+ sat 23 -> 19 zker 2
+d 3 dim 19 z 15 time 0.002535
+d 4 dim 20 z 19 time 0.002595
+d 5 dim 20 z 20 time 0.002647
+seed 5309 degree 20 of 20 cpu 0.002664
+seed 5309 projected degree 20 valid 20 retained 20 total 20
+affine length upper bound 20
+rank 3 n 12 seeds [5309]
+d 2 dim 65 z 13 time 0.002934
+d 3 dim 156 z 65 time 0.003449
+ sat 222 -> 191 zker 7
+d 4 dim 191 z 149 time 0.006119
+ sat 189 -> 183 zker 14
+d 5 dim 183 z 177 time 0.014674
+d 6 dim 184 z 183 time 0.024148
+d 7 dim 184 z 184 time 0.031253
+seed 5309 degree 184 of 184 cpu 0.031831
+seed 5309 projected degree 184 valid 184 retained 184 total 184
+affine length upper bound 184
+rank 4 n 20 seeds [5309, 107, 1201]
+d 2 dim 184 z 21 time 0.003597
+d 3 dim 856 z 184 time 0.005538
+d 4 dim 2249 z 856 time 0.075156
+ sat 3621 -> 2789 zker 87
+ sat 2789 -> 2765 zker 97
+d 5 dim 2765 z 2152 time 1.99515
+ sat 2803 -> 2775 zker 66
+d 6 dim 2775 z 2699 time 11.5223
+d 7 dim 2783 z 2775 time 24.4097
+d 8 dim 2784 z 2783 time 37.6137
+d 9 dim 2784 z 2784 time 50.8252
+seed 5309 degree 2778 of 2784 cpu 52.0136
+seed 107 degree 2772 of 2784 cpu 53.2411
+seed 1201 degree 2773 of 2784 cpu 54.4446
+seed 5309 projected degree 2778 valid 2772 retained 2772 total 2772
+seed 107 projected degree 2772 valid 2761 retained 10 total 2782
+seed 1201 projected degree 2773 valid 2762 retained 2 total 2784
+affine length upper bound 2784
+all coefficients agree with joint_affine.json
+seconds 57.29758433299139 maxrss (Darwin bytes, Linux KiB), self 49774592 children 421625856
+$ python3 code/check_joint_affine.py
+3.15.2 Darwin python-flint 0.9.0 exact arithmetic, no random choices
+prime 1009 paired prefixes of [1, 5, 12, 70, 23, 68, 83, 37]
+rank 1 certified distinct nonsingular points 4 ambient Jacobian size 4
+rank 1 total 4 by character group order {1: 4} weighted sum 4
+rank 2 certified distinct nonsingular points 20 ambient Jacobian size 16
+rank 2 total 20 by character group order {1: 16, 2: 4} weighted sum 24
+rank 3 certified distinct nonsingular points 184 ambient Jacobian size 36
+rank 3 total 184 by character group order {1: 64, 2: 48, 4: 64, 8: 8} weighted sum 480
+rank 4 certified distinct nonsingular points 2772 ambient Jacobian size 64
+rank 4 certified distinct nonsingular points 10 ambient Jacobian size 64
+rank 4 certified distinct nonsingular points 2 ambient Jacobian size 64
+rank 4 total 2784 by character group order {1: 256, 2: 384, 4: 1072, 8: 640, 16: 432} weighted sum 17344
+all lower bounds verified, upper bounds require the spanning calculation
+seconds 6.010252750013024 maxrss (Darwin bytes, Linux KiB) 261668864

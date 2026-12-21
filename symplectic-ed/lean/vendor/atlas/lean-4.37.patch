@@ -1,0 +1,78 @@
+--- a/MathlibExt/FieldTheory/PuiseuxTheorem.lean
++++ b/MathlibExt/FieldTheory/PuiseuxTheorem.lean
+@@ -6,6 +6,7 @@
+ LICENSE file in the root directory of this source tree.
+ -/
+ 
++-- SP-03 port to Lean 4.37.0-rc1. Updated three deprecated Mathlib names.
+ module
+ 
+ public import Mathlib.RingTheory.LaurentSeries
+@@ -760,8 +761,7 @@
+       C (HahnSeries.single
+           (-((f.natDegree : Rat) * newtonSlope f hf hpow)) 1) *
+         f.comp (C (HahnSeries.single (newtonSlope f hf hpow) 1) * X) := by
+-  apply Polynomial.ext
+-  intro i
++  apply AddMonoidAlgebra.ext_iff.mpr; apply Finsupp.ext; intro i
+   rw [Polynomial.coeff_map, Polynomial.coeff_C_mul,
+     Polynomial.comp_C_mul_X_coeff]
+   by_cases hi : i ≤ f.natDegree
+@@ -1016,7 +1016,7 @@
+     Function.Injective (puiseux_indexHom n) := by
+   intro a b hab
+   apply Int.cast_injective (α := Rat)
+-  exact (div_left_inj' (by exact_mod_cast hn.ne')).mp hab
++  exact (div_left_inj₀ (by exact_mod_cast hn.ne')).mp hab
+ 
+ private theorem puiseux_indexHom_le_iff {n : ℕ} (hn : 0 < n) (a b : ℤ) :
+     puiseux_indexHom n a ≤ puiseux_indexHom n b ↔ a ≤ b := by
+@@ -1205,8 +1205,7 @@
+     (f : (HahnSeries Rat K)[X]) (hf : puiseuxPolynomialBounded f) :
+     (puiseux_subfieldPolynomial f hf).map (puiseuxSubfield K).subtype = f := by
+   classical
+-  apply Polynomial.ext
+-  intro i
++  apply AddMonoidAlgebra.ext_iff.mpr; apply Finsupp.ext; intro i
+   rw [Polynomial.coeff_map]
+   by_cases hi : i ≤ f.natDegree
+   · rw [show (puiseux_subfieldPolynomial f hf).coeff i =
+@@ -1463,8 +1462,7 @@
+     (puiseux_powerSeriesPolynomial hn p hp).map
+       (puiseux_powerSeriesToValuationRing n hn) = p := by
+   classical
+-  apply Polynomial.ext
+-  intro i
++  apply AddMonoidAlgebra.ext_iff.mpr; apply Finsupp.ext; intro i
+   rw [Polynomial.coeff_map]
+   by_cases hi : i ≤ p.natDegree
+   · rw [puiseux_powerSeriesPolynomial_coeff hn p hp i hi]
+@@ -1491,8 +1489,7 @@
+       ((p.coeff i : puiseuxValuationRing K) : HahnSeries Rat K)) :
+     (puiseux_powerSeriesPolynomial hn p hp).map PowerSeries.constantCoeff =
+       puiseux_residuePolynomial p := by
+-  apply Polynomial.ext
+-  intro i
++  apply AddMonoidAlgebra.ext_iff.mpr; apply Finsupp.ext; intro i
+   have hcoeff := congrArg (fun q ↦ q.coeff i)
+     (puiseux_map_powerSeriesPolynomial hn p hp)
+   simp only [Polynomial.coeff_map] at hcoeff ⊢
+@@ -1516,8 +1513,7 @@
+       (q.map PowerSeries.constantCoeff).map
+         ((Ideal.Quotient.mk I).comp PowerSeries.C) := by
+   let I : Ideal (PowerSeries K) := Ideal.span {PowerSeries.X}
+-  apply Polynomial.ext
+-  intro i
++  apply AddMonoidAlgebra.ext_iff.mpr; apply Finsupp.ext; intro i
+   simp only [Polynomial.coeff_map, RingHom.comp_apply]
+   apply (Ideal.Quotient.eq (I := I)).mpr
+   rw [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
+@@ -1556,7 +1552,7 @@
+   let hbar : (PowerSeries K ⧸ I)[X] := h.map φ
+   let _ : Nontrivial (PowerSeries K ⧸ I) :=
+     Ideal.Quotient.nontrivial_iff.mpr <| by
+-      simpa [I] using (PowerSeries.span_X_isPrime (R := K)).ne_top
++      simpa [I] using (Ideal.isPrime_span_singleton_of_prime (PowerSeries.prime_X (R := K))).ne_top
+   have hqmonic : q.Monic := puiseux_powerSeriesPolynomial_monic hn p hlevel' hp
+   have hgbar : gbar.Monic := hg.map φ
+   have hhbar : hbar.Monic := hh.map φ

@@ -12,3 +12,6 @@ Copyright 2026 Han The Thanh (pdfTeX) et al.
 Latexmk, John Collins, 8 November 2026. Version 4.89
 f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7  lean-toolchain
 8d2178b8def3eefde900612868ab5ba0b434879aa827e8d467a944b565ae7c9c  lake-manifest.json
+Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+Tau Ceti e0e414ce57522ba17560057ad0d7f2edab91bf0c
+ATLAS MathlibExt 2c163d1726640a0c4d5b9d63562abacdad0382d8 (four modules, see lean/vendor/atlas/PROVENANCE.md)

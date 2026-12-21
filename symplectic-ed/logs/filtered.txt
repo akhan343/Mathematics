@@ -1,0 +1,17 @@
+3.15.2 Darwin python-flint 0.9.0
+Prime 1009 diagonal 1,...,8. No random input or root claims.
+degree 2 rank 95 free 433 seconds 0.023278625012608245
+degree 3 rank 2879 free 3105 seconds 0.04557533300248906
+degree 4 rank 40736 free 11624 seconds 10.111680208006874
+rank through degree four 43710 filtered upper bound 15195
+distinct leading products 344159 degree five filtered upper bound 48028
+sha256 138b2fa28c24ecd5baccd8d25362f4e97f9ccce3fb4ba7979118c76fd5682e89
+seconds 10.433573917020112 maxrss (Darwin bytes, Linux KiB) 236437504
+3.15.2 Darwin python-flint 0.9.0
+sha256 138b2fa28c24ecd5baccd8d25362f4e97f9ccce3fb4ba7979118c76fd5682e89
+checked 2 95 pivots, elapsed seconds 0.03363637501024641
+checked 3 2879 pivots, elapsed seconds 0.06307295901933685
+checked 4 40736 pivots, elapsed seconds 10.247040499991272
+upper bounds on filtered dimensions 15195 48028
+No completeness assertion. No random input or numerical roots.
+seconds 10.351413583994145 maxrss (Darwin bytes, Linux KiB) 212172800

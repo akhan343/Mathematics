@@ -1,0 +1,6 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] python-flint 0.9.0
+PacketSeed.lean numerator [2420, 1700, 2340, 4310, 3950, 4430] denominator 120 direction [6, -12, 4, 6, -3, 9]
+Verified the full line over Q and 36 Jacobian preimages modulo 17 at its origin. Matched Lean input.
+QuartetSeed.lean numerator [-1233, -1557, -1017, -1395, -1125, -963, -1773, -1017] denominator 324 direction [-6, -12, -2, -9, -6, -3, -18, -4]
+Verified the full line over Q and 64 Jacobian preimages modulo 17 at its origin. Matched Lean input.
+Elapsed seconds 0.01846429199213162 maxrss 29802496

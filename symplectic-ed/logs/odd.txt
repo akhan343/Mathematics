@@ -1,0 +1,13 @@
+3.15.2 Darwin python-flint 0.9.0
+SHA-256 138b2fa28c24ecd5baccd8d25362f4e97f9ccce3fb4ba7979118c76fd5682e89
+retained variables by parity Counter({0: 20, 1: 12})
+degree | columns even/odd | pivots even/odd | cumulative free even/odd
+0 | 1 0 | 0 0 | 1 0
+1 | 20 12 | 0 0 | 21 12
+2 | 288 240 | 59 36 | 250 216
+3 | 3100 2884 | 1511 1368 | 1839 1732
+4 | 26600 25760 | 20660 20076 | 7779 7416
+5 | 189924 187068 | 173219 170940 | 24484 23544
+odd deficit at the conjectured degree through degree five >= 8200
+No randomness or root search. Bounds on filtered pieces only.
+seconds 0.3125287920120172 maxrss (Darwin bytes, Linux KiB) 36093952

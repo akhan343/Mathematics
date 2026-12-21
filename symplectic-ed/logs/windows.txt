@@ -1,0 +1,15 @@
+python3 code/windows.py
+h 0 shape (4, 15) rank 4 gains [1, 4, 11]
+h 1 shape (20, 35) rank 20 gains [1, 4, 7, 15]
+h 2 shape (60, 70) rank 54 gains [1, 3, 4, 6, 16]
+h 3 shape (140, 126) rank 108 gains [1, 3, 4, 4, 6, 18]
+h 4 shape (280, 210) rank 190 gains [1, 3, 4, 4, 4, 6, 20]
+stop m 1 d 2 h 3 degree 4
+seconds 0.612 maxrss 75300864
+python3 code/windows.py --m 4 --sizes
+m 4 h 0 shape (64, 2145)
+m 4 h 1 shape (4160, 47905)
+m 4 h 2 shape (137280, 814385)
+m 4 h 3 shape (3065920, 11238513)
+m 4 h 4 shape (52120640, 131115985)
+m 4 h 5 shape (719264832, 1329890705)

@@ -1,0 +1,4 @@
+python3 code/diagonal_packet.py 24 build/alg-bridge/recheck.npz
+candidates 467 build/alg-bridge/recheck.npz seconds 0.029332792037166655 maxrss 43417600
+The independently regenerated packet matches byte for byte.
+After 48 rounds all 467 representatives still agree.

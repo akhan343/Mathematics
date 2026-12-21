@@ -1,0 +1,145 @@
+From the workspace root
+$ lean --version
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+$ lake build SP03.MirrorRouteFlip
+✔ [8378/8389] Built SP03.MirrorRouteForms (823ms)
+✔ [8380/8389] Built SP03.MirrorRouteData (3.9s)
+✔ [8382/8389] Built SP03.MirrorRoutePower (761ms)
+✔ [8384/8389] Built SP03.MirrorRoutePole (912ms)
+ℹ [8386/8389] Built SP03.MirrorRouteFinite (823ms)
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:69:0: 'SP03.Series.MirrorRoute.no_mirror_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:70:0: 'SP03.Series.MirrorRoute.off_block_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:71:0: 'SP03.Series.MirrorRoute.mirror_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:72:0: 'SP03.Series.MirrorRoute.mirror_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8388/8389] Built SP03.MirrorRouteFlip (996ms)
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:228:0: 'SP03.Series.MirrorRoute.no_opposite_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:229:0: 'SP03.Series.MirrorRoute.opposite_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:230:0: 'SP03.Series.MirrorRoute.opposite_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:231:0: 'SP03.Series.MirrorRoute.opposite_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:232:0: 'SP03.Series.MirrorRoute.opposite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8389 jobs).
+
+From symplectic-ed with python-flint available
+$ python3 code/mirror_route.py
+3.15.2 Darwin python-flint 0.9.0 exact arithmetic, no random parameters
+prime 1009 diagonal [1, 5, 12, 70, 23, 68, 83, 37] linear pivots 52 quadratic equations used 26 quartic pivots 213 goals 30
+all generated data agree with MirrorRouteData.lean
+seconds 3.2974359590443783 maxrss (Darwin bytes, Linux KiB) 42745856
+$ python3 code/mirror_route_affine.py --write
+3.15.2 Darwin python-flint 0.9.0 exact arithmetic 1009 paired prefixes of [1, 5, 12, 70, 23, 68, 83, 37]
+compiler Apple clang version 21.0.0 (clang-2100.4.1.1)
+rank 1 n 2 seeds [5309]
+d 2 dim 4 z 3 time 0.001944
+d 3 dim 4 z 4 time 0.001965
+seed 5309 degree 4 of 4 cpu 0.001974
+seed 5309 projected degree 4 valid 4 retained 4 total 4
+affine length upper bound 4
+rank 2 n 6 seeds [5309]
+d 2 dim 17 z 7 time 0.001803
+ sat 23 -> 19 zker 2
+d 3 dim 19 z 15 time 0.001898
+d 4 dim 20 z 19 time 0.001957
+d 5 dim 20 z 20 time 0.00201
+seed 5309 degree 20 of 20 cpu 0.002027
+seed 5309 projected degree 20 valid 20 retained 20 total 20
+affine length upper bound 20
+rank 3 n 12 seeds [5309]
+d 2 dim 64 z 13 time 0.002338
+d 3 dim 148 z 64 time 0.0027
+ sat 207 -> 177 zker 7
+d 4 dim 177 z 141 time 0.005223
+d 5 dim 175 z 169 time 0.010728
+d 6 dim 176 z 175 time 0.017051
+d 7 dim 176 z 176 time 0.023294
+seed 5309 degree 176 of 176 cpu 0.023789
+seed 5309 projected degree 176 valid 176 retained 176 total 176
+affine length upper bound 176
+rank 4 n 20 seeds [5309, 107, 1201]
+d 2 dim 182 z 21 time 0.003427
+d 3 dim 820 z 182 time 0.005751
+ sat 2017 -> 1997 zker 1
+d 4 dim 1997 z 819 time 0.092781
+ sat 2952 -> 2540 zker 54
+d 5 dim 2540 z 1943 time 2.20562
+ sat 2560 -> 2535 zker 82
+d 6 dim 2535 z 2458 time 10.0246
+d 7 dim 2543 z 2535 time 20.2038
+d 8 dim 2544 z 2543 time 30.773
+d 9 dim 2544 z 2544 time 41.4325
+seed 5309 degree 2536 of 2544 cpu 42.431
+seed 107 degree 2536 of 2544 cpu 43.4337
+seed 1201 degree 2540 of 2544 cpu 44.4364
+seed 5309 projected degree 2536 valid 2528 retained 2528 total 2528
+seed 107 projected degree 2536 valid 2528 retained 14 total 2542
+seed 1201 projected degree 2540 valid 2537 retained 2 total 2544
+affine length upper bound 2544
+regenerated mirror_route_packets.json
+seconds 46.49272425001254 maxrss (Darwin bytes, Linux KiB), self 50282496 children 290127872
+$ python3 code/mirror_route_affine.py
+3.15.2 Darwin python-flint 0.9.0 exact arithmetic 1009 paired prefixes of [1, 5, 12, 70, 23, 68, 83, 37]
+compiler Apple clang version 21.0.0 (clang-2100.4.1.1)
+rank 1 n 2 seeds [5309]
+d 2 dim 4 z 3 time 0.001945
+d 3 dim 4 z 4 time 0.001963
+seed 5309 degree 4 of 4 cpu 0.001972
+seed 5309 projected degree 4 valid 4 retained 4 total 4
+affine length upper bound 4
+rank 2 n 6 seeds [5309]
+d 2 dim 17 z 7 time 0.00167
+ sat 23 -> 19 zker 2
+d 3 dim 19 z 15 time 0.001779
+d 4 dim 20 z 19 time 0.00185
+d 5 dim 20 z 20 time 0.001916
+seed 5309 degree 20 of 20 cpu 0.001935
+seed 5309 projected degree 20 valid 20 retained 20 total 20
+affine length upper bound 20
+rank 3 n 12 seeds [5309]
+d 2 dim 64 z 13 time 0.002116
+d 3 dim 148 z 64 time 0.002464
+ sat 207 -> 177 zker 7
+d 4 dim 177 z 141 time 0.005038
+d 5 dim 175 z 169 time 0.010388
+d 6 dim 176 z 175 time 0.016378
+d 7 dim 176 z 176 time 0.022489
+seed 5309 degree 176 of 176 cpu 0.022978
+seed 5309 projected degree 176 valid 176 retained 176 total 176
+affine length upper bound 176
+rank 4 n 20 seeds [5309, 107, 1201]
+d 2 dim 182 z 21 time 0.003153
+d 3 dim 820 z 182 time 0.005421
+ sat 2017 -> 1997 zker 1
+d 4 dim 1997 z 819 time 0.093824
+ sat 2952 -> 2540 zker 54
+d 5 dim 2540 z 1943 time 2.20102
+ sat 2560 -> 2535 zker 82
+d 6 dim 2535 z 2458 time 10.0214
+d 7 dim 2543 z 2535 time 20.3152
+d 8 dim 2544 z 2543 time 30.6674
+d 9 dim 2544 z 2544 time 41.3662
+seed 5309 degree 2536 of 2544 cpu 42.4763
+seed 107 degree 2536 of 2544 cpu 43.6462
+seed 1201 degree 2540 of 2544 cpu 44.7371
+seed 5309 projected degree 2536 valid 2528 retained 2528 total 2528
+seed 107 projected degree 2536 valid 2528 retained 14 total 2542
+seed 1201 projected degree 2540 valid 2537 retained 2 total 2544
+affine length upper bound 2544
+all coefficients agree with mirror_route_packets.json
+seconds 46.7596507089911 maxrss (Darwin bytes, Linux KiB), self 50364416 children 245710848
+$ python3 code/mirror_route_check.py
+3.15.2 Darwin python-flint 0.9.0 exact arithmetic, no random choices
+prime 1009 paired prefixes of [1, 5, 12, 70, 23, 68, 83, 37]
+rank 1 certified distinct nonsingular points 4 ambient Jacobian size 4
+rank 1 total 4 by character group order {1: 4} weighted sum 4
+rank 2 certified distinct nonsingular points 20 ambient Jacobian size 16
+rank 2 total 20 by character group order {1: 16, 2: 4} weighted sum 24
+rank 3 certified distinct nonsingular points 176 ambient Jacobian size 36
+rank 3 total 176 by character group order {1: 64, 2: 48, 4: 64} weighted sum 416
+rank 4 certified distinct nonsingular points 2528 ambient Jacobian size 64
+rank 4 certified distinct nonsingular points 14 ambient Jacobian size 64
+rank 4 certified distinct nonsingular points 2 ambient Jacobian size 64
+rank 4 total 2544 by character group order {1: 256, 2: 384, 4: 1072, 8: 512, 16: 320} weighted sum 14528
+all lower bounds verified, upper bounds require the spanning calculation
+seconds 3.296199624950532 maxrss (Darwin bytes, Linux KiB) 82345984
+$ shasum -a 256 code/mirror_route_packets.json lean/SP03/MirrorRouteData.lean
+024f1bafbaacdefbe6c8f757891e9294060359692ff24c972db8fe918bbd06ba  code/mirror_route_packets.json
+b67f38f420f4537a236167172f63bfeb1ba15a3899e80168c2afe5da32efc27c  lean/SP03/MirrorRouteData.lean

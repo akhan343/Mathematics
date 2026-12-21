@@ -1,0 +1,30 @@
+3.15.2 Darwin sympy 1.14.0
+Exact. No random inputs, root search or root certificates.
+rank 1 parameters 2 unknowns and equations 4 orbit rank 2 minor -3
+sha256 511723554010170ca2d10e829bd1ec1707aa7658b455d8ce2e522f948be94f18
+symbolic quotient length 4
+seconds 0.024
+rank 2 parameters 4 unknowns and equations 16 orbit rank 8 minor 1440
+sha256 4855d517de55d77008503e4b81fee7df98fbf6d18e1cf585c8b30266357009d7
+quotient length unevaluated
+seconds 0.038
+rank 3 parameters 6 unknowns and equations 36 orbit rank 18 minor 685843200
+sha256 a4758b0eb328261805f1e5755b9aed3f7977110077fcef075841718d737fc742
+quotient length unevaluated
+seconds 0.148
+rank 4 parameters 16 unknowns and equations 64 orbit rank 32 minor 1334938372669440000
+sha256 9b2d53bbce4a654d94ba83d8eb6567821ef5cd12ee88ef569e1d566799b017e3
+quotient length unevaluated
+seconds 0.423
+maxrss (Darwin bytes, Linux KiB) 79953920
+3.15.2 Darwin sympy 1.14.0 python-flint 0.9.0
+Rational arithmetic. No random inputs or individual root claims.
+degree 3 rows 144 columns 165 rank 104 free by degree [1, 8, 19, 33]
+degree 3 rows 153 columns 165 rank 128 free by degree [1, 8, 10, 18]
+degree 3 rows 234 columns 165 rank 142 free by degree [1, 8, 10, 4]
+degree 4 rows 1170 columns 495 rank 471 free by degree [1, 8, 10, 4, 1]
+degree 5 rows 4239 columns 1287 rank 1263 free by degree [1, 8, 10, 4, 1, 0]
+Checked all commutators, basis columns and 16 equations.
+sha256 42d40e65874483b7d92ac3dad4367a673231c5f26c636932d1d0e47e5f1242a3
+Fixed diagonal quotient length 24
+seconds 2.5556943750125356 maxrss (Darwin bytes, Linux KiB) 474857472

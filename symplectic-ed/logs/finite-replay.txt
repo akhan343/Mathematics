@@ -1,0 +1,7 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.PlaneSequence SP03.PlaneMarked SP03.PlaneMarkedPole SP03.PlaneFibre SP03.PlaneFinite
+replaying SP03.PlaneFinite
+replaying SP03.PlaneFibre
+replaying SP03.PlaneMarkedPole
+replaying SP03.PlaneMarked
+replaying SP03.PlaneSequence
+Exit code 0

@@ -1,0 +1,25 @@
+python3 code/merges.py
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] radix 4294967297 weights (1, 4, 16, 64)
+Exact modular arithmetic, identical axes. No random sampling or numerical roots.
+m 1 r 1 planes 2 coefficient 2 time 0.0
+m 2 r 1 planes 4 coefficient 4 time 0.0
+m 2 r 2 planes 4 coefficient -4 time 0.002
+m 3 r 2 planes 12 coefficient -44 time 0.051
+m 3 r 3 planes 8 coefficient 72 time 0.07
+m 4 r 3 planes 32 coefficient 1056 time 4.616
+MergeThree.lean verified 528 grid inputs and outputs
+m 4 r 4 planes 16 coefficient -3984 time 2.115
+MergeFour.lean verified 136 grid inputs and outputs
+peak RSS (Darwin bytes, Linux KiB) 20201472
+python3 code/check_merges.py
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] python-flint 0.9.0
+Exact rationals. Deterministic. No roots or sampling. Axes (1, 4, 16, 64)
+rank 1 1 pairs 4 exact scaled series 2*x^3 + O(x^5) elapsed 0.011
+rank 2 1 pairs 16 exact scaled series 4*x^7 + O(x^9) elapsed 0.001
+rank 2 2 pairs 16 exact scaled series (-4)*x^7 + O(x^9) elapsed 0.006
+rank 3 2 pairs 144 exact scaled series (-44)*x^15 + O(x^17) elapsed 0.099
+rank 3 3 pairs 64 exact scaled series 72*x^13 + O(x^15) elapsed 0.165
+rank 4 3 pairs 1024 exact scaled series 1056*x^25 + O(x^27) elapsed 11.406
+rank 4 4 pairs 256 exact scaled series (-3984)*x^21 + O(x^23) elapsed 6.983
+arithmetic output only 31392 14608
+peak RSS (Darwin bytes, Linux KiB) 29294592

@@ -1,0 +1,11 @@
+3.15.2 Darwin sympy 1.14.0
+Q(d), no random input or root enumeration
+rank 4 parameters 10 variables 32 quadrics 64 nodes 14252 sha256 8c309d550816c0339d413c46e27ecc4be76f631d26d4c3e90592a8211fbf8e2c seconds 0.869187582982704
+maxrss (Darwin bytes, Linux KiB) 81936384
+3.15.2 Darwin python-flint 0.9.0
+Exact rational checks on two data per rank. No root count or randomness.
+rank 4 sha256 8c309d550816c0339d413c46e27ecc4be76f631d26d4c3e90592a8211fbf8e2c
+trial 0 full orbit rank 32 monomials checked 561 in each of 64 rows
+trial 1 full orbit rank 32 monomials checked 561 in each of 64 rows
+change of generator determinant 1048576 seconds 0.048225166014162824
+maxrss (Darwin bytes, Linux KiB) 36487168

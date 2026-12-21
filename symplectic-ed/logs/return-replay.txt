@@ -1,0 +1,14 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.BallData0 SP03.BallData1 SP03.BallData2 SP03.BallData3 SP03.BallData4 SP03.BallData5 SP03.BallData SP03.BallFour SP03.SmallFixed SP03.SmallParity SP03.SmallHalf SP03.Main
+replaying SP03.Main
+replaying SP03.SmallHalf
+replaying SP03.SmallParity
+replaying SP03.SmallFixed
+replaying SP03.BallFour
+replaying SP03.BallData
+replaying SP03.BallData5
+replaying SP03.BallData4
+replaying SP03.BallData3
+replaying SP03.BallData2
+replaying SP03.BallData1
+replaying SP03.BallData0
+Exit code 0

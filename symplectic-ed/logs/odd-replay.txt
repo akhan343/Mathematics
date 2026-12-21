@@ -1,0 +1,25 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.OddAction SP03.OddAll SP03.OddBlock SP03.OddBorder SP03.OddDegree SP03.OddFilter SP03.OddFour SP03.OddGuard SP03.OddLength SP03.OddList SP03.OddMachine SP03.OddNear SP03.OddPair SP03.OddPole SP03.OddRecurrence SP03.OddSample SP03.OddSmall SP03.OddSplit SP03.OddSupport SP03.OddTest SP03.OddTransition SP03.OddWitness SP03.Main
+replaying SP03.Main
+replaying SP03.OddWitness
+replaying SP03.OddTransition
+replaying SP03.OddTest
+replaying SP03.OddSupport
+replaying SP03.OddSplit
+replaying SP03.OddSmall
+replaying SP03.OddSample
+replaying SP03.OddRecurrence
+replaying SP03.OddPole
+replaying SP03.OddPair
+replaying SP03.OddNear
+replaying SP03.OddMachine
+replaying SP03.OddList
+replaying SP03.OddLength
+replaying SP03.OddGuard
+replaying SP03.OddFour
+replaying SP03.OddFilter
+replaying SP03.OddDegree
+replaying SP03.OddBorder
+replaying SP03.OddBlock
+replaying SP03.OddAll
+replaying SP03.OddAction
+Exit code 0

@@ -1,0 +1,18 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.CutTen SP03.MarkPack SP03.MarkSum SP03.MarkLinear SP03.MarkBasis SP03.MarkForms SP03.MarkSlots SP03.MarkBatch SP03.MarkData SP03.MarkTable SP03.MarkGoals SP03.MarkPower SP03.MarkIdeal SP03.CutVerified SP03.CutScores SP03.Main
+replaying SP03.Main
+replaying SP03.CutScores
+replaying SP03.CutVerified
+replaying SP03.MarkIdeal
+replaying SP03.MarkPower
+replaying SP03.MarkGoals
+replaying SP03.MarkTable
+replaying SP03.MarkData
+replaying SP03.MarkBatch
+replaying SP03.MarkSlots
+replaying SP03.MarkForms
+replaying SP03.MarkBasis
+replaying SP03.MarkLinear
+replaying SP03.MarkSum
+replaying SP03.MarkPack
+replaying SP03.CutTen
+Exit code 0

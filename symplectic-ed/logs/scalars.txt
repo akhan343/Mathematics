@@ -1,0 +1,18 @@
+3.15.2 macOS-27.2.1-arm64-arm-64bit-Mach-O numpy 2.5.5 python-flint 0.9.0
+rank4.npz 2126da41dabc9e2bf92993dba888bc855c45ab9178177feb3e65a79d383c7768 31183 candidates
+accepted 5000
+accepted 10000
+accepted 15000
+accepted 20000
+accepted 25000
+accepted 30000
+maximum bit lengths [97, 74, 70, 50, 163, 103, 79]
+rows 31183 seconds 409.04175945799216 maxrss 144474112
+3.15.2 macOS-27.2.1-arm64-arm-64bit-Mach-O numpy 2.5.5 python-flint 0.9.0
+expanded.npz 25aacb5b56d2415d9b4c1c9d447a1357b13d49fe1f82aea2f3c72688985e067e 92 candidates
+maximum bit lengths [97, 64, 63, 53, 134, 100, 75]
+rows 92 seconds 0.9238838329911232 maxrss 47448064
+31275 verified-test inputs 6 files plus BallData.lean
+scalar and interval records 31275 digest 7e58c2a56b7aec73dcfb05a237fe6b7caa4f52348174e02452227f6520f4a094
+recomputed integer fields agree 31275
+Regenerated seven BallData source files. Byte comparisons passed.

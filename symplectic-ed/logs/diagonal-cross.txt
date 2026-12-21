@@ -1,0 +1,54 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 NumPy 2.5.5 python-flint 0.9.0
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+discovery only, binary64, four workers, cap 1000, seed 184731, rounds 24
+initial 2947 before polishing 491
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+1 returned 440 proposed 60 added 0 seconds 4.818707624974195
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+2 returned 430 proposed 64 added 0 seconds 6.93115445895819
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+3 returned 423 proposed 66 added 0 seconds 9.85641454195138
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+4 returned 388 proposed 52 added 0 seconds 14.42885479197139
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+5 returned 430 proposed 68 added 0 seconds 16.52040058397688
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+6 returned 430 proposed 67 added 2 seconds 19.220956166973338
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+7 returned 448 proposed 69 added 0 seconds 20.804038708971348
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+8 returned 436 proposed 68 added 0 seconds 22.493432958959602
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+9 returned 424 proposed 53 added 0 seconds 24.657115374982823
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+10 returned 399 proposed 55 added 0 seconds 27.93016449996503
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+11 returned 441 proposed 71 added 1 seconds 29.329697583976667
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+12 returned 430 proposed 61 added 0 seconds 31.19365716696484
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+13 returned 271 proposed 34 added 0 seconds 36.20444537495496
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+14 returned 196 proposed 20 added 0 seconds 42.4547801669687
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+15 returned 318 proposed 42 added 0 seconds 47.03296391695039
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+16 returned 329 proposed 38 added 0 seconds 51.79264349996811
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+17 returned 207 proposed 20 added 0 seconds 58.19043483398855
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+18 returned 360 proposed 41 added 0 seconds 61.72787566698389
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+19 returned 275 proposed 32 added 0 seconds 66.6181545839645
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+20 returned 254 proposed 31 added 0 seconds 72.00229787500575
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+21 returned 295 proposed 28 added 0 seconds 76.8486830839538
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+22 returned 258 proposed 24 added 1 seconds 82.45156091696117
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+23 returned 292 proposed 32 added 0 seconds 87.51509554195218
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+24 returned 206 proposed 21 added 0 seconds 93.7528793339734
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+wall seconds 93.75497062498471 maxrss (Darwin bytes, Linux KiB) 68894720

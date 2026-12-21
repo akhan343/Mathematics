@@ -1,0 +1,14 @@
+3.15.2 Darwin integer arithmetic, no random inputs or roots
+h, number of odd rows, ambient odd columns through h+2
+0 24 984
+1 1944 23264
+2 67224 402784
+3 1521944 5594904
+4 25989784 65438296
+5 359242776 664411136
+6 4193796376 5982310656
+7 42547955096 48532586136
+8 382973362776 359173115736
+dimension lower bound from the separate 31186-root certificate 14505
+gain lower bound at d>=5, h<=5 305168360
+seconds 4.6792003558948636e-05 maxrss (Darwin bytes, Linux KiB) 15351808

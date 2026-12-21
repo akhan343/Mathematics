@@ -1,0 +1,33 @@
+Python 3.15.2 NumPy 2.5.5
+p = 17, exact residues modulo 289, deterministic
+A (15, 2, 9, 15, 7, 14, 10, 16) B (7, 2, 3, 1, 4, 12, 14, 15)
+image of i 4
+mark (slope, angle, cubic) (15, 13, 6)
+ordinary 3 (skew, slope) (3, 3)
+ordinary 5 (skew, slope) (2, 5)
+ordinary 6 (skew, slope) (7, 5)
+ordinary 7 (skew, slope) (1, 14)
+ordinary 10 (skew, slope) (16, 14)
+ordinary 11 (skew, slope) (10, 5)
+ordinary 12 (skew, slope) (15, 5)
+ordinary 14 (skew, slope) (14, 3)
+trace 3 (derivative, linear, quadratic, radial) (10, 15, 1, 2)
+trace 6 (derivative, linear, quadratic, radial) (12, 1, 15, 4)
+trace 11 (derivative, linear, quadratic, radial) (5, 16, 2, 13)
+trace 14 (derivative, linear, quadratic, radial) (7, 2, 16, 15)
+image of i 13
+mark (slope, angle, cubic) (2, 13, 11)
+ordinary 3 (skew, slope) (3, 14)
+ordinary 5 (skew, slope) (2, 12)
+ordinary 6 (skew, slope) (7, 12)
+ordinary 7 (skew, slope) (1, 3)
+ordinary 10 (skew, slope) (16, 3)
+ordinary 11 (skew, slope) (10, 12)
+ordinary 12 (skew, slope) (15, 12)
+ordinary 14 (skew, slope) (14, 14)
+trace 3 (derivative, linear, quadratic, radial) (10, 15, 1, 2)
+trace 6 (derivative, linear, quadratic, radial) (12, 1, 15, 4)
+trace 11 (derivative, linear, quadratic, radial) (5, 16, 2, 13)
+trace 14 (derivative, linear, quadratic, radial) (7, 2, 16, 15)
+All residue conditions passed. No numerical roots counted.
+seconds 0.0254 peak RSS bytes 29130752

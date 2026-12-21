@@ -1,0 +1,11 @@
+Python 3.15.2 SymPy 1.14.0 Darwin
+Exact polynomial identities and rational witnesses. No sampling or root search.
+Moment, signed and repeated determinants 2 1 172
+Signed solution [9, -17, 15] repeated solution [2755/43, -4572/43, 9571/43]
+Frame upper bounds 64 16
+Quartic at 2 = 12 weighted contribution 12
+Quartic at 3 = 116 weighted contribution 232
+Quartic at 4 = 520 weighted contribution 2080
+Quartic at 5 = 1560 weighted contribution 12480
+Arithmetic checks passed. Generic completeness is checked separately by Lean.
+Seconds 0.0428544580063317 maxrss 72351744

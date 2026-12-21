@@ -1,0 +1,29 @@
+macOS 27.2.1 arm64 Python 3.15.2 NumPy 2.5.5 SymPy 1.14.0 python-flint 0.9.0
+All arithmetic exact. No approximation or numerical root candidate used.
+Generator seeds 15412 (ternary) and 20261219 (1009). Verification uses explicit data.
+python3 code/mixed.py --check
+0 s^2 = -221 det = -12071241/4
+1 s^2 = -29 det = -14256081/4
+2 s^2 = -2 det = 85050
+3 s^2 = -86/25 det = 406350
+elapsed 0.482 seconds maxrss bytes 75939840 exit 0
+python3 code/ternary.py --check
+ternary trial 1871, cut t-X44, linear coordinates [7, 8, 9, 11, 12, 13, 14, 15]
+quadratic rows [1, 2, 3, 6, 7, 11, 17, 18, 19, 22, 27, 32, 33, 34, 35, 37, 39, 48, 49, 50, 51, 53]
+degree, reduced coordinates, surviving coordinates [(2, 64, 14), (3, 112, 8), (4, 64, 1), (5, 8, 0)]
+elapsed 0.187 seconds maxrss bytes 48758784 exit 0
+python3 code/macaulay.py --check
+orbit pivots [0, 1, 2, 3, 4, 5, 6, 7] free [8, 9, 10, 11, 12, 13, 14, 15]
+quadratic rows [1, 2, 3, 6, 7, 11, 17, 18, 19, 22, 27, 32, 33, 34, 35, 37, 39, 48, 49, 50, 51, 53]
+matrix (990, 495) minor size 463 determinant 205
+matrix (2640, 792) minor size 792 determinant 88
+seconds 2.2620824170007836 maxrss 290127872
+elapsed 2.367 seconds maxrss bytes 290127872 exit 0
+python3 code/check_macaulay.py
+orbit minor in alternate basis 535
+degree 4 columns 495 minor 463 det 205 mod 1009
+degree 4 selector rows 32
+degree 5 columns 792 minor 792 det 88 mod 1009
+seconds 0.19081500000902452 maxrss 31457280
+elapsed 0.217 seconds maxrss bytes 31457280 exit 0
+d55614206c6341f2d218feb215e341d1c8c25fe9f9443d62df8193297fe18720  certificates/macaulay.json

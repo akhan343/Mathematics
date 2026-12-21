@@ -1,0 +1,33 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.PrimeExact SP03.PrimeCompleteness SP03.PrimeOne SP03.TripleSupply SP03.TripleFour SP03.FourCell SP03.FourCentres SP03.FourCode SP03.FourData SP03.FourExact SP03.FourLower SP03.FourNice SP03.FourPersist SP03.FourProjection SP03.FourSeeds SP03.FourSimple SP03.FourSystem SP03.FourTangent SP03.FourView SP03.SliceBezout SP03.SliceCount SP03.SliceFrames SP03.SliceGuard SP03.SliceMove SP03.SlicePacking SP03.SliceReduce SP03.SliceRigid SP03.SliceRing SP03.SliceSigns SP03.SliceSystem SP03.SliceTail
+replaying SP03.SliceTail
+replaying SP03.SliceSystem
+replaying SP03.SliceSigns
+replaying SP03.SliceRing
+replaying SP03.SliceRigid
+replaying SP03.SliceReduce
+replaying SP03.SlicePacking
+replaying SP03.SliceMove
+replaying SP03.SliceGuard
+replaying SP03.SliceFrames
+replaying SP03.SliceCount
+replaying SP03.SliceBezout
+replaying SP03.FourView
+replaying SP03.FourTangent
+replaying SP03.FourSystem
+replaying SP03.FourSimple
+replaying SP03.FourSeeds
+replaying SP03.FourProjection
+replaying SP03.FourPersist
+replaying SP03.FourNice
+replaying SP03.FourLower
+replaying SP03.FourExact
+replaying SP03.FourData
+replaying SP03.FourCode
+replaying SP03.FourCentres
+replaying SP03.FourCell
+replaying SP03.TripleFour
+replaying SP03.TripleSupply
+replaying SP03.PrimeOne
+replaying SP03.PrimeCompleteness
+replaying SP03.PrimeExact
+Exit code 0

@@ -1,0 +1,32 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.GlobalRoute SP03.BoundaryRouteValue SP03.BoundaryRouteSlope SP03.BoundaryRouteQuadratic SP03.BoundaryRoutePatch SP03.BoundaryRouteLines SP03.BoundaryRouteSelection SP03.BoundaryRouteWindow SP03.BoundaryRouteContact SP03.MirrorRouteForms SP03.MirrorRouteData SP03.MirrorRoutePower SP03.MirrorRoutePole SP03.MirrorRouteFinite SP03.MirrorRouteFlip SP03.FourSplitMirror SP03.FourSplitQuarter SP03.FourSplitReindex SP03.FourSplitReverse SP03.FourSplitHalves SP03.FourSplitThirtyTwo SP03.FourSplitCosets SP03.FourSplitReflect SP03.FourSplitLabels SP03.FourSplitLabelCounts SP03.FourSplitImaginary SP03.FourSplitHalfTurn SP03.FourSplitLabelsEqual SP03.FourSplitFullCensus SP03.Main
+replaying SP03.Main
+replaying SP03.FourSplitFullCensus
+replaying SP03.FourSplitLabelsEqual
+replaying SP03.FourSplitHalfTurn
+replaying SP03.FourSplitImaginary
+replaying SP03.FourSplitLabelCounts
+replaying SP03.FourSplitLabels
+replaying SP03.FourSplitReflect
+replaying SP03.FourSplitCosets
+replaying SP03.FourSplitThirtyTwo
+replaying SP03.FourSplitHalves
+replaying SP03.FourSplitReverse
+replaying SP03.FourSplitReindex
+replaying SP03.FourSplitQuarter
+replaying SP03.FourSplitMirror
+replaying SP03.MirrorRouteFlip
+replaying SP03.MirrorRouteFinite
+replaying SP03.MirrorRoutePole
+replaying SP03.MirrorRoutePower
+replaying SP03.MirrorRouteData
+replaying SP03.MirrorRouteForms
+replaying SP03.BoundaryRouteContact
+replaying SP03.BoundaryRouteWindow
+replaying SP03.BoundaryRouteSelection
+replaying SP03.BoundaryRouteLines
+replaying SP03.BoundaryRoutePatch
+replaying SP03.BoundaryRouteQuadratic
+replaying SP03.BoundaryRouteSlope
+replaying SP03.BoundaryRouteValue
+replaying SP03.GlobalRoute
+Exit code 0

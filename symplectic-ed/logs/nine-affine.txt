@@ -1,0 +1,56 @@
+python3 code/orbit.py --nine --write build/ideals 4
+3.15.2 Darwin sympy 1.14.0
+Q(d), no random input or root enumeration
+rank 4 parameters 9 variables 32 quadrics 64 nodes 4340 sha256 7dfa00f8914c518528d92a626cb842eeb28e03b3ac5509f58b0ee5b2d51ed283 seconds 0.6107752079842612
+maxrss (Darwin bytes, Linux KiB) 79659008
+python3 code/check_orbit.py build/ideals/nine-4.json
+3.15.2 Darwin python-flint 0.9.0
+Exact rational checks on two data per rank. No root count or randomness.
+rank 4 sha256 7dfa00f8914c518528d92a626cb842eeb28e03b3ac5509f58b0ee5b2d51ed283
+trial 0 full orbit rank 32 monomials checked 561 in each of 64 rows
+trial 1 full orbit rank 32 monomials checked 561 in each of 64 rows
+change of generator determinant 1048576 seconds 0.020687749987700954
+maxrss (Darwin bytes, Linux KiB) 32964608
+Regression on the three earlier support patterns
+3.15.2 Darwin sympy 1.14.0
+Q(d), no random input or root enumeration
+rank 1 parameters 2 variables 2 quadrics 4 nodes 14 sha256 d2e2c1b093e6fa40848e75e2a5982a66bc02c2ff8d88b8e13859dad3daac192c seconds 0.019969708984717727
+rank 2 parameters 4 variables 8 quadrics 16 nodes 162 sha256 f0f92831241606b9a100e2d617d960fd7ccacaaeef6a551e78e60cefaba5231d seconds 0.04643408299307339
+rank 3 parameters 6 variables 18 quadrics 36 nodes 664 sha256 2a3ecbf2726ad84e21b6aeb4789bc4ebafa55419ead65a2e28b7f10bfdb81f87 seconds 0.19403533299919218
+rank 4 parameters 16 variables 32 quadrics 64 nodes 120062 sha256 d7745ddc957913c889a8d7583844c53f9dd7727c9e3608e947ac822d5a51a5dc seconds 0.7901911669760011
+maxrss (Darwin bytes, Linux KiB) 112541696
+3.15.2 Darwin sympy 1.14.0
+Q(d), no random input or root enumeration
+rank 4 parameters 14 variables 32 quadrics 64 nodes 428996 sha256 87e16f56f7db0f7a369613bf5515a9140f006de6537408a023a3163379b01eab seconds 1.3002136670111213
+maxrss (Darwin bytes, Linux KiB) 206536704
+3.15.2 Darwin sympy 1.14.0
+Q(d), no random input or root enumeration
+rank 4 parameters 10 variables 32 quadrics 64 nodes 14252 sha256 8c309d550816c0339d413c46e27ecc4be76f631d26d4c3e90592a8211fbf8e2c seconds 0.6344154579855967
+maxrss (Darwin bytes, Linux KiB) 81330176
+3.15.2 Darwin python-flint 0.9.0
+Exact rational checks on two data per rank. No root count or randomness.
+rank 1 sha256 d2e2c1b093e6fa40848e75e2a5982a66bc02c2ff8d88b8e13859dad3daac192c
+trial 0 full orbit rank 2 monomials checked 6 in each of 4 rows
+trial 1 full orbit rank 2 monomials checked 6 in each of 4 rows
+change of generator determinant 4 seconds 0.0002551669895183295
+rank 2 sha256 f0f92831241606b9a100e2d617d960fd7ccacaaeef6a551e78e60cefaba5231d
+trial 0 full orbit rank 8 monomials checked 45 in each of 16 rows
+trial 1 full orbit rank 8 monomials checked 45 in each of 16 rows
+change of generator determinant 64 seconds 0.0009089169907383621
+rank 3 sha256 2a3ecbf2726ad84e21b6aeb4789bc4ebafa55419ead65a2e28b7f10bfdb81f87
+trial 0 full orbit rank 18 monomials checked 190 in each of 36 rows
+trial 1 full orbit rank 18 monomials checked 190 in each of 36 rows
+change of generator determinant 4096 seconds 0.004505458986386657
+rank 4 sha256 d7745ddc957913c889a8d7583844c53f9dd7727c9e3608e947ac822d5a51a5dc
+trial 0 full orbit rank 32 monomials checked 561 in each of 64 rows
+trial 1 full orbit rank 32 monomials checked 561 in each of 64 rows
+change of generator determinant 1048576 seconds 0.21435908298008144
+rank 4 sha256 8c309d550816c0339d413c46e27ecc4be76f631d26d4c3e90592a8211fbf8e2c
+trial 0 full orbit rank 32 monomials checked 561 in each of 64 rows
+trial 1 full orbit rank 32 monomials checked 561 in each of 64 rows
+change of generator determinant 1048576 seconds 0.03642329201102257
+rank 4 sha256 87e16f56f7db0f7a369613bf5515a9140f006de6537408a023a3163379b01eab
+trial 0 full orbit rank 32 monomials checked 561 in each of 64 rows
+trial 1 full orbit rank 32 monomials checked 561 in each of 64 rows
+change of generator determinant 1048576 seconds 0.9239443330152426
+maxrss (Darwin bytes, Linux KiB) 222019584

@@ -1,0 +1,10 @@
+python3 code/diag_pole.py
+3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] darwin
+SymPy 1.14.0 exact rational functions over Q(i)
+local frame identities verified
+triangular inverse verified
+symplectic, skew and quadratic data identities verified
+simple pole, leading matrix of rank two
+elapsed seconds 0.381
+peak child RSS bytes (Darwin) 72679424
+Exit code 0

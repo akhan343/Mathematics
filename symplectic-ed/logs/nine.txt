@@ -1,0 +1,31 @@
+python3 code/nine.py --generate --control
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 python-flint 0.9.0 seed 1823804 exact F_1009, projective directions only
+linear nullity 23 quadratic rank 95
+mark 7 dimensions through degree 6 [23, 181, 292, 33, 32, 32]
+linear nullity 23 quadratic rank 95
+mark 0 dimensions through degree 6 [23, 181, 379, 84, 80, 80]
+seconds 15.454722875001607 maxrss (Darwin bytes, Linux KiB) 781434880
+python3 code/check_nine.py
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 python-flint 0.9.0 exact F_1009, deterministic
+sha256 65b33628043c23cd8b7fe03ecbfaccb12fadbd4aef5ed0a409406898ac1ac6ac
+quartic evaluation rank 32 modulus factors [(2, 1), (2, 1), (4, 1), (4, 1), (10, 1), (10, 1)]
+top minor rank 128 cubic rank 128
+chart linear system 2816 1024 rank 1024
+chart linear system 2816 1024 rank 1024
+quartic block 0 3382 2032 nullity 9
+quartic block 1 3284 1764 nullity 0
+quartic block 2 3284 1764 nullity 0
+quartic block 3 3202 1954 nullity 8
+quartic block 4 3298 1954 nullity 8
+quartic block 5 3284 1764 nullity 0
+quartic block 6 3284 1764 nullity 0
+quartic block 7 3202 1954 nullity 8
+quintic products 759 relations 8093 rank 727
+32 distinct projective directions, complete. Both chart tests pass.
+No affine ED count inferred.
+seconds 10.075715917017078 maxrss (Darwin bytes, Linux KiB) 378634240
+python3 code/nine.py
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 python-flint 0.9.0 seed 1823804 exact F_1009, projective directions only
+linear nullity 23 quadratic rank 95
+mark 7 dimensions through degree 6 [23, 181, 292, 33, 32, 32]
+seconds 5.620669374999125 maxrss (Darwin bytes, Linux KiB) 385712128

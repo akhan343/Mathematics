@@ -1,0 +1,11 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 python-flint 0.9.0 deterministic exact tests on in-memory copies
+multiplicity rejected by squarefree degree
+quartic evaluation rank 32 modulus factors [(2, 1), (2, 1), (4, 1), (4, 1), (10, 1), (10, 1)]
+diagonal perturbation rejected by support
+quartic evaluation rank 32 modulus factors [(2, 1), (2, 1), (4, 1), (4, 1), (10, 1), (10, 1)]
+off-diagonal perturbation rejected by orbit
+quartic evaluation rank 1 modulus factors [(2, 1), (2, 1), (4, 1), (4, 1), (10, 1), (10, 1)]
+constant list rejected by separation or nonzero directions
+inflated residual rejected by bad scalar certificate
+duplicate interval rejected by overlap or bad denominator
+seconds 0.6811508329992648 maxrss (Darwin bytes, Linux KiB) 64569344

@@ -1,0 +1,10 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.PlaneOpposite SP03.PlaneFork SP03.PlaneSound SP03.PlaneCommute SP03.PlaneTransport SP03.PlanePivot SP03.PlaneBalance SP03.PlaneProper
+replaying SP03.PlaneProper
+replaying SP03.PlaneBalance
+replaying SP03.PlanePivot
+replaying SP03.PlaneTransport
+replaying SP03.PlaneCommute
+replaying SP03.PlaneSound
+replaying SP03.PlaneFork
+replaying SP03.PlaneOpposite
+Exit code 0

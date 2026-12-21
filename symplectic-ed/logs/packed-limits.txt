@@ -1,0 +1,6 @@
+python3 code/packed_limits.py
+3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] macOS-27.2.1-arm64-arm-64bit-Mach-O deterministic integer and rational arithmetic
+r 3 rows 32 d bits 309 bound bits 59 comparison bits 592
+r 4 rows 16 d bits 224 bound bits 68 comparison bits 481
+seconds 3.823
+peak RSS (Darwin bytes, Linux KiB) 32784384

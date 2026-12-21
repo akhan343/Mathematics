@@ -1,0 +1,6 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.FlagTorus SP03.FlagFixed SP03.FlagMeasure SP03.Main
+replaying SP03.Main
+replaying SP03.FlagMeasure
+replaying SP03.FlagFixed
+replaying SP03.FlagTorus
+Exit code 0

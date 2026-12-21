@@ -1,0 +1,22 @@
+cd symplectic-ed
+Exact integers and rational functions. No random input, no numerical roots.
+python3 code/two.py
+1 1 12 -4*a*b*(a**2*b + a*b**2 + 12*a*b + 5*a + 5*b + 8)/((a - 1)**2*(b - 1)**2*(a*b - 1)**2)
+diagonal 32*x*(2*x**2 + 5*x + 1)/(x - 1)**5
+0 1 67 4*a*b*(3*a**2*b**2 + a*b**3 + 16*a*b**2 + 22*a*b + 3*a + 9*b + 10)/((a - 1)**2*(b - 1)**2*(a*b - 1)*(a*b**2 - 1))
+diagonal -8*x*(3*x + 5)*(4*x + 1)/(x - 1)**5
+0 0 453 -4*a*b*(3*a*b + 1)*(a**2*b + a*b**2 + 15*a*b - 2*a - 2*b - 13)/((a - 1)**2*(b - 1)**2*(a*b - 1)**3)
+diagonal 4*x*(3*x + 1)*(19*x + 13)/(x - 1)**5
+two-plane diagonal 4*x*(25*x**2 + 6*x + 1)/(x - 1)**5
+K and P tables agree with TwoBox.lean
+elapsed seconds 2.20, peak RSS 80478208 (Darwin bytes, Linux KiB)
+python3 code/check_two.py
+Left weights k, right weights (2m+1)k for 1 <= k <= m
+two-plane poles m=2 terms=64 B=-4 E=12
+two-plane poles m=3 terms=576 B=-44 E=116
+two-plane poles m=4 terms=2304 B=-280 E=520
+two-plane poles m=5 terms=6400 B=-1000 E=1560
+two-plane poles m=6 terms=14400 B=-2620 E=3700
+two-plane poles m=7 terms=28224 B=-5684 E=7532
+two-plane poles m=8 terms=50176 B=-10864 E=13776
+elapsed seconds 10.65, peak RSS 39600128 (Darwin bytes, Linux KiB)

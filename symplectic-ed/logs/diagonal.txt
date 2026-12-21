@@ -1,0 +1,14 @@
+python3 code/diagonal.py --pilot
+python 3.15.2 numpy 2.5.5 mpmath 1.3.0 seed 190324 refinement digits 0
+starts 12800 distinct candidates 21
+pilot, binary64 only, uncertified, seconds 3.5013061669887975 peak RSS 44515328
+python3 code/diagonal.py
+python 3.15.2 numpy 2.5.5 mpmath 1.3.0 seed 190324 refinement digits 480
+starts 384 distinct candidates 24
+diagonal candidate regenerated 7906 bytes, seconds 7.030161667003995 peak RSS 42860544
+python3 code/check_diagonal.py
+python 3.15.2 flint 0.9.0 numpy 2.5.5
+certificate SHA256 13a7f2a4923b32ab22d60f7566248ad3b685b5cdfdb2a452b928fb7cee73bcf0
+Squarefree degree 24, coordinate t, reciprocal units, both Stein systems, rational map and symplectic split equations verified.
+All 24 distinct specialized critical matrices are simple. No specialized upper bound inferred.
+seconds 4.142738583002938 peak RSS 83984384

@@ -1,0 +1,29 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.CaseFlowArc SP03.CaseFlowBranches SP03.CaseFlowCayley SP03.CaseFlowContract SP03.CaseFlowInsert SP03.CaseFlowJet SP03.CaseFlowSum SP03.CaseFlowThirteen SP03.CaseFlowThrough SP03.CaseFlowWalls SP03.DiagPhaseAngles SP03.DiagPhaseCases SP03.DiagPhaseDecision SP03.DiagPhaseExhaust SP03.DiagPhaseLabels SP03.DiagPhaseLines SP03.DiagPhaseRay SP03.DiagPhaseSection SP03.DiagPhaseSpace SP03.DiagPhaseTangent SP03.DiagPhaseTest SP03.DiagPhaseThrough SP03.DiagPhaseTrace SP03.DiagPhaseTwist SP03.DiagPhaseValues SP03.DiagPhaseVelocity SP03.Main
+replaying SP03.Main
+replaying SP03.DiagPhaseVelocity
+replaying SP03.DiagPhaseValues
+replaying SP03.DiagPhaseTwist
+replaying SP03.DiagPhaseTrace
+replaying SP03.DiagPhaseThrough
+replaying SP03.DiagPhaseTest
+replaying SP03.DiagPhaseTangent
+replaying SP03.DiagPhaseSpace
+replaying SP03.DiagPhaseSection
+replaying SP03.DiagPhaseRay
+replaying SP03.DiagPhaseLines
+replaying SP03.DiagPhaseLabels
+replaying SP03.DiagPhaseExhaust
+replaying SP03.DiagPhaseDecision
+replaying SP03.DiagPhaseCases
+replaying SP03.DiagPhaseAngles
+replaying SP03.CaseFlowWalls
+replaying SP03.CaseFlowThrough
+replaying SP03.CaseFlowThirteen
+replaying SP03.CaseFlowSum
+replaying SP03.CaseFlowJet
+replaying SP03.CaseFlowInsert
+replaying SP03.CaseFlowContract
+replaying SP03.CaseFlowCayley
+replaying SP03.CaseFlowBranches
+replaying SP03.CaseFlowArc
+Exit code 0

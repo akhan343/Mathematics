@@ -1,0 +1,34 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.TriangleAll SP03.TriangleBound SP03.TriangleCanonical SP03.TriangleChart SP03.TriangleConic SP03.TriangleDirection SP03.TriangleEdge SP03.TriangleFrame SP03.TriangleFullCount SP03.TriangleInner SP03.TriangleLinear SP03.TriangleMinors SP03.TriangleMixed SP03.TrianglePatterns SP03.TrianglePin SP03.TrianglePlace SP03.TriangleRatio SP03.TriangleResultant SP03.TriangleRows SP03.TriangleSoloCount SP03.TriangleSolve SP03.TriangleSparse SP03.TriangleSupport SP03.TriangleTable SP03.TriangleTotal SP03.TriangleTransfer SP03.TriangleTriple SP03.TriangleTwist SP03.TriangleUnique SP03.TriangleVanishing SP03.TriangleWide SP03.Main
+replaying SP03.Main
+replaying SP03.TriangleWide
+replaying SP03.TriangleVanishing
+replaying SP03.TriangleUnique
+replaying SP03.TriangleTwist
+replaying SP03.TriangleTriple
+replaying SP03.TriangleTransfer
+replaying SP03.TriangleTotal
+replaying SP03.TriangleTable
+replaying SP03.TriangleSupport
+replaying SP03.TriangleSparse
+replaying SP03.TriangleSolve
+replaying SP03.TriangleSoloCount
+replaying SP03.TriangleRows
+replaying SP03.TriangleResultant
+replaying SP03.TriangleRatio
+replaying SP03.TrianglePlace
+replaying SP03.TrianglePin
+replaying SP03.TrianglePatterns
+replaying SP03.TriangleMixed
+replaying SP03.TriangleMinors
+replaying SP03.TriangleLinear
+replaying SP03.TriangleInner
+replaying SP03.TriangleFullCount
+replaying SP03.TriangleFrame
+replaying SP03.TriangleEdge
+replaying SP03.TriangleDirection
+replaying SP03.TriangleConic
+replaying SP03.TriangleChart
+replaying SP03.TriangleCanonical
+replaying SP03.TriangleBound
+replaying SP03.TriangleAll
+Exit code 0

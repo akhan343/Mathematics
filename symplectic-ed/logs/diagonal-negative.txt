@@ -1,0 +1,15 @@
+Darwin 3.15.2 NumPy 2.5.5 python-flint 0.9.0 deterministic tests
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 NumPy 2.5.5 python-flint 0.9.0
+exact dyadic proof, binary64 inverse proposals, no random parameters
+sha256 3b2ec010cf81f6fc2055543a5b34410ae26bfac7fd2954eac7e7455df509b8b0
+diagonal, common denominator then real and imaginary numerators (144115188075855872, [5404319552844595, 0, 0, 0, 0, 0, 0, 0, 0, 27021597764222976, 0, 0, 0, 0, 0, 0, 0, 0, 64851834634135136, 0, 0, 0, 0, 0, 0, 0, 0, 378302368699121664, 0, 0, 0, 0, 0, 0, 0, 0, 124299349715425680, 0, 0, 0, 0, 0, 0, 0, 0, 367493729593432448, 0, 0, 0, 0, 0, 0, 0, 0, 448558522886101376, 0, 0, 0, 0, 0, 0, 0, 0, 199959823455250016], [7205759403792794, 0, 0, 0, 0, 0, 0, 0, 0, 36028797018963968, 0, 0, 0, 0, 0, 0, 0, 0, 86469112845513536, 0, 0, 0, 0, 0, 0, 0, 0, 504403158265495552, 0, 0, 0, 0, 0, 0, 0, 0, 165732466287234272, 0, 0, 0, 0, 0, 0, 0, 0, 489991639457910016, 0, 0, 0, 0, 0, 0, 0, 0, 598078030514801920, 0, 0, 0, 0, 0, 0, 0, 0, 266613097940333376])
+representatives 467
+stabilizer counts by tag {0: 311, 1: 20, 3: 20, 5: 20, 7: 20, 9: 20, 11: 20, 13: 16, 15: 20}
+representative radii 1/9007199254740992 1/2199023255552
+separated regular points outside cuts and all signed transposes 12448
+seconds 9.148663375002798 maxrss (Darwin bytes, Linux KiB) 71581696
+rejected separation failed
+rejected fixed center
+rejected stabilizer type
+rejected cut
+seconds 9.239908582996577 maxrss (Darwin bytes, Linux KiB) 72826880

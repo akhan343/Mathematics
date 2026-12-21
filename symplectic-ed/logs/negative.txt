@@ -1,0 +1,4 @@
+lake env lean symplectic-ed/code/Negative.lean
+'rejects_changed_coefficient' depends on axioms: [propext]
+'rejects_carry' does not depend on any axioms
+Exit code 0

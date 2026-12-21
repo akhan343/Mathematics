@@ -1,0 +1,19 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.DiagPhaseAngles SP03.DiagPhaseCases SP03.DiagPhaseDecision SP03.DiagPhaseExhaust SP03.DiagPhaseLabels SP03.DiagPhaseLines SP03.DiagPhaseRay SP03.DiagPhaseSection SP03.DiagPhaseSpace SP03.DiagPhaseTangent SP03.DiagPhaseTest SP03.DiagPhaseThrough SP03.DiagPhaseTrace SP03.DiagPhaseTwist SP03.DiagPhaseValues SP03.DiagPhaseVelocity SP03.Main
+replaying SP03.Main
+replaying SP03.DiagPhaseVelocity
+replaying SP03.DiagPhaseValues
+replaying SP03.DiagPhaseTwist
+replaying SP03.DiagPhaseTrace
+replaying SP03.DiagPhaseThrough
+replaying SP03.DiagPhaseTest
+replaying SP03.DiagPhaseTangent
+replaying SP03.DiagPhaseSpace
+replaying SP03.DiagPhaseSection
+replaying SP03.DiagPhaseRay
+replaying SP03.DiagPhaseLines
+replaying SP03.DiagPhaseLabels
+replaying SP03.DiagPhaseExhaust
+replaying SP03.DiagPhaseDecision
+replaying SP03.DiagPhaseCases
+replaying SP03.DiagPhaseAngles
+Exit code 0

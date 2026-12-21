@@ -1,0 +1,7 @@
+deterministic checks macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 2.5.5 0.9.0
+rejected unexpected diagonal
+rejected expected exactly 314 certified free representatives
+rejected fixed center
+rejected separation failed
+rejected input
+seconds 0.08362449996639043 peak RSS (Darwin bytes, Linux KiB) 49364992

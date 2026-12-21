@@ -1,0 +1,50 @@
+Python 3.15.2 macOS-27.2.1-arm64-arm-64bit-Mach-O arm64 python-flint 0.9.0
+Exact arithmetic modulo 1009 diagonal [1, 5, 12, 70, 23, 68, 83, 37] deterministic, no seed
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+mirror homogenized
+degree 2 dimension 182 CPU seconds 0.004097
+degree 3 dimension 820 CPU seconds 0.006015
+degree 4 dimension 2017 CPU seconds 0.069794
+degree 5 dimension 3113 CPU seconds 1.58434
+degree 6 dimension 3584 CPU seconds 11.8536
+degree 7 dimension 3728 CPU seconds 32.3387
+degree 8 dimension 3840 CPU seconds 59.9204
+degree 9 dimension 3952 CPU seconds 89.0496
+degree 10 dimension 4064 CPU seconds 119.982
+elapsed seconds 122.61763779097237
+mirror boundary
+degree 2 dimension 161 CPU seconds 0.004267
+degree 3 dimension 638 CPU seconds 0.006015
+degree 4 dimension 1198 CPU seconds 0.064061
+degree 5 dimension 1170 CPU seconds 0.661485
+degree 6 dimension 1114 CPU seconds 1.62781
+degree 7 dimension 1192 CPU seconds 2.30778
+degree 8 dimension 1297 CPU seconds 2.91659
+degree 9 dimension 1408 CPU seconds 3.56339
+degree 10 dimension 1520 CPU seconds 4.28726
+elapsed seconds 4.293712334008887
+symmetric homogenized
+degree 2 dimension 184 CPU seconds 0.004449
+degree 3 dimension 856 CPU seconds 0.006674
+degree 4 dimension 2249 CPU seconds 0.084984
+degree 5 dimension 3621 CPU seconds 2.21596
+degree 6 dimension 4216 CPU seconds 20.3579
+degree 7 dimension 4431 CPU seconds 55.7174
+degree 8 dimension 4624 CPU seconds 100.966
+degree 9 dimension 4816 CPU seconds 150.02
+degree 10 dimension 5008 CPU seconds 198.842
+elapsed seconds 198.9506434579962
+symmetric boundary
+degree 2 dimension 163 CPU seconds 0.004288
+degree 3 dimension 672 CPU seconds 0.005991
+degree 4 dimension 1393 CPU seconds 0.05699
+degree 5 dimension 1459 CPU seconds 0.794161
+degree 6 dimension 1493 CPU seconds 2.52618
+degree 7 dimension 1656 CPU seconds 3.78582
+degree 8 dimension 1841 CPU seconds 4.98422
+degree 9 dimension 2032 CPU seconds 6.34406
+degree 10 dimension 2224 CPU seconds 7.86416
+elapsed seconds 7.87584054103354
+All requested degree 10 upper bounds checked
+No lower bound on the boundary is asserted.
+total seconds 334.6779269169783 maxrss (Darwin bytes, Linux KiB) self 33505280 children 446349312

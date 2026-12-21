@@ -1,0 +1,28 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 sympy 1.14.0 python-flint 0.9.0
+Exact integers and rationals, Python Random(20261219), 10 constructed rank-stratum points and one exceptional test.
+python3 code/frames.py
+Frame exceptional test m=1 r=1 det=0, rank of pencil 3
+Frame example m=1 r=1 det=-136
+Frame example m=2 r=1 det=-5853330
+Frame example m=2 r=2 det=48013388029555320464
+Frame example m=3 r=1 det=-1142186005800
+Frame example m=3 r=2 det=-30194637335954597868800
+Frame example m=3 r=3 det=-989343993834238320202490837030857019289226992
+Frame example m=4 r=1 det=-4757473072282150968
+Frame example m=4 r=2 det=2769078106260622780115243673972250904228342073
+Frame example m=4 r=3 det=-20449659486834117984701949687052095888680854012268693589791959364
+Frame example m=4 r=4 det=497674557980560441040106754199145173718765764432872469146688170533231318299692805564878232366841980
+wall 0.773 s, peak child RSS so far 79429632 bytes on Darwin
+python3 code/check_frames.py
+Frame check m=1 r=1 unknowns=2 detFull=544
+Frame check m=2 r=1 unknowns=2 detFull=23413320
+Frame check m=2 r=2 unknowns=8 detFull=-910302419091456
+Frame check m=3 r=1 unknowns=2 detFull=4568744023200
+Frame check m=3 r=2 unknowns=8 detFull=21567672153962184704
+Frame check m=3 r=3 unknowns=18 detFull=2100482397802973484087384735744
+Frame check m=4 r=1 unknowns=2 detFull=19029892289128603872
+Frame check m=4 r=2 unknowns=8 detFull=-8925498562758247642418108432116168552448
+Frame check m=4 r=3 unknowns=18 detFull=24227826262560090069742009952873102177253976440832
+Frame check m=4 r=4 unknowns=32 detFull=-2508079683483552069344884988795701517678504503336755104055296
+Frame checks passed for 10 points on 10 separate fibres. No completeness test.
+wall 0.115 s, peak child RSS so far 79429632 bytes on Darwin

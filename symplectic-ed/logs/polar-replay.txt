@@ -1,0 +1,10 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.PolarChart SP03.PolarTest SP03.PolarPlace SP03.PolarTransfer SP03.PolarNine SP03.PolarCover SP03.PolarLines SP03.Main
+replaying SP03.Main
+replaying SP03.PolarLines
+replaying SP03.PolarCover
+replaying SP03.PolarNine
+replaying SP03.PolarTransfer
+replaying SP03.PolarPlace
+replaying SP03.PolarTest
+replaying SP03.PolarChart
+Exit code 0

@@ -1,0 +1,21 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 NumPy 2.5.5
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+binary64, deterministic, no random seed, no certificates
+input 31275 halvings 12 work cap per leg 180 threads 5
+path seconds 98.1143715409853
+k 1 paths 31179 residual 30186 growth histogram [0 0 0 0 0]
+k 2 paths 31092 residual 29971 growth histogram [20854  2204  1853  1714  3346]
+k 3 paths 30869 residual 29287 growth histogram [17635   902  1700  1965  7085]
+k 4 paths 30461 residual 27775 growth histogram [16920   278  1093  1239  8245]
+k 5 paths 29569 residual 25513 growth histogram [16791    67   702   690  7263]
+k 6 paths 27899 residual 23219 growth histogram [16717    20   444   360  5678]
+k 7 paths 26048 residual 21258 growth histogram [16703     8   264   152  4131]
+clusters 21012 within 0.2 of levels [(-8, 17), (-4, 2888), (0, 10552), (4, 2725), (8, 19)]
+k 8 paths 24172 residual 19097 growth histogram [16763     0    88    48  2198]
+k 9 paths 22567 residual 17357 growth histogram [16812     1    14    11   519]
+k 10 paths 21318 residual 16913 growth histogram [16835     0     6     3    69]
+clusters 16700 within 0.2 of levels [(-8, 15), (-4, 2843), (0, 10978), (4, 2837), (8, 18)]
+k 11 paths 20667 residual 16883 growth histogram [16875     0     0     0     8]
+k 12 paths 20263 residual 16875 growth histogram [16875     0     0     0     0]
+clusters 16663 within 0.2 of levels [(-8, 15), (-4, 2826), (0, 10967), (4, 2839), (8, 16)]
+wall seconds 101.47111733298516 maxrss 769540096

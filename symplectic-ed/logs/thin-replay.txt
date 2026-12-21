@@ -1,0 +1,12 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.ThinMinor SP03.ThinBalance SP03.ThinReverse SP03.ThinMoment SP03.ThinRow SP03.ThinVertex SP03.ThinPattern SP03.ThinDegree SP03.ThinTest SP03.Main
+replaying SP03.Main
+replaying SP03.ThinTest
+replaying SP03.ThinDegree
+replaying SP03.ThinPattern
+replaying SP03.ThinVertex
+replaying SP03.ThinRow
+replaying SP03.ThinMoment
+replaying SP03.ThinReverse
+replaying SP03.ThinBalance
+replaying SP03.ThinMinor
+Exit code 0

@@ -1,0 +1,77 @@
+python3 code/odd_scores.py --limit 1
+3.15.2 Darwin python-flint 0.9.0 sympy 1.14.0
+Polynomial arithmetic, deterministic, no root enumeration.
+rank 4 indeterminates ['d_0_0', 'd_1_1', 'd_2_2', 'd_3_0', 'd_3_1', 'd_3_3', 'd_4_4', 'd_5_5', 'd_6_6', 'd_7_7'] negative variables 24
+h 0 shape 24 984 rank 24 gains [0, 18, 960]
+h 1 shape 1944 23264 rank 1884 gains [0, 18, 540, 21380]
+No equality at the tested cutoffs. No generic count concluded.
+seconds 0.58 maxrss (Darwin bytes, Linux KiB) 89653248
+python3 code/odd_scores.py --blocks 2 --limit 1
+3.15.2 Darwin python-flint 0.9.0 sympy 1.14.0
+Polynomial arithmetic, deterministic, no root enumeration.
+rank 2 indeterminates ['u_0_0', 'u_0_2', 'u_1_1', 'u_1_3', 'u_2_0', 'u_2_2', 'u_3_1', 'u_3_3'] negative variables 8
+h 0 shape 8 72 rank 8 gains [0, 6, 64]
+h 1 shape 136 480 rank 132 gains [0, 6, 36, 348]
+No equality at the tested cutoffs. No generic count concluded.
+seconds 0.062 maxrss (Darwin bytes, Linux KiB) 77185024
+python3 code/odd_pilot.py --limit 2
+3.15.2 Darwin python-flint 0.9.0 sympy 1.14.0
+Exact rational, deterministic. No root enumeration.
+m 2 diagonal [1, 2, 3, 4] marks [] compressed True variables 8 odd 4
+h 0 odd rows rank 6 gains d=0,..., [0, 4, 14] seconds 0.09
+h 1 odd rows rank 54 gains d=0,..., [0, 4, 10, 26] seconds 0.092
+h 2 odd rows rank 212 gains d=0,..., [0, 4, 4, 12, 28] seconds 0.126
+h 3 odd rows rank 604 gains d=0,..., [0, 4, 4, 4, 10, 32] seconds 0.499
+h 4 odd rows rank 1450 gains d=0,..., [0, 4, 4, 4, 4, 12, 34] seconds 3.269
+h 5 odd rows rank 3162 gains d=0,..., [0, 4, 4, 4, 4, 4, 10, 38] seconds 18.49
+Equal gains in the reduced specialized rank-two algebra at d=1,h=3.
+m 4 diagonal [1, 5, 12, 70, 23, 68, 83, 37] marks [7, 11] compressed False variables 64 odd 24
+h 0 odd rows rank 24 gains d=0,..., [0, 18, 960] seconds 0.685
+h 1 odd rows rank 1884 gains d=0,..., [0, 18, 540, 21380] seconds 0.749
+h 2 odd rows rank 62714 gains d=0,..., [0, 18, 540, 8970, 340070] seconds 9.906
+No generic count inferred from the specialized data.
+elapsed 28.45114708301844 peak rss (Darwin bytes, Linux KiB) 255705088
+python3 code/odd_scores.py --limit 2
+3.15.2 Darwin python-flint 0.9.0 sympy 1.14.0
+Polynomial arithmetic, deterministic, no root enumeration.
+rank 4 indeterminates ['d_0_0', 'd_1_1', 'd_2_2', 'd_3_0', 'd_3_1', 'd_3_3', 'd_4_4', 'd_5_5', 'd_6_6', 'd_7_7'] negative variables 24
+h 0 shape 24 984 rank 24 gains [0, 18, 960]
+h 1 shape 1944 23264 rank 1884 gains [0, 18, 540, 21380]
+processed 5000 rank 4880 maxrss 113836032
+processed 10000 rank 9700 maxrss 158515200
+processed 15000 rank 14559 maxrss 215040000
+processed 20000 rank 19385 maxrss 266502144
+processed 25000 rank 24205 maxrss 315375616
+processed 30000 rank 28990 maxrss 370917376
+processed 35000 rank 33800 maxrss 422477824
+processed 40000 rank 38605 maxrss 481492992
+processed 45000 rank 43350 maxrss 536461312
+processed 50000 rank 47804 maxrss 598114304
+processed 55000 rank 52361 maxrss 663355392
+processed 60000 rank 56937 maxrss 724877312
+processed 65000 rank 61326 maxrss 787939328
+h 2 shape 67224 402784 rank 62714 gains [0, 18, 540, 8970, 340070]
+No equality at the tested cutoffs. No generic count concluded.
+seconds 398.692 maxrss (Darwin bytes, Linux KiB) 818855936
+python3 code/odd_syzygy.py
+3.15.2 Darwin python-flint 0.9.0 sympy 1.14.0
+p 1009 no random input, exact arithmetic, no root enumeration
+rank 2 indeterminates ['u_0_0', 'u_0_2', 'u_1_1', 'u_1_3', 'u_2_0', 'u_2_2', 'u_3_1', 'u_3_3'] negative variables 8
+Q(U_S) ranks at multiplier degree one, even/odd [134, 132]
+m 2 diagonal [1, 2, 3, 4] marks [] compressed False variables 16 odd 8
+modular ranks and kernel sizes [134, 132] [2, 4]
+rank of products and inclusions 50
+including opposite-sign Koszul rows 110
+multiplier degree two, rows 1224 generic rank lower/upper 1114 1114
+rank of the projection to degree four modulo the prime 772
+No ED degree concluded.
+rank 4 indeterminates ['d_0_0', 'd_1_1', 'd_2_2', 'd_3_0', 'd_3_1', 'd_3_3', 'd_4_4', 'd_5_5', 'd_6_6', 'd_7_7'] negative variables 24
+Q(U_S) ranks at multiplier degree one, even/odd [2156, 1884]
+m 4 diagonal [1, 5, 12, 70, 23, 68, 83, 37] marks [7, 11] compressed False variables 64 odd 24
+modular ranks and kernel sizes [2156, 1884] [60, 60]
+rank of products and inclusions 3610
+including opposite-sign Koszul rows 4510
+multiplier degree two, rows 67224 generic rank lower/upper 62714 62714
+rank of the projection to degree four modulo the prime 48420
+No ED degree concluded.
+seconds 5.97 maxrss (Darwin bytes, Linux KiB) 235814912

@@ -1,0 +1,31 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.FlagCritical SP03.FlagIncidence SP03.FlagIndex SP03.FlagProjective SP03.FlagRadial SP03.FlagRegular SP03.FlagRelation SP03.FlagSelections SP03.FlagTensor SP03.FlagTransverse SP03.MergeAtom SP03.MergeBase SP03.MergeChart SP03.MergeDegree SP03.MergeDigits SP03.MergeExtract SP03.MergeForm SP03.MergeFractions SP03.MergeFunction SP03.MergeGraph SP03.MergeGrid SP03.MergeGuard SP03.MergeJoint SP03.MergeLimit SP03.MergeSide SP03.MergeSum SP03.MergeWalk SP03.MergeWeights SP03.Main
+replaying SP03.Main
+replaying SP03.MergeWeights
+replaying SP03.MergeWalk
+replaying SP03.MergeSum
+replaying SP03.MergeSide
+replaying SP03.MergeLimit
+replaying SP03.MergeJoint
+replaying SP03.MergeGuard
+replaying SP03.MergeGrid
+replaying SP03.MergeGraph
+replaying SP03.MergeFunction
+replaying SP03.MergeFractions
+replaying SP03.MergeForm
+replaying SP03.MergeExtract
+replaying SP03.MergeDigits
+replaying SP03.MergeDegree
+replaying SP03.MergeChart
+replaying SP03.MergeBase
+replaying SP03.MergeAtom
+replaying SP03.FlagTransverse
+replaying SP03.FlagTensor
+replaying SP03.FlagSelections
+replaying SP03.FlagRelation
+replaying SP03.FlagRegular
+replaying SP03.FlagRadial
+replaying SP03.FlagProjective
+replaying SP03.FlagIndex
+replaying SP03.FlagIncidence
+replaying SP03.FlagCritical
+Exit code 0

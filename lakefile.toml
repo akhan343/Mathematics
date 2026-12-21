@@ -40,5 +40,10 @@ name = "SP03"
 srcDir = "symplectic-ed/lean"
 
 [[lean_lib]]
+name = "MathlibExt"
+srcDir = "symplectic-ed/lean/vendor/atlas"
+globs = ["MathlibExt.+"]
+
+[[lean_lib]]
 name = "MF25"
 srcDir = "polynomial-evaluation/lean"

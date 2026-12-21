@@ -1,0 +1,28 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.PlaneMarked SP03.ThreeParallel SP03.ThreeGram SP03.ThreeNeighbor SP03.ThreePole SP03.ThreeCritical SP03.ThreeInfinity SP03.ThreeFinite SP03.ThreeReduction SP03.ThreeSpecialization SP03.FiberLattice SP03.FiberInterpolation SP03.FiberUpper SP03.FiberLength SP03.FiberKoszul SP03.FiberHomotopy SP03.FiberSyzygy SP03.FiberParameters SP03.FiberSaturation SP03.FiberIndependence SP03.FiberDegree SP03.SparseDirection SP03.SparseTransport SP03.SparseFinite SP03.SparsePattern SP03.SparseDegree
+replaying SP03.SparseDegree
+replaying SP03.SparsePattern
+replaying SP03.SparseFinite
+replaying SP03.SparseTransport
+replaying SP03.SparseDirection
+replaying SP03.FiberDegree
+replaying SP03.FiberIndependence
+replaying SP03.FiberSaturation
+replaying SP03.FiberParameters
+replaying SP03.FiberSyzygy
+replaying SP03.FiberHomotopy
+replaying SP03.FiberKoszul
+replaying SP03.FiberLength
+replaying SP03.FiberUpper
+replaying SP03.FiberInterpolation
+replaying SP03.FiberLattice
+replaying SP03.ThreeSpecialization
+replaying SP03.ThreeReduction
+replaying SP03.ThreeFinite
+replaying SP03.ThreeInfinity
+replaying SP03.ThreeCritical
+replaying SP03.ThreePole
+replaying SP03.ThreeNeighbor
+replaying SP03.ThreeGram
+replaying SP03.ThreeParallel
+replaying SP03.PlaneMarked
+Exit code 0

@@ -1,0 +1,27 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.PolarShift SP03.PolarError SP03.PolarGram SP03.PolarExclude SP03.PolarSpectrum SP03.PolarScalar SP03.PolarLength SP03.PolarExample SP03.BallProducts SP03.BallSecant SP03.BallNewton SP03.BallRows SP03.BallCertificate SP03.BallScale SP03.BallTape SP03.BallTapeSound SP03.BallData0 SP03.BallData1 SP03.BallData2 SP03.BallData3 SP03.BallData4 SP03.BallData5 SP03.BallData SP03.BallFour SP03.Main
+replaying SP03.Main
+replaying SP03.BallFour
+replaying SP03.BallData
+replaying SP03.BallData5
+replaying SP03.BallData4
+replaying SP03.BallData3
+replaying SP03.BallData2
+replaying SP03.BallData1
+replaying SP03.BallData0
+replaying SP03.BallTapeSound
+replaying SP03.BallTape
+replaying SP03.BallScale
+replaying SP03.BallCertificate
+replaying SP03.BallRows
+replaying SP03.BallNewton
+replaying SP03.BallSecant
+replaying SP03.BallProducts
+replaying SP03.PolarExample
+replaying SP03.PolarLength
+replaying SP03.PolarScalar
+replaying SP03.PolarSpectrum
+replaying SP03.PolarExclude
+replaying SP03.PolarGram
+replaying SP03.PolarError
+replaying SP03.PolarShift
+Exit code 0

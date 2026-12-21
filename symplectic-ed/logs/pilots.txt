@@ -1,0 +1,18 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] numpy 2.5.5 python-flint 0.9.0
+pilot_newton.py
+1 Counter({(np.int64(3), np.False_): 1}) 2.34354670799803
+(np.int64(3), np.False_) diags 1
+7 Counter({(np.int64(3), np.False_): 6, (np.int64(5), np.False_): 1}) 12.430492582992883
+(np.int64(3), np.False_) diags 6
+(np.int64(5), np.False_) diags 1
+11 Counter({(np.int64(3), np.False_): 10, (np.int64(5), np.False_): 1}) 39.812876374984626
+(np.int64(3), np.False_) diags 10
+(np.int64(5), np.False_) diags 1
+2.5.5 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] 45432832
+seconds 39.909782957984135 maxrss so far 45432832
+pilot_asymmetric.py
+549 singular 2.150876875006361 114524160
+seconds 2.391477875004057 maxrss so far 114556928
+pilot_dense.py
+trials 24000 hits 1241 multiple False seconds 75.82246091699926
+seconds 75.99993995801196 maxrss so far 114556928

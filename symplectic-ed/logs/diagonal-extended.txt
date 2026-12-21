@@ -1,0 +1,102 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 NumPy 2.5.5 python-flint 0.9.0
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+discovery only, binary64, four workers, cap 1000, seed 184731, rounds 48
+initial 2947 before polishing 491
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+1 returned 440 proposed 60 added 0 seconds 3.3635322080226615
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+2 returned 430 proposed 64 added 0 seconds 4.7729493750375696
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+3 returned 423 proposed 66 added 0 seconds 6.652180458011571
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+4 returned 388 proposed 52 added 0 seconds 9.464519250032026
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+5 returned 430 proposed 68 added 0 seconds 10.81759312498616
+candidates 463 estimated stabilizers [(1, 309), (2, 154)]
+6 returned 430 proposed 67 added 2 seconds 12.626096833031625
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+7 returned 448 proposed 69 added 0 seconds 13.981990375032183
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+8 returned 436 proposed 68 added 0 seconds 15.631057291000616
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+9 returned 424 proposed 53 added 0 seconds 17.687185875023715
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+10 returned 399 proposed 55 added 0 seconds 20.827603499987163
+candidates 465 estimated stabilizers [(1, 310), (2, 155)]
+11 returned 441 proposed 71 added 1 seconds 22.18419433303643
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+12 returned 430 proposed 61 added 0 seconds 23.97283470799448
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+13 returned 271 proposed 34 added 0 seconds 28.985022791021038
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+14 returned 196 proposed 20 added 0 seconds 35.27818104100879
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+15 returned 318 proposed 42 added 0 seconds 39.771342666004784
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+16 returned 329 proposed 38 added 0 seconds 44.27956300001824
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+17 returned 207 proposed 20 added 0 seconds 50.131031166005414
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+18 returned 360 proposed 41 added 0 seconds 53.717583457997534
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+19 returned 275 proposed 32 added 0 seconds 58.71927470801165
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+20 returned 254 proposed 31 added 0 seconds 64.41273087501759
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+21 returned 295 proposed 28 added 0 seconds 69.44994541601045
+candidates 466 estimated stabilizers [(1, 310), (2, 156)]
+22 returned 258 proposed 24 added 1 seconds 75.4173218330252
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+23 returned 292 proposed 32 added 0 seconds 80.83822033298202
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+24 returned 206 proposed 21 added 0 seconds 87.39560333301779
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+25 returned 173 proposed 21 added 0 seconds 93.73476108303294
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+26 returned 184 proposed 19 added 0 seconds 100.28671512502478
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+27 returned 371 proposed 57 added 0 seconds 104.25458983302815
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+28 returned 280 proposed 41 added 0 seconds 110.0418052499881
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+29 returned 203 proposed 27 added 0 seconds 116.48215012502624
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+30 returned 96 proposed 8 added 0 seconds 123.21035920799477
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+31 returned 257 proposed 27 added 0 seconds 129.11696608300554
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+32 returned 332 proposed 40 added 0 seconds 133.9795664580306
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+33 returned 358 proposed 52 added 0 seconds 138.36173325002892
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+34 returned 337 proposed 51 added 0 seconds 143.0544024159899
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+35 returned 175 proposed 14 added 0 seconds 150.1570234579849
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+36 returned 304 proposed 34 added 0 seconds 155.8910610830062
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+37 returned 159 proposed 17 added 0 seconds 162.77191675000358
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+38 returned 242 proposed 29 added 0 seconds 168.8811679999926
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+39 returned 262 proposed 31 added 0 seconds 174.63942466600565
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+40 returned 263 proposed 28 added 0 seconds 180.53168304101564
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+41 returned 155 proposed 19 added 0 seconds 187.52859933301806
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+42 returned 286 proposed 40 added 0 seconds 193.0116077500279
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+43 returned 122 proposed 17 added 0 seconds 200.24266195803648
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+44 returned 242 proposed 27 added 0 seconds 206.0022423749906
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+45 returned 338 proposed 49 added 0 seconds 210.67492862499785
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+46 returned 393 proposed 39 added 0 seconds 214.06167283299146
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+47 returned 283 proposed 29 added 0 seconds 219.6692409160314
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+48 returned 242 proposed 30 added 0 seconds 225.71099637501175
+candidates 467 estimated stabilizers [(1, 311), (2, 156)]
+wall seconds 225.71314800000982 maxrss (Darwin bytes, Linux KiB) 65880064

@@ -1,0 +1,3 @@
+mirror 18 entries match, singleton counts and indices 8 to 10 agree
+symmetric 18 entries match, singleton counts and indices 7 to 10 agree
+Consistency only. Attainment of the boundary bounds in characteristic zero is open.

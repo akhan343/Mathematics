@@ -1,0 +1,13 @@
+Sun Dec 20 07:24:29 UTC 2026
+Darwin
+Python 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] NumPy 2.5.5 python-flint 0.9.0
+pairs 2 trial 1 datum [32, 13, 6, 34] points 12
+pairs 3 trial 12 datum [34, 49, 37, 8, 48, 39] points 80
+seconds 12.882608417014126 maxrss 52772864
+Checked Lean inputs for 12 + 80 rank-two witnesses.
+Python 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] field F_103[i], i^2=-1
+planes.json sha256 d6f8fb7d4dfdfe379ec7a3c979ed63c2bdd61603877381af0fe2d88a61d5603a
+pairs 2 datum [32, 13, 6, 34] distinct simple modular witnesses 12 scalar K in residue field 0 preimages 288
+pairs 3 datum [34, 49, 37, 8, 48, 39] distinct simple modular witnesses 80 scalar K in residue field 16 preimages 2560
+Rejected damaged point and damaged inverse. No completeness assertion.
+seconds 0.4238559590012301 maxrss 40419328

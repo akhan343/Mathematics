@@ -1,0 +1,18 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 NumPy 2.5.5
+complex128 deterministic, no random seed, no certificates
+input 31275 ratio filter 11607 stride 10 1161
+step 1 residual quantiles [8.30667684e-10 5.09128699e-04 1.87787456e-02]
+step 2 residual quantiles [3.01697722e-16 1.00937537e-04 3.63316284e-02]
+step 3 residual quantiles [2.36507015e-16 2.45835927e-05 2.33630816e-02]
+step 4 residual quantiles [2.23237879e-16 5.74574811e-06 1.51238719e-02]
+step 5 residual quantiles [2.26093659e-16 1.41456910e-06 2.11871766e-02]
+step 6 residual quantiles [2.39019006e-16 3.45665544e-07 5.78743546e-03]
+step 7 residual quantiles [2.18957138e-16 8.49655457e-08 6.02918216e-03]
+step 8 residual quantiles [2.37760961e-16 2.01507087e-08 6.43186675e-03]
+step 9 residual quantiles [2.46198963e-16 4.77529230e-09 2.00580258e-03]
+small residuals 482 including repeats
+ranks Y, YY^t, Y^tY, J, [J,G], [J,B], [J,G,B]
+absolute cutoff 1e-06 Counter({(4, 0, 0, 30, 31, 31, 32): 255, (4, 2, 0, 31, 32, 32, 32): 114, (4, 0, 2, 31, 32, 32, 32): 111, (4, 0, 0, 30, 31, 30, 31): 1, (4, 0, 0, 30, 31, 31, 31): 1})
+absolute cutoff 1e-07 Counter({(4, 0, 0, 30, 31, 31, 32): 256, (4, 2, 0, 31, 32, 32, 32): 115, (4, 0, 2, 31, 32, 32, 32): 111})
+absolute cutoff 1e-08 Counter({(4, 0, 0, 30, 31, 31, 32): 256, (4, 2, 0, 31, 32, 32, 32): 114, (4, 0, 2, 31, 32, 32, 32): 111, (4, 2, 2, 31, 32, 32, 32): 1})
+wall seconds 11.4936588749988 maxrss 1894187008

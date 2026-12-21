@@ -1,0 +1,19 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.Certificate SP03.RankWindows SP03.MacaulayRows SP03.WindowOperators SP03.WindowCompleteness SP03.GenericRanks SP03.SparseRanks SP03.RecycleRows SP03.RecycleTest SP03.RecycleComplete SP03.OrbitRing SP03.OrbitSparse SP03.OrbitIdeal SP03.OrbitSubstitute SP03.OrbitLength SP03.OrbitScores SP03.OrbitBudget
+replaying SP03.OrbitBudget
+replaying SP03.OrbitScores
+replaying SP03.OrbitLength
+replaying SP03.OrbitSubstitute
+replaying SP03.OrbitIdeal
+replaying SP03.OrbitSparse
+replaying SP03.OrbitRing
+replaying SP03.RecycleComplete
+replaying SP03.RecycleTest
+replaying SP03.RecycleRows
+replaying SP03.SparseRanks
+replaying SP03.GenericRanks
+replaying SP03.WindowCompleteness
+replaying SP03.WindowOperators
+replaying SP03.MacaulayRows
+replaying SP03.RankWindows
+replaying SP03.Certificate
+Exit code 0

@@ -1,0 +1,23 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SmallPencil SP03.SmallRoot SP03.SmallSystem SP03.SmallDerivative SP03.SmallLift SP03.SmallCount SP03.SmallValue SP03.SmallMultiplicity SP03.SmallWall SP03.SmallProjection SP03.SmallMixed SP03.SmallLinear SP03.SmallRegular SP03.SmallSlope SP03.SmallCensus SP03.SmallLevels SP03.SmallWedge SP03.SmallPole SP03.SmallComparison SP03.SmallSymmetry SP03.Main
+replaying SP03.Main
+replaying SP03.SmallSymmetry
+replaying SP03.SmallComparison
+replaying SP03.SmallPole
+replaying SP03.SmallWedge
+replaying SP03.SmallLevels
+replaying SP03.SmallCensus
+replaying SP03.SmallSlope
+replaying SP03.SmallRegular
+replaying SP03.SmallLinear
+replaying SP03.SmallMixed
+replaying SP03.SmallProjection
+replaying SP03.SmallWall
+replaying SP03.SmallMultiplicity
+replaying SP03.SmallValue
+replaying SP03.SmallCount
+replaying SP03.SmallLift
+replaying SP03.SmallDerivative
+replaying SP03.SmallSystem
+replaying SP03.SmallRoot
+replaying SP03.SmallPencil
+Exit code 0

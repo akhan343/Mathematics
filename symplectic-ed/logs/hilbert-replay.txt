@@ -1,0 +1,8 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.BoundaryHilbert SP03.BoundaryClosure SP03.BoundaryProducts SP03.BoundaryMinor SP03.BoundarySteps SP03.Main
+replaying SP03.Main
+replaying SP03.BoundarySteps
+replaying SP03.BoundaryMinor
+replaying SP03.BoundaryProducts
+replaying SP03.BoundaryClosure
+replaying SP03.BoundaryHilbert
+Exit code 0

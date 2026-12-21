@@ -1,0 +1,22 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.RayBalance SP03.RayComparison SP03.RayComplex SP03.RayDefect SP03.RayDrop SP03.RayEven SP03.RayExchange SP03.RayFiber SP03.RayGrading SP03.RayInfinity SP03.RayLevelCount SP03.RayLine SP03.RayPairing SP03.RayPencil SP03.RayRatio SP03.RaySimple SP03.RaySplit SP03.RayValue SP03.RayWeights SP03.Main
+replaying SP03.Main
+replaying SP03.RayWeights
+replaying SP03.RayValue
+replaying SP03.RaySplit
+replaying SP03.RaySimple
+replaying SP03.RayRatio
+replaying SP03.RayPencil
+replaying SP03.RayPairing
+replaying SP03.RayLine
+replaying SP03.RayLevelCount
+replaying SP03.RayInfinity
+replaying SP03.RayGrading
+replaying SP03.RayFiber
+replaying SP03.RayExchange
+replaying SP03.RayEven
+replaying SP03.RayDrop
+replaying SP03.RayDefect
+replaying SP03.RayComplex
+replaying SP03.RayComparison
+replaying SP03.RayBalance
+Exit code 0

@@ -1,0 +1,4 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.OddTransfer SP03.Main
+replaying SP03.Main
+replaying SP03.OddTransfer
+Exit code 0

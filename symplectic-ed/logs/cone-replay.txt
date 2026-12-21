@@ -1,0 +1,24 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.ConeBalance SP03.ConeBridge SP03.ConeConstants SP03.ConeCriterion SP03.ConeCutoff SP03.ConeDifferential SP03.ConeDrive SP03.ConeIncidence SP03.ConeProbe SP03.ConeProduct SP03.ConeProductClear SP03.ConeProductDescent SP03.ConeProfile SP03.ConeRead SP03.ConeSlope SP03.ConeSlopeAuto SP03.ConeSlopeEigens SP03.ConeSlopeLines SP03.ConeSlopeWalls SP03.ConeSubstitute SP03.ConeVelocity SP03.Main
+replaying SP03.Main
+replaying SP03.ConeVelocity
+replaying SP03.ConeSubstitute
+replaying SP03.ConeSlopeWalls
+replaying SP03.ConeSlopeLines
+replaying SP03.ConeSlopeEigens
+replaying SP03.ConeSlopeAuto
+replaying SP03.ConeSlope
+replaying SP03.ConeRead
+replaying SP03.ConeProfile
+replaying SP03.ConeProductDescent
+replaying SP03.ConeProductClear
+replaying SP03.ConeProduct
+replaying SP03.ConeProbe
+replaying SP03.ConeIncidence
+replaying SP03.ConeDrive
+replaying SP03.ConeDifferential
+replaying SP03.ConeCutoff
+replaying SP03.ConeCriterion
+replaying SP03.ConeConstants
+replaying SP03.ConeBridge
+replaying SP03.ConeBalance
+Exit code 0

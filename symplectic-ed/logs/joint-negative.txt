@@ -1,0 +1,9 @@
+3.15.2 Darwin python-flint 0.9.0 exact arithmetic, no random choices
+rejected square-free
+rejected internal separation
+rank 1 certified distinct nonsingular points 4 ambient Jacobian size 4
+rejected packet separation
+rejected symplectic
+rejected packet count
+rejected Jacobian has a zero column
+seconds 0.014075291983317584 maxrss (Darwin bytes, Linux KiB) 31375360

@@ -1,0 +1,8 @@
+Python 3.15.2 SymPy 1.14.0
+fixed rational datum a+b=(2,3,5,7), b-a=(9/2,25/3,49/5,121/7)
+mixed-determinant identity verified over the rational function field
+finite stationary roots 13 all simple and admissible, plus a simple infinity
+h''(0) -50777906701492147622968979364/536978463800936620691166125
+conic parameter 0 all frame, Sylvester, value and derivative tests passed
+conic parameter 1 all frame, Sylvester, value and derivative tests passed
+seconds 0.30317008297424763 peak RSS (Darwin bytes, Linux KiB) 76955648

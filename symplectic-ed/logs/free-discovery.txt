@@ -1,0 +1,41 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O Python 3.15.2 NumPy 2.5.5 flint 0.9.0
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+discovery only, binary64, four workers, cap 1400, seed 113355 reset before round 27, rounds 33
+input certificates/diagonal-orbits.npz 3b2ec010cf81f6fc2055543a5b34410ae26bfac7fd2954eac7e7455df509b8b0
+311 input representatives, new diagonal [ 1.25+0.25j  1.5 +1.5j   0.5 -1.5j   0.25-2.5j  -2.  -0.25j  2.5 -1.j
+  1.  +1.25j -2.  +2.5j ]
+round 1 returns 228 total 150 time 5.0712292499956675
+round 2 returns 242 total 219 time 8.900067583017517
+round 3 returns 245 total 256 time 12.618809000006877
+round 4 returns 246 total 280 time 16.077901958022267
+round 5 returns 277 total 280 time 16.556747458002064
+round 6 returns 274 total 280 time 17.287057999987155
+round 7 returns 210 total 292 time 20.653731250029523
+round 8 returns 281 total 292 time 22.004833374987356
+round 9 returns 291 total 293 time 22.610550125013106
+round 10 returns 171 total 297 time 27.121143708005548
+round 11 returns 291 total 297 time 28.0877271250356
+round 12 returns 280 total 298 time 29.367221291991882
+round 13 returns 197 total 303 time 33.822312792006414
+round 14 returns 297 total 303 time 34.614753458008636
+round 15 returns 296 total 304 time 35.57372162502725
+round 16 returns 222 total 307 time 39.88465079199523
+round 17 returns 305 total 307 time 40.4925407920382
+round 18 returns 302 total 307 time 41.28972716699354
+round 19 returns 235 total 308 time 45.1476926250034
+round 20 returns 292 total 308 time 46.68891808303306
+round 21 returns 304 total 308 time 47.26416737498948
+round 22 returns 248 total 309 time 51.203215625020675
+round 23 returns 302 total 309 time 52.33481866703369
+round 24 returns 297 total 309 time 53.71946062502684
+round 25 returns 212 total 310 time 58.24920908303466
+round 26 returns 306 total 310 time 58.999495500000194
+round 27 returns 235 total 312 time 62.923478792014066
+round 28 returns 190 total 312 time 67.86419262498384
+round 29 returns 179 total 312 time 73.59108845802257
+round 30 returns 234 total 313 time 77.641783708008
+round 31 returns 237 total 313 time 81.58972795802401
+round 32 returns 214 total 313 time 86.09656937501859
+round 33 returns 241 total 314 time 90.37689241702901
+output build/cases/13/free-33.npz bytes 322748 sha256 ecdb8c41c21c7e9b308b916e1251d81e4bdef0df8c415f6fdcee776c44631c08
+seconds 90.37804570799926 maxrss (Darwin bytes, Linux KiB) 54788096

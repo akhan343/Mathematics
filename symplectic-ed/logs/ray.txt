@@ -1,0 +1,17 @@
+python3 code/check_ray.py
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 SymPy 1.14.0
+exact rational arithmetic, no random choices or approximate roots
+rank 1, D = diag(1, 2)
+P(s,T) = T**4 - 15*T**3*s**2 + T**2*(79*s**4 - 40*s**2 - 8) + T*(-165*s**6 + 220*s**4 - 100*s**2) + 100*s**8 - 228*s**6 + 217*s**4 - 96*s**2 + 16
+leading coefficient for T=7+h*s^2 = (h - 5)**2*(h - 4)*(h - 1)
+h 0 distinct scale-matrix pairs 8 complete for these data
+h 1 distinct scale-matrix pairs 6 complete for these data
+h 3 distinct scale-matrix pairs 8 complete for these data
+h 4 distinct scale-matrix pairs 6 complete for these data
+h 5 distinct scale-matrix pairs 6 complete for these data
+rank 2, D = diag(1/4, 1/2, 2, 1), b^2=4s^2-225
+two exhibited branches with X11=-15/s and distance 17/2+85s^2/16
+verified symplectic and stationarity identities, no completeness claim
+wall time 0.153 s
+peak RSS 75448320 bytes
+Exit code 0

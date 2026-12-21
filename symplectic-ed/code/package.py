@@ -28,8 +28,25 @@ files["README.md"] = b"""# SP-03 standalone edition
 
 See the [project overview and reproduction commands](symplectic-ed/README.md)
 and [proposed solution](symplectic-ed/symplectic.pdf). The root Lake file selects
-only SP03. The audit covers the same SP03 modules as the original dependency
-check. Workspace-wide totals in the archived logs refer to the parent repository.
+only SP03 as a default target. The audit covers SP03 and all imported Tau Ceti
+and MathlibExt modules. Workspace totals refer to the parent repository.
+Equation (14.6) remains open in Lean. The [statement inspection](symplectic-ed/logs/equation14.txt)
+records the hypotheses of the reductions. Section 20 proves
+that the independent diagonal has a pole and any finite diagonal quotient
+requires positive correction. See the [corrected test](symplectic-ed/lean/SP03/DiagPoleLoss.lean).
+Section 21 combines 30,976 regular points with 416 poles. The [sixteen cases](symplectic-ed/CASES.md)
+are resolved in the written proof of case thirteen in Section 22.
+The [orbit proofs](symplectic-ed/lean/SP03/FlowConclusion.lean) and
+[simultaneous pole count](symplectic-ed/lean/SP03/JetCount.lean) prove
+D4 >= 31,392 and q3 >= 14,608. The case equations force index 13.
+[Theorem 24.1 and Corollary 24.3](symplectic-ed/lean/SP03/JetEquation.lean)
+leave the upper bound D4 <= 31,393 to prove the generic count and (14.6).
+Finiteness of the diagonal fiber would also give the full case-thirteen
+conclusion under that bound. The [projective condition](symplectic-ed/CONE.md)
+is an alternative to assuming finiteness. Its use in the transfer theorem
+is formalized, while the graded calculation remains external.
+
+Run `LEAN_NUM_THREADS=3 lake build` and `lake env lean Audit.lean` from this directory.
 The optional data cache is excluded from Git and can be recovered by digest.
 """
 dep = config["require"][0]
@@ -46,6 +63,11 @@ rev = "{dep["rev"]}"
 [[lean_lib]]
 name = "SP03"
 srcDir = "symplectic-ed/lean"
+
+[[lean_lib]]
+name = "MathlibExt"
+srcDir = "symplectic-ed/lean/vendor/atlas"
+globs = ["MathlibExt.+"]
 '''
 ).encode()
 for f in project.rglob("*"):
@@ -60,6 +82,8 @@ for f in project.rglob("*"):
     } and path.name not in {
         ".gitignore",
         "README.md",
+        "CASES.md",
+        "CONE.md",
         "REPORT.md",
         "RESEARCH.md",
         "symplectic.pdf",
@@ -74,7 +98,7 @@ for f in project.rglob("*"):
 if include_data:
     for line in (project / "certificates" / "SHA256SUMS").read_text().splitlines():
         digest, filename = line.split()
-        if filename == "extra.npz":
+        if filename in {"extra.npz","expanded.npz","returned.npz"}:
             continue
         path = project / "build" / "data" / filename
         raw = path.read_bytes()
