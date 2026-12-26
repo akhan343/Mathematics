@@ -26,9 +26,10 @@ files = {
 files["Audit.lean"] = (project / "lean/Dependencies.lean").read_bytes()
 files["README.md"] = b"""# SP-03 standalone edition
 
-See [the formal result](symplectic-ed/lean/SP03/SymExact.lean),
-the [manuscript](symplectic-ed/symplectic.pdf) and the
-[symmetric upper bound](symplectic-ed/symmetric-cut.pdf).
+See [the formal result](symplectic-ed/lean/SP03/SymExact.lean) and the
+[paper](symplectic-ed/symplectic.pdf). Sections 24 through 28 give
+the diagonal lower bound and the symmetric upper bound.
+The [LaTeX source](symplectic-ed/symplectic.tex) is self-contained.
 The first four degrees are 4, 24, 544 and 31,392. At rank four the
 proposed formula gives 65,664. This resolves the displayed conjecture
 by counterexample. A simple general formula remains open.
@@ -104,8 +105,6 @@ for f in project.rglob("*"):
         "SYM_PLACE.md",
         "SYM_HIDDEN.md",
         "SYM_COMPRESS.md",
-        "symmetric-cut.tex",
-        "symmetric-cut.pdf",
         "REPORT.md",
         "RESEARCH.md",
         "symplectic.pdf",

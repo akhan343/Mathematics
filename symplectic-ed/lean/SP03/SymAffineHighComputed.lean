@@ -1,6 +1,11 @@
 module
 public import SP03.SymAffineHighBridge
 public import SP03.SymAffineHighFiveBlock14
+public import SP03.SymAffineHighAction1
+public import SP03.SymAffineHighAction2
+public import SP03.SymAffineHighAction3
+public import SP03.SymAffineHighAction4
+public import SP03.SymAffineHighAction5
 public import SP03.SymAffineHighAction6
 public import SP03.SymAffineHighCancelBlock32
 

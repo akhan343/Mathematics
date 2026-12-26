@@ -63,7 +63,7 @@ Use $z$ for the homogenizer and $x,y$ for the first two diagonal coordinates. Th
 
 The top multiplications $B_x,B_y$ from degree five are 4,226 by 220. Multiplication by $x$ covers the new slots. Since the component is generated over the eleven invariant variables by low-degree words, commuting $x$ with those variables gives the same surjectivity in every subsequent degree. The pairwise commutator rows have rank 431 in 440 columns and then rank 18 in 18 columns. See [the module argument](SYM_COMPRESS.md) and [the cubic checks](SYM_HIDDEN.md).
 
-For a second calculation, FLINT selects 220 rows $u$ of $B_x$ and forms $L=B_x[u]^{-1}B_y[u]$. The rows indexed by $v$ in $B_y-B_xL$ give a matrix $N$ of rank 211. The nine rows indexed by $t$ in $NL$ complete $N$ to rank 220. This is the pair of matrices used in Lean. Both reductions are detailed in Section 5 of the [source](symmetric-cut.tex).
+For a second calculation, FLINT selects 220 rows $u$ of $B_x$ and forms $L=B_x[u]^{-1}B_y[u]$. The rows indexed by $v$ in $B_y-B_xL$ give a matrix $N$ of rank 211. The nine rows indexed by $t$ in $NL$ complete $N$ to rank 220. This is the pair of matrices used in Lean. Both reductions are detailed in [Section 26 of the paper](symplectic.pdf#page=184).
 
 ## Alternative transfer via the degree-six matrix
 

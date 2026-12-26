@@ -9,7 +9,7 @@ when the image or row space is stable under $J$. The [supplementary rank-three c
 ## What Lean verifies
 
 Use the ten-parameter [symmetric datum](lean/SP03/SymmetricCutFamily.lean) $D$
-and the involutions $\sigma,\tau,\mu$ of the [symmetric cut](symmetric-cut.tex).
+and the involutions $\sigma,\tau,\mu$ of the [symmetric family in Section 25](symplectic.pdf#page=181).
 Put $P=(1-\mu)(1-\tau)(1-\sigma)$. Over a field $K$ the predicate
 [RankAtMost](lean/SP03/SymPlaceProject.lean) at $D$ means there are $n$
 polynomial classes spanning every $[Pq]$ in the full affine critical quotient.

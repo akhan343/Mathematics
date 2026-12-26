@@ -13,6 +13,7 @@ from sym_affine_high_tables import matrix
 from sym_affine_high_dense import dense
 from sym_affine_three import ROOT
 from sym_rank import require
+from sym_hidden import batches
 
 LETTERS = [*range(10), 17, 25]
 CHUNK = 100
@@ -76,33 +77,28 @@ def test (B : Quartic.Actions) (s : ℕ) :=
     name = PREFIX+'Rows'
     yield name, table+END
     imports = [name, 'SymAffineHighFourData']
-    for lo in range(0, 1444, CHUNK):
-        hi = min(1444, lo+CHUNK)
-        block = header(imports, f'Ordered commutations with indices {lo} through {hi-1}.')
-        block += segment(f'block{lo}', 'test Quartic.B', lo, hi)
-        if lo:
-            block += f'\ntheorem upto{hi} : between 0 {hi} (test Quartic.B) :=\n'
-            block += f'  join upto{lo} block{lo}\n'
-        else:
-            block += f'\ntheorem upto{hi} : between 0 {hi} (test Quartic.B) := block{lo}\n'
-        name = PREFIX+f'Block{lo//CHUNK}'
-        yield name, block+END
-        imports = [name]
+    for mod, deps, lo, hi, body in blocks(
+            PREFIX+'Block', imports, 'block', 'upto', 'test Quartic.B', 1444, CHUNK):
+        info = f'Ordered commutations with indices {lo} through {hi-1}.'
+        yield mod, header(deps, info) + body + END
 
 
-def segment(label, pred, lo, hi):
-    out = []
-    def term(a, b):
-        if b-a == 1:
-            name = f'{label}_{a}'
-            out.append(f'private theorem {name} : between {a} {b} ({pred}) :=\n'
-                       '  segment (by decide +kernel)\n')
-            return name
-        mid = (a+b)//2
-        return f'(join {term(a,mid)} {term(mid,b)})'
-    expr = term(lo, hi)
-    out.append(f'theorem {label} : between {lo} {hi} ({pred}) :=\n  {expr}\n')
-    return '\n'.join(out)
+def blocks(prefix, imports, label, total, pred, n, chunk, step=lambda lo: 1):
+    """Let Lake check disjoint ranges independently. Join them in the last file."""
+    earlier, joins = [], []
+    for lo in range(0, n, chunk):
+        hi = min(n, lo + chunk)
+        name = f'{prefix}{lo//chunk}'
+        part = f'{label}{lo}'
+        body = batches(part, pred, hi, step(lo), start=lo)
+        proof = f'join {total}{lo} {part}' if lo else part
+        joins.append(f'theorem {total}{hi} : between 0 {hi} ({pred}) := {proof}\n')
+        deps = imports
+        if hi == n:
+            deps = imports + earlier
+            body += '\n' + ''.join(joins)
+        yield name, deps, lo, hi, body
+        earlier.append(name)
 
 
 if __name__ == '__main__':

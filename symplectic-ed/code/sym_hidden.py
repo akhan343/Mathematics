@@ -166,19 +166,11 @@ end SP03.SymHidden.{ns}
 """
 
 
-def batches(label, pred, n, step):
-    out, terms = [], []
-    for lo in range(0, n, step):
-        hi = min(n, lo+step)
-        name = label+str(lo)
-        out.append(f"private theorem {name} : between {lo} {hi} ({pred}) :=\n"
-                   f"  segment (by decide +kernel)\n")
-        terms.append(name)
-    term = terms[-1]
-    for name in reversed(terms[:-1]):
-        term = f"join {name} ({term})"
-    out.append(f"theorem {label} : between 0 {n} ({pred}) :=\n  {term}\n")
-    return "\n".join(out)
+def batches(label, pred, n, step, start=0):
+    """Use the kernel-checked range macro in SymHiddenMinors.lean."""
+    if not 0 <= start < n or step <= 0:
+        raise ValueError((start, n, step))
+    return f"check_between {label} [{start}:{n}:{step}] ({pred})\n"
 
 
 def sources():

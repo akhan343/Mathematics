@@ -1,11 +1,20 @@
 """Compare the exported dyadic certificate with Lean source, independently of the generator."""
 import re, hashlib, sys
+from base64 import b64decode
 from pathlib import Path
 
 def load():
     stream=[]
     for path in sorted(Path('lean/SP03').glob('BallData[0-9]*.lean'),key=lambda x:int(x.stem[8:])):
-        stream.extend(map(int,re.findall(r'^  (\d+)[,\]]$',path.read_text(),flags=re.M)))
+        for line in re.findall(r'^  "([^"]*)"[,\]]$',path.read_text(),flags=re.M):
+            data=b64decode(line,validate=True)
+            if not data or len(data)%84:
+                raise ValueError("incomplete dyadic certificate word")
+            for i in range(0,len(data),84):
+                word=int.from_bytes(data[i:i+84],'big')
+                if word.bit_length()>666:
+                    raise ValueError("nonzero dyadic padding")
+                stream.append(word)
     if not stream:
         raise ValueError("missing Lean table")
     return stream

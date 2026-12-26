@@ -1,4 +1,36 @@
 module
+public import SP03.SymAffineHighWeights
+public import SP03.SymAffineHighCancelBlock0
+public import SP03.SymAffineHighCancelBlock1
+public import SP03.SymAffineHighCancelBlock2
+public import SP03.SymAffineHighCancelBlock3
+public import SP03.SymAffineHighCancelBlock4
+public import SP03.SymAffineHighCancelBlock5
+public import SP03.SymAffineHighCancelBlock6
+public import SP03.SymAffineHighCancelBlock7
+public import SP03.SymAffineHighCancelBlock8
+public import SP03.SymAffineHighCancelBlock9
+public import SP03.SymAffineHighCancelBlock10
+public import SP03.SymAffineHighCancelBlock11
+public import SP03.SymAffineHighCancelBlock12
+public import SP03.SymAffineHighCancelBlock13
+public import SP03.SymAffineHighCancelBlock14
+public import SP03.SymAffineHighCancelBlock15
+public import SP03.SymAffineHighCancelBlock16
+public import SP03.SymAffineHighCancelBlock17
+public import SP03.SymAffineHighCancelBlock18
+public import SP03.SymAffineHighCancelBlock19
+public import SP03.SymAffineHighCancelBlock20
+public import SP03.SymAffineHighCancelBlock21
+public import SP03.SymAffineHighCancelBlock22
+public import SP03.SymAffineHighCancelBlock23
+public import SP03.SymAffineHighCancelBlock24
+public import SP03.SymAffineHighCancelBlock25
+public import SP03.SymAffineHighCancelBlock26
+public import SP03.SymAffineHighCancelBlock27
+public import SP03.SymAffineHighCancelBlock28
+public import SP03.SymAffineHighCancelBlock29
+public import SP03.SymAffineHighCancelBlock30
 public import SP03.SymAffineHighCancelBlock31
 public meta import SP03.SymAffineHighLoad
 
@@ -14,15 +46,40 @@ set_option maxRecDepth 70000
 set_option maxHeartbeats 90000000
 set_option Elab.async false
 
-private theorem proof800_800 : between 800 802 (test D J W Q) :=
-  segment (by decide +kernel)
+check_between proof800 [800:803:2] (test D J W Q)
 
-private theorem proof800_802 : between 802 803 (test D J W Q) :=
-  segment (by decide +kernel)
-
-theorem proof800 : between 800 803 (test D J W Q) :=
-  (join proof800_800 proof800_802)
-
+theorem done25 : between 0 25 (test D J W Q) := proof0
+theorem done50 : between 0 50 (test D J W Q) := join done25 proof25
+theorem done75 : between 0 75 (test D J W Q) := join done50 proof50
+theorem done100 : between 0 100 (test D J W Q) := join done75 proof75
+theorem done125 : between 0 125 (test D J W Q) := join done100 proof100
+theorem done150 : between 0 150 (test D J W Q) := join done125 proof125
+theorem done175 : between 0 175 (test D J W Q) := join done150 proof150
+theorem done200 : between 0 200 (test D J W Q) := join done175 proof175
+theorem done225 : between 0 225 (test D J W Q) := join done200 proof200
+theorem done250 : between 0 250 (test D J W Q) := join done225 proof225
+theorem done275 : between 0 275 (test D J W Q) := join done250 proof250
+theorem done300 : between 0 300 (test D J W Q) := join done275 proof275
+theorem done325 : between 0 325 (test D J W Q) := join done300 proof300
+theorem done350 : between 0 350 (test D J W Q) := join done325 proof325
+theorem done375 : between 0 375 (test D J W Q) := join done350 proof350
+theorem done400 : between 0 400 (test D J W Q) := join done375 proof375
+theorem done425 : between 0 425 (test D J W Q) := join done400 proof400
+theorem done450 : between 0 450 (test D J W Q) := join done425 proof425
+theorem done475 : between 0 475 (test D J W Q) := join done450 proof450
+theorem done500 : between 0 500 (test D J W Q) := join done475 proof475
+theorem done525 : between 0 525 (test D J W Q) := join done500 proof500
+theorem done550 : between 0 550 (test D J W Q) := join done525 proof525
+theorem done575 : between 0 575 (test D J W Q) := join done550 proof550
+theorem done600 : between 0 600 (test D J W Q) := join done575 proof575
+theorem done625 : between 0 625 (test D J W Q) := join done600 proof600
+theorem done650 : between 0 650 (test D J W Q) := join done625 proof625
+theorem done675 : between 0 675 (test D J W Q) := join done650 proof650
+theorem done700 : between 0 700 (test D J W Q) := join done675 proof675
+theorem done725 : between 0 725 (test D J W Q) := join done700 proof700
+theorem done750 : between 0 750 (test D J W Q) := join done725 proof725
+theorem done775 : between 0 775 (test D J W Q) := join done750 proof750
+theorem done800 : between 0 800 (test D J W Q) := join done775 proof775
 theorem done803 : between 0 803 (test D J W Q) := join done800 proof800
 
 end SP03.SymAffine.High.Sextic.Data

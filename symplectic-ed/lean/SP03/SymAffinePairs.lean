@@ -42,47 +42,13 @@ def b : Array ℕ := #[
   0x3c3000022c000005e00003c300003bf00001fb00000120000095000001c,
   0xf90000037000022700000af00002200000236000034c0000260000023d]
 
-private theorem direct0 : between 0 96 (indexed false 9 cols fwd rev) :=
-  segment (by decide +kernel)
+check_between direct [0:528:96] (indexed false 9 cols fwd rev)
 
-private theorem direct96 : between 96 192 (indexed false 9 cols fwd rev) :=
-  segment (by decide +kernel)
+check_between backward [0:1:8] (outputCheck 9 fwd rev)
 
-private theorem direct192 : between 192 288 (indexed false 9 cols fwd rev) :=
-  segment (by decide +kernel)
+check_between selected [0:9:12] (minorCheck false 9 sel rev a)
 
-private theorem direct288 : between 288 384 (indexed false 9 cols fwd rev) :=
-  segment (by decide +kernel)
-
-private theorem direct384 : between 384 480 (indexed false 9 cols fwd rev) :=
-  segment (by decide +kernel)
-
-private theorem direct480 : between 480 528 (indexed false 9 cols fwd rev) :=
-  segment (by decide +kernel)
-
-theorem direct : between 0 528 (indexed false 9 cols fwd rev) :=
-  join direct0 (join direct96 (join direct192 (join direct288 (join direct384 (direct480)))))
-
-private theorem backward0 : between 0 1 (outputCheck 9 fwd rev) :=
-  segment (by decide +kernel)
-
-theorem backward : between 0 1 (outputCheck 9 fwd rev) :=
-  backward0
-
-private theorem selected0 : between 0 9 (minorCheck false 9 sel rev a) :=
-  segment (by decide +kernel)
-
-theorem selected : between 0 9 (minorCheck false 9 sel rev a) :=
-  selected0
-
-private theorem inverse0 : between 0 7 (wideCheck 9 a b) :=
-  segment (by decide +kernel)
-
-private theorem inverse7 : between 7 9 (wideCheck 9 a b) :=
-  segment (by decide +kernel)
-
-theorem inverse : between 0 9 (wideCheck 9 a b) :=
-  join inverse0 (inverse7)
+check_between inverse [0:9:7] (wideCheck 9 a b)
 
 theorem ok : Checked false 9 cols fwd rev sel a b :=
   ⟨inputs direct, backward, selected, inverse⟩

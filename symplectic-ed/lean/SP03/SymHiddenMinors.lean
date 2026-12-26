@@ -1,5 +1,6 @@
 module
 public import SP03.SymHiddenRank
+public meta import Lean.Elab.Command
 
 /-! Decoding the degree-three multiplication matrices. The moving
 variables are numbered 0 through 20. A quadratic coefficient table uses
@@ -22,6 +23,37 @@ theorem join {lo mid hi : ℕ} {p : ℕ → Bool}
     (a : between lo mid p) (b : between mid hi p) : between lo hi p := by
   intro i h k
   exact (lt_or_ge i mid).elim (a i h) (fun u => b i u k)
+
+open Lean in
+/-- Prove `between lo hi p` in independent kernel checks of at most
+`step` inputs each. The half-open intervals partition `[lo, hi)`. A
+balanced tree of `join` applications keeps the final proof shallow. -/
+macro "check_between " label:ident "[" lo:num ":" hi:num ":" step:num "]" p:term : command => do
+  let (first, last, stride) := (lo.getNat, hi.getNat, step.getNat)
+  unless first < last && stride > 0 do
+    Macro.throwError "expected a nonempty interval and positive step"
+  let mut cmds := #[]
+  let mut proofs : Array Term := #[]
+  for i in [:(last - first + stride - 1) / stride] do
+    let start := first + i * stride
+    let a := Syntax.mkNumLit (toString start)
+    let b := Syntax.mkNumLit (toString (min last (start + stride)))
+    let part := mkIdent (label.getId.appendAfter s!"_part{start}")
+    let cmd ← `(private theorem $part : between $a $b $p :=
+      segment (by decide +kernel))
+    cmds := cmds.push cmd.raw
+    proofs := proofs.push (← `($part))
+  for _ in [:proofs.size] do
+    if proofs.size == 1 then break
+    let mut next := #[]
+    for i in [:proofs.size:2] do
+      if i+1 < proofs.size then
+        next := next.push (← `(join $(proofs[i]!) $(proofs[i+1]!)))
+      else
+        next := next.push proofs[i]!
+    proofs := next
+  let cmd ← `(theorem $label : between $lo $hi $p := $(proofs[0]!))
+  return ⟨mkNullNode (cmds.push cmd.raw)⟩
 
 theorem whole {n : ℕ} {p : ℕ → Bool} (a : between 0 n p) : all n p=true :=
   List.all_eq_true.mpr fun i h => a i (Nat.zero_le _) (List.mem_range.mp h)

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from flint import nmod_mat
 
-from sym_affine_high_five import CHUNK, END, header, segment, selected
+from sym_affine_high_five import CHUNK, END, blocks, header, selected
 from sym_affine_high_tables import matrix
 from sym_affine_high_dense import dense
 from sym_affine_three import ROOT
@@ -40,18 +40,11 @@ def sources(work):
     table += """theorem targets : Dense.rightOK 1444 4226 T = true := by decide +kernel
 """
     yield name, table+END
-    for lo in range(0, 1444, CHUNK):
-        hi = min(1444, lo+CHUNK)
-        block = header([name], f'Verify row combinations {lo} through {hi-1}.')
+    for mod, deps, lo, hi, body in blocks(
+            'SymAffineHighSolveBlock', [name], 'solve', 'solved', 'testSolve R L T', 1444, CHUNK):
+        block = header(deps, f'Verify row combinations {lo} through {hi-1}.')
         block = block.replace('sym_affine_high_five.py', 'sym_affine_high_solve.py')
-        block += segment(f'solve{lo}', 'testSolve R L T', lo, hi)
-        if lo:
-            block += f'\ntheorem solved{hi} : between 0 {hi} (testSolve R L T) :=\n'
-            block += f'  join solved{lo} solve{lo}\n'
-        else:
-            block += f'\ntheorem solved{hi} : between 0 {hi} (testSolve R L T) := solve{lo}\n'
-        name = f'SymAffineHighSolveBlock{lo//CHUNK}'
-        yield name, block+END
+        yield mod, block + body + END
 
 
 if __name__ == '__main__':

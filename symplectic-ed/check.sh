@@ -5,6 +5,7 @@ set -eu
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}"
 lake build SP03
 lake env lean symplectic-ed/lean/Dependencies.lean
+lake env lean symplectic-ed/code/CheckPacked.lean
 lake env lean symplectic-ed/code/CheckSymPower.lean
 lake env lean symplectic-ed/code/CheckSymAffine.lean
 cd symplectic-ed
@@ -159,7 +160,7 @@ grep -Fq 'degrees [4, 24, 544, 31392]' build/degree.txt
 sh code/recheck.sh >build/direct.txt
 cat build/direct.txt
 diff -u certificates/direct.expected build/direct.txt
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build symplectic.tex symmetric-cut.tex
-if grep -E 'Overfull|undefined references|undefined citations' build/symplectic.log build/symmetric-cut.log; then
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build symplectic.tex
+if grep -E 'Overfull|undefined references|undefined citations|multiply defined|multiply-defined' build/symplectic.log; then
     exit 1
 fi

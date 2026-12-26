@@ -1,5 +1,5 @@
 module
-public import SP03.SymAffineHighCancelBlock20
+public import SP03.SymAffineHighWeights
 public meta import SP03.SymAffineHighLoad
 
 /-! Quintic relations 525 through 549.
@@ -14,49 +14,7 @@ set_option maxRecDepth 70000
 set_option maxHeartbeats 90000000
 set_option Elab.async false
 
-private theorem proof525_525 : between 525 527 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_527 : between 527 529 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_529 : between 529 531 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_531 : between 531 533 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_533 : between 533 535 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_535 : between 535 537 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_537 : between 537 539 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_539 : between 539 541 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_541 : between 541 543 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_543 : between 543 545 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_545 : between 545 547 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_547 : between 547 549 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof525_549 : between 549 550 (test D J W Q) :=
-  segment (by decide +kernel)
-
-theorem proof525 : between 525 550 (test D J W Q) :=
-  (join proof525_525 (join proof525_527 (join proof525_529 (join proof525_531 (join proof525_533 (join proof525_535 (join proof525_537 (join proof525_539 (join proof525_541 (join proof525_543 (join proof525_545 (join proof525_547 proof525_549))))))))))))
-
-theorem done550 : between 0 550 (test D J W Q) := join done525 proof525
+check_between proof525 [525:550:2] (test D J W Q)
 
 end SP03.SymAffine.High.Sextic.Data
 end

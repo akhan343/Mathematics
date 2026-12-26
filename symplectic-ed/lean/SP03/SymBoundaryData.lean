@@ -825,20 +825,7 @@ def rem1 : Array ℕ := #[
 
 theorem shape_ok : shape cols idx = true := by decide +kernel
 
-private theorem frames0 : between 0 8 (frameTest basis tr B C) :=
-  segment (by decide +kernel)
-
-private theorem frames8 : between 8 16 (frameTest basis tr B C) :=
-  segment (by decide +kernel)
-
-private theorem frames16 : between 16 24 (frameTest basis tr B C) :=
-  segment (by decide +kernel)
-
-private theorem frames24 : between 24 32 (frameTest basis tr B C) :=
-  segment (by decide +kernel)
-
-theorem frames : between 0 32 (frameTest basis tr B C) :=
-  join frames0 (join frames8 (join frames16 (frames24)))
+check_between frames [0:32:8] (frameTest basis tr B C)
 
 end SP03.SymBoundary.Tables
 end

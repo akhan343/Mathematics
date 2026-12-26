@@ -9,56 +9,7 @@ set_option maxRecDepth 30000
 set_option maxHeartbeats 50000000
 set_option Elab.async false
 
-private theorem elim00 : between 0 8 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim08 : between 8 16 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim016 : between 16 24 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim024 : between 24 32 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim032 : between 32 40 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim040 : between 40 48 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim048 : between 48 56 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim056 : between 56 64 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim064 : between 64 72 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim072 : between 72 80 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim080 : between 80 88 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim088 : between 88 96 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim096 : between 96 104 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim0104 : between 104 112 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim0112 : between 112 120 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-private theorem elim0120 : between 120 128 (reduceTest 161 G mult0 rem0) :=
-  segment (by decide +kernel)
-
-theorem elim0 : between 0 128 (reduceTest 161 G mult0 rem0) :=
-  join elim00 (join elim08 (join elim016 (join elim024 (join elim032 (join elim040 (join elim048 (join elim056 (join elim064 (join elim072 (join elim080 (join elim088 (join elim096 (join elim0104 (join elim0112 (elim0120)))))))))))))))
+check_between elim0 [0:128:8] (reduceTest 161 G mult0 rem0)
 
 end SP03.SymBoundary.Tables
 end

@@ -6,7 +6,7 @@
 \usepackage{xcolor}
 \definecolor{navy}{RGB}{18,63,91}
 \usepackage[colorlinks,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
-\hypersetup{pdftitle={Beyond the Baaijens-Draisma conjecture for symplectic matrix approximation},
+\hypersetup{bookmarksdepth=2,pdftitle={Beyond the Baaijens-Draisma conjecture for symplectic matrix approximation},
 pdfsubject={Euclidean distance degree and critical-point counts for the ordinary Frobenius form}}
 \usepackage{enumitem}
 \setlist{itemsep=3pt,topsep=4pt}
@@ -38,56 +38,41 @@ pdfsubject={Euclidean distance degree and critical-point counts for the ordinary
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\baseurl}{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main}
 \newcommand{\sm}{\smallskip}
+\newcommand{\contentsgroup}[1]{\addtocontents{toc}{\protect\contentsheading{#1}}}
+\newcommand{\contentsheading}[1]{\par\addvspace{8pt}\noindent\textbf{#1}\par\nobreak}
 \setlength{\emergencystretch}{1.5em}
 \numberwithin{equation}{section}
-\title[Symplectic approximation in rank four]{Beyond the Baaijens--Draisma conjecture\\
-Critical-point counts for symplectic matrix approximation}
-\date{December 21, 2026}
+\title[Symplectic approximation in rank four]{Beyond the Baaijens--Draisma conjecture\\[2pt]
+\small Critical-point counts for symplectic matrix approximation}
+\date{December 26, 2026}
 \subjclass[2020]{Primary 14N10, 15B10. Secondary 14C17, 14L35, 65F18}
 \keywords{Euclidean distance degree, symplectic group, isotropic Grassmannian,
-Euler obstruction, logarithmic cotangent bundle}
+Euler obstruction, logarithmic cotangent bundle, critical algebra,
+specialization, formal verification}
 \begin{document}
 \begin{abstract}
-We propose a counterexample to the Baaijens--Draisma formula for
-the Euclidean distance degree of the real symplectic group. For
-$8$ by $8$ matrices the geometric calculation gives $31\,392$
-complex critical points for general data, against the conjectured
-$65\,664$. We use ordinary transpose throughout. Under scalar
-degeneration, a rank-$r$ limit contributes $2^{m-r}$ branches.
-Differentiation rules out poles of the scaled matrix. Euler obstruction
-cancellation reduces the count to $2^m$ plus a signed Euler
-characteristic on the maximal isotropic rank stratum. Logarithmic
-conormal classes give a finite recursion for the fixed Frobenius
-quadric. Two implementations evaluate the formula through rank four.
-An independent interval calculation certifies $31\,318$ simple
-points at one datum. A separate diagonal calculation gives a
-lower bound of $31\,392$ by combining $30\,976$ regular points with
-$416$ escaping branches on one perturbation.
+For a general complex $8\times 8$ matrix $U$, the function
+$X\mapsto\tr((X-U)\T(X-U))$ has $31\,392$ critical points on the
+complex symplectic group. This disproves the Baaijens--Draisma
+prediction of $65\,664$. We give two proofs. The first degenerates the critical
+equations to isotropic rank strata. A rank-$r$ limit in symplectic
+rank $m$ contributes $2^{m-r}$ branches. Cancellation of Euler
+obstructions and a logarithmic conormal calculation give a finite
+formula in every rank.
 
-The Lean development verifies the generic count and regularity
-framework, the weighted degeneration with all multiplicities, and
-a closed formula for the rank-two contribution in every dimension.
-It proves the exact degrees $4,24,544$ in ranks one through three
-independently of the integration rule. The rank-three proof classifies
-$25$ supports and checks the resulting small eliminants. A block
-specialization gives $D_{n+1}=4D_n+2q_n$ with a terminating rank
-test for the odd eigenspace dimension $q_n$. At rank four we prove
-that ten independent data entries suffice, and that the fixed locus
-consists of $2\,176$ simple points. A merged path computation
-gives $q_3=14\,608$. Lean proves the two complex limits $1056$
-and $-3984$ by checking $664$ grids with explicit coefficient
-bounds. An independent Lean argument combines the four diagonal
-orbit certificates with $416$ poles on one deformation. It proves
-$D_4\ge31\,392$, $q_3\ge14\,608$ and uniqueness of the index
-$k=13$ among solutions of the diagonal case equations.
-The symmetric specialization in the supplement gives the
-matching upper bound in Lean, proving $D_4=31\,392$ and
-the signed comparison. The separate diagonal length calculation
-uses a projective test in the written proof.
+The second proof matches bounds from two different specializations.
+On one deformation of a diagonal datum, $30\,976$ regular points
+persist and $416$ further branches escape to infinity. On a symmetric
+family with ten parameters, three commuting involutions reduce the
+upper bound to the dimension of a single joint eigenspace. We bound
+this dimension by $3\,652$ over $\FF_{1009}$ and transfer the bound to characteristic zero by excluding poles.
+Lean verifies the matching bounds and the first four generic degrees
+$4,24,544,31\,392$.
 \end{abstract}
 \maketitle
 
-\section{The count and the method}
+\contentsgroup{The geometric count}
+\section{The count and the two proofs}\label{intro}
 
 Write $N=2m$ and
 \[
@@ -110,6 +95,16 @@ For $m=1,2,3,4$, respectively, the degrees are
 Consequently $D_m=2^{m^2}+2^{2m-1}$ fails at $m=4$.
 \end{theorem}
 
+The central calculation in the second proof is
+\[
+ \underbrace{30\,976+416}_{\text{diagonal deformation}}
+      \ \le\ D_4\ \le\
+ \underbrace{2\,176+8(3\,423+220+9)}_{\text{symmetric specialization}}.
+\]
+The left side counts distinct branches of critical matrices.
+The right side bounds the length of a critical algebra and thus
+accounts for multiplicities at a special datum. Both equal $31\,392$.
+
 The first three entries and the proposed pattern occur in
 Baaijens and Draisma \cite[\S5]{BD}. The formula is the subject of
 SP-03 \cite{repo}. The degree formulas for flags,
@@ -124,9 +119,9 @@ Holden \cite{H1,H2} reduced the equations to saturated quartics
 and then to a rational matrix map. His certificates gave $31\,183$
 simple points at rank four, hence $D_4\ge31\,184$ by parity.
 The earlier upper bound in \cite{H2} uses the ordinary degree
-of $G_m$ from \cite{brand}. We count the entire generic fiber by a specialization
-that keeps track of every branch. The arithmetic of that count is
-independent of the root files.
+of $G_m$ from \cite{brand}. Both proofs here are independent of
+the archived numerical roots. Section~\ref{certsec} describes a
+separate interval certificate for $31\,318$ simple points.
 
 Let $Z_{m,r}$ be the cone of matrices $Y$ of rank at most $r$
 such that $Y\T JY=YJY\T=0$, and $S_{m,r}$ its rank $r$ locus.
@@ -156,6 +151,44 @@ subsets and interleavings for every $m$. We do not know a simple
 closed form for the resulting integers.
 In particular the term $2^m$ comes from a linear problem at the vertex.
 Neither of the two proposed powers is used as a branch multiplicity.
+
+\subsection*{Guide to the proofs}
+The geometric proof of Theorem~\ref{main} occupies
+Sections~\ref{eqs}--\ref{exact}. The first equality of \eqref{answer}
+records the branching in the degeneration. The second leaves one
+Euler characteristic to compute. Evaluating it also gives the
+individual contributions of the rank strata.
+
+For the algebraic proof, the critical equations are \eqref{full}.
+Section~\ref{algproof} gives the algebraic count and the rank-one
+certificate. Theorems~\ref{ranktwo} and~\ref{triangledegree} supply
+the next two degrees. Three steps then settle rank four.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Lower bound.} The orbit certificates of
+Theorem~\ref{provenpackets} and the escaping branches of
+Theorem~\ref{jetcount} are realized on the same deformation.
+This gives the left inequality without assuming that the full
+diagonal fiber is finite.
+\item \emph{Upper bound.} Section~\ref{sym-family} separates $2\,176$
+fixed points and reduces the rest of the length to eight times a
+joint eigenspace dimension. Section~\ref{sym-marked} bounds that
+dimension at one residue datum. Sections~\ref{sym-trace}
+and~\ref{sym-finish} show why the bound survives the passage to
+complex data.
+\item \emph{Comparison.} Theorem~\ref{sym-result} forces equality
+on both sides. The recursion of Theorem~\ref{oddrec} then gives
+$q_3=14\,608$, and the equivalence in Section~\ref{merge} gives
+\eqref{singlelimit}. Section~\ref{sym-diag} recovers the exact
+regular and escaping counts.
+\end{enumerate}
+Section~\ref{verification} gives the verification details. In
+particular, the formal proof of the four degrees uses neither
+the integration formula nor the diagonal finiteness assumption.
+
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
 
 \section{Equations and earlier reductions}\label{eqs}
 At $X\in G_m$ the constraint differential takes $Y$ to
@@ -1869,7 +1902,7 @@ for the integer itself. No equation of the critical scheme is
 specialized to a positive-characteristic field.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{main}]
+\begin{proof}[Geometric proof of Theorem~\ref{main}]
 Apply Theorem~\ref{all} and Proposition~\ref{values}. In rank four
 the resulting residue is
 \[
@@ -1986,6 +2019,7 @@ $D_4\ge31\,186$. No continuation success rate or length of a list
 supplies the upper bound. Section~\ref{certsec} extends this initial
 list and checks the scalar certificate inequalities in Lean.
 
+\contentsgroup{Algebraic counts and specializations}
 \section{Algebraic certificates for the generic count}\label{algproof}
 
 This section gives another criterion for proving an exact count.
@@ -2610,7 +2644,7 @@ At an independent datum $U$ write
 Here the first argument indicates the specialization of the
 coefficients. The following identities concern the fixed
 ordinary-transpose objective.
-\begin{theorem}\label{discidentity}
+\begin{theorem}\leavevmode\label{discidentity}%
 All coefficients of $H_s$ belong to the valuation ring. Its
 reduction and the valuation of its nonzero discriminant are
 \begin{align}
@@ -4466,7 +4500,7 @@ at $x^p y^q$. Select the subsequences
 For type zero this keeps the odd part and replaces $x^{2m-1}$ by
 $x^{m-1}$. The desired series uses the diagonals of $H_{ij}$.
 
-\begin{lemma}\label{twoH}
+\begin{lemma}\leavevmode\label{twoH}%
 With $T=xy$ and $A=4T/((1-x)^2(1-y)^2)$ one has
 \begin{align*}
  H_{00}&=A\,\frac{(3T+1)(xT+yT+15T-2x-2y-13)}{(1-T)^3},\\
@@ -7349,7 +7383,7 @@ three degrees. At $n=3$ comparison with Theorem~\ref{oddlength}
 identifies $q_3$ with the odd dimension of the ten-entry algebra,
 even though the block family here has $40$ entries. The recursion
 does not express $q_n$ in terms of smaller degrees. The symmetric
-calculation in \cite{symcut} gives $q_3=14\,608$.
+calculation in Theorem~\ref{sym-result} gives $q_3=14\,608$.
 
 \section{A direct computation of the odd dimension}\label{merge}
 We give a second derivation of the comparison with the critical
@@ -7726,7 +7760,7 @@ order. Interchanging the sides, reversing a word and applying
 $y\mapsto-1-y$ to all levels preserves the gaps and factors.
 We may double the strict triangle of plane pairs.
 
-\begin{theorem}\label{oddvalue}
+\begin{theorem}\leavevmode\label{oddvalue}%
 For independent block data as in Theorem~\ref{oddrec},
 the odd eigenspace has dimension
 \[
@@ -7947,7 +7981,7 @@ and any adapted frames, \code{PackComparison.lean} proves that
  4I_{4,3}-I_{4,4}=8208,\qquad
  2E_{4,3}+E_{4,4}=29232,\qquad D_4=31392 .
 \]
-The supplement \cite{symcut} proves the last equality by an
+Theorem~\ref{sym-result} proves the last equality by an
 independent count. Thus \code{SymExact.lean} gives the first two
 equalities and \eqref{singlelimit}. None of the three numerical
 equalities is assumed in Theorem~\ref{packedlimits}.
@@ -8027,6 +8061,7 @@ contribution per center without determining how many centers occur.
 The required comparison of this sum with the scaled traversal is
 the global step in \eqref{singlelimit}.
 
+\contentsgroup{Critical values and diagonal fibers}
 \section{Critical values along an entire line}\label{raysec}
 
 Equation~\eqref{singlelimit} involves a global count. We give an
@@ -9411,7 +9446,7 @@ an orientation. The critical equations use the bilinear trace
 pairing throughout. These checks concern tangent spaces and
 linear maps at individual points. The signed combination in
 \eqref{singlelimit} follows from the independent algebraic
-calculation in \cite{symcut}.
+calculation in Section~\ref{sym-finish}.
 
 \paragraph{A perturbation of the quotient Hessian.}
 The sign can be obtained on the tangent space of the projective
@@ -10586,7 +10621,7 @@ moving hyperplane. Theorems \code{window} and \code{edge_diagonal}
 control later coefficients, and \code{contact} treats branch
 differences. The sixteen intersections count candidate directions.
 Section~\ref{jetsec} counts lifts at four orders. The degree
-in \cite{symcut} shows they exhaust the poles on a free ray.
+in Theorem~\ref{sym-result} shows they exhaust the poles on a free ray.
 
 \subsection{The differential at a presented extension}\label{presentedextensions}
 
@@ -11267,6 +11302,7 @@ or numerical roots. With Python 3.15.2 and SymPy 1.14.0 on
 macOS it took $0.38$ seconds with peak resident size below
 $70$ MiB. The Lean proof uses none of the program's output.
 
+\contentsgroup{The diagonal lower bound}
 \section{A simultaneous lower bound on the diagonal ray}\label{phasecount}
 
 Here we work independently of the integration rule. There are two
@@ -13485,7 +13521,7 @@ $D_4\le31\,393$. It also gives the full diagonal conclusion if
 the fiber is finite. The free velocities here need not lift an extra singular point.
 Section~\ref{jetsec} proves the lower bound by working directly
 with four families of lifts. It bypasses the identification of
-individual stationary labels. The supplement \cite{symcut}
+individual stationary labels. Theorem~\ref{sym-result}
 proves the degree ceiling in Lean.
 
 \subsection{An obstruction to truncating the principal part}
@@ -13920,7 +13956,7 @@ and \code{JetEquation}.
 \end{proof}
 
 Theorem~\ref{jetcount} gives a lower bound. The symmetric
-specialization \cite{symcut} supplies the upper bound independently.
+specialization of Section~\ref{sym-family} supplies the upper bound independently.
 It follows that there are exactly $30\,976$ regular diagonal points
 and exactly $416$ poles on a free ray. The first coefficient in a
 deformation through a specified singular point need not be free.
@@ -14215,16 +14251,1137 @@ The projective calculation and the conditional transfer thus give
 a second way to exclude singular residues under the degree ceiling.
 Neither one bounds the total generic count from above.
 
-\section{Verification and scope}
+\contentsgroup{The symmetric upper bound}
+\section{The symmetric specialization in rank four}\label{sym-family}
 
-The file \code{lean/SP03/Equations.lean} treats characteristic-zero
-fields, defines the real and complex spaces, and encodes generic
-count by a nonempty principal open and a finite bijection.
-\code{Reduction.lean} proves the localized quartic and linear
-reconstruction identities. \code{Planes.lean} and
-\code{LinearCount.lean} prove the count $2^a$ of critical matrices
-for a linear form given an invertible datum in a supplied symplectic
-basis with distinct nonzero squared parameters. The modules
+Theorem~\ref{jetcount} counts at least $31\,392$ branches. To prove
+there are no more, we change the datum. A diagonal datum can lose
+branches to infinity. We will allow two off-diagonal parameters in a
+way that preserves transpose symmetry and prevents this loss.
+The special fiber need not be reduced, so we bound its length.
+
+\subsection{The family and its three involutions}
+Use the matrix $J$ of Section~\ref{intro} with $m=4$. For an
+$8\times8$ datum $D$, combine the skew and symmetric parts
+of \eqref{full} into the one matrix equation
+\[
+ X\T JX-J+H+H\T=0,\qquad H=(D-X)\T XJ.
+\]
+Write $A=\mathcal A_\C(D)$ as in Section~\ref{sparsesection}.
+In Theorem~\ref{tenfour} the two additional entries were in
+positions $(4,1)$ and $(4,2)$. Here we vary each entry together
+with its transpose. In one-based indices set
+\[
+ D=\operatorname{diag}(d_1,\ldots,d_8)
+     +a(E_{14}+E_{41})+b(E_{24}+E_{42}),
+\]
+with all ten scalars algebraically independent over $\mathbb Q$. Let $S$ be
+diagonal with minus signs in positions $3,7$ and plus signs elsewhere,
+and put $R=\operatorname{diag}(I_4,-I_4)$. Define
+\[
+ \sigma X=SXS,\qquad \tau X=X^\mathsf T,\qquad \mu X=RXR .
+\]
+The three involutions commute on $A$. Denote their common $-1$
+eigenspace by $W$. Let $F_e A$ be the image of the polynomials of
+total degree at most $e$.
+
+\begin{theorem}\label{sym-main}
+The algebra $A$ is finite over $\C$ and
+\[
+ D_4=\dim_\C A=2176+8\dim_\C W,\qquad F_{32}A=A .
+\]
+Consequently $D_4=31392$ if and only if $\dim_\C W\le3652$.
+Any larger value of $D_4$ is at least $31400$.
+\end{theorem}
+
+\begin{proof}[Proof of the length and symmetry assertions]
+We adapt the proof of Lemma~\ref{sparseclear} to this linear family.
+The two symmetric variations change the orthogonality test. A pole above $D$ would have a nonzero leading
+matrix $Y$ satisfying the homogeneous quadratic equations in both
+orientations, the two linear orbit conditions, and orthogonality to all
+ten variations of $D$. The last conditions say
+\[
+ Y_{ii}=0,\qquad Y_{14}+Y_{41}=Y_{24}+Y_{42}=0 .
+\]
+Here each of the two off-diagonal sums vanishes. Orthogonality follows by
+differentiating along the ten independent parameters.
+
+At the diagonal $(1,5,12,70,23,68,83,37)$ modulo $1009$, the linear
+constraints have $42$ pivots. In the remaining variables, the certificate
+expresses the fourth powers of every coordinate needed to reconstruct $Y$
+in the span of quadratic multiples of the defining quadrics. It uses
+$945$ rows in $946$ quartic columns. The kernel checks all $52$ target
+identities in \code{SymmetricCutProjective}. Normalizing at a place
+above $1009$ transfers the exclusion to characteristic zero. If the
+exclusion failed for independent parameters, transport them to an
+independent Hahn deformation of this diagonal and take the leading
+coefficient. This would contradict the exclusion at the diagonal.
+
+Thus no branch escapes above the symmetric family. An infinite fiber
+would allow a transcendental coordinate to be mapped to an unbounded
+Hahn parameter over the constant datum. The proof of this step is in
+\code{SymmetricCutLength}. The finite specialization theorem
+of Lemma~\ref{lengthtransfer} gives $\dim_\C A=D_4$.
+
+The $\sigma$-fixed matrices split into ranks one and three. Each factor
+is finite, and the product has at most $4\cdot544=2176$ points.
+The $2176$ simple fixed points at an independent diagonal persist under
+small perturbations respecting this split. Transport from an independent
+nearby datum proves attainment and simplicity. The fixed-point argument in the proof of
+Theorem~\ref{oddlength}, applied to the entire algebra, gives
+$\dim A=2176+2\dim A^{\sigma=-1}$.
+
+On the latter space the two transpose eigenspaces have equal dimension.
+Indeed, multiply on the left by $S$ and change the signs of the two
+corresponding diagonal parameters. An automorphism of $\C$ realizes this
+change by independence. The resulting semilinear map $T$ is invertible,
+commutes with $\sigma$, and satisfies $\tau T=\sigma T\tau$.
+Next rotate the isolated symplectic pair by a quarter turn, conjugating
+$X$ and interchanging the two diagonal parameters. The resulting
+semilinear map $B$ preserves both previous signs and satisfies
+$\mu B=\sigma B\mu$. Thus the mirror signs have equal dimensions on
+the joint negative space for $\sigma,\tau$. Both maps preserve every
+$F_e A$, since each coordinate goes to a signed coordinate. This proves
+the factor of eight and, for each $e$,
+\[
+ \dim(F_e A\cap A^{\sigma=-1})=4\dim(F_e A\cap W).
+\]
+By Theorem~\ref{jetcount} we have $D_4\ge31\,392$. Thus
+$\dim_\C W\ge3\,652$. Increasing this dimension by one increases
+$D_4$ by eight, which gives the stated alternatives.
+\end{proof}
+
+\subsection{A degree bound that allows multiplicities}
+We finish Theorem~\ref{sym-main} by bounding the degree needed to
+represent every class in $A$. The following argument keeps the
+nilpotents in a finite algebra.
+\begin{lemma}\label{sym-span}
+If a finite-dimensional complex algebra $B$ is presented on $n$ variables
+by polynomials of degree at most two, then $F_n B=B$.
+\end{lemma}
+\begin{proof}
+The zero algebra is immediate. Otherwise let $y_i$ be the coordinate
+classes, and choose their monic minimal polynomials $p_i$. Work in
+$B[x_1,\ldots,x_n]$, writing $\mathfrak a=(p_i(x_i))_i$. Each
+$p_i(x_i)$ is a polynomial combination over $\C$ of the defining
+equations. For each such equation $f$, expand $f(x)-f(y)$ in the
+differences $x_j-y_j$. The coefficients of the resulting row, viewed
+as polynomials in $x$, lie in $F_1 B$. Combining these rows gives
+\[
+ M(x-y)=(p_i(x_i))_i,\qquad
+ \text{all coefficients of }\det M\text{ lie in } F_n B .
+\]
+A second matrix giving the same product is diagonal, with entries
+$D_i=p_i(x_i)/(x_i-y_i)$. These are polynomials because $p_i(y_i)=0$.
+
+We have $\det M\equiv\prod_i D_i\pmod{\mathfrak a}$. Replace one row
+at a time. In a determinant difference with row $i$ changed, the
+difference row has zero product with $x-y$. All other row products
+vanish modulo $(p_j(x_j))_{j\ne i}$. The adjugate identity therefore
+annihilates the determinant difference upon multiplication by $x_i-y_i$.
+This factor is monic in a free variable over the latter quotient, so
+cancellation is valid even with zero divisors.
+
+The adjugate identity also gives $\det M(x_i-y_i)\in\mathfrak a$ for
+each $i$. Consequently for any complex polynomial $u$,
+\[
+ u(x)\det M\equiv u(y)\prod_i D_i\pmod{\mathfrak a}.
+\]
+In each variable reduce by the monic $p_i$ and take the coefficient of
+degree $\deg p_i-1$. These operations preserve the congruence, since a
+multiple of $p_i$ gives zero and the other generators factor out.
+They preserve the coefficient space on the left, and each monic $D_i$
+contributes one on the right. The resulting left side thus has coefficients
+in $F_n B$ and is congruent to $u(y)$. Evaluate at any tuple of complex
+roots of the $p_i$ to get $u(y)\in F_n B$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{sym-main}]
+The infinitesimal orbit has dimension $32$ at a diagonal with distinct
+squared entries and hence at an independent member of the symmetric
+family. The calculation in the proof of
+Proposition~\ref{halfsparse} puts its linear equations in the critical ideal. Elimination by a linear section leaves a presentation
+on $32$ variables by equations of degree at most two. Expansion back to
+the original coordinates preserves the degree bound. Apply
+Lemma~\ref{sym-span}. The Lean proofs are \code{SP03.QuadSpan.span} and
+\code{SP03.SymmetricCut.through_all}.
+\end{proof}
+
+\subsection{Two rank tests}
+On polynomials use $P=(1-\mu)(1-\tau)(1-\sigma)$, so $P^2=8P$.
+Let $L_e$ be the image under $P$ of the polynomials through degree $e$.
+Let $R_h$ be the image under $P$ of the span of the equations times
+monomials of degree at most $h$. Define
+\[
+ g(e,h)=\dim(L_e+R_h)-\dim R_h .
+\]
+Rows retain all their terms. In particular the cutoff $h$ is on
+multipliers. Every projected row vanishes in $A$. Therefore
+$\dim(W\cap F_e A)\le g(e,h)$. For fixed $e$ equality holds eventually
+in $h$. Indeed the finite-dimensional space of relations inside $L_e$
+has a finite basis. Express those basis elements by equation multiples,
+then project and divide by eight.
+
+\begin{theorem}
+Each of the following is equivalent to $D_4=31392$.
+\begin{enumerate}
+\item For some $h$, $g(32,h)\le3652$.
+\item For some $e,h$, $g(e+2,h)=g(e,h)=3652$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first equivalence follows from Theorem~\ref{sym-main}. For the second,
+equality of the two gains implies that $L_{e+2}$ reduces into $L_e$
+modulo $R_h$. Hence $W\cap F_e A=W\cap F_{e+2} A$. The filtered
+dimension identity gives the same stabilization on $A^{\sigma=-1}$.
+An odd monomial is an odd variable times a product of even variables
+and pairs of odd variables. Multiplication by any of these even factors
+preserves the stabilized space. This proves that the whole odd space
+has been reached. Conversely use $e=32$ and sufficiently large $h$.
+\end{proof}
+
+\subsection{A diagonal test without the two marks}
+An external calculation \cite{check} uses the diagonal $(1,\ldots,8)$
+over $\mathbb F_{1009}$, with both marks set to zero. The linear orbit
+has rank $32$. The homogeneous quadrics in $32$ coordinates and a
+homogenizer have rank $95$, using both orientations. Relations in later
+degrees come from commuting pairs of multiplications on the preceding
+spanning lists. The diagonal allows extra paired signs, which split
+the desired space into four blocks. Only their sum is used for the
+symmetric family. The slice basis lifts locally by a nonzero orbit
+minor, projecting lifts to the three prescribed signs of the degree-one
+variables. After clearing these denominators, nonzero minors at the
+residue point persist at independent complex parameters.
+
+\begin{center}
+\begin{tabular}{c@{\qquad}rrrr@{\qquad}r}
+\toprule
+Degree & \multicolumn{4}{c}{Spanning list sizes at the residue datum}
+& Sum\\
+\midrule
+1 & 1 & 1 & 1 & 0 & 3\\
+2 & 14 & 14 & 14 & 12 & 54\\
+3 & 111 & 111 & 111 & 100 & 433\\
+4 & 470 & 470 & 470 & 444 & 1854\\
+5 & 1118 & 1118 & 1118 & 1012 & 4366\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These sizes bound the filtered images only. In degree five the bound
+exceeds $3652$ by $714$. This difference gives no count of additional
+points. The next calculation uses both marks.
+
+\section{The affine bound at the marked datum}\label{sym-marked}
+Take $k=\mathbb F_{1009}$ and specialize the symmetric datum to
+\[
+ (d_1,\ldots,d_8\,;\,a,b)=(1,5,12,70,23,68,83,37\,;\,7,11).
+\]
+Let $A_k$ denote its affine critical algebra. Write $\chi$ for the
+simultaneous negative character, and $W_k$ for its eigenspace. The
+following bound can be obtained by homogeneous elimination
+\cite{rank} or by the filtered calculation in the quotient \cite{affine}.
+The latter is the proof checked in Lean.
+\begin{theorem}[Computer-assisted residue calculation]\label{sym-residue}
+For the indicated datum, $\dim_k W_k\le3652$, including multiplicities.
+\end{theorem}
+
+\begin{proof}[Proof by homogeneous elimination]
+Use the two orientations of the critical equations and the $32$ linear
+equations for orthogonality to the left and right infinitesimal orbits.
+All hold in the affine algebra. The chart consists of the eight diagonal
+entries and
+\[
+ X_{ij}\pm X_{ji},\qquad X_{i,j+4}\pm X_{j+4,i}
+                 \quad (1\le i<j\le4).
+\]
+Its selectors together with the orbit equations form an invertible
+matrix. The eleven invariant coordinates are the diagonal entries and
+the three top symmetric sums supported on $\{1,2,4\}$. Each of the
+seven other characters occurs three times. Call these $21$ coordinates
+the moving variables. Use $z$ as homogenizer and let $Q$ be the graded
+quotient by the two sets of homogeneous quadrics in this chart. All
+graded spaces below are taken in the character $\chi$ unless indicated.
+
+\smallskip\noindent\emph{Generation.}
+Set $z$ and the eleven invariant variables to zero. In each of the four
+characters negative for $\sigma$, all $226$ cubic monomials are in the
+span of the quadratic relations times a moving variable. These four
+square minors and their coefficient tables are checked in Lean
+\cite{hidden}. An odd moving monomial of length at least three has an
+odd triple. Choose three odd factors when available, and otherwise one
+odd and two even factors. Lifting the cubic reductions and iterating
+decreases the number of moving factors. Thus the $\chi$ component is
+generated through degree two over the invariant variables and $z$.
+This argument also works in every subsequent graded quotient. In the
+affine quotient, \code{SP03.SymHidden.generated} proves generation from
+the filtered image through degree five.
+
+\smallskip\noindent\emph{The numerical rows.}
+In degree two, $95$ pivots leave $466$ terms across the eight characters.
+At each step multiply a spanning list by every variable. If a listed
+monomial begins with $x_j$ and $i>j$, reduce the product
+$x_i(x_jv)$ by using $x_j(x_iv)$ and the preceding multiplication
+table. Here $x_0=z$ and the factors are ordered by increasing index.
+The outside index decreases, so the computation terminates. Every
+remaining commutation imposed is an identity in $Q$. Retaining only
+some identities suffices for the upper bounds. In degree six, $142527$
+products reduce to $7603$ columns, against which $41252$ relations give
+$1767$ pivots. The list sizes are
+\[
+\begin{array}{c|rrrrrr}
+ d&1&2&3&4&5&6\\ \hline
+ Q_{d,\chi}&3&54&433&1854&4226&5836 .
+\end{array}
+\]
+The $4226$ products with $z$ use $3505$ independent slots in the
+last presentation, leaving $2331$ other slots. Each of the resulting
+$721$ dependencies gives a quintic $q$ with $zq=0$ in $Q$.
+It vanishes after setting $z=1$.
+
+Let $Q'$ be $Q$ modulo those quintics. In degree six, multiplying
+them by the first six diagonal coordinates gives $2193$ further
+pivots. Write $D'=Q'/(z)$. The new list has $3643$ members, of which
+$3423$ come from $z$ times the preceding list, leaving $220$ for
+$D'_{6,\chi}$. In particular the affine image through degree five has
+dimension at most $3423$.
+
+\smallskip\noindent\emph{Termination.}
+Write $x=X_{11}$ and $y=X_{22}$. The two matrices $B_x,B_y$ of
+multiplication from the $4226$ degree-five representatives to the $220$
+degree-six slots modulo $z$ have rank $220$ apiece. It follows that
+$D'_{6,\chi}=xD'_{5,\chi}$. By generation, $D'_{d+1,\chi}$ is the sum
+of the products of $D'_{d,\chi}$ with the eleven invariants for $d\ge2$.
+Commuting $x$ past those invariants gives $D'_{d+1,\chi}=xD'_{d,\chi}$
+for every $d\ge5$.
+
+Thus in degree seven the $440$ products of the $220$ slots with $x,y$
+suffice. Commuting these two variables on the preceding representatives
+gives $431$ pivots, leaving nine slots. Applying the same rule in degree
+eight gives $18$ pivots on $18$ columns. Therefore $D'_{d,\chi}=0$ for
+$d\ge8$. Hence $Q'_{7,\chi}$ has dimension at most $3643+9=3652$ and
+$zQ'_{d,\chi}=Q'_{d+1,\chi}$ for $d\ge7$. Evaluation at $z=1$ proves
+the assertion.
+\end{proof}
+
+\subsection{An alternative check of the last two steps}
+Let $U$ be the filtered affine image in this character through degree
+five, and $V$ the image through degree six. Use row vectors for $B_x,B_y$.
+Choose $220$ rows $u$ on which $B_x$ is invertible, and put
+$L=B_x[u]^{-1}B_y[u]$. In $B_y-B_xL$ select $211$ independent rows,
+forming $N$. They represent products $yv$ with $v\in U$ and $xv\in U$.
+The first nine rows of $NL$ complete $N$ to an invertible matrix.
+These nine rows represent products $yt$ with $t\in U$ and
+$xt\in U+\operatorname{span}\{yv\}$.
+
+Indeed, subtracting the combinations with coefficients $B_xB_x[u]^{-1}$
+of the chosen representatives kills their products with $x$ modulo
+$U$. The rows of $NB_x[u]^{-1}$ give the second list of combinations.
+The first and completed square matrices have determinants $140$ and
+$347$ modulo $1009$, respectively. Lean verifies their nonvanishing by
+explicit right inverses.
+
+Now $V=U+xU$ and $x(yv)\in V$. Hence $xV\subseteq V+
+\operatorname{span}\{xyt\}=:V^+$. Also $yV\subseteq V^+$, by commuting
+$y$ with $x$, and $x^2t\in V$. Thus $xV^+\subseteq V^+$. Every
+invariant multiplier maps $U$ into $U+xU$, so commuting it with $x$
+shows that the $k[x]$-module generated by $U$ is stable under all eleven.
+This proves the same bound. The Lean theorem
+\code{SP03.SymRank.residue_bound} requires the dimension bound on $U$ and
+the identities \code{Inputs} for the spanning lists and these particular
+matrices. The module \code{SymAffineBorder} derives both from specified
+polynomial reductions. There is also a shorter check in the quotient
+itself, as follows.
+
+\subsection{The filtered proof in the affine quotient}\label{sym-filtered}
+We now prove Theorem~\ref{sym-residue} using identities in $A_k$.
+This proof also identifies where each new dimension enters the filtration.
+Write $U_d=P(F_d A_k)$, where $P=(1-\mu)(1-\tau)(1-\sigma)$,
+and write $g_0,\ldots,g_{10}$ for the invariant coordinates in the
+order of \cite{affine}. The generation argument, with the degrees
+recorded at each step, proves
+\[
+ U_{d+1}=U_d+\sum_{i=0}^{10}g_iU_d\qquad(d\ge2).
+\]
+The first two lists span $U_2$ and $U_3$ with $54$ and $433$
+elements. The latter uses two minors of orders $9$ and $342$.
+For $U_4$, take the $561$ monomials of degree at most two as
+columns, accounting for the affine tails of the original equations.
+The ordered products of two columns in the required character give
+$7224$ distinct words. Keep $1854$ of them. Simultaneous linear
+combinations of equation multiples reduce $524$ distinct target
+words modulo this list. With the retained products, lower degrees
+and commutation of the invariant factors, the checks cover all
+$11\cdot433$ products in the recurrence.
+
+\smallskip\noindent\emph{Quintics.}
+Set $x_0=1$ and $x_{i+1}=g_i$ for $0\le i<11$. We explain the
+smaller quotient calculation in \cite{affine}. When an input starts
+with $x_j$ and the outside index is $i>j$, commute $x_i$ past $x_j$
+and expand its product with the shorter word. This decreases the
+outside index. For the $1854$ inputs, keeping the lower degrees
+with $x_0$ gives the following numbers of ordered products.
+\[
+\begin{array}{c|rrrrrrr|r}
+ i&0&1&2&3&4&5&6&\text{total}\\\hline
+ \text{degree five}&1854&1421&1042&714&434&199&6&5670\\
+ \text{degree six}&4226&2372&951&54&0&0&0&7603
+\end{array}
+\]
+For higher outside indices the commutation always applies, apart
+from products already in the preceding degree. For degree five,
+apply this ordering to $1444$ commutations on the shorter words,
+giving a matrix $R$ of relations on the $5670$ products. For each
+of $1444$ eliminated positions $p$ we check a row identity
+\[
+             \lambda_p R+\operatorname{pad}(t_p)=e_p .
+\]
+Here padding inserts zeros at the eliminated positions. Hence the
+other $4226$ words, in order, give a spanning list $A_5$. The six
+tables for multiplication by $x_1,\ldots,x_6$ on the $1854$
+preceding words are checked using these rows and the ordering rule.
+
+In degree six use $1767$ commutations on the quartic list. Take
+$721$ linear combinations whose first $3377$ entries in the second
+line of the table vanish. What remains is a relation on $A_5$,
+because $x_0=1$. Multiply the resulting relations by $x_1,\ldots,x_6$
+and allow the resulting $4326$ products along with the original
+commutations in a second calculation. We obtain $82$ more relations
+on $A_5$ in the same way. This order of verification avoids using
+a quintic relation in its own derivation. Together the rows read
+\[
+ \begin{pmatrix}I_{721}&D&E&F\\0&I_{82}&G&H\end{pmatrix}A_5=0,
+\]
+where the last two column blocks have sizes $1569$ and $1854$.
+Solving from the bottom eliminates $803$ positions. The final
+$1854$ words already span $U_4$. The other $1569$ retained words
+$P_s$ therefore span $U_5$ modulo $U_4$. In the product test for
+this assertion, $2247$ ordered products need a reduction. The rest
+are retained, have lower degree or follow by the decrease of the
+outside index. This proves $\dim U_5\le3423$.
+
+\smallskip\noindent\emph{Sextics.}
+Let $w_j$ be the first $1421$ quartics. For $i=1,2,3$ let $\beta_i$
+denote the matrix representing $g_i w$ in $P$ modulo $U_4$.
+With $C=\binom{C_1}{C_2}$ defined by $C_2=-G$ and
+$C_1=-E-DC_2$, the action row $(b_1,b_2,b_3)$ in the blocks of
+sizes $803,1569,1854$ becomes $b_1 C+b_2$. This is the reduction
+checked for all three matrices. With $x=g_0$ and $y=g_1$,
+the word identities, indexed from zero, are
+\[
+ P_s=yw_{894+s}\quad(0\le s<148),\qquad
+ P_{148+j}=xw_j\quad(0\le j<1421).
+\]
+Use the list $L$ consisting of $yP_s$ for $s<148$, followed by all
+$xP_s$. Work modulo $U_5$. Multiplying the preceding identities,
+write $Y$ for the rows of $yP$ in $L$ and $Z_i$ for the rows of
+$g_iP$, $i=2,3$. The last $1421$ rows are $(0,\beta_1)$ and
+$(0,\beta_i)$ respectively. The first $148$ rows of $Y$ are unit
+rows. Those of $Z_i$ are rows $894$ through $1041$ of $\beta_iY$.
+These replacements are valid since $g_iU_4\subseteq U_5$.
+
+Commuting $y$ with $g_i$ on $w$ now gives the relations
+$\beta_iY-\beta_1Z_i$. Stack the first $894$ rows for $i=2$ and
+the first $603$ for $i=3$ in a matrix $R_6$. The certificate gives
+\[
+                   A R_6=(-I_{1497},T).
+\]
+Consequently the first $1497$ products in $L$ are combinations of
+its final $220$ products. The same ordering rule reduces all
+other products. Substitution into the two batches of $220$ and $211$
+quintics verifies the $862$ products by $x,y$ used for the two
+minors above. These identities give \code{Inputs} in the actual
+quotient. The row calculations use integer digits, for example
+$16000\cdot1023^2<2^{34}$ for the long products in
+\code{SymAffineHighDense}. Thus the reductions do not rely on the
+ranks reported by the external search.
+
+The first minor and the checked identities give
+$U_6=U_5+\operatorname{span}\{p_1,\ldots,p_{220}\}$. The argument above bounds the full image by $U_6$ plus the
+span of the nine products $xyt$, with $t\in U_5$. Since all of these
+products lie in $U_7$, we get
+\[
+ \operatorname{im}P=U_7,\quad
+ \dim U_7\le\dim U_6+9,\quad
+ \dim U_6\le\dim U_5+220.
+\]
+The two minors need only have nonzero determinant. No independence
+of the spanning lists is assumed. The Lean proof is
+\code{SymRankFiltration}. Once projective exclusion is available,
+the transfer argument below bounds the independent complex dimension
+by $\dim U_7$. It is at least $3652$ by Theorem~\ref{sym-main} and the
+diagonal lower bound. Hence each of the three upper bounds must be
+sharp. This last inference is formalized in \code{SymRankEquality}
+and \code{SymRankFiltration}. Sharpness also propagates backwards.
+The final $1854$ words of the degree-five list lie in $U_4$, the
+final $433$ words of the degree-four list lie in $U_3$, and the
+degree-three list ends in $54$ words of degree at most two, the
+last three linear. A smaller dimension at any earlier step would
+strictly improve the bound in degree five. Thus the filtered
+dimensions in degrees zero through seven are
+\[
+          0,\quad3,\quad54,\quad433,\quad1854,\quad3423,\quad3643,\quad3652.
+\]
+The image stabilizes at degree seven. See \code{SymRankProfile}
+for the earlier dimensions.
+
+\section{A trace criterion at the marked prime}\label{sym-trace}
+A bound on one affine fiber need not bound the generic length.
+A critical matrix could acquire a pole under specialization and
+disappear from that fiber. We use the valuation argument of
+\cite{place} to rule this out. It avoids lifting the cancellations
+among the sextic terms in Section~\ref{sym-marked}. Work in the valuation ring
+$\mathcal O$ of $\C_{1009}$ with maximal ideal $\mathfrak m$. A bar denotes
+reduction. Let $D$ denote the marked residue datum, and let $U$ be
+any integral lift. Our goal is to exclude a critical point $X$ of $U$
+with an entry outside $\mathcal O$. In particular this argument does not
+differentiate with respect to parameters at a fixed residue point.
+
+Suppose such a point exists. Take $t$ to be the inverse of an entry of
+largest norm and put $Z=tX$, $Y=\bar Z$. Then $t\in\mathfrak m$ is nonzero,
+$Z$ is integral, $Y\ne0$, and $Z^\mathsf T JZ=ZJZ^\mathsf T=t^2J$. Write
+\[
+ F=ZZ^\mathsf T,\quad G=Z^\mathsf T Z,\quad
+ N=UZ^\mathsf T+JZU^\mathsf T J,\quad M=U^\mathsf T Z+JZ^\mathsf T UJ.
+\]
+The critical equations in the two orientations give
+$F+JFJ=tN$ and $G+JGJ=tM$. Thus $N,M$ are symmetric and anticommute
+with $J$. Since $FJF=GJG=t^4J$, $N$ commutes with $F$ and $M$ with $G$.
+By symmetry we can equally use $N=ZU^\mathsf T+JUZ^\mathsf T J$ and
+$M=Z^\mathsf T U+JU^\mathsf T ZJ$, as in \code{SymTraceSpectral}.
+Using $FZ=ZG$ and the two symplectic identities gives $NZ=ZM$ and
+\begin{equation}\label{sym-cubic}
+ FZ/t=ZU^\mathsf T Z+t^2JUJ-tJZJ .
+\end{equation}
+In particular $YY^\mathsf T Y=0$. The matrix $Y$ satisfies the same $32$
+orbit equations as in Section~\ref{sym-marked}, since the norm is invariant
+under both orthogonal symplectic actions. Its two leading systems are
+\[
+ Y^\mathsf T JY=0,\qquad (Y^\mathsf T Y)J=J(Y^\mathsf T Y)
+\]
+and the corresponding equations for $Y^\mathsf T$.
+
+\begin{theorem}\label{sym-moment}
+For $B=YD^\mathsf T$, $C=JYJD^\mathsf T$ one has $\tr B=0$.
+The following alternatives cover every case.
+\begin{align}
+ \tr B^2=\tr B^4&=0,\label{sym-nil}\\
+ \tr (CB)=\tr (CB^3)&=0.\label{sym-polar}
+\end{align}
+\end{theorem}
+
+\noindent
+Lean proves Theorem~\ref{sym-moment} for every normalized pole, with no
+assumption on its spectral decomposition. We give the proof used in
+\code{SymAdaptResult} and \code{SymSpectrumResult} \cite{tracecheck},
+as well as a second proof of the half-rank step using three blocks.
+The argument works in any odd residue characteristic.
+
+\subsection{The half-rank case}
+We give the argument also for a pair of free modules of rank $2n$ with
+perfect symmetric pairings. Use $*$ for the adjoint and $J$ on either
+space for the skew-adjoint operator with $J^2=-I$. We use the
+two scaled symplectic identities, the commutator identities
+$[J,F]=tJN$, $[J,G]=tJM$, the integrality and reduction $YD^*Y$
+of~\eqref{sym-cubic}, and the formulas, self-adjointness and anticommutation
+for $\bar N,\bar M$.
+Assume $\rk Y=n$. We prove $\tr (YD^*)=0$ and
+\begin{equation}\label{sym-oddtrace}
+ \tr \big(JYJD^*(YD^*)^a\big)=0
+ \qquad(a\text{ positive and odd}).
+\end{equation}
+
+Throughout, $O(c)$ denotes entrywise divisibility by $c$ in $\mathcal O$.
+Take $n$ columns $L$ of $Z$ independent after reduction, and an integral
+left inverse $P_L$. The matrix with block rows $P_L$ and $L^*J$ is
+invertible. Indeed $\bar L$ spans a Lagrangian and the first block
+restricts to an isomorphism on it. Applying this matrix to $Z-LP_LZ$
+shows that $Z=LR^*+O(t^2)$ for $R^*=P_LZ$, since $L^*JZ=O(t^2)$.
+Both frames have full rank after reduction, $L^*JL,R^*JR=O(t^2)$.
+Use standard pairings on the coordinate spaces of the frames. Set
+\[
+ A=L^*L,\qquad K=R^*R,\qquad H=KA/t,\qquad T=\bar R^*D^*\bar L .
+\]
+Since $FZ=LKA R^*+O(t^2)$, multiplying by integral one-sided inverses
+shows that $H$ is integral with reduction $T$. Also $AK=tH^\mathsf T$.
+
+\subsection{Cancellation in a single frame}
+Let $P_R$ be an integral left inverse to $R$ and put
+$S=P_LJL$, $V=P_RJR$, $W=V^\mathsf T$. Compress the two commutators to obtain
+\[
+ SK+KS^\mathsf T=tE_L,\qquad AW+W^\mathsf T A=tE_R
+\]
+with integral $E_L,E_R$. For instance,
+$SK+KS^\mathsf T=tP_LJNP_L^*+O(t^2)$. Keeping the residues of both
+errors lets us work with singular $A$ and $K$ in the same frame.
+
+For the moment work over the residue field, suppressing bars. Write
+\[
+ X'=R^*D^*JL,\quad C'=R^*JD^*L,\quad
+ D_L=R^*D^*JP_L^*,\quad D_R=L^*DJP_R^* .
+\]
+The integral equations imply
+\[
+ AK=KA=0,\qquad AT=T^\mathsf T A,\qquad TK=KT^\mathsf T,\qquad
+ SK=-KS^\mathsf T,\qquad AW=-W^\mathsf T A .
+\]
+For example $AH=H^\mathsf T A$ follows by cancelling $t$ before reduction.
+By symmetry $N=YD^*+JDY^*J$. Isotropy gives $NL=LT$.
+Apply $P_L$ to $NJL=-JLT$ and expand $P_LJNP_L^*$. These
+calculations and their counterparts for $M$ give
+\begin{align*}
+ X'&=-ST-D_L^\mathsf T A, & E_L&=-(D_L+D_L^\mathsf T),\\
+ C'&=TW+KD_R,        & E_R&=-(D_R+D_R^\mathsf T).
+\end{align*}
+
+All of $T,S,W$ preserve $\ker A$. Indeed $JL=LS$ on $\ker A$,
+since $L^*JJL=-A$ and $\ker(L^*J)=\operatorname{im}L$.
+Thus $AS=0$ there by isotropy, and the other two assertions follow
+from the equations for $AT$ and $AW$. On this kernel $S^2=-I$ and
+$TS=-ST$ by $NL=LT$ and $NJ=-JN$. In the other orientation
+$V^2=-I$ and $T^\mathsf T V=-VT^\mathsf T$ on $\ker K$, hence on
+$\operatorname{im} A\subseteq\ker K$, which both operators preserve.
+Dualizing gives $W^2=-I$ and $TW=-WT$ on the quotient by $\ker A$.
+The trace of $T$ therefore vanishes on each piece, proving
+$\tr (YD^*)=\tr T=0$. Moreover,
+for $d,j\ge0$,
+\begin{equation}\label{sym-switchtrace}
+ \tr (WT^dST^j)=(-1)^d\tr (WST^{d+j}).
+\end{equation}
+On the kernel move $T^d$ through $S$. On the quotient move it
+through $W$ and cycle the trace.
+
+For odd $a>0$ put $P_a=T^aSK$, $Q_a=AWT^a$. These matrices are
+symmetric, since $TSK=-SKT^\mathsf T$ on using $\operatorname{im}K
+\subseteq\ker A$, and $T^\mathsf T AW=-AWT$ by the quotient identity.
+Now return to the integral matrices. In $\tr (AWH^aSK)$
+first cycle $K$ past $A$ to use $KA=tH$. Alternatively substitute
+$AW=tE_R-W^\mathsf T A$ and then $SK=tE_L-KS^\mathsf T$ in the second term.
+Since $AH^aK=t(H^\mathsf T)^{a+1}$, division by $t$ and reduction give
+\begin{align*}
+ &\tr (WT^aST)-\tr (WST^{a+1})\\
+ &\qquad =\tr (E_R P_a)
+          -\tr (W^\mathsf T A T^a E_L)\\
+ &\qquad =-2\tr (D_R P_a)-2\tr (D_L Q_a).
+\end{align*}
+The left side is $-2\tr (WST^{a+1})$ by~\eqref{sym-switchtrace}.
+On the other hand, substituting for $C',X'$ gives
+\[
+ \tr (C'T^{a-1}X')
+ =-\tr (WST^{a+1})+\tr (D_R P_a)
+   +\tr (D_L Q_a).
+\]
+Here the term with both $A$ and $K$ vanishes by $AK=0$ and cyclicity.
+The other three terms use~\eqref{sym-switchtrace} with $d=a-1$,
+$TSK=-SKT^\mathsf T$ and the symmetry of $Q_a$. Consequently this trace
+vanishes. By cyclic permutation it is the trace in~\eqref{sym-oddtrace}.
+
+\subsection{An alternative proof by splitting the Gram matrices}
+The following argument uses only divisibility by $t$ of the two
+commutators. It explains the role of the common degeneracy of the
+Gram matrices in the trace calculation.
+Change the frames dually by $L\mapsto LS$, $R\mapsto RS^{-\mathsf T}$.
+By congruence split $K$ into an invertible block and a block vanishing
+after reduction. To do so, lift a basis adapted to the radical over the
+residue field, then use the invertible block to make its complement
+orthogonal. The first block row and column of $A$ are now $O(t)$.
+Within the remaining coordinates split $A$ by the same construction,
+placing its invertible block last. In the order $1,0,2$ we have
+\[
+ A=\begin{pmatrix}O(t)&O(t)&O(t)\\ O(t)&A_0&0\\O(t)&0&A_2\end{pmatrix},
+ \quad
+ K=\begin{pmatrix}K_1&0&0\\0&K_0&O(t)\\0&O(t)&O(t)\end{pmatrix},
+ \quad \bar A_0=\bar K_0=0 .
+\]
+Here $K_1,A_2$ are invertible, and empty blocks are allowed. The estimates
+in the last column of $K$ follow from $KA=tH$. Multiplication shows
+$T$ is upper block triangular and $T_0=\overline{K_0A_0/t}$.
+
+Choose left inverses of the new frames and put $S=P_LJL$,
+$V=P_RJR$, $W=V^\mathsf T$. Compress the commutators with $F$ and $G$ to get
+\[
+ SK+KS^\mathsf T=O(t),\qquad VA+AV^\mathsf T=O(t).
+\]
+For example $P_L[J,F]P_L^*=SK+KS^\mathsf T+O(t^2)$.
+The same estimates hold on the middle diagonal blocks.
+
+For the next paragraph work after reduction and suppress bars.
+On $\ker A$ one has $JL=LS$, since $L^*JJL=-A$ and
+$\ker(L^*J)=\operatorname{im}L$. This kernel of $A$ is stable under
+$S$ by $L^*JL=0$, and $S^2=-I$ there. Also $S$ preserves
+$\operatorname{im}K$ by the commutator identity. Similarly $V$ preserves
+$\ker K$ and $\operatorname{im} A$. Hence $S,W$ are upper block triangular.
+Using self-adjointness and isotropy gives $NL=LT$ and $MR=RT^\mathsf T$.
+Anticommutation with $J$ now gives $TS=-ST$ on $\ker A$ and
+$T^\mathsf T V=-VT^\mathsf T$ on $\ker K$. Each of $T_1,T_0,T_2$ thus
+anticommutes with an invertible operator, respectively $S_1,S_0,W_2$.
+This proves $\tr (YD^*)=\tr T=0$.
+
+Write $X'=R^*D^*JL$ and $C'=R^*JD^*L$. On the first two block columns
+$X'=TS$, and on the last two block rows $C'=-WT$. Both matrices are
+upper block triangular. The equalities $R^*JMR=L^*JNL=0$ give
+$C'K+K(C')^\mathsf T=0$ and $AX'+(X')^\mathsf T A=0$.
+Also $TK=KT^\mathsf T$ and $AT=T^\mathsf T A$ since $H=KA/t$ before reduction.
+By cyclic permutation the trace in~\eqref{sym-oddtrace} is
+$\tr (C'T^{a-1}X')$. Its first block contributes
+$\tr (C'_1 T_1^a S_1)$. For the pairing $K_1^{-1}$ the
+factor $C'_1$ is skew-adjoint and $T_1^a S_1$ is self-adjoint by oddness
+and anticommutation. Thus the contribution is zero. In the last block the
+trace is $-\tr (W_2 T_2^a X'_2)$. Now $W_2 T_2^a$ is
+self-adjoint and $X'_2$ skew-adjoint for $A_2$, again giving zero.
+
+For the middle block return to integral matrices and omit subscripts.
+Put $H=KA/t$ on this block. Here $A,K$ both vanish after reduction.
+The trace of $AW H^a S K$ equals $t\tr (W H^a S H)$.
+Replace $AW$ by $-W^\mathsf T A$ and $SK$ by $-K S^\mathsf T$.
+Each error is $O(t)$ multiplied by a matrix vanishing after reduction,
+so the trace changes by an element of $t\mathfrak m$. Using $AH=H^\mathsf T A$
+and $AK=t H^\mathsf T$, the new trace is
+\[
+ \tr (W^\mathsf T A H^a K S^\mathsf T)
+   =t\tr (W^\mathsf T(H^\mathsf T)^{a+1}S^\mathsf T)
+   =t\tr (W S H^{a+1}).
+\]
+Divide by $t$ and reduce. Since $T$ anticommutes with $S$ and $a$ is odd,
+the traces are negatives of one another. The middle contribution
+$-\tr (W T^{a+1}S)$ is zero. This proves~\eqref{sym-oddtrace}.
+
+\subsection{Reduction to half rank}
+\begin{proof}[Completion of Theorem~\ref{sym-moment}]
+By isotropy $r=\rk Y\le4$, and rank four is settled. Assume $r\le3$.
+We first isolate the summands on which $\bar N,\bar M$ are invertible.
+Factor $g=\chi_{N^2}\chi_{M^2}=su$ into monic factors over $\mathcal O$,
+putting roots in $\mathfrak m$ into $s$ and unit roots into $u$,
+with multiplicities. Indeed the fraction field is algebraically closed,
+and every root is integral since $g$ is monic and $\mathcal O$ is
+integrally closed. Roots in different classes differ by a unit.
+Thus $s,u$ are coprime over $\mathcal O$, as are $x,u$. Choose $f$
+congruent to $0$ modulo $s$ and $1$ modulo $u$. By Cayley--Hamilton,
+\[
+ P=f(N^2),\qquad Q=f(M^2)
+\]
+are integral self-adjoint idempotents. They commute with $J$, the
+respective spectral operators and Gram matrices, and $PZ=ZQ$.
+Their images have perfect restricted pairings. On the image of $\bar P$,
+$\bar N$ is invertible since $u(N^2)P=0$ and $u(0)$ is a unit.
+On its complement $\bar N$ is nilpotent since $s(N^2)(I-P)=0$
+and $\bar s=x^{\deg s}$. The same holds for $\bar Q,\bar M$.
+
+Put $Y_*=\bar P Y=Y\bar Q$, $Y_0=Y-Y_*$, $D_*=\bar P D\bar Q$
+and $d=\rk Y_*$. By isotropy $2d\le\rk\bar P$. The opposite bound
+follows from invertibility on the selected summand and the identity
+\[
+ \bar P\bar N\bar P=Y_*D_*^\mathsf T+JD_*Y_*^\mathsf T J,
+\]
+whose two terms have rank at most $d$. The transposed problem gives
+$\rk\bar Q=2d$. We may therefore apply the half-rank result to $PZ$
+with datum $PUQ$ on the matching summands. Indeed the balance and
+scaled symplectic identities pass to the summands by compression.
+In particular $PFZ/t$ reduces to
+$\bar P\bar N Y=\bar P\bar N\bar P Y=Y_*D^\mathsf T Y_*$.
+Inside the traces for $Y_*$ one may replace $D_*$ by $D$, since
+$J$ commutes with the projections and each datum lies between projected
+factors under cyclic permutation.
+
+Write $B_i=Y_iD^\mathsf T$ for $i=*,0$. We now have
+$\tr B_*=0$. The identities
+$\bar N Y=YD^\mathsf T Y=Y\bar M$ and matching of the projectors give
+$\bar N Y_i=Y_iD^\mathsf T Y_i$ for both summands. Consequently
+$B_0^{j+1}=\bar N^j B_0$ is zero for large $j$, which proves
+$\tr B=0$. For any matrix $R$ of rank at most one
+we have $RD^\mathsf T R=\tr (RD^\mathsf T)R$ by writing it
+as an outer product. Thus if $d\le1$, $\bar N Y_*=0$, and
+invertibility gives $Y_*=0$. In this case $B=B_0$ is nilpotent
+and~\eqref{sym-nil} follows.
+
+Otherwise $d\ge2$. If $Y_0=0$, use~\eqref{sym-oddtrace} directly.
+If $Y_0\ne0$, the two-sided splitting gives
+$d+\rk Y_0=r\le3$. Thus $d=2$, $\rk Y_0=1$ and the same rank-one
+identity gives $\bar N Y_0=Y_0\bar M=0$.
+Both Gram matrices of $Y_0$ vanish. Indeed
+they commute with $J$ by orthogonal compression, and every symmetric
+matrix commuting with $J$ has even rank. The two $J$ eigenhalves pair
+perfectly over the algebraic closure and the restrictions are adjoints.
+The projected summands have mutually orthogonal images and row spaces.
+
+By isotropy
+$YD^\mathsf T Y_0=\bar N Y_0=0$ and $Y_0D^\mathsf T Y=Y_0\bar M=0$.
+Projection gives $B_0^2=B_* B_0=B_0 B_*=0$, hence $B^3=B_*^3$.
+Also $\bar N JY_0=\bar M JY_0^\mathsf T=0$, so
+$YD^\mathsf T JY_0=0$ and $Y_0JD^\mathsf T Y=0$. The terms with $JY_0J$ vanish
+in both traces. The only remaining cross term is
+$\tr (JY_*JD^\mathsf T Y_0D^\mathsf T)$.
+At least one Gram matrix of $Y_*$ vanishes. Their ranks are even and
+sum to at most two, since $Y_*Y_*^\mathsf T Y_*=0$ implies
+$\operatorname{im}(Y_*^\mathsf T Y_*)\subseteq\ker Y_*\cap\operatorname{im}Y_*^\mathsf T$.
+If $Y_*^\mathsf T Y_*=0$, project $\bar N JY_*=-J\bar N Y_*$ onto the
+complementary summand to get $Y_0D^\mathsf T JY_*=0$. If $Y_*Y_*^\mathsf T=0$,
+the transposed argument gives $Y_*JD^\mathsf T Y_0=0$. Either equality kills
+the cross term. Thus~\eqref{sym-polar} holds for $Y$.
+\end{proof}
+
+\section{The upper bound and the exact count}\label{sym-finish}
+
+\begin{theorem}[The symmetric upper bound]\label{sym-result}
+For the independent symmetric family of Section~\ref{sym-family},
+the joint eigenspace $W$ has dimension at most $3\,652$.
+Consequently
+\[
+ \dim_\C W=3\,652,\qquad D_4=31\,392,\qquad q_3=14\,608.
+\]
+\end{theorem}
+
+It remains to exclude the two alternatives of Theorem~\ref{sym-moment}
+for a nonzero leading matrix $Y$. We describe two certificates.
+The first computes homogeneous spanning lists to degree twelve.
+The second uses the cubic reductions and identities for powers of
+individual coordinates. The proof in Lean uses the second certificate.
+Either suffices for the transfer in Section~\ref{sym-lift}.
+
+\subsection{Exclusion by homogeneous elimination}
+We first work over $\FF_{1009}$. The calculation
+\cite{tracecheck} eliminates one trace pivot in the $32$-variable chart
+to impose $\tr B=0$. It then imposes the leading equations
+and either pair~\eqref{sym-nil} or~\eqref{sym-polar}. Both trace polynomials
+are invariant under the three signs, by cyclicity and transposition.
+The quadratic rows are prolonged by each variable. For the quartic row,
+expand $B^3$ by ordinary monomial coefficients, reduce each entry in the
+cubic spanning list, and contract with $B$ or $C$ in degree four.
+Use the multiplication and commutation procedure in Section~\ref{sym-marked}
+in all characters. The resulting upper bounds on the homogeneous
+dimensions are as follows.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{c@{\quad}rrrrrrrrrrr}
+\toprule
+Degree&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+\eqref{sym-nil}&400&2641&8097&8354&6825&4816&2301&509&38&1&0\\
+\eqref{sym-polar}&400&2641&8097&8415&6854&4844&2301&509&38&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The empty degree-twelve lists kill every twelfth power, also after
+extending the field. These relations lift to the original chart. Indeed,
+undoing the trace pivot changes a homogeneous polynomial of degree twelve
+by a multiple of the trace form with a degree-eleven multiplier.
+The alternate run of \cite{tracecheck} uses the same chart as Lean.
+Hence $Y=0$, contrary to normalization.
+
+\subsection{A shorter certificate for the last two degrees}
+In the marked chart, write $x=x_1$, $y=x_2$, numbering from zero
+with $x_0$ the trace pivot. Work modulo homogeneous relations whose
+products of complementary degree belong to the degree-twelve row span.
+Each such relation may be multiplied by a variable and used one degree
+higher. There are $509$ words in degree nine and $38$ in degree ten.
+Each begins with $x$. Let $v$ be the column of degree-ten words and
+$u$ a column of $75$ selected degree-nine words. For each test the
+calculation gives
+\[
+ xu=Av,\qquad yu=Bv,\qquad A,B\in\mathbb F_{1009}^{75\times38}.
+\]
+The $75$ rows of $[A\ B]$ span a hyperplane. To find a certificate,
+write a nonzero vector in its kernel as $(a,b)$ and choose a row $w$
+with $wa=1$, $wb=0$. For $N=-bw$, the rows of $[N\ I]$ annihilate
+$(a,b)$. Solve $M[A\ B]=[N\ I]$. The only numerical identities needed
+after the polynomial reductions are
+\[
+ MA=N,\qquad MB=I,\qquad N^2=0.
+\]
+These are checked in \code{SymBoundaryTailData} for both tests.
+Commuting $x$ and $y$ on $u$ gives $xBv=yAv$. Multiplication by $M$
+gives $xv=yNv$ and hence $x^2v=y^2N^2v=0$.
+
+Write $S_d$ for the span of the retained words modulo valid relations.
+For any variable $z$, one has $zS_9\subseteq xS_9$ by moving $z$ past
+the leading $x$ and using the degree-nine reductions. Thus
+$zS_9\subseteq S_{10}$ follows from $xS_9\subseteq S_{10}$. The
+same interchange gives $zS_{10}\subseteq xS_{10}$. Two further
+multiplications therefore give zero, proving the required twelfth-power
+relations. This argument is formalized in \code{SymBoundaryPencil}
+and \code{SymBoundaryShift}.
+
+\subsection{The cubic step in Lean}
+The criterion in \code{SymInputResult} uses the pole law of Section~\ref{sym-trace}.
+It takes two lists of projective reductions and an affine border.
+We give the common cubic step first. A second, shorter proof below
+eliminates the need for the two lists beyond degree three.
+The module \code{SymBoundaryStart} checks the two projective quadratic
+tables from the actual equations, including the linear trace multiples.
+In each later degree, commuting the outside variable past a smaller
+first letter reduces the number of products to check. Omitting the
+retained products leaves $24519$ polynomial checks per test in degrees
+three through ten, including the two prescribed slices above
+\cite{boundary}. The reduction to these checks is formalized in
+\code{SymBoundaryResult}.
+
+For the cubic step, work modulo the $2641$ retained words. The $643$
+remaining canonical products have one coordinate each. Express all
+other products by commuting variables and using the verified quadratic
+table. Each commutation difference gives a relation on the $643$
+coordinates. The module \code{SymBoundaryCubic} proves that a nonsingular
+matrix of these relations suffices. Choosing $643$ of $804$ rows gives
+determinants $228$ and $378$ modulo $1009$ for the ordinary and mixed
+tests respectively, computed externally.
+
+The proof in \code{SymBlockResult} uses a decomposition of each matrix
+into eight blocks of orders $81,91,69,91,62,91,67,91$. Lean checks
+all sixteen right inverses and the coverage of the omitted products.
+An independent calculation reads the stored arrays and recomputes both
+commutation matrices. All $826898$ entries agree, including off-block
+zeros. Lean checks that the quadratic table respects all three signs.
+Induction on the order of the outside letter shows that the cubic
+commutations do too. Hence \code{SymGradeResult} gives the $721340$
+off-block zeros directly. For each system, \code{SymCubicResult}
+verifies the $52779$ within-block coefficients as well, by induction
+on the same letter order and simultaneous reduction of the coordinates
+in each block. The resulting cubic step proves that every cubic is a
+linear combination of the $2641$ retained monomials modulo valid
+relations.
+
+\subsection{Direct projective exclusion}\label{sym-power}
+We use only vanishing at points in this step. Let $x_0,\ldots,x_{31}$
+be the chart coordinates, with $x_0$ the trace pivot. Write $V_d$ for
+the space of valid relations in degree $d$, so each monomial multiple
+of complementary degree belongs to the degree-twelve row span.
+A relation in $V_d$ vanishes at any nonzero common zero of the system.
+Indeed we can multiply by the $(12-d)$th power of a nonzero coordinate
+and cancel. We will force every coordinate of such a point to vanish.
+
+In each system let $P_1,\ldots,P_{128}$ be the checked quadratic
+pivots and let $T$ be the quartic trace row. We use
+$\tr (B^4)$ in the ordinary case and
+$2\tr (CB^3)$ in the mixed case. The latter can be
+expanded as $\tr ((CB+BC)B^2)$ by cyclicity. Write
+$m_i$ for the $528$ quadratic monomials and $z_k$ for the invariant
+part of the retained cubic list, ordered from $k=0$ to $429$.
+In particular $z_{429}=x_1^3$ and $z_{350}=x_2^3$. Put
+$A_0=\{1,2,3,4,5,6,7,8,16,24\}$.
+The certificate in \cite{power} gives $1192$ identities of the form
+\[
+ \sum_{i,r}c_{irw} m_i P_r + b_w T + H_w=0,\qquad
+ H_w=\sum_{a\in A_0}\sum_k h_{akw}x_a z_k .
+\]
+There are $9072$ pairs $(i,r)$ of equal character. No others occur.
+The coefficient check sorts $36864$ ordered quadratic products and
+$4300$ products $x_a z_k$ into $7280$ distinct monomials. Each address
+is in range, the lists per monomial are strictly increasing, the
+monomial signatures are strictly increasing, and both totals agree.
+Hence the check visits every address once. It verifies all $1192$
+columns simultaneously using digits of radix $2^{28}$. An ordered
+quadratic product contributes at most $30$ products of ten-bit
+integers, including the trace term. Each $x_a z_k$ contributes one
+coefficient. The sum of these costs is checked to be less than $256$
+at each monomial, so no carry is possible. Exact division by $1009$
+together with digit bounds on the quotient checks reduction to zero
+in every column. Since the $P_r$ and $T$ vanish, each $H_w$ vanishes.
+
+Introduce an auxiliary variable $s$ for the multipliers only.
+In the generated data $1146$ labels $M_w$ are monomials of degree
+nine, and $46$ are $s$ times a monomial of degree three. The proof
+uses the labels and their products directly.
+The second set of coefficient tests gives, for every $k$,
+\[
+ \sum_{a,w} h_{akw} M_w x_a
+ + \mathbf1_{k=429}x_1^{10} + \mathbf1_{k=350}s x_2^4
+ \equiv 0\pmod{(s x_1)}.
+\]
+Here the multiplier monomials use only the ten indices of $A_0$
+and the auxiliary letter. Sorting the $5058$ output labels lets the
+check move intervals of consecutive coefficients together. The
+verification includes the labels and checks that each omitted
+monomial contains both $s$ and $x_1$. Multiply by $z_k$ and sum.
+The terms $\sum_w M_w H_w$ vanish at our point, giving
+$x_1^{13}+s x_2^7=0$ whenever $s x_1=0$. Taking $s=0$ yields $x_1=0$.
+Taking $s=1$ now yields $x_2=0$.
+
+The other power certificates of \cite{power} give
+\[
+ x_i^5\in V_5+(x_1,x_2)\quad(3\le i\le4),\qquad
+ x_i^4\in V_4+(x_1,\ldots,x_4)\quad(5\le i\le11).
+\]
+These follow by multiplying the quadratic pivots after setting the
+indicated earlier coordinates to zero. Thus $x_1,\ldots,x_{11}$
+vanish in order. Each retained cubic begins with one of these
+eleven variables. Applying the cubic step to each $x_j^3$ now gives
+$x_j=0$ for all $j$, including zero. The orbit equations recover
+$Y=0$ from these coordinates. This argument proves the exclusion
+needed in Theorem~\ref{sym-result} without the $23876$ row inclusions
+per system in degrees four through ten of the longer criterion.
+
+\subsection{Transfer to characteristic zero}\label{sym-lift}
+\begin{proof}[Proof of Theorem~\ref{sym-result}]
+A pole would give a nonzero $Y$ satisfying the orbit and leading
+equations in Section~\ref{sym-trace} and one of the trace systems
+\eqref{sym-nil}, \eqref{sym-polar}. Section~\ref{sym-power} proves
+that every such $Y$ is zero.
+
+Choose an abstract isomorphism $\C_{1009}\simeq\C$ and lift the ten marked
+entries to algebraically independent elements of $\mathcal O$. Indeed,
+add to each integer entry a member of an independent tuple scaled by
+a sufficiently high power of $1009$. By Theorem~\ref{sym-main} the critical
+algebra over the fraction field is finite. All its geometric points are
+integral by the exclusion just proved. Each coordinate satisfies a
+monic polynomial over $\mathcal O$ obtained by taking the product of
+the linear factors for its values and raising to a sufficient power to
+annihilate nilpotents. Thus the $\mathcal O$-algebra $L$ generated by
+the coordinates is a finite module.
+
+The three involutions preserve $L$. Apply the projector
+$P=(1-\mu)(1-\tau)(1-\sigma)$. The quotient $L/\mathfrak m L$
+is a quotient of the marked critical algebra after extension of scalars,
+since the defining equations reduce to the marked equations.
+As $8$ is a unit, $P/8$ is idempotent, so reduction commutes with
+taking its image. Section~\ref{sym-marked} bounds the dimension of the
+reduced image by $3652$. Nakayama's lemma gives the same bound on the
+number of generators of $PL$, hence on its rank over the fraction field.
+Transport to $\C$ to get $\dim_\C W\le3\,652$. Combining
+Theorems~\ref{jetcount} and~\ref{sym-main} gives
+\[
+ 30\,976+416\ \le\ D_4=2\,176+8\dim_\C W
+       \ \le\ 2\,176+8(3\,423+220+9)=31\,392 .
+\]
+Hence both inequalities are equalities. Theorem~\ref{oddrec} gives
+$D_4=4D_3+2q_3$, and $D_3=544$ by Theorem~\ref{triangledegree}.
+Thus $q_3=(31\,392-2\,176)/2=14\,608$.
+\end{proof}
+
+\begin{proof}[Algebraic proof of Theorem~\ref{main}]
+The rank-one certificate of Section~\ref{algproof} and
+Theorems~\ref{ranktwo} and~\ref{triangledegree} give $4,24,544$.
+Theorem~\ref{sym-result} supplies the fourth count. Since
+$2^{16}+2^7=65\,664$, the conjectured formula fails in rank four.
+\end{proof}
+
+By the equivalences following Theorem~\ref{packedlimits}, this count
+also proves \eqref{singlelimit} for the independent data and adapted
+frames of Section~\ref{merge}. In particular,
+\[
+ 4I_{4,3}-I_{4,4}=8\,208,\qquad 2E_{4,3}+E_{4,4}=29\,232 .
+\]
+The signed identity follows here from the degree. The geometric
+calculation in Section~\ref{exact} also separates the two central
+counts $E_{4,3}$ and $E_{4,4}$.
+
+\subsection{An alternative rank criterion}\label{sym-transfer}
+One can also seek a direct transfer by leading rank. Let $T$ take a
+list of coefficients for the homogeneous degree-six multiples of the
+quadrics in the $\chi$ character to their terms free of $z$. The target
+is the degree-six monomial space in the $32$ chart variables with that
+character. Its dimension is
+\[
+ [s^6]\,\frac{(1-s)^{-32}-(1-s)^{-8}(1-s^2)^{-12}}8=289492 .
+\]
+Indeed every nonidentity sign element has $20$ positive and $12$
+negative coordinates. The $2331$ slots above give
+$\rk T_k\ge 287161$.
+
+\begin{theorem}[Conditional transfer]\label{sym-top}
+With the external computations of Section~\ref{sym-marked}, it suffices
+to prove at the independent symmetric datum that
+\[
+ \boxed{\dim_\C\operatorname{coker}T_\C\ge2331}
+ \qquad\text{or equivalently}\qquad
+ \rk T_\C\le287161.
+\]
+Under this hypothesis $D_4=31392$.
+\end{theorem}
+\begin{proof}
+Use the same chart over the integral parameter ring localized at its
+nonzero determinant. This ring maps to $k$ at the indicated sample and
+injects into $\C$ at independent parameters. The ordinary minor
+inequality gives $\rk T_k\le\rk T_\C$. The hypothesis forces equality.
+
+Here is the reason equality is enough. In degree nine allow ordinary
+equation multiples and at most $3652$ representatives from degree seven
+multiplied by $z^2$. For every invariant monomial $m$ of degree four in
+the chart variables and $z$, also allow one column combination $u_m$ of
+degree-six multiples subject to $T u_m=0$. If $F(u_m)$ is that combination,
+use $mF(u_m)/z$ in degree nine. This is linear on the constrained space.
+It extends linearly to arbitrary coefficients by deleting the terms
+free of $z$ before division. All these columns together give a matrix
+$C$. The free inputs have zero constraint and the others carry one copy
+of $T$ per monomial. Write $B$ for this combined constraint matrix.
+
+Over $k$ the image $C(\ker B)$ is the entire degree-nine word space
+of character $\chi$. Indeed the $721$ cancellations used above belong
+to the allowed kernel, and Section~\ref{sym-marked} spans the enlarged
+quotient by the indicated representatives. The rank identity
+\[
+ \dim C(\ker B)=\rk\binom{B}{C}-\rk B
+\]
+transfers this surjectivity. The stacked rank can only increase, and
+$\rk B$ stays fixed by the equality for $T$. In the complex critical
+algebra, setting $z=1$ kills all admissible equation combinations.
+Thus degree nine reduces to at most $3652$ words through degree seven.
+The two-degree argument gives the claim.
+\end{proof}
+
+Lean proves the abstract implication in \code{SP03.SymRank.exact_of_top}.
+The concrete matrix construction and special ranks in this argument
+are external. The boxed lower bound on the complex cokernel is open.
+Specializing the matrix alone gives an upper bound on that cokernel.
+
+\subsection{What equality forces on the diagonal}\label{sym-diag}
+Return to the independent diagonal of Theorem~\ref{jetcount}. Write $U,V,W_0,Z$ for its regular orbit counts, $L$ for the
+number of poles on one of the eight equivalent conics, and $O$ for the
+number off them on a free ray. Put
+\[
+ E=16(U-8)+8(V-27)+4(W_0-20)+(Z-314).
+\]
+Lean proves all four summands nonnegative. If the diagonal fiber is
+finite, write $32\delta$ for the sum of local lengths at singular
+points. Then $8\mid O$ and
+\[
+ \dim W-3652=4(E+\delta)+(L-52)+O/8.
+\]
+Without diagonal finiteness, $4E+(L-52)+\lceil O/8\rceil$ is still a
+lower bound for the left side. These comparisons are proved in
+\code{SymmetricCutComparison}. Theorem~\ref{sym-result} sets the left
+side to zero, and $L\ge52$. In particular
+\[
+ (U,V,W_0,Z)=(8,27,20,314),\qquad L=52,\qquad O=0.
+\]
+Thus the regular points number $30976$, and a free ray has
+$8\cdot52=416$ poles. If the diagonal fiber is finite, $\delta=0$
+as well. The proof of the generic count makes no finiteness
+assumption on this diagonal fiber. The distinct diagonal projective test of \cite{notes}
+is outside this verification.
+
+\contentsgroup{Verification and references}
+\section{Verification and scope}\label{verification}
+
+The formal proof of Theorem~\ref{main} concludes in
+\code{lean/SP03/SymExact.lean}. The statement
+\code{SP03.generic_count_four} has no premises.
+Its expanded form \code{SP03.critical_count_four} asserts the existence
+of a polynomial that is nonzero at some complex datum. At every datum where this
+polynomial is nonzero, the matrices satisfying the symplectic and
+tangent equations are in bijection with a set of size $31\,392$.
+The theorem \code{SP03.sp03_counterexample} uses rank four to disprove
+the conjecture that the formula holds in every positive rank.
+
+For the upper bound the verified proof uses the filtered identities
+of Section~\ref{sym-filtered} and the direct power argument of
+Section~\ref{sym-power}. It requires neither the intermediate
+homogeneous dimensions in Sections~\ref{sym-marked}
+and~\ref{sym-finish} nor the conditional rank assumption of
+Section~\ref{sym-transfer}. The comparison in Section~\ref{sym-diag}
+distinguishes regular points on the diagonal from the full
+scheme-theoretic length.
+
+\subsection{Equations and degeneration}
+The Lean modules below are in \code{lean/SP03}. The file
+\code{Equations.lean} treats characteristic-zero fields, defines the
+real and complex spaces, and encodes the generic count by a nonempty
+principal open and a finite bijection.
+The localized quartic and the identities for linear reconstruction
+are proved in \code{Reduction.lean}.
+
+For a linear form, the count $2^a$ is proved in \code{Planes.lean}
+and \code{LinearCount.lean}. These files assume an invertible datum in
+a supplied symplectic basis with distinct nonzero squared parameters. The modules
 \code{Pencil.lean} through \code{LinearIntegral.lean} remove this
 basis hypothesis over $\C$. In particular \code{transverse_specialization}
 proves the count and Jacobian regularity on one nonempty principal
@@ -14287,8 +15444,9 @@ the two numerical claims to
  63\,504 &\text{for }D_4=65\,664.
  \end{cases}
 \]
-The two central counts on the left have not been evaluated
-unconditionally in Lean. In Section~\ref{twoall},
+Lean verifies the first weighted sum in
+\code{SP03.rank_four_centres_sum}. The separate values of the two
+central counts on the left come from the geometric calculation. In Section~\ref{twoall},
 \code{TwoPivot.lean} proves the rational pivot elimination.
 \code{TwoWeights.lean} verifies the tensor entries, and
 \code{TwoGrid.lean} proves the cancellation for polynomial jets
@@ -14431,6 +15589,7 @@ derivatives of the map $(U,X)\mapsto (U,F_U(X))$ at those roots.
 The proof uses local openness and polynomial extensionality on
 products of infinite sets.
 
+\subsection{Algebraic counts and specializations}
 The formal results in Section~\ref{algproof} are collected in
 \code{Main.lean}. In particular \code{degree_spec} proves the
 generic count for the number defined by \code{edDegree}.
@@ -14494,7 +15653,7 @@ fiber and the strict gap above the regular count without that
 finiteness hypothesis. The four numerical packet bounds used in
 Corollary~\ref{jointbudget} follow from Theorem~\ref{provenpackets}.
 Theorem~\ref{main} is verified in \code{SP03.first_four}.
-For the upper bound \cite{symcut} uses a symmetric family
+For the upper bound, Section~\ref{sym-family} uses a symmetric family
 whose critical algebra has length $2176+8j$. Two projective
 tests transfer a bound on $j$ from characteristic $1009$.
 The joint negative image at the marked sample has dimension
@@ -14515,13 +15674,35 @@ review of the graph calculation in Lemma~\ref{graphlemma} and of
 the joint recursion in Proposition~\ref{jointprop} would be
 especially useful.
 
-\paragraph{Reproduction.}
-The repository pins Lean 4.37.0-rc1 and the Mathlib commit in the
-Lake manifest. From the workspace root run
+\subsection{Reproducing the formal proof}
+The repository pins Lean 4.37.0-rc1 and the Mathlib revision in
+the Lake manifest. From the workspace root run
 \begin{verbatim}
-lake build SP03
+LEAN_NUM_THREADS=1 lake build SP03
 lake env lean symplectic-ed/lean/Dependencies.lean
+lake env lean symplectic-ed/lean/Statements.lean
+lake env lean symplectic-ed/code/CheckPacked.lean
+lake env lean symplectic-ed/code/CheckSymPower.lean
+lake env lean symplectic-ed/code/CheckSymAffine.lean
+lake env lean symplectic-ed/code/Equation14.lean
 \end{verbatim}
+The large certificates are part of the Lean source. The table
+readers expand the encoded rows into natural numbers. The command
+\code{check_between} splits an interval into shorter checks by
+\code{decide +kernel} and joins their proofs. The kernel checks
+the resulting identities. Reproducing the searches is optional.
+The last four commands test the notation, the response to corrupted
+coefficients and the signed comparison. In particular the last check
+rejects the changed leading coefficients $1057$ in the first row
+and $+3984$ in the second.
+
+See \code{logs/axioms.txt} for the dependency audit. It allows only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The full statements appear in \code{logs/statements.txt}.
+For a separate kernel replay of selected certificates and the
+final assembly, see \code{logs/compact-replay.txt}.
+
+\subsection{Reproducing the geometric and numerical calculations}
 From the project directory run \code{python3 code/degree.py}
 and \code{sh code/recheck.sh}. The first run took about 48 seconds
 including compilation and the second about 31 seconds on the recorded
@@ -14533,61 +15714,49 @@ The exact degree calculation requires no numerical path tracking.
 Run \code{python3 code/two.py} and \code{python3 code/check_two.py}
 for the new calculations of Section~\ref{twoall}. The additional
 check \code{python3 code/packed_limits.py} reproduces the grid
-inputs for Theorem~\ref{packedlimits}. To inspect the statements
-around \eqref{singlelimit} from the workspace root run
+inputs for Theorem~\ref{packedlimits}.
+
+\subsection{Reproducing the symmetric specialization}
+The following commands reproduce the separate homogeneous elimination
+and the affine tables from the project directory.
 \begin{verbatim}
-lake env lean symplectic-ed/code/Equation14.lean
+python3 code/sym_trace.py
+python3 code/sym_boundary.py
+python3 code/sym_trace.py --alternate --save-tail build/sym-trace
+python3 code/sym_boundary_tail.py build/sym-trace
+python3 code/sym_boundary_words.py build/sym-trace
+python3 code/sym_boundary_cubic.py build/sym-trace
+python3 code/sym_block_cover.py
+python3 code/sym_grade_table.py
+python3 code/sym_block_match.py
+python3 code/sym_affine_rows.py
+python3 code/sym_affine_three.py
 \end{verbatim}
-This also verifies rejection of the changed leading coefficients
-$1057$ in the first row and $+3984$ in the second.
+The alternate command changes chart and trace pivot and saves the
+retained lists and the degree-ten maps. The last two commands regenerate
+the affine tables and compare rows and matrices with the stored data. We used
+Python 3.15.2, NumPy 2.5.5, python-flint 0.9.0, Apple clang
+21.0.0 and Accelerate.
+The additional coefficient generators and comparison commands
+are listed in \cite{affine,power} and in \code{check.sh} under
+\code{SP03_SYMMETRIC_RANK}. The Lean determinant checks use
+packed natural numbers.
+The external elimination uses binary64 matrix products on integers.
+Every scalar product has at most $200000$ summands with factors of
+absolute value at most $1008$, so its intermediate sums have absolute
+value below $2^{53}$. Reduction modulo $1009$ follows each matrix product.
 
 \section*{Declaration of AI assistance}
 
 GPT 6.3 Astra, used through OpenAI Codex, generated the manuscript, the Lean
-formalization, and the computational experiments. GPT-6 through
-Codex contributed the matching and three-coordinate arguments,
-the prime-field transfer and completeness criterion,
-the corresponding Lean proofs, and the modular examples.
-GPT-6 also developed the normalized frame argument, the four-pair
-count, the diagonal specialization and finiteness arguments,
-the three-pair classification, the sparse specialization, the quotient tests,
-the Lean proofs, the modular plane certificates, the filtered rank
-calculations and the rational tables. GPT-6 also contributed the
-asymmetric seeds, the recurrence using rational lines, the orbit
-criterion, the fourteen- and ten-parameter reductions, the
-prime-field quartic certificates, the triangle support classification,
-the exact rank-three argument, the fixed-locus and odd rank tests,
-the all-rank correction formula, the second-cutoff rank check,
-the logarithmic critical-fiber argument, the merged path formula,
-the coefficient bounds and exact decoding, the infinitesimal
-diagonal action, the right inverse for the mixed derivative, the
-local determinant calculation, the scalar line and level arguments,
-the proof for all bounded branches, the rank-one exclusion,
-the parity and projective pole tests and the local ramification
-argument of Section~\ref{raysec}, the pole exclusion of Section~\ref{polarsec},
-the extended search, inward and outward continuation and
-certificate tests of Section~\ref{certsec}, the local Hessian,
-conic, diagonal sector and orbit arguments of Section~\ref{bridges},
-the signed-transpose experiments, the independent diagonal certificates,
-the mirror, graded dimension, branch and differential arguments
-of Section~\ref{newroutes}, the pole, loss and multiplicity arguments
-of Section~\ref{diagonalpole}, the additional orbit search, stationary
-phase, trace and branch calculations of Section~\ref{phasecount},
-the direct quadric localization, capacity calculation and deformation
-through a prescribed point in Section~\ref{caseflow},
-the orbit proofs, interpolation, residual tests, affine
-arrangement calculations, transport between free rays and
-commutator obstruction in Section~\ref{orbitproof},
-the Hahn automorphisms, normal pairs, angle certificates and
-escape counts in Section~\ref{jetsec}, the comparison of negative
-orders and the projective tests in Sections~\ref{conethrough}
-and~\ref{conecheck},
-the corresponding verification code
-and the Lean proofs. GPT-6 also developed the symmetric specialization,
-its Lean proof of the upper bound and the accompanying supplement.
+formalization, and the computational experiments. GPT-6, also used through
+OpenAI Codex, contributed to the geometric and algebraic arguments,
+the low-rank counts, the diagonal lower bound, the symmetric upper bound,
+the computational certificates and their Lean verification. It combined
+the two manuscripts and revised the exposition.
 
-The archived input matrices and initial centers are due to
-Sidney Holden. This draft has not undergone independent human review.
+The archived input matrices and initial centers are due to Sidney Holden.
+This draft has not undergone independent human review.
 
 \begin{thebibliography}{99}
 \bibitem{aroca} F. Aroca, M. G\'omez-Morales and K. Shabbir,
@@ -14661,11 +15830,45 @@ September 14, 2026.
 \bibitem{sch}
 J. Sch\"urmann, \href{https://arxiv.org/abs/1510.01986}{Chern classes and transversality for singular spaces},
 arXiv:1510.01986.
-\bibitem{symcut}
-SP-03 project, \emph{A symmetric specialization and a computer-assisted
-upper bound for SP-03}, accompanying supplement, \code{symmetric-cut.tex}.
 \bibitem{weber}
 A. Weber, \href{https://arxiv.org/abs/1110.5515}{Equivariant Chern classes and localization theorem},
 arXiv:1110.5515.
+\raggedright
+\bibitem{check} SP-03 project, \code{code/mark_lean.py} with
+\code{--symmetric} for the kernel certificate, and \code{code/symmetric_cut.py}
+for the filtered experiment. The latter uses \code{code/filtered.py} and
+\code{code/joint_affine.cpp}.
+\bibitem{rank} SP-03 project, \code{code/sym_certificate.py},
+\code{code/sym_rank.cpp}, \code{code/sym_affine.cpp} and
+\code{code/sym_pencil.cpp}, with \code{certificates/sym-rank.json}
+and run record \code{logs/sym-rank.txt}.
+\bibitem{affine} SP-03 project, \code{SYM_AFFINE.md},
+\code{SYM_AFFINE_HIGH.md}, \code{SYM_AFFINE_NEXT.md},
+\code{lean/SP03/SymAffineHighComputed.lean}, \code{lean/SP03/SymAffineNextResult.lean}
+and \code{lean/SP03/SymAffineNextPencilRank.lean}.
+\bibitem{hidden} SP-03 project, \code{code/sym_hidden.py},
+\code{lean/SP03/SymHiddenComplete.lean}, and the closing argument in
+\code{lean/SP03/SymRankResult.lean}.
+\bibitem{tracecheck} SP-03 project, \emph{The trace test for SP-03},
+\code{SYM_TRACE.md}, \code{SYM_ADAPT.md}, \code{SYM_SPECTRUM.md},
+\code{SYM_FOUR.md}, \code{code/sym_trace.py},
+\code{code/sym_trace.cpp}, \code{code/sym_rank.cpp} and
+\code{logs/sym-trace.txt}.
+\bibitem{boundary} SP-03 project, \code{SYM_BOUNDARY.md},
+\code{code/sym_boundary.py}, \code{code/sym_boundary_tail.py},
+\code{code/sym_boundary_words.py}, \code{code/sym_boundary_cubic.py},
+\code{code/sym_block_cover.py}, \code{code/sym_grade_table.py},
+\code{code/sym_block_match.py}
+and \code{logs/sym-boundary.txt}.
+\bibitem{power} SP-03 project, \code{SYM_POWER.md} and
+\code{SYM_FOURTH.md}, with \code{code/sym_flag_power.py},
+\code{code/sym_flag_rows.py}, \code{code/sym_power.py},
+\code{SymPowerProjective}, \code{SymFlagResult}, \code{SymPowerTrace},
+\code{SymFourthResult} and \code{SymPowerResult} in \code{lean/SP03}.
+\bibitem{place} SP-03 project, \emph{A one-prime transfer for the symmetric
+SP-03 family}, \code{SYM_PLACE.md}, \code{code/sym_place_rank.py}
+and \code{code/sym_place_three.py}.
+\bibitem{notes} SP-03 project, \code{AFFINE_CEIL.md},
+\code{PROJECTIVE_CEIL.md} and \code{ESCAPE_CEIL.md}.
 \end{thebibliography}
 \end{document}

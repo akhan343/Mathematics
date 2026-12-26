@@ -1,4 +1,19 @@
 module
+public import SP03.SymAffineHighFiveRows
+public import SP03.SymAffineHighFourData
+public import SP03.SymAffineHighFiveBlock0
+public import SP03.SymAffineHighFiveBlock1
+public import SP03.SymAffineHighFiveBlock2
+public import SP03.SymAffineHighFiveBlock3
+public import SP03.SymAffineHighFiveBlock4
+public import SP03.SymAffineHighFiveBlock5
+public import SP03.SymAffineHighFiveBlock6
+public import SP03.SymAffineHighFiveBlock7
+public import SP03.SymAffineHighFiveBlock8
+public import SP03.SymAffineHighFiveBlock9
+public import SP03.SymAffineHighFiveBlock10
+public import SP03.SymAffineHighFiveBlock11
+public import SP03.SymAffineHighFiveBlock12
 public import SP03.SymAffineHighFiveBlock13
 public meta import SP03.SymAffineHighLoad
 
@@ -12,143 +27,23 @@ set_option maxRecDepth 50000
 set_option maxHeartbeats 60000000
 set_option Elab.async false
 
-private theorem block1400_1400 : between 1400 1401 (test Quartic.B) :=
-  segment (by decide +kernel)
+check_between block1400 [1400:1444:1] (test Quartic.B)
 
-private theorem block1400_1401 : between 1401 1402 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1402 : between 1402 1403 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1403 : between 1403 1404 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1404 : between 1404 1405 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1405 : between 1405 1406 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1406 : between 1406 1407 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1407 : between 1407 1408 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1408 : between 1408 1409 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1409 : between 1409 1410 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1410 : between 1410 1411 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1411 : between 1411 1412 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1412 : between 1412 1413 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1413 : between 1413 1414 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1414 : between 1414 1415 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1415 : between 1415 1416 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1416 : between 1416 1417 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1417 : between 1417 1418 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1418 : between 1418 1419 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1419 : between 1419 1420 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1420 : between 1420 1421 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1421 : between 1421 1422 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1422 : between 1422 1423 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1423 : between 1423 1424 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1424 : between 1424 1425 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1425 : between 1425 1426 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1426 : between 1426 1427 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1427 : between 1427 1428 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1428 : between 1428 1429 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1429 : between 1429 1430 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1430 : between 1430 1431 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1431 : between 1431 1432 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1432 : between 1432 1433 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1433 : between 1433 1434 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1434 : between 1434 1435 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1435 : between 1435 1436 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1436 : between 1436 1437 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1437 : between 1437 1438 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1438 : between 1438 1439 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1439 : between 1439 1440 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1440 : between 1440 1441 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1441 : between 1441 1442 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1442 : between 1442 1443 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-private theorem block1400_1443 : between 1443 1444 (test Quartic.B) :=
-  segment (by decide +kernel)
-
-theorem block1400 : between 1400 1444 (test Quartic.B) :=
-  (join (join (join (join (join block1400_1400 block1400_1401) (join block1400_1402 (join block1400_1403 block1400_1404))) (join (join block1400_1405 (join block1400_1406 block1400_1407)) (join block1400_1408 (join block1400_1409 block1400_1410)))) (join (join (join block1400_1411 block1400_1412) (join block1400_1413 (join block1400_1414 block1400_1415))) (join (join block1400_1416 (join block1400_1417 block1400_1418)) (join block1400_1419 (join block1400_1420 block1400_1421))))) (join (join (join (join block1400_1422 block1400_1423) (join block1400_1424 (join block1400_1425 block1400_1426))) (join (join block1400_1427 (join block1400_1428 block1400_1429)) (join block1400_1430 (join block1400_1431 block1400_1432)))) (join (join (join block1400_1433 block1400_1434) (join block1400_1435 (join block1400_1436 block1400_1437))) (join (join block1400_1438 (join block1400_1439 block1400_1440)) (join block1400_1441 (join block1400_1442 block1400_1443))))))
-
-theorem upto1444 : between 0 1444 (test Quartic.B) :=
-  join upto1400 block1400
+theorem upto100 : between 0 100 (test Quartic.B) := block0
+theorem upto200 : between 0 200 (test Quartic.B) := join upto100 block100
+theorem upto300 : between 0 300 (test Quartic.B) := join upto200 block200
+theorem upto400 : between 0 400 (test Quartic.B) := join upto300 block300
+theorem upto500 : between 0 500 (test Quartic.B) := join upto400 block400
+theorem upto600 : between 0 600 (test Quartic.B) := join upto500 block500
+theorem upto700 : between 0 700 (test Quartic.B) := join upto600 block600
+theorem upto800 : between 0 800 (test Quartic.B) := join upto700 block700
+theorem upto900 : between 0 900 (test Quartic.B) := join upto800 block800
+theorem upto1000 : between 0 1000 (test Quartic.B) := join upto900 block900
+theorem upto1100 : between 0 1100 (test Quartic.B) := join upto1000 block1000
+theorem upto1200 : between 0 1200 (test Quartic.B) := join upto1100 block1100
+theorem upto1300 : between 0 1300 (test Quartic.B) := join upto1200 block1200
+theorem upto1400 : between 0 1400 (test Quartic.B) := join upto1300 block1300
+theorem upto1444 : between 0 1444 (test Quartic.B) := join upto1400 block1400
 
 end SP03.SymAffine.High.Quintic.Data
 end

@@ -79,7 +79,6 @@ theorem tables (i : ℕ) (hi : 0 < i) (ui : i < 7) : Dense.Table 1854 4226 (D i)
                        8 if i <= 5 else 2)
         name = f'SymAffineHighAction{i}'
         yield name, source(modules, f'All products by variable {i-1}.', body)
-        modules = [name]
 
 
 if __name__ == '__main__':

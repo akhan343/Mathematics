@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
+from sym_hidden import batches
 from sym_fourth import (ROOT, GRADES, COLS, table, coeff, grade, groups, pivots,
                         pad, pack, literal, multi)
 
@@ -139,19 +140,8 @@ class Data:
 
 
 def check(one, pred, count, batch=256):
-    text = []
-    def subtree(lo, hi):
-        name = f'{one}_{lo}_{hi}'
-        if hi-lo <= batch:
-            proof = 'segment (by decide +kernel)'
-        else:
-            mid = (lo + hi)//2
-            proof = f'join {subtree(lo,mid)} {subtree(mid,hi)}'
-        pub = '' if lo == 0 and hi == count else 'private '
-        text.append(f'{pub}theorem {name} : between {lo} {hi} ({pred}) :=\n  {proof}\n')
-        return name
-    root = subtree(0, count)
-    return '\n'.join(text), root
+    root = f'{one}_0_{count}'
+    return batches(root, pred, count, batch), root
 
 
 def run(cache, d, write):

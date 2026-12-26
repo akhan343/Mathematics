@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from sym_affine_high_dense import dense
-from sym_affine_high_five import segment
+from sym_affine_high_five import blocks
 from sym_affine_high_recycle import audit
 from sym_affine_high_tables import matrix
 from sym_affine_three import ROOT
@@ -37,21 +37,6 @@ end
 """
 
 
-def pair_segment(label, pred, lo, hi):
-    out, terms = [], []
-    for a in range(lo, hi, 2):
-        b = min(a+2, hi)
-        name = f'{label}_{a}'
-        out.append(f'private theorem {name} : between {a} {b} ({pred}) :=\n'
-                   '  segment (by decide +kernel)\n')
-        terms.append(name)
-    expr = terms.pop()
-    for term in terms[::-1]:
-        expr = f'(join {term} {expr})'
-    out.append(f'theorem {label} : between {lo} {hi} ({pred}) :=\n  {expr}\n')
-    return '\n'.join(out)
-
-
 def files(work):
     audit(work)
     jobs = [(a, b, l) for a, b, rows in [
@@ -67,15 +52,10 @@ theorem extra : Dense.rightOK 82 4326 Q = true := by decide +kernel"""
     name = 'SymAffineHighWeights'
     modules = ['SymAffineHighCancellation', 'SymAffineHighActionData', 'SymAffineNextBetaJ']
     yield name, source(modules, 'The two sets of row multipliers for sextic cancellation.', body)
-    chunk = 25
-    for lo in range(0, 803, chunk):
-        hi = min(803, lo+chunk)
-        checker = segment if lo < 50 else pair_segment
-        body = checker(f'proof{lo}', 'test D J W Q', lo, hi)
-        body += f'\ntheorem done{hi} : between 0 {hi} (test D J W Q) := '
-        body += f'join done{lo} proof{lo}' if lo else 'proof0'
-        prev, name = name, f'SymAffineHighCancelBlock{lo//chunk}'
-        yield name, source([prev], f'Quintic relations {lo} through {hi-1}.', body)
+    for mod, deps, lo, hi, body in blocks(
+            'SymAffineHighCancelBlock', [name], 'proof', 'done', 'test D J W Q', 803, 25,
+            step=lambda lo: 1 if lo < 50 else 2):
+        yield mod, source(deps, f'Quintic relations {lo} through {hi-1}.', body.rstrip())
 
 
 if __name__ == '__main__':

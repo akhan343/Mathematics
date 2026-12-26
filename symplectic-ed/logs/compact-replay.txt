@@ -1,0 +1,18 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.PackedNats SP03.SymAffineHighLoad SP03.SymHiddenMinors SP03.BallData0 SP03.FlowFreeData22 SP03.SymHiddenQuadratic SP03.SymAffineNextFullBlock0 SP03.SymPowerResult
+replaying SP03.SymPowerResult
+replaying SP03.SymAffineNextFullBlock0
+replaying SP03.SymHiddenQuadratic
+replaying SP03.FlowFreeData22
+replaying SP03.BallData0
+replaying SP03.SymHiddenMinors
+replaying SP03.SymAffineHighLoad
+replaying SP03.PackedNats
+exit 0
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineHighCancelBlock32 SP03.SymAffineHighComputed SP03.SymAffineNextFinal SP03.SymExact SP03.Main
+replaying SP03.Main
+replaying SP03.SymExact
+replaying SP03.SymAffineNextFinal
+replaying SP03.SymAffineHighComputed
+replaying SP03.SymAffineHighCancelBlock32
+exit 0

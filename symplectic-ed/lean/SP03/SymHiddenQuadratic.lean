@@ -33,17 +33,9 @@ def b : Array ℕ := #[
   0x1b90000182000015100000ea00001ae00002b500000fd0000122000030f,
   0x2c9000007700000e70000222000026f000012d000030a00002c0000023a]
 
-private theorem products0 : between 0 9 (right 9 a b) :=
-  segment (by decide +kernel)
+check_between products [0:9:12] (right 9 a b)
 
-theorem products : between 0 9 (right 9 a b) :=
-  products0
-
-private theorem selection0 : between 0 9 (compare 9 (twice Data.quadrics) rows columns a) :=
-  segment (by decide +kernel)
-
-theorem selection : between 0 9 (compare 9 (twice Data.quadrics) rows columns a) :=
-  selection0
+check_between selection [0:9:24] (compare 9 (twice Data.quadrics) rows columns a)
 
 theorem nonzero : (minor 9 (twice Data.quadrics) rows columns).det ≠ 0 :=
   minor_det (by decide) products selection

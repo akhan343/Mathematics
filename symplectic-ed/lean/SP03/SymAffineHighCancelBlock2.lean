@@ -1,5 +1,5 @@
 module
-public import SP03.SymAffineHighCancelBlock1
+public import SP03.SymAffineHighWeights
 public meta import SP03.SymAffineHighLoad
 
 /-! Quintic relations 50 through 74.
@@ -14,49 +14,7 @@ set_option maxRecDepth 70000
 set_option maxHeartbeats 90000000
 set_option Elab.async false
 
-private theorem proof50_50 : between 50 52 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_52 : between 52 54 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_54 : between 54 56 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_56 : between 56 58 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_58 : between 58 60 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_60 : between 60 62 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_62 : between 62 64 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_64 : between 64 66 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_66 : between 66 68 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_68 : between 68 70 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_70 : between 70 72 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_72 : between 72 74 (test D J W Q) :=
-  segment (by decide +kernel)
-
-private theorem proof50_74 : between 74 75 (test D J W Q) :=
-  segment (by decide +kernel)
-
-theorem proof50 : between 50 75 (test D J W Q) :=
-  (join proof50_50 (join proof50_52 (join proof50_54 (join proof50_56 (join proof50_58 (join proof50_60 (join proof50_62 (join proof50_64 (join proof50_66 (join proof50_68 (join proof50_70 (join proof50_72 proof50_74))))))))))))
-
-theorem done75 : between 0 75 (test D J W Q) := join done50 proof50
+check_between proof50 [50:75:2] (test D J W Q)
 
 end SP03.SymAffine.High.Sextic.Data
 end

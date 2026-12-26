@@ -1,4 +1,18 @@
 module
+public import SP03.SymAffineHighFactors
+public import SP03.SymAffineHighSolveBlock0
+public import SP03.SymAffineHighSolveBlock1
+public import SP03.SymAffineHighSolveBlock2
+public import SP03.SymAffineHighSolveBlock3
+public import SP03.SymAffineHighSolveBlock4
+public import SP03.SymAffineHighSolveBlock5
+public import SP03.SymAffineHighSolveBlock6
+public import SP03.SymAffineHighSolveBlock7
+public import SP03.SymAffineHighSolveBlock8
+public import SP03.SymAffineHighSolveBlock9
+public import SP03.SymAffineHighSolveBlock10
+public import SP03.SymAffineHighSolveBlock11
+public import SP03.SymAffineHighSolveBlock12
 public import SP03.SymAffineHighSolveBlock13
 public meta import SP03.SymAffineHighLoad
 
@@ -12,143 +26,23 @@ set_option maxRecDepth 50000
 set_option maxHeartbeats 60000000
 set_option Elab.async false
 
-private theorem solve1400_1400 : between 1400 1401 (testSolve R L T) :=
-  segment (by decide +kernel)
+check_between solve1400 [1400:1444:1] (testSolve R L T)
 
-private theorem solve1400_1401 : between 1401 1402 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1402 : between 1402 1403 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1403 : between 1403 1404 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1404 : between 1404 1405 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1405 : between 1405 1406 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1406 : between 1406 1407 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1407 : between 1407 1408 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1408 : between 1408 1409 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1409 : between 1409 1410 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1410 : between 1410 1411 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1411 : between 1411 1412 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1412 : between 1412 1413 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1413 : between 1413 1414 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1414 : between 1414 1415 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1415 : between 1415 1416 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1416 : between 1416 1417 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1417 : between 1417 1418 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1418 : between 1418 1419 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1419 : between 1419 1420 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1420 : between 1420 1421 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1421 : between 1421 1422 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1422 : between 1422 1423 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1423 : between 1423 1424 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1424 : between 1424 1425 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1425 : between 1425 1426 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1426 : between 1426 1427 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1427 : between 1427 1428 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1428 : between 1428 1429 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1429 : between 1429 1430 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1430 : between 1430 1431 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1431 : between 1431 1432 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1432 : between 1432 1433 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1433 : between 1433 1434 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1434 : between 1434 1435 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1435 : between 1435 1436 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1436 : between 1436 1437 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1437 : between 1437 1438 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1438 : between 1438 1439 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1439 : between 1439 1440 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1440 : between 1440 1441 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1441 : between 1441 1442 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1442 : between 1442 1443 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-private theorem solve1400_1443 : between 1443 1444 (testSolve R L T) :=
-  segment (by decide +kernel)
-
-theorem solve1400 : between 1400 1444 (testSolve R L T) :=
-  (join (join (join (join (join solve1400_1400 solve1400_1401) (join solve1400_1402 (join solve1400_1403 solve1400_1404))) (join (join solve1400_1405 (join solve1400_1406 solve1400_1407)) (join solve1400_1408 (join solve1400_1409 solve1400_1410)))) (join (join (join solve1400_1411 solve1400_1412) (join solve1400_1413 (join solve1400_1414 solve1400_1415))) (join (join solve1400_1416 (join solve1400_1417 solve1400_1418)) (join solve1400_1419 (join solve1400_1420 solve1400_1421))))) (join (join (join (join solve1400_1422 solve1400_1423) (join solve1400_1424 (join solve1400_1425 solve1400_1426))) (join (join solve1400_1427 (join solve1400_1428 solve1400_1429)) (join solve1400_1430 (join solve1400_1431 solve1400_1432)))) (join (join (join solve1400_1433 solve1400_1434) (join solve1400_1435 (join solve1400_1436 solve1400_1437))) (join (join solve1400_1438 (join solve1400_1439 solve1400_1440)) (join solve1400_1441 (join solve1400_1442 solve1400_1443))))))
-
-theorem solved1444 : between 0 1444 (testSolve R L T) :=
-  join solved1400 solve1400
+theorem solved100 : between 0 100 (testSolve R L T) := solve0
+theorem solved200 : between 0 200 (testSolve R L T) := join solved100 solve100
+theorem solved300 : between 0 300 (testSolve R L T) := join solved200 solve200
+theorem solved400 : between 0 400 (testSolve R L T) := join solved300 solve300
+theorem solved500 : between 0 500 (testSolve R L T) := join solved400 solve400
+theorem solved600 : between 0 600 (testSolve R L T) := join solved500 solve500
+theorem solved700 : between 0 700 (testSolve R L T) := join solved600 solve600
+theorem solved800 : between 0 800 (testSolve R L T) := join solved700 solve700
+theorem solved900 : between 0 900 (testSolve R L T) := join solved800 solve800
+theorem solved1000 : between 0 1000 (testSolve R L T) := join solved900 solve900
+theorem solved1100 : between 0 1100 (testSolve R L T) := join solved1000 solve1000
+theorem solved1200 : between 0 1200 (testSolve R L T) := join solved1100 solve1100
+theorem solved1300 : between 0 1300 (testSolve R L T) := join solved1200 solve1200
+theorem solved1400 : between 0 1400 (testSolve R L T) := join solved1300 solve1300
+theorem solved1444 : between 0 1444 (testSolve R L T) := join solved1400 solve1400
 
 end SP03.SymAffine.High.Quintic.Data
 end

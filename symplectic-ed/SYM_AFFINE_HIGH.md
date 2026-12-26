@@ -166,8 +166,17 @@ in the inner products. For normalization, replacing a factor of 1024 by
 [normalization proof](lean/SP03/SymAffineHighNormalize.lean) bounds
 the number of replacements and verifies the final subtraction.
 [The literal reader](lean/SP03/SymAffineHighLoad.lean) produces ordinary
-natural number literals. All table bounds, commutations and coefficient
-identities are checked separately in Lean.
+natural number literals. The [generator](code/sym_affine_high_dense.py)
+writes each coefficient as two base-32 digits, low digit first, starting
+at ASCII 48. A high character from `P` through `Z` marks a run of zeros.
+For a low digit $x$ and high character $y$ positions after `P`, the run
+has length $1+x+32y$. Longer runs use multiple pairs. All table bounds,
+commutations and coefficient identities are checked separately in Lean.
+
+The ordinary commutations, row combinations and sextic cancellations
+each split into independent files. The final file of each group imports
+its predecessors and joins their proofs. This lets Lake check disjoint
+intervals concurrently when memory permits.
 
 From the project directory containing [requirements.txt](requirements.txt),
 the following commands reproduce the numerical inputs and compare the
