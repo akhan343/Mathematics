@@ -1,0 +1,98 @@
+From symplectic-ed, using Python 3.15.2 with NumPy and python-flint
+cache=$(mktemp -d)
+python3 -B code/sym_sparse.py
+python3 -B code/sym_position.py
+python3 -B code/sym_cubic.py
+python3 -B code/sym_power_trace.py
+python3 -B code/sym_trace.py --alternate --save-four "$cache"
+python3 -B code/sym_flag_power.py "$cache"
+python3 -B code/sym_flag_rows.py "$cache"
+python3 -B code/sym_power.py "$cache"
+
+sym_sparse
+rem0 has 5890 nonzero terms and maximum support 79
+rem1 has 5890 nonzero terms and maximum support 79
+sym_position
+Matched all 643 columns of each cubic block family.
+sym_cubic
+test 0, 3206 nonzero vectors, 945 dictionary entries
+test 1, 3206 nonzero vectors, 945 dictionary entries
+sym_power_trace
+SymPowerTraceData.lean 1235124
+SymPowerTraceFactors.lean 451877
+SymPowerTraceMasks.lean 8044
+SymPowerTraceChecks.lean 24471
+alternate chart True
+3.15.2 Darwin arm64 NumPy 2.5.5 python-flint 0.9.0
+prime 1009 marked datum 1 5 12 70 23 68 83 37 7 11
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+polar invariant quartics $cache/polar.4
+nil invariant quartics $cache/nil.4
+elapsed seconds 13.627 maxrss children 237322240
+sym_flag_power
+projected 5 rows 1782 rank 1525 left 1309
+projected 6 rows 2372 rank 472 left 1115
+projected 7 rows 1204 rank 177 left 1004
+projected 8 rows 465 rank 79 left 925
+projected 9 rows 237 rank 111 left 814
+projected 10 rows 333 rank 154 left 660
+projected 11 rows 462 rank 204 left 456
+projected 12 rows 612 rank 261 left 195
+projected 13 rows 783 rank 195 left 0
+nil pure power 7 46 quartics
+nil pure power 13 1146 quartics
+projected 5 rows 1782 rank 1521 left 1313
+projected 6 rows 2360 rank 475 left 1116
+projected 7 rows 1213 rank 178 left 1004
+projected 8 rows 468 rank 79 left 925
+projected 9 rows 237 rank 111 left 814
+projected 10 rows 333 rank 154 left 660
+projected 11 rows 462 rank 204 left 456
+projected 12 rows 612 rank 261 left 195
+projected 13 rows 783 rank 195 left 0
+polar pure power 7 46 quartics
+polar pure power 13 1146 quartics
+sym_flag_rows
+nil system (7280, 10265)
+quartic rank 6003 time 15.7066
+$cache/nilmatrix.npz (9073, 1192) nonzero rows 6002
+polar system (7280, 10265)
+quartic rank 6003 time 19.1058
+$cache/polarmatrix.npz (9073, 1192) nonzero rows 6003
+sym_power
+Quartic groups 7280 final groups 5058
+SymPowerChart.lean 979882
+SymPowerMoves.lean 40309
+SymPowerIndex.lean 12121
+SymPowerNilEdge0.lean 2386301
+SymPowerNilEdge1.lean 2391570
+SymPowerNilEdge2.lean 2391821
+SymPowerNilEdge3.lean 2391821
+SymPowerNilEdge4.lean 1146316
+SymPowerNilWeight0.lean 2087355
+SymPowerNilWeight1.lean 2225317
+SymPowerNilWeight2.lean 2121948
+SymPowerNilWeight3.lean 2080009
+SymPowerNilWeight4.lean 1961593
+SymPowerNilWeight5.lean 1882649
+SymPowerNilWeight6.lean 1643350
+SymPowerNilWeight7.lean 786096
+SymPowerNilWeight8.lean 217481
+SymPowerNilWeight9.lean 29958
+SymPowerNilData.lean 706904
+SymPowerPolarEdge0.lean 2390263
+SymPowerPolarEdge1.lean 2395534
+SymPowerPolarEdge2.lean 2395785
+SymPowerPolarEdge3.lean 2395785
+SymPowerPolarEdge4.lean 1148220
+SymPowerPolarWeight0.lean 2093288
+SymPowerPolarWeight1.lean 2229005
+SymPowerPolarWeight2.lean 2125468
+SymPowerPolarWeight3.lean 2083461
+SymPowerPolarWeight4.lean 1964853
+SymPowerPolarWeight5.lean 1885781
+SymPowerPolarWeight6.lean 1646094
+SymPowerPolarWeight7.lean 792374
+SymPowerPolarWeight8.lean 212935
+SymPowerPolarWeight9.lean 30030
+SymPowerPolarData.lean 712289

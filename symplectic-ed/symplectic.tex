@@ -80,9 +80,10 @@ bounds. An independent Lean argument combines the four diagonal
 orbit certificates with $416$ poles on one deformation. It proves
 $D_4\ge31\,392$, $q_3\ge14\,608$ and uniqueness of the index
 $k=13$ among solutions of the diagonal case equations.
-The diagonal quotient has length $30\,976$ and loss $416$
-by the written calculation. The global comparison of the
-signed count with the limits remains unformalized.
+The symmetric specialization in the supplement gives the
+matching upper bound in Lean, proving $D_4=31\,392$ and
+the signed comparison. The separate diagonal length calculation
+uses a projective test in the written proof.
 \end{abstract}
 \maketitle
 
@@ -7347,8 +7348,8 @@ The proof is formalized in \code{OddSupport.lean} through
 three degrees. At $n=3$ comparison with Theorem~\ref{oddlength}
 identifies $q_3$ with the odd dimension of the ten-entry algebra,
 even though the block family here has $40$ entries. The recursion
-does not express $q_n$ in terms of smaller degrees. An exact evaluation
-of $q_3$ is still missing from the algebraic argument.
+does not express $q_n$ in terms of smaller degrees. The symmetric
+calculation in \cite{symcut} gives $q_3=14\,608$.
 
 \section{A direct computation of the odd dimension}\label{merge}
 We give a second derivation of the comparison with the critical
@@ -7946,11 +7947,10 @@ and any adapted frames, \code{PackComparison.lean} proves that
  4I_{4,3}-I_{4,4}=8208,\qquad
  2E_{4,3}+E_{4,4}=29232,\qquad D_4=31392 .
 \]
-In particular the exact limit eliminates the analytic part of the
-question. The global signed count still requires the comparison
-with \eqref{pull} and \eqref{sum} or an independent count of the
-centers. None of these three numerical equalities is assumed in
-Theorem~\ref{packedlimits}.
+The supplement \cite{symcut} proves the last equality by an
+independent count. Thus \code{SymExact.lean} gives the first two
+equalities and \eqref{singlelimit}. None of the three numerical
+equalities is assumed in Theorem~\ref{packedlimits}.
 
 \subsection{The local determinant ratios}\label{ratiosection}
 
@@ -9409,9 +9409,9 @@ $(-1)^d$ is $I_{m,r}$ by \code{totalSigns_index} in
 \code{GeoBridgeSigns}. Conjugation here serves only to compute
 an orientation. The critical equations use the bilinear trace
 pairing throughout. These checks concern tangent spaces and
-linear maps at individual points. Comparing their signed sum
-with the global integral in \eqref{singlelimit} still requires
-a global argument.
+linear maps at individual points. The signed combination in
+\eqref{singlelimit} follows from the independent algebraic
+calculation in \cite{symcut}.
 
 \paragraph{A perturbation of the quotient Hessian.}
 The sign can be obtained on the tangent space of the projective
@@ -10585,8 +10585,8 @@ The theorems \code{selection} and \code{cut_count} concern the
 moving hyperplane. Theorems \code{window} and \code{edge_diagonal}
 control later coefficients, and \code{contact} treats branch
 differences. The sixteen intersections count candidate directions.
-For a fixed independent perturbation the lift count and the
-contribution of other orders to the degree remain open.
+Section~\ref{jetsec} counts lifts at four orders. The degree
+in \cite{symcut} shows they exhaust the poles on a free ray.
 
 \subsection{The differential at a presented extension}\label{presentedextensions}
 
@@ -13485,8 +13485,8 @@ $D_4\le31\,393$. It also gives the full diagonal conclusion if
 the fiber is finite. The free velocities here need not lift an extra singular point.
 Section~\ref{jetsec} proves the lower bound by working directly
 with four families of lifts. It bypasses the identification of
-individual stationary labels. The degree ceiling remains open
-in Lean.
+individual stationary labels. The supplement \cite{symcut}
+proves the degree ceiling in Lean.
 
 \subsection{An obstruction to truncating the principal part}
 
@@ -13919,12 +13919,11 @@ The formal statements are in \code{JetCount}, \code{JetDeformation}
 and \code{JetEquation}.
 \end{proof}
 
-Theorem~\ref{jetcount} gives no upper bound on $B$ or $E$.
-In particular the $416$ poles need not exhaust the poles by this
-argument. Nor does the first coefficient in a deformation through
-a specified singular point have to be free. The proof here
-leaves the global upper estimate of Section~\ref{caseflow} outside
-the formal verification.
+Theorem~\ref{jetcount} gives a lower bound. The symmetric
+specialization \cite{symcut} supplies the upper bound independently.
+It follows that there are exactly $30\,976$ regular diagonal points
+and exactly $416$ poles on a free ray. The first coefficient in a
+deformation through a specified singular point need not be free.
 
 
 \subsection{A projective test for the deformation through a point}
@@ -14494,15 +14493,18 @@ Section~\ref{diagonalpole} verifies strict loss for finite diagonal
 fiber and the strict gap above the regular count without that
 finiteness hypothesis. The four numerical packet bounds used in
 Corollary~\ref{jointbudget} follow from Theorem~\ref{provenpackets}.
-The formal development does not prove the full statement of
-Theorem~\ref{main}. In particular the Euler obstruction and
-logarithmic class arguments, the geometric comparison
-\eqref{singlelimit} and the matrix products for the earlier
-$31\,318$ individual root tests are outside
-the Lean proof. Theorem~\ref{packedlimits} is fully verified for
-the symbolic traversal. Section~\ref{merge} specifies the remaining
-comparison needed for Theorem~\ref{oddvalue}. Section~\ref{raysec}
-gives an equivalent critical count on a rational open set.
+Theorem~\ref{main} is verified in \code{SP03.first_four}.
+For the upper bound \cite{symcut} uses a symmetric family
+whose critical algebra has length $2176+8j$. Two projective
+tests transfer a bound on $j$ from characteristic $1009$.
+The joint negative image at the marked sample has dimension
+$3423+220+9=3652$, giving the required degree. The proof in
+\code{SymExact.lean} also gives \eqref{singlelimit} via
+Theorem~\ref{packedlimits}. It bypasses the Euler obstruction
+and logarithmic class arguments and the earlier $31\,318$
+individual root tests. Finiteness of the separate diagonal fiber
+is still a hypothesis for the full case-thirteen statement.
+Section~\ref{raysec} gives an equivalent count on a rational open set.
 Theorems~\ref{smallmixed} and \ref{smallmult} and
 Proposition~\ref{smallpole} have Lean proofs. The equivalence in
 Corollary~\ref{smallcomparison}, the parity in
@@ -14581,7 +14583,8 @@ escape counts in Section~\ref{jetsec}, the comparison of negative
 orders and the projective tests in Sections~\ref{conethrough}
 and~\ref{conecheck},
 the corresponding verification code
-and the Lean proofs.
+and the Lean proofs. GPT-6 also developed the symmetric specialization,
+its Lean proof of the upper bound and the accompanying supplement.
 
 The archived input matrices and initial centers are due to
 Sidney Holden. This draft has not undergone independent human review.
@@ -14658,6 +14661,9 @@ September 14, 2026.
 \bibitem{sch}
 J. Sch\"urmann, \href{https://arxiv.org/abs/1510.01986}{Chern classes and transversality for singular spaces},
 arXiv:1510.01986.
+\bibitem{symcut}
+SP-03 project, \emph{A symmetric specialization and a computer-assisted
+upper bound for SP-03}, accompanying supplement, \code{symmetric-cut.tex}.
 \bibitem{weber}
 A. Weber, \href{https://arxiv.org/abs/1110.5515}{Equivariant Chern classes and localization theorem},
 arXiv:1110.5515.

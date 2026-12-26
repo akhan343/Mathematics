@@ -1,0 +1,104 @@
+SP-03 finite inputs, 77 new modules plus Main. Later batches repeat updated dependencies and entry points.
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymBoundaryCheck SP03.SymBoundaryCoeffs SP03.SymBoundaryColumns SP03.SymBoundaryData SP03.SymBoundaryFrame SP03.SymBoundaryNil SP03.SymBoundaryPolar SP03.SymBoundaryProduct SP03.SymBoundaryRows SP03.SymBoundaryStart SP03.SymBoundaryTable
+replaying SP03.SymBoundaryTable
+replaying SP03.SymBoundaryStart
+replaying SP03.SymBoundaryRows
+replaying SP03.SymBoundaryProduct
+replaying SP03.SymBoundaryPolar
+replaying SP03.SymBoundaryNil
+replaying SP03.SymBoundaryFrame
+replaying SP03.SymBoundaryData
+replaying SP03.SymBoundaryColumns
+replaying SP03.SymBoundaryCoeffs
+replaying SP03.SymBoundaryCheck
+exit 0
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAdaptBlock SP03.SymAdaptCyclic SP03.SymAdaptFrame SP03.SymAdaptGram SP03.SymAdaptJoin SP03.SymAdaptOdd SP03.SymAdaptPole SP03.SymAdaptRank SP03.SymAdaptReduced SP03.SymAdaptResult SP03.SymAdaptSide SP03.SymBoundaryEdge SP03.SymBoundaryMiddle SP03.SymBoundaryPencil SP03.SymBoundaryResult SP03.SymBoundaryShift SP03.SymBoundaryTailCheck SP03.SymBoundaryTailData SP03.SymBoundaryWords SP03.SymCanonical SP03.SymCanonicalEdge SP03.SymCanonicalProfile SP03.SymCanonicalRows SP03.SymCanonicalStart SP03.SymSpectrumDivide SP03.SymSpectrumFactor SP03.SymSpectrumJoint SP03.SymSpectrumLaw SP03.SymSpectrumLinear SP03.SymSpectrumPole SP03.SymSpectrumProject SP03.SymSpectrumRank SP03.SymSpectrumResidual SP03.SymSpectrumResult SP03.SymSpectrumUnproject
+replaying SP03.SymSpectrumUnproject
+replaying SP03.SymSpectrumResult
+replaying SP03.SymSpectrumResidual
+replaying SP03.SymSpectrumRank
+replaying SP03.SymSpectrumProject
+replaying SP03.SymSpectrumPole
+replaying SP03.SymSpectrumLinear
+replaying SP03.SymSpectrumLaw
+replaying SP03.SymSpectrumJoint
+replaying SP03.SymSpectrumFactor
+replaying SP03.SymSpectrumDivide
+replaying SP03.SymCanonicalStart
+replaying SP03.SymCanonicalRows
+replaying SP03.SymCanonicalProfile
+replaying SP03.SymCanonicalEdge
+replaying SP03.SymCanonical
+replaying SP03.SymBoundaryWords
+replaying SP03.SymBoundaryTailData
+replaying SP03.SymBoundaryTailCheck
+replaying SP03.SymBoundaryShift
+replaying SP03.SymBoundaryResult
+replaying SP03.SymBoundaryPencil
+replaying SP03.SymBoundaryMiddle
+replaying SP03.SymBoundaryEdge
+replaying SP03.SymAdaptSide
+replaying SP03.SymAdaptResult
+replaying SP03.SymAdaptReduced
+replaying SP03.SymAdaptRank
+replaying SP03.SymAdaptPole
+replaying SP03.SymAdaptOdd
+replaying SP03.SymAdaptJoin
+replaying SP03.SymAdaptGram
+replaying SP03.SymAdaptFrame
+replaying SP03.SymAdaptCyclic
+replaying SP03.SymAdaptBlock
+exit 0
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineBorder SP03.SymAffineBound SP03.SymAffineClosure SP03.SymAffineData SP03.SymAffineKept SP03.SymAffineLeading SP03.SymAffinePairs SP03.SymAffineProduct SP03.SymAffineRows SP03.SymAffineSeed SP03.SymAffineSign SP03.SymAffineStage SP03.SymAffineStep SP03.SymAffineThird SP03.SymAffineThreeTest SP03.SymAffineTransfer SP03.SymAffineTriples SP03.SymAffineWords SP03.SymBoundaryJobs
+replaying SP03.SymBoundaryJobs
+replaying SP03.SymAffineWords
+replaying SP03.SymAffineTriples
+replaying SP03.SymAffineTransfer
+replaying SP03.SymAffineThreeTest
+replaying SP03.SymAffineThird
+replaying SP03.SymAffineStep
+replaying SP03.SymAffineStage
+replaying SP03.SymAffineSign
+replaying SP03.SymAffineSeed
+replaying SP03.SymAffineRows
+replaying SP03.SymAffineProduct
+replaying SP03.SymAffinePairs
+replaying SP03.SymAffineLeading
+replaying SP03.SymAffineKept
+replaying SP03.SymAffineData
+replaying SP03.SymAffineClosure
+replaying SP03.SymAffineBound
+replaying SP03.SymAffineBorder
+exit 0
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.Main SP03.SymBoundaryCubic SP03.SymBoundaryJobs SP03.SymBoundaryMiddle SP03.SymBoundaryResult SP03.SymInputResult
+replaying SP03.SymInputResult
+replaying SP03.SymBoundaryResult
+replaying SP03.SymBoundaryMiddle
+replaying SP03.SymBoundaryJobs
+replaying SP03.SymBoundaryCubic
+replaying SP03.Main
+exit 0
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.Main SP03.SymBlockCheck SP03.SymBlockCover SP03.SymBlockData SP03.SymBlockResult SP03.SymBlockTransfer SP03.SymInputResult
+replaying SP03.SymInputResult
+replaying SP03.SymBlockTransfer
+replaying SP03.SymBlockResult
+replaying SP03.SymBlockData
+replaying SP03.SymBlockCover
+replaying SP03.SymBlockCheck
+replaying SP03.Main
+exit 0
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.Main SP03.SymGrade SP03.SymGradeBlock SP03.SymGradeCoords SP03.SymGradeResult SP03.SymGradeTable SP03.SymInputResult
+replaying SP03.SymInputResult
+replaying SP03.SymGradeTable
+replaying SP03.SymGradeResult
+replaying SP03.SymGradeCoords
+replaying SP03.SymGradeBlock
+replaying SP03.SymGrade
+replaying SP03.Main
+exit 0

@@ -1,0 +1,9 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymInputResult SP03.SymRankProfile
+replaying SP03.SymRankProfile
+replaying SP03.SymInputResult
+exit 0
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.Main SP03.SymExact
+replaying SP03.SymExact
+replaying SP03.Main
+exit 0

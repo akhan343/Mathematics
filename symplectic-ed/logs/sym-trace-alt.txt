@@ -1,0 +1,7 @@
+alternate chart True
+3.15.2 Darwin arm64 NumPy 2.5.5 python-flint 0.9.0
+prime 1009 marked datum 1 5 12 70 23 68 83 37 7 11
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+polar degree 2 through 12 400 2641 8097 8415 6854 4844 2301 509 38 1 0
+nil degree 2 through 12 400 2641 8097 8354 6825 4816 2301 509 38 1 0
+elapsed seconds 324.403 maxrss children 2124136448

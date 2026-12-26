@@ -61,7 +61,7 @@ theorem Jleft (A : Mat 4 K) (i j : I) :
     (J₀ 4 K * A) i j = sgn i * A i.swap j := by
   cases i <;> simp [J₀,J,sgn,Matrix.mul_apply,Matrix.one_apply]
 
-theorem equations [CharP K p] {Y : Mat 4 K} (h : Cone support (liftZ witness K) Y)
+theorem equations [CharP K p] {Y : Mat 4 K} {S : Set (Entry 4)} (h : Cone S (liftZ witness K) Y)
     (B : ℕ → Row) (b : ∀ k, k<64 → val v (B k)=read Y k) (id : ℕ) :
     value v (qgen B id)=0 := by
   have e (t : Bool) (i j : I) : val v (B (pos t i j))=flipM Y t i j :=

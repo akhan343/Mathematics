@@ -1,0 +1,86 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextDecode SP03.SymAffineNextFullBasis SP03.SymAffineNextFullBlock0 SP03.SymAffineNextFullBlock1 SP03.SymAffineNextFullBlock2 SP03.SymAffineNextFullBlock3 SP03.SymAffineNextFullCollect SP03.SymAffineNextFullCore SP03.SymAffineNextFullEdges SP03.SymAffineNextFullLinear SP03.SymAffineNextFullLink SP03.SymAffineNextFullLists SP03.SymAffineNextFullMath SP03.SymAffineNextFullNames SP03.SymAffineNextFullResult SP03.SymAffineNextFullRoutes SP03.SymAffineNextFullSmall SP03.SymAffineNextFullTables SP03.SymAffineNextFullTail SP03.SymAffineNextFullWitness SP03.SymAffineNextPacked SP03.SymAffineNextResult
+replaying SP03.SymAffineNextResult
+replaying SP03.SymAffineNextPacked
+replaying SP03.SymAffineNextFullWitness
+replaying SP03.SymAffineNextFullTail
+replaying SP03.SymAffineNextFullTables
+replaying SP03.SymAffineNextFullSmall
+replaying SP03.SymAffineNextFullRoutes
+replaying SP03.SymAffineNextFullResult
+replaying SP03.SymAffineNextFullNames
+replaying SP03.SymAffineNextFullMath
+replaying SP03.SymAffineNextFullLists
+replaying SP03.SymAffineNextFullLink
+replaying SP03.SymAffineNextFullLinear
+replaying SP03.SymAffineNextFullEdges
+replaying SP03.SymAffineNextFullCore
+replaying SP03.SymAffineNextFullCollect
+replaying SP03.SymAffineNextFullBlock3
+replaying SP03.SymAffineNextFullBlock2
+replaying SP03.SymAffineNextFullBlock1
+replaying SP03.SymAffineNextFullBlock0
+replaying SP03.SymAffineNextFullBasis
+replaying SP03.SymAffineNextDecode
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextBeta SP03.SymAffineNextBetaReduction SP03.SymAffineNextBetaData2 SP03.SymAffineNextBetaData3 SP03.SymAffineNextBetaData4 SP03.SymAffineNextBetaData SP03.SymAffineNextBetaJ
+replaying SP03.SymAffineNextBetaJ
+replaying SP03.SymAffineNextBetaData
+replaying SP03.SymAffineNextBetaData4
+replaying SP03.SymAffineNextBetaData3
+replaying SP03.SymAffineNextBetaData2
+replaying SP03.SymAffineNextBetaReduction
+replaying SP03.SymAffineNextBeta
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextBetaChecks SP03.SymAffineNextBetaConcrete SP03.SymAffineNextPencilCore SP03.SymAffineNextPencilDigits SP03.SymAffineNextPencilSubtract
+replaying SP03.SymAffineNextPencilSubtract
+replaying SP03.SymAffineNextPencilDigits
+replaying SP03.SymAffineNextPencilCore
+replaying SP03.SymAffineNextBetaConcrete
+replaying SP03.SymAffineNextBetaChecks
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextPencilSlots SP03.SymAffineNextPencilCommute SP03.SymAffineNextPencilReduced SP03.SymAffineNextPencilWords SP03.SymAffineNextPencilRank
+replaying SP03.SymAffineNextPencilRank
+replaying SP03.SymAffineNextPencilWords
+replaying SP03.SymAffineNextPencilReduced
+replaying SP03.SymAffineNextPencilCommute
+replaying SP03.SymAffineNextPencilSlots
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextPencilY SP03.SymAffineNextPencilZ SP03.SymAffineNextPencilT SP03.SymAffineNextPencilC SP03.SymAffineNextPencilA SP03.SymAffineNextPencilW SP03.SymAffineNextPencilValid
+replaying SP03.SymAffineNextPencilValid
+replaying SP03.SymAffineNextPencilW
+replaying SP03.SymAffineNextPencilA
+replaying SP03.SymAffineNextPencilC
+replaying SP03.SymAffineNextPencilT
+replaying SP03.SymAffineNextPencilZ
+replaying SP03.SymAffineNextPencilY
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextPencilTop SP03.SymAffineNextPencilRaw SP03.SymAffineNextPencilLower
+replaying SP03.SymAffineNextPencilLower
+replaying SP03.SymAffineNextPencilRaw
+replaying SP03.SymAffineNextPencilTop
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextPencilBase
+replaying SP03.SymAffineNextPencilBase
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextBetaCheck2
+replaying SP03.SymAffineNextBetaCheck2
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextPencilPivot
+replaying SP03.SymAffineNextPencilPivot
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextBetaCheck3
+replaying SP03.SymAffineNextBetaCheck3
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextPencilComm
+replaying SP03.SymAffineNextPencilComm
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextBetaCheck4 SP03.SymAffineNextBetaResult
+replaying SP03.SymAffineNextBetaResult
+replaying SP03.SymAffineNextBetaCheck4
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextPencilResult
+replaying SP03.SymAffineNextPencilResult
+exit 0
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymAffineNextFinal
+replaying SP03.SymAffineNextFinal
+exit 0

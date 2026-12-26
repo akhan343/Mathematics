@@ -1,0 +1,17 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymSyz SP03.SymThreeTrace SP03.SymTraceMiddle SP03.SymTracePlace SP03.SymTracePlaceLeading SP03.SymTracePlaceRows SP03.SymTracePlaceSteps SP03.SymTraceResidual SP03.SymTraceResult SP03.SymTraceSpectral SP03.SymTraceUnit SP03.SymTraceUnitAssembly SP03.SymTraceUnitLaw SP03.SymTraceUnitLift SP03.Main
+replaying SP03.Main
+replaying SP03.SymTraceUnitLift
+replaying SP03.SymTraceUnitLaw
+replaying SP03.SymTraceUnitAssembly
+replaying SP03.SymTraceUnit
+replaying SP03.SymTraceSpectral
+replaying SP03.SymTraceResult
+replaying SP03.SymTraceResidual
+replaying SP03.SymTracePlaceSteps
+replaying SP03.SymTracePlaceRows
+replaying SP03.SymTracePlaceLeading
+replaying SP03.SymTracePlace
+replaying SP03.SymTraceMiddle
+replaying SP03.SymThreeTrace
+replaying SP03.SymSyz
+exit 0

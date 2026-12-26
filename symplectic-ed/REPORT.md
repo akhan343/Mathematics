@@ -2,7 +2,27 @@
 
 **Proposed status — solution claimed for the displayed conjecture, pending review.** The general problem of finding a simple closed formula remains open. This document has not been sent to the repository.
 
-The attached [manuscript](symplectic.pdf) proposes $D_4=31\,392$, contradicting $2^{16}+2^7=65\,664$. It uses the ordinary bilinear Frobenius form and the standard symplectic group throughout. Lean now proves the exact first three generic degrees 4, 24 and 544. Lean also proves $D_4\ge31{,}392$ and $q_3\ge14{,}608$ using [all four orbit estimates](lean/SP03/FlowConclusion.lean) and [416 simultaneous poles](lean/SP03/JetCount.lean). Historical priority and independent peer review are not claimed.
+The [Lean proof](lean/SP03/SymExact.lean) gives $D_4=31\,392$ for the
+ordinary bilinear Frobenius form and the standard symplectic group.
+The proposed formula gives $2^{16}+2^7=65\,664$. The first four
+generic degrees are $4,24,544,31\,392$.
+
+The [manuscript](symplectic.pdf) gives the diagonal lower bound.
+The [supplement](symmetric-cut.pdf) proves the upper bound on a
+symmetric family with ten independent parameters. Its critical algebra
+has length $2176+8j$, where $j$ is the dimension of a joint eigenspace.
+A [marked affine certificate](SYM_RANK.md) bounds the corresponding
+dimension over $\mathbb F_{1009}$ by $3423+220+9=3652$. The
+[trace law](SYM_TRACE.md) and [projective exclusion](SYM_POWER.md)
+transfer the bound. Equality follows from the lower bound of 30,976
+regular diagonal points and 416 poles on one deformation.
+
+The [formal statement](lean/SP03/SymExact.lean) uses a nonempty
+principal open in the full space of complex eight-by-eight matrices.
+The proof also gives $q_3=14\,608$ and equation (14.6). The
+[axiom audit](logs/axioms.txt) checks the dependencies. Finiteness
+of the full diagonal fiber is a separate issue. Independent review
+of the statement and proof is welcome.
 
 ## Independent lower bound by diagonal specialization
 
@@ -10,7 +30,7 @@ The [simultaneous branch calculation](symplectic.pdf#page=142) constructs at lea
 
 [Section 24](symplectic.pdf#page=171) gives the formal lower-bound proof. The [deformation theorem](lean/SP03/JetDeformation.lean) allows any higher coefficients when the first perturbation and diagonal are jointly independent. Under the two numerical case equations [Lean forces index 13](logs/equation14.txt#L2766). An upper bound of 31,393 would prove the exact generic degree and (14.6) by parity. For the full diagonal statement this proof also needs finiteness, since a deformation through a specified singular point may have a constrained first coefficient.
 
-[Theorem 24.4](symplectic.pdf#page=176) replaces the finiteness input by a [projective condition](lean/SP03/ConeCriterion.lean). The conditional transfer of the whole multiset of pole orders has a Lean proof. [Proposition 24.5](symplectic.pdf#page=178) gives the conventional [graded calculation and lifting argument](CONE.md) for that condition. Its [rank verification](logs/cone-ranks.txt) is external to Lean. This route still requires the generic upper estimate.
+[Theorem 24.4](symplectic.pdf#page=176) replaces the finiteness input by a [projective condition](lean/SP03/ConeCriterion.lean). The conditional transfer of the whole multiset of pole orders has a Lean proof. [Proposition 24.5](symplectic.pdf#page=178) gives the conventional [graded calculation and lifting argument](CONE.md) for that condition. Its [rank verification](logs/cone-ranks.txt) is external to Lean. The [symmetric calculation](lean/SP03/SymExact.lean) supplies the generic upper estimate.
 
 For the degree lower bound alone, [Theorem 23.8](symplectic.pdf#page=169) reduces the 160 simultaneous leading terms to seven individual examples. The diagonal is fixed. The velocity for each test may be chosen independently over the stated field. One moving intersection suffices because [a field automorphism interchanges the two roots](lean/SP03/FlowRayAux.lean). The [partial sum theorem](lean/SP03/FlowRayPartial.lean) assigns 48 poles per mark, 64 per ordinary stationary test, 128 for trace zero and 16 for the moving test. [Theorem 23.9](symplectic.pdf#page=170) excludes truncation below degree 12 in the scaled series. These statements have Lean proofs. The new proof uses the marked and moving examples and counts the other two families by their distinct chart coordinates. The independent [residue calculation](logs/jet-angles.txt) checks all four types.
 
@@ -121,21 +141,21 @@ For finite diagonal fiber, [Theorem 20.2](symplectic.pdf#page=137) identifies th
 
 [Theorem 20.7](symplectic.pdf#page=141) realizes all sixteen one-mark eigenlines with separately chosen perturbations. Counting them together would require a shared deformation. The [ray theorem](lean/SP03/DiagLossInitial.lean) gives an exact test using a single straight perturbation independent of the diagonal.
 
-The [regular point formula](lean/SP03/FourSplitFullCensus.lean) needs no hypothesis on the rest of the fiber. With $U,V,W,Z$ the four orbit counts of [Proposition 19.4](symplectic.pdf#page=130) and $\delta=D_4-R$, the remaining equality after the external lower certificates is
+The [regular point formula](lean/SP03/FourSplitFullCensus.lean) needs no hypothesis on the rest of the fiber. With $U,V,W,Z$ the four orbit counts of [Proposition 19.4](symplectic.pdf#page=130) and $\delta=D_4-R$, the relation for this count is
 
 $$
 \delta+32\bigl(16(U-8)+8(V-27)+4(W-20)+(Z-311)\bigr)=512.
 $$
 
-The Lean theorem takes the four lower bounds as inputs. The [independent prime-field calculation](logs/mirror-route.txt) gives a second proof of $W\ge20$ by lifting. [MirrorRouteFlip](lean/SP03/MirrorRouteFlip.lean) proves finiteness and equicardinality for all eight opposite-sign fixed sets. In [Proposition 19.5](symplectic.pdf#page=131) the graded tests require a boundary lower bound of 1,297 in degree eight for the mirror sector and 1,656 in degree seven for the symmetric sector. The [exact computations](logs/hilbert-boundary.txt) give upper bounds. Even if both missing bounds hold, $\delta+32(Z-311)=512$ still has to be established.
+The Lean theorem takes the four lower bounds as inputs. The [independent prime-field calculation](logs/mirror-route.txt) gives a second proof of $W\ge20$ by lifting. [MirrorRouteFlip](lean/SP03/MirrorRouteFlip.lean) proves finiteness and equicardinality for all eight opposite-sign fixed sets. In [Proposition 19.5](symplectic.pdf#page=131) the graded tests require a boundary lower bound of 1,297 in degree eight for the mirror sector and 1,656 in degree seven for the symmetric sector. The [exact computations](logs/hilbert-boundary.txt) give upper bounds. The [symmetric count and comparison](lean/SP03/SymExact.lean) give $(U,V,W,Z)=(8,27,20,314)$ and $\delta=416$, so $\delta+32(Z-311)=512$.
 
-At a moving datum $D+s^pV+\cdots$ with jointly independent diagonal and perturbation, the [pole test](lean/SP03/BoundaryRouteContact.lean) cuts the eight conics in 16 candidate directions for exponent $-p$. It does not count the branches above them. The [geometric calculation](lean/SP03/GlobalRoute.lean) now constructs the actual differential on compatible presentations and verifies its local determinant sign at a field zero. The global integral comparison remains open.
+At a moving datum $D+s^pV+\cdots$ with jointly independent diagonal and perturbation, the [pole test](lean/SP03/BoundaryRouteContact.lean) cuts the eight conics in 16 candidate directions for exponent $-p$. It does not count the branches above them. The [geometric calculation](lean/SP03/GlobalRoute.lean) now constructs the actual differential on compatible presentations and verifies its local determinant sign at a field zero. The symmetric proof verifies the signed integral comparison independently.
 
 ## A scalar parameter and a fixed distance level
 
 [Theorem 15.1](symplectic.pdf#page=103) proves that the entire punctured line $zU$ in an independent direction has [finite critical scheme length $D_m$](lean/SP03/RayFiber.lean). The critical-value polynomial is polynomial in $z^2$ with its highest homogeneous part determined by the initial polynomial at infinity. For an independent intercept $t$, [Theorem 15.4](symplectic.pdf#page=105) counts exactly $2D_m$ pairs $(z,X)$ with $X$ critical at $zU$ and $q(X-zU)=t$. Replacing the level by $t+q(U-Z)z^2$ for a rank-$r$ center $Z$ [lowers the count](lean/SP03/RayComplex.lean) by $2^{m-r}$ when $r<m$ and by two when $r=m$.
 
-Eliminating $z$ at the zero center gives the [rational objective](lean/SP03/RayRatio.lean) $\ell_U(X)/(q(X)-t)$. Its critical count is $2D_m-2^m$. The [rank-four comparison](lean/SP03/RayComparison.lean) makes (14.6) equivalent to 62,768 such matrices, with the level and the data entries jointly independent over $\mathbb Q$. This equivalence is proved in Lean. An independent evaluation of that count is still needed to finish the algebraic route.
+Eliminating $z$ at the zero center gives the [rational objective](lean/SP03/RayRatio.lean) $\ell_U(X)/(q(X)-t)$. Its critical count is $2D_m-2^m$. The [rank-four comparison](lean/SP03/RayComparison.lean) makes (14.6) equivalent to 62,768 such matrices, with the level and the data entries jointly independent over $\mathbb Q$. The verified equivalence and the [exact degree](lean/SP03/SymExact.lean) imply this count.
 
 ## A prescribed Stein coordinate
 
@@ -151,7 +171,7 @@ At zero data, [Theorem 15.6](symplectic.pdf#page=107) and [its formal proof](lea
 
 The separate [root replay](logs/roots.txt) checked all 31,183 supplied rank-four centers from [Holden’s September continuation](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/87bbfdef36b61e861e09e0b193b2d49cac9352ea/references/holden-sp-continuations-2026-09-14/SP-03/submitted). The [expanded list](certificates/expanded.npz) adds 92, including the first three. The [joint separation test](logs/expanded.txt) verifies 31,275 simple points. The [cumulative list](certificates/returned.npz) includes 43 additional centers recovered by returning from approximate bounded limits. The [combined check](logs/returned.txt) gives 31,318 disjoint balls. Persistence and the odd-part identity imply **$D_4\ge31\,318$ and $q_3\ge14\,571$** independently of the intersection argument. The [Lean calculation](lean/SP03/BallFour.lean) checks the scalar inequalities and separation. Its numerical lower bound assumes [matrix norm bounds and first coordinates](lean/SP03/BallTapeSound.lean) checked by [external exact arithmetic](logs/return-scalars.txt). The new [pole exclusion](lean/SP03/PolarSpectrum.lean) rules out a class of nonzero homogeneous directions. Neither argument proves completeness or (14.6).
 
-[Theorem 16.3](symplectic.pdf#page=113) reduces the affine length to nine parameters, using the diagonal and $(4,1)$. At the integer witness the earlier condition that every homogeneous direction vanish fails. The [univariate representation](certificates/nine.json) and [independent check](logs/nine.txt) give 32 projective directions over the algebraic closure at 1009. All are excluded as leading pole coefficients by the chart argument. [PolarLines](lean/SP03/PolarLines.lean) proves the implication from the finite certificate conditions. The exact projective calculations are external. The affine length itself is still needed for (14.6).
+[Theorem 16.3](symplectic.pdf#page=113) reduces the affine length to nine parameters, using the diagonal and $(4,1)$. At the integer witness the earlier condition that every homogeneous direction vanish fails. The [univariate representation](certificates/nine.json) and [independent check](logs/nine.txt) give 32 projective directions over the algebraic closure at 1009. All are excluded as leading pole coefficients by the chart argument. [PolarLines](lean/SP03/PolarLines.lean) proves the implication from the finite certificate conditions. The exact projective calculations are external. The proof of (14.6) uses the ten-parameter family instead.
 
 ## Review requested
 

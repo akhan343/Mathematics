@@ -1,0 +1,1202 @@
+LEAN_NUM_THREADS=3 lake build SP03
+ℹ [8149/10373] Replayed SP03.FlowFreeBound
+info: symplectic-ed/lean/SP03/FlowFreeBound.lean:120:0: 'SP03.FlowFreeBound.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8153/10373] Replayed SP03.JetSingular
+info: symplectic-ed/lean/SP03/JetSingular.lean:98:0: 'SP03.Series.Jet.solveLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSingular.lean:99:0: 'SP03.Series.Jet.solveRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSingular.lean:100:0: 'SP03.Series.Jet.liftLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSingular.lean:101:0: 'SP03.Series.Jet.liftRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8159/10373] Replayed SP03.ConeProductDescent
+info: symplectic-ed/lean/SP03/ConeProductDescent.lean:132:0: 'SP03.Series.PoleVariation.CutProduct.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8161/10373] Replayed SP03.SymHiddenRank
+info: symplectic-ed/lean/SP03/SymHiddenRank.lean:142:0: 'SP03.SymHidden.det_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8163/10373] Replayed SP03.SymTraceUnit
+info: symplectic-ed/lean/SP03/SymTraceUnit.lean:70:0: 'SP03.SymmetricCut.Place.TraceUnit.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceUnit.lean:71:0: 'SP03.SymmetricCut.Place.TraceUnit.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceUnit.lean:72:0: 'SP03.SymmetricCut.Place.TraceUnit.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8165/10373] Replayed SP03.SymTraceResidual
+info: symplectic-ed/lean/SP03/SymTraceResidual.lean:65:0: 'SP03.SymTraceResidual.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceResidual.lean:66:0: 'SP03.SymTraceResidual.delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8398/10920] Replayed SP03.FlowFreeMatrix
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:94:0: 'SP03.FlowFree.lhs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeMatrix.lean:95:0: 'SP03.FlowFree.applyJac_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8436/10920] Replayed SP03.ConeSlope
+info: symplectic-ed/lean/SP03/ConeSlope.lean:31:0: 'SP03.Series.PoleVariation.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8438/10920] Replayed SP03.ConeSlopeAuto
+info: symplectic-ed/lean/SP03/ConeSlopeAuto.lean:29:0: 'SP03.Series.PoleVariation.slope_auto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8469/10920] Replayed SP03.SymHiddenMinors
+info: symplectic-ed/lean/SP03/SymHiddenMinors.lean:103:0: 'SP03.SymHidden.minor_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8473/10920] Replayed SP03.SymHiddenInput
+info: symplectic-ed/lean/SP03/SymHiddenInput.lean:108:0: 'SP03.SymHidden.chart_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymHiddenInput.lean:109:0: 'SP03.SymHidden.frame_ok' depends on axioms: [propext, Quot.sound]
+info: symplectic-ed/lean/SP03/SymHiddenInput.lean:110:0: 'SP03.SymHidden.coeff_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8475/10920] Replayed SP03.SymHiddenQuadratic
+info: symplectic-ed/lean/SP03/SymHiddenQuadratic.lean:58:0: 'SP03.SymHidden.Quadratic.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8477/10920] Replayed SP03.SymHiddenCubic2
+info: symplectic-ed/lean/SP03/SymHiddenCubic2.lean:570:0: 'SP03.SymHidden.Cubic2.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8479/10920] Replayed SP03.SymHiddenCubic10
+info: symplectic-ed/lean/SP03/SymHiddenCubic10.lean:570:0: 'SP03.SymHidden.Cubic10.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8481/10920] Replayed SP03.SymHiddenCubic18
+info: symplectic-ed/lean/SP03/SymHiddenCubic18.lean:570:0: 'SP03.SymHidden.Cubic18.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8483/10920] Replayed SP03.SymHiddenCubic26
+info: symplectic-ed/lean/SP03/SymHiddenCubic26.lean:570:0: 'SP03.SymHidden.Cubic26.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8485/10920] Replayed SP03.SymHiddenTransfer
+info: symplectic-ed/lean/SP03/SymHiddenTransfer.lean:173:0: 'SP03.SymHidden.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymHiddenTransfer.lean:174:0: 'SP03.SymHidden.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8487/10920] Replayed SP03.SymHiddenRows
+info: symplectic-ed/lean/SP03/SymHiddenRows.lean:118:0: 'SP03.SymHidden.cubic_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8489/10920] Replayed SP03.SymHiddenDecompose
+info: symplectic-ed/lean/SP03/SymHiddenDecompose.lean:144:0: 'SP03.SymHidden.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8491/10920] Replayed SP03.SymHiddenPolar
+info: symplectic-ed/lean/SP03/SymHiddenPolar.lean:194:0: 'SP03.SymHidden.polar_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymHiddenPolar.lean:195:0: 'SP03.SymHidden.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8493/10920] Replayed SP03.SymRankFirst
+info: symplectic-ed/lean/SP03/SymRankFirst.lean:522:0: 'SP03.SymRank.First.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8495/10920] Replayed SP03.SymRankLast
+info: symplectic-ed/lean/SP03/SymRankLast.lean:522:0: 'SP03.SymRank.Last.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8497/10920] Replayed SP03.SymTraceUnitAssembly
+info: symplectic-ed/lean/SP03/SymTraceUnitAssembly.lean:138:0: 'SP03.SymmetricCut.Place.TraceUnit.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8511/10920] Replayed SP03.SymSpectrumLinear
+info: symplectic-ed/lean/SP03/SymSpectrumLinear.lean:60:0: 'SP03.SymmetricCut.Place.Adapt.trace_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8513/10920] Replayed SP03.SymWord
+info: symplectic-ed/lean/SP03/SymWord.lean:179:0: 'SP03.SymWord.reduce_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymWord.lean:180:0: 'SP03.SymWord.equalMod_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8517/10920] Replayed SP03.SymBoundaryProduct
+info: symplectic-ed/lean/SP03/SymBoundaryProduct.lean:69:0: 'SP03.SymBoundary.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8519/10920] Replayed SP03.SymCubicWord
+info: symplectic-ed/lean/SP03/SymCubicWord.lean:97:0: 'SP03.SymCubic.diff_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8521/10920] Replayed SP03.SymBoundaryTailCheck
+info: symplectic-ed/lean/SP03/SymBoundaryTailCheck.lean:55:0: 'SP03.SymBoundary.Tail.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8539/10920] Replayed SP03.SymAffineProduct
+info: symplectic-ed/lean/SP03/SymAffineProduct.lean:124:0: 'SP03.SymAffine.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8541/10920] Replayed SP03.SymAffineData
+info: symplectic-ed/lean/SP03/SymAffineData.lean:1024:0: 'SP03.SymAffine.Data.corrections' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8549/10920] Replayed SP03.SymAffineHighLanes
+info: symplectic-ed/lean/SP03/SymAffineHighLanes.lean:118:0: 'SP03.SymAffine.High.Dense.agrees_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8551/10920] Replayed SP03.SymAffineHighDense
+info: symplectic-ed/lean/SP03/SymAffineHighDense.lean:118:0: 'SP03.SymAffine.High.Dense.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighDense.lean:119:0: 'SP03.SymAffine.High.Dense.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8553/10920] Replayed SP03.SymAffineHighNormalize
+info: symplectic-ed/lean/SP03/SymAffineHighNormalize.lean:120:0: 'SP03.SymAffine.High.Dense.norm_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8555/10920] Replayed SP03.SymAffineHighPack
+info: symplectic-ed/lean/SP03/SymAffineHighPack.lean:95:0: 'SP03.SymAffine.High.Dense.mix_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighPack.lean:96:0: 'SP03.SymAffine.High.Dense.part_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighPack.lean:97:0: 'SP03.SymAffine.High.Dense.glue_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8557/10920] Replayed SP03.SymAffineHighEval
+info: symplectic-ed/lean/SP03/SymAffineHighEval.lean:125:0: 'SP03.SymAffine.High.Dense.eval_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8559/10920] Replayed SP03.SymAffineHighBlock
+info: symplectic-ed/lean/SP03/SymAffineHighBlock.lean:47:0: 'SP03.SymAffine.High.Dense.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8561/10920] Replayed SP03.SymAffineHighFold
+info: symplectic-ed/lean/SP03/SymAffineHighFold.lean:133:0: 'SP03.SymAffine.High.Dense.Plan.Sound.fold_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8563/10920] Replayed SP03.SymAffineHighBlend
+info: symplectic-ed/lean/SP03/SymAffineHighBlend.lean:59:0: 'SP03.SymAffine.High.Dense.blend_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighBlend.lean:60:0: 'SP03.SymAffine.High.Dense.eval_widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8565/10920] Replayed SP03.SymAffineHighSolve
+info: symplectic-ed/lean/SP03/SymAffineHighSolve.lean:66:0: 'SP03.SymAffine.High.Quintic.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8567/10920] Replayed SP03.SymAffineHighSection
+info: symplectic-ed/lean/SP03/SymAffineHighSection.lean:68:0: 'SP03.SymAffine.High.Dense.Section.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8919/10920] Replayed SP03.JetFrameLyapBlade
+info: symplectic-ed/lean/SP03/JetFrameLyapBlade.lean:81:0: 'SP03.Series.JetFrame.blade_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetFrameLyapBlade.lean:82:0: 'SP03.Series.JetFrame.blade_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8925/10920] Replayed SP03.JetFrameLyap
+info: symplectic-ed/lean/SP03/JetFrameLyap.lean:20:0: 'SP03.Series.JetFrame.canonical_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetFrameLyap.lean:21:0: 'SP03.Series.JetFrame.realizes_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8954/10920] Replayed SP03.FlowTreePair
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:96:0: 'SP03.CaseFlow.Packed.Cover.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowTreePair.lean:97:0: 'SP03.CaseFlow.Packed.Cover.complete_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8958/10920] Replayed SP03.FlowTreeChart
+info: symplectic-ed/lean/SP03/FlowTreeChart.lean:101:0: 'SP03.CaseFlow.Packed.chart_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8960/10920] Replayed SP03.SymSyz
+info: symplectic-ed/lean/SP03/SymSyz.lean:79:0: 'SP03.SymSyz.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSyz.lean:80:0: 'SP03.SymSyz.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSyz.lean:81:0: 'SP03.SymSyz.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8962/10920] Replayed SP03.SymTraceMiddle
+info: symplectic-ed/lean/SP03/SymTraceMiddle.lean:87:0: 'SP03.SymTraceMiddle.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8964/10920] Replayed SP03.SymSpectrumDivide
+info: symplectic-ed/lean/SP03/SymSpectrumDivide.lean:47:0: 'SP03.SymmetricCut.Place.Adapt.divide_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumDivide.lean:48:0: 'SP03.SymmetricCut.Place.Adapt.factor_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8966/10920] Replayed SP03.SymAdaptJoin
+info: symplectic-ed/lean/SP03/SymAdaptJoin.lean:74:0: 'SP03.SymmetricCut.Place.Adapt.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8968/10920] Replayed SP03.SymAdaptBlock
+info: symplectic-ed/lean/SP03/SymAdaptBlock.lean:66:0: 'SP03.SymmetricCut.Place.Adapt.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9345/10920] Replayed SP03.MirrorRouteFinite
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:69:0: 'SP03.Series.MirrorRoute.no_mirror_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:70:0: 'SP03.Series.MirrorRoute.off_block_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:71:0: 'SP03.Series.MirrorRoute.mirror_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFinite.lean:72:0: 'SP03.Series.MirrorRoute.mirror_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9347/10920] Replayed SP03.MirrorRouteFlip
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:228:0: 'SP03.Series.MirrorRoute.no_opposite_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:229:0: 'SP03.Series.MirrorRoute.opposite_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:230:0: 'SP03.Series.MirrorRoute.opposite_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:231:0: 'SP03.Series.MirrorRoute.opposite_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/MirrorRouteFlip.lean:232:0: 'SP03.Series.MirrorRoute.opposite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9355/10920] Replayed SP03.SymmetricCutProjective
+info: symplectic-ed/lean/SP03/SymmetricCutProjective.lean:78:0: 'SP03.Series.Gauge.Plane.Pole.Cut.Verify.SymmetricMarks.clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [9359/10920] Replayed SP03.SymmetricCutLength
+info: symplectic-ed/lean/SP03/SymmetricCutLength.lean:125:0: 'SP03.SymmetricCut.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9361/10920] Replayed SP03.SymmetricCutFixed
+info: symplectic-ed/lean/SP03/SymmetricCutFixed.lean:118:0: 'SP03.SymmetricCut.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9363/10920] Replayed SP03.ProjectiveCeilScalar
+info: symplectic-ed/lean/SP03/ProjectiveCeilScalar.lean:109:0: 'SP03.Series.ProjectiveCeil.Action.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9515/10920] Replayed SP03.GlobalRoute
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:484:0: 'SP03.Series.Flags.Bridge.extension_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:485:0: 'SP03.Series.Flags.Bridge.extension_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:486:0: 'SP03.Series.Flags.Bridge.extension_differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/GlobalRoute.lean:487:0: 'SP03.Series.Flags.Bridge.Presented.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9642/10920] Replayed SP03.FlowOrbitLift
+info: symplectic-ed/lean/SP03/FlowOrbitLift.lean:130:0: 'SP03.Triple.FourSplit.FlowOrbit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9652/10920] Replayed SP03.FlowFreeOrbitCount
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:104:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowFreeOrbitCount.lean:105:0: 'SP03.Triple.FourSplit.FlowFreeOrbit.lower_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9654/10920] Replayed SP03.FlowFreeFinal
+info: symplectic-ed/lean/SP03/FlowFreeFinal.lean:34:0: 'SP03.FlowFree.free_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9658/10920] Replayed SP03.FlowOrbitTwenty
+info: symplectic-ed/lean/SP03/FlowOrbitTwenty.lean:44:0: 'SP03.Triple.FourSplit.FlowOrbit.Asymmetric.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9662/10920] Replayed SP03.FlowOrbitTwentySeven
+info: symplectic-ed/lean/SP03/FlowOrbitTwentySeven.lean:50:0: 'SP03.Triple.FourSplit.FlowOrbit.Symmetric.twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9666/10920] Replayed SP03.JetFrameConic
+info: symplectic-ed/lean/SP03/JetFrameConic.lean:88:0: 'SP03.Series.JetFrame.conic_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9670/10920] Replayed SP03.JetRetract
+info: symplectic-ed/lean/SP03/JetRetract.lean:111:0: 'SP03.Series.Jet.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9672/10920] Replayed SP03.JetCritical
+info: symplectic-ed/lean/SP03/JetCritical.lean:90:0: 'SP03.Series.Jet.correct_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9674/10920] Replayed SP03.JetFinite
+info: symplectic-ed/lean/SP03/JetFinite.lean:259:0: 'SP03.Series.Jet.FiniteJet.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetFinite.lean:260:0: 'SP03.Series.Jet.FiniteJet.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9680/10920] Replayed SP03.JetFrameEquality
+info: symplectic-ed/lean/SP03/JetFrameEquality.lean:66:0: 'SP03.Series.JetFrame.reduced_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9682/10920] Replayed SP03.JetLimit
+info: symplectic-ed/lean/SP03/JetLimit.lean:40:0: 'SP03.Series.Jet.critical_limit_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetLimit.lean:41:0: 'SP03.Series.Jet.critical_limit_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetLimit.lean:42:0: 'SP03.Series.Jet.critical_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9684/10920] Replayed SP03.JetRight
+info: symplectic-ed/lean/SP03/JetRight.lean:68:0: 'SP03.Series.Jet.right_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetRight.lean:69:0: 'SP03.Series.Jet.right_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9686/10920] Replayed SP03.JetRightCorrect
+info: symplectic-ed/lean/SP03/JetRightCorrect.lean:73:0: 'SP03.Series.Jet.retract_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetRightCorrect.lean:74:0: 'SP03.Series.Jet.correct_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetRightCorrect.lean:75:0: 'SP03.Series.Jet.correct_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9688/10920] Replayed SP03.JetRightFinite
+info: symplectic-ed/lean/SP03/JetRightFinite.lean:33:0: 'SP03.Series.Jet.RightFinite.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetRightFinite.lean:34:0: 'SP03.Series.Jet.RightFinite.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9690/10920] Replayed SP03.ConeDifferential
+info: symplectic-ed/lean/SP03/ConeDifferential.lean:104:0: 'SP03.Series.PoleVariation.fixed_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9696/10920] Replayed SP03.SymmetricCutTranspose
+info: symplectic-ed/lean/SP03/SymmetricCutTranspose.lean:149:0: 'SP03.SymmetricCut.transpose_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9698/10920] Replayed SP03.SymmetricCutMirror
+info: symplectic-ed/lean/SP03/SymmetricCutMirror.lean:215:0: 'SP03.SymmetricCut.degree_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9700/10920] Replayed SP03.SymmetricCutFilter
+info: symplectic-ed/lean/SP03/SymmetricCutFilter.lean:113:0: 'SP03.SymmetricCut.at_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9702/10920] Replayed SP03.SymmetricCutBorder
+info: symplectic-ed/lean/SP03/SymmetricCutBorder.lean:90:0: 'SP03.SymmetricCut.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutBorder.lean:91:0: 'SP03.SymmetricCut.single_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9716/10920] Replayed SP03.SymmetricCutSpan
+info: symplectic-ed/lean/SP03/SymmetricCutSpan.lean:64:0: 'SP03.QuadSpan.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9718/10920] Replayed SP03.SymmetricCutProjection
+info: symplectic-ed/lean/SP03/SymmetricCutProjection.lean:95:0: 'SP03.SymmetricCut.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutProjection.lean:96:0: 'SP03.SymmetricCut.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9720/10920] Replayed SP03.EscapeCeilContact
+info: symplectic-ed/lean/SP03/EscapeCeilContact.lean:101:0: 'SP03.Series.EscapeCeil.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilContact.lean:102:0: 'SP03.Series.EscapeCeil.first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilContact.lean:103:0: 'SP03.Series.EscapeCeil.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9722/10920] Replayed SP03.EscapeCeilEigen
+info: symplectic-ed/lean/SP03/EscapeCeilEigen.lean:132:0: 'SP03.Series.EscapeCeil.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilEigen.lean:133:0: 'SP03.Series.EscapeCeil.multiplier_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilEigen.lean:134:0: 'SP03.Series.EscapeCeil.strict_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilEigen.lean:135:0: 'SP03.Series.EscapeCeil.eigen_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9726/10920] Replayed SP03.ProjectiveCeilCheck
+info: symplectic-ed/lean/SP03/ProjectiveCeilCheck.lean:113:0: 'SP03.Series.ProjectiveCeil.clean_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9728/10920] Replayed SP03.ProjectiveCeilData
+info: symplectic-ed/lean/SP03/ProjectiveCeilData.lean:213:0: 'SP03.Series.ProjectiveCeil.listed_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9730/10920] Replayed SP03.ProjectiveCeilRank
+info: symplectic-ed/lean/SP03/ProjectiveCeilRank.lean:166:0: 'SP03.Series.ProjectiveCeil.nullity_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ProjectiveCeilRank.lean:167:0: 'SP03.Series.ProjectiveCeil.residue_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9732/10920] Replayed SP03.ProjectiveCeilMixed
+info: symplectic-ed/lean/SP03/ProjectiveCeilMixed.lean:119:0: 'SP03.Series.ProjectiveCeil.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ProjectiveCeilMixed.lean:120:0: 'SP03.Series.ProjectiveCeil.jet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9738/10920] Replayed SP03.AffineCeil
+info: symplectic-ed/lean/SP03/AffineCeil.lean:117:0: 'SP03.Triple.FourSplit.AffineCeil.no_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/AffineCeil.lean:118:0: 'SP03.Triple.FourSplit.AffineCeil.exact_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/AffineCeil.lean:119:0: 'SP03.Triple.FourSplit.AffineCeil.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/AffineCeil.lean:120:0: 'SP03.Triple.FourSplit.AffineCeil.connected_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9800/10920] Replayed SP03.FlowRayMap
+info: symplectic-ed/lean/SP03/FlowRayMap.lean:87:0: 'SP03.Series.DiagPhase.FlowPole.Hit.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayMap.lean:88:0: 'SP03.Series.DiagPhase.FlowPole.map_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayMap.lean:89:0: 'SP03.Series.DiagPhase.FlowPole.source_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9802/10920] Replayed SP03.FlowRayOrbit
+info: symplectic-ed/lean/SP03/FlowRayOrbit.lean:112:0: 'SP03.Series.DiagPhase.FlowPole.velocity_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9812/10920] Replayed SP03.FlowRaySwap
+info: symplectic-ed/lean/SP03/FlowRaySwap.lean:84:0: 'SP03.Series.DiagPhase.FlowPole.moving_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9814/10920] Replayed SP03.FlowRayReplace
+info: symplectic-ed/lean/SP03/FlowRayReplace.lean:59:0: 'SP03.Series.DiagPhase.FlowPole.enlarge_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayReplace.lean:60:0: 'SP03.Series.DiagPhase.FlowPole.replace_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9816/10920] Replayed SP03.FlowRayAux
+info: symplectic-ed/lean/SP03/FlowRayAux.lean:50:0: 'SP03.Series.DiagPhase.FlowPole.swappable_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9822/10920] Replayed SP03.FlowConclusion
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:142:0: 'SP03.Series.DiagPhase.PolynomialArc.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:143:0: 'SP03.Series.DiagPhase.PolynomialArc.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:144:0: 'SP03.Series.DiagPhase.PolynomialArc.at_most_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowConclusion.lean:145:0: 'SP03.Series.DiagPhase.PolynomialArc.via_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9824/10920] Replayed SP03.FlowModuli
+info: symplectic-ed/lean/SP03/FlowModuli.lean:105:0: 'SP03.FlowModuli.equation14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:106:0: 'SP03.FlowModuli.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowModuli.lean:107:0: 'SP03.FlowModuli.target_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9826/10920] Replayed SP03.FlowResidualPath
+info: symplectic-ed/lean/SP03/FlowResidualPath.lean:86:0: 'SP03.Series.DiagPhase.Residual.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowResidualPath.lean:87:0: 'SP03.Series.DiagPhase.Residual.single_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9828/10920] Replayed SP03.FlowRaySeven
+info: symplectic-ed/lean/SP03/FlowRaySeven.lean:79:0: 'SP03.Series.DiagPhase.FlowPole.seven_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRaySeven.lean:80:0: 'SP03.Series.DiagPhase.FlowPole.seven_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRaySeven.lean:81:0: 'SP03.Series.DiagPhase.FlowPole.seven_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9830/10920] Replayed SP03.FlowRayPartial
+info: symplectic-ed/lean/SP03/FlowRayPartial.lean:126:0: 'SP03.Series.DiagPhase.FlowPole.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayPartial.lean:127:0: 'SP03.Series.DiagPhase.FlowPole.partial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayPartial.lean:128:0: 'SP03.Series.DiagPhase.FlowPole.one_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9834/10920] Replayed SP03.FlowRayEdge
+info: symplectic-ed/lean/SP03/FlowRayEdge.lean:126:0: 'SP03.Series.BoundaryRoute.edge_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayEdge.lean:127:0: 'SP03.Series.BoundaryRoute.forced_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayEdge.lean:128:0: 'SP03.Series.BoundaryRoute.edge_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9836/10920] Replayed SP03.FlowRayRequired
+info: symplectic-ed/lean/SP03/FlowRayRequired.lean:40:0: 'SP03.Series.DiagPhase.FlowPole.required_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/FlowRayRequired.lean:41:0: 'SP03.Series.DiagPhase.FlowPole.required_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9838/10920] Replayed SP03.JetFrameMoving
+info: symplectic-ed/lean/SP03/JetFrameMoving.lean:77:0: 'SP03.Series.JetFrame.moving_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9840/10920] Replayed SP03.JetSpotPlace
+info: symplectic-ed/lean/SP03/JetSpotPlace.lean:120:0: 'SP03.Series.JetSpot.imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSpotPlace.lean:121:0: 'SP03.Series.JetSpot.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9844/10920] Replayed SP03.JetSpotAxis
+info: symplectic-ed/lean/SP03/JetSpotAxis.lean:66:0: 'SP03.Series.JetSpot.Fits.axis_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSpotAxis.lean:67:0: 'SP03.Series.JetSpot.fit_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9846/10920] Replayed SP03.JetSpotSample
+info: symplectic-ed/lean/SP03/JetSpotSample.lean:36:0: 'SP03.Series.JetSpot.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9850/10920] Replayed SP03.JetAction
+info: symplectic-ed/lean/SP03/JetAction.lean:120:0: 'SP03.Series.Jet.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9856/10920] Replayed SP03.JetActionFrame
+info: symplectic-ed/lean/SP03/JetActionFrame.lean:142:0: 'SP03.Series.JetFrame.frame_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9858/10920] Replayed SP03.JetFrameSpin
+info: symplectic-ed/lean/SP03/JetFrameSpin.lean:51:0: 'SP03.Series.JetFrame.spinB_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9860/10920] Replayed SP03.JetSpotTest
+info: symplectic-ed/lean/SP03/JetSpotTest.lean:36:0: 'SP03.Series.JetSpot.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9862/10920] Replayed SP03.JetSpotTransfer
+info: symplectic-ed/lean/SP03/JetSpotTransfer.lean:84:0: 'SP03.Series.JetSpot.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9864/10920] Replayed SP03.JetSpotEval
+info: symplectic-ed/lean/SP03/JetSpotEval.lean:73:0: 'SP03.Series.JetSpot.eval_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9866/10920] Replayed SP03.JetSpotValuation
+info: symplectic-ed/lean/SP03/JetSpotValuation.lean:91:0: 'SP03.Series.JetSpot.residue_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9868/10920] Replayed SP03.JetSpotSafe
+info: symplectic-ed/lean/SP03/JetSpotSafe.lean:100:0: 'SP03.Series.JetSpot.Safe.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9870/10920] Replayed SP03.JetSpotSafeMatrix
+info: symplectic-ed/lean/SP03/JetSpotSafeMatrix.lean:83:0: 'SP03.Series.JetSpot.SafeM.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9872/10920] Replayed SP03.JetSpotSafeGrid
+info: symplectic-ed/lean/SP03/JetSpotSafeGrid.lean:63:0: 'SP03.Series.JetSpot.SafeGrid.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSpotSafeGrid.lean:64:0: 'SP03.Series.JetSpot.safe_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9874/10920] Replayed SP03.JetSpotSpin
+info: symplectic-ed/lean/SP03/JetSpotSpin.lean:134:0: 'SP03.Series.JetSpot.Fits.spin_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9876/10920] Replayed SP03.JetSpotEight
+info: symplectic-ed/lean/SP03/JetSpotEight.lean:30:0: 'SP03.Series.JetSpot.angles_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSpotEight.lean:31:0: 'SP03.Series.JetSpot.check_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9878/10920] Replayed SP03.JetSpotLift
+info: symplectic-ed/lean/SP03/JetSpotLift.lean:108:0: 'SP03.Series.JetSpot.safe_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSpotLift.lean:109:0: 'SP03.Series.JetSpot.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9884/10920] Replayed SP03.JetSecondAction
+info: symplectic-ed/lean/SP03/JetSecondAction.lean:93:0: 'SP03.Series.Jet.second_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSecondAction.lean:94:0: 'SP03.Series.Jet.second_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9890/10920] Replayed SP03.JetSecondActionFrame
+info: symplectic-ed/lean/SP03/JetSecondActionFrame.lean:94:0: 'SP03.Series.JetFrame.Second.spin_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9896/10920] Replayed SP03.JetFrameLyapVelocity
+info: symplectic-ed/lean/SP03/JetFrameLyapVelocity.lean:69:0: 'SP03.Series.JetFrame.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9904/10920] Replayed SP03.JetFrameCurve
+info: symplectic-ed/lean/SP03/JetFrameCurve.lean:84:0: 'SP03.Series.JetFrame.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9908/10920] Replayed SP03.JetFrameSpinInvariant
+info: symplectic-ed/lean/SP03/JetFrameSpinInvariant.lean:81:0: 'SP03.Series.JetFrame.spinAccel_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetFrameSpinInvariant.lean:82:0: 'SP03.Series.JetFrame.spinAccel_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9910/10920] Replayed SP03.JetFrameSpinFirst
+info: symplectic-ed/lean/SP03/JetFrameSpinFirst.lean:54:0: 'SP03.Series.JetFrame.spinFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9912/10920] Replayed SP03.JetFrameSpinSolve
+info: symplectic-ed/lean/SP03/JetFrameSpinSolve.lean:55:0: 'SP03.Series.JetFrame.spin_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9914/10920] Replayed SP03.JetSecondActionSolve
+info: symplectic-ed/lean/SP03/JetSecondActionSolve.lean:28:0: 'SP03.Series.JetFrame.spin_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9916/10920] Replayed SP03.JetExp
+info: symplectic-ed/lean/SP03/JetExp.lean:211:0: 'SP03.Series.Jet.exp_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetExp.lean:212:0: 'SP03.Series.Jet.exp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetExp.lean:213:0: 'SP03.Series.Jet.exp_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetExp.lean:214:0: 'SP03.Series.Jet.exp_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9918/10920] Replayed SP03.JetExpHigh
+info: symplectic-ed/lean/SP03/JetExpHigh.lean:132:0: 'SP03.Series.Jet.expHigh_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetExpHigh.lean:133:0: 'SP03.Series.Jet.expHigh_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetExpHigh.lean:134:0: 'SP03.Series.Jet.expHigh_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9920/10920] Replayed SP03.JetExpAdjust
+info: symplectic-ed/lean/SP03/JetExpAdjust.lean:63:0: 'SP03.Series.Jet.expHigh_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9922/10920] Replayed SP03.JetDirection
+info: symplectic-ed/lean/SP03/JetDirection.lean:76:0: 'SP03.Series.Jet.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9924/10920] Replayed SP03.JetImprove
+info: symplectic-ed/lean/SP03/JetImprove.lean:76:0: 'SP03.Series.Jet.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9926/10920] Replayed SP03.JetWalk
+info: symplectic-ed/lean/SP03/JetWalk.lean:54:0: 'SP03.Series.Jet.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9928/10920] Replayed SP03.JetConverge
+info: symplectic-ed/lean/SP03/JetConverge.lean:88:0: 'SP03.Series.Jet.assemble_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9930/10920] Replayed SP03.JetStraighten
+info: symplectic-ed/lean/SP03/JetStraighten.lean:85:0: 'SP03.Series.Jet.straighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetStraighten.lean:86:0: 'SP03.Series.Jet.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9932/10920] Replayed SP03.JetLift
+info: symplectic-ed/lean/SP03/JetLift.lean:81:0: 'SP03.Series.Jet.lift_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetLift.lean:82:0: 'SP03.Series.Jet.lift_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetLift.lean:83:0: 'SP03.Series.Jet.finite_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9934/10920] Replayed SP03.JetRamify
+info: symplectic-ed/lean/SP03/JetRamify.lean:99:0: 'SP03.Series.Jet.ramified_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9938/10920] Replayed SP03.JetHalfHit
+info: symplectic-ed/lean/SP03/JetHalfHit.lean:29:0: 'SP03.Series.JetFrame.half_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9940/10920] Replayed SP03.JetSpotOrdinary
+info: symplectic-ed/lean/SP03/JetSpotOrdinary.lean:58:0: 'SP03.Series.JetSpot.to_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetSpotOrdinary.lean:59:0: 'SP03.Series.JetSpot.Station.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9942/10920] Replayed SP03.JetHalfFree
+info: symplectic-ed/lean/SP03/JetHalfFree.lean:59:0: 'SP03.Series.Jet.half_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9944/10920] Replayed SP03.JetSpotFrame
+info: symplectic-ed/lean/SP03/JetSpotFrame.lean:56:0: 'SP03.Series.JetSpot.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9948/10920] Replayed SP03.JetActionTrace
+info: symplectic-ed/lean/SP03/JetActionTrace.lean:93:0: 'SP03.Series.JetFrame.choose_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetActionTrace.lean:94:0: 'SP03.Series.JetFrame.term_from_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9950/10920] Replayed SP03.JetActionVelocity
+info: symplectic-ed/lean/SP03/JetActionVelocity.lean:27:0: 'SP03.Series.JetFrame.span_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9952/10920] Replayed SP03.JetActionMoving
+info: symplectic-ed/lean/SP03/JetActionMoving.lean:25:0: 'SP03.Series.JetFrame.moving_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9954/10920] Replayed SP03.JetFixed
+info: symplectic-ed/lean/SP03/JetFixed.lean:59:0: 'SP03.Series.Jet.sizes' depends on axioms: [propext, Classical.choice]
+info: symplectic-ed/lean/SP03/JetFixed.lean:60:0: 'SP03.Series.Jet.Fixed.exampleOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetFixed.lean:61:0: 'SP03.Series.Jet.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9956/10920] Replayed SP03.JetMoving
+info: symplectic-ed/lean/SP03/JetMoving.lean:81:0: 'SP03.Series.Jet.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMoving.lean:82:0: 'SP03.Series.Jet.all_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMoving.lean:83:0: 'SP03.Series.Jet.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMoving.lean:84:0: 'SP03.Series.Jet.with_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMoving.lean:85:0: 'SP03.Series.Jet.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMoving.lean:86:0: 'SP03.Series.Jet.odd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMoving.lean:87:0: 'SP03.Series.Jet.six_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMoving.lean:88:0: 'SP03.Series.Jet.six_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9958/10920] Replayed SP03.JetHalfCount
+info: symplectic-ed/lean/SP03/JetHalfCount.lean:128:0: 'SP03.Series.Jet.half_count_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetHalfCount.lean:129:0: 'SP03.Series.Jet.half_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9960/10920] Replayed SP03.JetStationary
+info: symplectic-ed/lean/SP03/JetStationary.lean:61:0: 'SP03.Series.Jet.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetStationary.lean:62:0: 'SP03.Series.Jet.stationary_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetStationary.lean:63:0: 'SP03.Series.Jet.regular_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetStationary.lean:64:0: 'SP03.Series.Jet.degree_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetStationary.lean:65:0: 'SP03.Series.Jet.odd_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetStationary.lean:66:0: 'SP03.Series.Jet.sector_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9964/10920] Replayed SP03.JetSpotMarkMap
+info: symplectic-ed/lean/SP03/JetSpotMarkMap.lean:99:0: 'SP03.Series.JetSpot.PlanMatch.dlin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9966/10920] Replayed SP03.JetSpotMarkSample
+info: symplectic-ed/lean/SP03/JetSpotMarkSample.lean:23:0: 'SP03.Series.JetSpot.check_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9968/10920] Replayed SP03.JetSpotMarkUnits
+info: symplectic-ed/lean/SP03/JetSpotMarkUnits.lean:76:0: 'SP03.Series.JetSpot.mark_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9970/10920] Replayed SP03.JetSpotParity
+info: symplectic-ed/lean/SP03/JetSpotParity.lean:121:0: 'SP03.Series.JetSpot.mark_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9972/10920] Replayed SP03.JetMarkPerm
+info: symplectic-ed/lean/SP03/JetMarkPerm.lean:92:0: 'SP03.Series.JetMark.permuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMarkPerm.lean:93:0: 'SP03.Series.JetMark.row_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9980/10920] Replayed SP03.JetThirdAction
+info: symplectic-ed/lean/SP03/JetThirdAction.lean:37:0: 'SP03.Series.Jet.third_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9982/10920] Replayed SP03.JetFrameMarkExtra
+info: symplectic-ed/lean/SP03/JetFrameMarkExtra.lean:41:0: 'SP03.Series.JetFrame.markExtra_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9984/10920] Replayed SP03.JetThirdActionFrame
+info: symplectic-ed/lean/SP03/JetThirdActionFrame.lean:117:0: 'SP03.Series.JetFrame.Third.mark_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9994/10920] Replayed SP03.JetFrameCube
+info: symplectic-ed/lean/SP03/JetFrameCube.lean:72:0: 'SP03.Series.JetFrame.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9998/10920] Replayed SP03.JetFrameMarkStationary
+info: symplectic-ed/lean/SP03/JetFrameMarkStationary.lean:45:0: 'SP03.Series.JetFrame.markStationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10000/10920] Replayed SP03.JetFrameMarkDelta
+info: symplectic-ed/lean/SP03/JetFrameMarkDelta.lean:53:0: 'SP03.Series.JetFrame.markDelta_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetFrameMarkDelta.lean:54:0: 'SP03.Series.JetFrame.markAccel_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10004/10920] Replayed SP03.JetFrameMarkSolve
+info: symplectic-ed/lean/SP03/JetFrameMarkSolve.lean:62:0: 'SP03.Series.JetFrame.mark_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10006/10920] Replayed SP03.JetThirdActionSolve
+info: symplectic-ed/lean/SP03/JetThirdActionSolve.lean:47:0: 'SP03.Series.JetFrame.mark_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetThirdActionSolve.lean:48:0: 'SP03.Series.JetFrame.third_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10008/10920] Replayed SP03.JetThirdActionCount
+info: symplectic-ed/lean/SP03/JetThirdActionCount.lean:117:0: 'SP03.Series.Jet.Mixed.marks_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetThirdActionCount.lean:118:0: 'SP03.Series.Jet.Mixed.all_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10010/10920] Replayed SP03.JetFreeEscape
+info: symplectic-ed/lean/SP03/JetFreeEscape.lean:67:0: 'SP03.Series.Jet.equal_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetFreeEscape.lean:68:0: 'SP03.Series.Jet.ray_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10012/10920] Replayed SP03.JetFreeCurve
+info: symplectic-ed/lean/SP03/JetFreeCurve.lean:77:0: 'SP03.Series.Jet.first_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10022/10920] Replayed SP03.JetFrameTraceTest
+info: symplectic-ed/lean/SP03/JetFrameTraceTest.lean:56:0: 'SP03.Series.JetFrame.TraceFlow.traceL_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10024/10920] Replayed SP03.JetSpotTraceTerms
+info: symplectic-ed/lean/SP03/JetSpotTraceTerms.lean:55:0: 'SP03.Series.JetSpot.Fits.t_z'' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10026/10920] Replayed SP03.JetSpotTraceReg
+info: symplectic-ed/lean/SP03/JetSpotTraceReg.lean:95:0: 'SP03.Series.JetSpot.Fits.t_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10028/10920] Replayed SP03.JetSpotTraceFlow
+info: symplectic-ed/lean/SP03/JetSpotTraceFlow.lean:99:0: 'SP03.Series.JetSpot.Fits.t_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10030/10920] Replayed SP03.JetSpotTraceSample
+info: symplectic-ed/lean/SP03/JetSpotTraceSample.lean:34:0: 'SP03.Series.JetSpot.Trace.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10032/10920] Replayed SP03.JetSpotTraceTests
+info: symplectic-ed/lean/SP03/JetSpotTraceTests.lean:82:0: 'SP03.Series.JetSpot.Trace.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10034/10920] Replayed SP03.JetSpotTraceLift
+info: symplectic-ed/lean/SP03/JetSpotTraceLift.lean:96:0: 'SP03.Series.JetSpot.Trace.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10040/10920] Replayed SP03.JetFourthActionStretch
+info: symplectic-ed/lean/SP03/JetFourthActionStretch.lean:114:0: 'SP03.Series.Jet.Action.fourth_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10042/10920] Replayed SP03.JetFourthActionScale
+info: symplectic-ed/lean/SP03/JetFourthActionScale.lean:103:0: 'SP03.Series.Jet.Action.adjusted_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10048/10920] Replayed SP03.JetFourthActionClear
+info: symplectic-ed/lean/SP03/JetFourthActionClear.lean:56:0: 'SP03.Series.Jet.Action.quad_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10050/10920] Replayed SP03.JetFourthActionFrame
+info: symplectic-ed/lean/SP03/JetFourthActionFrame.lean:74:0: 'SP03.Series.JetFrame.Fourth.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10052/10920] Replayed SP03.JetTraceAffine
+info: symplectic-ed/lean/SP03/JetTraceAffine.lean:64:0: 'SP03.Series.JetFrame.tS''_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetTraceAffine.lean:65:0: 'SP03.Series.JetFrame.tZ''_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10054/10920] Replayed SP03.JetTraceScalar
+info: symplectic-ed/lean/SP03/JetTraceScalar.lean:73:0: 'SP03.Series.JetFrame.Tri.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10056/10920] Replayed SP03.JetTraceBlock
+info: symplectic-ed/lean/SP03/JetTraceBlock.lean:73:0: 'SP03.Series.JetFrame.TriB.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10060/10920] Replayed SP03.JetTraceQuotient
+info: symplectic-ed/lean/SP03/JetTraceQuotient.lean:89:0: 'SP03.Series.JetFrame.quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10062/10920] Replayed SP03.JetTraceReg
+info: symplectic-ed/lean/SP03/JetTraceReg.lean:85:0: 'SP03.Series.JetFrame.regular_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10064/10920] Replayed SP03.JetTraceSolve
+info: symplectic-ed/lean/SP03/JetTraceSolve.lean:71:0: 'SP03.Series.JetFrame.trace_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10066/10920] Replayed SP03.JetTraceOrdinary
+info: symplectic-ed/lean/SP03/JetTraceOrdinary.lean:91:0: 'SP03.Series.JetFrame.ordinary_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10068/10920] Replayed SP03.JetFourthActionPole
+info: symplectic-ed/lean/SP03/JetFourthActionPole.lean:90:0: 'SP03.Series.JetFrame.Normalize.before_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10070/10920] Replayed SP03.JetFourthActionCorrected
+info: symplectic-ed/lean/SP03/JetFourthActionCorrected.lean:47:0: 'SP03.Series.JetFrame.Fourth.action_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10080/10920] Replayed SP03.JetTraceTransfer
+info: symplectic-ed/lean/SP03/JetTraceTransfer.lean:31:0: 'SP03.Series.JetFrame.input_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10084/10920] Replayed SP03.JetTraceSteady
+info: symplectic-ed/lean/SP03/JetTraceSteady.lean:161:0: 'SP03.Series.JetFrame.steady_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10086/10920] Replayed SP03.JetTraceBefore
+info: symplectic-ed/lean/SP03/JetTraceBefore.lean:72:0: 'SP03.Series.JetFrame.before_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10088/10920] Replayed SP03.JetTraceShell
+info: symplectic-ed/lean/SP03/JetTraceShell.lean:43:0: 'SP03.Series.JetFrame.trace_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10096/10920] Replayed SP03.JetFrameTraceFourth
+info: symplectic-ed/lean/SP03/JetFrameTraceFourth.lean:88:0: 'SP03.Series.JetFrame.TraceFlow.quartic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10100/10920] Replayed SP03.JetFrameTraceSolve
+info: symplectic-ed/lean/SP03/JetFrameTraceSolve.lean:80:0: 'SP03.Series.JetFrame.TraceFlow.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10102/10920] Replayed SP03.JetFourthActionSolve
+info: symplectic-ed/lean/SP03/JetFourthActionSolve.lean:58:0: 'SP03.Series.JetFrame.trace_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetFourthActionSolve.lean:59:0: 'SP03.Series.JetFrame.trace_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10104/10920] Replayed SP03.JetSpotTraceIdentities
+info: symplectic-ed/lean/SP03/JetSpotTraceIdentities.lean:44:0: 'SP03.Series.JetSpot.trace_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10106/10920] Replayed SP03.JetTraceLeft
+info: symplectic-ed/lean/SP03/JetTraceLeft.lean:82:0: 'SP03.Series.JetFrame.trace_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10108/10920] Replayed SP03.ConeVelocity
+info: symplectic-ed/lean/SP03/ConeVelocity.lean:76:0: 'SP03.Series.PoleVariation.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeVelocity.lean:77:0: 'SP03.Series.PoleVariation.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10110/10920] Replayed SP03.ConeConstants
+info: symplectic-ed/lean/SP03/ConeConstants.lean:68:0: 'SP03.Series.PoleVariation.supplies' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10112/10920] Replayed SP03.ConeIncidence
+info: symplectic-ed/lean/SP03/ConeIncidence.lean:51:0: 'SP03.Series.PoleVariation.full_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeIncidence.lean:52:0: 'SP03.Series.PoleVariation.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10114/10920] Replayed SP03.ConeCutoff
+info: symplectic-ed/lean/SP03/ConeCutoff.lean:92:0: 'SP03.Series.PoleVariation.cost_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeCutoff.lean:93:0: 'SP03.Series.PoleVariation.cost_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeCutoff.lean:94:0: 'SP03.Series.PoleVariation.compare_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10116/10920] Replayed SP03.ConeProductClear
+info: symplectic-ed/lean/SP03/ConeProductClear.lean:85:0: 'SP03.Series.PoleVariation.CutProduct.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10118/10920] Replayed SP03.ConeProduct
+info: symplectic-ed/lean/SP03/ConeProduct.lean:77:0: 'SP03.Series.PoleVariation.CutProduct.uniform_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeProduct.lean:78:0: 'SP03.Series.PoleVariation.product_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10120/10920] Replayed SP03.ConeProfile
+info: symplectic-ed/lean/SP03/ConeProfile.lean:120:0: 'SP03.Series.PoleVariation.firstOrder_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeProfile.lean:121:0: 'SP03.Series.PoleVariation.multiplicity_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeProfile.lean:122:0: 'SP03.Series.PoleVariation.compare_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10122/10920] Replayed SP03.EscapeCeilSectors
+info: symplectic-ed/lean/SP03/EscapeCeilSectors.lean:145:0: 'SP03.Series.EscapeCeil.distinct_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilSectors.lean:146:0: 'SP03.Series.EscapeCeil.base_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilSectors.lean:147:0: 'SP03.Series.EscapeCeil.change_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10124/10920] Replayed SP03.EscapeCeilTransfer
+info: symplectic-ed/lean/SP03/EscapeCeilTransfer.lean:150:0: 'SP03.Series.EscapeCeil.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilTransfer.lean:151:0: 'SP03.Series.EscapeCeil.same_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilTransfer.lean:152:0: 'SP03.Series.EscapeCeil.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10126/10920] Replayed SP03.JetMarked
+info: symplectic-ed/lean/SP03/JetMarked.lean:34:0: 'SP03.Series.JetMark.marked_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10128/10920] Replayed SP03.JetMarksFinal
+info: symplectic-ed/lean/SP03/JetMarksFinal.lean:67:0: 'SP03.Series.Jet.regular_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMarksFinal.lean:68:0: 'SP03.Series.Jet.degree_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMarksFinal.lean:69:0: 'SP03.Series.Jet.odd_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMarksFinal.lean:70:0: 'SP03.Series.Jet.cases_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetMarksFinal.lean:71:0: 'SP03.Series.Jet.window_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10130/10920] Replayed SP03.JetTraceHit
+info: symplectic-ed/lean/SP03/JetTraceHit.lean:28:0: 'SP03.Series.JetSpot.Trace.Contact.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10132/10920] Replayed SP03.JetCombined
+info: symplectic-ed/lean/SP03/JetCombined.lean:114:0: 'SP03.Series.Jet.Combined.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10134/10920] Replayed SP03.JetCount
+info: symplectic-ed/lean/SP03/JetCount.lean:81:0: 'SP03.Series.Jet.all_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetCount.lean:82:0: 'SP03.Series.Jet.regular_and_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetCount.lean:83:0: 'SP03.Series.Jet.degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetCount.lean:84:0: 'SP03.Series.Jet.odd_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetCount.lean:85:0: 'SP03.Series.Jet.case_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetCount.lean:86:0: 'SP03.Series.Jet.case_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetCount.lean:87:0: 'SP03.Series.Jet.sector_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10136/10920] Replayed SP03.JetDeformation
+info: symplectic-ed/lean/SP03/JetDeformation.lean:55:0: 'SP03.Series.Jet.escape_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetDeformation.lean:56:0: 'SP03.Series.Jet.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10138/10920] Replayed SP03.JetEquation
+info: symplectic-ed/lean/SP03/JetEquation.lean:80:0: 'SP03.Series.Jet.centre_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetEquation.lean:81:0: 'SP03.Series.Jet.index_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetEquation.lean:82:0: 'SP03.Series.Jet.exact_iff_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetEquation.lean:83:0: 'SP03.Series.Jet.equation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetEquation.lean:84:0: 'SP03.Series.Jet.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetEquation.lean:85:0: 'SP03.Series.Jet.exact_iff_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetEquation.lean:86:0: 'SP03.Series.Jet.from_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/JetEquation.lean:87:0: 'SP03.Series.Jet.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10140/10920] Replayed SP03.ConeDrive
+info: symplectic-ed/lean/SP03/ConeDrive.lean:86:0: 'SP03.Series.PoleVariation.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeDrive.lean:87:0: 'SP03.Series.PoleVariation.Ready.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeDrive.lean:88:0: 'SP03.Series.PoleVariation.free_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10142/10920] Replayed SP03.ConeProbe
+info: symplectic-ed/lean/SP03/ConeProbe.lean:72:0: 'SP03.Series.PoleVariation.probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10144/10920] Replayed SP03.ConeRead
+info: symplectic-ed/lean/SP03/ConeRead.lean:80:0: 'SP03.Series.PoleVariation.reading_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeRead.lean:81:0: 'SP03.Series.PoleVariation.reading_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10146/10920] Replayed SP03.ConeSubstitute
+info: symplectic-ed/lean/SP03/ConeSubstitute.lean:99:0: 'SP03.Series.PoleVariation.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10148/10920] Replayed SP03.ConeBridge
+info: symplectic-ed/lean/SP03/ConeBridge.lean:81:0: 'SP03.Series.PoleVariation.rigid_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeBridge.lean:82:0: 'SP03.Series.PoleVariation.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10150/10920] Replayed SP03.ConeBalance
+info: symplectic-ed/lean/SP03/ConeBalance.lean:57:0: 'SP03.Series.PoleVariation.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeBalance.lean:82:0: 'SP03.Series.PoleVariation.cutoff_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeBalance.lean:83:0: 'SP03.Series.PoleVariation.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeBalance.lean:84:0: 'SP03.Series.PoleVariation.through_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeBalance.lean:85:0: 'SP03.Series.PoleVariation.singular_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeBalance.lean:86:0: 'SP03.Series.PoleVariation.thirteen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10152/10920] Replayed SP03.ConeCriterion
+info: symplectic-ed/lean/SP03/ConeCriterion.lean:48:0: 'SP03.Series.PoleVariation.polar_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeCriterion.lean:49:0: 'SP03.Series.PoleVariation.chart_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ConeCriterion.lean:50:0: 'SP03.Series.PoleVariation.chart_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10154/10920] Replayed SP03.EscapeCeilCount
+info: symplectic-ed/lean/SP03/EscapeCeilCount.lean:160:0: 'SP03.Series.EscapeCeil.local_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilCount.lean:161:0: 'SP03.Series.EscapeCeil.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilCount.lean:162:0: 'SP03.Series.EscapeCeil.degree_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilCount.lean:163:0: 'SP03.Series.EscapeCeil.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10156/10920] Replayed SP03.EscapeCeilGrid
+info: symplectic-ed/lean/SP03/EscapeCeilGrid.lean:146:0: 'SP03.Series.EscapeCeil.Grid.no_late_ramification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilGrid.lean:147:0: 'SP03.Series.EscapeCeil.Grid.prefix_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10158/10920] Replayed SP03.EscapeCeilCheck
+info: symplectic-ed/lean/SP03/EscapeCeilCheck.lean:119:0: 'SP03.Series.EscapeCeil.Grid.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilCheck.lean:120:0: 'SP03.Series.EscapeCeil.Grid.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10160/10920] Replayed SP03.EscapeCeilExact
+info: symplectic-ed/lean/SP03/EscapeCeilExact.lean:114:0: 'SP03.Series.EscapeCeil.Grid.from_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilExact.lean:115:0: 'SP03.Series.EscapeCeil.Grid.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilExact.lean:116:0: 'SP03.Series.EscapeCeil.Grid.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilExact.lean:117:0: 'SP03.Series.EscapeCeil.Grid.sizes' does not depend on any axioms
+ℹ [10162/10920] Replayed SP03.EscapeCeilPeriod
+info: symplectic-ed/lean/SP03/EscapeCeilPeriod.lean:133:0: 'SP03.Series.EscapeCeil.Grid.least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilPeriod.lean:134:0: 'SP03.Series.EscapeCeil.Grid.local_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilPeriod.lean:135:0: 'SP03.Series.EscapeCeil.Grid.primitive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10164/10920] Replayed SP03.EscapeCeilHeight
+info: symplectic-ed/lean/SP03/EscapeCeilHeight.lean:87:0: 'SP03.Series.EscapeCeil.Grid.order_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilHeight.lean:88:0: 'SP03.Series.EscapeCeil.Grid.on_ray_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilHeight.lean:89:0: 'SP03.Series.EscapeCeil.Grid.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilHeight.lean:90:0: 'SP03.Series.EscapeCeil.Grid.depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10166/10920] Replayed SP03.EscapeCeilEquality
+info: symplectic-ed/lean/SP03/EscapeCeilEquality.lean:123:0: 'SP03.Series.EscapeCeil.Grid.covered_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10168/10920] Replayed SP03.EscapeCeilInventory
+info: symplectic-ed/lean/SP03/EscapeCeilInventory.lean:93:0: 'SP03.Series.EscapeCeil.Grid.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilInventory.lean:94:0: 'SP03.Series.EscapeCeil.Grid.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeilInventory.lean:95:0: 'SP03.Series.EscapeCeil.Grid.test_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10170/10920] Replayed SP03.EscapeCeil
+info: symplectic-ed/lean/SP03/EscapeCeil.lean:183:0: 'SP03.Series.EscapeCeil.outside_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeil.lean:184:0: 'SP03.Series.EscapeCeil.degree_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeil.lean:185:0: 'SP03.Series.EscapeCeil.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeil.lean:186:0: 'SP03.Series.EscapeCeil.Grid.classification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeil.lean:187:0: 'SP03.Series.EscapeCeil.Grid.local_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeil.lean:188:0: 'SP03.Series.EscapeCeil.Grid.local_iff_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeil.lean:189:0: 'SP03.Series.EscapeCeil.Grid.degree_iff_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/EscapeCeil.lean:190:0: 'SP03.Series.EscapeCeil.Grid.from_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10172/10920] Replayed SP03.SymmetricCutCeiling
+info: symplectic-ed/lean/SP03/SymmetricCutCeiling.lean:66:0: 'SP03.SymmetricCut.eight_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutCeiling.lean:67:0: 'SP03.SymmetricCut.exact_iff_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutCeiling.lean:68:0: 'SP03.SymmetricCut.exact_iff_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutCeiling.lean:69:0: 'SP03.SymmetricCut.equation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutCeiling.lean:70:0: 'SP03.SymmetricCut.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutCeiling.lean:71:0: 'SP03.SymmetricCut.outside_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10174/10920] Replayed SP03.SymmetricCutRank
+info: symplectic-ed/lean/SP03/SymmetricCutRank.lean:72:0: 'SP03.SymmetricCut.rank_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutRank.lean:73:0: 'SP03.SymmetricCut.short_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutRank.lean:74:0: 'SP03.SymmetricCut.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutRank.lean:75:0: 'SP03.SymmetricCut.one_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10176/10920] Replayed SP03.SymmetricCutComplete
+info: symplectic-ed/lean/SP03/SymmetricCutComplete.lean:92:0: 'SP03.SymmetricCut.terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutComplete.lean:93:0: 'SP03.SymmetricCut.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutComplete.lean:94:0: 'SP03.SymmetricCut.single_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10178/10920] Replayed SP03.SymmetricCutThirtyTwo
+info: symplectic-ed/lean/SP03/SymmetricCutThirtyTwo.lean:110:0: 'SP03.SymmetricCut.chart_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutThirtyTwo.lean:111:0: 'SP03.SymmetricCut.through_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutThirtyTwo.lean:112:0: 'SP03.SymmetricCut.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10180/10920] Replayed SP03.ProjectiveCeilExclusion
+info: symplectic-ed/lean/SP03/ProjectiveCeilExclusion.lean:76:0: 'SP03.Series.ProjectiveCeil.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ProjectiveCeilExclusion.lean:77:0: 'SP03.Series.ProjectiveCeil.residual_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10182/10920] Replayed SP03.ProjectiveCeil
+info: symplectic-ed/lean/SP03/ProjectiveCeil.lean:98:0: 'SP03.Series.ProjectiveCeil.Graded.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ProjectiveCeil.lean:99:0: 'SP03.Series.ProjectiveCeil.Graded.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/ProjectiveCeil.lean:100:0: 'SP03.Series.ProjectiveCeil.Graded.conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10184/10920] Replayed SP03.SymmetricCutComparison
+info: symplectic-ed/lean/SP03/SymmetricCutComparison.lean:89:0: 'SP03.SymmetricCut.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutComparison.lean:90:0: 'SP03.SymmetricCut.budget_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutComparison.lean:91:0: 'SP03.SymmetricCut.singular_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymmetricCutComparison.lean:92:0: 'SP03.SymmetricCut.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10188/10920] Replayed SP03.SymCompressField
+info: symplectic-ed/lean/SP03/SymCompressField.lean:161:0: 'SP03.SymmetricCut.Compressed.Residue.cut_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10190/10920] Replayed SP03.SymCompressResidue
+info: symplectic-ed/lean/SP03/SymCompressResidue.lean:157:0: 'SP03.SymmetricCut.Compressed.Residue.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressResidue.lean:158:0: 'SP03.SymmetricCut.Compressed.Residue.recycled_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10192/10920] Replayed SP03.SymCompressResidueRank
+info: symplectic-ed/lean/SP03/SymCompressResidueRank.lean:83:0: 'SP03.SymmetricCut.Compressed.Residue.test_with_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressResidueRank.lean:84:0: 'SP03.SymmetricCut.Compressed.Residue.rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressResidueRank.lean:85:0: 'SP03.SymmetricCut.Compressed.Residue.recycled_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressResidueRank.lean:86:0: 'SP03.SymmetricCut.Compressed.Residue.ordinary_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10194/10920] Replayed SP03.SymCompressPencil
+info: symplectic-ed/lean/SP03/SymCompressPencil.lean:163:0: 'SP03.SymmetricCut.Compressed.Pencil.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressPencil.lean:164:0: 'SP03.SymmetricCut.Compressed.Pencil.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressPencil.lean:165:0: 'SP03.SymmetricCut.Compressed.Pencil.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressPencil.lean:166:0: 'SP03.SymmetricCut.Compressed.Pencil.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10196/10920] Replayed SP03.SymCompressSector
+info: symplectic-ed/lean/SP03/SymCompressSector.lean:85:0: 'SP03.SymmetricCut.Compressed.Pencil.one_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressSector.lean:86:0: 'SP03.SymmetricCut.Compressed.Pencil.one_sector_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressSector.lean:87:0: 'SP03.SymmetricCut.Compressed.Pencil.rank_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10198/10920] Replayed SP03.SymRankClosure
+info: symplectic-ed/lean/SP03/SymRankClosure.lean:130:0: 'SP03.SymmetricCut.Compressed.Pencil.close_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10200/10920] Replayed SP03.SymCompressAction
+info: symplectic-ed/lean/SP03/SymCompressAction.lean:135:0: 'SP03.SymmetricCut.Compressed.project32_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10202/10920] Replayed SP03.SymCompressRows
+info: symplectic-ed/lean/SP03/SymCompressRows.lean:128:0: 'SP03.SymmetricCut.Compressed.sector_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressRows.lean:129:0: 'SP03.SymmetricCut.Compressed.projectedRows_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressRows.lean:130:0: 'SP03.SymmetricCut.Compressed.projectedRows_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10204/10920] Replayed SP03.SymCompressRank
+info: symplectic-ed/lean/SP03/SymCompressRank.lean:129:0: 'SP03.SymmetricCut.Compressed.filtered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressRank.lean:130:0: 'SP03.SymmetricCut.Compressed.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressRank.lean:131:0: 'SP03.SymmetricCut.Compressed.cutoff32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressRank.lean:132:0: 'SP03.SymmetricCut.Compressed.recycled_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10206/10920] Replayed SP03.SymCompressMinor
+info: symplectic-ed/lean/SP03/SymCompressMinor.lean:118:0: 'SP03.SymmetricCut.Compressed.augmented_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressMinor.lean:119:0: 'SP03.SymmetricCut.Compressed.sector_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressMinor.lean:120:0: 'SP03.SymmetricCut.Compressed.full_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10208/10920] Replayed SP03.SymPlaceLift
+info: symplectic-ed/lean/SP03/SymPlaceLift.lean:117:0: 'SP03.SymmetricCut.Place.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPlaceLift.lean:118:0: 'SP03.SymmetricCut.Place.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10212/10920] Replayed SP03.SymPlaceBoundary
+info: symplectic-ed/lean/SP03/SymPlaceBoundary.lean:101:0: 'SP03.SymmetricCut.Place.family_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPlaceBoundary.lean:102:0: 'SP03.SymmetricCut.Place.one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10214/10920] Replayed SP03.SymCompressFinal
+info: symplectic-ed/lean/SP03/SymCompressFinal.lean:47:0: 'SP03.SymmetricCut.Compressed.Residue.one_prime_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressFinal.lean:48:0: 'SP03.SymmetricCut.Compressed.Residue.one_prime_recycled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressFinal.lean:49:0: 'SP03.SymmetricCut.Compressed.Residue.one_prime_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10216/10920] Replayed SP03.SymCompressCubic
+info: symplectic-ed/lean/SP03/SymCompressCubic.lean:159:0: 'SP03.SymmetricCut.Compressed.Pencil.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressCubic.lean:160:0: 'SP03.SymmetricCut.Compressed.Pencil.cubic_generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10218/10920] Replayed SP03.SymCompressOrbit
+info: symplectic-ed/lean/SP03/SymCompressOrbit.lean:92:0: 'SP03.SymmetricCut.Compressed.Residue.sector_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressOrbit.lean:93:0: 'SP03.SymmetricCut.Compressed.Residue.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressOrbit.lean:94:0: 'SP03.SymmetricCut.Compressed.Residue.generated_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10220/10920] Replayed SP03.SymCompressMarked
+info: symplectic-ed/lean/SP03/SymCompressMarked.lean:109:0: 'SP03.SymmetricCut.Compressed.Marked.sign_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressMarked.lean:110:0: 'SP03.SymmetricCut.Compressed.Marked.anchor_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressMarked.lean:111:0: 'SP03.SymmetricCut.Compressed.Marked.moving_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10222/10920] Replayed SP03.SymRankMarked
+info: symplectic-ed/lean/SP03/SymRankMarked.lean:57:0: 'SP03.SymRank.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymRankMarked.lean:58:0: 'SP03.SymRank.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymRankMarked.lean:59:0: 'SP03.SymRank.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10224/10920] Replayed SP03.SymCompressHidden
+info: symplectic-ed/lean/SP03/SymCompressHidden.lean:59:0: 'SP03.SymmetricCut.Compressed.Marked.quadratic_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressHidden.lean:60:0: 'SP03.SymmetricCut.Compressed.Marked.cubic_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressHidden.lean:61:0: 'SP03.SymmetricCut.Compressed.Marked.marked_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10226/10920] Replayed SP03.SymCompressFrame
+info: symplectic-ed/lean/SP03/SymCompressFrame.lean:121:0: 'SP03.SymmetricCut.Compressed.Marked.frame_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10228/10920] Replayed SP03.SymCompressSection
+info: symplectic-ed/lean/SP03/SymCompressSection.lean:147:0: 'SP03.SymmetricCut.Compressed.Marked.section_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressSection.lean:148:0: 'SP03.SymmetricCut.Compressed.Marked.proj_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCompressSection.lean:149:0: 'SP03.SymmetricCut.Compressed.Marked.reconstruct_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10230/10920] Replayed SP03.SymCompressTail
+info: symplectic-ed/lean/SP03/SymCompressTail.lean:150:0: 'SP03.SymmetricCut.Compressed.Marked.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10232/10920] Replayed SP03.SymHiddenComplete
+info: symplectic-ed/lean/SP03/SymHiddenComplete.lean:38:0: 'SP03.SymHidden.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymHiddenComplete.lean:39:0: 'SP03.SymHidden.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10234/10920] Replayed SP03.SymRankStack
+info: symplectic-ed/lean/SP03/SymRankStack.lean:115:0: 'SP03.SymRank.Stack.stack_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymRankStack.lean:116:0: 'SP03.SymRank.Stack.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10236/10920] Replayed SP03.SymPlaceRows
+info: symplectic-ed/lean/SP03/SymPlaceRows.lean:93:0: 'SP03.SymmetricCut.Place.power_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10238/10920] Replayed SP03.SymPlaceGeneric
+info: symplectic-ed/lean/SP03/SymPlaceGeneric.lean:123:0: 'SP03.SymmetricCut.Place.power_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPlaceGeneric.lean:124:0: 'SP03.SymmetricCut.Place.field_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10242/10920] Replayed SP03.SymPlaceOpen
+info: symplectic-ed/lean/SP03/SymPlaceOpen.lean:93:0: 'SP03.SymmetricCut.Place.rank_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10244/10920] Replayed SP03.SymPlaceComplete
+info: symplectic-ed/lean/SP03/SymPlaceComplete.lean:97:0: 'SP03.SymmetricCut.Place.common_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPlaceComplete.lean:98:0: 'SP03.SymmetricCut.Place.stable_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPlaceComplete.lean:99:0: 'SP03.SymmetricCut.Place.certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10246/10920] Replayed SP03.SymRankResult
+info: symplectic-ed/lean/SP03/SymRankResult.lean:53:0: 'SP03.SymRank.residue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymRankResult.lean:54:0: 'SP03.SymRank.exact_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymRankResult.lean:55:0: 'SP03.SymRank.exact_of_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymRankResult.lean:56:0: 'SP03.SymRank.exact_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10248/10920] Replayed SP03.SymThreeTrace
+info: symplectic-ed/lean/SP03/SymThreeTrace.lean:65:0: 'SP03.SymmetricCut.Place.Three.signed_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10250/10920] Replayed SP03.SymTracePlaceLeading
+info: symplectic-ed/lean/SP03/SymTracePlaceLeading.lean:163:0: 'SP03.SymmetricCut.Place.TracePole.leading_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlaceLeading.lean:164:0: 'SP03.SymmetricCut.Place.TracePole.leading_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10252/10920] Replayed SP03.SymTracePlace
+info: symplectic-ed/lean/SP03/SymTracePlace.lean:106:0: 'SP03.SymmetricCut.Place.TracePole.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlace.lean:107:0: 'SP03.SymmetricCut.Place.TracePole.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10254/10920] Replayed SP03.SymTracePlaceRows
+info: symplectic-ed/lean/SP03/SymTracePlaceRows.lean:186:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.marked_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlaceRows.lean:187:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlaceRows.lean:188:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10256/10920] Replayed SP03.SymTracePlaceSteps
+info: symplectic-ed/lean/SP03/SymTracePlaceSteps.lean:192:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlaceSteps.lean:193:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlaceSteps.lean:194:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.generator_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlaceSteps.lean:195:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.commute_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlaceSteps.lean:196:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.table_of_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlaceSteps.lean:197:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTracePlaceSteps.lean:198:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10258/10920] Replayed SP03.SymTraceSpectral
+info: symplectic-ed/lean/SP03/SymTraceSpectral.lean:90:0: 'SP03.SymmetricCut.Place.TracePole.normalized_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceSpectral.lean:91:0: 'SP03.SymmetricCut.Place.TracePole.residual_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceSpectral.lean:93:0: 'SP03.SymmetricCut.Place.TracePole.spectral_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceSpectral.lean:94:0: 'SP03.SymmetricCut.Place.TracePole.gram_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10260/10920] Replayed SP03.SymTraceUnitLift
+info: symplectic-ed/lean/SP03/SymTraceUnitLift.lean:95:0: 'SP03.SymmetricCut.Place.TraceUnit.Schur.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceUnitLift.lean:96:0: 'SP03.SymmetricCut.Place.TraceUnit.Schur.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10262/10920] Replayed SP03.SymTraceUnitLaw
+info: symplectic-ed/lean/SP03/SymTraceUnitLaw.lean:109:0: 'SP03.SymmetricCut.Place.TraceUnit.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceUnitLaw.lean:110:0: 'SP03.SymmetricCut.Place.TraceUnit.oriented_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10264/10920] Replayed SP03.SymTraceResult
+info: symplectic-ed/lean/SP03/SymTraceResult.lean:47:0: 'SP03.SymmetricCut.Place.TracePole.law_of_adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceResult.lean:48:0: 'SP03.SymmetricCut.Place.TracePole.exact_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymTraceResult.lean:49:0: 'SP03.SymmetricCut.Place.TracePole.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10266/10920] Replayed SP03.SymSpectrumJoint
+info: symplectic-ed/lean/SP03/SymSpectrumJoint.lean:160:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumJoint.lean:161:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.Balanced.intertwine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [10270/10920] Replayed SP03.SymSpectrumPole
+info: symplectic-ed/lean/SP03/SymSpectrumPole.lean:89:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.Joint.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumPole.lean:113:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.Joint.error_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumPole.lean:114:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.Joint.error_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [10272/10920] Replayed SP03.SymSpectrumRank
+info: symplectic-ed/lean/SP03/SymSpectrumRank.lean:134:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.Joint.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumRank.lean:135:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.Joint.rank_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumRank.lean:136:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.gram_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10274/10920] Replayed SP03.SymSpectrumResidual
+info: symplectic-ed/lean/SP03/SymSpectrumResidual.lean:168:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumResidual.lean:169:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10276/10920] Replayed SP03.SymSpectrumFactor
+info: symplectic-ed/lean/SP03/SymSpectrumFactor.lean:84:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10278/10920] Replayed SP03.SymSpectrumProject
+info: symplectic-ed/lean/SP03/SymSpectrumProject.lean:118:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.projectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumProject.lean:119:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.normalized_projectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [10280/10920] Replayed SP03.SymSpectrumLaw
+info: symplectic-ed/lean/SP03/SymSpectrumLaw.lean:91:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.Joint.adapt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumLaw.lean:92:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.normalize_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumLaw.lean:93:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.of_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10282/10920] Replayed SP03.SymSpectrumUnproject
+info: symplectic-ed/lean/SP03/SymSpectrumUnproject.lean:45:0: 'SP03.SymmetricCut.Place.Adapt.unproject_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumUnproject.lean:46:0: 'SP03.SymmetricCut.Place.Adapt.unproject_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10284/10920] Replayed SP03.SymAdaptResult
+info: symplectic-ed/lean/SP03/SymAdaptResult.lean:61:0: 'SP03.SymmetricCut.Place.Adapt.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10286/10920] Replayed SP03.SymSpectrumResult
+info: symplectic-ed/lean/SP03/SymSpectrumResult.lean:23:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSpectrumResult.lean:24:0: 'SP03.SymmetricCut.Place.TracePole.Spectrum.marked_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10288/10920] Replayed SP03.SymBoundaryFrame
+info: symplectic-ed/lean/SP03/SymBoundaryFrame.lean:121:0: 'SP03.SymBoundary.geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10290/10920] Replayed SP03.SymBoundaryPencil
+info: symplectic-ed/lean/SP03/SymBoundaryPencil.lean:66:0: 'SP03.SymBoundary.Tail.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10292/10920] Replayed SP03.SymBoundaryShift
+info: symplectic-ed/lean/SP03/SymBoundaryShift.lean:77:0: 'SP03.SymBoundary.Tail.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10294/10920] Replayed SP03.SymBoundaryRows
+info: symplectic-ed/lean/SP03/SymBoundaryRows.lean:113:0: 'SP03.SymBoundary.row_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10296/10920] Replayed SP03.SymBoundaryColumns
+info: symplectic-ed/lean/SP03/SymBoundaryColumns.lean:112:0: 'SP03.SymBoundary.valid_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10298/10920] Replayed SP03.SymBoundaryTable
+info: symplectic-ed/lean/SP03/SymBoundaryTable.lean:83:0: 'SP03.SymBoundary.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10300/10920] Replayed SP03.SymBoundaryStart
+info: symplectic-ed/lean/SP03/SymBoundaryStart.lean:30:0: 'SP03.SymBoundary.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymBoundaryStart.lean:31:0: 'SP03.SymBoundary.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10302/10920] Replayed SP03.SymBoundaryEdge
+info: symplectic-ed/lean/SP03/SymBoundaryEdge.lean:75:0: 'SP03.SymBoundary.Tail.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10306/10920] Replayed SP03.SymBoundaryMiddle
+info: symplectic-ed/lean/SP03/SymBoundaryMiddle.lean:84:0: 'SP03.SymBoundary.Tail.Lists.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10308/10920] Replayed SP03.SymBoundaryResult
+info: symplectic-ed/lean/SP03/SymBoundaryResult.lean:56:0: 'SP03.SymBoundary.ordinary_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymBoundaryResult.lean:57:0: 'SP03.SymBoundary.mixed_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10312/10920] Replayed SP03.SymBoundaryCubic
+info: symplectic-ed/lean/SP03/SymBoundaryCubic.lean:116:0: 'SP03.SymBoundary.Tail.Cubic.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymBoundaryCubic.lean:117:0: 'SP03.SymBoundary.Tail.Cubic.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10314/10920] Replayed SP03.SymBlockTransfer
+info: symplectic-ed/lean/SP03/SymBlockTransfer.lean:84:0: 'SP03.SymBoundary.Tail.Cubic.by_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10316/10920] Replayed SP03.SymBlockCover
+info: symplectic-ed/lean/SP03/SymBlockCover.lean:441:0: 'SP03.SymBoundary.Tail.Cubic.packet_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymBlockCover.lean:442:0: 'SP03.SymBoundary.Tail.Cubic.cover0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymBlockCover.lean:443:0: 'SP03.SymBoundary.Tail.Cubic.cover1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10318/10920] Replayed SP03.SymBlockResult
+info: symplectic-ed/lean/SP03/SymBlockResult.lean:34:0: 'SP03.SymBoundary.Tail.Cubic.nil_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymBlockResult.lean:35:0: 'SP03.SymBoundary.Tail.Cubic.polar_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10320/10920] Replayed SP03.SymGradeBlock
+info: symplectic-ed/lean/SP03/SymGradeBlock.lean:58:0: 'SP03.SymBoundary.Tail.Cubic.zero_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10328/10920] Replayed SP03.SymSparseCheck
+info: symplectic-ed/lean/SP03/SymSparseCheck.lean:72:0: 'SP03.SymSparse.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymSparseCheck.lean:73:0: 'SP03.SymSparse.pivots0' depends on axioms: [propext, Classical.choice]
+info: symplectic-ed/lean/SP03/SymSparseCheck.lean:74:0: 'SP03.SymSparse.pivots1' depends on axioms: [propext, Classical.choice]
+ℹ [10330/10920] Replayed SP03.SymCubicCheck
+info: symplectic-ed/lean/SP03/SymCubicCheck.lean:69:0: 'SP03.SymCubic.combo_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10332/10920] Replayed SP03.SymSparse
+info: symplectic-ed/lean/SP03/SymSparse.lean:118:0: 'SP03.SymSparse.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10334/10920] Replayed SP03.SymPositionCheck
+info: symplectic-ed/lean/SP03/SymPositionCheck.lean:67:0: 'SP03.SymPosition.lookup0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPositionCheck.lean:68:0: 'SP03.SymPosition.lookup1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10336/10920] Replayed SP03.SymPosition
+info: symplectic-ed/lean/SP03/SymPosition.lean:135:0: 'SP03.SymPosition.bound0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPosition.lean:136:0: 'SP03.SymPosition.bound1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPosition.lean:137:0: 'SP03.SymPosition.canonical0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPosition.lean:138:0: 'SP03.SymPosition.canonical1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPosition.lean:139:0: 'SP03.SymPosition.rhs0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPosition.lean:140:0: 'SP03.SymPosition.rhs1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10338/10920] Replayed SP03.SymGradeCoords
+info: symplectic-ed/lean/SP03/SymGradeCoords.lean:72:0: 'SP03.SymBoundary.Tail.Cubic.commutation_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10340/10920] Replayed SP03.SymGradeTable
+info: symplectic-ed/lean/SP03/SymGradeTable.lean:140:0: 'SP03.SymBoundary.Tail.Cubic.first_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10342/10920] Replayed SP03.SymGradeResult
+info: symplectic-ed/lean/SP03/SymGradeResult.lean:44:0: 'SP03.SymBoundary.Tail.Cubic.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymGradeResult.lean:45:0: 'SP03.SymBoundary.Tail.Cubic.ordinary_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymGradeResult.lean:46:0: 'SP03.SymBoundary.Tail.Cubic.mixed_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10344/10920] Replayed SP03.SymCubicTransfer
+info: symplectic-ed/lean/SP03/SymCubicTransfer.lean:104:0: 'SP03.SymCubic.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10346/10920] Replayed SP03.SymCubicOrdinary
+info: symplectic-ed/lean/SP03/SymCubicOrdinary.lean:73:0: 'SP03.SymCubic.coords0_' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCubicOrdinary.lean:74:0: 'SP03.SymCubic.block0_' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10348/10920] Replayed SP03.SymCubicMixed
+info: symplectic-ed/lean/SP03/SymCubicMixed.lean:73:0: 'SP03.SymCubic.coords1_' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCubicMixed.lean:74:0: 'SP03.SymCubic.block1_' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10350/10920] Replayed SP03.SymCubicResult
+info: symplectic-ed/lean/SP03/SymCubicResult.lean:44:0: 'SP03.SymCubic.ordinary_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCubicResult.lean:45:0: 'SP03.SymCubic.mixed_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCubicResult.lean:46:0: 'SP03.SymCubic.ordinary_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCubicResult.lean:47:0: 'SP03.SymCubic.mixed_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCubicResult.lean:48:0: 'SP03.SymCubic.ordinary_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCubicResult.lean:49:0: 'SP03.SymCubic.mixed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10352/10920] Replayed SP03.SymAffineClosure
+info: symplectic-ed/lean/SP03/SymAffineClosure.lean:113:0: 'SP03.SymAffine.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10354/10920] Replayed SP03.SymAffineSign
+info: symplectic-ed/lean/SP03/SymAffineSign.lean:121:0: 'SP03.SymAffine.sector_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineSign.lean:122:0: 'SP03.SymAffine.step_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10356/10920] Replayed SP03.SymAffineRows
+info: symplectic-ed/lean/SP03/SymAffineRows.lean:135:0: 'SP03.SymAffine.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineRows.lean:136:0: 'SP03.SymAffine.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineRows.lean:137:0: 'SP03.SymAffine.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10358/10920] Replayed SP03.SymAffineThreeTest
+info: symplectic-ed/lean/SP03/SymAffineThreeTest.lean:138:0: 'SP03.SymAffine.Third.wide_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10360/10920] Replayed SP03.SymAffineLeading
+info: symplectic-ed/lean/SP03/SymAffineLeading.lean:106:0: 'SP03.SymAffine.Third.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10362/10920] Replayed SP03.SymAffineTransfer
+info: symplectic-ed/lean/SP03/SymAffineTransfer.lean:135:0: 'SP03.SymAffine.Third.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10364/10920] Replayed SP03.SymAffineStage
+info: symplectic-ed/lean/SP03/SymAffineStage.lean:76:0: 'SP03.SymAffine.Third.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10366/10920] Replayed SP03.SymAffinePairs
+info: symplectic-ed/lean/SP03/SymAffinePairs.lean:90:0: 'SP03.SymAffine.Third.Pairs.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10368/10920] Replayed SP03.SymAffineTriples
+info: symplectic-ed/lean/SP03/SymAffineTriples.lean:1562:0: 'SP03.SymAffine.Third.Triples.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10370/10920] Replayed SP03.SymAffineStep
+info: symplectic-ed/lean/SP03/SymAffineStep.lean:88:0: 'SP03.SymAffine.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10372/10920] Replayed SP03.SymAffineSeed
+info: symplectic-ed/lean/SP03/SymAffineSeed.lean:143:0: 'SP03.SymAffine.seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10374/10920] Replayed SP03.SymAffineBound
+info: symplectic-ed/lean/SP03/SymAffineBound.lean:116:0: 'SP03.SymAffine.twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineBound.lean:120:0: 'SP03.SymAffine.five_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineBound.lean:121:0: 'SP03.SymAffine.three_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10376/10920] Replayed SP03.SymAffineThird
+info: symplectic-ed/lean/SP03/SymAffineThird.lean:31:0: 'SP03.SymAffine.third_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineThird.lean:32:0: 'SP03.SymAffine.third_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10378/10920] Replayed SP03.SymAffineBorder
+info: symplectic-ed/lean/SP03/SymAffineBorder.lean:102:0: 'SP03.SymAffine.Border.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineBorder.lean:103:0: 'SP03.SymAffine.Border.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineBorder.lean:104:0: 'SP03.SymAffine.Border.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10382/10920] Replayed SP03.SymFourthBasis
+info: symplectic-ed/lean/SP03/SymFourthBasis.lean:195:0: 'SP03.SymFourth.Basis.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10391/10920] Replayed SP03.SymPowerRoute
+info: symplectic-ed/lean/SP03/SymPowerRoute.lean:112:0: 'SP03.SymPower.Plan.Verified.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10393/10920] Replayed SP03.SymPowerWord
+info: symplectic-ed/lean/SP03/SymPowerWord.lean:121:0: 'SP03.SymPower.zero_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10395/10920] Replayed SP03.SymFlagZero
+info: symplectic-ed/lean/SP03/SymFlagZero.lean:122:0: 'SP03.SymFlag.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10401/10920] Replayed SP03.SymFourthDot
+info: symplectic-ed/lean/SP03/SymFourthDot.lean:140:0: 'SP03.SymFourth.Fast.dot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10403/10920] Replayed SP03.SymFourthWord
+info: symplectic-ed/lean/SP03/SymFourthWord.lean:78:0: 'SP03.SymFourth.Fast.dot_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymFourthWord.lean:79:0: 'SP03.SymFourth.Fast.residue_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10409/10920] Replayed SP03.SymFourthRoute
+info: symplectic-ed/lean/SP03/SymFourthRoute.lean:147:0: 'SP03.SymFourth.Routed.sum_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10410/10920] Replayed SP03.SymFourthMonomial
+info: symplectic-ed/lean/SP03/SymFourthMonomial.lean:110:0: 'SP03.SymFourth.Form.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymFourthMonomial.lean:111:0: 'SP03.SymFourth.word_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10412/10920] Replayed SP03.SymFourthBase4
+info: symplectic-ed/lean/SP03/SymFourthBase4.lean:34:0: 'SP03.SymFourth.sound40' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymFourthBase4.lean:57:0: 'SP03.SymFourth.sound41' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10415/10920] Replayed SP03.SymFourthBase2
+info: symplectic-ed/lean/SP03/SymFourthBase2.lean:34:0: 'SP03.SymFourth.sound20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymFourthBase2.lean:57:0: 'SP03.SymFourth.sound21' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10417/10920] Replayed SP03.SymFlagResult
+info: symplectic-ed/lean/SP03/SymFlagResult.lean:52:0: 'SP03.SymFlag.marked_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10423/10920] Replayed SP03.SymRankEquality
+info: symplectic-ed/lean/SP03/SymRankEquality.lean:37:0: 'SP03.SymRank.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10425/10920] Replayed SP03.SymRankFiltration
+info: symplectic-ed/lean/SP03/SymRankFiltration.lean:108:0: 'SP03.SymAffine.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10427/10920] Replayed SP03.SymAffineHighData
+info: symplectic-ed/lean/SP03/SymAffineHighData.lean:35:0: 'SP03.SymAffine.High.head0' does not depend on any axioms
+info: symplectic-ed/lean/SP03/SymAffineHighData.lean:36:0: 'SP03.SymAffine.High.five0' does not depend on any axioms
+info: symplectic-ed/lean/SP03/SymAffineHighData.lean:37:0: 'SP03.SymAffine.High.six0' does not depend on any axioms
+ℹ [10429/10920] Replayed SP03.SymAffineHighSplit
+info: symplectic-ed/lean/SP03/SymAffineHighSplit.lean:112:0: 'SP03.SymAffine.High.four_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10431/10920] Replayed SP03.SymAffineHighWords
+info: symplectic-ed/lean/SP03/SymAffineHighWords.lean:64:0: 'SP03.SymAffine.High.low_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighWords.lean:65:0: 'SP03.SymAffine.High.extract6' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10433/10920] Replayed SP03.SymAffineHighSteps
+info: symplectic-ed/lean/SP03/SymAffineHighSteps.lean:127:0: 'SP03.SymAffine.High.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighSteps.lean:128:0: 'SP03.SymAffine.High.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighSteps.lean:129:0: 'SP03.SymAffine.High.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10441/10920] Replayed SP03.SymAffineNextFullLinear
+info: symplectic-ed/lean/SP03/SymAffineNextFullLinear.lean:158:0: 'SP03.SymAffine.Next.Full.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10443/10920] Replayed SP03.SymAffineNextFullMath
+info: symplectic-ed/lean/SP03/SymAffineNextFullMath.lean:148:0: 'SP03.SymAffine.Next.Full.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextFullMath.lean:149:0: 'SP03.SymAffine.Next.Full.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10445/10920] Replayed SP03.SymAffineNextFullCollect
+info: symplectic-ed/lean/SP03/SymAffineNextFullCollect.lean:155:0: 'SP03.SymAffine.Next.Full.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10447/10920] Replayed SP03.SymAffineNextFullLink
+info: symplectic-ed/lean/SP03/SymAffineNextFullLink.lean:94:0: 'SP03.SymAffine.Next.Full.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10449/10920] Replayed SP03.SymAffineNextFullSmall
+info: symplectic-ed/lean/SP03/SymAffineNextFullSmall.lean:62:0: 'SP03.SymAffine.Next.Full.small_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10473/10920] Replayed SP03.SymAffineNextFullResult
+info: symplectic-ed/lean/SP03/SymAffineNextFullResult.lean:61:0: 'SP03.SymAffine.Next.Full.image_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextFullResult.lean:62:0: 'SP03.SymAffine.Next.Full.small_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10475/10920] Replayed SP03.SymAffineNextFullBasis
+info: symplectic-ed/lean/SP03/SymAffineNextFullBasis.lean:97:0: 'SP03.SymAffine.Next.Full.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10477/10920] Replayed SP03.SymAffineNextResult
+info: symplectic-ed/lean/SP03/SymAffineNextResult.lean:35:0: 'SP03.SymAffine.Next.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextResult.lean:36:0: 'SP03.SymAffine.Next.fourth_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextResult.lean:37:0: 'SP03.SymAffine.Next.fourth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10479/10920] Replayed SP03.SymRankProfile
+info: symplectic-ed/lean/SP03/SymRankProfile.lean:84:0: 'SP03.SymAffine.sharp_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10485/10920] Replayed SP03.SymAffineHighFourProof
+info: symplectic-ed/lean/SP03/SymAffineHighFourProof.lean:110:0: 'SP03.SymAffine.High.Quartic.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10487/10920] Replayed SP03.SymAffineHighQuintic
+info: symplectic-ed/lean/SP03/SymAffineHighQuintic.lean:132:0: 'SP03.SymAffine.High.Quintic.Correct.relation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10489/10920] Replayed SP03.SymAffineHighOrdinary
+info: symplectic-ed/lean/SP03/SymAffineHighOrdinary.lean:136:0: 'SP03.SymAffine.High.Quintic.mul_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10491/10920] Replayed SP03.SymAffineHigh
+info: symplectic-ed/lean/SP03/SymAffineHigh.lean:70:0: 'SP03.SymAffine.High.five_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHigh.lean:71:0: 'SP03.SymAffine.High.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHigh.lean:72:0: 'SP03.SymAffine.High.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHigh.lean:73:0: 'SP03.SymAffine.High.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10497/10920] Replayed SP03.SymAffineNextPencilDigits
+info: symplectic-ed/lean/SP03/SymAffineNextPencilDigits.lean:83:0: 'SP03.SymAffine.Next.P6.lane_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilDigits.lean:84:0: 'SP03.SymAffine.Next.P6.lane_widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10499/10920] Replayed SP03.SymAffineNextBeta
+info: symplectic-ed/lean/SP03/SymAffineNextBeta.lean:84:0: 'SP03.SymAffine.Next.Beta.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10501/10920] Replayed SP03.SymAffineHighApply
+info: symplectic-ed/lean/SP03/SymAffineHighApply.lean:74:0: 'SP03.SymAffine.High.apply_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10503/10920] Replayed SP03.SymAffineHighSextic
+info: symplectic-ed/lean/SP03/SymAffineHighSextic.lean:71:0: 'SP03.SymAffine.High.Sextic.Correct.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighSextic.lean:72:0: 'SP03.SymAffine.High.Sextic.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10505/10920] Replayed SP03.SymAffineHighBalance
+info: symplectic-ed/lean/SP03/SymAffineHighBalance.lean:99:0: 'SP03.SymAffine.High.Sextic.Correct.pair_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10509/10920] Replayed SP03.SymAffineHighResidual
+info: symplectic-ed/lean/SP03/SymAffineHighResidual.lean:81:0: 'SP03.SymAffine.High.Sextic.Correct.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10519/10920] Replayed SP03.SymAffineHighFourData
+info: symplectic-ed/lean/SP03/SymAffineHighFourData.lean:6017:0: 'SP03.SymAffine.High.Quartic.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10548/10920] Replayed SP03.SymAffineNextBetaReduction
+info: symplectic-ed/lean/SP03/SymAffineNextBetaReduction.lean:97:0: 'SP03.SymAffine.Next.Beta.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10569/10920] Replayed SP03.SymAffineNextPencilSubtract
+info: symplectic-ed/lean/SP03/SymAffineNextPencilSubtract.lean:86:0: 'SP03.SymAffine.Next.P6.diff_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10571/10920] Replayed SP03.SymAffineNextPencilSlots
+info: symplectic-ed/lean/SP03/SymAffineNextPencilSlots.lean:119:0: 'SP03.SymAffine.Next.P6.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilSlots.lean:120:0: 'SP03.SymAffine.Next.P6.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10573/10920] Replayed SP03.SymAffineNextPencilCommute
+info: symplectic-ed/lean/SP03/SymAffineNextPencilCommute.lean:85:0: 'SP03.SymAffine.Next.P6.commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilCommute.lean:86:0: 'SP03.SymAffine.Next.P6.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10575/10920] Replayed SP03.SymAffineNextPencilReduced
+info: symplectic-ed/lean/SP03/SymAffineNextPencilReduced.lean:86:0: 'SP03.SymAffine.Next.P6.rows_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilReduced.lean:87:0: 'SP03.SymAffine.Next.P6.rows_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilReduced.lean:88:0: 'SP03.SymAffine.Next.P6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10577/10920] Replayed SP03.SymAffineNextPencilWords
+info: symplectic-ed/lean/SP03/SymAffineNextPencilWords.lean:110:0: 'SP03.SymAffine.Next.P6.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10579/10920] Replayed SP03.SymAffineNextPencilRank
+info: symplectic-ed/lean/SP03/SymAffineNextPencilRank.lean:63:0: 'SP03.SymAffine.Next.P6.Tests.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilRank.lean:64:0: 'SP03.SymAffine.Next.P6.Tests.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilRank.lean:65:0: 'SP03.SymAffine.Next.P6.Tests.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10594/10920] Replayed SP03.SymCanonical
+info: symplectic-ed/lean/SP03/SymCanonical.lean:116:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonical.lean:117:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonical.lean:118:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.project_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonical.lean:119:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.difference_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [10596/10920] Replayed SP03.SymCanonicalRows
+info: symplectic-ed/lean/SP03/SymCanonicalRows.lean:118:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.spanned_of_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonicalRows.lean:119:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.table_of_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonicalRows.lean:120:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.passes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonicalRows.lean:121:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [10598/10920] Replayed SP03.SymCanonicalProfile
+info: symplectic-ed/lean/SP03/SymCanonicalProfile.lean:100:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.triangular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonicalProfile.lean:101:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.spanned_of_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonicalProfile.lean:102:0: 'SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.spanned_of_lu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [10600/10920] Replayed SP03.SymCanonicalEdge
+info: symplectic-ed/lean/SP03/SymCanonicalEdge.lean:97:0: 'SP03.SymBoundary.Tail.restore_swaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonicalEdge.lean:98:0: 'SP03.SymBoundary.Tail.restore_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonicalEdge.lean:99:0: 'SP03.SymBoundary.Tail.edge_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonicalEdge.lean:100:0: 'SP03.SymBoundary.Tail.edge_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10602/10920] Replayed SP03.SymCanonicalStart
+info: symplectic-ed/lean/SP03/SymCanonicalStart.lean:32:0: 'SP03.SymBoundary.Tail.links_nz' depends on axioms: [propext, Quot.sound]
+info: symplectic-ed/lean/SP03/SymCanonicalStart.lean:33:0: 'SP03.SymBoundary.Tail.cubic_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10604/10920] Replayed SP03.SymCompressTransfer
+info: symplectic-ed/lean/SP03/SymCompressTransfer.lean:94:0: 'SP03.SymmetricCut.Compressed.Transfer.span_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10609/10920] Replayed SP03.SymPowerCost
+info: symplectic-ed/lean/SP03/SymPowerCost.lean:95:0: 'SP03.SymPower.Checked.quartic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10611/10920] Replayed SP03.SymPowerMonomial
+info: symplectic-ed/lean/SP03/SymPowerMonomial.lean:130:0: 'SP03.SymPower.val_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10615/10920] Replayed SP03.SymPowerQuartic
+info: symplectic-ed/lean/SP03/SymPowerQuartic.lean:91:0: 'SP03.SymPower.Checked.reductions_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10619/10920] Replayed SP03.SymPowerSum
+info: symplectic-ed/lean/SP03/SymPowerSum.lean:149:0: 'SP03.SymPower.Shift.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10621/10920] Replayed SP03.SymPowerFront
+info: symplectic-ed/lean/SP03/SymPowerFront.lean:104:0: 'SP03.SymPower.Checked.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10625/10920] Replayed SP03.SymPowerShape
+info: symplectic-ed/lean/SP03/SymPowerShape.lean:20:0: 'SP03.SymPower.Constants.frame' does not depend on any axioms
+ℹ [10627/10920] Replayed SP03.SymPowerPlan
+info: symplectic-ed/lean/SP03/SymPowerPlan.lean:155:0: 'SP03.SymPower.Constants.quarticPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPowerPlan.lean:156:0: 'SP03.SymPower.Constants.limits_' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10629/10920] Replayed SP03.SymPowerShiftTest
+info: symplectic-ed/lean/SP03/SymPowerShiftTest.lean:19:0: 'SP03.SymPower.Constants.shifted' depends on axioms: [propext]
+ℹ [10631/10920] Replayed SP03.SymPowerTraceSpread
+info: symplectic-ed/lean/SP03/SymPowerTraceSpread.lean:103:0: 'SP03.SymPower.Trace.blocks_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10635/10920] Replayed SP03.SymPowerTraceOuter
+info: symplectic-ed/lean/SP03/SymPowerTraceOuter.lean:90:0: 'SP03.SymPower.Trace.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10637/10920] Replayed SP03.SymPowerTraceCoeff
+info: symplectic-ed/lean/SP03/SymPowerTraceCoeff.lean:147:0: 'SP03.SymPower.Trace.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10639/10920] Replayed SP03.SymPowerTraceExpand
+info: symplectic-ed/lean/SP03/SymPowerTraceExpand.lean:89:0: 'SP03.SymPower.Trace.expanded_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10643/10920] Replayed SP03.SymPowerTraceChecks
+info: symplectic-ed/lean/SP03/SymPowerTraceChecks.lean:685:0: 'SP03.SymPower.Trace.left_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPowerTraceChecks.lean:686:0: 'SP03.SymPower.Trace.right_0_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPowerTraceChecks.lean:687:0: 'SP03.SymPower.Trace.trace_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10645/10920] Replayed SP03.SymPowerTrace
+info: symplectic-ed/lean/SP03/SymPowerTrace.lean:20:0: 'SP03.SymPower.Trace.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10649/10920] Replayed SP03.SymFourthSolve
+info: symplectic-ed/lean/SP03/SymFourthSolve.lean:131:0: 'SP03.SymFourth.Solved.pure_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10652/10920] Replayed SP03.SymFourthProof4
+info: symplectic-ed/lean/SP03/SymFourthProof4.lean:230:0: 'SP03.SymFourth.solved40' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymFourthProof4.lean:340:0: 'SP03.SymFourth.solved41' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10654/10920] Replayed SP03.SymFourthPowers
+info: symplectic-ed/lean/SP03/SymFourthPowers.lean:23:0: 'SP03.SymFourth.pow0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymFourthPowers.lean:24:0: 'SP03.SymFourth.pow1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10657/10920] Replayed SP03.SymFourthProof5
+info: symplectic-ed/lean/SP03/SymFourthProof5.lean:1742:0: 'SP03.SymFourth.solved50' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymFourthProof5.lean:2608:0: 'SP03.SymFourth.solved51' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10659/10920] Replayed SP03.SymFourthResult
+info: symplectic-ed/lean/SP03/SymFourthResult.lean:22:0: 'SP03.SymFourth.quintic0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymFourthResult.lean:23:0: 'SP03.SymFourth.quintic1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10661/10920] Replayed SP03.SymPowerProjective
+info: symplectic-ed/lean/SP03/SymPowerProjective.lean:40:0: 'SP03.SymPower.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10713/10920] Replayed SP03.SymPowerNilTests
+info: symplectic-ed/lean/SP03/SymPowerNilTests.lean:22:0: 'SP03.SymPower.Constants.nilTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10765/10920] Replayed SP03.SymPowerPolarTests
+info: symplectic-ed/lean/SP03/SymPowerPolarTests.lean:22:0: 'SP03.SymPower.Constants.polarTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10767/10920] Replayed SP03.SymPowerResult
+info: symplectic-ed/lean/SP03/SymPowerResult.lean:24:0: 'SP03.SymPower.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPowerResult.lean:25:0: 'SP03.SymPower.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymPowerResult.lean:26:0: 'SP03.SymPower.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10769/10920] Replayed SP03.SymInputResult
+info: symplectic-ed/lean/SP03/SymInputResult.lean:61:0: 'SP03.SymmetricCut.Place.TracePole.FiniteRows.joint_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymInputResult.lean:62:0: 'SP03.SymmetricCut.Place.TracePole.FiniteRows.from_marked_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymInputResult.lean:63:0: 'SP03.SymmetricCut.Place.TracePole.FiniteRows.no_smaller_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: symplectic-ed/lean/SP03/SymInputResult.lean:64:0: 'SP03.SymmetricCut.Place.TracePole.FiniteRows.four_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymInputResult.lean:65:0: 'SP03.SymmetricCut.Place.TracePole.FiniteRows.exact_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymInputResult.lean:66:0: 'SP03.SymmetricCut.Place.TracePole.FiniteRows.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10792/10920] Replayed SP03.SymAffineNextBetaConcrete
+info: symplectic-ed/lean/SP03/SymAffineNextBetaConcrete.lean:21:0: 'SP03.SymAffine.Next.Beta.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10794/10920] Replayed SP03.SymAffineHighBridge
+info: symplectic-ed/lean/SP03/SymAffineHighBridge.lean:41:0: 'SP03.SymAffine.High.Quartic.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighBridge.lean:82:0: 'SP03.SymAffine.High.Certificates.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10886/10920] Replayed SP03.SymAffineHighComputed
+info: symplectic-ed/lean/SP03/SymAffineHighComputed.lean:33:0: 'SP03.SymAffine.High.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighComputed.lean:34:0: 'SP03.SymAffine.High.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighComputed.lean:35:0: 'SP03.SymAffine.High.fifth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10893/10920] Replayed SP03.SymAffineNextBetaResult
+info: symplectic-ed/lean/SP03/SymAffineNextBetaResult.lean:43:0: 'SP03.SymAffine.Next.Beta.valid2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextBetaResult.lean:44:0: 'SP03.SymAffine.Next.Beta.valid3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextBetaResult.lean:45:0: 'SP03.SymAffine.Next.Beta.valid4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10895/10920] Replayed SP03.SymAffineHighResult
+info: symplectic-ed/lean/SP03/SymAffineHighResult.lean:22:0: 'SP03.SymAffine.High.Beta.valid1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighResult.lean:23:0: 'SP03.SymAffine.High.Beta.valid2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineHighResult.lean:24:0: 'SP03.SymAffine.High.Beta.valid3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10910/10920] Replayed SP03.SymAffineNextPencilResult
+info: symplectic-ed/lean/SP03/SymAffineNextPencilResult.lean:36:0: 'SP03.SymAffine.Next.P6.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilResult.lean:37:0: 'SP03.SymAffine.Next.P6.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilResult.lean:38:0: 'SP03.SymAffine.Next.P6.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextPencilResult.lean:39:0: 'SP03.SymAffine.Next.P6.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10912/10920] Replayed SP03.SymAffineNextFinal
+info: symplectic-ed/lean/SP03/SymAffineNextFinal.lean:30:0: 'SP03.SymAffine.Next.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextFinal.lean:31:0: 'SP03.SymAffine.Next.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextFinal.lean:32:0: 'SP03.SymAffine.Next.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymAffineNextFinal.lean:33:0: 'SP03.SymAffine.Next.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10914/10920] Replayed SP03.SymExact
+info: symplectic-ed/lean/SP03/SymExact.lean:134:0: 'SP03.marked_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:135:0: 'SP03.marked_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:136:0: 'SP03.marked_filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:137:0: 'SP03.SymmetricCut.joint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:138:0: 'SP03.generic_count_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:139:0: 'SP03.critical_count_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:140:0: 'SP03.edDegree_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:141:0: 'SP03.sp03_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:142:0: 'SP03.first_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:143:0: 'SP03.rank_four_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:144:0: 'SP03.rank_four_centres_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:145:0: 'SP03.q_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:146:0: 'SP03.equation_14_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:147:0: 'SP03.index_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:148:0: 'SP03.Series.Jet.regular_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:149:0: 'SP03.Series.Jet.poles_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: symplectic-ed/lean/SP03/SymExact.lean:150:0: 'SP03.Series.Jet.case_thirteen_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [10916/10920] Built SP03.Main (2.5s)
+✔ [10918/10920] Built SP03 (1.9s)
+Build completed successfully (10920 jobs).

@@ -1,0 +1,77 @@
+python3 code/mark_lean.py --symmetric
+3.15.2 Darwin python-flint 0.9.0
+linear pivots 42 quartic columns 946 pivots 945 raw products 24216 goals 52
+source quadrics 84
+seconds 1.5646897500000705 maxrss (Darwin bytes, Linux KiB) 251871232
+python3 code/symmetric_cut.py
+3.15.2 Darwin arm64 flint 0.9.0
+p = 1009 diagonal 1 through 8, colors 26 27 30 31
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+block 26 product slots 12094
+pivots 10976 free 1118 CPU seconds 10.5387
+block 27 product slots 12094
+pivots 10976 free 1118 CPU seconds 22.6919
+block 30 product slots 12094
+pivots 10976 free 1118 CPU seconds 41.0282
+block 31 product slots 11812
+pivots 10800 free 1012 CPU seconds 53.7586
+through degree 1 (1, 1, 1, 0) total 3
+through degree 2 (14, 14, 14, 12) total 54
+through degree 3 (111, 111, 111, 100) total 433
+through degree 4 (470, 470, 470, 444) total 1854
+through degree 5 (1118, 1118, 1118, 1012) total 4366
+Degree-five excess over the target allowance: 714
+No test of stabilization or saturation.
+seconds 62.29 maxrss of children 246775808
+python3 code/mark_lean.py
+3.15.2 Darwin python-flint 0.9.0
+linear pivots 42 quartic columns 946 pivots 945 raw products 22608 goals 52
+source quadrics 85
+seconds 1.9386897500003215 maxrss (Darwin bytes, Linux KiB) 254820352
+python3 code/projective_ceil.py
+Mixed quartics 1728 rank over the quadratic extension 96
+Distinct classes 96 representatives 6 scalar counts among the 12 chart tests {188: 6, 863: 6}
+Checked ProjectiveCeilData.lean
+python3 code/affine_ceil.py
+Python 3.15.2 macOS-27.2.1-arm64-arm-64bit-Mach-O arm64 python-flint 0.9.0
+Boundary open conditions, p 1009 diagonal [944, 40, 569, 362, 233, 168, 480, 318]
+Curve ratios for v=2,3 [189, 844]
+xi 469 v 862 polynomial 605*x^4 + 611*x^2 + 605 derivative 879 ratio 141
+xi 540 v 916 polynomial 450*x^4 + 631*x^2 + 450 derivative 439 ratio 163
+Independent boundary classes [285, 94, 2] total 381
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Homogeneous upper test, p 1009 diagonal [1, 5, 12, 70, 23, 68, 83, 37]
+All-odd spanning list sizes, degrees 2 through 96 [3, 13, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 148, 152, 156, 160, 164, 168, 172, 176, 180, 184, 188, 192, 196, 200, 204, 208, 212, 216, 220, 224, 228, 232, 236, 240, 244, 248, 252, 256, 260, 264, 268, 272, 276, 280, 284, 288, 292, 296, 300, 304, 308, 312, 316, 320, 324, 328, 332, 336, 340, 344, 348, 352, 356, 360, 364, 368, 372, 376, 380, 384, 388, 392]
+Degree 96 total length of list 2874 all-odd length 392
+Elapsed seconds 94.90673029100026 maxrss (Darwin bytes, Linux KiB) self 32145408 children 125550592
+python3 code/affine_ceil_mirror.py
+Python 3.15.2 macOS-27.2.1-arm64-arm-64bit-Mach-O arm64 python-flint 0.9.0
+Mirror test, p 1009 diagonal [1, 5, 12, 70, 23, 68, 83, 37]
+ratio 782 rho 65 common norm 496 orbit rank 9 Jacobian rank 9
+ratio 241 rho 241 common norm 444 orbit rank 9 Jacobian rank 9
+ratio 180 rho 575 common norm 432 orbit rank 9 Jacobian rank 9
+ratio 72 rho 699 common norm 10 orbit rank 9 Jacobian rank 9
+shift 2
+Filtered degree 2 test words 6 rank 1
+Filtered degree 3 test words 70 rank 7
+Filtered degree 4 test words 510 rank 17
+Filtered degree 5 test words 2814 rank 20
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Homogeneous spanning lists (degree, entire, odd) [[2, 182, 1], [3, 820, 7], [4, 2017, 17], [5, 3113, 23], [6, 3584, 24], [7, 3728, 24]]
+Elapsed seconds 38.826380125000014 maxrss (Darwin bytes, Linux KiB) self 42188800 children 232488960
+python3 code/affine_ceil_symmetric.py
+Python 3.15.2 macOS-27.2.1-arm64-arm-64bit-Mach-O arm64 python-flint 0.9.0 NumPy 2.5.5
+Ordinary boundary degree 2 evaluation rank 3
+Ordinary boundary degree 3 evaluation rank 14
+Ordinary boundary degree 4 evaluation rank 25
+Ordinary boundary degree 5 evaluation rank 30
+Ordinary boundary degree 6 evaluation rank 35
+Exceptional directions with signed rank 3, augmented rank 13, tangent dimension 3
+Distinct ratios [(460, 0), (542, 0), (610, 0), (697, 0)]
+Affine diagonal values 43 full 27 triples 16
+Affine filtered degree 2 rank 3
+Affine filtered degree 3 rank 19
+Affine filtered degree 4 rank 43
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Homogeneous spanning lists (degree, entire, odd) [[2, 184, 3], [3, 856, 19], [4, 2249, 53], [5, 3621, 77], [6, 4216, 82]]
+Elapsed seconds 22.366131083000255 maxrss (Darwin bytes, Linux KiB) self 110804992 children 226328576

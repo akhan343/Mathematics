@@ -70,8 +70,19 @@ public import SP03.JetDeformation
 public import SP03.JetEquation
 public import SP03.ConeCriterion
 public import SP03.FlowTreeChart
+public import SP03.SymmetricCutComparison
+public import SP03.SymRankResult
+public import SP03.SymSyz
+public import SP03.SymThreeTrace
+public import SP03.SymTracePlaceSteps
+public import SP03.SymTraceSpectral
+public import SP03.SymTraceResult
+public import SP03.SymInputResult
+public import SP03.SymExact
+public import SP03.SymCanonicalStart
+public import SP03.SymCompressTransfer
 
-/-! Unconditional results and remaining arithmetic targets for SP-03. -/
+/-! The first four degrees, the counterexample, and alternative criteria for SP-03. -/
 @[expose] public section
 noncomputable section
 namespace SP03

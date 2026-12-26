@@ -1,0 +1,8 @@
+Python 3.15.2 flint 0.9.0
+p = 1009, diagonal 1 5 12 70 23 68 83 37, marks 7 and 11
+18 surviving pairs [(3, 9), (3, 16), (4, 8), (4, 15), (5, 7), (5, 14), (7, 12), (7, 19), (8, 11), (8, 18), (9, 10), (9, 17), (10, 16), (11, 15), (12, 14), (14, 19), (15, 18), (16, 17)]
+grade 2 rows 348 rank 226
+grade 10 rows 348 rank 226
+grade 18 rows 348 rank 226
+grade 26 rows 348 rank 226
+21 module generators. No dimension bound on the affine algebra.

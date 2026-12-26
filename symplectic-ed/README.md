@@ -1,12 +1,102 @@
 # Symplectic matrix approximation and SP-03
 
-See [the proof of case thirteen](symplectic.pdf#page=156), the [sixteen diagonal cases](CASES.md) and the [remaining formal hypotheses](logs/equation14.txt#L2801).
+**Lean proves $D_4=31{,}392$.** The proposed formula gives $2^{16}+2^7=65{,}664$.
+This is a counterexample to the displayed conjecture in SP-03.
+The question of a simple formula for all ranks remains open.
 
-The [research draft](symplectic.pdf) gives a proposed counterexample to the Baaijens–Draisma pattern. For the ordinary-transpose squared distance, the written argument and exact finite sums give **$D_4=31\,392$**, whereas the conjecture gives $65\,664$. The proof is computer-assisted and awaits independent review. The [Lean development](lean/SP03/Main.lean) proves $D_1=4$ and [the exact generic count $D_2=24$](lean/SP03/RankTwo.lean). It also proves generic finiteness and regularity, the [linear specialization theorem](lean/SP03/LinearIntegral.lean), the [exact multiplicity at every limiting rank](lean/SP03/TransverseCount.lean), the [weighted count on a common principal open](lean/SP03/CentreOpen.lean), and a [terminating formula in terms of matrix ranks](lean/SP03/GenericRanks.lean) for $D_m$ in every rank. The [rank-three completeness proof](lean/SP03/TriangleTotal.lean) and [four-step recurrence](lean/SP03/QuartetBound.lean) prove $D_3=544$, $D_4\ge7{,}872$ and $D_m^4\ge (3m^3)^m$ in Lean. The [four certified orbit classes](lean/SP03/FlowConclusion.lean) and [simultaneous pole count](lean/SP03/JetCount.lean) prove $D_4\ge31{,}392$. A [completeness criterion](lean/SP03/PrimeCompleteness.lean) characterizes the exact degree by a certificate at one prime. The [exact two-plane theorem](lean/SP03/PlaneDegree.lean) proves $E_{m,2}=12\binom m2+80\binom m3+128\binom m4$ in every rank. In particular $E_{4,2}=520$ and its weighted contribution is 2,080. The [odd-part identity](lean/SP03/OddAll.lean) gives $D_4=2176+2q_3$. Lean proves that the [left side of equation (14.6)](lean/SP03/PackLimits.lean) equals $8{,}208$. The [remaining comparison](lean/SP03/PackComparison.lean) with the signed critical count is equivalent to $2E_{4,3}+E_{4,4}=29{,}232$. **`SP03.GenericCount 4 31392` remains unproved in Lean.**
+The [main theorem](lean/SP03/SymExact.lean) counts complex critical matrices
+for the standard symplectic group and the ordinary-transpose bilinear
+Frobenius form. The matrix size is eight by eight. The count holds on
+the entire nonzero locus of a polynomial with a nonvanishing witness.
+[`critical_count_four`](lean/SP03/SymExact.lean) spells out that quantifier
+and the tangent equation. The proof needs no assumption about the
+finiteness of the fiber at a diagonal datum.
 
-[LaTeX](symplectic.tex) · [Proposed repository report](REPORT.md) · [Research log](RESEARCH.md) · [Axiom audit](logs/axioms.txt) · [Rank-two certificates](logs/macaulay.txt) · [Arithmetic run](logs/degree.txt) · [Independent evaluation](logs/direct.txt)
+[Main manuscript](symplectic.pdf) · [Symmetric upper bound](symmetric-cut.pdf) · [Lean statements](logs/statements.txt) · [Axiom audit](logs/axioms.txt) · [Proposed report](REPORT.md)
 
-## What Lean now proves in rank four
+## How the two bounds meet
+
+| Step | Verified result | Lean proof |
+|---|---|---|
+| Lower bound | 30,976 regular points and 416 poles on one deformation give $D_4\ge31{,}392$. | [JetCount](lean/SP03/JetCount.lean) |
+| Symmetric family | For ten independent parameters, the critical algebra has length $D_4=2176+8j$, including multiplicities. Hence $j\ge3652$. | [Length](lean/SP03/SymmetricCutLength.lean) and [three signs](lean/SP03/SymmetricCutMirror.lean) |
+| Marked sample | The joint negative image over $\mathbb F_{1009}$ has a spanning list of $3423+220+9=3652$ elements. | [Affine certificate](lean/SP03/SymAffineNextFinal.lean) |
+| Projective tests | Every normalized pole satisfies the moment law. Neither resulting homogeneous system has a nonzero solution. | [Pole law](lean/SP03/SymSpectrumResult.lean) and [exclusion](lean/SP03/SymPowerResult.lean) |
+| Transfer | The marked bound gives $j\le3652$ in the independent complex family. | [Transfer](lean/SP03/SymInputResult.lean) |
+| Exact count | $j=3652$, $D_4=2176+8\cdot3652=31{,}392$, $q_3=14{,}608$. | [SymExact](lean/SP03/SymExact.lean) |
+
+Here $j$ is the dimension where the isolated-pair sign, transpose
+and mirror all act by $-1$. The [affine calculation](SYM_AFFINE.md)
+uses [ordered products and cancellation](SYM_AFFINE_HIGH.md), followed
+by [two commuting variables](SYM_AFFINE_NEXT.md). The [projective
+proof](SYM_POWER.md) uses the [cubic coefficients](SYM_BOUNDARY.md)
+and [power identities](SYM_FOURTH.md). It excludes points directly.
+The full degree-twelve row spans in the earlier sufficient criterion
+are unnecessary. [The trace argument](SYM_TRACE.md) explains why
+this excludes escape in transfer.
+
+The bound is sharp at every step of the marked filtration.
+A smaller dimension in any degree from one to seven would give
+a smaller final bound, contradicting the independent lower bound.
+See [the early degrees](lean/SP03/SymRankProfile.lean),
+[degree five](lean/SP03/SymRankEquality.lean) and
+[stabilization](lean/SP03/SymRankFiltration.lean).
+
+| Degree | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 and above |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Joint image dimension | 0 | 3 | 54 | 433 | 1,854 | 3,423 | 3,643 | 3,652 |
+
+### Rechecking the proof
+
+From the workspace root, use the pinned Lean toolchain and dependencies.
+The large certificate modules can take hours. One build thread limits
+peak memory on machines with 16 GB of RAM.
+
+```sh
+LEAN_NUM_THREADS=1 lake build SP03
+lake env lean symplectic-ed/lean/Dependencies.lean
+lake env lean symplectic-ed/lean/Statements.lean
+lake env lean symplectic-ed/code/Equation14.lean
+lake env lean symplectic-ed/code/CheckSymPower.lean
+lake env lean symplectic-ed/code/CheckSymAffine.lean
+```
+
+The [SP03 build](logs/sym-exact-build.txt) imports 1,707 project modules.
+[The audit](logs/axioms.txt) checked their 82,463 declarations and the
+imported Tau Ceti and MathlibExt declarations. It allows only
+`propext`, `Classical.choice` and `Quot.sound`. See the [expanded theorem
+statement](logs/statements.txt#L8323) and [its dependencies](logs/axioms.txt#L2352).
+All 30 independent kernel replay commands passed. They checked 288
+distinct modules across the [cubic](logs/sym-cubic-replay.txt),
+[fourth and fifth power](logs/sym-fourth-replay.txt),
+[projective](logs/sym-power-replay.txt),
+[quintic](logs/sym-affine-high-replay.txt),
+[quartic and sextic](logs/sym-affine-next-replay.txt) and
+[final](logs/sym-exact-replay.txt) modules.
+The [negative controls](logs/sym-controls.txt) also require Lean to reject
+targeted changes to both sets of coefficients.
+To reproduce the searches separately, see the [rank notes](SYM_RANK.md)
+and the `SP03_SYMMETRIC_RANK` option in [check.sh](check.sh).
+
+### Other results
+
+[`first_four`](lean/SP03/SymExact.lean) gives $4,24,544,31{,}392$.
+The [linear specialization](lean/SP03/LinearIntegral.lean),
+[limiting multiplicities](lean/SP03/TransverseCount.lean),
+[weighted count](lean/SP03/CentreOpen.lean) and
+[terminating rank formula](lean/SP03/GenericRanks.lean) hold in every rank.
+The [two-plane theorem](lean/SP03/PlaneDegree.lean) gives
+$E_{m,2}=12\binom m2+80\binom m3+128\binom m4$. In particular
+$E_{4,2}=520$. The [odd-part identity](lean/SP03/OddAll.lean)
+gives $D_4=2176+2q_3$. The [measured index](lean/SP03/PackComparison.lean)
+and the exact degree give $4I_{4,3}-I_{4,4}=8208$ and
+$2E_{4,3}+E_{4,4}=29{,}232$. This verifies the combination needed for
+equation (14.6). The separate geometric evaluations of the two
+individual terms in the manuscript use another argument.
+
+[Main LaTeX](symplectic.tex) · [Supplement LaTeX](symmetric-cut.tex) · [Research log](RESEARCH.md) · [Arithmetic run](logs/degree.txt) · [Independent evaluation](logs/direct.txt)
+
+### The lower bound
 
 [Theorem 24.1](symplectic.pdf#page=171) has a [kernel-checked proof](lean/SP03/JetCount.lean) of **$D_4\ge31{,}392$ and $q_3\ge14{,}608$**. It combines 30,976 regular diagonal points with 416 escaping matrices on the **same deformation**. Neither lower bound assumes the diagonal fiber is finite. The proof treats the ordinary transpose throughout.
 
@@ -23,9 +113,9 @@ The [research draft](symplectic.pdf) gives a proposed counterexample to the Baai
 
 $$D_4-31{,}392=2(q_3-14{,}608)=32(b_*-750)+(\lambda-416).$$
 
-Both terms on the right are nonnegative, and $b_*$ includes scheme multiplicities. Existence of a case satisfying the equations remains open in Lean.
+Both terms on the right are nonnegative, and $b_*$ includes scheme multiplicities. With the generic count proved, a finite diagonal fiber gives $b_*=750$ and $\lambda=416$. The separate Lean proof of finiteness for this special fiber is still open.
 
-**The remaining global bound** is $D_4\le31{,}393$, or equivalently $4I_{4,3}-I_{4,4}\le8209$. [Corollary 24.3](symplectic.pdf#page=175) proves the opposite inequality with 8208 and applies parity to explain the one unit of slack. See [the exact statements](logs/equation14.txt#L2793), [the axiom audit](logs/axioms.txt) and [the independent residue check](code/check_jet_angles.py). From this directory run `python3 code/check_jet_angles.py` to reproduce [the exact nonvanishing tests](logs/jet-angles.txt). The Lean proofs use kernel reduction over $\mathbb F_{17}$ and a separate characteristic-zero lifting argument. They do not import Python output.
+The [divisibility by eight](lean/SP03/SymmetricCutCeiling.lean) argument gave a sufficient upper bound of $D_4\le31{,}399$. The earlier [Corollary 24.3](symplectic.pdf#page=175) gives the lower bound 8208 and obtains one unit of slack by parity. See [the earlier statements](logs/equation14.txt#L2793), [the axiom audit](logs/axioms.txt) and [the independent residue check](code/check_jet_angles.py). From this directory run `python3 code/check_jet_angles.py` to reproduce [the exact nonvanishing tests](logs/jet-angles.txt). The Lean proofs use kernel reduction over $\mathbb F_{17}$ and a separate characteristic-zero lifting argument. They do not import Python output.
 
 ### Through a possibly singular point
 
@@ -35,13 +125,13 @@ The [proof of the projective hypothesis](CONE.md) uses a [separate exact calcula
 
 [Workspace build](logs/workspace.txt) · [Standalone build](logs/standalone.txt) · [Jet modules](logs/jet-build.txt) · [Kernel replay of the jet proof](logs/jet-replay.txt) · [Deformation modules](logs/cone-build.txt) · [Kernel replay of the deformation proof](logs/cone-replay.txt)
 
-## What is still needed for equation (14.6)
+## Equation (14.6) and alternative arguments
 
-The [formal comparison](lean/SP03/PackComparison.lean) identifies [equation (14.6)](symplectic.pdf#page=99) with the generic count $D_4=31{,}392$ and with $q_3=14{,}608$. **The comparison is verified. The numerical equality remains open in Lean.** Sections 18 and 19 separate the following steps.
+[The formal comparison](lean/SP03/PackComparison.lean) identifies [equation (14.6)](symplectic.pdf#page=99) with the generic count $D_4=31{,}392$ and with $q_3=14{,}608$. [`SP03.equation_14_6`](lean/SP03/SymExact.lean) proves it for algebraically independent data and the flag choices in the statement. Sections 18 and 19 investigate related geometric arguments.
 
 | Question | Verified result | Scope |
 |---|---|---|
-| How does the logarithmic section vanish? | [Proposition 18.1](symplectic.pdf#page=118) and [GeoBridgePerturb](lean/SP03/GeoBridgePerturb.lean) identify the Hessian nullity $(r-\operatorname{rank} Z)(4(m-r)+1)$ and the local determinant sign. | Independent data, nonzero critical tensor in full isotropic frames. The perturbation is pointwise. The integral comparison is still needed. |
+| How does the logarithmic section vanish? | [Proposition 18.1](symplectic.pdf#page=118) and [GeoBridgePerturb](lean/SP03/GeoBridgePerturb.lean) identify the Hessian nullity $(r-\operatorname{rank} Z)(4(m-r)+1)$ and the local determinant sign. | Independent data, nonzero critical tensor in full isotropic frames. This pointwise calculation is separate from the proof of the signed comparison. |
 | Which diagonal points split? | [Theorem 18.6](symplectic.pdf#page=124) and [FourSplitCensus](lean/SP03/FourSplitCensus.lean) give exactly 7,360, all simple, and count the other regular points in multiples of 16. | Independent diagonal data. No finiteness assumption on the full fiber. |
 | Can signs reduce the algebra size? | [Theorem 18.7](symplectic.pdf#page=125) and [FourSplitSixteen](lean/SP03/FourSplitSixteen.lean) give $\dim A=6976+16c$ for the diagonal coordinate algebra. Here $c$ is the dimension with paired-sign product character and transpose eigenvalue $-1$. | Assuming the diagonal fiber finite, (14.6) is equivalent to $16c+\lambda=24416$ with $\lambda=D_4-\dim A\ge0$ even. [Theorem 20.1](symplectic.pdf#page=135) forces $\lambda\ge2$ in this case. |
 | What does the full sign action imply? | [Theorem 19.1](symplectic.pdf#page=127) and [FourSplitThirtyTwo](lean/SP03/FourSplitThirtyTwo.lean) halve $c$ once more. Write $b_*$ for the dimension in this space with mirror eigenvalue $-1$. | For finite diagonal fiber, $32b_*+\lambda=24416$ is equivalent to (14.6). [Corollary 20.8](symplectic.pdf#page=142) requires $b_*\le762$ and $32\mid\lambda$ for this target. |
@@ -72,9 +162,9 @@ The [singular contribution](lean/SP03/DiagSectorCorrection.lean) is $32r$, where
 | [Symmetric mirror](lean/SP03/FlowOrbitLift.lean), [symmetric free](lean/SP03/FlowOrbitTwentySeven.lean), [asymmetric mirror](lean/SP03/FlowOrbitTwenty.lean) | Eleven polynomial families over characteristic 1009. The kernel checks the equations, 64 inverse columns, symmetry and separation. The proofs lift and transport the labels to independent complex data. |
 | [Free orbits](lean/SP03/FlowFreeFinal.lean) | All 314 dyadic centers and 20,096 inverse columns. [Integer arithmetic](lean/SP03/FlowFreeLane.lean), [contraction](lean/SP03/FlowFreeBound.lean), [separation](lean/SP03/FlowPoleCenters.lean) and [transfer](lean/SP03/FlowFreeOrbitCount.lean) give 10,048 distinct regular points in this class. |
 | [Character dimension](lean/SP03/FlowConclusion.lean) | Finite fiber implies $b_*\ge750+r$, with $32r$ the length at singular points. The two case equations alone imply $k\le13$. The `window` theorem bounds singular support and the nilradical under the extra degree ceiling. |
-| [Affine walls](lean/SP03/FlowTreeCapacity.lean) and [chart weights](lean/SP03/FlowTreeChart.lean) | The vertex sum equals the order sum and contraction. The fixed pair calculation includes the exponents 25 and 21 under the stated conditions on the two records. The passage to the compressed grid and the geometric index comparison remain open. |
+| [Affine walls](lean/SP03/FlowTreeCapacity.lean) and [chart weights](lean/SP03/FlowTreeChart.lean) | The vertex sum equals the order sum and contraction. The fixed pair calculation includes the exponents 25 and 21 under the stated conditions on the two records. The passage to the compressed grid and the geometric evaluations of the individual indices are outside the proof of the signed combination. |
 
-[Polynomial interpolation](lean/SP03/FlowArcPath.lean) through any prescribed critical point allows a data path of degree at most 66 with an independent endpoint. [SevenTests](lean/SP03/FlowPoleSeven.lean) reduces the escaping solutions to six fixed types and one family of simple cuts. Each must be supplied for the indicated transformed paths. The proof can use [a finite residual test](lean/SP03/FlowResidualCoeff.lean) or [bivariate divisibility](lean/SP03/FlowPoleBinary.lean). The types are parameterized families, so seven numerical examples would be insufficient. The [conditional theorem](logs/equation14.txt#L2067) still needs these witnesses and either the degree ceiling or the two signed geometric comparisons.
+[Polynomial interpolation](lean/SP03/FlowArcPath.lean) through any prescribed critical point allows a data path of degree at most 66 with an independent endpoint. [SevenTests](lean/SP03/FlowPoleSeven.lean) reduces the escaping solutions to six fixed types and one family of simple cuts. Each must be supplied for the indicated transformed paths. The proof can use [a finite residual test](lean/SP03/FlowResidualCoeff.lean) or [bivariate divisibility](lean/SP03/FlowPoleBinary.lean). The types are parameterized families, so seven numerical examples would be insufficient. The [conditional theorem](logs/equation14.txt#L2067) uses these witnesses along with either the degree ceiling or the two signed geometric comparisons. The symmetric count now gives the degree ceiling independently.
 
 For the lower bound there is a [shorter test on straight rays](symplectic.pdf#page=169). Fix one independent diagonal $d$. The velocity for each example may be chosen separately, with its entries algebraically independent over the [field generated by the diagonal and the template entries](lean/SP03/FlowRayField.lean). The [root interchange](lean/SP03/FlowRayAux.lean) shows that one simple root of the moving cut suffices. The [seven individual tests](lean/SP03/FlowRaySeven.lean) and [partial sum theorem](lean/SP03/FlowRayPartial.lean) give the contributions below. Each example needs an actual lift on such a ray or a sufficient polynomial certificate.
 
@@ -734,7 +824,7 @@ $$
  E_{4,2}=520,\qquad D_4=23\,184+4B_{4,3}-B_{4,4}.
 $$
 
-The draft evaluates the remaining combination as $8\,208$. The conjecture would require $42\,480$. Lean verifies the exact complex limit of the merged computation. The geometric identification with the signed index is the remaining step on this route.
+Lean proves that the combination equals $8\,208$ by the symmetric count and the signed index comparison. The conjecture would require $42\,480$. The separate geometric calculation of each index is outside this proof.
 
 The initial experiment verified **31,186** disjoint simple roots, including [three additions](certificates/extra.npz). The extended check above raises the count to **31,318** and uses the same complex dyadic datum.
 

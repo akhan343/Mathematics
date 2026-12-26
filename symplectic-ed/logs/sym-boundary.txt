@@ -1,0 +1,35 @@
+Commands below use paths relative to symplectic-ed and the project Python environment.
+$ python3 -B code/sym_trace.py --alternate --save-tail /tmp/SP03capture
+alternate chart True
+3.15.2 Darwin arm64 NumPy 2.5.5 python-flint 0.9.0
+prime 1009 marked datum 1 5 12 70 23 68 83 37 7 11
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+polar degree 2 through 12 400 2641 8097 8415 6854 4844 2301 509 38 1 0
+nil degree 2 through 12 400 2641 8097 8354 6825 4816 2301 509 38 1 0
+elapsed seconds 322.956 maxrss children 1906442240
+$ python3 -B code/sym_boundary.py
+SymBoundaryData.lean OK
+SymBoundaryCoeffs.lean OK
+SymBoundaryNil.lean OK
+SymBoundaryPolar.lean OK
+$ python3 -B code/sym_boundary_tail.py /tmp/SP03capture
+SymBoundaryTailData.lean OK for both tests, rank 75, square-zero certificates
+$ python3 -B code/sym_boundary_words.py /tmp/SP03capture
+nil checks at degrees 3..10 643 3834 9757 3291 2141 2515 1792 546 total 24519
+polar checks at degrees 3..10 643 3834 9696 3323 2142 2543 1792 546 total 24519
+SymBoundaryWords.lean OK
+$ python3 -B code/sym_boundary_cubic.py /tmp/SP03capture
+nil 804 commutations, 643 selected, determinant 228
+nil blocks 81 91 69 91 62 91 67 91 right inverses OK
+polar 804 commutations, 643 selected, determinant 378
+polar blocks 81 91 69 91 62 91 67 91 right inverses OK
+$ python3 -B code/sym_block_cover.py
+Verified the deterministic certificate source for both sets of 643 slots.
+$ python3 -B code/sym_grade_table.py
+Checked 528 column grades and the masks of the 400 retained columns.
+$ python3 -B code/sym_block_match.py
+ordinary 413449 coefficients agree, 51963 nonzero, 52779 inside blocks, 360670 outside blocks
+mixed 413449 coefficients agree, 51947 nonzero, 52779 inside blocks, 360670 outside blocks
+$ python3 -B code/sym_affine_three.py
+degree 2 pivots 9 available rows 12 max weight 5821 determinant 88
+degree 3 pivots 342 available rows 480 max weight 25439 determinant 816

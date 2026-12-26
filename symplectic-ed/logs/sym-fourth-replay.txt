@@ -1,0 +1,27 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymFourthBase2 SP03.SymFourthBase4 SP03.SymFourthBasis SP03.SymFourthDot SP03.SymFourthLayout SP03.SymFourthMonomial SP03.SymFourthPacket4 SP03.SymFourthPacket5 SP03.SymFourthPowers SP03.SymFourthProof4 SP03.SymFourthProof5 SP03.SymFourthResult SP03.SymFourthRoute SP03.SymFourthSolve SP03.SymFourthWord SP03.SymPowerTrace SP03.SymPowerTraceChecks SP03.SymPowerTraceCoeff SP03.SymPowerTraceData SP03.SymPowerTraceExpand SP03.SymPowerTraceFactors SP03.SymPowerTraceMasks SP03.SymPowerTraceOuter SP03.SymPowerTraceSpread SP03.SymPowerTraceTest
+replaying SP03.SymPowerTraceTest
+replaying SP03.SymPowerTraceSpread
+replaying SP03.SymPowerTraceOuter
+replaying SP03.SymPowerTraceMasks
+replaying SP03.SymPowerTraceFactors
+replaying SP03.SymPowerTraceExpand
+replaying SP03.SymPowerTraceData
+replaying SP03.SymPowerTraceCoeff
+replaying SP03.SymPowerTraceChecks
+replaying SP03.SymPowerTrace
+replaying SP03.SymFourthWord
+replaying SP03.SymFourthSolve
+replaying SP03.SymFourthRoute
+replaying SP03.SymFourthResult
+replaying SP03.SymFourthProof5
+replaying SP03.SymFourthProof4
+replaying SP03.SymFourthPowers
+replaying SP03.SymFourthPacket5
+replaying SP03.SymFourthPacket4
+replaying SP03.SymFourthMonomial
+replaying SP03.SymFourthLayout
+replaying SP03.SymFourthDot
+replaying SP03.SymFourthBasis
+replaying SP03.SymFourthBase4
+replaying SP03.SymFourthBase2
+exit 0

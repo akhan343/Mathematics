@@ -1,0 +1,89 @@
+From the project directory with work set to an empty absolute directory.
+SP-03 affine table reconstruction
+With VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+Python 3.15.2
+NumPy 2.5.5 python-flint 0.9.0
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+python3 code/sym_affine_next_full.py --compare
+right sides 526 distinct 524
+system 5370 8748 right sides 524
+checked SymAffineNextFullLists.lean
+checked SymAffineNextFullEdges.lean
+checked SymAffineNextFullBlock0.lean
+checked SymAffineNextFullBlock1.lean
+checked SymAffineNextFullBlock2.lean
+checked SymAffineNextFullBlock3.lean
+checked SymAffineNextFullTables.lean
+checked SymAffineNextFullNames.lean
+checked SymAffineNextFullRoutes.lean
+checked SymAffineNextFullWitness.lean
+python3 code/sym_affine_high_tables.py "$work"
+ c 26 slots 1884 reduced 104 x 522 t 0.0234902 assembled 0.0262842 pivots 89 free 433 z 54 t 0.0269372
+ c 24 slots 1848 reduced 93 x 475 t 0.0288749 assembled 0.0306916 pivots 66 free 409 z 50 t 0.0316853
+ c 18 slots 1884 reduced 104 x 522 t 0.03383 assembled 0.0358819 pivots 89 free 433 z 54 t 0.036525
+ c 16 slots 1821 reduced 94 x 449 t 0.0383334 assembled 0.0401147 pivots 62 free 387 z 47 t 0.0405797
+ c 10 slots 1884 reduced 104 x 522 t 0.042083 assembled 0.0446602 pivots 89 free 433 z 54 t 0.0484528
+ c 8 slots 1848 reduced 95 x 477 t 0.0522475 assembled 0.0567747 pivots 68 free 409 z 50 t 0.057474
+ c 2 slots 1884 reduced 105 x 523 t 0.0592219 assembled 0.0612597 pivots 90 free 433 z 54 t 0.0619052
+ c 0 slots 2325 reduced 96 x 715 t 0.0637666 assembled 0.0683169 pivots 81 free 634 z 103 t 0.0705473
+ c 26 slots 14610 reduced 1395 x 2292 t 0.0996594 assembled 0.348972 pivots 438 free 1854 z 433 t 0.425494
+degree 5  rows 1577  slots 5670  pivots 1444  remaining 4226
+degree 6  rows 10847  slots 7603  pivots 1767  remaining 5836
+ z-kernel 26 size 721
+ c 26 through 3 relations 2145 remain 3691 z 3471 t 6.47475
+ c 26 through 6 relations 2193 remain 3643 z 3423 t 16.0029
+ c 26 reduction 5836 to 3643
+ z 3423 top 220 t 3.57898
+ i 1 rank 220 ker image rank 0 t 4.30766
+ i 2 rank 220 ker image rank 0 t 5.3919
+ degree 6 before 3423 extra 220 total 3643 generating ranks 220 pairs 4226 x 440 pivots 431 new 9 t 5.45965
+ degree 7 before 3643 extra 9 total 3652 generating ranks 9 pairs 220 x 18 pivots 18 new 0 t 5.46
+FLINT ranks of x, y on ker x, and completed list 220 211 220
+closing determinants mod 1009 140 347
+nine rows [0, 1, 2, 3, 4, 5, 6, 7, 8]
+python3 code/sym_affine_high_four.py "$work"
+python3 code/sym_affine_high_five.py "$work"
+python3 code/sym_affine_high_solve.py "$work"
+ordinary determinant 437
+python3 code/sym_affine_high_recycle.py "$work"
+input rows 1767 rank 1767 quintic relations 721 t 1.05322
+products by index 1 t 1.85922
+products by index 2 t 2.15186
+products by index 3 t 2.69372
+products by index 4 t 3.43944
+products by index 5 t 4.55705
+products by index 6 t 5.99362
+input rows 6093 rank 3960 quintic relations 82 t 12.4546
+All 803 relations agree with the final pencil coefficients.
+python3 code/sym_affine_high_beta.py "$work"
+python3 code/sym_affine_next_beta.py "$work" --relations
+checked SymAffineNextBetaData2.lean
+checked SymAffineNextBetaData3.lean
+checked SymAffineNextBetaData4.lean
+checked SymAffineNextBetaData.lean
+checked SymAffineNextBetaCheck2.lean
+checked SymAffineNextBetaCheck3.lean
+checked SymAffineNextBetaCheck4.lean
+checked SymAffineNextBetaJ.lean
+checked SymAffineNextBetaChecks.lean
+python3 code/sym_affine_high_actions.py "$work"
+python3 code/sym_affine_high_weights.py "$work"
+All 803 relations agree with the final pencil coefficients.
+python3 code/sym_affine_next_pencil.py "$work" --compare
+nonzero commutators 1788
+u rows 220 runs [((2, 654), 15), ((2, 659), 2), ((2, 660), 37), ((1, 91), 166)]
+v rows 211 runs [((1, 311), 211)]
+checked SymAffineNextPencilY.lean
+checked SymAffineNextPencilZ.lean
+checked SymAffineNextPencilT.lean
+checked SymAffineNextPencilC.lean
+checked SymAffineNextPencilA.lean
+checked SymAffineNextPencilW.lean
+checked SymAffineNextPencilValid.lean
+checked SymAffineNextPencilBase.lean
+checked SymAffineNextPencilTop.lean
+checked SymAffineNextPencilComm.lean
+checked SymAffineNextPencilPivot.lean
+checked SymAffineNextPencilLower.lean
+checked SymAffineNextPencilRaw.lean
+All comparisons passed.

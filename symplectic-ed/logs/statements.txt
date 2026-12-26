@@ -3730,9 +3730,9 @@ SP03.Series.Gauge.Plane.Pole.Cut.Verify.reconstruct {K : Type} [CommRing K]
   SP03.Series.Gauge.Plane.Pole.Cut.Verify.val (fun i => SP03.Series.Gauge.Plane.Pole.Cut.Verify.read Y (f i)) (B k) =
     SP03.Series.Gauge.Plane.Pole.Cut.Verify.read Y k
 SP03.Series.Gauge.Plane.Pole.Cut.Verify.equations {K : Type} [CommRing K] {v : ℕ → K}
-  [CharP K SP03.Series.Gauge.Plane.Pole.Cut.Verify.p] {Y : SP03.Mat 4 K}
+  [CharP K SP03.Series.Gauge.Plane.Pole.Cut.Verify.p] {Y : SP03.Mat 4 K} {S : Set (SP03.Entry 4)}
   (h :
-    SP03.Series.Gauge.Plane.Pole.Cut.Cone (↑SP03.Series.Gauge.Plane.Pole.Cut.support)
+    SP03.Series.Gauge.Plane.Pole.Cut.Cone S
       (SP03.Series.Gauge.Plane.Pole.Cut.liftZ SP03.Series.Gauge.Plane.Pole.Cut.witness K) Y)
   (B : ℕ → SP03.Series.Gauge.Plane.Pole.Cut.Verify.Row)
   (b : ∀ k < 64, SP03.Series.Gauge.Plane.Pole.Cut.Verify.val v (B k) = SP03.Series.Gauge.Plane.Pole.Cut.Verify.read Y k)
@@ -7617,6 +7617,943 @@ SP03.Series.PoleVariation.chart_case {d : SP03.Idx 4 → ℂ} (a : AlgebraicInde
 SP03.Series.PoleVariation.chart_equation {d : SP03.Idx 4 → ℂ} {A : SP03.ComplexMat 4} (a : AlgebraicIndependent ℚ d)
   (h : SP03.Series.PoleVariation.ChartTest d) (u : AlgebraicIndependent ℚ (SP03.flat A))
   (v : SP03.Series.Flags.Choices A) : SP03.Merge.Integral v ↔ SP03.Series.DiagPhase.Thirteen d
+SP03.SymmetricCut.no_escape {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) :
+  SP03.Series.Gauge.Plane.Pole.EdIntegral (SP03.SymmetricCut.data x)
+SP03.SymmetricCut.length {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) :
+  Module.Finite ℂ (SP03.PrimeFiber.AlgebraAt (SP03.SymmetricCut.data x)) ∧
+    Module.finrank ℂ (SP03.PrimeFiber.AlgebraAt (SP03.SymmetricCut.data x)) = SP03.edDegree 4
+SP03.SymmetricCut.fixed {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) :
+  Nat.card (SP03.SymmetricCut.sign x).Fix = 2176 ∧
+    ∀ (i : (SP03.SymmetricCut.sign x).Fix), SP03.PrimeLift.Simple (SP03.SymmetricCut.data x) ↑↑i
+SP03.SymmetricCut.degree_eight {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) :
+  SP03.edDegree 4 = 2176 + 8 * Module.finrank ℂ ↥(SP03.SymmetricCut.joint x)
+SP03.SymmetricCut.eight_dvd : 8 ∣ SP03.edDegree 4
+SP03.SymmetricCut.gap : SP03.edDegree 4 = 31392 ∨ 31400 ≤ SP03.edDegree 4
+SP03.SymmetricCut.exact_iff_ceiling : SP03.GenericCount 4 31392 ↔ SP03.edDegree 4 ≤ 31399
+SP03.SymmetricCut.exact_iff_joint {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) :
+  SP03.GenericCount 4 31392 ↔ Module.finrank ℂ ↥(SP03.SymmetricCut.joint x) ≤ 3652
+SP03.SymmetricCut.equation_iff {V : SP03.SymmetricCut.M} (a : AlgebraicIndependent ℚ (SP03.flat V))
+  (v : SP03.Series.Flags.Choices V) :
+  SP03.Merge.Integral v ↔ 4 * SP03.Series.Flags.fixedIndex v 3 - SP03.Series.Flags.fixedIndex v 4 ≤ 8215
+SP03.SymmetricCut.finite_iff {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) :
+  SP03.GenericCount 4 31392 ↔ ∃ d h, SP03.SymmetricCut.score x (d + 2) h = 3652 ∧ SP03.SymmetricCut.score x d h = 3652
+SP03.SymmetricCut.refute {x : SP03.SymmetricCut.Params} {d h : ℕ} (a : AlgebraicIndependent ℚ x)
+  (g : SP03.SymmetricCut.score x (d + 2) h = SP03.SymmetricCut.score x d h) (b : SP03.SymmetricCut.score x d h < 7936) :
+  ¬∀ (m : ℕ), 1 ≤ m → SP03.GenericCount m (SP03.prediction m)
+SP03.QuadSpan.span {ι R : Type} [CommRing R] [Algebra ℂ R] (q : SP03.QuadSpan.S ι ℂ →ₐ[ℂ] R) [Fintype ι] {ρ : Type}
+  [Fintype ρ] [Module.Finite ℂ R] (sur : Function.Surjective ⇑q) {p : ρ → SP03.QuadSpan.S ι ℂ}
+  (k : ∀ (i : ρ), p i ∈ SP03.Window.words ι ℂ 2)
+  (ker : ∀ (f : SP03.QuadSpan.S ι ℂ), q f = 0 ↔ f ∈ Ideal.span (Set.range p)) : SP03.QuadSpan.V q (Fintype.card ι) = ⊤
+SP03.SymmetricCut.through_all {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) :
+  SP03.SymmetricCut.through x 32 = ⊤
+SP03.SymmetricCut.cutoff {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) :
+  SP03.GenericCount 4 31392 ↔ ∃ h, SP03.SymmetricCut.score x 32 h ≤ 3652
+SP03.Triple.FourSplit.AffineCeil.exact_U {d : SP03.Triple.FourSplit.I₄ → ℂ} {S : SP03.Triple.FourSplit.AffineCeil.Rows}
+  (v : AlgebraicIndependent ℚ d) (h : SP03.Triple.FourSplit.AffineCeil.Test d S) :
+  SP03.Triple.FourSplit.Census32.U d = 8
+SP03.Triple.FourSplit.AffineCeil.connected_regular {d : SP03.Triple.FourSplit.I₄ → ℂ}
+  {S : SP03.Triple.FourSplit.AffineCeil.Rows} (v : AlgebraicIndependent ℚ d)
+  (h : SP03.Triple.FourSplit.AffineCeil.Test d S) {X : SP03.Triple.FourSplit.M}
+  (j : SP03.Triple.FourSplit.AffineCeil.Joint d X) (l : SP03.Triple.FourSplit.loose X) : SP03.Matching.Good d X
+SP03.Series.ProjectiveCeil.excludes {d : SP03.Idx 4 → ℂ} {g : ℂ ≃+* SP03.Series.ProjectiveCeil.FieldAt}
+  {B : SP03.Mat 4 SP03.Series.ProjectiveCeil.IntegerRing} {x : SP03.Series.ProjectiveCeil.FieldAt}
+  {U Z : SP03.Mat 4 SP03.Series.F} {q : ℚ} (a : AlgebraicIndependent ℚ d) (b : SP03.Series.over (Matrix.diagonal d) U)
+  (c : SP03.critical U Z) (k : q < 0) (l : SP03.Series.low q Z) (w : SP03.Series.part q Z ≠ 0) (n : x ≠ 0)
+  (s : g.toRingHom.mapMatrix (SP03.Series.part q Z) = x • (SP03.PrimeFiber.inc 1009).mapMatrix B) :
+  ¬SP03.Series.ProjectiveCeil.Listed SP03.Series.ProjectiveCeil.embed ((SP03.PrimeFiber.red 1009).mapMatrix B)
+SP03.Series.ProjectiveCeil.residual_direction {d : SP03.Idx 4 → ℂ} {U Z : SP03.Mat 4 SP03.Series.F} {q : ℚ}
+  (a : AlgebraicIndependent ℚ d) (b : SP03.Series.over (Matrix.diagonal d) U) (c : SP03.critical U Z) (k : q < 0)
+  (l : SP03.Series.low q Z) (w : SP03.Series.part q Z ≠ 0) :
+  ∃ g T B x,
+    g.toRingHom.mapMatrix (Matrix.diagonal d) = (SP03.PrimeFiber.inc 1009).mapMatrix T ∧
+      (SP03.PrimeFiber.red 1009).mapMatrix T =
+          SP03.Series.Gauge.Plane.Pole.Cut.liftZ SP03.Series.Gauge.Plane.Pole.Cut.witness
+            SP03.Series.ProjectiveCeil.Residue ∧
+        x ≠ 0 ∧
+          g.toRingHom.mapMatrix (SP03.Series.part q Z) = x • (SP03.PrimeFiber.inc 1009).mapMatrix B ∧
+            SP03.Series.Gauge.Plane.Pole.Cut.Cone SP03.Series.JointBridge.diagonalSet
+                (SP03.Series.Gauge.Plane.Pole.Cut.liftZ SP03.Series.Gauge.Plane.Pole.Cut.witness
+                  SP03.Series.ProjectiveCeil.Residue)
+                ((SP03.PrimeFiber.red 1009).mapMatrix B) ∧
+              (SP03.PrimeFiber.red 1009).mapMatrix B ≠ 0 ∧
+                ¬SP03.Series.ProjectiveCeil.Listed SP03.Series.ProjectiveCeil.embed
+                    ((SP03.PrimeFiber.red 1009).mapMatrix B)
+SP03.Series.ProjectiveCeil.Graded.chart {ρ τ : Type} [Fintype ρ] [Fintype τ] {d : SP03.Idx 4 → ℂ}
+  (T : SP03.Series.ProjectiveCeil.Graded d ρ τ) : SP03.Series.PoleVariation.ChartTest d
+SP03.Series.ProjectiveCeil.Graded.conic {ρ τ : Type} [Fintype ρ] [Fintype τ] {d : SP03.Idx 4 → ℂ}
+  (T : SP03.Series.ProjectiveCeil.Graded d ρ τ) (a : AlgebraicIndependent ℚ d) : SP03.Series.PoleVariation.ConicPoles d
+SP03.Series.EscapeCeil.local_lower {d : SP03.Series.DiagPhase.I → ℂ} {V : SP03.Series.DiagPhase.M}
+  (a : AlgebraicIndependent ℚ d) (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V) :
+  52 ≤ Nat.card (SP03.Series.EscapeCeil.Local d V)
+SP03.Series.EscapeCeil.split {d : SP03.Series.DiagPhase.I → ℂ} {V : SP03.Series.DiagPhase.M}
+  (a : AlgebraicIndependent ℚ d) (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V) :
+  Nat.card (SP03.Series.DiagonalLoss.Esc (SP03.Series.DiagPhase.ray d V)) =
+    8 * Nat.card (SP03.Series.EscapeCeil.Local d V) + Nat.card (SP03.Series.EscapeCeil.Outside d V)
+SP03.Series.EscapeCeil.degree_residual {d : SP03.Series.DiagPhase.I → ℂ} {V : SP03.Series.DiagPhase.M}
+  (a : AlgebraicIndependent ℚ d) (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V)
+  (f : Finite (SP03.Triple.Census.Fiber d)) :
+  SP03.edDegree 4 =
+    31392 + 32 * (Module.finrank ℂ ↥(SP03.Triple.FourSplit.mirrorMinus d) - 750) +
+        8 * (Nat.card (SP03.Series.EscapeCeil.Local d V) - 52) +
+      Nat.card (SP03.Series.EscapeCeil.Outside d V)
+SP03.Series.EscapeCeil.Grid.depth_bound {d : SP03.Series.DiagPhase.I → ℂ} {V : SP03.Series.DiagPhase.M}
+  {X : SP03.Series.DiagPhase.HF} {s k : ℕ} {φ : SP03.DataField 4 →+* SP03.Series.F}
+  (a : AlgebraicIndependent ℚ (Sum.elim d (SP03.flat V))) (b : SP03.Series.EscapeCeil.Grid.OnRay d V φ) (h : 0 < s)
+  (g : 0 < k) (y : SP03.Series.EscapeCeil.Grid.Good d V s k X) :
+  k ≤ (1 + SP03.Series.EscapeCeil.Grid.cost (SP03.Series.EscapeCeil.Grid.distance φ)) * s
+SP03.Series.EscapeCeil.Grid.four_lower {d : SP03.Series.DiagPhase.I → ℂ} {V : SP03.Series.DiagPhase.M}
+  (a : AlgebraicIndependent ℚ d) (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V) :
+  2 ≤
+      Nat.card
+        (SP03.Series.EscapeCeil.Group d V SP03.Series.EscapeCeil.base
+          (SP03.Series.EscapeCeil.Grid.atRate (SP03.Series.EscapeCeil.Grid.pole 1 1))) ∧
+    18 ≤
+        Nat.card
+          (SP03.Series.EscapeCeil.Group d V SP03.Series.EscapeCeil.base
+            (SP03.Series.EscapeCeil.Grid.atRate (SP03.Series.EscapeCeil.Grid.pole 3 1))) ∧
+      16 ≤
+          Nat.card
+            (SP03.Series.EscapeCeil.Group d V SP03.Series.EscapeCeil.base
+              (SP03.Series.EscapeCeil.Grid.atRate (SP03.Series.EscapeCeil.Grid.pole 2 1))) ∧
+        16 ≤
+          Nat.card
+            (SP03.Series.EscapeCeil.Group d V SP03.Series.EscapeCeil.base
+              (SP03.Series.EscapeCeil.Grid.atRate (SP03.Series.EscapeCeil.Grid.pole 4 3)))
+SP03.Series.EscapeCeil.Grid.local_iff_tests {d : SP03.Series.DiagPhase.I → ℂ} {V : SP03.Series.DiagPhase.M}
+  (a : AlgebraicIndependent ℚ d) (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V)
+  {φ : SP03.DataField 4 →+* SP03.Series.F} (bφ : SP03.Series.EscapeCeil.Grid.OnRay d V φ) :
+  Nat.card (SP03.Series.EscapeCeil.Local d V) ≤ 52 ↔
+    SP03.Series.EscapeCeil.Grid.Classification d V
+        (SP03.Series.EscapeCeil.Grid.cost (SP03.Series.EscapeCeil.Grid.distance φ)) ∧
+      SP03.Series.EscapeCeil.Grid.Bounds d V
+SP03.Series.EscapeCeil.Grid.degree_iff_tests {d : SP03.Series.DiagPhase.I → ℂ} {V : SP03.Series.DiagPhase.M}
+  (a : AlgebraicIndependent ℚ d) (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V)
+  (f : Finite (SP03.Triple.Census.Fiber d)) {φ : SP03.DataField 4 →+* SP03.Series.F}
+  (bφ : SP03.Series.EscapeCeil.Grid.OnRay d V φ) :
+  SP03.GenericCount 4 31392 ↔
+    Module.finrank ℂ ↥(SP03.Triple.FourSplit.mirrorMinus d) ≤ 750 ∧
+      (SP03.Series.EscapeCeil.Grid.Classification d V
+            (SP03.Series.EscapeCeil.Grid.cost (SP03.Series.EscapeCeil.Grid.distance φ)) ∧
+          SP03.Series.EscapeCeil.Grid.Bounds d V) ∧
+        Nat.card (SP03.Series.EscapeCeil.Outside d V) = 0
+SP03.SymmetricCut.outside_dvd {d : SP03.SymmetricCut.I → ℂ} {V : SP03.SymmetricCut.M} (a : AlgebraicIndependent ℚ d)
+  (f : Finite (SP03.Triple.Census.Fiber d)) (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V) :
+  8 ∣ Nat.card (SP03.Series.EscapeCeil.Outside d V)
+SP03.SymmetricCut.budget {x : SP03.SymmetricCut.Params} {d : SP03.SymmetricCut.I → ℂ} {V : SP03.SymmetricCut.M}
+  (i : AlgebraicIndependent ℚ x) (a : AlgebraicIndependent ℚ d) (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V) :
+  4 * SP03.SymmetricCut.extra d + (Nat.card (SP03.Series.EscapeCeil.Local d V) - 52) +
+      (Nat.card (SP03.Series.EscapeCeil.Outside d V) + 7) / 8 ≤
+    Module.finrank ℂ ↥(SP03.SymmetricCut.joint x) - 3652
+SP03.SymmetricCut.budget_exact {x : SP03.SymmetricCut.Params} {d : SP03.SymmetricCut.I → ℂ} {V : SP03.SymmetricCut.M}
+  (i : AlgebraicIndependent ℚ x) (a : AlgebraicIndependent ℚ d) (f : Finite (SP03.Triple.Census.Fiber d))
+  (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V) :
+  Module.finrank ℂ ↥(SP03.SymmetricCut.joint x) - 3652 =
+    4 * (SP03.SymmetricCut.extra d + SP03.Triple.FourSplit.Diagonal.defect d) +
+        (Nat.card (SP03.Series.EscapeCeil.Local d V) - 52) +
+      Nat.card (SP03.Series.EscapeCeil.Outside d V) / 8
+SP03.SymmetricCut.tests {d : SP03.SymmetricCut.I → ℂ} {V : SP03.SymmetricCut.M} {ρ τ : Type} [Fintype ρ] [Fintype τ]
+  (a : AlgebraicIndependent ℚ d) (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V)
+  (t : SP03.Series.ProjectiveCeil.Graded d ρ τ) {S : SP03.Triple.FourSplit.AffineCeil.Rows}
+  (r : SP03.Triple.FourSplit.AffineCeil.Test d S) (v : SP03.Triple.FourSplit.Census32.V d ≤ 27)
+  (w : SP03.Triple.FourSplit.Census32.W d ≤ 20) {φ : SP03.DataField 4 →+* SP03.Series.F}
+  (b : SP03.Series.EscapeCeil.Grid.OnRay d V φ) :
+  SP03.GenericCount 4 31392 ↔
+    Finite (SP03.Triple.Census.Fiber d) ∧
+      IsReduced (SP03.Triple.FourSplit.A d) ∧
+        SP03.Triple.FourSplit.Census32.Z d ≤ 314 ∧
+          SP03.Series.EscapeCeil.Grid.Classification d V
+              (SP03.Series.EscapeCeil.Grid.cost (SP03.Series.EscapeCeil.Grid.distance φ)) ∧
+            SP03.Series.EscapeCeil.Grid.Bounds d V
+SP03.SymHidden.generated :
+  (SP03.SymmetricCut.Compressed.Residue.P SP03.SymRank.sample SP03.SymRank.two).range ≤
+    SP03.SymmetricCut.Compressed.Pencil.hull
+      (SP03.SymmetricCut.Compressed.Marked.fixedVars SP03.SymmetricCut.Compressed.Marked.chart)
+      (SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart)
+SP03.SymRank.First.nonzero : SP03.SymRank.First.table.det ≠ 0
+SP03.SymRank.Last.nonzero : SP03.SymRank.Last.table.det ≠ 0
+SP03.SymmetricCut.Compressed.Pencil.close_rows {K A I : Type} [Field K] [CommRing A] [Algebra K A] {m n : ℕ}
+  {U : Submodule K A} {g : I → A} {x y : A} {X N : Matrix (Fin (m + n)) (Fin (m + n)) K}
+  (r : SP03.SymmetricCut.Compressed.Pencil.ClosingRows U g x y X N) (a : X.det ≠ 0) (b : N.det ≠ 0)
+  [Module.Finite K ↥U] :
+  ∃ W,
+    Module.Finite K ↥W ∧
+      SP03.SymmetricCut.Compressed.Pencil.hull g U ≤ W ∧ Module.finrank K ↥W ≤ Module.finrank K ↥U + (m + n) + n
+SP03.SymRank.residue_bound
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (rows : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) :
+  SP03.SymmetricCut.Place.RankAtMost (SP03.SymmetricCut.data SP03.SymRank.sample) 3652
+SP03.SymmetricCut.Place.one_prime {p : ℕ} [Fact (Nat.Prime p)] {ι : Type} (odd : 8 ≠ 0)
+  {z : SP03.SymmetricCut.Label → ZMod p} {q : ι → SP03.PrimeFiber.Relation 4}
+  (free : SP03.SymmetricCut.Place.FamilyCuts z q)
+  (rank : SP03.SymmetricCut.Place.RankAtMost (SP03.SymmetricCut.data z) 3652) : SP03.GenericCount 4 31392
+SP03.SymmetricCut.Place.certificate_iff :
+  SP03.GenericCount 4 31392 ↔
+    ∃ p,
+      ∃ (x : Fact (Nat.Prime p)),
+        ∃ z,
+          8 ≠ 0 ∧
+            SP03.SymmetricCut.Place.PowerTest z ∧ SP03.SymmetricCut.Place.RankAtMost (SP03.SymmetricCut.data z) 3652
+SP03.SymRank.exact_of_cuts {ι : Type} {q : ι → SP03.PrimeFiber.Relation 4}
+  (clear : SP03.SymmetricCut.Place.FamilyCuts SP03.SymRank.sample q)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (rows : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) : SP03.GenericCount 4 31392
+SP03.SymRank.exact_of_powers (clear : SP03.SymmetricCut.Place.PowerTest SP03.SymRank.sample)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (rows : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) : SP03.GenericCount 4 31392
+SP03.SymRank.Stack.stack_rank {R K L : Type} [CommRing R] [Field K] [Field L] {D E J H W : Type} [Fintype D] [Fintype E]
+  [Fintype J] [Fintype H] [Fintype W] [DecidableEq D] (f : R →+* K) (hf : Function.Injective ⇑f) (g : R →+* L)
+  (A : Matrix H J R) (C : Matrix W (E ⊕ D × J) R) (top : (A.map ⇑f).rank ≤ (A.map ⇑g).rank) :
+  Module.finrank L ↥(SP03.SymRank.Stack.validImage (A.map ⇑g) (C.map ⇑g)) ≤
+    Module.finrank K ↥(SP03.SymRank.Stack.validImage (A.map ⇑f) (C.map ⇑f))
+SP03.SymRank.exact_of_top {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) {R D E J H W : Type}
+  [CommRing R] [Fintype D] [Fintype E] [Fintype J] [Fintype H] [Fintype W] [DecidableEq D] (f : R →+* ℂ)
+  (hf : Function.Injective ⇑f) (g : R →+* SP03.SymRank.k) (T : Matrix H J R) (C : Matrix W (E ⊕ D × J) R)
+  (size : Fintype.card H = 289492) (special : 287161 ≤ (T.map ⇑g).rank)
+  (boundary : (T.map ⇑f).rank + 2331 ≤ Fintype.card H) (cover : SP03.SymRank.Stack.validImage (T.map ⇑g) (C.map ⇑g) = ⊤)
+  (evaluate : (W → ℂ) →ₗ[ℂ] SP03.SymmetricCut.A x) (words : evaluate.range = SP03.SymmetricCut.jointAt x 9)
+  (B : Submodule ℂ (SP03.SymmetricCut.A x)) (low : B ≤ SP03.SymmetricCut.jointAt x 7)
+  (small : Module.finrank ℂ ↥B ≤ 3652)
+  (rows :
+    ∀ (u : E ⊕ D × J → ℂ),
+      (SP03.SymRank.Stack.repeatTop D E (T.map ⇑f)).mulVec u = 0 → evaluate ((C.map ⇑f).mulVec u) ∈ B) :
+  SP03.GenericCount 4 31392
+SP03.SymSyz.first {m : ℕ} {R : Type} [CommRing R] (X : SP03.Mat m R) :
+  X * SP03.Series.Gauge.Plane.Pole.Compress.J₀ m R * SP03.SymSyz.S X -
+      SP03.SymSyz.S (Matrix.transpose X) * SP03.Series.Gauge.Plane.Pole.Compress.J₀ m R * X =
+    0
+SP03.SymSyz.second {m : ℕ} {R : Type} [CommRing R] (X : SP03.Mat m R) :
+  SP03.SymSyz.F X * X - SP03.Series.Gauge.Plane.Pole.Compress.J₀ m R * X * SP03.SymSyz.S X -
+        X * SP03.SymSyz.F (Matrix.transpose X) +
+      SP03.SymSyz.S (Matrix.transpose X) * X * SP03.Series.Gauge.Plane.Pole.Compress.J₀ m R =
+    0
+SP03.SymSyz.third {m : ℕ} {R : Type} [CommRing R] (X U K : SP03.Mat m R) (k : Matrix.transpose K = -K)
+  (j : SP03.Series.Gauge.Plane.Pole.Compress.J₀ m R * K = K * SP03.Series.Gauge.Plane.Pole.Compress.J₀ m R)
+  (a : SP03.SymSyz.orbit X U) : (Matrix.transpose U * SP03.SymSyz.relation X K).trace = 0
+SP03.SymTraceMiddle.vanish {ι O k : Type} [Fintype ι] [DecidableEq ι] [CommRing O] [IsDomain O] [Field k] {t : O}
+  {A B U W H E F : Matrix ι ι O} (ρ : O →+* k) (odd : 2 ≠ 0) (ht : t ≠ 0) (a : A.transpose = A) (b : B.transpose = B)
+  (h : B * A = t • H) (u : U * B + B * U.transpose = t • E) (w : A * W + W.transpose * A = t • F)
+  (a₀ : ρ.mapMatrix A = 0) (b₀ : ρ.mapMatrix B = 0)
+  (anti : ρ.mapMatrix H * ρ.mapMatrix U = -(ρ.mapMatrix U * ρ.mapMatrix H)) (n : ℕ) :
+  (ρ.mapMatrix W * ρ.mapMatrix H ^ (2 * n + 2) * ρ.mapMatrix U).trace = 0
+SP03.SymTraceResidual.cross.{u_1, u_2} {ι : Type u_1} {K : Type u_2} [CommRing K] [Fintype ι] [DecidableEq ι]
+  {D J R W N P : Matrix ι ι K} (p : P * (W + R) = R) (q : P * N * W = 0) (comm : P * J = J * P)
+  (anti : N * J = -(J * N)) (form : N = (W + R) * D + J * D.transpose * (W + R).transpose * J) (jj : J * J = -1)
+  (gram : (W + R).transpose * W = 0) : R * D * J * W = 0
+SP03.SymTraceResidual.delete.{u_1, u_2} {ι : Type u_1} {K : Type u_2} [CommRing K] [Fintype ι] [DecidableEq ι]
+  {D J R W : Matrix ι ι K} (a : W * D * R = 0) (b : R * D * W = 0) (c : R * D * R = 0) (l : R * J * D * (W + R) = 0)
+  (s : R * D * J * W = 0 ∨ W * J * D * R = 0) :
+  SP03.SymTraceResidual.moment D J (W + R) 1 = SP03.SymTraceResidual.moment D J W 1 ∧
+    SP03.SymTraceResidual.moment D J (W + R) 3 = SP03.SymTraceResidual.moment D J W 3
+SP03.SymmetricCut.Place.Three.signed_nonzero {K ι : Type} [Field K] [Fintype ι] (J Y D W : Matrix ι ι K)
+  (U : Matrix ι (Fin 2) K) (V : Matrix (Fin 2) ι K) (H : SP03.SymmetricCut.Place.Three.Pair K)
+  (split : Y * D * J * Y = W * D * J * W) (factor : W = U * H * V)
+  (frame : J * W * J = U * SP03.SymmetricCut.Place.Three.signed H * V) (a : (H * (V * D * U)) 0 0 = 0)
+  (b : (H * (V * D * U)) 1 1 = 0) (inv : Matrix.det H ≠ 0) (nz : SP03.SymmetricCut.Place.Three.moment J Y D ≠ 0) :
+  H 0 0 * H 1 1 + H 0 1 * H 1 0 ≠ 0
+SP03.SymmetricCut.Place.TraceUnit.Schur.traces {O K i j k r : Type} [CommRing O] [Field K] [Fintype i] [Fintype j]
+  [Fintype k] [Fintype r] [DecidableEq i] [DecidableEq j] [DecidableEq k] [DecidableEq r] [IsDomain O] {ρ : O →+* K}
+  {J Y D : Matrix r r K} (h : SP03.SymmetricCut.Place.TraceUnit.Schur ρ i j k J Y D) (two : 2 ≠ 0) :
+  (Y * D.transpose).trace = 0 ∧ ∀ (n : ℕ), (J * Y * J * D.transpose * (Y * D.transpose) ^ (2 * n + 1)).trace = 0
+SP03.SymmetricCut.Place.TraceUnit.Schur.moments {O K i j k : Type} [CommRing O] [Field K] [Fintype i] [Fintype j]
+  [Fintype k] [DecidableEq i] [DecidableEq j] [DecidableEq k] [IsDomain O] {ρ : O →+* K} {m : ℕ} {Y D : SP03.Mat m K}
+  (h : SP03.SymmetricCut.Place.TraceUnit.Schur ρ i j k (SP03.Series.Gauge.Plane.Pole.Compress.J₀ m K) Y D)
+  (two : 2 ≠ 0) : SP03.SymmetricCut.Place.TracePole.Moments D Y
+SP03.SymmetricCut.Place.TraceUnit.law {m p : ℕ} [Fact (Nat.Prime p)] {D : SP03.Mat m (SP03.PrimeFiber.k p)}
+  (two : 2 ≠ 0)
+  (blocks :
+    ∀ (U Z : SP03.Mat m (SP03.PrimeFiber.O p)) (t : SP03.PrimeFiber.O p) (X : SP03.Mat m ℂ_[p]),
+      (SP03.PrimeFiber.red p).mapMatrix U = D →
+        SP03.SymmetricCut.Place.TracePole.Normalized U Z t X →
+          SP03.SymmetricCut.Place.TraceUnit.Decomposition (SP03.PrimeFiber.red p) D
+            ((SP03.PrimeFiber.red p).mapMatrix Z)) :
+  SP03.SymmetricCut.Place.TracePole.Law D
+SP03.SymmetricCut.Place.TraceUnit.oriented_law {m p : ℕ} [Fact (Nat.Prime p)] {D : SP03.Mat m (SP03.PrimeFiber.k p)}
+  (two : 2 ≠ 0)
+  (blocks :
+    ∀ (U Z : SP03.Mat m (SP03.PrimeFiber.O p)) (t : SP03.PrimeFiber.O p) (X : SP03.Mat m ℂ_[p]),
+      (SP03.PrimeFiber.red p).mapMatrix U = D →
+        SP03.SymmetricCut.Place.TracePole.Normalized U Z t X →
+          SP03.SymmetricCut.Place.TraceUnit.Decomposition (SP03.PrimeFiber.red p) D
+              ((SP03.PrimeFiber.red p).mapMatrix Z) ∨
+            SP03.SymmetricCut.Place.TraceUnit.Decomposition (SP03.PrimeFiber.red p) (Matrix.transpose D)
+              ((SP03.PrimeFiber.red p).mapMatrix Z).transpose) :
+  SP03.SymmetricCut.Place.TracePole.Law D
+SP03.SymmetricCut.Place.TracePole.leading_both {p : ℕ} [Fact (Nat.Prime p)] {m : ℕ}
+  {U Z : SP03.Mat m (SP03.PrimeFiber.O p)} {t : SP03.PrimeFiber.O p} {X : SP03.Mat m ℂ_[p]}
+  (h : SP03.SymmetricCut.Place.TracePole.Normalized U Z t X) :
+  SP03.SymmetricCut.Place.TracePole.Side ((SP03.PrimeFiber.red p).mapMatrix Z) ∧
+    SP03.SymmetricCut.Place.TracePole.Side ((SP03.PrimeFiber.red p).mapMatrix Z).transpose
+SP03.SymmetricCut.Place.TracePole.leading_orbit {p : ℕ} [Fact (Nat.Prime p)] {m : ℕ}
+  {U Z : SP03.Mat m (SP03.PrimeFiber.O p)} {t : SP03.PrimeFiber.O p} {X : SP03.Mat m ℂ_[p]} (two : IsUnit 2)
+  (h : SP03.SymmetricCut.Place.TracePole.Normalized U Z t X) :
+  SP03.SymmetricCut.Place.TracePole.Orbit ((SP03.PrimeFiber.red p).mapMatrix U) ((SP03.PrimeFiber.red p).mapMatrix Z)
+SP03.SymmetricCut.Place.TracePole.spectral_det {K : Type} [CommRing K] {m : ℕ} {D Y : SP03.Mat m K}
+  (a : Matrix.transpose Y * SP03.Series.Gauge.Plane.Pole.Compress.J₀ m K * Y = 0) (z : K) :
+  (1 - z • SP03.SymmetricCut.Place.TracePole.spectral D Y).det =
+    Matrix.det (1 - z • (Y * Matrix.transpose D)) * Matrix.det (1 + z • (Y * Matrix.transpose D))
+SP03.SymmetricCut.Place.TracePole.normalized_cubic {p m : ℕ} [Fact (Nat.Prime p)]
+  {D Y : SP03.Mat m (SP03.PrimeFiber.O p)} {t : SP03.PrimeFiber.O p} {X : SP03.Mat m ℂ_[p]}
+  (h : SP03.SymmetricCut.Place.TracePole.Normalized D Y t X) :
+  Y * Matrix.transpose Y * Y =
+    t •
+      (Y * Matrix.transpose D * Y +
+          (t * t) •
+            (SP03.Series.Gauge.Plane.Pole.Compress.J₀ m (SP03.PrimeFiber.O p) * D *
+              SP03.Series.Gauge.Plane.Pole.Compress.J₀ m (SP03.PrimeFiber.O p)) -
+        t •
+          (SP03.Series.Gauge.Plane.Pole.Compress.J₀ m (SP03.PrimeFiber.O p) * Y *
+            SP03.Series.Gauge.Plane.Pole.Compress.J₀ m (SP03.PrimeFiber.O p)))
+SP03.SymmetricCut.Place.TracePole.residual_cubic {p m : ℕ} [Fact (Nat.Prime p)] {D Y : SP03.Mat m (SP03.PrimeFiber.O p)}
+  {t : SP03.PrimeFiber.O p} {X : SP03.Mat m ℂ_[p]} (h : SP03.SymmetricCut.Place.TracePole.Normalized D Y t X) :
+  (SP03.PrimeFiber.red p).mapMatrix Y * ((SP03.PrimeFiber.red p).mapMatrix Y).transpose *
+      (SP03.PrimeFiber.red p).mapMatrix Y =
+    0
+SP03.SymmetricCut.Place.TracePole.bound
+  (law : SP03.SymmetricCut.Place.TracePole.Law SP03.SymmetricCut.Place.TracePole.marked)
+  (clear : SP03.SymmetricCut.Place.TracePole.Exclusion SP03.SymmetricCut.Place.TracePole.marked)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (rows : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) {x : SP03.SymmetricCut.Params}
+  (a : AlgebraicIndependent ℚ x) : Module.finrank ℂ ↥(SP03.SymmetricCut.joint x) ≤ 3652
+SP03.SymmetricCut.Place.TracePole.finish
+  (law : SP03.SymmetricCut.Place.TracePole.Law SP03.SymmetricCut.Place.TracePole.marked)
+  (clear : SP03.SymmetricCut.Place.TracePole.Exclusion SP03.SymmetricCut.Place.TracePole.marked)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (rows : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) : SP03.GenericCount 4 31392
+SP03.SymmetricCut.Place.TracePole.Macaulay.marked_exclusion
+  (nil : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart false)
+  (polar : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart true) :
+  SP03.SymmetricCut.Place.TracePole.Exclusion SP03.SymmetricCut.Place.TracePole.marked
+SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.table_of_rows {K : Type} [Field K] {D : SP03.Mat 4 K}
+  {c : SP03.Series.Gauge.Plane.Pole.Compress.Chart D} {polar : Bool} {d a b : ℕ}
+  {u : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf a K}
+  {T : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Coeff a b K} {ι : Type}
+  (R : ι → SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Slot a → K)
+  (sel : Fin b → SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Slot a)
+  (h :
+    ∀ (r : ι),
+      (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.read u) (R r) ∈
+        SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.valid c polar (d + 1))
+  (s :
+    ∀ (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter) (j : Fin a),
+      SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.reduction sel T i j ∈ Submodule.span K (Set.range R)) :
+  SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Table c polar d u
+    (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected u sel) T
+SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.finish
+  (law : SP03.SymmetricCut.Place.TracePole.Law SP03.SymmetricCut.Place.TracePole.marked)
+  {u v : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf 0 SP03.SymRank.k}
+  (nil : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Chain SP03.SymmetricCut.Compressed.Marked.chart false 12 u)
+  (polar : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Chain SP03.SymmetricCut.Compressed.Marked.chart true 12 v)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (affine : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) : SP03.GenericCount 4 31392
+SP03.SymmetricCut.Place.TracePole.Macaulay.finish
+  (law : SP03.SymmetricCut.Place.TracePole.Law SP03.SymmetricCut.Place.TracePole.marked)
+  (nil : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart false)
+  (polar : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart true)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (affine : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) : SP03.GenericCount 4 31392
+SP03.SymmetricCut.Place.TracePole.law_of_adapted (adapted : SP03.SymmetricCut.Place.TracePole.Adapted) :
+  SP03.SymmetricCut.Place.TracePole.Law SP03.SymmetricCut.Place.TracePole.marked
+SP03.SymmetricCut.Place.TracePole.exact_joint (adapted : SP03.SymmetricCut.Place.TracePole.Adapted)
+  (nil : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart false)
+  (polar : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart true)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (rows : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) {x : SP03.SymmetricCut.Params}
+  (a : AlgebraicIndependent ℚ x) : Module.finrank ℂ ↥(SP03.SymmetricCut.joint x) = 3652
+SP03.SymmetricCut.Place.TracePole.exact_count (adapted : SP03.SymmetricCut.Place.TracePole.Adapted)
+  (nil : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart false)
+  (polar : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart true)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (rows : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) :
+  SP03.GenericCount 4 31392 ∧
+    (∀ {w : SP03.Odd.Recursion.Weights 3}, AlgebraicIndependent ℚ w → SP03.Odd.Recursion.remainder w = 14608) ∧
+      (∀ {U : SP03.ComplexMat 4},
+          AlgebraicIndependent ℚ (SP03.flat U) → ∀ (v : SP03.Series.Flags.Choices U), SP03.Merge.Integral v) ∧
+        ¬∀ (m : ℕ), 1 ≤ m → SP03.GenericCount m (SP03.prediction m)
+SP03.SymmetricCut.Place.Adapt.moments {m p : ℕ} [Fact (Nat.Prime p)] (two : 2 ≠ 0) :
+  SP03.SymmetricCut.Place.TracePole.Spectrum.HalfLaw m p
+SP03.SymmetricCut.Place.TracePole.Spectrum.normalized_projectors {m p : ℕ} [Fact (Nat.Prime p)]
+  {U Z : SP03.Mat m (SP03.PrimeFiber.O p)} {t : SP03.PrimeFiber.O p} {V : SP03.Mat m ℂ_[p]}
+  (h : SP03.SymmetricCut.Place.TracePole.Normalized U Z t V) :
+  have D := (SP03.PrimeFiber.red p).mapMatrix U;
+  have Y := (SP03.PrimeFiber.red p).mapMatrix Z;
+  ∃ P Q,
+    SP03.SymmetricCut.Place.TracePole.Spectrum.Joint Z P Q ∧
+      SP03.SymmetricCut.Place.TracePole.Spectrum.Part (SP03.SymmetricCut.Place.TracePole.spectral D Y)
+          ((SP03.PrimeFiber.red p).mapMatrix P) ∧
+        SP03.SymmetricCut.Place.TracePole.Spectrum.Part
+          (SP03.SymmetricCut.Place.TracePole.spectral D.transpose Y.transpose) ((SP03.PrimeFiber.red p).mapMatrix Q)
+SP03.SymmetricCut.Place.TracePole.Spectrum.law {p : ℕ} [Fact (Nat.Prime p)] (two : 2 ≠ 0)
+  (D : SP03.Mat 4 (SP03.PrimeFiber.k p)) : SP03.SymmetricCut.Place.TracePole.Law D
+SP03.SymmetricCut.Place.TracePole.Spectrum.marked_law :
+  SP03.SymmetricCut.Place.TracePole.Law SP03.SymmetricCut.Place.TracePole.marked
+SP03.SymBoundary.first (p : Bool) :
+  SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Table SP03.SymmetricCut.Compressed.Marked.chart p 1
+    (fun i => MvPolynomial.X i) SP03.SymBoundary.survivors (SP03.SymBoundary.firstTable p)
+SP03.SymBoundary.start (p : Bool) :
+  SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Chain SP03.SymmetricCut.Compressed.Marked.chart p 2
+    SP03.SymBoundary.survivors
+SP03.SymBoundary.Tail.Test0.checked :
+  SP03.SymBoundary.Tail.Endgame (SP03.SymBoundary.Tail.wide 75 SP03.SymBoundary.Tail.Test0.A)
+    (SP03.SymBoundary.Tail.wide 75 SP03.SymBoundary.Tail.Test0.B)
+SP03.SymBoundary.Tail.Test1.checked :
+  SP03.SymBoundary.Tail.Endgame (SP03.SymBoundary.Tail.wide 75 SP03.SymBoundary.Tail.Test1.A)
+    (SP03.SymBoundary.Tail.wide 75 SP03.SymBoundary.Tail.Test1.B)
+SP03.SymBoundary.Tail.square {p : Bool} {A B : Matrix SP03.SymBoundary.Tail.H SP03.SymBoundary.Tail.W SP03.SymHidden.F}
+  {u : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf 75 SP03.SymHidden.F}
+  {v : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf 38 SP03.SymHidden.F}
+  (e : SP03.SymBoundary.Tail.Endgame A B) (h : SP03.SymBoundary.Tail.Slices p A B u v) (j : SP03.SymBoundary.Tail.W) :
+  MvPolynomial.X 1 * (MvPolynomial.X 1 * v j) ∈
+    SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.valid SP03.SymmetricCut.Compressed.Marked.chart p 12
+SP03.SymBoundary.Tail.finish {p : Bool} {m n : ℕ}
+  {u : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf m SP03.SymHidden.F}
+  {v : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf n SP03.SymHidden.F} {k : ℕ}
+  {w : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf k SP03.SymHidden.F}
+  (ninth :
+    ∀ (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter),
+      MvPolynomial.X i ^ 9 ∈ SP03.SymBoundary.Tail.space p 9 u)
+  (s : SP03.SymBoundary.Tail.prefixed w u)
+  (e :
+    ∀ (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter),
+      SP03.SymBoundary.Tail.sends i (SP03.SymBoundary.Tail.space p 8 w) (SP03.SymBoundary.Tail.space p 9 u))
+  (t : SP03.SymBoundary.Tail.prefixed u v)
+  (f : ∀ (j : Fin m), MvPolynomial.X 1 * u j ∈ SP03.SymBoundary.Tail.space p 10 v)
+  (sq : ∀ (j : Fin n), MvPolynomial.X 1 * (MvPolynomial.X 1 * v j) ∈ SP03.SymBoundary.Tail.rel p 12) :
+  SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart p
+SP03.SymBoundary.Tail.grow {p : Bool} {l m n d : ℕ}
+  {w : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf l SP03.SymHidden.F}
+  {a : Fin m → SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Slot l}
+  {b : Fin n → SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Slot m}
+  (prior : SP03.SymBoundary.Tail.AllSteps p d w (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected w a))
+  (h : SP03.SymBoundary.Tail.Edge p (d + 1) w a b) :
+  SP03.SymBoundary.Tail.AllSteps p (d + 1) (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected w a)
+    (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected
+      (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected w a) b)
+SP03.SymBoundary.Tail.cubic_table (p : Bool) {z : ℕ}
+  {slots : Fin z → SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Slot 400}
+  {R : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Coeff 400 z SP03.SymHidden.F}
+  (sw :
+    ∀ (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter) (j : Fin 400),
+      i ≠ 0 →
+        (SP03.SymBoundary.Tail.links j).1 < i →
+          R i j =
+            ∑ k,
+              SP03.SymBoundary.firstTable p i (SP03.SymBoundary.Tail.links j).2 k •
+                R (SP03.SymBoundary.Tail.links j).1 k)
+  (fix :
+    ∀ (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter) (j : Fin 400),
+      i ≠ 0 → i ≤ (SP03.SymBoundary.Tail.links j).1 → ∃ l, slots l = (i, j) ∧ R i j = Pi.single l 1) :
+  SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Table SP03.SymmetricCut.Compressed.Marked.chart p 2
+    SP03.SymBoundary.survivors
+    (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected SP03.SymBoundary.survivors slots)
+    (SP03.SymBoundary.Tail.restore SP03.SymBoundary.Tail.links (SP03.SymBoundary.firstTable p) R)
+SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.spanned_of_lu {K ι κ : Type} [Field K] {z y : ℕ}
+  {M : Matrix ι (Fin z) K} {H : Matrix κ (Fin z) K} {keep : Fin y → Fin z} {A : Matrix (Fin z) (Fin y) K} [Fintype κ]
+  (sel : κ → ι) (L : Matrix κ κ K) (rowWeight : κ → ℕ) (colWeight : Fin z → ℕ) (fac : L * H = M.submatrix sel id)
+  (diag : ∀ (r : κ), L r r ≠ 0) (prior : ∀ (r s : κ), s ≠ r → L r s ≠ 0 → rowWeight s < rowWeight r)
+  (profile : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.Profile H keep A colWeight) (zero : H * A = 0) :
+  SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.Spanned M keep A
+SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.passes {K ι : Type} [Field K] {D : SP03.Mat 4 K}
+  {c : SP03.Series.Gauge.Plane.Pole.Compress.Chart D} {polar : Bool} {a b d z y : ℕ}
+  {u : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf a K}
+  {T : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Coeff a b K}
+  {R : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Coeff b z K}
+  {s : Fin b → SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Slot a}
+  {ord : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter → ℕ}
+  {slots : Fin z → SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Slot b} {keep : Fin y → Fin z}
+  {A : Matrix (Fin z) (Fin y) K} {V : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Coeff b y K}
+  (t :
+    SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Table c polar d u
+      (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected u s) T)
+  (sw : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.Swaps ord s T R)
+  (fix : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.Fixed ord s slots R)
+  (jobs :
+    ι →
+      SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter ×
+        SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter × Fin a)
+  (span :
+    SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.Spanned
+      (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.differences T R jobs) keep A)
+  (sw' : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.Swaps ord s T V)
+  (start : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Canonical.Starts ord s slots A V) :
+  SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Table c polar (d + 1)
+    (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected u s)
+    (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected
+      (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected u s) (slots ∘ keep))
+    V
+SP03.SymBoundary.ordinary_spans (h : SP03.SymBoundary.ordinary.Checks false) :
+  SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart false
+SP03.SymBoundary.mixed_spans (h : SP03.SymBoundary.mixed.Checks true) :
+  SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart true
+SP03.SymBoundary.Tail.Cubic.checks (L : SP03.SymBoundary.Tail.Lists) (p : Bool) {data : Array ℕ}
+  (h : SP03.SymBoundary.Tail.Cubic.Certificate L p data) : L.Checks p
+SP03.SymBoundary.Tail.Cubic.cover0 (k : SP03.SymBoundary.Tail.Cubic.Missing SP03.SymBoundary.ordinary) :
+  ∃ t, SP03.SymHidden.row SP03.SymBoundary.Tail.Cubic.slots0 ↑t = 32 * ↑(↑k).2 + ↑(↑k).1
+SP03.SymBoundary.Tail.Cubic.cover1 (k : SP03.SymBoundary.Tail.Cubic.Missing SP03.SymBoundary.mixed) :
+  ∃ t, SP03.SymHidden.row SP03.SymBoundary.Tail.Cubic.slots1 ↑t = 32 * ↑(↑k).2 + ↑(↑k).1
+SP03.SymBoundary.Tail.Cubic.Part0.tests (i : Fin 8) : (SP03.SymBoundary.Tail.Cubic.Part0.blocks ↑i).valid = true
+SP03.SymBoundary.Tail.Cubic.Part1.tests (i : Fin 8) : (SP03.SymBoundary.Tail.Cubic.Part1.blocks ↑i).valid = true
+SP03.SymBoundary.Tail.Cubic.by_blocks (L : SP03.SymBoundary.Tail.Lists) (p : Bool)
+  {blocks : ℕ → SP03.SymBoundary.Tail.Cubic.Block} {slots routes : Array ℕ}
+  (all_ok : ∀ (i : Fin 8), (blocks ↑i).valid = true)
+  (cover :
+    ∀ (k : SP03.SymBoundary.Tail.Cubic.Missing L),
+      ∃ t, SP03.SymHidden.row slots ↑t = SP03.SymBoundary.Tail.Cubic.code ↑k)
+  (routing : SP03.SymBoundary.Tail.Cubic.Routed blocks slots routes = true)
+  (eq : ∀ (i : Fin 8), SP03.SymBoundary.Tail.Cubic.Agrees L p (blocks ↑i)) :
+  SP03.SymBoundary.Tail.Edge p 2 SP03.SymBoundary.Tail.letters SP03.SymBoundary.Tail.links L.a3
+SP03.SymBoundary.Tail.Cubic.nil_checks
+  (h :
+    SP03.SymBoundary.Tail.Cubic.BlockChecks SP03.SymBoundary.ordinary false SP03.SymBoundary.Tail.Cubic.Part0.blocks) :
+  SP03.SymBoundary.ordinary.Checks false
+SP03.SymBoundary.Tail.Cubic.polar_checks
+  (h : SP03.SymBoundary.Tail.Cubic.BlockChecks SP03.SymBoundary.mixed true SP03.SymBoundary.Tail.Cubic.Part1.blocks) :
+  SP03.SymBoundary.mixed.Checks true
+SP03.SymBoundary.Tail.Cubic.first_grade (p : Bool) (i j : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter)
+  (k : Fin 400) (h : SP03.SymBoundary.firstTable p i j k ≠ 0) :
+  SP03.SymBoundary.Tail.Cubic.tag i ^^^ SP03.SymBoundary.Tail.Cubic.tag j = SP03.SymBoundary.Tail.Cubic.grade k
+SP03.SymBoundary.Tail.Cubic.commutation_support {L : SP03.SymBoundary.Tail.Lists} {p : Bool}
+  (ht : SP03.SymBoundary.Tail.Cubic.Compatible p) (t : ℕ) (k : SP03.SymBoundary.Tail.Cubic.Missing L)
+  (ne : SP03.SymBoundary.Tail.Cubic.jobGrade t ≠ SP03.SymBoundary.Tail.Cubic.slotGrade ↑k) :
+  SP03.SymBoundary.Tail.Cubic.commutation L p t k = 0
+SP03.SymBoundary.Tail.Cubic.zero_rhs {L : SP03.SymBoundary.Tail.Lists} {blocks : ℕ → SP03.SymBoundary.Tail.Cubic.Block}
+  (test : SP03.SymHidden.all 8 (SP03.SymBoundary.Tail.Cubic.monoTest blocks) = true) (h : Fin 8) (i : Fin (blocks ↑h).n)
+  (k : SP03.SymBoundary.Tail.Cubic.Missing L)
+  (e :
+    SP03.SymBoundary.Tail.Cubic.jobGrade (SP03.SymHidden.row (blocks ↑h).sources ↑i) ≠
+      SP03.SymBoundary.Tail.Cubic.slotGrade ↑k) :
+  ∑ j,
+      SP03.SymHidden.mat (blocks ↑h).n (blocks ↑h).coeff i j *
+        SP03.SymBoundary.Tail.Cubic.delta L (SP03.SymHidden.row (blocks ↑h).columns ↑j) k =
+    0
+SP03.SymBoundary.Tail.Cubic.ordinary_checked
+  (h : SP03.SymBoundary.Tail.Cubic.Remaining SP03.SymBoundary.ordinary false SP03.SymBoundary.Tail.Cubic.Part0.blocks) :
+  SP03.SymBoundary.ordinary.Checks false
+SP03.SymBoundary.Tail.Cubic.mixed_checked
+  (h : SP03.SymBoundary.Tail.Cubic.Remaining SP03.SymBoundary.mixed true SP03.SymBoundary.Tail.Cubic.Part1.blocks) :
+  SP03.SymBoundary.mixed.Checks true
+SP03.SymAffine.seed_bound : Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 2) ≤ 54
+SP03.SymAffine.third_bound : Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 3) ≤ 433
+SP03.SymAffine.recurrence (d : ℕ) :
+  SP03.SymAffine.sector (d + 3) =
+    SP03.SymmetricCut.Compressed.Pencil.step SP03.SymAffine.g (SP03.SymAffine.sector (d + 2))
+SP03.SymAffine.five_prior : Module.finrank SP03.SymRank.k ↥SP03.SymAffine.U₅ ≤ 10647
+SP03.SymAffine.Data.corrections :
+  SP03.SymAffine.Equations SP03.SymAffine.Data.xv SP03.SymAffine.Data.yu SP03.SymAffine.Data.yv SP03.SymAffine.Data.r
+SP03.SymAffine.Border.base (r : SP03.SymAffine.Border) : Module.finrank SP03.SymRank.k ↥SP03.SymAffine.U₅ ≤ 3423
+SP03.SymAffine.Border.inputs (c : SP03.SymAffine.Border) : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart
+SP03.SymAffine.Border.rank (c : SP03.SymAffine.Border) :
+  SP03.SymmetricCut.Place.RankAtMost (SP03.SymmetricCut.data SP03.SymRank.sample) 3652
+SP03.SymWord.reduce_ok {v w q : ℕ} (h : SP03.SymWord.reduce v w q = true) (j : ℕ) (hj : j < 96) :
+  ↑(SP03.SymHidden.digit v j) = ↑(SP03.SymHidden.digit w j)
+SP03.SymWord.equalMod_ok {x y q : ℕ} (h : SP03.SymWord.equalMod x y q = true)
+  (hx : ∀ i < 96, SP03.SymHidden.digit x i ≤ 128 * 1024 * 1024)
+  (hy : ∀ i < 96, SP03.SymHidden.digit y i ≤ 128 * 1024 * 1024) (j : ℕ) (hj : j < 96) :
+  ↑(SP03.SymHidden.digit x j) = ↑(SP03.SymHidden.digit y j)
+SP03.SymSparse.dot (p : Bool) (i l : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter)
+  (z : Fin 400 → SP03.SymHidden.F) :
+  ∑ k, SP03.SymBoundary.firstTable p i l k * z k = SP03.SymSparse.tsum 96 (SP03.SymSparse.code p ↑i ↑l) z
+SP03.SymPosition.lookup0 :
+  SP03.SymPosition.Lookup SP03.SymBoundary.ordinary false SP03.SymBoundary.Tail.Cubic.Part0.blocks
+SP03.SymPosition.lookup1 : SP03.SymPosition.Lookup SP03.SymBoundary.mixed true SP03.SymBoundary.Tail.Cubic.Part1.blocks
+SP03.SymCubic.inside {L : SP03.SymBoundary.Tail.Lists} {p : Bool} {s : SP03.SymCubic.Store}
+  {blocks : ℕ → SP03.SymBoundary.Tail.Cubic.Block} (index : SP03.SymPosition.Lookup L p blocks)
+  (ok : SP03.SymHidden.between 1 32 (SP03.SymCubic.line s p))
+  (h : SP03.SymHidden.between 0 8 (SP03.SymCubic.group s p blocks)) (g : Fin 8) :
+  SP03.SymBoundary.Tail.Cubic.Inside L p (blocks ↑g)
+SP03.SymCubic.ordinary_inside (g : Fin 8) :
+  SP03.SymBoundary.Tail.Cubic.Inside SP03.SymBoundary.ordinary false (SP03.SymBoundary.Tail.Cubic.Part0.blocks ↑g)
+SP03.SymCubic.mixed_inside (g : Fin 8) :
+  SP03.SymBoundary.Tail.Cubic.Inside SP03.SymBoundary.mixed true (SP03.SymBoundary.Tail.Cubic.Part1.blocks ↑g)
+SP03.SymCubic.ordinary_edge :
+  SP03.SymBoundary.Tail.Edge false 2 SP03.SymBoundary.Tail.letters SP03.SymBoundary.Tail.links
+    SP03.SymBoundary.ordinary.a3
+SP03.SymCubic.mixed_edge :
+  SP03.SymBoundary.Tail.Edge true 2 SP03.SymBoundary.Tail.letters SP03.SymBoundary.Tail.links SP03.SymBoundary.mixed.a3
+SP03.SymCubic.ordinary_step :
+  SP03.SymBoundary.Tail.AllSteps false 2 SP03.SymBoundary.Tail.Lists.v2 SP03.SymBoundary.ordinary.v3
+SP03.SymCubic.mixed_step :
+  SP03.SymBoundary.Tail.AllSteps true 2 SP03.SymBoundary.Tail.Lists.v2 SP03.SymBoundary.mixed.v3
+SP03.SymFourth.pivot_mem (p : Bool) (r : Fin 128) :
+  ∑ t, ↑(SP03.SymFourth.rawCoeff p ↑r ↑t) • SP03.SymFourth.atom t ∈ SP03.SymBoundary.Tail.rel p 2
+SP03.SymFourth.pow0 (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter) (lo : 5 ≤ ↑i) (hi : ↑i ≤ 11) :
+  MvPolynomial.X i ^ 4 ∈ SP03.SymFlag.cut false 4 4
+SP03.SymFourth.pow1 (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter) (lo : 5 ≤ ↑i) (hi : ↑i ≤ 11) :
+  MvPolynomial.X i ^ 4 ∈ SP03.SymFlag.cut true 4 4
+SP03.SymFourth.quintic0 (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter) (lo : 3 ≤ ↑i) (hi : ↑i ≤ 4) :
+  MvPolynomial.X i ^ 5 ∈ SP03.SymFlag.cut false 5 2
+SP03.SymFourth.quintic1 (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter) (lo : 3 ≤ ↑i) (hi : ↑i ≤ 4) :
+  MvPolynomial.X i ^ 5 ∈ SP03.SymFlag.cut true 5 2
+SP03.SymPower.Trace.relation (p : Bool) :
+  ∑ i,
+      ∑ k,
+        ↑(SP03.SymHidden.read (SP03.SymHidden.row (SP03.SymPower.Trace.table p) ↑i) ↑k) •
+          (SP03.SymBoundary.mon SP03.SymBoundary.Tables.cols i * SP03.SymBoundary.mon SP03.SymBoundary.Tables.cols k) ∈
+    SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.valid SP03.SymmetricCut.Compressed.Marked.chart p 4
+SP03.SymPower.Plan.Verified.grouped {t : SP03.SymPower.Plan} (h : t.Verified) {K : Type} [CommSemiring K]
+  (weight : ℕ → K) (f : ℕ → ℕ → K) :
+  ∑ i, ∑ j, weight (t.key ↑i ↑j) * f ↑i ↑j =
+    ∑ k, weight (t.sig ↑k) * ∑ j, f (SP03.SymPower.Plan.a (t.back ↑k ↑j)) (SP03.SymPower.Plan.b (t.back ↑k ↑j))
+SP03.SymPower.Checked.quartic_zero {t : SP03.SymPower.Chart} {u : SP03.SymPower.Index} {d : SP03.SymPower.Data}
+  {m : SP03.SymPower.Shift.Maps} {p : Bool} (h : SP03.SymPower.Form t u) (e : SP03.SymPower.Checked t u p d m)
+  (v : t.Q.Verified) (bgt : SP03.SymHidden.between 0 7280 (SP03.SymPower.budget t)) (k : Fin t.Q.count)
+  (w : Fin SP03.SymPower.lanes) :
+  ∑ j,
+      ↑(SP03.SymHidden.digit (d.term t (SP03.SymPower.Plan.a (t.Q.back ↑k ↑j)) (SP03.SymPower.Plan.b (t.Q.back ↑k ↑j)))
+          ↑w) =
+    0
+SP03.SymPower.Checked.reductions_at {K : Type} [Field K] (v : SP03.SymBoundary.R →+* K) {t : SP03.SymPower.Chart}
+  {u : SP03.SymPower.Index} {d : SP03.SymPower.Data} {m : SP03.SymPower.Shift.Maps} {p : Bool}
+  (h : SP03.SymPower.Form t u) (e : SP03.SymPower.Checked t u p d m) (vfy : t.Q.Verified)
+  (lim : SP03.SymHidden.between 0 7280 (SP03.SymPower.budget t))
+  (van :
+    ∀ (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Index),
+      v (SP03.SymmetricCut.Place.TracePole.Macaulay.generator SP03.SymmetricCut.Compressed.Marked.chart p i) = 0)
+  {l : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter} (nz : v (MvPolynomial.X l) ≠ 0)
+  (tr : SP03.SymPower.TraceRow p) (w : Fin SP03.SymPower.lanes) : SP03.SymPower.Side t d (SP03.SymPower.point v) w = 0
+SP03.SymPower.Shift.transfer {K : Type} [CommSemiring K] {d : SP03.SymPower.Data} {t : SP03.SymPower.Chart}
+  {m : SP03.SymPower.Shift.Maps} {u : ℕ} (f : ℕ → K) (char : 1009 = 0)
+  (skip : ∀ (s : ℕ), SP03.SymPower.Data.skip s = true → f s = 0) (h : SP03.SymPower.Shift.Sound m t)
+  (ok : SP03.SymPower.Shift.finish m d t u = true) (small : ∀ i < 10, SP03.SymPower.small (d.side i u) = true) :
+  ∑ i, ∑ w, f (t.L.key ↑w ↑i) * ↑(SP03.SymHidden.digit (d.side (↑i) u) ↑w) +
+      ((if u = 429 then f (10 * SP03.SymPower.mark 1) else 0) +
+        if u = 350 then f (1 + 4 * SP03.SymPower.mark 2) else 0) =
+    0
+SP03.SymPower.Checked.front {t : SP03.SymPower.Chart} {u : SP03.SymPower.Index} {d : SP03.SymPower.Data}
+  {m : SP03.SymPower.Shift.Maps} {p : Bool} (h : SP03.SymPower.Form t u) (e : SP03.SymPower.Checked t u p d m)
+  (vfy : t.Q.Verified) (lim : SP03.SymHidden.between 0 7280 (SP03.SymPower.budget t))
+  (ok : SP03.SymPower.Shift.Sound m t) (tr : SP03.SymPower.TraceRow p) : SP03.SymFlag.Front p
+SP03.SymFlag.all_zero {K : Type} [Field K] {p : Bool} (v : SP03.SymBoundary.R →+* K) {L : SP03.SymBoundary.Tail.Lists}
+  (s : SP03.SymBoundary.Tail.AllSteps p 2 SP03.SymBoundary.Tail.Lists.v2 L.v3) (lo : SP03.SymFlag.heads L)
+  (van :
+    ∀ (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Index),
+      v (SP03.SymmetricCut.Place.TracePole.Macaulay.generator SP03.SymmetricCut.Compressed.Marked.chart p i) = 0)
+  (e : SP03.SymFlag.Powers p) (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter) : v (MvPolynomial.X i) = 0
+SP03.SymFlag.marked_exclusion (nil : SP03.SymFlag.Powers false) (polar : SP03.SymFlag.Powers true) :
+  SP03.SymmetricCut.Place.TracePole.Exclusion SP03.SymmetricCut.Place.TracePole.marked
+SP03.SymPower.first_two {p : Bool} {d : SP03.SymPower.Data}
+  (c :
+    SP03.SymPower.Checked SP03.SymPower.Constants.chart SP03.SymPower.Constants.index p d
+      SP03.SymPower.Constants.maps) :
+  SP03.SymFlag.Front p
+SP03.SymPower.all_powers {p : Bool} {d : SP03.SymPower.Data}
+  (c :
+    SP03.SymPower.Checked SP03.SymPower.Constants.chart SP03.SymPower.Constants.index p d
+      SP03.SymPower.Constants.maps) :
+  SP03.SymFlag.Powers p
+SP03.SymPower.Constants.nilTests :
+  SP03.SymPower.Checked SP03.SymPower.Constants.chart SP03.SymPower.Constants.index false SP03.SymPower.Constants.data0
+    SP03.SymPower.Constants.maps
+SP03.SymPower.Constants.polarTests :
+  SP03.SymPower.Checked SP03.SymPower.Constants.chart SP03.SymPower.Constants.index true SP03.SymPower.Constants.data1
+    SP03.SymPower.Constants.maps
+SP03.SymPower.ordinary : SP03.SymFlag.Powers false
+SP03.SymPower.mixed : SP03.SymFlag.Powers true
+SP03.SymPower.exclusion : SP03.SymmetricCut.Place.TracePole.Exclusion SP03.SymmetricCut.Place.TracePole.marked
+SP03.SymRank.sharp (clear : SP03.SymmetricCut.Place.TracePole.Exclusion SP03.SymmetricCut.Place.TracePole.marked)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (r : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) :
+  Module.Finite SP03.SymRank.k ↥SP03.SymRank.imageSpace ∧
+    Module.finrank SP03.SymRank.k ↥SP03.SymRank.imageSpace = 3652 ∧
+      Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) = 3423
+SP03.SymAffine.stabilized (r : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) :
+  SP03.SymRank.imageSpace =
+    SP03.SymAffine.sector 6 ⊔
+      SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k (SP03.SymAffine.finalProducts r)
+SP03.SymAffine.terminal (r : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart)
+  (dim : Module.finrank SP03.SymRank.k ↥SP03.SymRank.imageSpace = 3652)
+  (base : Module.finrank SP03.SymRank.k ↥SP03.SymAffine.U₅ = 3423) :
+  Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 6) = 3643 ∧
+    ∀ (d : ℕ), 7 ≤ d → SP03.SymAffine.sector d = SP03.SymRank.imageSpace
+SP03.SymmetricCut.Place.TracePole.FiniteRows.joint_of_rank {n : ℕ}
+  (r : SP03.SymmetricCut.Place.RankAtMost (SP03.SymmetricCut.data SP03.SymRank.sample) n) {x : SP03.SymmetricCut.Params}
+  (a : AlgebraicIndependent ℚ x) : Module.finrank ℂ ↥(SP03.SymmetricCut.joint x) ≤ n
+SP03.SymmetricCut.Place.TracePole.FiniteRows.from_marked_rank
+  (r : SP03.SymmetricCut.Place.RankAtMost (SP03.SymmetricCut.data SP03.SymRank.sample) 3652) : SP03.GenericCount 4 31392
+SP03.SymmetricCut.Place.TracePole.FiniteRows.no_smaller_list {n : ℕ}
+  (r : SP03.SymmetricCut.Place.RankAtMost (SP03.SymmetricCut.data SP03.SymRank.sample) n) : 3652 ≤ n
+SP03.SymAffine.Next.fourth_equal :
+  SP03.SymAffine.sector 4 =
+    SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k (⇑SP03.SymAffine.image ∘ SP03.SymAffine.four)
+SP03.SymAffine.Next.fourth_bound : Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 4) ≤ 1854
+SP03.SymAffine.Next.P6.tests :
+  SP03.SymAffine.Next.P6.Tests SP03.SymAffine.Next.P6.Tables.y SP03.SymAffine.Next.P6.Tables.z
+    SP03.SymAffine.Next.P6.Tables.t SP03.SymAffine.Next.P6.Tables.c SP03.SymAffine.Next.P6.Tables.a
+    SP03.SymAffine.Next.P6.Tables.x SP03.SymAffine.Next.P6.Tables.w
+SP03.SymAffine.Next.P6.sixth (b : SP03.SymAffine.Next.P6.Leading)
+  (old : SP03.SymAffine.U₅ ≤ SP03.SymAffine.High.lowSpace) :
+  SP03.SymmetricCut.Compressed.Pencil.step SP03.SymAffine.g SP03.SymAffine.U₅ ≤ SP03.SymAffine.High.highSpace
+SP03.SymAffine.Next.P6.rank (b : SP03.SymAffine.Next.P6.Leading)
+  (old : SP03.SymAffine.U₅ ≤ SP03.SymAffine.High.lowSpace) :
+  SP03.SymmetricCut.Place.RankAtMost (SP03.SymmetricCut.data SP03.SymRank.sample) 3652
+SP03.SymAffine.Next.leading : SP03.SymAffine.Next.P6.Leading
+SP03.SymAffine.Next.base :
+  Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423
+SP03.SymAffine.Next.sixth :
+  SP03.SymmetricCut.Compressed.Pencil.step SP03.SymAffine.g SP03.SymAffine.U₅ ≤ SP03.SymAffine.High.highSpace
+SP03.SymAffine.Next.inputs : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart
+SP03.SymAffine.Next.rank : SP03.SymmetricCut.Place.RankAtMost (SP03.SymmetricCut.data SP03.SymRank.sample) 3652
+SP03.SymAffine.High.verified : SP03.SymAffine.High.Certificates
+SP03.SymAffine.High.fifth : SP03.SymAffine.U₅ ≤ SP03.SymAffine.High.lowSpace
+SP03.SymAffine.High.fifth_bound : Module.finrank SP03.SymRank.k ↥SP03.SymAffine.U₅ ≤ 3423
+SP03.SymAffine.High.Beta.valid1 : SP03.SymAffine.High.Beta.Valid SP03.SymAffine.High.Beta.a1 1
+SP03.SymAffine.High.Beta.valid2 : SP03.SymAffine.High.Beta.Valid SP03.SymAffine.High.Beta.a2 2
+SP03.SymAffine.High.Beta.valid3 : SP03.SymAffine.High.Beta.Valid SP03.SymAffine.High.Beta.a3 3
+SP03.SymAffine.sharp_initial (cover : SP03.SymAffine.U₅ ≤ SP03.SymAffine.High.lowSpace)
+  (sharp : Module.finrank SP03.SymRank.k ↥SP03.SymAffine.U₅ = 3423) :
+  Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 0) = 0 ∧
+    Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 1) = 3 ∧
+      Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 2) = 54 ∧
+        Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 3) = 433 ∧
+          Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 4) = 1854
+SP03.marked_dimensions :
+  Module.Finite SP03.SymRank.k ↥SP03.SymRank.imageSpace ∧
+    Module.finrank SP03.SymRank.k ↥SP03.SymRank.imageSpace = 3652 ∧
+      Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) = 3423
+SP03.marked_initial :
+  Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 0) = 0 ∧
+    Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 1) = 3 ∧
+      Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 2) = 54 ∧
+        Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 3) = 433 ∧
+          Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 4) = 1854
+SP03.marked_filtration :
+  Module.finrank SP03.SymRank.k ↥(SP03.SymAffine.sector 6) = 3643 ∧
+    ∀ (d : ℕ), 7 ≤ d → SP03.SymAffine.sector d = SP03.SymRank.imageSpace
+SP03.SymmetricCut.joint_exact {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) :
+  Module.finrank ℂ ↥(SP03.SymmetricCut.joint x) = 3652
+SP03.generic_count_four : SP03.GenericCount 4 31392
+SP03.critical_count_four :
+  let I := Fin 4 ⊕ Fin 4;
+  let M := Matrix I I ℂ;
+  have J := Matrix.fromBlocks 0 1 (-1) 0;
+  ∃ p,
+    (∃ u, (MvPolynomial.eval fun i => u i.1 i.2) p ≠ 0) ∧
+      ∀ (U : M),
+        (MvPolynomial.eval fun i => U i.1 i.2) p ≠ 0 →
+          Nonempty
+            ({ X //
+                Matrix.transpose X * J * X = J ∧
+                  ∀ (H : M), Matrix.transpose H * J + J * H = 0 → (Matrix.transpose (U - X) * (X * H)).trace = 0 } ≃
+              Fin 31392)
+SP03.edDegree_four : SP03.edDegree 4 = 31392
+SP03.first_four : SP03.GenericCount 1 4 ∧ SP03.GenericCount 2 24 ∧ SP03.GenericCount 3 544 ∧ SP03.GenericCount 4 31392
+SP03.rank_four_counterexample : SP03.prediction 4 = 65664 ∧ ¬SP03.GenericCount 4 (SP03.prediction 4)
+SP03.sp03_counterexample : ¬∀ (m : ℕ), 1 ≤ m → SP03.GenericCount m (SP03.prediction m)
+SP03.rank_four_centres_sum : 2 * SP03.Series.centreCount 4 3 + SP03.Series.centreCount 4 4 = 29232
+SP03.q_three {w : SP03.Odd.Recursion.Weights 3} (a : AlgebraicIndependent ℚ w) : SP03.Odd.Recursion.remainder w = 14608
+SP03.equation_14_6 {U : SP03.ComplexMat 4} (a : AlgebraicIndependent ℚ (SP03.flat U))
+  (v : SP03.Series.Flags.Choices U) : SP03.Merge.Integral v
+SP03.index_difference {U : SP03.ComplexMat 4} (a : AlgebraicIndependent ℚ (SP03.flat U))
+  (v : SP03.Series.Flags.Choices U) :
+  4 * SP03.Series.Flags.index v 3 - SP03.Series.Flags.index v 4 = 8208 ∧
+    4 * SP03.Series.Flags.fixedIndex v 3 - SP03.Series.Flags.fixedIndex v 4 = 8208
+SP03.Series.Jet.regular_exact {d : SP03.Idx 4 → ℂ} (a : AlgebraicIndependent ℚ d) :
+  Nat.card (SP03.Triple.FourSplit.Reg d) = 30976 ∧
+    SP03.Triple.FourSplit.Census32.U d = 8 ∧
+      SP03.Triple.FourSplit.Census32.V d = 27 ∧
+        SP03.Triple.FourSplit.Census32.W d = 20 ∧ SP03.Triple.FourSplit.Census32.Z d = 314
+SP03.Series.Jet.poles_exact {d : SP03.Idx 4 → ℂ} {V : SP03.ComplexMat 4} (a : AlgebraicIndependent ℚ d)
+  (h : SP03.Series.DiagPhase.FlowPole.FreeRay d V) :
+  Nat.card (SP03.Series.DiagonalLoss.Esc (SP03.Series.DiagPhase.ray d V)) = 416 ∧
+    Nat.card (SP03.Series.EscapeCeil.Local d V) = 52 ∧ Nat.card (SP03.Series.EscapeCeil.Outside d V) = 0
+SP03.Series.Jet.case_thirteen_of_finite {d : SP03.Idx 4 → ℂ} (a : AlgebraicIndependent ℚ d)
+  (f : Finite (SP03.Triple.Census.Fiber d)) : SP03.Series.DiagPhase.Thirteen d
+SP03.SymmetricCut.Place.TracePole.FiniteRows.four_inputs
+  (nil : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart false)
+  (polar : SP03.SymmetricCut.Place.TracePole.Macaulay.Spans SP03.SymmetricCut.Compressed.Marked.chart true)
+  (base : Module.finrank SP03.SymRank.k ↥(SP03.SymRank.U SP03.SymmetricCut.Compressed.Marked.chart) ≤ 3423)
+  (rows : SP03.SymRank.Inputs SP03.SymmetricCut.Compressed.Marked.chart) : SP03.GenericCount 4 31392
+SP03.SymmetricCut.Place.TracePole.FiniteRows.exact_joint (nil : SP03.SymmetricCut.Place.TracePole.FiniteRows.Ordinary)
+  (polar : SP03.SymmetricCut.Place.TracePole.FiniteRows.Mixed) (affine : SP03.SymAffine.Border)
+  {x : SP03.SymmetricCut.Params} (a : AlgebraicIndependent ℚ x) : Module.finrank ℂ ↥(SP03.SymmetricCut.joint x) = 3652
+SP03.SymmetricCut.Place.TracePole.FiniteRows.exact_count (nil : SP03.SymmetricCut.Place.TracePole.FiniteRows.Ordinary)
+  (polar : SP03.SymmetricCut.Place.TracePole.FiniteRows.Mixed) (affine : SP03.SymAffine.Border) :
+  SP03.GenericCount 4 31392 ∧
+    (∀ {w : SP03.Odd.Recursion.Weights 3}, AlgebraicIndependent ℚ w → SP03.Odd.Recursion.remainder w = 14608) ∧
+      (∀ {U : SP03.ComplexMat 4},
+          AlgebraicIndependent ℚ (SP03.flat U) → ∀ (v : SP03.Series.Flags.Choices U), SP03.Merge.Integral v) ∧
+        ¬∀ (m : ℕ), 1 ≤ m → SP03.GenericCount m (SP03.prediction m)
+@[reducible] def SP03.SymmetricCut.Place.TracePole.FiniteRows.Ordinary : Prop :=
+SP03.SymBoundary.ordinary.Later false
+@[reducible] def SP03.SymmetricCut.Place.TracePole.FiniteRows.Mixed : Prop :=
+SP03.SymBoundary.mixed.Later true
+structure SP03.SymBoundary.Tail.Cubic.Remaining (L : SP03.SymBoundary.Tail.Lists) (p : Bool)
+  (blocks : ℕ → SP03.SymBoundary.Tail.Cubic.Block) : Prop
+number of parameters: 3
+fields:
+  SP03.SymBoundary.Tail.Cubic.Remaining.inside : ∀ (i : Fin 8), SP03.SymBoundary.Tail.Cubic.Inside L p (blocks ↑i)
+  SP03.SymBoundary.Tail.Cubic.Remaining.later : L.Later p
+constructor:
+  SP03.SymBoundary.Tail.Cubic.Remaining.mk {L : SP03.SymBoundary.Tail.Lists} {p : Bool}
+    {blocks : ℕ → SP03.SymBoundary.Tail.Cubic.Block}
+    (inside : ∀ (i : Fin 8), SP03.SymBoundary.Tail.Cubic.Inside L p (blocks ↑i)) (later : L.Later p) :
+    SP03.SymBoundary.Tail.Cubic.Remaining L p blocks
+def SP03.SymBoundary.Tail.Cubic.Inside : SP03.SymBoundary.Tail.Lists →
+  Bool → SP03.SymBoundary.Tail.Cubic.Block → Prop :=
+fun L p b =>
+  ∀ (i : Fin b.n) (k : SP03.SymBoundary.Tail.Cubic.Missing L),
+    SP03.SymBoundary.Tail.Cubic.jobGrade (SP03.SymHidden.row b.sources ↑i) = SP03.SymBoundary.Tail.Cubic.slotGrade ↑k →
+      SP03.SymBoundary.Tail.Cubic.commutation L p (SP03.SymHidden.row b.sources ↑i) k =
+        ∑ j,
+          SP03.SymHidden.mat b.n b.coeff i j * SP03.SymBoundary.Tail.Cubic.delta L (SP03.SymHidden.row b.columns ↑j) k
+structure SP03.SymBoundary.Tail.Cubic.BlockChecks (L : SP03.SymBoundary.Tail.Lists) (p : Bool)
+  (blocks : ℕ → SP03.SymBoundary.Tail.Cubic.Block) : Prop
+number of parameters: 3
+fields:
+  SP03.SymBoundary.Tail.Cubic.BlockChecks.coefficients : ∀ (i : Fin 8),
+      SP03.SymBoundary.Tail.Cubic.Agrees L p (blocks ↑i)
+  SP03.SymBoundary.Tail.Cubic.BlockChecks.later : L.Later p
+constructor:
+  SP03.SymBoundary.Tail.Cubic.BlockChecks.mk {L : SP03.SymBoundary.Tail.Lists} {p : Bool}
+    {blocks : ℕ → SP03.SymBoundary.Tail.Cubic.Block}
+    (coefficients : ∀ (i : Fin 8), SP03.SymBoundary.Tail.Cubic.Agrees L p (blocks ↑i)) (later : L.Later p) :
+    SP03.SymBoundary.Tail.Cubic.BlockChecks L p blocks
+def SP03.SymBoundary.Tail.Cubic.Agrees : SP03.SymBoundary.Tail.Lists →
+  Bool → SP03.SymBoundary.Tail.Cubic.Block → Prop :=
+fun L p b =>
+  ∀ (i : Fin b.n) (k : SP03.SymBoundary.Tail.Cubic.Missing L),
+    SP03.SymBoundary.Tail.Cubic.commutation L p (SP03.SymHidden.row b.sources ↑i) k =
+      ∑ j, SP03.SymHidden.mat b.n b.coeff i j * SP03.SymBoundary.Tail.Cubic.delta L (SP03.SymHidden.row b.columns ↑j) k
+structure SP03.SymBoundary.Tail.Cubic.Certificate (L : SP03.SymBoundary.Tail.Lists) (p : Bool) (data : Array ℕ) : Prop
+number of parameters: 3
+fields:
+  SP03.SymBoundary.Tail.Cubic.Certificate.cubic : SP03.SymBoundary.Tail.Cubic.Nonsingular L p data
+  SP03.SymBoundary.Tail.Cubic.Certificate.later : L.Later p
+constructor:
+  SP03.SymBoundary.Tail.Cubic.Certificate.mk {L : SP03.SymBoundary.Tail.Lists} {p : Bool} {data : Array ℕ}
+    (cubic : SP03.SymBoundary.Tail.Cubic.Nonsingular L p data) (later : L.Later p) :
+    SP03.SymBoundary.Tail.Cubic.Certificate L p data
+def SP03.SymBoundary.Tail.Cubic.Nonsingular : SP03.SymBoundary.Tail.Lists → Bool → Array ℕ → Prop :=
+fun L p data => (SP03.SymBoundary.Tail.Cubic.minor L p data).det ≠ 0
+structure SP03.SymBoundary.Tail.Lists.Later (L : SP03.SymBoundary.Tail.Lists) (p : Bool) : Prop
+number of parameters: 2
+fields:
+  SP03.SymBoundary.Tail.Lists.Later.fourth : SP03.SymBoundary.Tail.Edge p 3 SP03.SymBoundary.Tail.Lists.v2 L.a3 L.a4
+  SP03.SymBoundary.Tail.Lists.Later.fifth : SP03.SymBoundary.Tail.Edge p 4 L.v3 L.a4 L.a5
+  SP03.SymBoundary.Tail.Lists.Later.sixth : SP03.SymBoundary.Tail.Edge p 5 L.v4 L.a5 L.a6
+  SP03.SymBoundary.Tail.Lists.Later.seventh : SP03.SymBoundary.Tail.Edge p 6 L.v5 L.a6 L.a7
+  SP03.SymBoundary.Tail.Lists.Later.eighth : SP03.SymBoundary.Tail.Edge p 7 L.v6 L.a7 L.a8
+  SP03.SymBoundary.Tail.Lists.Later.ninth : SP03.SymBoundary.Tail.Edge p 8 L.v7 L.a8 L.nine
+  SP03.SymBoundary.Tail.Lists.Later.tenth : ∀ j ∉ Set.range L.a10,
+      j ∉ Set.range L.choose → MvPolynomial.X 1 * L.v9 j ∈ SP03.SymBoundary.Tail.space p 10 L.v10
+  SP03.SymBoundary.Tail.Lists.Later.pencil : SP03.SymBoundary.Tail.Slices p L.A L.B (L.v9 ∘ L.choose) L.v10
+constructor:
+  SP03.SymBoundary.Tail.Lists.Later.mk {L : SP03.SymBoundary.Tail.Lists} {p : Bool}
+    (fourth : SP03.SymBoundary.Tail.Edge p 3 SP03.SymBoundary.Tail.Lists.v2 L.a3 L.a4)
+    (fifth : SP03.SymBoundary.Tail.Edge p 4 L.v3 L.a4 L.a5) (sixth : SP03.SymBoundary.Tail.Edge p 5 L.v4 L.a5 L.a6)
+    (seventh : SP03.SymBoundary.Tail.Edge p 6 L.v5 L.a6 L.a7) (eighth : SP03.SymBoundary.Tail.Edge p 7 L.v6 L.a7 L.a8)
+    (ninth : SP03.SymBoundary.Tail.Edge p 8 L.v7 L.a8 L.nine)
+    (tenth :
+      ∀ j ∉ Set.range L.a10,
+        j ∉ Set.range L.choose → MvPolynomial.X 1 * L.v9 j ∈ SP03.SymBoundary.Tail.space p 10 L.v10)
+    (pencil : SP03.SymBoundary.Tail.Slices p L.A L.B (L.v9 ∘ L.choose) L.v10) : L.Later p
+def SP03.SymBoundary.Tail.Edge : {l m n : ℕ} →
+  Bool →
+    ℕ →
+      SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf l SP03.SymHidden.F →
+        (Fin m → SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Slot l) →
+          (Fin n → SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Slot m) → Prop :=
+fun {l m n} p d w a b =>
+  ∀ (i : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.Letter) (j : Fin m),
+    SP03.SymBoundary.Tail.order i ≤ SP03.SymBoundary.Tail.order (a j).1 →
+      (i, j) ∉ Set.range b →
+        MvPolynomial.X i * SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected w a j ∈
+          SP03.SymBoundary.Tail.space p (d + 1)
+            (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected
+              (SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.selected w a) b)
+structure SP03.SymBoundary.Tail.Slices (p : Bool)
+  (A B : Matrix SP03.SymBoundary.Tail.H SP03.SymBoundary.Tail.W SP03.SymHidden.F)
+  (u : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf 75 SP03.SymHidden.F)
+  (v : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf 38 SP03.SymHidden.F) : Prop
+number of parameters: 5
+fields:
+  SP03.SymBoundary.Tail.Slices.left : ∀ (i : Fin 75),
+      MvPolynomial.X 1 * u i - SP03.SymBoundary.Tail.act A v i ∈
+        SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.valid SP03.SymmetricCut.Compressed.Marked.chart p 10
+  SP03.SymBoundary.Tail.Slices.right : ∀ (i : Fin 75),
+      MvPolynomial.X 2 * u i - SP03.SymBoundary.Tail.act B v i ∈
+        SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.valid SP03.SymmetricCut.Compressed.Marked.chart p 10
+constructor:
+  SP03.SymBoundary.Tail.Slices.mk {p : Bool}
+    {A B : Matrix SP03.SymBoundary.Tail.H SP03.SymBoundary.Tail.W SP03.SymHidden.F}
+    {u : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf 75 SP03.SymHidden.F}
+    {v : SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.ListOf 38 SP03.SymHidden.F}
+    (left :
+      ∀ (i : Fin 75),
+        MvPolynomial.X 1 * u i - SP03.SymBoundary.Tail.act A v i ∈
+          SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.valid SP03.SymmetricCut.Compressed.Marked.chart p 10)
+    (right :
+      ∀ (i : Fin 75),
+        MvPolynomial.X 2 * u i - SP03.SymBoundary.Tail.act B v i ∈
+          SP03.SymmetricCut.Place.TracePole.Macaulay.Steps.valid SP03.SymmetricCut.Compressed.Marked.chart p 10) :
+    SP03.SymBoundary.Tail.Slices p A B u v
+structure SP03.SymAffine.Border : Prop
+number of parameters: 0
+fields:
+  SP03.SymAffine.Border.fourth : SP03.SymAffine.Edges SP03.SymAffine.three
+      (SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k SP03.SymAffine.four)
+  SP03.SymAffine.Border.fifth : SP03.SymAffine.Edges SP03.SymAffine.four
+      (SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k SP03.SymAffine.low)
+  SP03.SymAffine.Border.sixth : SP03.SymAffine.Edges SP03.SymAffine.low
+      (SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k SP03.SymAffine.low ⊔
+        SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k SP03.SymAffine.high)
+  SP03.SymAffine.Border.xu : SP03.SymAffine.Products 0 SP03.SymAffine.u SP03.SymRank.First.table
+  SP03.SymAffine.Border.yu : SP03.SymAffine.Products 1 SP03.SymAffine.u
+      (SP03.SymHidden.padded 220 SP03.SymAffine.Data.yu)
+  SP03.SymAffine.Border.xv : SP03.SymAffine.Products 0 SP03.SymAffine.v (SP03.SymAffine.under SP03.SymAffine.Data.xv)
+  SP03.SymAffine.Border.yv : SP03.SymAffine.Products 1 SP03.SymAffine.v (SP03.SymAffine.under SP03.SymAffine.Data.yv)
+constructor:
+  SP03.SymAffine.Border.mk
+    (fourth :
+      SP03.SymAffine.Edges SP03.SymAffine.three
+        (SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k SP03.SymAffine.four))
+    (fifth :
+      SP03.SymAffine.Edges SP03.SymAffine.four
+        (SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k SP03.SymAffine.low))
+    (sixth :
+      SP03.SymAffine.Edges SP03.SymAffine.low
+        (SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k SP03.SymAffine.low ⊔
+          SP03.SymmetricCut.Compressed.Pencil.listSpan SP03.SymRank.k SP03.SymAffine.high))
+    (xu : SP03.SymAffine.Products 0 SP03.SymAffine.u SP03.SymRank.First.table)
+    (yu : SP03.SymAffine.Products 1 SP03.SymAffine.u (SP03.SymHidden.padded 220 SP03.SymAffine.Data.yu))
+    (xv : SP03.SymAffine.Products 0 SP03.SymAffine.v (SP03.SymAffine.under SP03.SymAffine.Data.xv))
+    (yv : SP03.SymAffine.Products 1 SP03.SymAffine.v (SP03.SymAffine.under SP03.SymAffine.Data.yv)) :
+    SP03.SymAffine.Border
+def SP03.SymAffine.Edges : {n : ℕ} → (Fin n → SP03.SymAffine.S) → Submodule SP03.SymRank.k SP03.SymAffine.S → Prop :=
+fun {n} b W => ∀ (i : Option (Fin 11)) (j : Fin n), SP03.SymAffine.timesFixed i (b j) ∈ W ⊔ SP03.SymAffine.recycled
+def SP03.SymAffine.Products : {n : ℕ} →
+  Fin 11 → (Fin n → SP03.SymAffine.S) → Matrix (Fin n) SP03.SymAffine.Size SP03.SymRank.k → Prop :=
+fun {n} i b M =>
+  ∀ (j : Fin n),
+    MvPolynomial.X (SP03.SymmetricCut.Compressed.Marked.anchor i) * b j -
+        SP03.SymAffine.applyRow M SP03.SymAffine.high j ∈
+      SP03.SymAffine.collapsed
+def SP03.SymmetricCut.Place.TracePole.Adapted : Prop :=
+∀ (U Z : SP03.Mat 4 (SP03.PrimeFiber.O 1009)) (t : SP03.PrimeFiber.O 1009) (X : SP03.Mat 4 ℂ_[1009]),
+  (SP03.PrimeFiber.red 1009).mapMatrix U = SP03.SymmetricCut.Place.TracePole.marked →
+    SP03.SymmetricCut.Place.TracePole.Normalized U Z t X →
+      SP03.SymmetricCut.Place.TraceUnit.Decomposition (SP03.PrimeFiber.red 1009)
+        SP03.SymmetricCut.Place.TracePole.marked ((SP03.PrimeFiber.red 1009).mapMatrix Z)
+def SP03.SymmetricCut.Place.TraceUnit.Decomposition : {O K : Type} →
+  [inst : CommRing O] → [inst_1 : Field K] → {m : ℕ} → (O →+* K) → SP03.Mat m K → SP03.Mat m K → Prop :=
+fun {O K} [CommRing O] [Field K] {m} ρ D Y =>
+  (Y * Matrix.transpose D).trace = 0 ∧
+      Matrix.trace ((Y * Matrix.transpose D) ^ 2) = 0 ∧ Matrix.trace ((Y * Matrix.transpose D) ^ 4) = 0 ∨
+    ∃ W R a b c,
+      Y = W + R ∧
+        Nonempty
+            (SP03.SymmetricCut.Place.TraceUnit.Schur ρ (Fin a) (Fin b) (Fin c)
+              (SP03.Series.Gauge.Plane.Pole.Compress.J₀ m K) W D) ∧
+          W * Matrix.transpose D * R = 0 ∧
+            R * Matrix.transpose D * W = 0 ∧
+              R * Matrix.transpose D * R = 0 ∧
+                R * SP03.Series.Gauge.Plane.Pole.Compress.J₀ m K * Matrix.transpose D * (W + R) = 0 ∧
+                  (R * Matrix.transpose D * SP03.Series.Gauge.Plane.Pole.Compress.J₀ m K * W = 0 ∨
+                    W * SP03.Series.Gauge.Plane.Pole.Compress.J₀ m K * Matrix.transpose D * R = 0)
+def SP03.SymmetricCut.Place.TracePole.Macaulay.Spans : {K : Type} →
+  [inst : Field K] → {D : SP03.Mat 4 K} → SP03.Series.Gauge.Plane.Pole.Compress.Chart D → Bool → Prop :=
+fun {K} [Field K] {D} c polar =>
+  ∀ (i : SP03.Series.Gauge.Plane.Pole.Compress.Reduced 4),
+    MvPolynomial.X i ^ 12 ∈ Submodule.span K (Set.range (SP03.SymmetricCut.Place.TracePole.Macaulay.rows c polar))
 def SP03.Series.DiagPhase.LocalPoles : (SP03.Series.DiagPhase.I → ℂ) → Prop :=
 fun d =>
   ∃ n B,

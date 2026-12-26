@@ -1,0 +1,134 @@
+"""Select 643 commutation rows for each marked cubic test."""
+import argparse
+from pathlib import Path
+import re
+
+import numpy as np
+from sym_hidden import ROOT, independent, require, P, array, Matrix
+from sym_boundary import tables
+from sym_rank import DATA, slice_basis
+from sym_hidden import word
+
+
+def selectors(folder, test, num, data):
+    cols = [divmod(int(x), 32) for x in re.search(r'def cols .*?#\[(.*?)\]', data)[1].split(',')]
+    two = cols[128:]
+    pivot = re.search(rf'def rem{num} .*?#\[(.*?)\]', data, flags=re.S)[1]
+    raw = [int(x.strip(), 16) for x in pivot.split(',')]
+    require(len(raw) == 128, 'quadratic pivots')
+    T = np.zeros((32, 32, 400), dtype=np.int64)
+    for k, (i, j) in enumerate(cols):
+        if k < 128:
+            T[i, j] = [-((raw[k] >> (10*a)) & 1023) % P for a in range(400)]
+        else:
+            T[i, j, k-128] = 1
+        T[j, i] = T[i, j]
+    three = set(map(tuple, np.fromfile(folder/(test+'.words3'), np.int32).reshape(-1, 2)))
+    missing = [(i, j) for i in range(1, 32) for j, (a, _) in enumerate(two)
+               if i <= a and (i, j) not in three]
+    require(len(missing) == 643, 'cubic complement')
+    E = np.zeros((32, 400, 643), dtype=np.int64)
+    for k, (i, j) in enumerate(missing):
+        E[i, j, k] = 1
+    for i in range(1, 32):
+        for j, (a, b) in enumerate(two):
+            if i > a:
+                ids = np.flatnonzero(T[i, b])
+                E[i, j] = T[i, b, ids] @ E[a, ids] % P
+
+    def expand(i, j, l):
+        ids = np.flatnonzero(T[j, l])
+        return T[j, l, ids] @ E[i, ids]
+    jobs, rows = [], []
+    for j, l in cols[:128]:
+        if not j:
+            continue
+        for i in range(j+1, 32):
+            jobs.append(i + 32*j + 1024*l)
+            rows.append((expand(i, j, l)-expand(j, i, l)) % P)
+    piv = independent([r.tolist() for r in rows], 643)
+    det = int(Matrix([rows[k].tolist() for k in piv], P).det())
+    require(det != 0, 'cubic minor')
+    print(test, len(jobs), 'commutations, 643 selected, determinant', det, flush=True)
+    codes = np.zeros((32, 400), dtype=int)
+    for (i, j), k in zip(missing, piv):
+        codes[i, j] = jobs[k]
+    tags = slice_basis(DATA['marked'], simple=True)[2]
+    gcols = [tags[i]^tags[two[j][0]]^tags[two[j][1]] for i,j in missing]
+    gjobs = [tags[jobs[h]%32]^tags[jobs[h]//32%32]^tags[jobs[h]//1024] for h in piv]
+    square = np.array(rows)[piv]
+    require(all(gjobs[i] == gcols[j] for i, j in zip(*np.nonzero(square))), 'grade')
+    body = f'namespace Part{num}\n'
+    routes = [None] * 643
+    grades = sorted(set(tags))
+    require(len(grades) == 8, 'character count')
+    sizes = []
+    for group, tag in enumerate(grades):
+        u = [i for i, g in enumerate(gjobs) if g == tag]
+        v = [j for j, g in enumerate(gcols) if g == tag]
+        n = len(u)
+        require(0 < n == len(v) < 128, 'square block')
+        sizes.append(n)
+        for j, t in enumerate(v):
+            routes[t] = 128*group+j
+        b = square[u][:, v]
+        inv = Matrix(b.tolist(), P).inv().tolist()
+        require(np.array_equal(b @ np.array(inv, dtype=int) % P, np.eye(n)), 'right inverse')
+        body += array(f'cols{group}', [32*missing[j][1]+missing[j][0] for j in v], True)
+        body += array(f'jobs{group}', [jobs[piv[i]] for i in u], True)
+        body += array(f'left{group}', [word(row, 10) for row in b])
+        body += array(f'right{group}', [word(row, 28) for row in inv])
+        body += f'def item{group} : Block := ⟨{n},cols{group},jobs{group},left{group},right{group}⟩\n'
+        body += f'theorem test{group} : item{group}.valid = true := by decide +kernel\n\n'
+    print(test, 'blocks', *sizes, 'right inverses OK')
+    body += array('routes', routes, True)
+    body += 'def blocks : ℕ → Block\n'
+    for g in range(8):
+        body += f'  | {g} => item{g}\n'
+    body += '  | _ => item0\n'
+    body += 'theorem tests (i : Fin 8) : (blocks i.val).valid = true := by\n'
+    body += '  have e : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 ∨ i.val = 3 ∨\n'
+    body += '      i.val = 4 ∨ i.val = 5 ∨ i.val = 6 ∨ i.val = 7 := by omega\n'
+    body += '  rcases e with h|h|h|h|h|h|h|h <;> rw [h]\n'
+    body += ''.join(f'  · exact test{g}\n' for g in range(8))
+    body += f'end Part{num}\n'
+    return array(f'jobs{num}', [sum(int(x) << (15*k) for k, x in enumerate(row)) for row in codes]), body
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path)
+    parser.add_argument('--write', action='store_true')
+    args = parser.parse_args()
+    data = next(tables())[1]
+    out = """module
+public import SP03.SymBoundaryResult
+
+/-! Cubic commutations selected by code/sym_boundary_cubic.py. -/
+@[expose] public section
+namespace SP03.SymBoundary.Tail
+"""
+    cert = """module
+public import SP03.SymBlockCheck
+
+/-! Right inverses of all sixteen cubic blocks, generated by code/sym_boundary_cubic.py. -/
+@[expose] public section
+namespace SP03.SymBoundary.Tail.Cubic
+set_option maxHeartbeats 50000000
+set_option maxRecDepth 30000
+set_option Elab.async false
+"""
+    for num, test in enumerate(('nil', 'polar')):
+        a, b = selectors(args.directory, test, num, data)
+        out += a
+        cert += b
+    cert += 'end SP03.SymBoundary.Tail.Cubic\nend\n'
+    blocks = ROOT / 'SymBlockData.lean'
+    if args.write:
+        blocks.write_text(cert)
+    require(blocks.read_text() == cert, 'cubic blocks')
+    out += 'end SP03.SymBoundary.Tail\nend\n'
+    path = ROOT / 'SymBoundaryJobs.lean'
+    if args.write:
+        path.write_text(out)
+    require(path.read_text() == out, 'cubic row selectors')

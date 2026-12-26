@@ -1,0 +1,11 @@
+Python 3.15.2 flint 0.9.0 p 1009
+degree 3, grade 0 linear syzygies 15 Hilbert 531
+degree 3, grade 2 linear syzygies 15 Hilbert 379
+degree 3, grade 8 linear syzygies 27 Hilbert 359
+degree 3, grade 10 linear syzygies 15 Hilbert 379
+degree 3, grade 16 linear syzygies 32 Hilbert 340
+degree 3, grade 18 linear syzygies 15 Hilbert 379
+degree 3, grade 24 linear syzygies 27 Hilbert 359
+degree 3, grade 26 linear syzygies 15 Hilbert 379
+degree 4, grade 26 Koszul 531 products 582 rank 5019 Hilbert 1421
+seconds 13.94

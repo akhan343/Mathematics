@@ -23,10 +23,11 @@ import SP03.JetDeformation
 import SP03.JetEquation
 import SP03.ConeCriterion
 import SP03.FlowTreeChart
+import SP03.SymExact
 
 /-! Focused inspection of (14.6). The two changes to the proposed
 leading coefficients are deliberately incorrect and must be rejected.
-This script prints the exact unresolved comparison as well. -/
+The final group gives the signed equality from the symmetric count. -/
 open SP03 SP03.Merge SP03.Series.Flags
 set_option exponentiation.threshold 17000
 set_option maxRecDepth 30000
@@ -1418,3 +1419,24 @@ theorem wrong_sign_rejected : ¬ Pack.Enough (Pack.function 4) 21 3984 := by
 #print axioms SP03.Series.PoleVariation.polar_test
 #print axioms SP03.Series.PoleVariation.chart_case
 #print axioms SP03.Series.PoleVariation.chart_equation
+
+-- The symmetric count and its consequences.
+#check SP03.generic_count_four
+#check SP03.rank_four_centres_sum
+#check SP03.q_three
+#check SP03.equation_14_6
+#check SP03.index_difference
+#check SP03.sp03_counterexample
+#check SP03.Series.Jet.regular_exact
+#check SP03.Series.Jet.poles_exact
+#check SP03.Series.Jet.case_thirteen_of_finite
+
+#print axioms SP03.generic_count_four
+#print axioms SP03.rank_four_centres_sum
+#print axioms SP03.q_three
+#print axioms SP03.equation_14_6
+#print axioms SP03.index_difference
+#print axioms SP03.sp03_counterexample
+#print axioms SP03.Series.Jet.regular_exact
+#print axioms SP03.Series.Jet.poles_exact
+#print axioms SP03.Series.Jet.case_thirteen_of_finite

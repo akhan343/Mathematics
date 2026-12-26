@@ -5,6 +5,8 @@ set -eu
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}"
 lake build SP03
 lake env lean symplectic-ed/lean/Dependencies.lean
+lake env lean symplectic-ed/code/CheckSymPower.lean
+lake env lean symplectic-ed/code/CheckSymAffine.lean
 cd symplectic-ed
 mkdir -p build
 if [ -n "${SP03_DATA:-}" ]; then
@@ -67,6 +69,56 @@ python3 code/check_orbit.py build/ideals/orbit-[1234].json
 python3 code/orbit.py --thin --write build/ideals 4
 python3 code/check_orbit.py build/ideals/thin-4.json
 python3 code/mark_lean.py
+python3 code/mark_lean.py --symmetric
+python3 code/symmetric_cut.py
+python3 code/sym_hidden.py
+# The full marked run uses CBLAS and several gigabytes of memory and temporary storage.
+if [ "${SP03_SYMMETRIC_RANK:-0}" = 1 ]; then
+    python3 code/sym_affine_rows.py
+    python3 code/sym_affine_three.py
+    # Reconstruct the quotient certificates in a shared scratch directory.
+    # The C++ drivers change directory while running, so use an absolute path.
+    work="$PWD/build/sym-affine"
+    python3 code/sym_affine_next_full.py --compare
+    python3 code/sym_affine_high_tables.py "$work"
+    python3 code/sym_affine_high_four.py "$work"
+    python3 code/sym_affine_high_five.py "$work"
+    python3 code/sym_affine_high_solve.py "$work"
+    python3 code/sym_affine_high_recycle.py "$work"
+    python3 code/sym_affine_high_beta.py "$work"
+    python3 code/sym_affine_next_beta.py "$work" --relations
+    python3 code/sym_affine_high_actions.py "$work"
+    python3 code/sym_affine_high_weights.py "$work"
+    python3 code/sym_affine_next_pencil.py "$work" --compare
+    python3 code/sym_boundary.py
+    python3 code/sym_trace.py
+    python3 code/sym_trace.py --alternate --save-tail build/sym-trace
+    python3 code/sym_boundary_tail.py build/sym-trace
+    python3 code/sym_boundary_words.py build/sym-trace
+    python3 code/sym_boundary_cubic.py build/sym-trace
+    python3 code/sym_block_cover.py
+    python3 code/sym_grade_table.py
+    python3 code/sym_block_match.py
+    python3 code/sym_sparse.py
+    python3 code/sym_position.py
+    python3 code/sym_cubic.py
+    python3 code/sym_trace.py --alternate --save-four build/sym-flag
+    python3 code/sym_fourth.py --basis 4 2 --save build/sym-flag
+    python3 code/sym_flag_solve.py build/sym-flag
+    python3 code/sym_fourth_witness.py build/sym-flag
+    python3 code/sym_power_trace.py
+    python3 code/sym_flag_power.py build/sym-flag
+    python3 code/sym_flag_rows.py build/sym-flag
+    python3 code/sym_power.py build/sym-flag
+    python3 code/sym_syz.py
+    python3 code/sym_three.py
+    python3 code/sym_place_rank.py
+    python3 code/sym_place_three.py
+fi
+python3 code/projective_ceil.py
+python3 code/affine_ceil.py
+python3 code/affine_ceil_mirror.py
+python3 code/affine_ceil_symmetric.py
 python3 code/projective.py build/projective.json
 cmp certificates/projective.json build/projective.json
 python3 code/check_projective.py certificates/projective.json
@@ -107,7 +159,7 @@ grep -Fq 'degrees [4, 24, 544, 31392]' build/degree.txt
 sh code/recheck.sh >build/direct.txt
 cat build/direct.txt
 diff -u certificates/direct.expected build/direct.txt
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build symplectic.tex
-if grep -E 'Overfull|undefined references|undefined citations' build/symplectic.log; then
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build symplectic.tex symmetric-cut.tex
+if grep -E 'Overfull|undefined references|undefined citations' build/symplectic.log build/symmetric-cut.log; then
     exit 1
 fi

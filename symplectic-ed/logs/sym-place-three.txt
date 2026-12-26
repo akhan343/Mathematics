@@ -1,0 +1,9 @@
+3.15.2 Darwin arm64 NumPy 2.5.5 python-flint 0.9.0
+prime 1009 datum (1, 5, 12, 70, 23, 68, 83, 37, 7, 11)
+zero projection, one quadratic slot, symmetric array rank two
+isolated sign 0 cubic columns 3100 free 334
+isolated sign 2 cubic columns 2884 free 311
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+degrees 4 through 7 [501, 464, 464, 464]
+factor multiplicity, rank, root count [(1, 3, 304), (2, 2, 48), (2, 3, 32)]
+verified spectral obstruction on all 384 candidate tuples

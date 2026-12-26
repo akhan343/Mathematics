@@ -8,7 +8,7 @@ from pathlib import Path
 
 project = Path(__file__).resolve().parents[1]
 root = project.parent
-target = project / "build" / "SP03.zip"
+target = project / "build" / ("SP03-symmetric.zip" if "--symmetric" in sys.argv else "SP03.zip")
 target.parent.mkdir(exist_ok=True)
 include_data = "--with-data" in sys.argv
 config = tomllib.loads((root / "lakefile.toml").read_text())
@@ -26,27 +26,27 @@ files = {
 files["Audit.lean"] = (project / "lean/Dependencies.lean").read_bytes()
 files["README.md"] = b"""# SP-03 standalone edition
 
-See the [project overview and reproduction commands](symplectic-ed/README.md)
-and [proposed solution](symplectic-ed/symplectic.pdf). The root Lake file selects
-only SP03 as a default target. The audit covers SP03 and all imported Tau Ceti
-and MathlibExt modules. Workspace totals refer to the parent repository.
-Equation (14.6) remains open in Lean. The [statement inspection](symplectic-ed/logs/equation14.txt)
-records the hypotheses of the reductions. Section 20 proves
-that the independent diagonal has a pole and any finite diagonal quotient
-requires positive correction. See the [corrected test](symplectic-ed/lean/SP03/DiagPoleLoss.lean).
-Section 21 combines 30,976 regular points with 416 poles. The [sixteen cases](symplectic-ed/CASES.md)
-are resolved in the written proof of case thirteen in Section 22.
-The [orbit proofs](symplectic-ed/lean/SP03/FlowConclusion.lean) and
-[simultaneous pole count](symplectic-ed/lean/SP03/JetCount.lean) prove
-D4 >= 31,392 and q3 >= 14,608. The case equations force index 13.
-[Theorem 24.1 and Corollary 24.3](symplectic-ed/lean/SP03/JetEquation.lean)
-leave the upper bound D4 <= 31,393 to prove the generic count and (14.6).
-Finiteness of the diagonal fiber would also give the full case-thirteen
-conclusion under that bound. The [projective condition](symplectic-ed/CONE.md)
-is an alternative to assuming finiteness. Its use in the transfer theorem
-is formalized, while the graded calculation remains external.
+See [the formal result](symplectic-ed/lean/SP03/SymExact.lean),
+the [manuscript](symplectic-ed/symplectic.pdf) and the
+[symmetric upper bound](symplectic-ed/symmetric-cut.pdf).
+The first four degrees are 4, 24, 544 and 31,392. At rank four the
+proposed formula gives 65,664. This resolves the displayed conjecture
+by counterexample. A simple general formula remains open.
 
-Run `LEAN_NUM_THREADS=3 lake build` and `lake env lean Audit.lean` from this directory.
+The [lower bound](symplectic-ed/lean/SP03/JetCount.lean) uses a single
+deformation with 30,976 regular points and 416 poles.
+The [marked rank certificate](symplectic-ed/SYM_RANK.md) and
+[projective tests](symplectic-ed/SYM_POWER.md) prove the upper bound
+using a symmetric family. The exact count implies equation (14.6).
+The proof does not assume that the full diagonal fiber is finite.
+
+The Lake file selects SP03. The axiom audit covers SP03 and all imported
+Tau Ceti and MathlibExt modules. The Lean sources include the coefficient
+tables. See the [project overview](symplectic-ed/README.md) for replay
+logs and optional regeneration commands. A single build thread limits
+memory use during the large certificate checks.
+
+Run `LEAN_NUM_THREADS=1 lake build` and `lake env lean Audit.lean` from this directory.
 The optional data cache is excluded from Git and can be recovered by digest.
 """
 dep = config["require"][0]
@@ -84,6 +84,28 @@ for f in project.rglob("*"):
         "README.md",
         "CASES.md",
         "CONE.md",
+        "AFFINE_CEIL.md",
+        "PROJECTIVE_CEIL.md",
+        "ESCAPE_CEIL.md",
+        "SYM_TRACE.md",
+        "SYM_BOUNDARY.md",
+        "SYM_CANONICAL.md",
+        "SYM_ADAPT.md",
+        "SYM_SPECTRUM.md",
+        "SYM_AFFINE.md",
+        "SYM_AFFINE_HIGH.md",
+        "SYM_AFFINE_NEXT.md",
+        "SYM_FOURTH.md",
+        "SYM_POWER.md",
+        "SYM_FOUR.md",
+        "SYM_THREE.md",
+        "SYM_SYZ.md",
+        "SYM_RANK.md",
+        "SYM_PLACE.md",
+        "SYM_HIDDEN.md",
+        "SYM_COMPRESS.md",
+        "symmetric-cut.tex",
+        "symmetric-cut.pdf",
         "REPORT.md",
         "RESEARCH.md",
         "symplectic.pdf",

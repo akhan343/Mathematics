@@ -1,0 +1,16 @@
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose SP03.SymCubicCheck SP03.SymCubicData SP03.SymCubicMixed SP03.SymCubicOrdinary SP03.SymCubicResult SP03.SymCubicTransfer SP03.SymCubicWord SP03.SymPosition SP03.SymPositionCheck SP03.SymPositionData SP03.SymSparse SP03.SymSparseCheck SP03.SymSparseData SP03.SymWord
+replaying SP03.SymWord
+replaying SP03.SymSparseData
+replaying SP03.SymSparseCheck
+replaying SP03.SymSparse
+replaying SP03.SymPositionData
+replaying SP03.SymPositionCheck
+replaying SP03.SymPosition
+replaying SP03.SymCubicWord
+replaying SP03.SymCubicTransfer
+replaying SP03.SymCubicResult
+replaying SP03.SymCubicOrdinary
+replaying SP03.SymCubicMixed
+replaying SP03.SymCubicData
+replaying SP03.SymCubicCheck
+exit 0

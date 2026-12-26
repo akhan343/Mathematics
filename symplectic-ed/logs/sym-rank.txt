@@ -1,0 +1,50 @@
+3.15.2 Darwin arm64 flint 0.9.0
+prime 1009 symmetric diagonal and marks 1 5 12 70 23 68 83 37 7 11
+grade 2 rows 348 rank 226
+grade 10 rows 348 rank 226
+grade 18 rows 348 rank 226
+grade 26 rows 348 rank 226
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+degree 3, previous 466
+ c 26 slots 1884 reduced 104 x 522 t 0.0150379 assembled 0.0169796 pivots 89 free 433 z 54 t 0.0174597
+ c 24 slots 1848 reduced 93 x 475 t 0.0189682 assembled 0.0204716 pivots 66 free 409 z 50 t 0.0208574
+ c 18 slots 1884 reduced 104 x 522 t 0.0221917 assembled 0.0238239 pivots 89 free 433 z 54 t 0.0242934
+ c 16 slots 1821 reduced 94 x 449 t 0.025705 assembled 0.0271262 pivots 62 free 387 z 47 t 0.0274398
+ c 10 slots 1884 reduced 104 x 522 t 0.0286506 assembled 0.0302866 pivots 89 free 433 z 54 t 0.0307492
+ c 8 slots 1848 reduced 95 x 477 t 0.03215 assembled 0.0336373 pivots 68 free 409 z 50 t 0.0340101
+ c 2 slots 1884 reduced 105 x 523 t 0.035259 assembled 0.0368908 pivots 90 free 433 z 54 t 0.0373372
+ c 0 slots 2325 reduced 96 x 715 t 0.0387525 assembled 0.0415056 pivots 81 free 634 z 103 t 0.0420896
+degree 4, previous 3571
+ c 26 slots 14610 reduced 1395 x 2292 t 0.0448235 assembled 0.146212 pivots 438 free 1854 z 433 t 0.176335
+ c 24 slots 14394 reduced 1480 x 2268 t 0.25323 assembled 0.349385 pivots 490 free 1778 z 409 t 0.383024
+ c 18 slots 14610 reduced 1395 x 2292 t 0.454546 assembled 0.555645 pivots 438 free 1854 z 433 t 0.586476
+ c 16 slots 14196 reduced 1479 x 2163 t 0.663066 assembled 0.752684 pivots 483 free 1680 z 387 t 0.786697
+ c 10 slots 14610 reduced 1395 x 2292 t 0.85249 assembled 0.954676 pivots 438 free 1854 z 433 t 0.985943
+ c 8 slots 14394 reduced 1470 x 2258 t 1.06232 assembled 1.15541 pivots 480 free 1778 z 409 t 1.18794
+ c 2 slots 14610 reduced 1395 x 2292 t 1.25794 assembled 1.3561 pivots 438 free 1854 z 433 t 1.38497
+ c 0 slots 16419 reduced 1450 x 3020 t 1.4607 assembled 1.63633 pivots 497 free 2523 z 634 t 1.68004
+degree 5, previous 15175
+ c 26 slots 62211 reduced 11397 x 5670 t 1.83185 assembled 6.74617 pivots 1444 free 4226 z 1854 t 8.24991
+ c 24 slots 61527 reduced 11282 x 5502 t 10.9984 assembled 15.5798 pivots 1428 free 4074 z 1774 t 17.1621
+ c 18 slots 62211 reduced 11397 x 5670 t 19.798 assembled 24.637 pivots 1444 free 4226 z 1854 t 26.1623
+ c 16 slots 60645 reduced 11285 x 5173 t 29.0011 assembled 33.1274 pivots 1327 free 3846 z 1678 t 34.4762
+ c 10 slots 62211 reduced 11397 x 5670 t 36.6942 assembled 41.5103 pivots 1444 free 4226 z 1854 t 42.979
+ c 8 slots 61527 reduced 11282 x 5502 t 45.6752 assembled 50.5021 pivots 1428 free 4074 z 1774 t 52.0629
+ c 2 slots 62211 reduced 11397 x 5670 t 54.8272 assembled 59.6882 pivots 1444 free 4226 z 1854 t 61.1713
+ c 0 slots 68232 reduced 11308 x 7553 t 63.8986 assembled 72.9796 pivots 1620 free 5933 z 2522 t 75.1864
+degree 6, previous 34831
+ c 26 slots 142527 reduced 41252 x 7603 t 84.8522 assembled 129.189 pivots 1767 free 5836 z 3505 t 139.01
+ z-kernel 26 size 721
+ c 26 through 3 relations 2145 remain 3691 z 3471 t 2.56637
+ c 26 through 6 relations 2193 remain 3643 z 3423 t 5.9412
+ c 26 reduction 5836 to 3643
+ z 3423 top 220 t 1.40277
+ i 1 rank 220 ker image rank 0 t 1.79382
+ i 2 rank 220 ker image rank 0 t 2.29125
+ degree 6 before 3423 extra 220 total 3643 generating ranks 220 pairs 4226 x 440 pivots 431 new 9 t 2.33244
+ degree 7 before 3643 extra 9 total 3652 generating ranks 9 pairs 220 x 18 pivots 18 new 0 t 2.33267
+FLINT ranks of x, y on ker x, and completed list 220 211 220
+closing determinants mod 1009 140 347
+nine rows [0, 1, 2, 3, 4, 5, 6, 7, 8]
+elapsed seconds 152.978 maxrss children 5676204032
+External affine bound over the residue field only. Transfer requires another proof.
