@@ -1,0 +1,180 @@
+\section{An interval test for volume sampling}\label{sec:sampling}
+
+We turn to a different method. We will average the characteristic
+polynomial of a square selection under a determinantal distribution.
+A single determinant has the wrong sign test in dimension three.
+It may be positive when the shifted Gram matrix has two negative
+eigenvalues. Instead, we maintain positivity on an entire interval
+of shifts.
+
+\subsection{Selection by deletion}
+The following is a version of the strongly Rayleigh interlacing
+argument of Anari and Oveis Gharan \cite{anari}. We give a proof
+using a quadratic operation and the complex open mapping theorem.
+
+Let $v_i\in\R^r$ be indexed by a finite set $E$. For $|S|=r$ set
+\[
+   f_S(z)=\det\Big(\sum_{i\in S}v_i v_i^\T-zI_r\Big).
+\]
+Fix masses $m_S\ge0$ and put
+\[
+ p_L(z)=\sum_{\substack{S\subseteq L\\ |S|=r}}m_S f_S(z),
+ \qquad
+ g_L(y)=\sum_{\substack{S\subseteq L\\ |S|=r}}m_S\prod_{i\in S}y_i
+\]
+for $L\subseteq E$. Thus $p_L$ is an unnormalized average. When $|L|=r$
+it reduces to $m_L f_L$.
+Assume that whenever at least one contributing mass is positive,
+$g_L$ is stable, meaning $g_L(y)\ne0$ for $\Im y_i>0$.
+
+\begin{lemma}\label{lem:rooted}
+For every such $L$ the average has only real roots.
+\end{lemma}
+\begin{proof}
+Take $w,\rho$ in the open upper half-plane. The expression
+\[
+   g_L(\rho\one+y)\det\Big(w I_r+\sum_{i\in L}x_i v_i v_i^\T\Big)
+\]
+is nonzero even for $x_i,y_i$ in the closed upper half-plane.
+For the determinant, take the imaginary part of the quadratic form
+on a nonzero complex vector. It is strictly positive. Each variable
+enters affinely, by multilinearity and the rank-one updates.
+
+For each $i$ substitute $x_i=y_i=u$ and replace
+$au^2+bu+c$ by $c-a$. This preserves nonvanishing. Indeed $c\ne0$
+and if $a=c$ the two roots have product one, which is impossible
+for two numbers in the open lower half-plane since inversion
+reverses the sign of the imaginary part.
+
+On a summand indexed by $S$ this operation sets $x_i=0$ when
+$i\notin S$. If $i\in S$, it replaces
+$(\rho+u)(A+uB)$ by $\rho(A-B/\rho)$. Thus it sets
+$x_i=-1/\rho$ and introduces a factor of $\rho$.
+After all indices have been treated the value is
+$(-1)^r p_L(w\rho)$. Every nonreal number has a square root in
+the open upper half-plane, so no nonreal zero is possible.
+\end{proof}
+
+\begin{theorem}\label{th:delete}
+Let $t\ge0$. If $p_E(x)>0$ for all $0\le x\le t$, then there is
+an $r$-set $S$ with $m_S>0$ and $\sum_{i\in S}v_iv_i^\T\succ tI_r$.
+\end{theorem}
+\begin{proof}
+Start with $L=E$. Positivity extends to $[-1,t]$ since every
+individual polynomial is positive for negative arguments.
+If $|L|>r$, choose $i\in L$ with $p_{L\setminus\{i\}}(t)>0$.
+This is possible since summing over $i$ gives $(|L|-r)p_L(t)$.
+Write $P=p_L$ and $Q=p_{L\setminus\{i\}}$.
+For $u>0$ the combination $Q+uP$ has only real roots. Indeed its
+generating polynomial is $(1+u)g_L$ with the $i$th variable
+multiplied by $u/(1+u)$, and Lemma~\ref{lem:rooted} applies.
+
+The quotient $Q/P$ is positive at both endpoints.
+If its minimum on the interval were nonpositive, it would occur
+in the interior. The quotient cannot be locally constant there
+since equality of the corresponding polynomials would hold globally.
+The open mapping theorem gives a nearby complex argument at which
+the quotient takes a strictly smaller negative real value $-u$.
+This argument must be nonreal, contradicting real-rootedness of
+$Q+uP$. Thus $Q$ is strictly positive throughout, and we can
+continue deleting. At size $r$ the remaining mass is positive.
+Any eigenvalue at most $t$ would give a root in $[0,t]$.
+\end{proof}
+
+\subsection{The fourth-moment polynomial in rank three}
+Take the coordinates of Section~\ref{sec:lewis}, with $r=3$ and
+$d_i>0$, $\sum_i d_i=1$. Put $v_i=R^{-1/2}b_i$ and
+\[
+   m_S=\det G_S\prod_{i\in S}d_i .
+\]
+By Cauchy--Binet $g_L(y)=\det\big(\sum_{i\in L}d_i y_i b_i b_i^\T\big)$,
+so the masses sum to $\det R$ over the original ground set.
+If $g_L$ has a positive coefficient the corresponding triple
+spans. Thus the imaginary part of the matrix in the determinant
+is positive definite for arguments in the open upper half-plane.
+This proves the stability assumption even when singular triples
+are present. We have
+\begin{equation}\label{eq:fourthavg}
+   (\det R)p_E(s)=
+   \sum_{|S|=3}\det G_S\det(G_S-sR)\prod_{i\in S} d_i .
+\end{equation}
+
+Write $X_i=b_i b_i^\T$. Define $D(A,B,C)$ as the coefficient
+of $xyz$ in $\det(xA+yB+zC)$. It is symmetric and trilinear,
+$D(A,A,A)=6\det A$, and $D(X_i,X_i,A)=0$.
+Vectorize a matrix using all nine ordered entries.
+Use $M^{\otimes 2}$ below for the outer product of its vectorization
+with itself. Define
+\[
+ T=\sum_i d_i X_i^{\otimes 2},\qquad V=R^{\otimes 2}.
+\]
+Let $\mathcal D$ be trilinear on three $9\times9$ matrices, with
+coefficients $D_{ijk}D_{i'j'k'}$ contracting entries
+$X_{ii'}Y_{jj'}Z_{kk'}$. Here $D_{ijk}$ is $D$ evaluated at the
+matrix units indexed by $i,j,k$. In particular
+$\mathcal D(A^{\otimes 2},B^{\otimes 2},C^{\otimes 2})=D(A,B,C)^2$.
+
+\begin{lemma}\label{lem:fourthavg}
+The right side of \eqref{eq:fourthavg} equals
+\begin{equation}\label{eq:objective}
+ \Phi(T,R,s)=
+ \frac{\mathcal D(T,T,T)}6
+ -s\frac{\mathcal D(T,T,V)}2
+ +s^2\frac{\mathcal D(T,V,V)}4
+ -s^3(\det R)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Draw $i,j,k$ independently with law $d$.
+Write $v_{ijk}=D(X_i,X_j,X_k)$, $v_{ij}=D(X_i,X_j,R)$ and
+$v_i'=D(X_i,R,R)$. For distinct indices $v_{ijk}=\det G_{\{i,j,k\}}$.
+If any indices repeat, $v_{ijk}=0$. The sum in \eqref{eq:fourthavg}
+is therefore one sixth of the expectation of
+\[
+ v_{ijk}\left(v_{ijk}-s(v_{ij}+v_{ik}+v_{jk})
+ +\frac{s^2}2(v_i'+v_j'+v_k')-s^3\det R\right).
+\]
+This follows by expanding the determinant using trilinearity.
+Averaging $v_{ijk}$ first in $k$, then in $j$, then in $i$
+gives $v_{ij}$, $v_i'$ and $6\det R$, respectively.
+Thus the expectation uses the three mean squares represented by
+$\mathcal D$ in \eqref{eq:objective}, with the indicated multiplicities.
+\end{proof}
+
+This reduces the selection question at mass $c<1$ to a sufficient
+positivity test for $\Phi$ on $[0,c]$ for the normalized second and
+fourth moments. The Lean results \lean{RA18.Volume.delete},
+\lean{RA18.Volume.hereditary}, \lean{RA18.Fourth.average_det} and
+\lean{RA18.Fourth.from_moments} prove the deletion rule, stability
+for these weights in dimension three, the polynomial identity and
+the implication for both rank and corank. Compression to at most
+six rows before selection still permits a linear arithmetic cost
+in the original row count. Testing all twenty triples after compression
+also avoids computing Lewis position in the algorithm.
+
+\subsection{A limitation of the test}
+For $a,b>0$ form the six rows
+\begin{equation}\label{eq:cyclic}
+ (a,\pm b,0),\quad(0,a,\pm b),\quad(\pm b,0,a)
+\end{equation}
+in a matrix $A$ and set $U=A/\sqrt{2(a^2+b^2)}$.
+The columns are orthonormal and every squared row length is $1/2$.
+For $a=2,b=1$ use the rows of $\sqrt6 U$ and $d_i=1/6$.
+These are already in Lewis position, with $R=I$.
+Directly summing \eqref{eq:fourthavg} gives
+$\Phi(T,I,1)=-1352/3125$. Yet taking all three plus signs
+works, since the selected Gram matrix for $A$ is $3I+2\one\one^\T$.
+The interval criterion does not reach mass one even for every
+six-row equal-length example.
+
+For $a=21,b=20$ even the best choice among maximum-volume triples
+fails \eqref{eq:gtz}. Taking one row of each type gives determinant
+of absolute value at most $21^3+20^3=17261$. With a repeated type
+the maximum absolute value is $2\cdot21^2\cdot20=17640$.
+Up to cyclic permutations and signs, the maximizers use both
+rows of the first type and $(20,0,21)$. The vector $(2,0,-5)^\T$
+gives selected energy $7753$ and total energy $1682\cdot29$,
+with $6\cdot7753<1682\cdot29$. Taking the three plus signs gives
+selected Gram matrix $421I+420\one\one^\T$, which passes.
+The theorem \lean{RA18.MaxVolume.obstruction} checks the failure of
+every maximizing choice and the success of this alternative.

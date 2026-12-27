@@ -1,0 +1,203 @@
+\subsection{An explicit bound in terms of the dimension of the differences}
+\label{sec:paired-rank}
+
+\begin{proposition}\label{prop:effective-completion}
+In Proposition~\ref{prop:completion} we may take
+\[
+ C'_k=2e^2[4e(1+\sqrt2)]^{2k}k!.
+\]
+Thus even if $k$ varies with $d$, a difference rank at most
+$(1-\epsilon)\log d/\log\log d$ for fixed $\epsilon>0$
+implies $b(W)=o(d)$ as $d\to\infty$.
+
+\end{proposition}
+
+\begin{proof}
+Use the notation of Proposition~\ref{prop:completion}, dropping
+zero weights. We take $k$ to be the actual difference rank, since
+the claimed bound increases with $k$. For $k=0$ every choice of
+one row per pair has squared inverse norm two. Suppose $k>0$.
+Put $D=I-X^\T X$, $E=I-XX^\T$, $\ell_i=\norm{b_i}^2$,
+$G_i=a_i b_i^\T$ and define $d_I$ by
+\[
+ \det\Bigl(X+\sum_i t_i G_i\Bigr)=\sum_I d_I\prod_{i\in I}t_i.
+\]
+The expansion is multiaffine since the directions have rank at
+most one. This proof first estimates a weighted sum of squared minors
+by a determinant inequality and coefficient extraction. A
+Gaussian integral then converts the estimate into a statement
+about real signs. We first prove
+\begin{equation}\label{eq:diff-moment}
+ \sum_I d_I^2\prod_{i\in I}p_i\ge e^{-k}.
+\end{equation}
+
+\emph{A determinant inequality.}
+For positive $z_i$ put $A=\sum_i p_i z_i a_i a_i^\T$ and
+take $B$ positive definite with $B\succeq\sum_i (p_i/z_i)b_i b_i^\T$.
+We claim that
+\begin{equation}\label{eq:diff-cap}
+ \det\begin{pmatrix} A&X\\-X^\T&B\end{pmatrix}\ge1.
+\end{equation}
+Write $\lambda_j(s)$ for the squared singular values of
+$Y_s=A^{-s/2}XB^{-s/2}$ in decreasing order and $q_j=\lambda_j(0)$.
+For $h\le\operatorname{rank}X$ the sum $\sum_{j=1}^h\log\lambda_j(s)$
+is convex. Indeed it is twice the logarithm of the norm of
+$\bigwedge^h Y_s$, so Hadamard's three-lines theorem applies to
+scalar matrix elements since imaginary powers act unitarily.
+By summation by parts
+\[
+ f(s)=\sum_{j:q_j>0}q_j\log(\lambda_j(s)/q_j)
+\]
+is convex. Its value at zero is zero, and its derivative there is
+the derivative of $\norm{Y_s}_F^2$. Indeed each positive singular
+value is locally Lipschitz and the rank is constant. Even at a
+repeated positive value $q_j$, the corresponding summand is
+$\lambda_j(s)-q_j+O(s^2)$. Hence
+\[
+ f(1)\ge -\operatorname{tr}(XX^\T\log A)
+          -\operatorname{tr}(X^\T X\log B).
+\]
+Weighted arithmetic and geometric means give
+$\sum_j\log(1+\lambda_j(1))\ge f(1)-\operatorname{tr}(D\log D)$
+with $0\log0=0$. The Schur complement formula now bounds the log
+determinant in \eqref{eq:diff-cap} below by
+\[
+ \operatorname{tr}(E\log A)+\operatorname{tr}(D\log B)
+ -\operatorname{tr}(D\log D).
+\]
+The first term is at least $\sum_i p_i\ell_i\log z_i$.
+Indeed $\log A\succeq\sum_i p_i(\log z_i)a_i a_i^\T$ by integrating
+the Schur complement inequality
+$(A+tI)^{-1}\preceq\sum_i p_i a_i a_i^\T/(z_i+t)$ for $t>0$.
+
+For the other two terms we give the relative entropy estimate
+directly. In orthonormal eigenbases $Bu_i=\beta_i u_i$ and
+$Dv_j=\rho_j v_j$, for $t>0$,
+\begin{align*}
+ \sum_{i,j}\frac{\rho_j^2|u_i^\T v_j|^2}{\beta_i+t\rho_j}
+ &=\sup_Z\{2\operatorname{tr}(DZ)-\operatorname{tr}(Z^\T BZ)
+              -t\operatorname{tr}(Z^\T ZD)\}\\
+ &\le\sum_i\frac{p_i\ell_i}{1/z_i+t}.
+\end{align*}
+The equality follows by maximizing in the entries $u_i^\T Z v_j$.
+For the inequality expand the sums defining $D$ and bounding $B$
+from below. Both $\norm{Z b_i}^2$ and $\norm{Z^\T b_i}^2$
+are at least $(b_i^\T Z b_i)^2/\ell_i$ for $\ell_i>0$.
+Maximizing the resulting scalar quadratic gives the bound.
+Subtract $\operatorname{tr}(D)/(1+t)$ from both sides and
+integrate from zero to infinity. The result is
+$\operatorname{tr}(D\log D)-\operatorname{tr}(D\log B)
+\le\sum_i p_i\ell_i\log z_i$, proving \eqref{eq:diff-cap}.
+
+\emph{Coefficient extraction.}
+Temporarily add $k$ auxiliary labels with $p_i=1$, $a_i=0$ and
+$b_i$ the coordinate vectors, and let $v_i$ be arbitrary positive
+parameters. Use the same $A$ and put
+$B=\sum_i(p_i v_i/z_i)b_i b_i^\T$, including the auxiliary labels.
+The polynomial
+\[
+ P(z)=\Bigl(\prod_i z_i\Bigr)
+        \det\begin{pmatrix}A&X\\-X^\T&B\end{pmatrix}
+\]
+is homogeneous, has nonnegative coefficients, and has degree at
+most two in each variable. Indeed, in the expansion by rank-one
+directions the two diagonal blocks contribute sets $I,J$ of equal
+size. Apart from the scalar weights their contribution is the
+square of the coefficient of $\prod t_i$ in
+$\det(X+\sum_{i\in I}t_i a_i b_{\pi(i)}^\T)$ for any bijection
+$\pi:I\to J$. This follows from the matrix determinant lemma for
+invertible $X$ and then continuity. In particular the coefficient
+of $\prod_i z_i$ is $\sum_I d_I^2\prod_{i\in I}p_i^2v_i$.
+When all $z_i$ have positive real parts the block matrix has
+positive definite Hermitian part. By homogeneity $P$ is real
+stable, that is, it has no zero when all variables have positive
+imaginary part. Extracting the first-degree coefficient in one
+variable preserves stability or gives zero by differentiation
+and specialization, using the Gauss--Lucas and Hurwitz theorems.
+
+Start with $v_i=1$ and consider the infimum of $P(z)/\prod_i z_i$
+over the positive orthant. This infimum is at least one by
+\eqref{eq:diff-cap}. Process the labels successively, replacing
+$v_i$ by $1/p_i$ and extracting the first-degree coefficient in
+$z_i$. To bound the loss in the infimum over the remaining variables,
+fix them at positive values and temporarily set $v_i=t$. The polynomial
+in $z_i$ has the form
+\[
+ c z_i^2+(a+td)z_i+tb,\qquad a,b,c,d\ge0.
+\]
+It is real-rooted for every $t>0$, so $(a+td)^2\ge4tbc$ for all
+$t>0$ and $ad\ge bc$. At $t=1$ its infimum after division by
+$z_i$ is therefore
+\[
+ a+d+2\sqrt{bc}\le(1+p_i)(a+d/p_i).
+\]
+The factor in the last parentheses is precisely the new coefficient.
+Auxiliary labels cost no factor, since $c=d=0$ there. The total
+loss is at most $\prod_i(1+p_i)\le e^k$ over the original labels,
+proving \eqref{eq:diff-moment}.
+
+\emph{From the moment to signs.}
+Let $H$ be the maximum absolute determinant over $t_i=\pm p_i$.
+By multiaffinity the same maximum holds for $|t_i|\le p_i$ real.
+Let $\Gamma$ be a $k\times k$ matrix of independent standard
+circular complex Gaussian entries with mean squared modulus one.
+Define
+\[
+ z_i=\operatorname{tr}(G_i^\T\Gamma),\quad h_i=z_i e^{-|z_i|^2},
+ \qquad F=\det\Bigl(X+\sum_i p_i h_iG_i\Bigr),\quad
+ R=\det(X+\Gamma).
+\]
+Then $|F|\le(1+\sqrt2)^k H$. Indeed replace each $h_i$ by
+$\Re h_i+t\Im h_i$ to obtain a polynomial $Q(t)$ bounded by
+$H$ on $[-1,1]$ since $|h_i|\le1/\sqrt{2e}$.
+The polynomial $z^k Q((z+z^{-1})/2)$ is bounded by $H$ on the
+unit circle. Evaluate it at $z=\mathrm i(1-\sqrt2)$ and apply
+the maximum modulus principle. Also
+$\mathbb E|R|^2\le\sum_{j=0}^k j!\binom{k}{j}\le e k!$
+by orthogonality of Gaussian monomials, since the sum of squared
+minors of order $k-j$ of the contraction $X$ is at most
+$\binom{k}{j}$.
+
+For any $I$ let $L$ have columns $\operatorname{vec}G_i$,
+$i\in I$, and put $C=I_{|I|}+L^\T L$. We claim
+\[
+ \mathbb E\Bigl[\overline R\prod_{i\in I}h_i\Bigr]
+   =\frac{\operatorname{per}(C^{-1})}{\det C}\,d_I.
+\]
+Absorbing the exponential factors into the density gives a factor
+$1/\det C$ and changes the covariance to
+$\Sigma=(I_{k^2}+LL^\T)^{-1}$.
+Complex Gaussian integration by parts for each $z_i$ differentiates
+the conjugate determinant along the corresponding column of
+$\Sigma L$. The expectation of the resulting antiholomorphic
+polynomial is its value at zero, by circular symmetry. Since
+$\Sigma L=L C^{-1}$ and a mixed derivative of the determinant
+with a rank-one direction repeated vanishes, only permutations
+contribute, giving the claimed permanent.
+By Hadamard's inequality $\det C\le2^{|I|}$. Also
+$\operatorname{per}(C^{-1})\ge\prod_j(C^{-1})_{jj}\ge2^{-|I|}$.
+For the first inequality write the permanent as the squared
+Gaussian norm of a product of linear forms with Gram matrix
+$C^{-1}$ by expanding Gaussian moments. Multiplication by a
+linear form increases the squared norm by at least the squared
+norm of the form as a factor, as one sees by rotating it to
+the first coordinate and using the factorial norms of monomials.
+The second inequality follows by Schur complements.
+For the empty set we use determinant and permanent one.
+
+Consequently
+\[
+ (4e)^{-k}\le 4^{-k}\sum_I d_I^2\prod_{i\in I}p_i
+ \le \mathbb E[F\overline R]
+ \le (1+\sqrt2)^k H\sqrt{e k!}.
+\]
+A choice of signs attaining $H$ gives a matrix $[V,UX+SY]$
+of absolute determinant $H$ with unit rows. The product of
+the largest $d-1$ squared singular values is at most $e$ as
+above, so $b(W)\le2e/H^2$ as claimed.
+\end{proof}
+
+This argument is independent of the compactness step in
+Proposition~\ref{prop:completion}. Its estimate allows the
+dimension of the differences to increase with $d$. It gives
+no uniform control at linear difference rank.

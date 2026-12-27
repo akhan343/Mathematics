@@ -1,0 +1,138 @@
+\subsection{A principal pair with a general negative part}
+\label{sec:angle}
+
+The rank-two weighted theorem of Sun~\cite{sun} compares a projection
+with a diagonal matrix. We give a sufficient condition with
+an additional positive semidefinite matrix. A disk automorphism balances the angular weights in the
+proof. This method uses the positive plane itself, so we do not
+require the negative part to be diagonal.
+
+\begin{theorem}\label{th:angle}
+Let $P$ be a real rank-two orthogonal projection, $N\succeq0$ a
+real symmetric matrix, and $d_i\ge0$. Write
+\[
+ G=P-N-\diag d,\quad \tau=\tr N,\quad s=\norm N_F,\quad
+ L=\norm N_2,\quad H=\sum_i(G_{ii})_+ .
+\]
+There is a positive definite two-by-two principal block of $G$ if
+$H>1+s$. In particular, there is a positive semidefinite principal
+pair if
+\begin{equation}\label{eq:angle-simple}
+              \tau+s+\sum_i d_i\le 1 ,
+\end{equation}
+with positive definiteness under strict inequality.
+Under the additional condition $PN=0$, positive definiteness follows
+already from
+\begin{equation}\label{eq:angle}
+                    H^2>1+s^2+2L.
+\end{equation}
+\end{theorem}
+
+For $d=0$ the strict condition $\tau+s<1$ is equivalent to
+$\tau<1$ and $1-2\tau+2e_2(N)>0$, where
+$e_2(N)=(\tau^2-s^2)/2$. The sum of the principal minors of
+order two is $1-2\tau+e_2(N)$, with only half this quadratic
+correction. For example, two nonzero eigenvalues of $N$ equal to
+$3/10$ give a negative sum, while~\eqref{eq:angle} holds.
+For a single negative eigenvalue and $d=0$ the threshold
+$\tau<1/2$ is sharp. Take $v=(1,1,1)^\T/\sqrt3$, $P=I-vv^\T$
+and $N=\tfrac12vv^\T$. Every principal pair of $G$ is singular.
+
+\begin{lemma}\label{lem:circle}
+Suppose $0\le g_i\le P_{ii}$ and $\sum_i g_i=H\ge1$.
+There are complex numbers $f_i$ of modulus one satisfying
+\begin{equation}\label{eq:circle-energy}
+ E=\sum_{i,j}P_{ij}^2\Re(f_i\overline f_j)
+    \ \ge\ 1+\left|\sum_i g_i f_i\right|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $P=xx^\T+yy^\T$ with $x,y$ orthonormal, and
+$x_i+\mathrm i y_i=\sqrt{2w_i}\exp(\mathrm i\theta_i)$,
+allowing an arbitrary angle at a zero row. With
+$z_i=\exp(2\mathrm i\theta_i)$ we have
+\[
+ \sum_i w_i=1,\qquad \sum_i w_i z_i=0,\qquad
+ P_{ij}^2=2w_i w_j\big(1+\Re(z_i\overline z_j)\big).
+\]
+Consider any $a$ in the closed unit disk and any $|f_i|=1$ with
+\[
+          f_i=z_i-a+\overline a z_i f_i.
+\]
+Set $m=\sum_i w_i f_i$, $b=\sum_i w_i z_i f_i$ and
+$c=\sum_i w_i\overline z_i f_i$.
+Then $m=\overline a b-a$, $c=1+\overline a m$, and expansion gives
+\begin{equation}\label{eq:circle-square}
+ E=2|m|^2+|b|^2+|c|^2=1+|b+a m|^2 .
+\end{equation}
+
+If one point $a$ on the circle carries mass
+$h=\sum_{z_i=a}g_i\ge H/2$, put $f_i=a$ there and $f_i=-a$
+elsewhere. These obey the required equation. Writing
+$p=2\sum_{z_i=a}w_i$, we have $m=(p-1)a$ and $b=p a^2$.
+Since $p\ge h$ and $H\ge1$,
+\[
+ \left|\sum_i g_i f_i\right|=2h-H\le 2p-1=|b+a m|.
+\]
+This proves the claim in this case.
+
+Otherwise minimize on the open disk the potential
+\[
+   F(a)=\sum_i g_i\log|z_i-a|^2-H\log(1-|a|^2).
+\]
+It tends to $+\infty$ as $a$ approaches any boundary point $u$.
+Indeed the terms away from $u$ remain bounded, and the terms at
+$u$ are bounded below by
+$2h\log(1-|a|^2)-h\log 4$, where $h=\sum_{z_i=u}g_i<H/2$,
+since $1-|a|^2\le2|u-a|$. Thus a minimum exists. At that point put
+\[
+      f_i=\frac{z_i-a}{1-\overline a z_i}.
+\]
+These have modulus one, and $(f_i+a)=(1-|a|^2)(z_i-a)/|z_i-a|^2$.
+The directional derivative along $v\in\C$ equals
+\[
+       \frac{-2}{1-|a|^2}\Re\left(\overline v\sum_i g_i f_i\right).
+\]
+Hence $\sum_i g_i f_i=0$ and~\eqref{eq:circle-square} suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:angle}]
+Assume no principal pair is positive definite. Put $g_i=(G_{ii})_+$.
+Then $g_i g_j\le(P_{ij}-N_{ij})^2$ for distinct $i,j$.
+Use Lemma~\ref{lem:circle} and abbreviate $u_{ij}=\Re(f_i\overline f_j)$.
+Multiply these inequalities by $1-u_{ij}\ge0$, which vanishes on
+the diagonal. Put $R=\sum_{i,j}(1-u_{ij})N_{ij}^2\le s^2$,
+using the Schur product theorem. Similarly
+$\sum_{i,j}(1-u_{ij})P_{ij}^2=2-E\le1$. Thus
+\begin{align*}
+ H^2-\left|\sum_i g_i f_i\right|^2
+ &\le 2-E+R-2\sum_{i,j}(1-u_{ij})P_{ij}N_{ij}\\
+ &\le 2-E+s^2+2s
+\end{align*}
+by weighted Cauchy--Schwarz. Applying~\eqref{eq:circle-energy}
+gives $H\le 1+s$.
+
+When $PN=0$ we can improve the last term. Use the two real
+diagonal matrices $D_1=\diag(\Re f)$ and $D_2=\diag(\Im f)$.
+Since $N\preceq L(I-P)$ and $D_1^2+D_2^2=I$,
+\[
+ -\sum_{i,j}(1-u_{ij})P_{ij}N_{ij}
+ =\sum_{k=1}^2\tr(ND_k P D_k)\le L(2-E)\le L.
+\]
+This gives $H^2\le1+s^2+2L$, proving~\eqref{eq:angle}.
+Since $H\ge2-\tau-\sum_i d_i$ and $L\le s$,
+strict inequality in~\eqref{eq:angle-simple} suffices.
+For the closed conclusion scale $N,d$ together by $t\in[0,1)$
+and use the finite number of pairs as $t$ tends to one.
+\end{proof}
+
+In the Lean namespace \lean{RA18.Angle}, theorem \lean{Data.shifted}
+allows any nonnegative Rayleigh upper bound for $L$.
+Theorems \lean{free_strict}, \lean{free_linear} and \lean{general_pair}
+prove the other claims with arbitrary positive semidefinite $N$.
+All use
+the two orthonormal columns $x,y$ to specify the projection and
+return a two-index embedding. Theorem \lean{Circle.circle_test}
+verifies Lemma~\ref{lem:circle}, including the logarithmic minimum
+argument. The complex variables represent planar angles and the
+selected frame remains real.

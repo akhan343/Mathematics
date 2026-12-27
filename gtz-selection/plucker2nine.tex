@@ -1,0 +1,256 @@
+\subsection{The remaining possibility for a rank-one block}
+\label{sec:rankone-nine}
+
+\begin{theorem}\label{th:rankone-nine}
+Suppose the minimum in Theorem~\ref{th:curvature} is below one.
+If a minimizer with the fewest contacts has a rank-one contact
+$S$, there are exactly nine contacts. Its counts
+$(b,c,d)$ in the notation of Section~\ref{sec:rankone-eleven}
+can only be
+\[
+                    (1,7,0)\quad\text{or}\quad(2,5,1).
+\]
+In both cases the motion system of Theorem~\ref{th:wide} with
+$T=S$ and $L=\ker M_S$ has seven variables after elimination
+of the moving probes and a nonsingular seven-equation system
+at some minimizer with the same contacts.
+\end{theorem}
+
+\begin{proof}
+The preceding results leave only nine. Thus $c=8-b-d$.
+By Theorem~\ref{th:matched} we have $b\le2$.
+The positive spanning argument of Theorem~\ref{th:rankone-eight}
+gives
+\[
+       3-b+\one_{i<b}\le n_i,n^i\le\min(c+d-3,3-d).
+\]
+Summing the lower bounds gives $c\ge9-2b$.
+This leaves the two stated possibilities and $(2,6,0)$.
+
+We justify a tie-break among these particular configurations.
+Fix the nine contact triples and $S$. In the compact minimum
+set impose that these nine remain contacts and that the rank of
+$M_S$ be at most one. The rank cannot be zero by the trace
+$3-s>2$ in unit-row coordinates. No additional contact can
+occur in this closed subset. Indeed eleven contacts are excluded
+by Proposition~\ref{prop:rankone-eleven}, and twelve or more
+are excluded at every minimum by the upper bound on the
+maximum contact count. At ten contacts, any new double extends
+the original matching and a third is impossible. The lower
+bounds on $n_i,n^i$ persist, as the counts do not decrease
+and the required lower bounds cannot increase. The upper
+bound $3-d$ follows from absence of a complete four-set on
+either side, and $c+d-3=6-b\ge4$ in the ten-contact case.
+Thus the hypotheses on the incidence counts used in the proof
+of Theorem~\ref{th:rankone-ten} still hold. The rest of that
+proof, Corollary~\ref{cor:ten-extra} and the exclusion in
+Theorem~\ref{th:tenlast} use just these counts and minimality
+of the mass. This rules out ten.
+
+Now maximize $\sum_i w_i^2$ on this compact subset.
+Apply the motion argument with $T=S$ and $L=\ker M_S$,
+of dimension two. All old contacts persist for small $|t|$
+because the old count is minimal and all other triples
+remain nontight. Moreover $M_S$ still vanishes as a quadratic
+form on $L$, since $V$ kills $L$ in the chart. Thus $M_S$
+remains of rank one, and after column normalization we are
+still in the compact subset. Both tie-breaks therefore apply,
+and \eqref{eq:wide} gives
+\[
+                     7\le c+2d.
+\]
+This excludes $(2,6,0)$. In both remaining cases there is
+equality, so all single and full-mask restriction maps must
+be injective and the remaining linear system is square and
+injective, as asserted.
+\end{proof}
+
+In the first case the row and column sums of the singles are
+both $(3,2,2)$. Thus up to independent permutations of the
+unmatched labels the absent positions are $(1,1),(2,2)$.
+In the second case the sums are $(2,2,1)$ on both sides.
+Up to simultaneous interchange of the two matched labels the
+absent positions are
+\[
+ \begin{gathered}
+ \{00,12,21,22\},\qquad
+ \{01,12,20,22\},\qquad
+ \{02,12,20,21\}.
+ \end{gathered}
+\]
+Here $ij$ denotes $(i,j)$. To check this, if $22$ is absent
+the other absences in its row and column have either equal or
+distinct matched indices. If it is present the remaining four
+absences are forced.
+
+\begin{corollary}\label{cor:nine-opposite}
+The last of the three displayed patterns is impossible.
+\end{corollary}
+\begin{proof}
+Take $j=S_2$ and $i=X_2$. Every contact contains exactly one
+of $i,j$. The four contacts containing $j$ are $S$, both doubles
+and $S_2X_0X_1$. The last three still give contacts on replacing
+$j$ by $i$. For $S$ choose a probe annihilated by $a_j$, possible
+by rank one. This exceptional contact contributes zero to
+\eqref{eq:opposite-zero} and to the positive spanning test at
+$j$. The remainder of the proof of
+Proposition~\ref{prop:saddle-opposite} applies verbatim to
+the other three contacts. More explicitly, a singular common
+pair there would allow another zero evaluation at $j$, leaving
+at most two nonzero incidences. Thus all three common pairs give
+edges. They are connected and hence the three nonzero products
+$u_{iT}u_{jT}$ have one sign. At least one multiplier there
+is positive by $\sum_{T\ni j}\alpha_Tu_{jT}^2=w_j>0$.
+This contradicts \eqref{eq:opposite-zero}.
+\end{proof}
+
+\begin{theorem}\label{th:all-simple}
+If the minimum in Theorem~\ref{th:curvature} is below one,
+then at every minimizer with the fewest contacts all contact
+kernels are lines.
+\end{theorem}
+
+\begin{proof}
+Assume $S$ has rank one. Use the remaining cases of
+Theorem~\ref{th:rankone-nine}. Denote the eight contacts other
+than $S$ by $\mathcal E$ and take $T=X=S^c$ as reference.
+Every coordinate is switched by exactly three members of
+$\mathcal E$, since for $S_i$ the count is
+$b-\one_{i<b}+n_i=3$ and for $X_i$ it is
+$b-\one_{i<b}+n^i=3$. In particular
+\[
+          \sum_{U\in\mathcal E}\abs{U\setminus T}=9 .
+\]
+
+\paragraph{The retained contacts.}
+Every switched evaluation is nonzero for any choice of probes.
+For an index in $S$ apply Proposition~\ref{prop:contact-span}
+with the probe at $S$ chosen to vanish at that index. The three
+remaining incidences must positively span the tangent plane.
+For an index in $X$ do this in the complementary configuration,
+where $X$ is the omitted rank-one contact, and use
+\eqref{eq:probe-dual}. This also proves one-dimensionality of
+each kernel with nonempty mask. At every such mask, every
+nonnegative stationarity multiplier system for the eight
+retained contacts, normalized with objective coefficient one,
+has strictly positive multiplier. Indeed take any switched
+label in $S$ and use its three vectors above. The projected
+stationarity relation is nontrivial, since the selected
+weighted squared evaluation sums to $w_i>0$ by the proof
+of Proposition~\ref{prop:contact-dual}. All three coefficients
+must therefore be positive.
+
+Such a system exists. Take the probe at the double $B_0$
+also at $S$, as in Theorem~\ref{th:rankone-eight}. The two
+exchanged evaluations are zero, the paired probes coincide
+and the test differentials agree. Add their coefficients.
+For any retained stationarity system, the first and second
+moment arguments giving \eqref{eq:contact-parseval} hold on
+the eight columns alone.
+
+\paragraph{The omitted test at second order.}
+Consider a smooth motion in $(A,w)$ and probes with all
+eight first-order test coefficients zero. Its first-order
+mass coefficient vanishes by retained stationarity.
+Write $g_U$ and $g_s$ for the coefficients of order two in
+the retained tests and the mass. Suppose
+\begin{equation}\label{eq:nine-cost}
+        g_s+\sum_{U\in\mathcal E}\alpha_U g_U<0
+\end{equation}
+for every normalized retained stationarity system.
+As in the separation argument following \eqref{eq:scaletangent},
+a fixed order-two correction to $(A,w)$ then makes the
+second-order coefficients of all eight tests and the mass
+strictly negative. To see this directly, failure of such a
+correction would separate the subspace of first derivatives
+from the open orthant with upper bounds $-g_U,-g_s$.
+The separating weights are nonnegative and the objective
+weight is positive by the direction increasing all masses.
+Normalizing it to one contradicts \eqref{eq:nine-cost}.
+
+We explain why the ninth test does not obstruct this step.
+The restriction of $\dot M_S$ to $\ker M_S$ has zero value on
+the probe for $B_0$ since the differentials agree there.
+We can make its mixed entry in a basis starting with this
+probe nonzero by an arbitrarily small change of velocity
+preserving all eight first derivatives. Indeed vary just
+$G_{S_0S_1}$ using Lemma~\ref{lem:dualchart}. This pair
+occurs in none of the retained triples. In the shifted Gram
+coordinates the probe is supported on $S_1,S_2$, nonzero on
+both, while a second kernel vector can be taken nonzero at
+$S_0$. The differential congruence in the proof of
+Theorem~\ref{th:rankone-eight}, polarized on this kernel,
+gives a nonzero mixed entry. The first mass derivative also
+remains zero by retained stationarity. Keep the same strict
+second-order correction, which works for sufficiently small
+changes of velocity by continuity. Now $\dot M_S$ is indefinite
+on this plane, so $S$ has a strictly negative test to first order.
+The original noncontacts keep strict negative tests. This would
+decrease the mass, proving that \eqref{eq:nine-cost} is
+impossible. This argument needs just one matched double.
+
+\paragraph{The nine equations.}
+Apply the construction in Lemma~\ref{lem:switch-line} to the
+eight retained contacts alone, with the reference triple $T=X$.
+If $T$ is not a contact choose $x$ with $Q(Bx)<0$. Otherwise
+take a nonzero null probe $x$ there. Use $b_*=Bx$ to avoid
+confusion with the count $b$. For each nonempty mask $I_U$
+the vector $b_*$ is nonzero on at least one added coordinate
+in $Y_U$. Otherwise the reference probe would also be a null
+probe at $U$ with a zero switched coordinate.
+The count above gives at most nine constraints on ten
+variables. Take a nonzero solution $(V,\zeta)$.
+For $T$ itself if present the test stays zero. The other
+quadratic coefficients given by \eqref{eq:motion} are all
+nonpositive, and $g_s=0$. Since the nonempty masks have
+positive multipliers, every square there must vanish.
+Thus $V$ kills all their probes as well as $x$.
+The retained Parseval identity gives $V=0$.
+
+For a noncontact $T$, strict negativity of $Q(b_*)$
+forces all $\lambda_U=0$. Then \eqref{eq:change-y} and
+\eqref{eq:motion} force $\zeta=0$ by nonzero switched
+evaluations. This excludes $(1,7,0)$.
+
+\paragraph{A contact at the reference triple.}
+We are left with $(2,5,1)$ and the first two absence lists
+above. Use $K,q,r_U,h_U$ from Proposition~\ref{prop:saddle-contact}.
+Here $q=r_T=b_*$, and on $I_U$ the entries of $h_U$ are
+$(Bz_U)_i/\beta_i$ on removed labels,
+$-(Bz_U)_i/w_i$ on added labels, by \eqref{eq:probe-dual}.
+The vanishing squares and \eqref{eq:change-y} therefore give
+\[
+          \zeta_i(h_U)_i=\lambda_U q_i\qquad(i\in I_U).
+\]
+The five two-label masks are a path on the six vertices, as
+one checks from either absence list. Any nonzero reference null
+probe gives a vector $q$ nonzero somewhere on each such mask
+by the preceding argument. Since $q^\T h_U=0$ and both
+switched evaluations are nonzero, both entries of $q$ there
+are nonzero. Thus the kernel of $K$ is a line, since any
+two-dimensional kernel would allow a zero at any specified
+coordinate. Moreover $\zeta\ne0$ propagates along the path
+to full support. On each path edge the orthogonality equation
+now gives
+\[
+                  \sum_{i\in I_U}q_i^2/\zeta_i=0 .
+\]
+Thus up to scaling $\zeta_i=\epsilon_i q_i^2$,
+where $\epsilon_i$ is $+1$ on $X$ and $-1$ on $S$.
+Every $h_U$ at a nonempty mask is proportional to the vector
+with entries $\epsilon_i/q_i$ on that mask and zero elsewhere.
+
+The four-label mask at $B_0$ contains the two-label mask
+$S_1X_1$ in both remaining lists. Subtract the normalized
+two-label vector from the four-label vector. As in the
+difference argument following \eqref{eq:saddle-flat}, the
+difference is supported on $S_2X_2$, orthogonal to $q$,
+and has zero value for the form $K^+-\diag(\beta)$.
+Indeed the larger vector is in the kernel of the restriction
+to the larger mask inside $q^\perp$, while the smaller has
+value zero. The difference spans the one-dimensional test space
+for $S_2X_2$. A noncontact requires a strictly positive value
+there by the bordered inertia calculation of
+Proposition~\ref{prop:saddle-contact}. But $22$ is absent in
+both lists. This final contradiction proves the theorem.
+\end{proof}

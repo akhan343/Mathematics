@@ -1,0 +1,155 @@
+\begin{corollary}\label{cor:stress-sign}
+Let $N$ be the symmetric matrix of $\mathcal N$ in
+Proposition~\ref{prop:sevenstress}. Then $N\one=0$ and
+$n_t=\sqrt{N_{tt}}>0$ for every $t$. There are signs
+$\varepsilon_t\in\{-1,1\}$ of both kinds with
+\[
+ \varepsilon_s\varepsilon_t N_{st}\ge n_s n_t\quad\text{for all }s,t .
+\]
+At least one inequality is strict. With $s_0=\sum_i w_i$ and
+$\rho=\sum_t n_t^2/p_t$ the trace test sharpens to
+\[
+ \rho(1-\rho)>
+ \frac{1}{s_0}\left(\sum_t\varepsilon_t n_t\right)^2 .
+\]
+The complementary test holds with its own signs.
+\end{corollary}
+\begin{proof}
+Adding a constant to $f$ leaves $B$ unchanged and adds that constant
+to each $b_i,r_i$. Since $\sum_i w_i b_i=\sum_i w_i r_i=\sum_t p_t f_t$,
+the form is unchanged. The kernel equation
+$H_A x_t=\sum_{i\in T_t}u_{it}a_i$ requires at least two nonzero terms.
+A single term would give $a_i^\T H_A^{-1}a_i=1$, impossible since
+$H_A\prec I$. The corresponding $c_i$ are nonparallel by independence
+of their outer products. Thus
+\[
+ N_{tt}=\sum_{i\in T_t}u_{it}^2(\norm{y_t}^2-v_{it}^2)>0 .
+\]
+By the positive index, write $N_{st}=\beta_s\beta_t-\ip{\ell_s}{\ell_t}$
+for real scalars $\beta_t$ and vectors $\ell_t$. Take the
+signs of $\beta_t$. Cauchy--Schwarz and
+$|\beta_t|^2=n_t^2+\norm{\ell_t}^2$ give the entrywise inequalities.
+Both signs occur by $N\one=0$, and equality throughout would give
+rank one, contrary to the negative eigenvalue.
+
+Take $f_t=\varepsilon_t n_t/p_t$. The inequalities give
+$\mathcal N(f)>\rho^2$. Subtract the $p$-weighted mean of $f$
+and apply the upper bound of Proposition~\ref{prop:sevenstress} to
+obtain $\mathcal N(f)\le\rho-(\sum_t\varepsilon_t n_t)^2/s_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:stress-index}
+The negative index of $N$ is at least three.
+\end{corollary}
+\begin{proof}
+Let $K$ be the kernel of the restriction of $\mathcal N$ to the
+subspace of dimension at least six obtained by compatible dilations.
+The equality argument in Proposition~\ref{prop:sevenstress} applies
+to each $f\in K$, giving $E_iY^\T B^\T a_i$ proportional to
+$E_i X^\T a_i$, hence to $E_i Y^\T c_i$. Thus
+\[
+ B^\T a_i=\lambda_i c_i+\nu_i,\qquad \nu_i\in V_i=\ker(E_iY^\T).
+\]
+These decompositions are unique since $YE_iY^\T c_i=(1-w_i)c_i$,
+so $V_i\perp c_i$.
+
+Each $V_i$ has dimension at most one, since three parallel columns
+of $Y$ would contradict spanning by the seven outer products.
+Among the three size-four sets $S_i$, at most one can have $V_i\ne0$.
+Indeed two would force a common outer-product dependence supported
+on their intersection, of size at most three. This requires parallel
+columns $y_t,y_u$, since any three pairwise nonparallel vectors
+have independent outer products (test each vector against a product
+of two linear forms vanishing on the others). These contacts share
+two rows. Subtracting the complementary kernel equations on their
+common probe line shows that both exchanged rows vanish there,
+since their $c_i$ are independent. By \eqref{eq:probe-dual},
+$x_t,x_u$ would also be parallel, already excluded.
+
+Thus at most four of the $V_i$ are lines. The identity
+$\sum_i d_i(B^\T a_i)c_i^\T=0$ gives
+$\sum_i d_i\nu_i\times c_i=0$ by its skew part.
+On the direct sum of the $V_i$ this leaves dimension at most two.
+Indeed each line contributes a nonzero cross product direction,
+and with four lines these directions cannot all coincide, as the
+four corresponding $c_i$ would lie in a plane, contradicting
+outer-product independence. Finally if every $\nu_i$ vanishes,
+the same matrix identity forces all $\lambda_i=0$ by independence.
+Then $B=0$, so $f$ is constant. Hence $\dim K\le3$, proving the
+claim since the restriction is nonpositive.
+\end{proof}
+
+\subsection{A three by three test from the projection error}
+
+We can retain the projection error in the dilation argument. This
+yields a matrix constraint on just the three rows of degree four.
+Write $J=\{i:|S_i|=4\}$. For $i\in J$ let $\delta_i$ be a unit
+vector supported on $S_i$ with $X\delta_i=0$. It is unique up to
+sign by the rank of $E_i X^\T$. Write
+\[
+  \delta_i=Y^\T\ell_i+\kappa_i k .
+\]
+Given $f\in\R^7$, put $B_f=X\diag(f)Y^\T$ and define a vector
+$z(f)$ and a matrix $D_*$ by their rows on $J$,
+\[
+ z(f)_i=\ell_i^\T B_f^\T a_i,\qquad (D_*)_{i,:}=\kappa_i a_i^\T.
+\]
+
+\begin{corollary}\label{cor:stress-projection}
+For every $f$ with $\mathcal N(f)>0$ one has
+\[
+ D_* H_A^{-1}D_*^\T+
+   \frac{z(f)z(f)^\T}{\mathcal N(f)}\succeq I_3 .
+\]
+In particular the second largest eigenvalue of
+$D_* H_A^{-1}D_*^\T$ is at least one. The complementary
+configuration satisfies the analogous condition.
+\end{corollary}
+\begin{proof}
+Use the curves in the proof of Proposition~\ref{prop:sevenstress}
+without requiring \eqref{eq:compat}. Write $u=g-h$ and
+$g=XFk$ as there. On the support $S_i$, the image onto which
+we project is the column space of
+\[
+ G_i(\tau)=E_i U_\tau^{-1}(X^\T+\tau k h^\T).
+\]
+Its rank remains three, so the projection $\Pi_i(\tau)$ depends
+smoothly on $\tau$. For $|S_i|=3$ the residual vanishes identically.
+For $i\in J$, since $z_i=G_i(0)a_i/\sqrt{w_i}$, differentiation
+of $(I-\Pi_i(\tau))G_i(\tau)=0$ gives
+\[
+ \left.\frac{d}{d\tau}\right|_0 (I-\Pi_i(\tau))z_i(\tau)
+  =\delta_i\frac{\delta_i^\T FZ_i-\kappa_i h^\T a_i}{\sqrt{w_i}}
+  =\delta_i\frac{z(f)_i+(D_*u)_i}{\sqrt{w_i}} .
+\]
+Here differentiation of the scalar normalization of $z_i(\tau)$
+contributes only in the projected space.
+
+The numerator $\norm{X_\tau s_i(\tau)}^2$ of the upper bound
+in the dilation proof still equals $\norm{X_\tau z_i(\tau)}^2$,
+since the residual is supported on $S_i$ and killed by $X_\tau$.
+Its value at zero is $w_i$. Dividing by
+$\norm{s_i(\tau)}^2=1-\norm{(I-\Pi_i(\tau))z_i(\tau)}^2$
+thus adds exactly $(z(f)_i+(D_*u)_i)^2$ to the second-order
+coefficient for $i\in J$. The first derivatives of the row curves
+remain linear in $(f,u)$. Solvability of \eqref{eq:contact-tangent}
+therefore costs at most one dimension. The same second variation
+on that subspace yields
+\[
+ \mathcal N(f)+u^\T H_A u-\norm{z(f)+D_*u}^2\le0.
+\]
+Consequently this form on all ten variables has positive index
+at most one.
+
+Fix $f$ with $\mathcal N(f)>0$, and restrict the first variable
+to multiples of $f$. In coordinates scaled by
+$\sqrt{\mathcal N(f)}$ and $H_A^{1/2}$ the matrix of the form is
+$I_4-R^\T R$, where
+\[
+ R=\left[\,z(f)/\sqrt{\mathcal N(f)}\quad D_* H_A^{-1/2}\,\right].
+\]
+At least three eigenvalues of $R^\T R$ must be at least one.
+Thus $RR^\T\succeq I_3$. Restricting the comparison to the
+plane perpendicular to $z(f)$ proves the last assertion, using
+any plane if $z(f)=0$.
+\end{proof}

@@ -1,0 +1,271 @@
+\subsection{Independence through eleven contacts}
+\label{sec:dualprojective}
+
+\begin{theorem}\label{th:dualprojective}
+At any minimum as in Proposition~\ref{prop:contact-dual} with
+at most eleven contacts, the differentials $dF_t$ of the
+regular contacts are independent.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{th:dualcircuits}, a dependence requires eleven
+regular contacts including the ten triangles of
+\eqref{eq:tenpattern}. Denote the ten by $\mathcal D$ and the
+eleventh by $T$. We first derive coordinates adapted to this
+pattern. All matrices $G$ in this proof have the normalization
+of Section~\ref{sec:signcontact}.
+
+\emph{A conference matrix.}
+On each triangle of $\mathcal D$ extend the kernel vector by
+zeros outside that triangle. These ten vectors lie in a hyperplane
+in $\R^6$. Indeed the combined probes lie in one by
+Theorem~\ref{th:dualcircuits}. By \eqref{eq:probe-dual}, applying
+the same linear map
+\[
+  (x,y)\longmapsto
+  \diag(\sqrt{P_{ii}-w_i})\,
+      (W^{1/2}Ax+(I-W)^{1/2}Cy)
+\]
+gives the indicated kernel vectors. On a contact the vector
+inside the parentheses is $u_{it}/\sqrt{w_i}$ on the triple
+and zero off it, so this follows also directly by multiplying
+by the shifted projection.
+
+Let $r\ne0$ annihilate the ten vectors. On each triangle $J$ of
+$\mathcal D$, realize $G_{J,J}$ by three planar unit vectors.
+Then $r_J$ is the list of inner products with a single planar
+vector. Its length is determined already by any pair in $J$,
+since all pairs are positive definite. The triangles are connected
+by edge sharing, as seen in \eqref{eq:tenpattern}. Hence the
+lengths coincide, and we scale $r$ to make this length one.
+Consequently
+\[
+ G_{ij}=r_i r_j+N_{ij}\sqrt{1-r_i^2}\sqrt{1-r_j^2}
+ \quad(i\ne j),\qquad N_{ij}=\pm1.
+\]
+Here we used that every pair belongs to $\mathcal D$.
+If $|r_i|=1$, every triple containing $i$ is a planar Gram
+triple by this formula. Only five of them belong to $\mathcal D$,
+giving too many contacts. So $|r_i|<1$ everywhere.
+
+Take $N_{ii}=0$. The product of the three edge signs on
+a triangle of $\mathcal D$ is positive, by the planar construction.
+Every triangle with positive product gives a contact. The number
+of negative products is even, because each edge occurs four
+times in the complete list. Thus precisely the ten triangles of
+$\mathcal D$ have positive product.
+
+Label $T=\{0,1,2\}$ and the opposite triple
+$\{\bar0,\bar1,\bar2\}$, writing $\bar i=i+3$. The latter
+triple belongs to $\mathcal D$, by inspection of the complementary
+pairs of triples in \eqref{eq:tenpattern}. Switch signs to obtain
+negative edges on $T$ and positive edges on the opposite triple.
+For each $\bar i$ there are exactly two triangles of $\mathcal D$
+involving $\bar i$ and two labels of $T$. Indeed $\bar i$ occurs
+five times, once in the opposite triple and twice with just
+one other barred label. Thus each cross column has one exceptional
+sign. These exceptional positions are all different, since each
+pair in $T$ must occur twice. Each barred pair needs exactly one
+unbarred label where its columns agree, so all three columns
+have the same majority sign. Permute the barred labels and,
+if needed, switch all of them. With $J$ the three by three
+matrix of ones we obtain
+\[
+ N=\begin{pmatrix}I-J&J-2I\\J-2I&J-I\end{pmatrix},
+ \qquad N^2=5I_6 .
+\]
+Thus $G$ is positively diagonally congruent to
+$M=I+N+vv^\T$ where $v_i=r_i/\sqrt{1-r_i^2}$,
+with the same switching applied to $r$.
+
+\emph{Positive coordinates and complementation.}
+Write $v=(a,b)$ in triples. The determinant on $T$ is
+$-4(1-\sum_{i<j}a_i a_j)$, so $\sum_{i<j}a_i a_j=1$.
+Choose the sign of $v$ so that $A=\sum a_i>0$, and put
+\[
+ p_i=A-a_i,\qquad q_i=a_i+b_i,\qquad
+ H=(\textstyle\sum p_i)^2-2\sum p_i^2,\quad
+ U=(\textstyle\sum q_i)^2-2\sum q_i^2 .
+\]
+We have $H=4$ and $p_i>0$ since $A^2=2+\sum a_i^2$.
+For an omitted triple the corresponding determinant is negative.
+Indeed all its pairs are positive definite. On $jk\bar i$,
+with $i,j,k$ distinct, this gives
+\[
+ 0<1-a_j a_k+(a_j+a_k)b_i=p_i q_i.
+\]
+Thus $q_i>0$. On $i\bar i\bar j$ it gives
+\begin{equation}\label{eq:dualprojQ}
+ 0<1-a_i b_i+a_i b_j+b_i b_j
+   =q_i q_j-p_k q_i+p_j p_k
+ \qquad(i,j,k\text{ distinct}).
+\end{equation}
+
+The matrix $M$ has inertia $(3,3)$ since $P-W$ does, using
+$0<w_i<1$ on the range and kernel of $P$. So does $I+N$.
+The determinant lemma and direct expansion give
+\[
+ \kappa=1+v^\T(N-I)v/4=U/4>0.
+\]
+Up to positive diagonal congruence the complementary problem
+uses $-4M^{-1}$ by Proposition~\ref{prop:rankone-thirteen}.
+The rank-one inversion formula gives
+\[
+ -4M^{-1}=I-N+\frac{(N-I)vv^\T(N-I)}{4\kappa}.
+\]
+Exchange the triples and negate the new second triple. This
+takes $-N$ to $N$ and the new pair of coordinate lists to
+$(q,p)/\sqrt\kappa$. Indeed the first three entries of the
+transformed $(N-I)v$ are $(J-2I)q$, and adding the last three
+to them gives $2p$.
+
+\emph{The mass as a function of six variables.}
+Allow arbitrary positive $p,q$ near these lists. This adds one
+common scale. Put
+\[
+ z_i=\sum_j p_j-2p_i,\qquad
+ z_{\bar i}=2q_i-z_i,\qquad
+ Y=H(I+N)+zz^\T,\qquad d_i=Y_{ii}.
+\]
+After normalizing the diagonal of $Y$ to one, the result is
+the previous construction at $(2p,2q)/\sqrt H$.
+It preserves the eleven contact blocks. Indeed the ten positive
+sign triangles remain planar Gram triples, and the equation on
+$T$ is preserved by the normalization $H=4$, with all pairs
+positive definite locally. Strict omissions persist.
+
+Use the cycle sums of Theorem~\ref{th:pentad} evaluated on $Y$
+and define the polynomials in $p,q$ by
+\begin{align*}
+  f_i(Y)&=-32H^3 V_i,& h_i(Y)&=-32H^3 Z_i,& X_i&=d_i V_i,\\
+  S&=\frac{\sum_i X_i}{4H},&
+  B_i&=S-\frac{X_i+Z_i}{H},\\
+  L&=\frac{Z_0^2+V_0\sum_{j\ne0}V_jY_{0j}^2}{H^2},&
+  D&=L-S^2.
+\end{align*}
+The exact polynomial divisions are checked by the verifier below.
+Here $V_i,B_i,S$ have degree four, and $D$ has degree eight.
+We use local letters $S,L,D$ for these homogeneous expressions.
+If $p_i$ is smallest, the formula
+\[
+ V_{\bar i}
+ =p_i^2(q_jq_k+p_jp_k)
+ +\sum_{(s,t)=(j,k),(k,j)}
+       (p_s-p_i)(q_s^2 q_t+p_i p_s q_s)
+\]
+gives $V_{\bar i}>0$. This identity is also checked by expansion.
+Normalization of $Y$ multiplies each five-cycle contribution
+omitting $i$ by $d_i/\prod_j d_j$ and each six-cycle contribution
+by $1/\prod_j d_j$. Thus all $V_i$ are positive by the common sign
+of the pentads. The complementary construction gives the same
+conclusion for $V_i(q,p)$. Substitution into Theorem~\ref{th:pentad}
+yields
+\[
+  S>0,\qquad B_i>0,\qquad D<0,
+  \qquad \text{mass}=3-2S/\sqrt L .
+\]
+In particular $B_i>0$ follows from $(X_i+Z_i)/H<\sqrt L<S$.
+The strict tests in the inverse construction persist nearby, so
+the displayed mass has a local minimum in the unrestricted six
+variables. Differentiating gives
+\begin{equation}\label{eq:dualprojgrad}
+ \nabla D=(2D/S)\nabla S .
+\end{equation}
+
+\emph{Directional certificates.}
+Order the six entries of $x=(p,q)$ weakly increasingly, breaking
+ties arbitrarily. Simultaneous permutations of the two triples
+and complementation reduce the $720$ orders to $60$.
+Complementation multiplies both lists by the same positive
+constant after interchanging them. We may therefore apply the
+whole argument in the selected order. Write it as a permutation
+$\pi$ of $0,\ldots,5$ and put
+\[
+ x_{\pi(j)}=\sum_{l=0}^j y_{\pi(l)},\qquad
+ y_{\pi(l)}\ge0,\quad y_{\pi(0)}>0.
+\]
+Use as positive forms $R$ the eight quadratics $H,U$ and
+\eqref{eq:dualprojQ}, and the nineteen quartics
+$V_i(p,q),V_i(q,p),B_i,S$. For each order the certificate gives
+a single integer vector $c$ and nonnegative integer coefficients
+$a_{R,m},b_{R,m}$ such that after substitution
+\begin{align*}
+ c^\T\nabla D-\sum_{R,m}a_{R,m}y^m R &\text{ has nonnegative coefficients},\\
+ c^\T\nabla S-\sum_{R,m}b_{R,m}y^m R &\text{ has nonnegative coefficients}.
+\end{align*}
+Gradients are taken before substitution. In the first residual
+the coefficient of $y_{\pi(0)}^7$ is positive. Hence
+$c^\T\nabla D>0$ and $c^\T\nabla S\ge0$, contradicting
+\eqref{eq:dualprojgrad} because $D<0$. This test uses no
+strict ordering and consequently also covers ties.
+\end{proof}
+
+This proof uses a separate exact computation outside Lean.
+Run \lean{python3 -IB experiments/dualstress_projective.py}
+to expand the cycle sums, verify the polynomial identities,
+check order coverage and multiply out both certificates on each
+order. The integer data are in
+\lean{experiments/dualstress_projective_data.py}. The optional
+\lean{experiments/dualstress_projective_make.py} uses linear
+programming for discovery, followed by rational elimination and
+integer verification. The data supplied here were produced with
+Python 3.15.2, NumPy 2.5.5 and SciPy 1.18.1.
+
+\begin{corollary}\label{cor:dualrank}
+Under the same hypotheses, let $e$ be the number of singular
+pairs contained in at least one contact block of $G$. Let $b$
+be the number of contacts whose three pairs are all positive
+definite. The span of the $dF_t$, allowing every choice of kernel
+probe at each contact, has dimension $e+b$.
+
+In particular if every contact has rank two, the only relations
+are generated by repetitions of the same null line in the
+six-coordinate comparison. In the absence of repetitions the
+contact constraints are independent even when some evaluations
+vanish. They define a smooth submanifold of dimension $15-m$ in
+the variables $(P,w)$. In this case Theorem~\ref{th:dualindex}
+holds with $\rho=m$.
+\end{corollary}
+\begin{proof}
+In the independent coordinates of Lemma~\ref{lem:dualchart},
+the differential from a kernel probe at $T$ is
+$r^\T(dG_{T,T})r$, where $r$ is the corresponding kernel vector.
+Indeed, put $u=A_Tx$, $H_w=A^\T W A$ and
+$B=A_T H_w^{-1} A_T^\T-I$.
+Then $A_T^\T u=H_w x$ and
+$u^\T(dB)u=2u^\T(dA_T)x-x^\T(dH_w)x=dF_t$.
+Diagonal congruence from $B$ to $G_{T,T}$ changes the kernel
+vector inversely, with no derivative contribution from the two
+scalings.
+
+Each singular pair supplies its coordinate differential by
+taking a kernel vector supported there. At rank two this spans
+the available line if a pair is singular. At rank one all
+three pairs are singular, accounting for the whole span at
+that contact. These $e$ differentials are independent. The other
+$b$ contacts use none of their coordinates, so it remains only
+to check independence among those $b$.
+
+Repeat the analysis in the complementary system. Passing to
+the complementary coordinates amounts to normalizing the diagonal
+of $-G^{-1}$, a smooth involution locally, and the corresponding
+differentials agree up to nonzero factors. In detail, extend
+$r$ by zero off $T$. Then $Gr$ is supported on $T^c$ and
+$(Gr)^\T d(-G^{-1})(Gr)=r^\T(dG)r$.
+Among the $b$ contacts a singular complementary pair cannot
+occur twice. This would repeat a complementary null line,
+forcing a primal repetition as in Lemma~\ref{lem:dualfour},
+whereas each primal line here has support exactly its triple.
+Thus every singular complementary pair occurring in this list
+has a unique coordinate differential, and cannot participate
+in a dependence. All remaining contacts are regular, so
+Theorem~\ref{th:dualprojective} applies.
+
+For distinct rank-two lines, local vanishing of the $m$
+determinants preserves positive semidefiniteness and rank by
+continuity of the two positive eigenvalues. Their differentials
+are independent by the adjugate formula and the dimension
+calculation. The implicit function theorem proves the submanifold
+claim and gives the tangent curves required in the proof of
+Theorem~\ref{th:dualindex}, with only $m$ scalar constraints.
+\end{proof}

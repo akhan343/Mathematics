@@ -1,0 +1,1459 @@
+RA18.Equality.feasible_complement {ι : Type} [Fintype ι] [DecidableEq ι] {r k : ℕ} {A : RA18.Frame ι r}
+  {C : RA18.Frame ι k} {w : ι → ℝ} (hn : Fintype.card ι = r + k) (ho : Matrix.transpose A * C = 0) (ha : RA18.full A)
+  (hc : RA18.full C) (hw : ∀ (i : ι), 0 < w i) (hl : ∀ (i : ι), w i < 1) (hf : RA18.Contact.Feasible A w) :
+  RA18.Contact.Feasible (RA18.rescale C w) w
+'RA18.Equality.feasible_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Equality.simplex {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} {A : RA18.Frame ι r} {w : ι → ℝ} (hr : 1 ≤ r)
+  (hn : Fintype.card ι = r + 1) (hf : RA18.Contact.Feasible A w) (hw : ∀ (i : ι), 0 < w i)
+  (hp : RA18.Equality.Spanning A w) : RA18.Complete.GoodDeletions A w Finset.univ
+'RA18.Equality.simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Equality.plane {ι : Type} [Fintype ι] [DecidableEq ι] {w : ι → ℝ} (A : RA18.Frame ι 2)
+  (hf : RA18.Contact.Feasible A w) (hp : RA18.Equality.Spanning A w) :
+  ∃ T, T.card = 3 ∧ RA18.Complete.GoodDeletions A w T
+'RA18.Equality.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Equality.five {ι : Type} [Fintype ι] [DecidableEq ι] {w : ι → ℝ} (B : RA18.Frame ι 3) (hn : Fintype.card ι = 5)
+  (hf : RA18.Contact.Feasible B w) (hw : ∀ (i : ι), 0 < w i) (hp : RA18.Equality.Spanning B w) :
+  ∃ T, T.card = 4 ∧ RA18.Complete.GoodDeletions B w T
+'RA18.Equality.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Equality.short_three {ι : Type} [Fintype ι] [DecidableEq ι] {S : Finset ι} {w : ι → ℝ} (B : RA18.Frame ι 3)
+  {u : ι → ℝ} (hf : RA18.Contact.Feasible B w) (hp : RA18.Equality.Spanning B w) (h : RA18.Equality.Represents B w S u)
+  (hs : S.card ≤ 5) : ∃ T, T.card = 4 ∧ RA18.Complete.GoodDeletions B w T
+'RA18.Equality.short_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Equality.sharp_three {ι : Type} [Fintype ι] [DecidableEq ι] {S : Finset ι} {w : ι → ℝ} (B : RA18.Frame ι 3)
+  {u : ι → ℝ} (hf : RA18.Contact.Feasible B w) (hw : ∀ (i : ι), 0 < w i) (hp : RA18.Equality.Spanning B w)
+  (h : RA18.Equality.Represents B w S u) (hs : S.card ≤ 5) :
+  RA18.Contact.mass w = 1 ∧
+    (∃ T, T.card = 4 ∧ RA18.Cuts.TreeForm B w T) ∧
+      (∀ (L : Finset ι), RA18.Cuts.Lines B L → L.card ≤ 5) ∧
+        ∀ (T : Finset ι),
+          T.card = 3 →
+            RA18.Cuts.RowBasis B T → RA18.Cuts.Sharp fun x => RA18.Contact.sample B T x - RA18.Contact.cost B w x
+'RA18.Equality.sharp_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Equality.dominated {ι : Type} [Fintype ι] [DecidableEq ι] {S : Finset ι} {w : ι → ℝ} {B : RA18.Frame ι 3}
+  {u : ι → ℝ} (hf : RA18.Contact.Feasible B w) (hp : RA18.Equality.Spanning B w) (hs : S.card ≤ 5)
+  (hu : ∀ i ∈ S, 0 ≤ u i) (hm : ∑ i ∈ S, u i ≤ 1)
+  (h : ∀ (x : Fin 3 → ℝ), RA18.Contact.cost B w x ≤ ∑ i ∈ S, u i * Matrix.mulVec B x i ^ 2) :
+  RA18.Equality.CompleteSet B w
+'RA18.Equality.dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Equality.reduction {ι : Type} [Fintype ι] [DecidableEq ι] {w : ι → ℝ} {B : RA18.Frame ι 3}
+  (hf : RA18.Contact.Feasible B w) (hp : RA18.Equality.Spanning B w) (hc : ¬RA18.Equality.CompleteSet B w) :
+  ∃ T u,
+    T.card = 6 ∧
+      RA18.Equality.Represents B w T u ∧
+        RA18.rigid (RA18.Equality.restrict B T) ∧
+          RA18.full (RA18.design (RA18.Equality.restrict B T)) ∧ RA18.Spherical (RA18.Equality.restrict B T)
+'RA18.Equality.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Equality.cone {ι : Type} [Fintype ι] [DecidableEq ι] {w : ι → ℝ} {B : RA18.Frame ι 3}
+  (hf : RA18.Contact.Feasible B w) (hp : RA18.Equality.Spanning B w) {z : RA18.V6} (hz : z ≠ 0)
+  (he : Matrix.mulVec (RA18.design B) z = 0) : RA18.Equality.CompleteSet B w
+'RA18.Equality.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Equality.quadric {ι : Type} [Fintype ι] [DecidableEq ι] {w : ι → ℝ} {B : RA18.Frame ι 3}
+  (hf : RA18.Contact.Feasible B w) (hp : RA18.Equality.Spanning B w) {z : RA18.V6} {d : ℝ} (hz : z ≠ 0) (hd : 0 ≤ d)
+  (hn : ¬RA18.positiveQuad z) (he : ∀ (i : ι), RA18.mono3 (B i) ⬝ᵥ z = d) : RA18.Equality.CompleteSet B w
+'RA18.Equality.quadric' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.Flags.Valid.bound {r n m R : ℕ} {z : ℝ} (hv : RA18.Volume.Flags.Valid m R z) (hk : R ≤ min r (n - r)) :
+  have k := min r (n - r);
+  RA18.t r n ^ 2 ≤ ↑k * (↑n - ↑k + ↑m) / z
+'RA18.Volume.Flags.Valid.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.spin_base {ι : Type} [Fintype ι] [DecidableEq ι] (law : RA18.Volume.Laws ι 3) (A : RA18.Frame ι 3)
+  (d : ι → ℝ) (ha : RA18.Volume.isotropic A d) (hd : ∀ (i : ι), 0 < d i) (L : Finset ι) (hL : ∀ i ∉ L, A i = 0) (x : ℝ)
+  (hx : 0 ≤ x) (hu : x * ∑ i ∈ L, d i ≤ 31 / 33) : 0 < RA18.Volume.poly A d x + x ^ 3
+'RA18.Volume.spin_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_flags {r n : ℕ} (hk : 34 ≤ min r (n - r)) :
+  have k := min r (n - r);
+  RA18.t r n ^ 2 ≤ ↑k * (↑n - ↑k + 5) / 3
+'RA18.t_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_flags_large {r n : ℕ} (hk : 5000 ≤ min r (n - r)) :
+  have k := min r (n - r);
+  RA18.t r n ^ 2 ≤ 33 / 106 * ↑k * (↑n - ↑k + 2048)
+'RA18.t_flags_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Series.Built.select {ι : Type} [Fintype ι] {r : ℕ} {A : RA18.Frame ι r} (h : RA18.Series.Built A)
+  (ha : RA18.full A) {u : ι → ℝ} (hp : ∀ (i : ι), 0 < u i) (hm : RA18.Contact.mass u ≤ 1) : RA18.Weighted A u
+'RA18.Series.Built.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Series.Built.equality {ι : Type} [Fintype ι] {r : ℕ} {A : RA18.Frame ι r} (h : RA18.Series.Built A)
+  (ha : RA18.full A) {u : ι → ℝ} (hp : ∀ (i : ι), 0 < u i) (hf : RA18.Contact.Feasible A u) :
+  RA18.Contact.mass u = 1 ∧
+    ∀ (S : Finset ι), S.card = r → RA18.Cuts.RowBasis A S → RA18.Equality.Paid A u S ∧ RA18.Equality.Blocked A u S
+'RA18.Series.Built.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def RA18.Conjecture : Prop :=
+∀ (n r : ℕ), 1 ≤ r → r < n → RA18.statement n r
+@[expose] def RA18.normalizedSq : ℕ → ℕ → ℝ :=
+fun r n => RA18.t r n ^ 2 / ↑n
+@[expose] def RA18.ceilingSq : ℕ → ℝ :=
+fun r => sSup (RA18.ratios r)
+@[expose] def RA18.Higher.Mass : ℕ → ℝ → Prop :=
+fun r s =>
+  ∀ {ι : Type} [inst : Fintype ι] (A : RA18.Frame ι r) (w : ι → ℝ),
+    (∀ (i : ι), 0 ≤ w i) → ∑ i, w i ≤ s → RA18.Weighted A w
+@[expose] def RA18.Contact.Obstruction : ℕ → ℕ → Prop :=
+fun R m =>
+  ∃ r ι x,
+    Fintype.card ι = m ∧
+      3 ≤ r ∧
+        r ≤ R ∧
+          2 * r ≤ m ∧
+            m ≤ (r + 1).choose 2 ∧
+              ∃ A w,
+                RA18.full A ∧
+                  RA18.Spherical A ∧
+                    (LinearIndependent ℝ fun i => RA18.products (A i)) ∧
+                      (∀ (i : ι), 0 < w i) ∧
+                        21 / (8 * ↑r) < RA18.Contact.mass w ∧
+                          RA18.Contact.mass w < 1 ∧
+                            RA18.Contact.Feasible A w ∧
+                              (∃ z, RA18.Contact.Nulls A w z) ∧
+                                m ≤ Fintype.card (RA18.Contact.Hit A w) ∧
+                                  ∀ (z : RA18.Contact.Hit A w → Fin r → ℝ),
+                                    RA18.Contact.Nulls A w z →
+                                      ∀ (d : ι → ℝ),
+                                        ((∀ (S : RA18.Contact.Hit A w), RA18.Contact.cost A d (z S) = 0) → d = 0) ∧
+                                          ((∀ (S : RA18.Contact.Hit A w), 0 ≤ RA18.Contact.cost A d (z S)) →
+                                            0 ≤ RA18.Contact.mass d)
+@[expose] def RA18.Contact.TightSix : Prop :=
+∃ ι x,
+  Fintype.card ι = 6 ∧
+    ∃ A w,
+      RA18.full A ∧
+        RA18.Spherical A ∧
+          RA18.Contact.BasisDesign A ∧
+            (∀ (i : ι), 0 < w i) ∧
+              7 / 8 < RA18.Contact.mass w ∧
+                RA18.Contact.mass w < 1 ∧
+                  RA18.Contact.Feasible A w ∧
+                    (∃ z, RA18.Contact.Nulls A w z) ∧
+                      6 ≤ Fintype.card (RA18.Contact.Hit A w) ∧ RA18.Contact.Strength A w
+@[expose] def RA18.Contact.Strength : {ι : Type} → [Fintype ι] → {r : ℕ} → RA18.Frame ι r → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] {r} A w =>
+  ∀ (z : RA18.Contact.Hit A w → Fin r → ℝ),
+    RA18.Contact.Nulls A w z →
+      (∀ (d : ι → ℝ),
+          (∀ (S : RA18.Contact.Hit A w), 0 ≤ RA18.Contact.cost A d (z S)) → RA18.Contact.mass d ≤ 0 → d = 0) ∧
+        ∃ α,
+          (∀ (S : RA18.Contact.Hit A w), 0 < α S) ∧
+            (∀ (i : ι), ∑ S, α S * Matrix.mulVec A (z S) i ^ 2 = 1) ∧
+              ∀ (F : (Fin r → Fin r → ℝ) →ₗ[ℝ] ℝ),
+                (∀ (i : ι), F (RA18.outer (A i)) = 1) → ∀ (y : Fin r → ℝ), F (RA18.outer y) = ∑ S, α S * (y ⬝ᵥ z S) ^ 2
+@[expose] def RA18.Contact.levels : ℕ → Set ℝ :=
+fun r => ⋃ m ∈ Finset.range (RA18.Higher.count r + 1), (fun p => RA18.Contact.mass p.2) '' RA18.Contact.space m r
+@[expose] def RA18.Contact.space : (m r : ℕ) → Set (RA18.Contact.Data m r) :=
+fun m r => {p | RA18.ortho (Matrix.of p.1) ∧ RA18.Contact.Feasible (Matrix.of p.1) p.2}
+@[expose] def RA18.Contact.Feasible : {ι : Type} → [Fintype ι] → {r : ℕ} → RA18.Frame ι r → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] {r} A w =>
+  (∀ (i : ι), 0 ≤ w i) ∧
+    RA18.Contact.mass w ≤ 1 ∧
+      ∀ (S : RA18.Contact.Choice ι r), ∃ x, x ≠ 0 ∧ RA18.Contact.sample A (↑S) x ≤ RA18.Contact.cost A w x
+@[expose] def RA18.statement : ℕ → ℕ → Prop :=
+fun n r => ∀ (U : RA18.Frame (Fin n) r), RA18.ortho U → ∃ e, RA18.floorAt n (RA18.rows U e)
+@[expose] def RA18.floorAt : {r : ℕ} → ℕ → RA18.Frame (Fin r) r → Prop :=
+fun {r} b B => ∀ (x : Fin r → ℝ), x ⬝ᵥ x ≤ ↑b * Matrix.mulVec B x ⬝ᵥ Matrix.mulVec B x
+@[expose] def RA18.inverseBound : {r : ℕ} → ℕ → RA18.Frame (Fin r) r → Prop :=
+fun {r} b B => Matrix.det B ≠ 0 ∧ ∀ (y : Fin r → ℝ), B⁻¹.mulVec y ⬝ᵥ B⁻¹.mulVec y ≤ ↑b * y ⬝ᵥ y
+@[expose] def RA18.Certificate : {n r : ℕ} → Matrix (Fin n) (Fin r) ℚ → Prop :=
+fun {n r} A => (A.transpose * A).det ≠ 0 ∧ ∀ (e : Fin r ↪ Fin n), ∃ x, RA18.gap A e x < 0
+RA18.real_block {κ : Type} [Fintype κ] {q : ℕ} (B : RA18.Frame κ q) (a : κ → ℝ) (ho : RA18.ortho B) (ha : a ≠ 0)
+  (hab : (Matrix.transpose B).mulVec a = 0) :
+  ∃ C,
+    0 < C ∧
+      ∀ (ι : Type) [inst : Fintype ι] (I : Finset ι),
+        ∃ J,
+          ∑ i, (J i).card ≤ Fintype.card ι * q + I.card ∧
+            ∀ (b : ℝ),
+              0 < b →
+                ∀ (p : ι → ℝ),
+                  RA18.energy p ≤ b * ∑ i ∈ I, p i ^ 2 →
+                    ∀ (y : ι → Fin q → ℝ),
+                      ∑ i, RA18.energy (RA18.lifted B a p y i) ≤
+                        (↑(Fintype.card κ) * b + C) * ∑ i, ∑ j ∈ J i, RA18.lifted B a p y i j ^ 2
+RA18.real_lift {ι κ X : Type} [Fintype ι] [Fintype κ] {k : ℕ} {a : ι → X → ℝ} {p : ℝ} (ha : RA18.Captures a k p)
+  (hp : 0 ≤ p) (hp' : p < 1) (hm : 0 < Fintype.card κ) (u v : κ → ℝ) (y : ι → X → ℝ) :
+  RA18.Captures (fun ij x => u ij.2 * a ij.1 x + v ij.2 * y ij.1 x) (Fintype.card ι + k) (p / ↑(Fintype.card κ))
+RA18.rank_three_quadric {ι : Type} [Fintype ι] (U : RA18.Frame ι 3) (ho : RA18.ortho U) (hr : 3 ≤ Fintype.card ι)
+  (z : RA18.V6) (hz : Matrix.mulVec (RA18.design U) z = 1) (hn : ¬RA18.positiveQuad z) :
+  ∃ e, RA18.inverseBound (Fintype.card ι) (RA18.rows U e)
+RA18.ellipsoid_reduction {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (w : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i)
+  (hs : ∑ i, w i ≤ 1) (h : ¬RA18.Weighted A w) :
+  ∃ s,
+    s.card = 6 ∧
+      have B := Matrix.submatrix A (fun i => ↑i) id;
+      RA18.full (RA18.design B) ∧
+        (∃ z, Matrix.mulVec (RA18.design B) z = 1 ∧ RA18.positiveQuad z) ∧
+          ∃ u, (∀ (i : ↥s), 0 ≤ u i) ∧ ∑ i, u i ≤ 1 ∧ ¬RA18.Weighted B u
+RA18.paired_reduction {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (w : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i)
+  (hs : ∑ i, w i ≤ 1) (h : ¬RA18.Weighted A w) :
+  ∃ s,
+    s.card = 6 ∧
+      have B := Matrix.submatrix A (fun i => ↑i) id;
+      RA18.fits B 1 ∧
+        ∃ u,
+          (∀ (i : ↥s), 0 < u i) ∧
+            (∀ (i : ↥s), u i < 1) ∧
+              ∑ i, u i = 1 ∧
+                ¬RA18.Weighted B u ∧ ∃ N, RA18.full N ∧ B.transpose * N = 0 ∧ RA18.fits N fun i => u i * (1 - u i)
+@[expose] def RA18.Band : ℕ → Prop :=
+fun R => ∀ (n r : ℕ), 1 ≤ r → r < n → min r (n - r) ≤ R → RA18.statement n r
+@[expose] def RA18.Critical : {ι : Type} → [Fintype ι] → {r : ℕ} → RA18.Frame ι r → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] {r} A w =>
+  RA18.full A ∧ RA18.Spherical A ∧ (LinearIndependent ℝ fun i => RA18.products (A i)) ∧ ¬RA18.Weighted A w
+@[expose] def RA18.Paired : ℕ → ℕ → Prop :=
+fun R m =>
+  ∃ r k ι x,
+    Fintype.card ι = m ∧
+      r + k = m ∧
+        3 ≤ min r k ∧
+          min r k ≤ R ∧
+            m ≤ (min r k + 1).choose 2 ∧
+              ∃ B N u,
+                (∀ (i : ι), 0 < u i) ∧
+                  (∀ (i : ι), u i < 1) ∧
+                    ∑ i, u i = 1 ∧
+                      Matrix.transpose B * N = 0 ∧ RA18.full N ∧ RA18.Critical B u ∧ RA18.Critical (RA18.rescale N u) u
+@[expose] def RA18.Spherical : {ι : Type} → {r : ℕ} → RA18.Frame ι r → Prop :=
+fun {ι} {r} A => ∃ H, (∀ (x : Fin r → ℝ), x ≠ 0 → 0 < H (RA18.outer x)) ∧ ∀ (i : ι), H (RA18.outer (A i)) = 1
+RA18.weighted_of_six_chains {ι : Type} [Fintype ι] (A : RA18.Frame ι 3)
+  (hc :
+    ∀ (s : Finset ι),
+      s.card = 6 →
+        have B := Matrix.submatrix A (fun i => ↑i) id;
+        RA18.full (RA18.design B) →
+          (∃ z, Matrix.mulVec (RA18.design B) z = 1 ∧ RA18.positiveQuad z) → RA18.ChainCover B)
+  (w : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i) (hm : ∑ i, w i ≤ 1) : RA18.Weighted A w
+RA18.bounded_reduction {r n : ℕ} (hr : r < n) (h : ¬RA18.statement n r) :
+  ∃ m ≤ n, m ≤ (min r (n - r) + 1).choose 2 ∧ RA18.Paired (min r (n - r)) m
+RA18.paired_iff (R : ℕ) : RA18.Band R ↔ ∀ m ≤ (R + 1).choose 2, ¬RA18.Paired R m
+RA18.rank_three_band : RA18.Band 3 ↔ ¬RA18.Paired 3 6
+RA18.universal_paired_iff : RA18.Conjecture ↔ ∀ (R m : ℕ), m ≤ (R + 1).choose 2 → ¬RA18.Paired R m
+RA18.universal_iff :
+  RA18.Conjecture ↔ ∀ (n r : ℕ), 1 ≤ r → r < n → ∀ (A : Matrix (Fin n) (Fin r) ℚ), ¬RA18.Certificate A
+'RA18.weighted_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.weighted_of_six_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.bounded_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.paired_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.rank_three_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.universal_paired_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.rank_or_corank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.weighted_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.spherical_of_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.sharp83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.real_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.bounded_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.elementary_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.real_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.structured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.complement_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.paired_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.six_ellipsoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.ellipsoid_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.rank_three_quadric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.floor_iff_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.projection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.normalize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.rational_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.tower_bound (M : ℕ) (b : ℝ) (hb : 0 < b) :
+  ∃ C,
+    0 < C ∧
+      ∀ (k r : ℕ) {ι : Type} [inst : Fintype ι] (X : Set (ι → ℝ)),
+        RA18.Tower M b k r X → RA18.canSample X r (C * ↑(Fintype.card ι))
+'RA18.tower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.uniform_real_block {ι : Type} [Fintype ι] {κ : Type} [Fintype κ] {q : ℕ} (B : RA18.Frame κ q) (a : κ → ℝ)
+  (ho : RA18.ortho B) (ha : a ≠ 0) (hab : (Matrix.transpose B).mulVec a = 0) {M : ℕ} (hm : Fintype.card κ ≤ M) {e : ℝ}
+  (he : 0 < e) (he' : e ≤ 1) (I : Finset ι) :
+  ∃ J,
+    ∑ i, (J i).card ≤ Fintype.card ι * q + I.card ∧
+      ∀ (b : ℝ),
+        0 < b →
+          ∀ (p : ι → ℝ),
+            RA18.energy p ≤ b * ∑ i ∈ I, p i ^ 2 →
+              ∀ (y : ι → Fin q → ℝ),
+                ∑ i, RA18.energy (RA18.lifted B a p y i) ≤
+                  ((1 + 2 * e) * ↑(Fintype.card κ) * b + RA18.toll M / e ^ (2 * M)) *
+                    ∑ i, ∑ j ∈ J i, RA18.lifted B a p y i j ^ 2
+'RA18.uniform_real_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.robust_correlation {ι : Type} [Fintype ι] {E F : RA18.Space ι} {t e : ℝ} (s : RA18.Split E F) (he : 0 < e)
+  (he' : e ≤ 1) (ht : 0 < t) (hsm : 64 * ↑(Fintype.card ι) ^ 2 * t ≤ e ^ 2) :
+  ∃ u v S Z,
+    RA18.Pivot E t u S ∧
+      RA18.Pivot F t v Z ∧ RA18.energy u * RA18.energy v ≤ (1 + 2 * e) * ↑(Fintype.card ι) * (u ⬝ᵥ v) ^ 2
+'RA18.robust_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.stable_ray {ι : Type} [Fintype ι] {E : RA18.Space ι} {x : ι → ℝ} {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1)
+  (hm : ↑(Fintype.card ι) * t < 1) (hx : x ∈ E) (hn : x ≠ 0) : ∃ u S, RA18.Pivot E t u S ∧ RA18.Fits (RA18.clip t u) x
+'RA18.stable_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Holden.optimal (k : ℕ) :
+  RA18.ortho (RA18.Holden.realified k) ∧
+    (∀ (s : Bool), RA18.inverseBound 2 (RA18.rows (RA18.Holden.realified k) (RA18.Holden.select k s))) ∧
+      ∃ x,
+        0 < x ⬝ᵥ x ∧
+          ∀ (e : Fin (2 * 3 ^ k) ↪ Fin (4 * 3 ^ k)),
+            x ⬝ᵥ x =
+              2 * (RA18.rows (RA18.Holden.realified k) e).mulVec x ⬝ᵥ (RA18.rows (RA18.Holden.realified k) e).mulVec x
+'RA18.Holden.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Exchange.connected {ι κ : Type} [Fintype ι] [Fintype κ] {r : ℕ} [Nonempty (Fin r)] (U : RA18.Frame ι r)
+  (ho : RA18.ortho U) (E : Fin r ⊕ κ ≃ ι) (T : Matrix κ (Fin r) ℝ) (ht : ∀ (j : κ) (i : Fin r), 0 ≤ T j i)
+  (hj : RA18.Exchange.Joined T) (s : RA18.Exchange.Compatible U E T) (hbest : RA18.Exchange.LocalBest U E) :
+  RA18.inverseBound (Fintype.card ι) (RA18.rows U (RA18.Exchange.initial E))
+'RA18.Exchange.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Exchange.signable {ι κ : Type} [Fintype ι] [Fintype κ] {r : ℕ} (U : RA18.Frame ι r) (ho : RA18.ortho U)
+  (E : Fin r ⊕ κ ≃ ι) (T : Matrix κ (Fin r) ℝ) (ht : ∀ (j : κ) (i : Fin r), 0 ≤ T j i)
+  (s : RA18.Exchange.Compatible U E T) (hbest : RA18.Exchange.Best U E) :
+  RA18.inverseBound (Fintype.card ι) (RA18.rows U (RA18.Exchange.initial E))
+'RA18.Exchange.signable' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Coherence.five (u : Fin 5 → Fin 3 → ℝ) (hu : ∀ (i : Fin 5), u i ⬝ᵥ u i = 1)
+  (hc : ∀ (i j : Fin 5), i ≠ j → |u i ⬝ᵥ u j| ≤ RA18.Coherence.cap) : ∃ e, RA18.floorAt 3 (RA18.rows (Matrix.of u) e)
+'RA18.Coherence.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.weighted_of_coherence {ι : Type} [Fintype ι] {s : ℝ} {A : RA18.Frame ι 3} (hs : 0 < s) (h : RA18.CoherentFive A s)
+  (w : ι → ℝ) (hm : ∀ (x : Fin 3 → ℝ), ∑ i, w i * Matrix.mulVec A x i ^ 2 ≤ s / 3 * x ⬝ᵥ x) : RA18.Weighted A w
+'RA18.weighted_of_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.floor_of_coherence {n : ℕ} {U : RA18.Frame (Fin n) 3} (hn : 0 < n) (h : RA18.CoherentFive U (3 / ↑n)) :
+  ∃ e, RA18.floorAt n (RA18.rows U e)
+'RA18.floor_of_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Direct.fractional_pair_strict {ι : Type} [Fintype ι] [DecidableEq ι] (P : Matrix ι ι ℝ) (hP : P.PosSemidef)
+  (hI : (1 - P).PosSemidef) (htr : P.trace ≤ 2) (d : ι → ℝ) (hd : ∀ (i : ι), 0 ≤ d i)
+  (hex : 1 < ∑ i, max (P i i - d i) 0) :
+  ∃ i j, i ≠ j ∧ d i < P i i ∧ d j < P j j ∧ P i j ^ 2 < (P i i - d i) * (P j j - d j)
+'RA18.Direct.fractional_pair_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Direct.fractional_pair_psd {ι : Type} [Fintype ι] [DecidableEq ι] (P : Matrix ι ι ℝ) (hP : P.PosSemidef)
+  (hI : (1 - P).PosSemidef) (htr : P.trace = 2) (d : ι → ℝ) (hd : ∀ (i : ι), 0 ≤ d i) (hsum : ∑ i, d i ≤ 1) :
+  ∃ e, ((P - Matrix.diagonal d).submatrix ⇑e ⇑e).PosSemidef
+'RA18.Direct.fractional_pair_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Anchor.pivot {ι : Type} [Fintype ι] (U : RA18.Frame ι 3) (ho : RA18.ortho U) (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i)
+  (hs : ∑ i, w i < 1)
+  (hbad : ∀ (e : Fin 3 ↪ ι), ¬(RA18.rows U e * (RA18.rows U e).transpose - Matrix.diagonal (w ∘ ⇑e)).PosSemidef)
+  (i : ι) : (U * Matrix.transpose U) i i < w i + 2 * w i * (1 - w i) / (1 - ∑ j, w j + 3 * w i)
+'RA18.Anchor.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Signs.four (x d : Fin 6 → Fin 6 → ℝ) (hx : ∀ (i j : Fin 6), x i j = x j i) (hd : ∀ (i j : Fin 6), d i j = d j i)
+  (hn : ∀ (i j : Fin 6), i ≠ j → 0 ≤ d i j)
+  (hp : ∀ (i j : Fin 6), i ≠ j → ∃ k, k ≠ i ∧ k ≠ j ∧ 0 < x i j * x j k * x k i)
+  (hm : ∀ (i j : Fin 6), i ≠ j → ∃ k, k ≠ i ∧ k ≠ j ∧ x i j * x j k * x k i < 0)
+  (hw : ∀ (i j k : Fin 6), i ≠ j → j ≠ k → k ≠ i → 0 < x i j * x j k * x k i → 1 ≤ d i j + d j k + d k i) :
+  4 ≤ ∑ i, ∑ j with i < j, d i j
+'RA18.Signs.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Three.six_selection (U : RA18.Frame RA18.Three.Ix 3) (ho : RA18.ortho U) (w : RA18.Three.Ix → ℝ)
+  (hw : ∀ (i : RA18.Three.Ix), 0 < w i) (hs : ∑ i, w i = 0.78) :
+  ∃ e, (RA18.rows U e * (RA18.rows U e).transpose - Matrix.diagonal (w ∘ ⇑e)).PosSemidef
+'RA18.Three.six_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.weighted_three {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (w : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i)
+  (hs : ∑ i, w i ≤ 39 / 50) : RA18.Weighted A w
+'RA18.weighted_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.weighted_cothree {ι : Type} [Fintype ι] {r : ℕ} (A : RA18.Frame ι r) (hsize : Fintype.card ι = r + 3) (w : ι → ℝ)
+  (hw : ∀ (i : ι), 0 ≤ w i) (hs : ∑ i, w i ≤ 39 / 50) : RA18.Weighted A w
+'RA18.weighted_cothree' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.rank_three_bound {n r : ℕ} (hr : r ≤ n) (hb : r = 3 ∨ n = r + 3) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) :
+  ∃ e, ∀ (x : Fin r → ℝ), x ⬝ᵥ x ≤ 50 / 39 * ↑n * (RA18.rows U e).mulVec x ⬝ᵥ (RA18.rows U e).mulVec x
+'RA18.rank_three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.rank_three_inverse {n r : ℕ} (hr : r ≤ n) (hb : r = 3 ∨ n = r + 3) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) :
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin r → ℝ), (RA18.rows U e)⁻¹.mulVec y ⬝ᵥ (RA18.rows U e)⁻¹.mulVec y ≤ 50 / 39 * ↑n * y ⬝ᵥ y
+'RA18.rank_three_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Coherence.sharp (s : ℝ) (hs : RA18.Coherence.cap < s) :
+  ∃ u,
+    (∀ (i : Fin 5), u i ⬝ᵥ u i = 1) ∧
+      (∀ (i j : Fin 5), i ≠ j → |u i ⬝ᵥ u j| ≤ s) ∧ ∀ (f : Fin 3 ↪ Fin 5), ¬RA18.floorAt 3 (RA18.rows (Matrix.of u) f)
+'RA18.Coherence.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Coherence.limit_family {e : ℝ} (he : 0 < e) (hs : e < 1 / 12) :
+  (∀ (i : Fin 5), RA18.Coherence.family e i ⬝ᵥ RA18.Coherence.family e i = 1) ∧
+    (∀ (i j : Fin 5), i ≠ j → |RA18.Coherence.family e i ⬝ᵥ RA18.Coherence.family e j| ≤ RA18.Coherence.cap + e) ∧
+      ∀ (f : Fin 3 ↪ Fin 5), ¬RA18.floorAt 3 (RA18.rows (Matrix.of (RA18.Coherence.family e)) f)
+'RA18.Coherence.limit_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.TracePair.bound {ι : Type} [Fintype ι] [DecidableEq ι] (hn : Fintype.card ι = 5) (L : Matrix ι ι ℝ)
+  (hs : ∀ (i j : ι), L i j = L j i) (hi : L * L = L) (ht : L.trace = 2) (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i)
+  (hb : ∀ (e : Fin 2 ↪ ι), ¬((L - Matrix.diagonal w).submatrix ⇑e ⇑e).PosSemidef) :
+  ∑ i, RA18.TracePair.a L w i ≤ 1 ∧
+    ∃ j,
+      ∑ i ∈ Finset.univ.erase j,
+          (L i i + RA18.TracePair.a L w i) /
+            (1 + (1 - ∑ k, RA18.TracePair.a L w k) * RA18.TracePair.a L w i / (L i i - RA18.TracePair.a L w i)) ≤
+        2
+'RA18.TracePair.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Adapt.reduction
+  (cert : ∀ (z t l : ℝ), 0.2 ≤ z → z ≤ 0.231 → 3e-2 ≤ t → t ≤ 0.3 → 3e-2 ≤ l → l ≤ 0.3 → 0 < RA18.Adapt.poly z t l) :
+  RA18.Three.SixAt 0.8
+'RA18.Adapt.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Adapt.poly_pos (z t l : ℝ) (hz : 0.2 ≤ z) (hu : z ≤ 0.231) (ht : 3e-2 ≤ t) (hv : t ≤ 0.3) (hl : 3e-2 ≤ l)
+  (hk : l ≤ 0.3) : 0 < RA18.Adapt.poly z t l
+'RA18.Adapt.poly_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.four_fifths : RA18.Three.SixAt 0.8
+'RA18.four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.weighted_four_fifths {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (w : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i)
+  (hs : ∑ i, w i ≤ 4 / 5) : RA18.Weighted A w
+'RA18.weighted_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.rank_three {n r : ℕ} (hr : r ≤ n) (hb : r = 3 ∨ n = r + 3) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) :
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin r → ℝ), (RA18.rows U e)⁻¹.mulVec y ⬝ᵥ (RA18.rows U e)⁻¹.mulVec y ≤ 5 / 4 * ↑n * y ⬝ᵥ y
+'RA18.rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Higher.step {r : ℕ} {b s : ℝ} (h : RA18.Higher.Mass r b) (hr : 0 < r) (hbs : s < b) (hb : b ≤ 1)
+  (hc : RA18.Higher.Criterion r b s) : RA18.Higher.Mass (r + 1) s
+'RA18.Higher.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Higher.Both.inverse {r k : ℕ} {s : ℝ} (h : RA18.Higher.Both k s) (hs : 0 < s) {n : ℕ} (hn : 0 < n) (hr : r ≤ n)
+  (hk : r = k ∨ n = r + k) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) :
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin r → ℝ), (RA18.rows U e)⁻¹.mulVec y ⬝ᵥ (RA18.rows U e)⁻¹.mulVec y ≤ ↑n / s * y ⬝ᵥ y
+'RA18.Higher.Both.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Constants.coefficients :
+  RA18.Higher.Coefficient 3 1.118034 ∧
+    RA18.Higher.Coefficient 4 1.333959 ∧ RA18.Higher.Coefficient 5 1.638963 ∧ RA18.Higher.Coefficient 6 2.054973
+'RA18.Constants.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.MaxVolume.obstruction :
+  RA18.ortho RA18.MaxVolume.U ∧
+    (∀ (i : RA18.MaxVolume.I), RA18.MaxVolume.U i ⬝ᵥ RA18.MaxVolume.U i = 1 / 2) ∧
+      RA18.inverseBound 6 (RA18.rows RA18.MaxVolume.U RA18.MaxVolume.good) ∧
+        ∀ (e : RA18.MaxVolume.J ↪ RA18.MaxVolume.I),
+          (∀ (f : RA18.MaxVolume.J ↪ RA18.MaxVolume.I),
+              |(RA18.rows RA18.MaxVolume.U f).det| ≤ |(RA18.rows RA18.MaxVolume.U e).det|) →
+            ¬RA18.inverseBound 6 (RA18.rows RA18.MaxVolume.U e)
+'RA18.MaxVolume.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.interval {P Q : ℂ → ℂ} {a b : ℝ} (hab : a < b) (hp : RA18.Volume.Entire P) (hq : RA18.Volume.Entire Q)
+  (rp : ∀ (x : ℝ), (P ↑x).im = 0) (rq : ∀ (x : ℝ), (Q ↑x).im = 0)
+  (hm : ∀ (u : ℝ), 0 < u → ∀ (z : ℂ), z.im ≠ 0 → Q z + ↑u * P z ≠ 0) (pos : ∀ x ∈ Set.Icc a b, 0 < (P ↑x).re)
+  (ha : 0 < (Q ↑a).re) (hb : 0 < (Q ↑b).re) (x : ℝ) : x ∈ Set.Icc a b → 0 < (Q ↑x).re
+'RA18.Volume.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.merge {ι : Type} [Fintype ι] [DecidableEq ι] (B : Finset (Finset ι)) (m : Finset ι → ℝ)
+  (hs : RA18.Volume.Stable B m) (D : (ι → ℂ) → ℂ) (hD : RA18.Volume.Affine D)
+  (hn : ∀ (x : ι → ℂ), (∀ (i : ι), RA18.Volume.Closed (x i)) → D x ≠ 0) (ρ : ℂ) (hr : RA18.Volume.Upper ρ) :
+  ∑ S ∈ B, ↑(m S) * ρ ^ S.card * D (RA18.Volume.hit ρ S) ≠ 0
+'RA18.Volume.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.rooted {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (A : RA18.Frame ι r) (B : Finset (Finset ι))
+  (m : Finset ι → ℝ) (hs : RA18.Volume.Stable B m) (hr : ∀ S ∈ B, S.card = r) (z : ℂ) (hz : z.im ≠ 0) :
+  RA18.Volume.avg A B m z ≠ 0
+'RA18.Volume.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.delete {ι : Type} {r : ℕ} [Fintype ι] [DecidableEq ι] (A : RA18.Frame ι r) (m : Finset ι → ℝ)
+  (hm : ∀ (S : Finset ι), 0 ≤ m S) (hs : RA18.Volume.Hereditary r m) (s : Finset ι) (t : ℝ) (ht : -1 < t)
+  (hp : ∀ x ∈ Set.Icc (-1) t, 0 < (RA18.Volume.avg A (Finset.powersetCard r s) m ↑x).re) :
+  ∃ S ∈ Finset.powersetCard r s, 0 < m S ∧ (RA18.Volume.realGram A S - t • 1).PosDef
+'RA18.Volume.delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.hereditary {ι : Type} [DecidableEq ι] (A : RA18.Frame ι 3) (d : ι → ℝ) (hd : ∀ (i : ι), 0 < d i) :
+  RA18.Volume.Hereditary 3 (RA18.Volume.mass A d)
+'RA18.Volume.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Fourth.average_det {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (d : ι → ℝ) [DecidableEq ι] (t : ℝ) :
+  ∑ S ∈ Finset.powersetCard 3 Finset.univ,
+      RA18.Volume.mass A d S * (RA18.Volume.realGram A S - t • RA18.Fourth.R A d).det =
+    RA18.Fourth.objective (RA18.Fourth.T A d) (RA18.Fourth.R A d) t
+'RA18.Fourth.average_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Fourth.lewisPosition {ι : Type} [Fintype ι] {r : ℕ} (hr : 0 < r) (A : RA18.Frame ι r) (hf : RA18.full A)
+  (d : ι → ℝ) (hd : ∀ (i : ι), 0 < d i) :
+  ∃ B,
+    Matrix.det B ≠ 0 ∧
+      ∀ (j k : Fin r), ∑ i, d i * (A * B) i ⬝ᵥ (A * B) i * (A * B) i j * (A * B) i k = if j = k then ↑r else 0
+'RA18.Fourth.lewisPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Fourth.from_moments {c : ℝ} (hc : c < 1) (hp : RA18.Fourth.PositiveTo c) : RA18.Higher.Both 3 c
+'RA18.Fourth.from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Fourth.cube_pos (x p l n : ℝ) (hx : 0 ≤ x) (hx' : x ≤ 1) (hp : 0 ≤ p) (hp' : p ≤ 1) (hl : 0 ≤ l) (hl' : l ≤ 1)
+  (hn : 0 ≤ n) (hn' : n ≤ 1) : 0 < RA18.Fourth.objH x p l n ∧ 0 < RA18.Fourth.objD x p l n
+'RA18.Fourth.cube_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Fourth.positive {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (d : ι → ℝ) (hd : ∀ (i : ι), 0 < d i)
+  (hs : ∑ i, d i = 1) (hb : RA18.Fourth.Balanced A d) (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s ≤ 7 / 8) :
+  0 < RA18.Fourth.objective (RA18.Fourth.T A d) (RA18.Fourth.R A d) s
+'RA18.Fourth.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.seven_eighths : RA18.Higher.Both 3 (7 / 8)
+'RA18.seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.weighted_seven_eighths {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (w : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i)
+  (hs : ∑ i, w i ≤ 7 / 8) : RA18.Weighted A w
+'RA18.weighted_seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.rank_three_seven_eighths {n r : ℕ} (hr : r ≤ n) (hb : r = 3 ∨ n = r + 3) (U : RA18.Frame (Fin n) r)
+  (ho : RA18.ortho U) :
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin r → ℝ), (RA18.rows U e)⁻¹.mulVec y ⬝ᵥ (RA18.rows U e)⁻¹.mulVec y ≤ 8 / 7 * ↑n * y ⬝ᵥ y
+'RA18.rank_three_seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.base_support {ι : Type} [Fintype ι] [DecidableEq ι] (law : RA18.Volume.Laws ι 3) (A : RA18.Frame ι 3)
+  (d : ι → ℝ) (ha : RA18.Volume.isotropic A d) (hd : ∀ (i : ι), 0 < d i) (L : Finset ι) (hL : ∀ i ∉ L, A i = 0) (x : ℝ)
+  (hx : 0 ≤ x) (hu : x * ∑ i ∈ L, d i ≤ 7 / 8) : 0 < RA18.Volume.poly A d x
+'RA18.Volume.base_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.pmass_marginal {ι : Type} {r : ℕ} [Fintype ι] [DecidableEq ι] (A : RA18.Frame ι r) (d : ι → ℝ)
+  (hn : ∑ i, d i • Matrix.vecMulVec (A i) (A i) = 1) (J : Finset ι) :
+  ∑ S ∈ Finset.powersetCard r Finset.univ with J ⊆ S, RA18.Volume.pmass A d S =
+    (∏ i ∈ J, d i) * (RA18.Volume.rowGram A J).det
+'RA18.Volume.pmass_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.derivative_transfer (r : ℕ) (hr : 2 ≤ r) (M : ℕ → ℝ) (s : ℝ)
+  (hreal : ∀ (z : ℂ), z.im ≠ 0 → ∑ j ∈ Finset.range (r + 1), (-z) ^ (r - j) * ↑(M j) ≠ 0)
+  (hp : ∀ x ≤ 0, 0 < ∑ j ∈ Finset.range (r + 1), (-x) ^ (r - j) * M j)
+  (hd : ∀ (x : ℝ), 0 ≤ x → x ≤ s → 0 < ∑ j ∈ Finset.range (r + 1), ↑j * (-x) ^ (r - j) * M j) (x : ℝ) :
+  x ≤ (↑r - 1) / ↑r * s → 0 < ∑ j ∈ Finset.range (r + 1), (-x) ^ (r - j) * M j
+'RA18.Volume.derivative_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.all_selection {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (d : ι → ℝ) (hd : ∀ (i : ι), 0 < d i) (b : ℝ)
+  (hb : 0 < b) (hr : 3 ≤ r) (A : RA18.Frame ι r) (ha : RA18.Volume.isotropic A d)
+  (hs : RA18.Volume.Budget d Finset.univ r b) :
+  ∃ S, S.card = r ∧ (RA18.Volume.realGram A S - RA18.Volume.cut r b • 1).PosDef
+'RA18.Volume.all_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.weighted_budget_strict {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (hr : 3 ≤ r) (A : RA18.Frame ι r)
+  (hf : RA18.full A) (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i)
+  (hs : ∀ (T : Finset ι), T.card = r - 3 → ∑ i ∈ Tᶜ, w i ≤ 21 / (8 * ↑r)) :
+  ∃ S, S.card = r ∧ (RA18.Volume.realGram A S - ∑ i, w i • Matrix.vecMulVec (A i) (A i)).PosDef
+'RA18.weighted_budget_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.weighted_budget {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (hr : 3 ≤ r) (A : RA18.Frame ι r) (hf : RA18.full A)
+  (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i) (hs : ∀ (T : Finset ι), T.card = r - 3 → ∑ i ∈ Tᶜ, w i ≤ 21 / (8 * ↑r)) :
+  RA18.Weighted A w
+'RA18.weighted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.weighted_min {ι : Type} [Fintype ι] [DecidableEq ι] {r k : ℕ} (hk : 3 ≤ k) (A : RA18.Frame ι r) (hf : RA18.full A)
+  (hdim : r = k ∨ Fintype.card ι = r + k) (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i) (hl : ∀ (i : ι), w i < 1)
+  (hs : ∀ (T : Finset ι), T.card = k - 3 → ∑ i ∈ Tᶜ, w i ≤ 21 / (8 * ↑k)) : RA18.Weighted A w
+'RA18.weighted_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.all_ranks {n r : ℕ} (hr : r ≤ n) (hk : 3 ≤ min r (n - r)) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) :
+  have k := min r (n - r);
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin r → ℝ), (RA18.rows U e)⁻¹.mulVec y ⬝ᵥ (RA18.rows U e)⁻¹.mulVec y ≤ 8 / 21 * ↑k * ↑(n - k + 3) * y ⬝ᵥ y
+'RA18.all_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.relaxed_base {ι : Type} [Fintype ι] [DecidableEq ι] (law : RA18.Volume.Laws ι 3) (A : RA18.Frame ι 3)
+  (d : ι → ℝ) (ha : RA18.Volume.isotropic A d) (hd : ∀ (i : ι), 0 < d i) (L : Finset ι) (hL : ∀ i ∉ L, A i = 0) (x : ℝ)
+  (hx : 0 ≤ x) (hu : x * ∑ i ∈ L, d i ≤ 11 / 12) : 0 < RA18.Volume.poly A d x + 3 / 4 * x ^ 3
+'RA18.Volume.relaxed_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.four_transfer (M : ℕ → ℝ) (b : ℝ) (hb : 0 < b)
+  (hreal : ∀ (z : ℂ), z.im ≠ 0 → ∑ j ∈ Finset.range (4 + 1), (-z) ^ (4 - j) * ↑(M j) ≠ 0)
+  (hp : ∀ x ≤ 0, 0 < ∑ j ∈ Finset.range (4 + 1), (-x) ^ (4 - j) * M j)
+  (hd : ∀ (x : ℝ), 0 ≤ x → x ≤ 7 / (8 * b) → 0 < ∑ j ∈ Finset.range (4 + 1), ↑j * (-x) ^ (4 - j) * M j)
+  (hr :
+    ∀ (x : ℝ),
+      0 ≤ x → x ≤ 11 / (12 * b) → 0 < ∑ j ∈ Finset.range (4 + 1), ↑j * (-x) ^ (4 - j) * M j + 3 / 4 * x ^ 3 * M 1)
+  (x : ℝ) : x ≤ 11 / (16 * b) → 0 < ∑ j ∈ Finset.range (4 + 1), (-x) ^ (4 - j) * M j
+'RA18.Volume.four_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.refined {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (hr : 4 ≤ r) : RA18.Volume.RootEstimate ι r (11 / 4)
+'RA18.Volume.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.refined_selection {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (d : ι → ℝ) (hd : ∀ (i : ι), 0 < d i)
+  (b : ℝ) (hb : 0 < b) (hr : 4 ≤ r) (A : RA18.Frame ι r) (ha : RA18.Volume.isotropic A d)
+  (hs : RA18.Volume.Budget d Finset.univ r b) :
+  ∃ S, S.card = r ∧ (RA18.Volume.realGram A S - (11 / 4 / (↑r * b)) • 1).PosDef
+'RA18.Volume.refined_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.refined_budget_strict {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (hr : 4 ≤ r) (A : RA18.Frame ι r)
+  (hf : RA18.full A) (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i)
+  (hs : ∀ (T : Finset ι), T.card = r - 3 → ∑ i ∈ Tᶜ, w i ≤ 11 / (4 * ↑r)) :
+  ∃ S, S.card = r ∧ (RA18.Volume.realGram A S - ∑ i, w i • Matrix.vecMulVec (A i) (A i)).PosDef
+'RA18.refined_budget_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.refined_budget {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (hr : 4 ≤ r) (A : RA18.Frame ι r) (hf : RA18.full A)
+  (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i) (hs : ∀ (T : Finset ι), T.card = r - 3 → ∑ i ∈ Tᶜ, w i ≤ 11 / (4 * ↑r)) :
+  RA18.Weighted A w
+'RA18.refined_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.refined_min {ι : Type} [Fintype ι] [DecidableEq ι] {r k : ℕ} (hk : 4 ≤ k) (A : RA18.Frame ι r) (hf : RA18.full A)
+  (hdim : r = k ∨ Fintype.card ι = r + k) (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i) (hl : ∀ (i : ι), w i < 1)
+  (hs : ∀ (T : Finset ι), T.card = k - 3 → ∑ i ∈ Tᶜ, w i ≤ 11 / (4 * ↑k)) : RA18.Weighted A w
+'RA18.refined_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.refined_inverse {n r : ℕ} (hr : r ≤ n) (hk : 4 ≤ min r (n - r)) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) :
+  have k := min r (n - r);
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin r → ℝ), (RA18.rows U e)⁻¹.mulVec y ⬝ᵥ (RA18.rows U e)⁻¹.mulVec y ≤ 4 / 11 * ↑k * ↑(n - k + 3) * y ⬝ᵥ y
+'RA18.refined_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def RA18.t : ℕ → ℕ → ℝ :=
+fun r n => √(sInf {b | RA18.GuaranteedInverseSq r n b})
+@[expose] def RA18.GuaranteedInverseSq : ℕ → ℕ → ℝ → Prop :=
+fun r n b =>
+  ∀ (U : RA18.Frame (Fin n) r),
+    RA18.ortho U →
+      ∃ e,
+        (RA18.rows U e).det ≠ 0 ∧
+          ∀ (y : Fin r → ℝ), (RA18.rows U e)⁻¹.mulVec y ⬝ᵥ (RA18.rows U e)⁻¹.mulVec y ≤ b * y ⬝ᵥ y
+RA18.inverse_complement_iff {r n : ℕ} (hr : 0 < r) (hn : r < n) (b : ℝ) :
+  RA18.GuaranteedInverseSq r n b ↔ RA18.GuaranteedInverseSq (n - r) n b
+'RA18.inverse_complement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_complement {r n : ℕ} (hr : 0 < r) (hn : r < n) : RA18.t r n = RA18.t (n - r) n
+'RA18.t_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_sq_le_iff {r n : ℕ} (hr : 0 < r) (hn : r < n) (b : ℝ) : RA18.t r n ^ 2 ≤ b ↔ RA18.GuaranteedInverseSq r n b
+'RA18.t_sq_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_sq_le_n_iff {r n : ℕ} (hr : 0 < r) (hn : r < n) : RA18.t r n ^ 2 ≤ ↑n ↔ RA18.statement n r
+'RA18.t_sq_le_n_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_rank_three {n : ℕ} (hn : 3 < n) : RA18.t 3 n = RA18.t (n - 3) n ∧ RA18.t 3 n ≤ √(8 * ↑n / 7)
+'RA18.t_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_all_ranks {r n : ℕ} (hk : 3 ≤ min r (n - r)) :
+  have k := min r (n - r);
+  RA18.t r n ^ 2 ≤ 8 / 21 * ↑k * (↑n - ↑k + 3)
+'RA18.t_all_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_refined {r n : ℕ} (hk : 4 ≤ min r (n - r)) :
+  have k := min r (n - r);
+  RA18.t r n ^ 2 ≤ 4 / 11 * ↑k * (↑n - ↑k + 3)
+'RA18.t_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Simplex.exact_selection {n r : ℕ} {f : RA18.Simplex.Types n r} (hr : 0 < r) (hf : Function.Surjective f) :
+  RA18.ortho (RA18.Simplex.U f) ∧
+    (∃ e, RA18.inverseBound n (RA18.rows (RA18.Simplex.U f) e)) ∧
+      ∀ (e : Fin r ↪ Fin n),
+        (RA18.rows (RA18.Simplex.U f) e).det ≠ 0 →
+          RA18.inverseBound n (RA18.rows (RA18.Simplex.U f) e) ∧
+            ∃ z,
+              0 < z ⬝ᵥ z ∧
+                z ⬝ᵥ z = ↑n * (RA18.rows (RA18.Simplex.U f) e).mulVec z ⬝ᵥ (RA18.rows (RA18.Simplex.U f) e).mulVec z
+'RA18.Simplex.exact_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.lower_sq {n r : ℕ} (hr : 0 < r) (hn : r < n) : ↑n ≤ RA18.t r n ^ 2
+'RA18.lower_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.lower {n r : ℕ} (hr : 0 < r) (hn : r < n) : √↑n ≤ RA18.t r n
+'RA18.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.exact_iff {n r : ℕ} (hr : 0 < r) (hn : r < n) : RA18.statement n r ↔ RA18.t r n = √↑n
+'RA18.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_small {n r : ℕ} (hr : 0 < r) (hn : r < n) (hk : min r (n - r) ≤ 2) : RA18.t r n = √↑n
+'RA18.t_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Radial.radial {n r : ℕ} (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) (e : Fin r ↪ Fin n)
+  (he : (RA18.rows U e).det ≠ 0) (D : ℝ) (hD : 0 < D)
+  (hbad :
+    ∀ (f : Fin r ↪ Fin n),
+      (RA18.rows U f).det ≠ 0 →
+        ∃ y, y ≠ 0 ∧ (D + 1) * y ⬝ᵥ y ≤ (RA18.rows U f)⁻¹.mulVec y ⬝ᵥ (RA18.rows U f)⁻¹.mulVec y)
+  (L : ℕ) (hL : 3 * ↑n * ↑(L - 1) ≤ D) (j : ℕ) :
+  j ≤ L →
+    ∀ (t : ℝ), 0 ≤ t → (D / 2) ^ j * (t ^ 2) ^ j ≤ ↑j.factorial ^ 2 * (1 + t ^ 2 • RA18.Radial.outsideGram U e).det
+'RA18.Radial.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Radial.nuclear {r : ℕ} (G : Matrix (Fin r) (Fin r) ℝ) (hG : G.PosSemidef) (D : ℝ) (hD : 0 < D) (L : ℕ) (hL : 1 ≤ L)
+  (h : ∀ j ≤ L, ∀ (t : ℝ), 0 ≤ t → (D / 2) ^ j * (t ^ 2) ^ j ≤ ↑j.factorial ^ 2 * (1 + t ^ 2 • G).det) :
+  √(D / 2) * Real.log 2 * Real.log ↑L ≤ 2 * Real.pi * RA18.Radial.spectralSum G hG
+'RA18.Radial.nuclear' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Radial.nuclear_bound {n r : ℕ} (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) (e : Fin r ↪ Fin n)
+  (he : (RA18.rows U e).det ≠ 0) (D : ℝ) (hD : 0 < D)
+  (hbad :
+    ∀ (f : Fin r ↪ Fin n),
+      (RA18.rows U f).det ≠ 0 →
+        ∃ y, y ≠ 0 ∧ (D + 1) * y ⬝ᵥ y ≤ (RA18.rows U f)⁻¹.mulVec y ⬝ᵥ (RA18.rows U f)⁻¹.mulVec y)
+  (L : ℕ) (hL : 3 * ↑n * ↑(L - 1) ≤ D) (hpos : 1 ≤ L) :
+  √(D / 2) * Real.log 2 * Real.log ↑L ≤ 2 * Real.pi * RA18.Radial.spectralSum (RA18.Radial.outsideGram U e) ⋯
+'RA18.Radial.nuclear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Radial.max_upper {n r : ℕ} (U : RA18.Frame (Fin n) r) (e : Fin r ↪ Fin n) (he : (RA18.rows U e).det ≠ 0)
+  (hm : ∀ (f : Fin r ↪ Fin n), (RA18.rows U f).det ^ 2 ≤ (RA18.rows U e).det ^ 2) (t : ℝ) (ht : 0 ≤ t) :
+  (1 + t ^ 2 • RA18.Radial.outsideGram U e).det ≤ Real.exp (2 * t * RA18.Radial.size n r)
+'RA18.Radial.max_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Radial.count_above {n r : ℕ} (U : RA18.Frame (Fin n) r) (e : Fin r ↪ Fin n) (he : (RA18.rows U e).det ≠ 0)
+  (hm : ∀ (f : Fin r ↪ Fin n), (RA18.rows U f).det ^ 2 ≤ (RA18.rows U e).det ^ 2) (t : ℝ) (ht : 0 ≤ t)
+  (H : Finset (Fin r)) (hh : ∀ i ∈ H, 1 ≤ t * RA18.Radial.singular U e i) :
+  ↑H.card * Real.log 2 ≤ 2 * t * RA18.Radial.size n r
+'RA18.Radial.count_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Radial.bands {n r : ℕ} (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) (e : Fin r ↪ Fin n)
+  (he : (RA18.rows U e).det ≠ 0) (hm : ∀ (f : Fin r ↪ Fin n), (RA18.rows U f).det ^ 2 ≤ (RA18.rows U e).det ^ 2) (D : ℝ)
+  (hD : 0 < D)
+  (hbad :
+    ∀ (f : Fin r ↪ Fin n),
+      (RA18.rows U f).det ≠ 0 →
+        ∃ y, y ≠ 0 ∧ (D + 1) * y ⬝ᵥ y ≤ (RA18.rows U f)⁻¹.mulVec y ⬝ᵥ (RA18.rows U f)⁻¹.mulVec y)
+  (C : ℝ) (hC : 1 ≤ C) (hCs : 32 * RA18.Radial.size n r ≤ C * √(D / 2)) (j : ℕ) (hj : 0 < j)
+  (hL : 3 * ↑n * ↑(j - 1) ≤ D) (H : Finset (Fin r)) (hH : 4 * ↑H.card * Real.log C ≤ ↑j) :
+  ∃ i ∉ H, √(D / 2) / (2 * C * ↑j) < RA18.Radial.singular U e i
+'RA18.Radial.bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.rigidity {ι : Type} [Fintype ι] {r : ℕ} {A : RA18.Frame ι r} {w : ι → ℝ} (ho : RA18.Contact.Optimal A w)
+  (hw : ∀ (i : ι), 0 < w i) (hs : RA18.Contact.mass w < 1) (z : RA18.Contact.Hit A w → Fin r → ℝ)
+  (hz : RA18.Contact.Nulls A w z) (d : ι → ℝ) (hd : ∀ (S : RA18.Contact.Hit A w), RA18.Contact.cost A d (z S) = 0) :
+  d = 0
+'RA18.Contact.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.counting {ι : Type} [Fintype ι] {r : ℕ} {A : RA18.Frame ι r} {w : ι → ℝ} (ho : RA18.Contact.Optimal A w)
+  (hw : ∀ (i : ι), 0 < w i) (hs : RA18.Contact.mass w < 1) : Fintype.card ι ≤ Fintype.card (RA18.Contact.Hit A w)
+'RA18.Contact.counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.band_iff (R : ℕ) : RA18.Band R ↔ ∀ m ≤ (R + 1).choose 2, ¬RA18.Contact.Obstruction R m
+'RA18.Contact.band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.three : RA18.Band 3 ↔ ¬RA18.Contact.Obstruction 3 6
+'RA18.Contact.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.quadratic_base {ι : Type} [Fintype ι] [DecidableEq ι] (law : RA18.Volume.Laws ι 3) (A : RA18.Frame ι 3)
+  (d : ι → ℝ) (ha : RA18.Volume.isotropic A d) (hd : ∀ (i : ι), 0 < d i) (L : Finset ι) (hL : ∀ i ∉ L, A i = 0) (x : ℝ)
+  (hx : 0 ≤ x) (hu : x * ∑ i ∈ L, d i ≤ 18 / 19) : 0 < RA18.Volume.poly A d x + 1 / 5 * x ^ 2 * RA18.Volume.coeff A d 1
+'RA18.Volume.quadratic_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.long_transfer (r : ℕ) (hr : 8 ≤ r) (M : ℕ → ℝ) (b : ℝ) (hb : 0 < b)
+  (hreal : ∀ (z : ℂ), z.im ≠ 0 → ∑ j ∈ Finset.range (r + 1), (-z) ^ (r - j) * ↑(M j) ≠ 0)
+  (hp : ∀ x ≤ 0, 0 < ∑ j ∈ Finset.range (r + 1), (-x) ^ (r - j) * M j)
+  (h1 : ∀ (x : ℝ), 0 ≤ x → x ≤ 7 / (8 * b) → 0 < M r - x * M (r - 1) / ↑r)
+  (h3 : ∀ (x : ℝ), 0 ≤ x → x ≤ 7 / (8 * b) → 0 < RA18.Volume.desc3 r M x)
+  (hq :
+    ∀ (x : ℝ),
+      0 ≤ x → x ≤ 18 / (19 * b) → 0 < RA18.Volume.desc3 r M x + 1 / 5 * 6 * x ^ 2 * M (r - 2) / (↑r * (↑r - 1)))
+  (x : ℝ) : x ≤ 54 / (19 * ↑r * b) → 0 < ∑ j ∈ Finset.range (r + 1), (-x) ^ (r - j) * M j
+'RA18.Volume.long_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.long {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (hr : 8 ≤ r) : RA18.Volume.RootEstimate ι r (54 / 19)
+'RA18.Volume.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.long_budget_strict {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (hr : 8 ≤ r) (A : RA18.Frame ι r)
+  (hf : RA18.full A) (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i)
+  (hs : ∀ (T : Finset ι), T.card = r - 3 → ∑ i ∈ Tᶜ, w i ≤ 54 / (19 * ↑r)) :
+  ∃ S, S.card = r ∧ (RA18.Volume.realGram A S - ∑ i, w i • Matrix.vecMulVec (A i) (A i)).PosDef
+'RA18.long_budget_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.long_min {ι : Type} [Fintype ι] [DecidableEq ι] {r k : ℕ} (hk : 8 ≤ k) (A : RA18.Frame ι r) (hf : RA18.full A)
+  (hdim : r = k ∨ Fintype.card ι = r + k) (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i) (hl : ∀ (i : ι), w i < 1)
+  (hs : ∀ (T : Finset ι), T.card = k - 3 → ∑ i ∈ Tᶜ, w i ≤ 54 / (19 * ↑k)) : RA18.Weighted A w
+'RA18.long_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.long_inverse {n r : ℕ} (hr : r ≤ n) (hk : 8 ≤ min r (n - r)) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) :
+  have k := min r (n - r);
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin r → ℝ), (RA18.rows U e)⁻¹.mulVec y ⬝ᵥ (RA18.rows U e)⁻¹.mulVec y ≤ 19 / 54 * ↑k * ↑(n - k + 3) * y ⬝ᵥ y
+'RA18.long_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_long {r n : ℕ} (hk : 8 ≤ min r (n - r)) :
+  have k := min r (n - r);
+  RA18.t r n ^ 2 ≤ 19 / 54 * ↑k * (↑n - ↑k + 3)
+'RA18.t_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.strict {ι : Type} [Fintype ι] {r : ℕ} {A : RA18.Frame ι r} {w : ι → ℝ} (ha : RA18.Contact.BasisDesign A)
+  (hg : RA18.Spherical A) (ho : RA18.Contact.Minimum A w) (hw : ∀ (i : ι), 0 < w i) (hs : RA18.Contact.mass w < 1)
+  (z : RA18.Contact.Hit A w → Fin r → ℝ) (hz : RA18.Contact.Nulls A w z) (d : ι → ℝ)
+  (hd : ∀ (S : RA18.Contact.Hit A w), 0 ≤ RA18.Contact.cost A d (z S)) (hd' : RA18.Contact.mass d ≤ 0) : d = 0
+'RA18.Contact.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.strength {ι : Type} [Fintype ι] {r : ℕ} {A : RA18.Frame ι r} {w : ι → ℝ} (ha : RA18.Contact.BasisDesign A)
+  (hg : RA18.Spherical A) (ho : RA18.Contact.Minimum A w) (hw : ∀ (i : ι), 0 < w i) (hs : RA18.Contact.mass w < 1) :
+  RA18.Contact.Strength A w
+'RA18.Contact.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.six_iff : RA18.Band 3 ↔ ¬RA18.Contact.TightSix
+'RA18.Contact.six_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_compare {n m r : ℕ} (hr : 0 < r) (hm : r < m) (hn : r < n) (hd : RA18.Higher.count r ≤ n) :
+  RA18.t r m ^ 2 / ↑m ≤ RA18.t r n ^ 2 / (↑n + 1 - ↑(RA18.Higher.count r))
+'RA18.t_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.finite_error {n r : ℕ} (hr : 0 < r) (hn : r < n) :
+  0 ≤ RA18.ceilingSq r * ↑n - RA18.t r n ^ 2 ∧
+    RA18.ceilingSq r * ↑n - RA18.t r n ^ 2 ≤ RA18.ceilingSq r * (↑(RA18.Higher.count r) - 1)
+'RA18.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.normalized_limit {r : ℕ} (hr : 0 < r) : Filter.Tendsto (RA18.normalizedSq r) Filter.atTop (nhds (RA18.ceilingSq r))
+'RA18.normalized_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.eventually_failure {m r : ℕ} (hr : 0 < r) (hm : r < m) (h : ¬RA18.statement m r) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ¬RA18.statement n r
+'RA18.eventually_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.conjecture_cofinal_iff : RA18.Conjecture ↔ ∀ (r : ℕ), 0 < r → ∃ᶠ (n : ℕ) in Filter.atTop, RA18.statement n r
+'RA18.conjecture_cofinal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_pad {r n k : ℕ} (hr : 0 < r) (hn : r < n) (hk : r ≤ k) : RA18.t r n ^ 2 ≤ RA18.t k (n - r + k) ^ 2
+'RA18.t_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.ceiling_mono {r k : ℕ} (hr : 0 < r) (hk : r ≤ k) : RA18.ceilingSq r ≤ RA18.ceilingSq k
+'RA18.ceiling_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.tall_iff {d N : ℕ → ℕ} (hd : Filter.Tendsto d Filter.atTop Filter.atTop)
+  (hN : ∀ᶠ (j : ℕ) in Filter.atTop, d j < N j) (hs : Filter.Tendsto (fun j => ↑(d j) / ↑(N j)) Filter.atTop (nhds 0))
+  (C : ℝ) :
+  (∀ (n r : ℕ), 0 < r → r < n → RA18.normalizedSq r n ≤ C) ↔
+    ∀ (ε : ℝ), 0 < ε → ∃ᶠ (j : ℕ) in Filter.atTop, RA18.normalizedSq (d j) (N j) ≤ C + ε
+'RA18.tall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.diagonal_bound_iff (C : ℝ) :
+  (∀ (n r : ℕ), 0 < r → r < n → RA18.t r n ^ 2 ≤ C * ↑n) ↔
+    ∀ (ε : ℝ), 0 < ε → ∃ᶠ (j : ℕ) in Filter.atTop, RA18.normalizedSq j (j ^ 2) ≤ C + ε
+'RA18.diagonal_bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.diagonal_iff : RA18.Conjecture ↔ ∀ (ε : ℝ), 0 < ε → ∃ᶠ (j : ℕ) in Filter.atTop, RA18.normalizedSq j (j ^ 2) ≤ 1 + ε
+'RA18.diagonal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.diagonal_gap (h : ¬RA18.Conjecture) : ∃ ε, 0 < ε ∧ ∀ᶠ (j : ℕ) in Filter.atTop, 1 + ε < RA18.normalizedSq j (j ^ 2)
+'RA18.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Curvature.Data.descent {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] (D : RA18.Curvature.Data ι κ) :
+  ∃ t,
+    ContinuousAt (D.varied t) 0 ∧
+      ContinuousAt (D.probe t) 0 ∧
+        D.varied t 0 = D.P ∧
+          D.probe t 0 = D.z ∧
+            ∀ (τ : ℝ),
+              0 < τ →
+                (D.varied t τ).IsSymm ∧
+                  D.varied t τ * D.varied t τ = D.varied t τ ∧
+                    (D.varied t τ).trace = D.P.trace ∧
+                      (∀ (i : κ) (j : ι), D.probe t τ i j = 0 ↔ D.z i j = 0) ∧
+                        (∀ (i : κ), D.probe t τ i ⬝ᵥ D.probe t τ i = 1) ∧
+                          RA18.Curvature.Data.cost (D.varied t τ) (D.probe t τ) < RA18.Curvature.Data.cost D.P D.z
+'RA18.Curvature.Data.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.mass_iff {r : ℕ} (hr : 0 < r) {s : ℝ} (hs : 0 ≤ s) : RA18.Higher.Mass r s ↔ RA18.ceilingSq r * s ≤ 1
+'RA18.mass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.mass_one_iff {r : ℕ} (hr : 0 < r) : RA18.Higher.Mass r 1 ↔ ∀ (n : ℕ), r < n → RA18.statement n r
+'RA18.mass_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.compact_levels (r : ℕ) : IsCompact (RA18.Contact.levels r)
+'RA18.Contact.compact_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.attainment {r : ℕ} (hr : 0 < r) : IsLeast (RA18.Contact.levels r) (RA18.ceilingSq r)⁻¹
+'RA18.Contact.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.strict_three : RA18.ceilingSq 3 < 8 / 7
+'RA18.Contact.strict_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.shifted_three : RA18.Higher.Both 3 (43 / 49)
+'RA18.shifted_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.shifted_mass_lower {ι : Type} [Fintype ι] [Nonempty ι] {A : RA18.Frame ι 3} {w : ι → ℝ} (ha : RA18.full A)
+  (hw : ∀ (i : ι), 0 < w i) (hf : RA18.Contact.Feasible A w) : 43 / 49 < RA18.Contact.mass w
+'RA18.Contact.shifted_mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.strict_shifted : RA18.ceilingSq 3 < 49 / 43
+'RA18.Contact.strict_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Fourth.Spin.Icosa.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.blend_three : RA18.Higher.Both 3 (10 / 11)
+'RA18.blend_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Contact.strict_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.t_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.spin_three : RA18.Higher.Both 3 (9 / 10)
+'RA18.spin_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.strict_spin : RA18.ceilingSq 3 < 10 / 9
+'RA18.Contact.strict_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_spin {n : ℕ} (hn : 3 < n) : RA18.t 3 n = RA18.t (n - 3) n ∧ RA18.t 3 n ^ 2 < 10 / 9 * ↑n
+'RA18.t_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_shifted {n : ℕ} (hn : 3 < n) : RA18.t 3 n = RA18.t (n - 3) n ∧ RA18.t 3 n ^ 2 < 49 / 43 * ↑n
+'RA18.t_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.Recompress.volume {ι : Type} {r : ℕ} [Fintype ι] [DecidableEq ι] (A : RA18.Frame ι r) (d : ι → ℝ)
+  (hd : ∀ (i : ι), 0 ≤ d i) (ha : RA18.Volume.isotropic A d) :
+  ∃ S, S.card = r ∧ RA18.Volume.Recompress.constant r ≤ (RA18.Volume.rowGram A S).det * (∑ i, d i) ^ r
+'RA18.Volume.Recompress.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.Recompress.formula (r : ℕ) :
+  RA18.Volume.Recompress.constant r = ↑r ^ r * ↑(r + 1).factorial * (↑r + 2) / (2 * (↑r + 2) ^ r)
+'RA18.Volume.Recompress.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.Recompress.three {ι : Type} [Fintype ι] [DecidableEq ι] (A : RA18.Frame ι 3) (d : ι → ℝ)
+  (hd : ∀ (i : ι), 0 ≤ d i) (ha : RA18.Volume.isotropic A d) (h : ∑ i, d i = 3) :
+  ∃ S, S.card = 3 ∧ 12 / 25 ≤ (RA18.Volume.rowGram A S).det
+'RA18.Volume.Recompress.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.Recompress.anchored {ι : Type} {r : ℕ} [Fintype ι] [DecidableEq ι] (A : RA18.Frame ι (r + 1)) (d : ι → ℝ)
+  (hd : ∀ (i : ι), 0 ≤ d i) (ha : RA18.Volume.isotropic A d) (i : ι) (hi : A i ≠ 0) :
+  ∃ S,
+    S.card = r + 1 ∧
+      i ∈ S ∧ A i ⬝ᵥ A i * RA18.Volume.Recompress.constant r ≤ (RA18.Volume.rowGram A S).det * (∑ j, d j - d i) ^ r
+'RA18.Volume.Recompress.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Joint.volume_cut {ι : Type} [Fintype ι] (a y z l m : ι → ℝ) {r d : ℝ} (ha : a ⬝ᵥ a = 1) (hy : y ⬝ᵥ y = 1)
+  (hz : z ⬝ᵥ z = 1) (hr : 0 ≤ r) (hd : 0 ≤ d) (h : RA18.Joint.Bound l m r) (hv : RA18.Joint.det3sq a y z ≤ d ^ 2) :
+  (l ⬝ᵥ y + m ⬝ᵥ z) ^ 2 ≤ (r + ((l ⬝ᵥ a) ^ 2 + (m ⬝ᵥ a) ^ 2)) * (2 + 2 * d)
+'RA18.Joint.volume_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.NearTetra.near_tetra {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (w : ι → ℝ) (hu : ∀ (i : ι), A i ⬝ᵥ A i = 1)
+  (hw : ∀ (i : ι), 0 ≤ w i) (ht : ∑ i, w i = 3) (hi : RA18.Volume.isotropic A w) (i j k : ι)
+  (hm : ∀ (l m n : ι), RA18.NearTetra.Vol (A l) (A m) (A n) ≤ RA18.NearTetra.Vol (A i) (A j) (A k))
+  (h1 : |A j ⬝ᵥ A k| ≤ 1 / 3 + 1 / 2000) (h2 : |A k ⬝ᵥ A i| ≤ 1 / 3 + 1 / 2000) (h3 : |A i ⬝ᵥ A j| ≤ 1 / 3 + 1 / 2000) :
+  ∃ e, RA18.floorAt 3 (RA18.rows A e)
+'RA18.NearTetra.near_tetra' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.RecTwo.paired_tower {ω : ℂ} (hw : RA18.RecTwo.Cube ω) (k : ℕ) :
+  RA18.RecTwo.Paired (RA18.RecTwo.tower ω k) (1 / (2 * 4 ^ k))
+'RA18.RecTwo.paired_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.RecTwo.paired_small {ω : ℂ} (hw : RA18.RecTwo.Cube ω) {k : ℕ} (hk : k ≤ 2) :
+  RA18.RecTwo.PairedBound (RA18.RecTwo.tower ω k) (2 * ↑(Fintype.card (RA18.RecTwo.tower ω k).I))
+'RA18.RecTwo.paired_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.RecTwo.paired_lower {ω : ℂ} (hw : RA18.RecTwo.Cube ω) (k : ℕ) :
+  RA18.RecTwo.Weak (RA18.RecTwo.tower ω k) (1 / RA18.RecTwo.lower k)
+'RA18.RecTwo.paired_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.RecTwo.paired_fails {ω : ℂ} (hw : RA18.RecTwo.Cube ω) {k : ℕ} (hk : 3 ≤ k) (D : (RA18.RecTwo.tower ω k).I → ℂ)
+  (hD : RA18.RecTwo.UnitRow D) (b : (RA18.RecTwo.tower ω k).I → Bool)
+  (hm : 2 * ∑ i, RA18.RecTwo.mass (b i) ≤ Fintype.card (RA18.RecTwo.tower ω k).I) :
+  ∃ p,
+    2 * ↑(Fintype.card (RA18.RecTwo.tower ω k).I) *
+        ∑ i, RA18.RecTwo.retained (b i) (D i * (RA18.RecTwo.tower ω k).eval p i) <
+      ∑ i, Complex.normSq (D i * (RA18.RecTwo.tower ω k).eval p i)
+'RA18.RecTwo.paired_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.RecTwo.phase_bound {ω : ℂ} (hw : RA18.RecTwo.Cube ω) (ha : RA18.RecTwo.Angular ω) (k : ℕ) :
+  RA18.RecTwo.ComponentBound (RA18.RecTwo.tower ω k) (1 + 12 * (73 / 25) ^ k)
+'RA18.RecTwo.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.RecTwo.depth_41 {ω : ℂ} (hw : RA18.RecTwo.Cube ω) (ha : RA18.RecTwo.Angular ω) {k : ℕ} (hk : 41 ≤ k) :
+  RA18.RecTwo.ComponentBound (RA18.RecTwo.tower ω k) (2 * ↑(Fintype.card (RA18.RecTwo.tower ω k).I))
+'RA18.RecTwo.depth_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Complete.exchange {ι : Type} [Fintype ι] {r : ℕ} {B : RA18.Frame ι r} (hc : Fintype.card ι = r + 1)
+  (hu : ∀ (i : ι), B i ⬝ᵥ B i = 1) (hh : RA18.Complete.Spreads B) (y : Fin r → ℝ) (hy : 1 < y ⬝ᵥ y) :
+  ∃ i j, i ≠ j ∧ ∀ (x : Fin r → ℝ), x ≠ 0 → (B i ⬝ᵥ x) ^ 2 + (B j ⬝ᵥ x) ^ 2 < x ⬝ᵥ x + (y ⬝ᵥ x) ^ 2
+'RA18.Complete.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Complete.no_complete {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} {A : RA18.Frame ι r} {w : ι → ℝ} {S : Finset ι}
+  (hf : RA18.Contact.Feasible A w) (hw : RA18.Contact.mass w < 1) (hs : S.card = r + 1)
+  (hp : ∀ (x : Fin r → ℝ), x ≠ 0 → 0 < RA18.Contact.cost A w x) : ¬RA18.Complete.GoodDeletions A w S
+'RA18.Complete.no_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Cuts.complete_iff {r : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {A : RA18.Frame ι r} {S : Finset ι} {w : ι → ℝ}
+  (hw : ∀ (i : ι), 0 < w i) (hm : RA18.Contact.mass w = 1) (hp : ∀ (x : Fin r → ℝ), x ≠ 0 → 0 < RA18.Contact.cost A w x)
+  (hs : S.card = r + 1) (hc : RA18.Complete.GoodDeletions A w S) : RA18.Contact.Feasible A w ↔ RA18.Cuts.TreeForm A w S
+'RA18.Cuts.complete_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Cuts.complete_all {r : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {A : RA18.Frame ι r} {S : Finset ι} {w : ι → ℝ}
+  (hf : RA18.Contact.Feasible A w) (hw : ∀ (i : ι), 0 < w i)
+  (hp : ∀ (x : Fin r → ℝ), x ≠ 0 → 0 < RA18.Contact.cost A w x) (hs : S.card = r + 1)
+  (hc : RA18.Complete.GoodDeletions A w S) :
+  RA18.Contact.mass w = 1 ∧
+    RA18.Cuts.TreeForm A w S ∧
+      (∀ (L : Finset ι), RA18.Cuts.Lines A L → L.card + 1 ≤ 2 * r) ∧
+        ∀ (T : Finset ι),
+          T.card = r →
+            RA18.Cuts.RowBasis A T → RA18.Cuts.Sharp fun x => RA18.Contact.sample A T x - RA18.Contact.cost A w x
+'RA18.Cuts.complete_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Cuts.quartet {r : ℕ} {a b c d y v t : Fin r → ℝ} (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1) (hc : c ⬝ᵥ c = 1)
+  (hd : d ⬝ᵥ d = 1) (A : RA18.Cuts.Pattern a b c d y) (B : RA18.Cuts.Pattern a c b d v)
+  (C : RA18.Cuts.Pattern a d b c t) (x : Fin r → ℝ) (hx : x ≠ 0) :
+  (a ⬝ᵥ x) ^ 2 + (b ⬝ᵥ x) ^ 2 + (c ⬝ᵥ x) ^ 2 + (d ⬝ᵥ x) ^ 2 < x ⬝ᵥ x + (y ⬝ᵥ x) ^ 2 + (v ⬝ᵥ x) ^ 2 + (t ⬝ᵥ x) ^ 2
+'RA18.Cuts.quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Stable.selection {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} {A : RA18.Frame ι r} {S L : Finset ι} {w : ι → ℝ}
+  {m d : ℝ} {p : ι → ι} (C : RA18.Stable.Clusters A w S L p m d) (hw : ∀ (i : ι), 0 ≤ w i)
+  (hs : RA18.Contact.mass w ≤ 1) : ∃ T, RA18.Contact.Covers A w T
+'RA18.Stable.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Stable.boundary {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} {A : RA18.Frame ι r} {S L : Finset ι} {w : ι → ℝ}
+  {m d : ℝ} {p : ι → ι} (C : RA18.Stable.Clusters A w S L p m d) (hf : RA18.Contact.Feasible A w) :
+  RA18.Contact.mass w = 1 ∧ RA18.Stable.total A S = 0 ∧ RA18.Complete.GoodDeletions A w S
+'RA18.Stable.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure RA18.Contact.Extremal {n r : ℕ} (A : RA18.Frame (Fin n) r) (w : Fin n → ℝ) : Prop
+number of parameters: 4
+fields:
+  RA18.Contact.Extremal.rank : RA18.full A
+  RA18.Contact.Extremal.ok : RA18.Contact.Feasible A w
+  RA18.Contact.Extremal.pos : ∀ (i : Fin n), 0 < w i
+  RA18.Contact.Extremal.small : RA18.Contact.mass w < 1
+  RA18.Contact.Extremal.best : ∀ (B : RA18.Frame (Fin n) r),
+      RA18.full B →
+        ∀ (v : Fin n → ℝ),
+          RA18.Contact.Feasible B v →
+            RA18.Contact.mass w ≤ RA18.Contact.mass v ∧
+              (RA18.Contact.mass v = RA18.Contact.mass w → RA18.Contact.magnitude v ≤ RA18.Contact.magnitude w)
+  RA18.Contact.Extremal.persist : ∀ (B : RA18.Frame (Fin n) r),
+      RA18.full B →
+        RA18.Contact.Feasible B w →
+          (∀ (U : RA18.Contact.Choice (Fin n) r), RA18.Contact.Covers B w U → RA18.Contact.Covers A w U) →
+            ∀ (U : RA18.Contact.Choice (Fin n) r), RA18.Contact.Covers A w U → RA18.Contact.Covers B w U
+constructor:
+  RA18.Contact.Extremal.mk {n r : ℕ} {A : RA18.Frame (Fin n) r} {w : Fin n → ℝ} (rank : RA18.full A)
+    (ok : RA18.Contact.Feasible A w) (pos : ∀ (i : Fin n), 0 < w i) (small : RA18.Contact.mass w < 1)
+    (best :
+      ∀ (B : RA18.Frame (Fin n) r),
+        RA18.full B →
+          ∀ (v : Fin n → ℝ),
+            RA18.Contact.Feasible B v →
+              RA18.Contact.mass w ≤ RA18.Contact.mass v ∧
+                (RA18.Contact.mass v = RA18.Contact.mass w → RA18.Contact.magnitude v ≤ RA18.Contact.magnitude w))
+    (persist :
+      ∀ (B : RA18.Frame (Fin n) r),
+        RA18.full B →
+          RA18.Contact.Feasible B w →
+            (∀ (U : RA18.Contact.Choice (Fin n) r), RA18.Contact.Covers B w U → RA18.Contact.Covers A w U) →
+              ∀ (U : RA18.Contact.Choice (Fin n) r), RA18.Contact.Covers A w U → RA18.Contact.Covers B w U) :
+    RA18.Contact.Extremal A w
+@[expose] def RA18.Contact.SwitchObstruction : ℕ → ℕ → Prop :=
+fun R n =>
+  ∃ r,
+    3 ≤ r ∧
+      r ≤ R ∧
+        2 * r ≤ n ∧
+          n ≤ (r + 1).choose 2 ∧
+            ∃ A w,
+              RA18.Contact.Extremal A w ∧
+                n + 2 ≤ Fintype.card (RA18.Contact.Hit A w) ∧
+                  ∀ (T : RA18.Contact.Choice (Fin n) r), r * (n - r) + 1 ≤ ∑ S, (↑↑S \ ↑T).card
+@[expose] def RA18.Sphere.Fixed.ShortReplay : Prop :=
+∀ a ∈ RA18.Sphere.Fixed.shortlist,
+  ∃ p, RA18.Sphere.Fixed.check (RA18.Sphere.Fixed.gridI a.1 a.2.1 a.2.2) RA18.Sphere.Fixed.initial p = true
+RA18.Contact.Extremal.spanning {n r : ℕ} {A : RA18.Frame (Fin n) r} {w : Fin n → ℝ} (ha : RA18.Contact.Extremal A w)
+  (hn : 0 < n) (z : RA18.Contact.Hit A w → Fin r → ℝ) (hz : RA18.Contact.Nulls A w z) (y : Fin r → ℝ)
+  (hy : ∀ (S : RA18.Contact.Hit A w), y ⬝ᵥ z S = 0) : y = 0
+'RA18.Contact.Extremal.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.Extremal.switches {n r : ℕ} {A : RA18.Frame (Fin n) r} {w : Fin n → ℝ} (h : RA18.Contact.Extremal A w)
+  (T : RA18.Contact.Choice (Fin n) r) : r * (n - r) + 1 ≤ ∑ S, (↑↑S \ ↑T).card
+'RA18.Contact.Extremal.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.Extremal.many {n r : ℕ} {A : RA18.Frame (Fin n) r} {w : Fin n → ℝ} (h : RA18.Contact.Extremal A w)
+  (hr : r ≤ n) : n + 2 ≤ Fintype.card (RA18.Contact.Hit A w)
+'RA18.Contact.Extremal.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.switch_band_iff (R : ℕ) : RA18.Band R ↔ ∀ n ≤ (R + 1).choose 2, ¬RA18.Contact.SwitchObstruction R n
+'RA18.Contact.switch_band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.Extremal.cut {n r : ℕ} {A : RA18.Frame (Fin n) r} {w : Fin n → ℝ} (ha : RA18.Contact.Extremal A w)
+  (T : Finset (Fin n)) (x : Fin r → ℝ) (hx : x ≠ 0) (hc : RA18.Contact.sample A T x ≤ RA18.Contact.cost A w x) :
+  n + (r - 1) * (Tᶜ.card - 1) ≤ ∑ i ∈ Tᶜ, RA18.Contact.degree A w i
+'RA18.Contact.Extremal.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.Extremal.cut_strict {n r : ℕ} {A : RA18.Frame (Fin n) r} {w : Fin n → ℝ} (ha : RA18.Contact.Extremal A w)
+  (T : Finset (Fin n)) (hc : ∑ i ∈ Tᶜ, RA18.Contact.degree A w i < n + (r - 1) * (Tᶜ.card - 1)) (x : Fin r → ℝ) :
+  x ≠ 0 → RA18.Contact.cost A w x < RA18.Contact.sample A T x
+'RA18.Contact.Extremal.cut_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.switch_three : RA18.Band 3 ↔ ¬RA18.Contact.SwitchObstruction 3 6
+'RA18.Contact.switch_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.equal_three_sharp {n : ℕ} (hn : 0 < n) (h4 : 4 ∣ n) :
+  ∃ U, RA18.ortho U ∧ RA18.Sphere.EqualLength U ∧ RA18.Sphere.Selected false U ∧ ¬RA18.Sphere.Selected true U
+'RA18.Sphere.equal_three_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.equal_corank_sharp {n r : ℕ} (hn : n = r + 3) (h4 : 4 ∣ n) :
+  ∃ U, RA18.ortho U ∧ RA18.Sphere.EqualLength U ∧ RA18.Sphere.Selected false U ∧ ¬RA18.Sphere.Selected true U
+'RA18.Sphere.equal_corank_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.Fixed.short_count : RA18.Sphere.Fixed.shortlist.length = 830
+'RA18.Sphere.Fixed.short_count' does not depend on any axioms
+RA18.Sphere.Fixed.check_sound {r : RA18.Sphere.Fixed.IB} {W : List RA18.Sphere.Fixed.IT} {p : RA18.Sphere.Fixed.Page}
+  (h : RA18.Sphere.Fixed.check r W p = true) : RA18.Sphere.Fixed.Trees r W
+'RA18.Sphere.Fixed.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.Fixed.root_sound {p : RA18.Sphere.Fixed.Page} {i j k : ℤ} (h : RA18.Sphere.Fixed.checkRoot i j k p = true)
+  (a b : Bool) : RA18.Sphere.Tree (RA18.Sphere.grid i j k) (RA18.Sphere.root a b)
+'RA18.Sphere.Fixed.root_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.Fixed.of_short (h : RA18.Sphere.Fixed.ShortReplay) : RA18.Sphere.Statement
+'RA18.Sphere.Fixed.of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.Fixed.short_equality {ι : Type} [Fintype ι] (h : RA18.Sphere.Fixed.ShortReplay) (A : RA18.Frame ι 3)
+  (d : ι → ℝ) (hu : ∀ (i : ι), A i ⬝ᵥ A i = 1) (hn : ∀ (i : ι), 0 ≤ d i) (hi : RA18.Volume.isotropic A d) :
+  ¬RA18.Sphere.StrictWinner A ↔ RA18.Sphere.Configuration A d
+'RA18.Sphere.Fixed.short_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.Fixed.short_bound {n r : ℕ} (h : RA18.Sphere.Fixed.ShortReplay) (hr : 1 ≤ r) (hn : r < n)
+  (hk : min r (n - r) = 3) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) (he : RA18.Sphere.EqualLength U) :
+  ∃ e, RA18.inverseBound n (RA18.rows U e)
+'RA18.Sphere.Fixed.short_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.Fixed.short_three {n : ℕ} (h : RA18.Sphere.Fixed.ShortReplay) (hn : 0 < n) (V : RA18.Frame (Fin n) 3)
+  (ho : RA18.ortho V) (he : RA18.Sphere.EqualLength V) : ¬RA18.Sphere.Selected true V ↔ RA18.Sphere.Repeated V
+'RA18.Sphere.Fixed.short_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.Fixed.short_corank {n r : ℕ} (h : RA18.Sphere.Fixed.ShortReplay) (hn : n = r + 3) (U : RA18.Frame (Fin n) r)
+  (ho : RA18.ortho U) (he : RA18.Sphere.EqualLength U) :
+  ¬RA18.Sphere.Selected true U ↔ ∃ V, RA18.ortho V ∧ RA18.Sphere.Complement U V ∧ RA18.Sphere.Repeated V
+'RA18.Sphere.Fixed.short_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Sphere.Fixed.short_strict {n r : ℕ} (h : RA18.Sphere.Fixed.ShortReplay) (hr : 1 ≤ r) (hn : r < n)
+  (hk : min r (n - r) = 3) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) (he : RA18.Sphere.EqualLength U)
+  (h4 : ¬4 ∣ n) : RA18.Sphere.Selected true U
+'RA18.Sphere.Fixed.short_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.Extremal.subspace {n r : ℕ} {A : RA18.Frame (Fin n) r} {w : Fin n → ℝ} (ha : RA18.Contact.Extremal A w)
+  (hn : 0 < n) (T : Finset (Fin n)) (L : Submodule ℝ (Fin r → ℝ))
+  (hL : ∀ x ∈ L, RA18.Contact.sample A T x ≤ RA18.Contact.cost A w x) :
+  n + (r - Module.finrank ℝ ↥L) * (Tᶜ.card - Module.finrank ℝ ↥L) ≤ ∑ S, ((↑↑S \ T).card + 1 - Module.finrank ℝ ↥L)
+'RA18.Contact.Extremal.subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Balance.three :
+  RA18.Band 3 ↔
+    ∀ (ι : Type) (x : Fintype ι),
+      Fintype.card ι = 6 →
+        ∀ (A : RA18.Frame ι 3),
+          RA18.full A →
+            ∀ (w : ι → ℝ),
+              (∀ (i : ι), 0 < w i) →
+                (∀ (i : ι), w i < 1) →
+                  ∑ j, w j = 1 → ∀ (i : ι), (∃ x, Matrix.mulVec A x i ≠ 0) → RA18.Balance.Joined A w i
+'RA18.Balance.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Angle.Data.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Angle.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Fourth.Spin.Sharp.cut_spec :
+  910432 / 1000000 < RA18.Fourth.Spin.Sharp.cut ∧
+    RA18.Fourth.Spin.Sharp.cut < 910433 / 1000000 ∧ RA18.Fourth.Spin.Icosa.f RA18.Fourth.Spin.Sharp.cut = 0
+'RA18.Fourth.Spin.Sharp.cut_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Fourth.Spin.Sharp.universal_iff {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
+  (∀ (κ : Type) [inst : Fintype κ] (A : RA18.Frame κ 3) (d : κ → ℝ),
+      (∀ (i : κ), 0 < d i) →
+        ∑ i, d i = 1 → RA18.Fourth.Balanced A d → 0 < RA18.Fourth.objective (RA18.Fourth.T A d) (RA18.Fourth.R A d) s) ↔
+    s < RA18.Fourth.Spin.Sharp.cut
+'RA18.Fourth.Spin.Sharp.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Fourth.Spin.Sharp.endpoint {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (d : ι → ℝ) (hd : ∀ (i : ι), 0 < d i)
+  (hs : ∑ i, d i = 1) (hb : RA18.Fourth.Balanced A d) :
+  0 ≤ RA18.Fourth.objective (RA18.Fourth.T A d) (RA18.Fourth.R A d) RA18.Fourth.Spin.Sharp.cut ∧
+    (RA18.Fourth.objective (RA18.Fourth.T A d) (RA18.Fourth.R A d) RA18.Fourth.Spin.Sharp.cut = 0 ↔
+      RA18.Fourth.R A d = 1 ∧ RA18.Fourth.T A d = RA18.Fourth.Spin.Icosa.tensor)
+'RA18.Fourth.Spin.Sharp.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.strict_sharp : RA18.ceilingSq 3 < RA18.Fourth.Spin.Sharp.cut⁻¹
+'RA18.Contact.strict_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_sharp {n : ℕ} (hn : 3 < n) : RA18.t 3 n = RA18.t (n - 3) n ∧ RA18.t 3 n ^ 2 < RA18.Fourth.Spin.Sharp.cut⁻¹ * ↑n
+'RA18.t_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.strict_beyond : RA18.ceilingSq 3 < 67 / 61
+'RA18.Contact.strict_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.beyond_three : RA18.Higher.Both 3 (61 / 67)
+'RA18.beyond_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_beyond {n : ℕ} (hn : 3 < n) : RA18.t 3 n = RA18.t (n - 3) n ∧ RA18.t 3 n ^ 2 < 67 / 61 * ↑n
+'RA18.t_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.FlagVar.finite_variance {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (A : RA18.Frame ι r)
+  (ha : Matrix.transpose A * A = 1) (hr : 20 ≤ r) (hm : r + 20 ≤ Fintype.card ι) :
+  RA18.Volume.FlagVar.C A 1 ^ 42 / RA18.Volume.FlagVar.loss - 3 * RA18.Volume.FlagVar.rho (Fintype.card ι) r ≤
+    RA18.Volume.FlagVar.C A 2 - RA18.Volume.FlagVar.C A 1 ^ 2
+'RA18.Volume.FlagVar.finite_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.FlagVar.nonconcentration (n r : ℕ → ℕ) (A : (j : ℕ) → RA18.Frame (Fin (n j)) (r j))
+  (ha : ∀ (j : ℕ), Matrix.transpose (A j) * A j = 1) (hr : Filter.Tendsto r Filter.atTop Filter.atTop)
+  (hm : Filter.Tendsto (fun j => n j - r j) Filter.atTop Filter.atTop)
+  (hv :
+    Filter.Tendsto (fun j => RA18.Volume.FlagVar.C (A j) 2 - RA18.Volume.FlagVar.C (A j) 1 ^ 2) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun j => RA18.Volume.FlagVar.C (A j) 1) Filter.atTop (nhds 0)
+'RA18.Volume.FlagVar.nonconcentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Opposite.disjoint {c a b d e f g h i : ℝ} (ha : -c < a ∧ a < c) (hb : -c < b ∧ b < c) (hd : -c < d ∧ d < c)
+  (he : -c < e ∧ e < c) (hf : -c < f ∧ f < c) (hg : -c < g ∧ g < c) (hh : -c < h ∧ h < c) (hi : -c < i ∧ i < c)
+  (s₁ : RA18.Opposite.same (a + d) (f + h)) (s₂ : RA18.Opposite.same (b + e) (g + i))
+  (r₁ : RA18.Opposite.crossed c (a + e) (f - i)) (r₂ : RA18.Opposite.crossed c (b + d) (g - h))
+  (p : RA18.Opposite.farther (a - b) (f - g)) (q : RA18.Opposite.farther (h + i) (d + e)) :
+  0 ≤ (a - b) * (d - e) * ((f + g) * (h + i))
+'RA18.Opposite.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Design.triple {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (d : ι → ℝ) (h : RA18.Spin.Design.IsDesign A d) :
+  ∃ i j k,
+    i ≠ j ∧
+      i ≠ k ∧
+        j ≠ k ∧
+          0 < d k ∧
+            (∀ (u v : ι), |A i ⬝ᵥ A j| ≤ |A u ⬝ᵥ A v|) ∧
+              ∀ (z : RA18.Spin.Design.V), z ⬝ᵥ z ≤ 3 * ((A i ⬝ᵥ z) ^ 2 + (A j ⬝ᵥ z) ^ 2 + (A k ⬝ᵥ z) ^ 2)
+'RA18.Spin.Design.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Design.select {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (d : ι → ℝ) (h : RA18.Spin.Design.IsDesign A d) :
+  ∃ e, RA18.floorAt 3 (RA18.rows A e)
+'RA18.Spin.Design.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Design.weighted {ι : Type} [Fintype ι] (A : RA18.Frame ι 3) (d : ι → ℝ) (h : RA18.Spin.Design.IsDesign A d) :
+  ∃ e, ∀ (z : RA18.Spin.Design.V), ∑ i, d i * (A i ⬝ᵥ z) ^ 2 ≤ ∑ j, (A (e j) ⬝ᵥ z) ^ 2
+'RA18.Spin.Design.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Design.uniform {n : ℕ} (hn : 3 < n) (A U : RA18.Frame (Fin n) 3)
+  (h : RA18.Spin.Design.IsDesign A fun x => 1 / ↑n) (hU : ∀ (i : Fin n), U i = √(3 / ↑n) • A i) :
+  ∃ e, RA18.floorAt n (RA18.rows U e)
+'RA18.Spin.Design.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Angle.Data.shifted.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {x y : ι → ℝ} {N : Matrix ι ι ℝ} {L : ℝ}
+  (h : RA18.Angle.Data x y N) (d : ι → ℝ) (hd : ∀ (i : ι), 0 ≤ d i) (hL0 : 0 ≤ L)
+  (hL : ∀ (v : ι → ℝ), v ⬝ᵥ N.mulVec v ≤ L * v ⬝ᵥ v) (ht : 1 ≤ ∑ i, RA18.Angle.excess x y N d i)
+  (hs : 1 + RA18.Angle.size N ^ 2 + 2 * L < (∑ i, RA18.Angle.excess x y N d i) ^ 2) :
+  ∃ e, ((RA18.Angle.plane x y - N - Matrix.diagonal d).submatrix ⇑e ⇑e).PosDef
+'RA18.Angle.Data.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Angle.Data.linear.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {x y : ι → ℝ} {N : Matrix ι ι ℝ}
+  (h : RA18.Angle.Data x y N) (d : ι → ℝ) (hd : ∀ (i : ι), 0 ≤ d i) (ht : N.trace + RA18.Angle.size N + ∑ i, d i < 1) :
+  ∃ e, ((RA18.Angle.plane x y - N - Matrix.diagonal d).submatrix ⇑e ⇑e).PosDef
+'RA18.Angle.Data.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Angle.Data.closed.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {x y : ι → ℝ} {N : Matrix ι ι ℝ}
+  (h : RA18.Angle.Data x y N) (d : ι → ℝ) (hd : ∀ (i : ι), 0 ≤ d i) (ht : N.trace + RA18.Angle.size N + ∑ i, d i ≤ 1) :
+  ∃ e, ((RA18.Angle.plane x y - N - Matrix.diagonal d).submatrix ⇑e ⇑e).PosSemidef
+'RA18.Angle.Data.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.inverse {ι : Type} [Fintype ι] (U : RA18.Frame ι 3) (h6 : Fintype.card ι = 6) (a c δ t : ℝ)
+  (h : RA18.Spin.Six.Parameters a c δ t) (hp : RA18.Spin.Six.Patch U a c δ) (ha : 2 * c < a) (w : ι → ℝ)
+  (hn : ∀ (i : ι), 0 ≤ w i) (hs : ∑ i, w i ≤ t) :
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin 3 → ℝ),
+        (((RA18.rows U e)⁻¹.mulVec fun j => √(w (e j)) * y j) ⬝ᵥ (RA18.rows U e)⁻¹.mulVec fun j => √(w (e j)) * y j) ≤
+          y ⬝ᵥ y
+'RA18.Spin.Six.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.select {ι : Type} [Fintype ι] (U : RA18.Frame ι 3) (h6 : Fintype.card ι = 6) (a c δ t : ℝ)
+  (h : RA18.Spin.Six.Parameters a c δ t) (hp : RA18.Spin.Six.Patch U a c δ) (w : ι → ℝ) (hn : ∀ (i : ι), 0 ≤ w i)
+  (hs : ∑ i, w i ≤ t) :
+  ∃ e,
+    ∀ (y : Fin 3 → ℝ), ∑ i, w (e i) * y i ^ 2 ≤ (RA18.rows U e).transpose.mulVec y ⬝ᵥ (RA18.rows U e).transpose.mulVec y
+'RA18.Spin.Six.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.neighborhood {ι : Type} [Fintype ι] (U : RA18.Frame ι 3) (h6 : Fintype.card ι = 6)
+  (hd : ∀ (i : ι), 49 / 100 ≤ U i ⬝ᵥ U i ∧ U i ⬝ᵥ U i ≤ 3 / 5)
+  (ho : ∀ (i j : ι), i ≠ j → 22 / 100 ≤ |U i ⬝ᵥ U j| ∧ |U i ⬝ᵥ U j| ≤ 23 / 100) (w : ι → ℝ) (hn : ∀ (i : ι), 0 ≤ w i)
+  (hs : ∑ i, w i ≤ 1) :
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin 3 → ℝ),
+        (((RA18.rows U e)⁻¹.mulVec fun j => √(w (e j)) * y j) ⬝ᵥ (RA18.rows U e)⁻¹.mulVec fun j => √(w (e j)) * y j) ≤
+          y ⬝ᵥ y
+'RA18.Spin.Six.neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.icosahedral {ι : Type} [Fintype ι] (U : RA18.Frame ι 3) (h6 : Fintype.card ι = 6)
+  (hd : ∀ (i : ι), U i ⬝ᵥ U i = 1 / 2) (ho : ∀ (i j : ι), i ≠ j → (U i ⬝ᵥ U j) ^ 2 = 1 / 20) (w : ι → ℝ)
+  (hn : ∀ (i : ι), 0 ≤ w i) (hs : ∑ i, w i ≤ 27 / 25) :
+  ∃ e,
+    (RA18.rows U e).det ≠ 0 ∧
+      ∀ (y : Fin 3 → ℝ),
+        (((RA18.rows U e)⁻¹.mulVec fun j => √(w (e j)) * y j) ⬝ᵥ (RA18.rows U e)⁻¹.mulVec fun j => √(w (e j)) * y j) ≤
+          y ⬝ᵥ y
+'RA18.Spin.Six.icosahedral' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Angle.general_pair.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (x y : ι → ℝ) (N : Matrix ι ι ℝ) (d : ι → ℝ)
+  (hx : x ⬝ᵥ x = 1) (hy : y ⬝ᵥ y = 1) (ho : x ⬝ᵥ y = 0) (hN : N.PosSemidef) (hd : ∀ (i : ι), 0 ≤ d i)
+  (ht : N.trace + RA18.Angle.size N + ∑ i, d i ≤ 1) :
+  ∃ e, ((RA18.Angle.plane x y - N - Matrix.diagonal d).submatrix ⇑e ⇑e).PosSemidef
+'RA18.Angle.general_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Angle.free_strict.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {x y : ι → ℝ} {N : Matrix ι ι ℝ}
+  (h : RA18.Angle.Data x y 0) (hN : N.PosSemidef) (d : ι → ℝ) (hd : ∀ (i : ι), 0 ≤ d i)
+  (ht : 1 + RA18.Angle.size N < ∑ i, RA18.Angle.excess x y N d i) :
+  ∃ e, ((RA18.Angle.plane x y - N - Matrix.diagonal d).submatrix ⇑e ⇑e).PosDef
+'RA18.Angle.free_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Angle.free_linear.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {x y : ι → ℝ} {N : Matrix ι ι ℝ}
+  (h : RA18.Angle.Data x y 0) (hN : N.PosSemidef) (d : ι → ℝ) (hd : ∀ (i : ι), 0 ≤ d i)
+  (ht : N.trace + RA18.Angle.size N + ∑ i, d i < 1) :
+  ∃ e, ((RA18.Angle.plane x y - N - Matrix.diagonal d).submatrix ⇑e ⇑e).PosDef
+'RA18.Angle.free_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Angle.free_closed.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {x y : ι → ℝ} {N : Matrix ι ι ℝ}
+  (h : RA18.Angle.Data x y 0) (hN : N.PosSemidef) (d : ι → ℝ) (hd : ∀ (i : ι), 0 ≤ d i)
+  (ht : N.trace + RA18.Angle.size N + ∑ i, d i ≤ 1) :
+  ∃ e, ((RA18.Angle.plane x y - N - Matrix.diagonal d).submatrix ⇑e ⇑e).PosSemidef
+'RA18.Angle.free_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.Exact.large :
+  RA18.Spin.Six.Exact.τ - 4 * RA18.Spin.Six.Exact.d < 1 / 10 ∧
+    RA18.Spin.Six.Exact.τ < 2 * RA18.Spin.Six.Exact.h + 2 * RA18.Spin.Six.Exact.d ∧
+      RA18.Spin.Six.Exact.Allow RA18.Spin.Six.Exact.h (1 / 10) (1 / 10)
+'RA18.Spin.Six.Exact.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.Exact.vertices :
+  RA18.Spin.Six.Exact.Capacity RA18.Spin.Six.Exact.b 0 0 RA18.Spin.Six.Exact.g RA18.Spin.Six.Exact.f ∧
+    RA18.Spin.Six.Exact.Capacity RA18.Spin.Six.Exact.e RA18.Spin.Six.Exact.e 0 (4 / 5 - RA18.Spin.Six.Exact.s / 5)
+        (4 / 5 - RA18.Spin.Six.Exact.s / 5) ∧
+      RA18.Spin.Six.Exact.Capacity RA18.Spin.Six.Exact.k RA18.Spin.Six.Exact.k RA18.Spin.Six.Exact.k
+          (1 / 2 - RA18.Spin.Six.Exact.s / 15) (1 / 2 - RA18.Spin.Six.Exact.s / 15) ∧
+        RA18.Spin.Six.Exact.Capacity RA18.Spin.Six.Exact.d 0 0 RA18.Spin.Six.Exact.d RA18.Spin.Six.Exact.f ∧
+          RA18.Spin.Six.Exact.Capacity RA18.Spin.Six.Exact.d RA18.Spin.Six.Exact.d 0 RA18.Spin.Six.Exact.d
+              RA18.Spin.Six.Exact.d ∧
+            RA18.Spin.Six.Exact.Capacity RA18.Spin.Six.Exact.d RA18.Spin.Six.Exact.d RA18.Spin.Six.Exact.d
+              RA18.Spin.Six.Exact.d RA18.Spin.Six.Exact.d
+'RA18.Spin.Six.Exact.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.Exact.budget :
+  (∀ (i : Fin 6), 0 ≤ RA18.Spin.Six.Exact.W i) ∧ ∑ i, RA18.Spin.Six.Exact.W i = RA18.Spin.Six.Exact.τ
+'RA18.Spin.Six.Exact.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.Exact.witness (i j k : Fin 6) (hij : i < j) (hjk : j < k) :
+  RA18.Spin.Six.Exact.Delta (RA18.Spin.Six.Exact.W i) (RA18.Spin.Six.Exact.W j) (RA18.Spin.Six.Exact.W k)
+        (RA18.Spin.Six.Exact.S i j * RA18.Spin.Six.Exact.S i k * RA18.Spin.Six.Exact.S j k) ≤
+      0 ∨
+    (1 / 2 - RA18.Spin.Six.Exact.W i) * (1 / 2 - RA18.Spin.Six.Exact.W j) ≤ RA18.Spin.Six.Exact.c ^ 2
+'RA18.Spin.Six.Exact.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.Exact.low_case (x y z U V W : ℝ) (hx : x ≤ RA18.Spin.Six.Exact.d) (hy : y ≤ x) (hz : z ≤ y) (hn : 0 ≤ z)
+  (hc : RA18.Spin.Six.Exact.ν * (RA18.Spin.Six.Exact.L - x) ≤ x + y + z)
+  (ht : x + y + z + U + V + W ≤ RA18.Spin.Six.Exact.τ) :
+  RA18.Spin.Six.Exact.Allow U x z ∨ RA18.Spin.Six.Exact.Allow V y z ∨ RA18.Spin.Six.Exact.Allow W y z
+'RA18.Spin.Six.Exact.low_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Spin.Six.Exact.alternatives (x y z U V W : ℝ) (hy : y ≤ x) (hz : z ≤ y) (hn : 0 ≤ z) (hu : x ≤ U) (hv : x ≤ V)
+  (hw : x ≤ W) (ht : x + y + z + U + V + W ≤ RA18.Spin.Six.Exact.τ) :
+  RA18.Spin.Six.Exact.Allow x y z ∧
+    (RA18.Spin.Six.Exact.Negative x y z ∨
+      RA18.Spin.Six.Exact.Allow U x z ∨ RA18.Spin.Six.Exact.Allow V y z ∨ RA18.Spin.Six.Exact.Allow W y z)
+'RA18.Spin.Six.Exact.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Projector.factor {n r : ℕ} (P : Matrix (Fin n) (Fin n) ℝ) (hh : P.IsHermitian) (hp : P * P = P)
+  (ht : P.trace = ↑r) : ∃ U, RA18.ortho U ∧ U * Matrix.transpose U = P
+'RA18.Projector.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Projector.properties {n r : ℕ} {U : RA18.Frame (Fin n) r} (ho : RA18.ortho U) :
+  (U * Matrix.transpose U).IsHermitian ∧
+    U * Matrix.transpose U * (U * Matrix.transpose U) = U * Matrix.transpose U ∧ (U * Matrix.transpose U).trace = ↑r
+'RA18.Projector.properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Projector.statement_iff {n r : ℕ} (hn : 0 < n) : RA18.statement n r ↔ RA18.Projector.principal n r
+'RA18.Projector.statement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Projector.conjecture_iff : RA18.Conjecture ↔ ∀ (n r : ℕ), 1 ≤ r → r < n → RA18.Projector.principal n r
+'RA18.Projector.conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Seven.distinct {ι : Type} [DecidableEq ι] {u v : ι → ℝ} (hu : RA18.Seven.Wide u) (hv : RA18.Seven.Wide v)
+  (hn : RA18.Seven.Apart u v) (x : ι → ℝ) (a b : ℝ)
+  (h : Matrix.diagonal x + a • Matrix.vecMulVec u u + b • Matrix.vecMulVec v v = 0) : x = 0 ∧ a = 0 ∧ b = 0
+'RA18.Seven.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Seven.two_more {ι : Type} [DecidableEq ι] {u : ι → ℝ} (hu : RA18.Seven.Wide u) (i : ι) (v w : ι → ℝ)
+  (hvw : ∀ (b c : ℝ), (∀ (j : ι), i ≠ j → b * v j + c * w j = 0) → b = 0 ∧ c = 0) (x : ι → ℝ) (a b c : ℝ)
+  (h : Matrix.diagonal x + a • Matrix.vecMulVec u u + b • RA18.Seven.cross i v + c • RA18.Seven.cross i w = 0) :
+  x = 0 ∧ a = 0 ∧ b = 0 ∧ c = 0
+'RA18.Seven.two_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Seven.bad_principal {n r : ℕ} (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U) (hr : 0 < r) (hn : r < n)
+  (w : Fin n → ℝ) (hw : ∀ (i : Fin n), 0 < w i) (hs : ∑ i, w i < 1)
+  (hd : ∀ (e : Fin r ↪ Fin n), ((U * Matrix.transpose U - Matrix.diagonal w).submatrix ⇑e ⇑e).det ≤ 0) : ¬RA18.Band r
+'RA18.Seven.bad_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Seven.Chart.idempotent {G : RA18.Seven.Sym} {x u : RA18.Seven.Ix → ℝ} {t : ℝ} (h : RA18.Seven.Chart G x u t) :
+  RA18.Seven.Chart.proj G x u t * RA18.Seven.Chart.proj G x u t = RA18.Seven.Chart.proj G x u t
+'RA18.Seven.Chart.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Seven.Chart.refutes {G : RA18.Seven.Sym} {x u : RA18.Seven.Ix → ℝ} {t : ℝ} (h : RA18.Seven.Chart G x u t)
+  (hd : ∀ (e : Fin 3 ↪ RA18.Seven.Ix), (Matrix.submatrix G ⇑e ⇑e).det ≤ 0) : ¬RA18.Band 3 ∧ ¬RA18.Conjecture
+'RA18.Seven.Chart.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Seven.Fiber.candidate {ι : Type} [Finite ι] {V : Set ℝ} (ho : IsOpen V) (g : ι → ℝ → ℝ)
+  (hg : ∀ (i : ι), Continuous (g i)) (S L s l : ℝ → ℝ) (hs : ∀ (y : ℝ), HasDerivAt S (s y) y)
+  (hl : ∀ (y : ℝ), HasDerivAt L (l y) y) (hp : ∀ y ∈ V, 0 < S y ∧ 0 < L y) (q : ℝ → ℝ)
+  (hq : ∀ (y : ℝ), q y = 2 * s y * L y - S y * l y) (M : ℝ)
+  (hm : ∀ y ∈ RA18.Seven.Fiber.feasible V g, S y ^ 2 / L y ≤ M)
+  (hc : IsCompact {y | y ∈ RA18.Seven.Fiber.feasible V g ∧ S y ^ 2 / L y = M})
+  (he : {y | y ∈ RA18.Seven.Fiber.feasible V g ∧ S y ^ 2 / L y = M}.Nonempty) :
+  ∃ y ∈ RA18.Seven.Fiber.feasible V g,
+    S y ^ 2 / L y = M ∧ ((∃ i, RA18.Seven.Fiber.root (g i) y) ∨ RA18.Seven.Fiber.root q y)
+'RA18.Seven.Fiber.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Seven.Fiber.numerator (a b c A B C D E t : ℝ) :
+  RA18.Seven.Fiber.numer a b c A B C D E t =
+    2 * (b + 2 * c * t) * RA18.Seven.Fiber.quart A B C D E t -
+      RA18.Seven.Fiber.quad a b c t * (B + 2 * C * t + 3 * D * t ^ 2 + 4 * E * t ^ 3)
+'RA18.Seven.Fiber.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Seven.Fiber.affine (a b A B C t : ℝ) :
+  RA18.Seven.Fiber.numer a b 0 A B C 0 0 t = 2 * b * A - a * B + (b * B - 2 * a * C) * t
+'RA18.Seven.Fiber.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Seven.Fiber.finite_candidates {n k : ℕ} (g : Fin n → ℝ → ℝ) (q : ℝ → ℝ)
+  (hg : ∀ (i : Fin n), ∃ p, p.natDegree ≤ 2 ∧ (fun t => Polynomial.eval t p) = g i)
+  (hq : ∃ p, p.natDegree ≤ k ∧ (fun t => Polynomial.eval t p) = q) :
+  ∃ U, U.card ≤ n * 2 + k ∧ ∀ (t : ℝ), (∃ i, RA18.Seven.Fiber.root (g i) t) ∨ RA18.Seven.Fiber.root q t → t ∈ U
+'RA18.Seven.Fiber.finite_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Volume.Shell.exact_distance {ι : Type} [DecidableEq ι] {r : ℕ} [Fintype ι] (U : RA18.Frame ι r) (ho : RA18.ortho U)
+  (B : Finset ι) (j : ℕ) (t : ℝ) (ht : 0 ≤ t) (hp : ∀ x ∈ Set.Icc 0 t, 0 < RA18.Volume.Shell.sumAt U B j x) :
+  ∃ S, S.card = r ∧ (S \ B).card = j ∧ (RA18.Volume.realGram U S - t • 1).PosDef
+'RA18.Volume.Shell.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Contact.strict_wave : RA18.ceilingSq 3 < 200 / 183
+'RA18.Contact.strict_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_wave {n : ℕ} (hn : 3 < n) : RA18.t 3 n = RA18.t (n - 3) n ∧ RA18.t 3 n ^ 2 < 200 / 183 * ↑n
+'RA18.t_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.wave_three : RA18.Higher.Both 3 (183 / 200)
+'RA18.wave_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Grid.sound {n r : ℕ} {Z : Matrix (Fin n) (Fin r) ℤ} (hn : 0 < n) (h : RA18.Grid.good Z) : ¬RA18.statement n r
+'RA18.Grid.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Grid.certificate {n r : ℕ} (hn : 8 ≤ n) (hr : r ≤ n) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U)
+  (h : ∀ (e : Fin r ↪ Fin n), ∃ x, x ⬝ᵥ x = 1 ∧ RA18.gap U e x ≤ -1 / ↑n) :
+  RA18.Grid.good (Matrix.map U (RA18.Grid.digit n)) ∧
+    (Set.range (Matrix.map U (RA18.Grid.digit n))).ncard ≤ (Set.range U).ncard
+'RA18.Grid.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Grid.test_iff (n r : ℕ) : RA18.Grid.test n r = true ↔ ∃ Z, RA18.Grid.good Z
+'RA18.Grid.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Grid.sparseTest_iff (n r k : ℕ) :
+  RA18.Grid.sparseTest n r k = true ↔ ∃ Z, RA18.Grid.good Z ∧ (Set.range Z).ncard ≤ k
+'RA18.Grid.sparseTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.sparse_margin {n m r H : ℕ} (hr : 0 < r) (hp : RA18.Height.HasPolynomial r H) (hm : r < m)
+  (h : ¬RA18.statement m r) (hn : n = RA18.Height.rowsNeeded r H) :
+  ∃ U,
+    RA18.ortho U ∧
+      (Set.range U).ncard ≤ RA18.Higher.count r ∧ ∀ (e : Fin r ↪ Fin n), ∃ x, x ⬝ᵥ x = 1 ∧ RA18.gap U e x ≤ -1 / ↑n
+'RA18.Height.sparse_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.exists_design {r : ℕ} (hr : 0 < r) :
+  ∃ m ≤ RA18.Higher.count r,
+    RA18.Penalty.Attains (RA18.Height.objective m r) (RA18.Height.penalty m r) (1 - (RA18.ceilingSq r)⁻¹)
+'RA18.Height.exists_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Penalty.station {ι : Type} [Fintype ι] [DecidableEq ι] (g p : MvPolynomial ι ℤ) (v : ℝ)
+  (h : RA18.Penalty.Attains g p v) (d : ℕ) (_hd : 0 < d) : RA18.Penalty.Station g p v d
+'RA18.Penalty.station' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Penalty.table_eval {ι : Type} [Fintype ι] [DecidableEq ι] {d : ℕ} (g p : RA18.Penalty.Expr ι)
+  (hd : d = RA18.Penalty.exponent g p) (z : ι → ℝ) (t : ℝ)
+  (eq :
+    ∀ (i : ι),
+      t ^ 2 * z i ^ d =
+        t * RA18.Penalty.val ((MvPolynomial.pderiv i) g) z - RA18.Penalty.val ((MvPolynomial.pderiv i) p) z) :
+  ((RA18.Penalty.table g p d).map ⇑(RA18.Penalty.ev t)).mulVec (RA18.Penalty.vector d z) =
+    (t ^ (2 * RA18.Penalty.fuel g d) * RA18.Penalty.val g z) • RA18.Penalty.vector d z
+'RA18.Penalty.table_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Penalty.output_correct {κ : Type} [Fintype κ] [DecidableEq κ] (B : Matrix κ κ (Polynomial ℤ)) (L : ℕ) (t y : ℕ → ℝ)
+  (v : ℝ) (ht : ∀ (n : ℕ), t n ≠ 0) (ht0 : Filter.Tendsto t Filter.atTop (nhds 0))
+  (hy : Filter.Tendsto y Filter.atTop (nhds v))
+  (h : ∀ (n : ℕ), ∃ x, x ≠ 0 ∧ (B.map ⇑(RA18.Penalty.ev (t n))).mulVec x = (t n ^ L * y n) • x) :
+  RA18.Penalty.output B L ≠ 0 ∧ (RA18.Penalty.ev v) (RA18.Penalty.output B L) = 0
+'RA18.Penalty.output_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Penalty.annihilates {ι : Type} [Fintype ι] [DecidableEq ι] (g p : RA18.Penalty.Expr ι) (v : ℝ)
+  (h : RA18.Penalty.Attains g p v) :
+  RA18.Penalty.equationFor g p ≠ 0 ∧ (RA18.Penalty.ev v) (RA18.Penalty.equationFor g p) = 0
+'RA18.Penalty.annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Penalty.output_weight {ι : Type} [Fintype ι] [DecidableEq ι] (g p : RA18.Penalty.Expr ι) (d L : ℕ) :
+  RA18.Height.weight (RA18.Penalty.output (RA18.Penalty.table g p d) L) ≤ RA18.Penalty.weightBound g p d
+'RA18.Penalty.output_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.explicit_bound {m r : ℕ} (hm : m ≤ RA18.Higher.count r) :
+  RA18.Penalty.weightBound (RA18.Height.objective m r) (RA18.Height.penalty m r)
+      (RA18.Penalty.exponent (RA18.Height.objective m r) (RA18.Height.penalty m r)) ≤
+    RA18.Height.explicitHeight r
+'RA18.Height.explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.algebraic {r : ℕ} (hr : 0 < r) : IsAlgebraic ℤ (RA18.ceilingSq r)
+'RA18.Height.algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.fixed_rank_iff {r : ℕ} (hr : 0 < r) :
+  (∀ (m : ℕ), r < m → RA18.statement m r) ↔ ¬RA18.Height.witness (RA18.Height.cutoff r) r
+'RA18.Height.fixed_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.single_size {r : ℕ} (hr : 0 < r) :
+  (∀ (m : ℕ), r < m → RA18.statement m r) ↔ RA18.statement (RA18.Height.cutoff r) r
+'RA18.Height.single_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.conjecture_iff : RA18.Conjecture ↔ ∀ (r : ℕ), 0 < r → ¬RA18.Height.witness (RA18.Height.cutoff r) r
+'RA18.Height.conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.polynomial_explicit {r : ℕ} (hr : 0 < r) : RA18.Height.HasPolynomial r (RA18.Height.explicitHeight r)
+'RA18.Height.polynomial_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.decide_iff {r : ℕ} (hr : 0 < r) :
+  (∃ m, r < m ∧ ¬RA18.statement m r) ↔ RA18.Height.witness (RA18.Height.size r) r
+'RA18.Height.decide_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.decision_iff {r : ℕ} (hr : 0 < r) : RA18.Height.decision r = true ↔ ∀ (n : ℕ), r < n → RA18.statement n r
+'RA18.Height.decision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.decision_all : RA18.Conjecture ↔ ∀ (r : ℕ), 0 < r → RA18.Height.decision r = true
+'RA18.Height.decision_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.one_size {r : ℕ} (hr : 0 < r) :
+  (∀ (n : ℕ), r < n → RA18.statement n r) ↔ RA18.statement (RA18.Height.size r) r
+'RA18.Height.one_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.t_repeat {r m s : ℕ} (hr : 0 < r) (hm : r < m) (hs : 0 < s) : ↑s * RA18.t r m ^ 2 ≤ RA18.t r (s * m) ^ 2
+'RA18.t_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.transfer {r m k l : ℕ} (hr : 0 < r) (hm : r < m) (j : ℕ) (hk : r ≤ k) (hl : r ≤ l)
+  (ht : (2 ^ j + 1) * m ≤ k + l) : 2 ^ j * RA18.t r m ^ 2 ≤ RA18.Aspect.F k l
+'RA18.Aspect.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.universal {r n k : ℕ} (hr : 0 < r) (hk : r ≤ k) (hl : r ≤ n - k) (j : ℕ) :
+  RA18.ceilingSq r * (↑n - ↑n / (2 ^ j + 1) - 2 ^ j * (↑(RA18.Higher.count r) + 1)) ≤ RA18.t k n ^ 2
+'RA18.Aspect.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.eventually_uniform {r : ℕ} (hr : 0 < r) {c : ℝ} (hc : c < RA18.ceilingSq r) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (k : ℕ), r ≤ k → r ≤ n - k → c < RA18.normalizedSq k n
+'RA18.Aspect.eventually_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.any_sequence {d N : ℕ → ℕ} (hd : Filter.Tendsto d Filter.atTop Filter.atTop)
+  (hl : Filter.Tendsto (fun i => N i - d i) Filter.atTop Filter.atTop) (C : ℝ) :
+  (∀ (n r : ℕ), 0 < r → r < n → RA18.normalizedSq r n ≤ C) ↔
+    ∀ (ε : ℝ), 0 < ε → ∃ᶠ (i : ℕ) in Filter.atTop, RA18.normalizedSq (d i) (N i) ≤ C + ε
+'RA18.Aspect.any_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.balanced_iff :
+  RA18.Conjecture ↔ ∀ (ε : ℝ), 0 < ε → ∃ᶠ (j : ℕ) in Filter.atTop, RA18.normalizedSq j (2 * j) ≤ 1 + ε
+'RA18.Aspect.balanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.balanced {r k : ℕ} (hr : 0 < r) (hk : 2 * r < k) : 2 * RA18.t r (k - r) ^ 2 ≤ RA18.t k (2 * k) ^ 2
+'RA18.Aspect.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.balanced_lower {r k : ℕ} (hr : 0 < r) (hk : 2 * r < k) :
+  2 * RA18.ceilingSq r * (↑k - ↑r + 1 - ↑(RA18.Higher.count r)) ≤ RA18.t k (2 * k) ^ 2
+'RA18.Aspect.balanced_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.large_gap {r H k n : ℕ} (hr : 0 < r) (hp : RA18.Height.HasPolynomial r H) (hc : 1 < RA18.ceilingSq r)
+  (hk : r ≤ k) (hl : r ≤ n - k) (hn : RA18.Aspect.threshold r H ≤ n) : ↑n + 2 < RA18.t k n ^ 2
+'RA18.Aspect.large_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.propagate {r k n m : ℕ} (hr : 0 < r) (hm : r < m) (h : ¬RA18.statement m r) (hk : r ≤ k) (hl : r ≤ n - k)
+  (hn : RA18.Aspect.start r ≤ n) : ↑n + 2 < RA18.t k n ^ 2 ∧ RA18.Grid.test n k = true
+'RA18.Aspect.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Aspect.dichotomy (h : ¬RA18.Conjecture) :
+  ∃ r,
+    RA18.Aspect.badRank r ∧
+      (∀ k < r, ¬RA18.Aspect.badRank k) ∧
+        ∀ n ≥ RA18.Aspect.start r,
+          ∀ (k : ℕ),
+            0 < k → k < n → (¬RA18.statement n k ↔ r ≤ min k (n - k)) ∧ (r ≤ min k (n - k) ↔ RA18.Grid.test n k = true)
+'RA18.Aspect.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.bounded_polynomial {r : ℕ} (hr : 0 < r) :
+  ∃ p,
+    p ≠ 0 ∧
+      p.natDegree ≤ 12 ^ RA18.Height.varCount r ∧
+        RA18.Height.weight p ≤ RA18.Height.explicitHeight r ∧
+          Polynomial.eval₂ (Int.castRingHom ℝ) (1 - (RA18.ceilingSq r)⁻¹) p = 0
+'RA18.Height.bounded_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.rational_margin {b c r : ℕ} (hr : 0 < r) (hc : 0 < c) (hcb : c ≤ b) (hs : ↑c / ↑b < (RA18.ceilingSq r)⁻¹) :
+  ↑c / ↑b + 1 / (↑b ^ (12 ^ RA18.Height.varCount r + 1) * ↑(RA18.Height.explicitHeight r)) ≤ (RA18.ceilingSq r)⁻¹
+'RA18.Height.rational_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Height.wave_margin :
+  183 / 200 + 1 / (200 ^ (12 ^ RA18.Height.varCount 3 + 1) * ↑(RA18.Height.explicitHeight 3)) ≤ (RA18.ceilingSq 3)⁻¹
+'RA18.Height.wave_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.rational_projection {n r : ℕ} (A : Matrix (Fin n) (Fin r) ℚ) (ha : RA18.full (RA18.liftQ A)) :
+  (A * (A.transpose * A)⁻¹ * A.transpose).map ⇑(Rat.castHom ℝ) =
+    RA18.normalizeFrame (RA18.liftQ A) * (RA18.normalizeFrame (RA18.liftQ A)).transpose
+'RA18.Uniform.rational_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.rational_diag {n r : ℕ} (A : Matrix (Fin n) (Fin r) ℚ) (ha : RA18.full (RA18.liftQ A)) (i : Fin n) :
+  ∃ q, ↑q = (RA18.normalizeFrame (RA18.liftQ A) * (RA18.normalizeFrame (RA18.liftQ A)).transpose) i i
+'RA18.Uniform.rational_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.thin {n r : ℕ} (hr : 0 < r) (hn : r < n) (U : RA18.Frame (Fin n) r) (ho : RA18.ortho U)
+  (hq : ∀ (i : Fin n), ∃ q, ↑q = (U * Matrix.transpose U) i i) (d : ℕ) (hd : 0 < d) :
+  ∃ V,
+    RA18.ortho V ∧
+      (∀ (i : Fin (d * n)), ∃ q, ↑q = (V * Matrix.transpose V) i i) ∧
+        (∀ (i : Fin (d * n)), (V * Matrix.transpose V) i i ≤ 1 / ↑d) ∧
+          ((∀ (i : Fin n), (U * Matrix.transpose U) i i = ↑r / ↑n) →
+              ∀ (i : Fin (d * n)), (V * Matrix.transpose V) i i = ↑r / ↑(d * n)) ∧
+            ∀ (B : ℝ),
+              0 < B →
+                (∃ e, ∀ (x : Fin r → ℝ), x ⬝ᵥ x ≤ B * (RA18.rows V e).mulVec x ⬝ᵥ (RA18.rows V e).mulVec x) →
+                  ∃ e, ∀ (x : Fin r → ℝ), x ⬝ᵥ x ≤ B / ↑d * (RA18.rows U e).mulVec x ⬝ᵥ (RA18.rows U e).mulVec x
+'RA18.Uniform.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.flatten {n r : ℕ} (hr : 0 < r) (hn : r < n) (V : RA18.Frame (Fin n) r) (ho : RA18.ortho V)
+  (hq : ∀ (i : Fin n), ∃ q, ↑q = (V * Matrix.transpose V) i i) (b : ℝ) (hb : 0 < b)
+  (hl : ∀ (i : Fin n), b ≤ (V * Matrix.transpose V) i i) (C : ℝ) (hc : 0 < C)
+  (h :
+    ∀ (m : ℕ),
+      r < m →
+        ∀ (W : RA18.Frame (Fin m) r),
+          RA18.ortho W →
+            (∀ (i : Fin m), (W * Matrix.transpose W) i i = ↑r / ↑m) →
+              ∃ e, ∀ (x : Fin r → ℝ), x ⬝ᵥ x ≤ C * ↑m * (RA18.rows W e).mulVec x ⬝ᵥ (RA18.rows W e).mulVec x) :
+  ∃ e, ∀ (x : Fin r → ℝ), x ⬝ᵥ x ≤ C * ↑r / b * (RA18.rows V e).mulVec x ⬝ᵥ (RA18.rows V e).mulVec x
+'RA18.Uniform.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.by_rational {C : ℝ}
+  (h :
+    ∀ (n r : ℕ),
+      0 < r →
+        r < n →
+          ∀ (U : RA18.Frame (Fin n) r), RA18.ortho U → RA18.Uniform.RationalDiag U → RA18.Uniform.Wins U (C * ↑n)) :
+  RA18.Uniform.Bound C
+'RA18.Uniform.by_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.uniform_iff {C : ℝ} (hc : 1 ≤ C) : RA18.Uniform.Bound C ↔ RA18.Uniform.Flat C
+'RA18.Uniform.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.conjecture_iff : RA18.Conjecture ↔ RA18.Uniform.Flat 1
+'RA18.Uniform.conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.half_iff {C : ℝ} (hc : 1 ≤ C) : RA18.Uniform.Bound C ↔ RA18.Uniform.NearHalf C
+'RA18.Uniform.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.conjecture_half : RA18.Conjecture ↔ RA18.Uniform.NearHalf 1
+'RA18.Uniform.conjecture_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.isotropic_of_mass {r : ℕ} {s : ℝ} (hr : 0 < r) (hs : 0 ≤ s) (hm : RA18.Higher.Mass r s) :
+  RA18.Uniform.IsotropicSelection r s
+'RA18.Uniform.isotropic_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.isotropic_bound_iff {C : ℝ} (hc : 1 ≤ C) :
+  RA18.Uniform.Bound C ↔ ∀ (r : ℕ), 0 < r → RA18.Uniform.IsotropicSelection r C⁻¹
+'RA18.Uniform.isotropic_bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.isotropic_iff : RA18.Conjecture ↔ ∀ (r : ℕ), 0 < r → RA18.Uniform.IsotropicSelection r 1
+'RA18.Uniform.isotropic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Uniform.isotropic_sparse_iff :
+  RA18.Conjecture ↔
+    ∀ (r : ℕ),
+      0 < r →
+        ∀ {ι : Type} [inst : Fintype ι],
+          Fintype.card ι ≤ RA18.Higher.count r →
+            ∀ (u : ι → Fin r → ℝ) (w : ι → ℝ),
+              (∀ (i : ι), u i ⬝ᵥ u i = 1) →
+                (∀ (i : ι), 0 < w i) →
+                  ∑ i, w i • Matrix.vecMulVec (u i) (u i) = 1 →
+                    ∃ e, (∑ j, Matrix.vecMulVec (u (e j)) (u (e j)) - (1 / ↑r) • 1).PosSemidef
+'RA18.Uniform.isotropic_sparse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Surplus.finite {n r : ℕ} {B : ℝ} (hb : 1 < B) (hr : 0 < r) (hn : r < n) (hd : 2 * RA18.Higher.count r ≤ n)
+  (hs : RA18.Surplus.Spherical n (n - r) B) : RA18.ceilingSq r * (↑n + 1 - 2 * ↑(RA18.Higher.count r)) ≤ B
+'RA18.Surplus.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Surplus.upper {n k r : ℕ} {B : ℝ} (hb : 1 < B) (hr : 0 < r) (hn : n = k + r) (h : RA18.ceilingSq r * ↑k ≤ B) :
+  RA18.Surplus.Spherical n k B
+'RA18.Surplus.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Surplus.fixed {r : ℕ} (hr : 0 < r) :
+  (∀ (n : ℕ), r < n → RA18.statement n r) ↔ ∃ᶠ (k : ℕ) in Filter.atTop, RA18.Surplus.Spherical (k + r) k ↑k
+'RA18.Surplus.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Surplus.coherence {n k d : ℕ} {V : RA18.Frame (Fin n) k} (hv : RA18.ortho V) (hn : k ≤ n) (hd : 2 ≤ d)
+  (hy : ∀ (i : Fin n), 1 - (↑d)⁻¹ ≤ (V * Matrix.transpose V) i i) {i j : Fin n} (hij : i ≠ j) :
+  |(V * Matrix.transpose V) i j| / (√((V * Matrix.transpose V) i i) * √((V * Matrix.transpose V) j j)) ≤ (↑d - 1)⁻¹
+'RA18.Surplus.coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Surplus.spread_iff {r : ℕ} {C : ℝ} (hc : 1 ≤ C) (hr : 0 < r) :
+  RA18.ceilingSq r ≤ C ↔ ∀ (A : ℕ), 0 < A → ∃ᶠ (k : ℕ) in Filter.atTop, RA18.Surplus.Spread (k + r) k (C * ↑k) (k / A)
+'RA18.Surplus.spread_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Surplus.flat_iff {r : ℕ} {C : ℝ} (hr : 0 < r) (hc : 0 < C) :
+  RA18.Surplus.FlatAt r C ↔ ∀ (n : ℕ), r < n → RA18.Surplus.Spherical n r (C * ↑r)
+'RA18.Surplus.flat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Surplus.cofinal_flat {C : ℝ} (hc : 1 ≤ C) :
+  RA18.Uniform.Bound C ↔ ∃ᶠ (k : ℕ) in Filter.atTop, RA18.Surplus.FlatAt k C
+'RA18.Surplus.cofinal_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Half.transfer {n k N L : ℕ} {B : ℝ} (U : RA18.Frame (Fin n) k) (ho : RA18.ortho U) (hk : 0 < k) (hn : k < n)
+  (hd : k ∣ N) (hN : k < N) (hL : 0 < L) (hf : RA18.Half.FlatAt (N * L * n + 2 * N) B) (hb : 0 < B)
+  (hleak : 2 * B * (↑k / ↑N) ^ 2 < 1 - ↑k / ↑N) : RA18.Uniform.Wins U (RA18.Half.cost N L k B)
+'RA18.Half.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Half.cofinal {C : ℝ} (hc : 0 < C) (h : ∃ᶠ (D : ℕ) in Filter.atTop, RA18.Half.FlatAt D (C * ↑D)) :
+  RA18.Uniform.Bound C
+'RA18.Half.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Half.exact_iff {C : ℝ} (hc : 0 < C) :
+  RA18.Uniform.Bound C ↔ ∃ᶠ (D : ℕ) in Filter.atTop, RA18.Half.FlatAt D (C * ↑D)
+'RA18.Half.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Half.sharp_iff {C : ℝ} (hc : 0 < C) :
+  RA18.Uniform.Bound C ↔ ∀ (ε : ℝ), 0 < ε → ∃ᶠ (D : ℕ) in Filter.atTop, RA18.Half.FlatAt D ((C + ε) * ↑D)
+'RA18.Half.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Half.conjecture_iff :
+  RA18.Conjecture ↔ ∀ (ε : ℝ), 0 < ε → ∃ᶠ (D : ℕ) in Filter.atTop, RA18.Half.FlatAt D ((1 + ε) * ↑D)
+'RA18.Half.conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA18.Half.dichotomy {C : ℝ} (hc : 0 < C) (hf : ¬RA18.Uniform.Bound C) :
+  ∃ ε, 0 < ε ∧ ∀ᶠ (D : ℕ) in Filter.atTop, ¬RA18.Half.FlatAt D ((C + ε) * ↑D)
+'RA18.Half.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def RA18.Half.FlatAt : ℕ → ℝ → Prop :=
+fun D B =>
+  ∀ (V : RA18.Frame (Fin (2 * D)) D),
+    RA18.ortho V → (∀ (i : Fin (2 * D)), (V * Matrix.transpose V) i i = 1 / 2) → RA18.Uniform.Wins V (2 * B)
+@[expose] def RA18.Uniform.Wins : {r n : ℕ} → RA18.Frame (Fin n) r → ℝ → Prop :=
+fun {r n} U b => ∃ e, ∀ (x : Fin r → ℝ), x ⬝ᵥ x ≤ b * (RA18.rows U e).mulVec x ⬝ᵥ (RA18.rows U e).mulVec x
+@[expose] def RA18.Half.ReflectionTest : ℕ → Prop :=
+fun D =>
+  ∀ (R : Matrix (Fin (2 * D)) (Fin (2 * D)) ℝ),
+    R.transpose = R → R * R = 1 → (∀ (i : Fin (2 * D)), R i i = 0) → ∃ e, (↑D • (1 + R.submatrix ⇑e ⇑e) - 1).PosSemidef
+RA18.Half.reflection_conjecture : RA18.Conjecture ↔ ∃ᶠ (D : ℕ) in Filter.atTop, RA18.Half.ReflectionTest D
+'RA18.Half.reflection_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,130 @@
+\subsection{Every fixed rational proportion}\label{sec:rational-flat}
+
+\begin{theorem}\label{th:rational-flat}
+For every rational $0<\theta<1$, along integers $n$ with
+$\theta n$ integral,
+\[
+ \lim_{n\to\infty}\max_{Y\in\mathcal E_{\theta n,n}}
+ \frac{b(Y)}{n}=\sup_{1\le r<m}\frac{t(r,m)^2}{m}.
+\]
+The limit may be infinite. In particular, an asymptotic bound of
+one on an unbounded subsequence at any one such proportion suffices.
+\end{theorem}
+
+\begin{proof}
+First take $\theta=1/q$ with $q\ge2$ and put $s=q-1$.
+Take a regular simplex of unit vectors $v_t$ in $\R^s$,
+$t=1,\ldots,q$, so that
+\[
+ \sum_t v_t=0,\qquad q^{-1}\sum_t v_tv_t^\T=I_s/s .
+\]
+For instance normalize the projections of the coordinate vectors
+off the all-ones direction. Start with an isometry $U$ of $m$
+rows and rank $s\le k<m$, and put $B=b(U)/m$.
+The restriction $k\ge s$ preserves the supremum of the starting
+values by Theorem~\ref{th:aspect}.
+
+Form $A,g,c_i$ as in Theorem~\ref{th:exact-half}, with
+$N>k$ a multiple of $k$, $L\ge2$, and $M=mLN$. Thus
+$\sum_{g(i)=j}c_i^2=k/N$ and $c_i^2\le m/M$. Set
+\[
+ \delta^2=\frac{k}{Ns},\quad \eta^2=\frac{\delta^2}{s},
+ \quad \alpha^2=1-\delta^2,\quad \beta^2=1-\eta^2 ,
+ \qquad D=M+Ns+Ns^2 ,
+\]
+taking positive roots. Use variables $x\in\ker A^\T$,
+$y\in\R^{Ns}$, $z\in\R^{Ns^2}$ and $w\in\R^k$.
+Write $Y_j$ for the $j$th successive $s$-block of $y$, and
+$Z_a$ for the analogous blocks of $z$. Let $H_b:\R^k\to\R^s$
+extract $s$ consecutive cyclic coordinates with starting point
+cycling through all $k$ labels as $b$ runs from $1$ to $Ns^2$.
+Then $H_bH_b^\T=I_s$ and $\sum_b H_b^\T H_b=(Ns^3/k)I_k$.
+
+Use $q$ observations, indexed by $t$, for each $i=1,\ldots,M$,
+$a=1,\ldots,Ns$ or $b=1,\ldots,Ns^2$, respectively, as follows.
+\begin{align*}
+ \sqrt q\, R_{it}&=x_i+c_i v_t^\T Y_{g(i)},\\
+ \sqrt q\, P_{at}&=\alpha y_a+\delta v_t^\T Z_a,\\
+ \sqrt q\, Q_{bt}&=\beta z_b+\eta v_t^\T H_b w .
+\end{align*}
+Every row has squared length $1/q$. Summation of squares over
+the simplex cancels all cross terms. The three types contribute
+respectively $\norm x^2+\delta^2\norm y^2$,
+$\alpha^2\norm y^2+\eta^2\norm z^2$ and
+$\beta^2\norm z^2+\norm w^2$, giving an isometry.
+
+Choose any $D$ observations. Let $a_0$ count missed $R$-blocks
+and $h$ count selections in excess of one in nonempty $R$-blocks.
+The auxiliary count is $Ns+Ns^2+a_0-h$. If $a_0>k$ there is a
+kernel. When $a_0=k$ the same projected vector on the missing
+indices as in Theorem~\ref{th:exact-half} gives selected energy
+$E$ with
+\[
+ \frac{qE}{\norm x^2}\le
+ \frac{1+(Ns+Ns^2+k)m/M}{MB-1}.
+\]
+Indeed each extra selected observation contributes at most
+$(m/M)\lambda$ to $qE$ in the notation of that proof.
+
+Suppose $a_0<k$. Impose zero on every selected $P,Q$. For each
+nonempty $R$-block with $c_i>0$, fix a selected $t_i$, then require
+$(v_t-v_{t_i})^\T Y_{g(i)}=0$ for every other chosen $t$ there.
+The total number of equations on $(y,z,w)$ is at most
+$Ns+Ns^2+a_0$, strictly below the dimension. A unit solution
+can be chosen with
+\[
+ \norm{A^\T x'}=O_{q,k}(1/N),\qquad
+ x'_i=-c_i v_{t_i}^\T Y_{g(i)}
+\]
+where $x'_i=0$ for missed or zero-norm labels.
+To see this, in each block $Y_j$ consider its homogeneous
+difference constraints together with the requirement $y_a=0$
+for each coordinate there with a selected $P_{at}$. If the kernel
+is nonzero for some block, take a unit vector supported in it and
+$z=w=0$. Then $\norm{A^\T x'}\le\sum_{g(i)=j}c_i^2=k/N$.
+Otherwise each of these local systems is injective. Discard
+duplicate equations. There are only finitely many coefficient
+matrices depending on $q$, so the norms of their left inverses
+are bounded in terms of $q$. In any unit solution of the original
+homogeneous system the difference constraints hold and each
+constrained coordinate has $|y_a|\le(\delta/\alpha)\norm{Z_a}$.
+Hence $\norm y=O_q(\delta/\alpha)$ by summing over disjoint blocks.
+Now $\norm{A^\T x'}\le\norm{x'}\le\sqrt{k/N}\norm y$ as claimed.
+
+With $x=(I-AA^\T)x'$ the selected residuals arise solely from
+the projection correction and $E\le\norm{A^\T x'}^2$. This is
+$O_{q,k}(N^{-2})$, whereas the total input energy is at least
+one. For fixed $L$ this case gives unbounded normalized cost.
+The case $a_0=k$ gives a lower limit of at least
+\[
+ B\frac{mL}{mL+s+s^2}\frac{1}{1+(s+s^2)/L}.
+\]
+The step between successive $D$ is fixed for fixed $m,k,q,L$.
+Pad gaps with copies of the $q$-row single column
+$q^{-1/2}\mathbf1$. Let $N$ and then $L$ tend to infinity
+and take the supremum over the starting examples.
+
+Finally complementation preserves the normalized cost and changes
+the proportion to $1-\theta$. Repeating each row $a$ times at
+scale $1/\sqrt a$ also preserves the normalized cost and changes
+the proportion to $\theta/a$. To reach a prescribed rational
+$\theta=p/q\le1/2$, let $a=\lfloor q/p\rfloor$. Unless $p$
+divides $q$, begin recursively at $(q-ap)/q$, complement and
+repeat $a$ times. The positive numerator strictly decreases in
+the recursion. For $\theta>1/2$ use a final complement.
+
+This gives the desired lower limit on lengths that are multiples
+of a fixed integer depending on $\theta$. For other admissible
+lengths the bounded gap from the previous such multiple can be
+filled by direct sums of an equal-length isometry at the reduced
+numerator and denominator. One exists by taking real sine and
+cosine pairs from the discrete Fourier basis, including the constant
+column for odd rank. Each frequency pair contributes equal row
+energy, and the pairs excluding the constant and Nyquist frequencies
+suffice since rank is strictly below size.
+Padding preserves the larger inverse cost as a lower bound.
+The global supremum bounds every term from above.
+\end{proof}
+
+The extension in Theorem~\ref{th:rational-flat} is a conventional
+argument. The central case has a separate Lean proof.

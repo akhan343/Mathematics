@@ -1,0 +1,3 @@
+s=39/50  gap=123/25000  total lower=113/20  upper=45/8  contradiction=1/40
+tested 32768 signings, retained 6144
+counts by number of disjoint positive packings {3: 5760, 5: 384}

@@ -1,0 +1,277 @@
+\section{Sharp selection from a spherical decomposition in dimension three}
+\label{sec:sphere}
+
+\begin{theorem}\label{th:sphere}
+Let $a_i\in\R^3$ be finitely many unit vectors. If $d_i\ge0$
+and $\sum_i d_i a_i a_i^\T=I_3$, there exist three distinct
+indices $S$ for which
+\[
+                 \sum_{i\in S} a_i a_i^\T \succeq I_3/3 .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:sphere}
+If $U$ is a real $n\times r$ isometry with equal row lengths
+and $\min(r,n-r)=3$, some square row submatrix has inverse
+spectral norm at most $\sqrt n$. For $4\mid n$ the inequality
+is sharp even under the equal-length restriction.
+\end{corollary}
+\begin{proof}
+At rank three take $a_i$ equal to the rows times $\sqrt{n/3}$,
+and $d_i=3/n$. At corank three complete the columns orthogonally.
+The last three columns have squared row lengths $3/n$, and the
+complementary selections have the same least singular value.
+For sharpness repeat the four directions of a regular tetrahedron
+equally often and scale by $\sqrt{3/n}$. For three distinct
+directions the Gram eigenvalues before scaling are $1/3,4/3,4/3$.
+Repeated directions give a singular submatrix.
+\end{proof}
+
+The proof of Theorem~\ref{th:sphere} uses a finite cover with
+rational bounds. Proposition~\ref{prop:near} handles the equality
+region. Earlier work on equal row lengths in six rows is discussed
+in the introduction. The present reduction still uses six
+directions but allows unequal masses on them. The joint hypotheses
+of isotropy and unit lengths are essential to the argument.
+
+\subsection{The three reference rows}
+
+Use the reduction, ordering and signs in Section~\ref{sec:near}.
+In a failure, put $x=X_1$, $y=X_2$, $z=X_3$ and permute the
+reference rows so that
+\[
+ G=\begin{pmatrix}1&-x&-y\\-x&1&-z\\-y&-z&1\end{pmatrix},\qquad
+ x\ge y\ge |z|,\qquad 1/3+1/2000<x<3/4 .
+\]
+The upper bound follows from $12/25\le D=\det G\le 1-x^2$.
+We retain the necessary conditions
+\begin{equation}\label{eq:sphere-domain}
+ 12/25\le D<16/27,\qquad x^2+y^2+z^2+3xyz>4/9 .
+\end{equation}
+Write $B$ for the three-row matrix. Represent each unit vector
+as $B^\T b$, with $b\in\R^3$ a coefficient column. The first
+three columns are $e_1,e_2,e_3$. With $b_i$ denoting all six
+columns and $H=G^{-1}$, we have
+\begin{equation}\label{eq:sphere-mass}
+ b_i^\T G b_i=1,\quad \sum_i d_i b_i b_i^\T=H,\quad
+ \sum_i d_i=3,\quad 0\le d_i\le c:=3-\sqrt{3/D}\le3/4.
+\end{equation}
+The upper bound follows from Theorem~\ref{th:recompress}.
+The argument below works with any upper enclosure of $c$
+in $[1/2,3/4]$.
+
+Let $g_i=Ge_i$ and $J=\one\one^\T$. Each further column $b$
+satisfies $b^\T M b\ge0$ for the following matrices, with $i,j,k$
+distinct in $\{1,2,3\}$ and $u\odot v=(uv^\T+vu^\T)/2$.
+\begin{align}
+ M &=G-e_i e_i^\T,\label{eq:sphere-single}\\
+ M &=\tfrac59 G-D e_i e_i^\T-G_{jk}\, g_j\odot g_k
+          &&\text{when }|G_{jk}|<2/3 .\label{eq:sphere-triple}
+\end{align}
+Indeed the triple with reference rows $j,k$ and $b$ has squared
+volume $D(e_i^\T b)^2$, proving \eqref{eq:sphere-single} by maximality.
+For unit directions of correlations $u,v,w$ and squared volume
+$\Delta$, the comparison $F>4/9$ is
+$\Delta+uvw<5/9$. This gives \eqref{eq:sphere-triple}, weakened
+to a closed inequality. Thus even the singular selections are
+covered. A pair with large magnitude is never used to infer the
+determinant sign.
+
+Choose a fourth column $a$ maximizing $b^\T J b$ among the last
+three. Its score $f=a^\T J a$ satisfies
+\begin{equation}\label{eq:sphere-four}
+ f\ge1+(\one^\T H\one-3)/(3c).
+\end{equation}
+Indeed $\one^\T H\one\ge9/(\one^\T G\one)>3$ since
+$x+y+z>0$. The first three scores are one and the last three
+masses sum to at most $3c$.
+
+For a possible fourth column put $A=aa^\T$ and
+$C_i=(a_j e_k-a_k e_j)(a_j e_k-a_k e_j)^\T$, writing $a_j$
+for the $j$th entry of $a$ in this formula. The last two columns
+satisfy the previous conditions and the following extra quadratic
+inequalities, again with sign $b^\T M b\ge0$.
+\begin{align}
+ M &= fG-J,\qquad M=G-C_i,\label{eq:sphere-double}\\
+ M &= \tfrac59G-D C_i-g_i\odot(G A g_i)
+       &&\text{when }g_i^\T A g_i<4/9.\label{eq:sphere-atriple}
+\end{align}
+In fact $D b^\T C_i b$ is the squared volume with $a$ and
+reference row $i$. The three correlations are $g_i^\T a$,
+$g_i^\T b$ and $a^\T G b$. This proves the last inequality.
+All the coefficient matrices depend on the fourth column only
+through $A$.
+
+\subsection{Separating inequalities}
+
+Call the three or four already chosen columns fixed. Consider a
+symmetric matrix $L$ and a number $\tau$. If no nonzero column $b$
+satisfies the current homogeneous quadratic inequalities and
+\begin{equation}\label{eq:sphere-dual}
+                   b^\T(L-\tau G)b\ge0 ,
+\end{equation}
+then every remaining column scores below $\tau$ for the form $L$.
+Use $\tau$ for each of those scores and upper bounds on $b^\T L b$
+for the fixed columns. Sort the six upper bounds in decreasing order.
+Give mass $c$ to each entry in turn until three units have been
+assigned, using a partial mass at the last step as needed. This
+maximizes the weighted sum by exchanges of mass. If the result
+is strictly below $\tr(LH)$, \eqref{eq:sphere-mass} is impossible.
+A direct proof that the original inequalities have no common
+direction also suffices.
+
+At four fixed columns we can force a conflict between two
+directions. For this we use the following estimate.
+
+\begin{lemma}\label{lem:sphere-joint}
+Let $a_0,y_0,z_0$ be unit vectors with Gram determinant
+at most $D$. Let $\ell,m$ be two test vectors whose two-row
+matrix has squared operator norm at most $R$. Then
+\[
+ (\ell^\T y_0+m^\T z_0)^2
+ \le \big(R+(\ell^\T a_0)^2+(m^\T a_0)^2\big)(2+2\sqrt D).
+\]
+\end{lemma}
+\begin{proof}
+Project $y_0,z_0$ onto $a_0^\perp$ to get $p,q$. Their
+two-vector Gram determinant is the original three-vector Gram
+determinant by the Schur complement. Put
+$v=(a_0^\T y_0,a_0^\T z_0)^\T$.
+The sum of the singular values of the matrix with rows $p,q$
+is at most $\sqrt{2-\norm v^2+2\sqrt D}$ by squaring the sum.
+The trace pairing with the matrix with rows $\ell,m$ is at most
+$\sqrt R$ times this bound in absolute value, by rotating the
+two pairs of rows simultaneously to make $p,q$ orthogonal.
+Add the axial term bounded by
+$\sqrt{(\ell^\T a_0)^2+(m^\T a_0)^2}\norm v$ and use
+Cauchy--Schwarz. The proof in \lean{RA18.Joint.volume_cut}
+uses an unnormalized two-row rotation.
+\end{proof}
+
+In coordinates, take $a_0=B^\T a$ and
+$\ell=B^{-1}l$, $m=B^{-1}u$. Choose nonnegative $s,t$ so that
+\begin{equation}\label{eq:sphere-disj}
+ (s+t)^2>(R+(l^\T a)^2+(u^\T a)^2)(2+2\sqrt D),
+\end{equation}
+where $R$ bounds the largest eigenvalue of the two-by-two Gram
+matrix of $l,u$ in the metric $H$. Then one of the following
+two constraints holds for \emph{both} remaining columns.
+\[
+ b^\T(s^2G-ll^\T)b\ge0,\qquad b^\T(t^2G-uu^\T)b\ge0 .
+\]
+Otherwise choose one violator of each and orient them to give
+positive scores. With $a_0$ their Gram determinant is at most
+$D$ by maximality, including when they are the same row.
+Lemma~\ref{lem:sphere-joint} contradicts the strict inequality.
+Consequently a separate separating inequality under each of these
+two constraints suffices.
+
+\subsection{A finite cover}
+
+For clarity we describe the exact checker. It reads a tree of
+proposed tests. Neither the method used to find separating forms
+nor any assertion of infeasibility by an optimization routine
+is needed for verification.
+
+Use closed boxes in $x,y,z$. An order violation, a failure of
+\eqref{eq:sphere-domain} or membership in the neighborhood of
+Proposition~\ref{prop:near} disposes of a box. For bounds on
+$\tr(LH)$ use
+\[
+ H=\frac{\operatorname{adj}G}{D}.
+\]
+The numerator and denominator separately have degree at most
+two in each variable. For an interval $[\alpha,\beta]$ the
+quadratic Bernstein coefficients of the identity function
+are $\alpha,(\alpha+\beta)/2,\beta$ and those of its square
+are $\alpha^2,\alpha\beta,\beta^2$. Use tensor products in distinct
+variables. All $27$ denominator coefficients must be positive
+when using this enclosure. The possible $H$ lie in the convex
+hull of the $27$ coefficientwise ratios, since the normalized
+weights are the Bernstein polynomials times the respective
+denominators divided by their sum. Take the smallest linear test
+value over these matrices. The largest eigenvalue bound in
+\eqref{eq:sphere-disj} is likewise valid if it holds at every
+one of these matrices by convexity. The verifier uses the
+quadratic formula for the two-by-two problem.
+
+Cover all nonzero coefficient columns up to scale by the four
+triangles with vertices $e_1,\pm e_2,\pm e_3$. Overall sign
+does not matter. A triangle can always be replaced by its four
+closed midpoint subtriangles. For a triangle of vertices $v_i$,
+a quadratic form $M$ is strictly negative throughout if all six
+$v_i^\T M v_j$ with $i\le j$ are negative. Indeed at barycentric
+coordinates $\lambda_i$ its value is the sum over ordered pairs
+with weights $\lambda_i\lambda_j$. Applying this test to the
+inequality system, subdividing when needed, proves absence of a
+common direction, in particular in \eqref{eq:sphere-dual}.
+
+For a triangle containing a possible fourth direction, require
+all $v_i^\T G v_j>0$. Its unit normalization gives
+\[
+   A\in\operatorname{conv}
+   \left\{\frac{v_i\odot v_j}{v_i^\T G v_j}:i\le j\right\}.
+\]
+This uses the same ratio argument. It bounds the score in
+\eqref{eq:sphere-four} and each entry of $A$ for
+\eqref{eq:sphere-double}--\eqref{eq:sphere-atriple}. Intersect
+entrywise with $[-1,1]$ by \eqref{eq:sphere-single}, using
+$[0,1]$ on the diagonal. In \eqref{eq:sphere-disj} bound
+$(l^\T a)^2+(u^\T a)^2$ by the largest unnormalized numerator
+at a vertex divided by the smallest denominator coefficient.
+The numerator is convex.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:sphere}]
+Start with
+\[
+ \tfrac1{32}\big([i,i+1]\times[j,j+1]\times[k,k+1]\big),\qquad
+ 10\le i\le23,\quad 0\le j\le i,\quad -j-1\le k\le j .
+\]
+These $4760$ boxes cover the required domain. For each, start
+the fourth direction on the four triangles after two midpoint
+subdivisions. A box can be closed by the direct bounds or a
+separating test with just the reference rows. Otherwise test each
+fourth-direction triangle, subdividing when instructed by the
+certificate. A triangle closes by direct bounds, by a separating
+test or by the two tests using \eqref{eq:sphere-disj}. Any
+remaining triangles must all be handled in \emph{every} child of
+the box obtained by halving its three intervals. Thus a completed
+finite tree excludes a failure on the whole box, by induction
+from the leaves.
+
+The verifier \path{experiments/sphere/check.cpp}, with the
+coverage loop in \path{experiments/sphere/replay.py}, checks
+all these trees. It uses dyadic enclosures with denominator
+$2^{44}$, signed integer products of double width, and integer
+square roots checked by squaring. The upper Bernstein coefficients
+for the remaining direction are averaged with upward rounding at
+each subdivision. The verifier rejects an unclosed triangle or
+a missing subtree. The reference calculation in
+\path{certificates/sphere.txt} has the following totals.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Checked item & Count\\
+\midrule
+Boxes including internal nodes & $741\,656$\\
+Fourth-direction triangles visited & $30\,225\,883$\\
+Separating inequalities & $18\,131\,392$\\
+Joint tests & $1\,677\,368$\\
+Remaining-direction subdivisions & $1\,124\,890\,311$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $757$ redundant records whose domains the checker
+already proves empty. They contribute no separating inequalities.
+All root boxes close. This contradicts the assumed failure.
+\end{proof}
+
+The certificate generator \path{experiments/sphere/search.cpp}
+uses floating point in a search for separating linear functionals
+in six coordinates. It maintains a finite list of candidate
+directions and checks each proposed functional for a further
+violating direction by subdivision. Failed searches can trigger
+more subdivision of the parameter domain. Any resulting dyadic
+proposals are subject to the independent integer checker.
+The theorem is computer-assisted. The determinant and joint
+bounds have Lean proofs. The cover verification is external to Lean.

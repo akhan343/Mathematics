@@ -1,0 +1,167 @@
+\section{A bound for every rank and corank}\label{sec:descent}
+
+The cubic positivity result controls the smallest root of a
+volume-sampled polynomial of \emph{arbitrary} degree. We first state
+the weighted form. A sum over the complement of $T$ below always
+uses the original ground set $E$.
+
+\begin{theorem}\label{th:budget}
+Suppose $A$ is a real matrix of full column rank $r\ge3$ and
+$w_i>0$. If
+\begin{equation}\label{eq:budget}
+   \sum_{i\notin T} w_i\le\frac{21}{8r}
+   \qquad\text{for every } T\subseteq E,\ |T|=r-3 ,
+\end{equation}
+there is an $r$-set $S$ with
+$\sum_{i\in S}a_i a_i^\T\succ\sum_i w_i a_i a_i^\T$.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+For $k=\min(r,n-r)\ge3$ one has
+\begin{equation}\label{eq:all}
+  t(r,n)^2\le \frac8{21}\,k(n-k+3).
+\end{equation}
+\end{corollary}
+\begin{proof}
+For rank $k$ take $w_i=21/(8k(n-k+3))$ in Theorem~\ref{th:budget}.
+For corank $k$ use complementary orthogonal blocks as in
+Corollary~\ref{cor:fourth}. In both cases $n-k+3$ weights remain
+after the deletion. The quotient of the new bound by the classical
+squared bound is less than $\frac8{21}(1+3/(n-k))\le16/21$.
+\end{proof}
+
+\subsection{The volume polynomial}
+Consider rows in isotropic coordinates,
+$\sum_i d_i a_i a_i^\T=I_r$ with $d_i>0$ of arbitrary sum.
+Put $b_J=\det(A_J A_J^\T)$, including $b_\varnothing=1$,
+and $d_J=\prod_{i\in J}d_i$.
+Cauchy--Binet gives
+\[
+  \sum_{|S|=r}d_S b_S\prod_{i\in S}z_i
+  =\det\Big(\sum_i d_i z_i a_i a_i^\T\Big).
+\]
+The weights $d_S b_S$ are probabilities. As in Section~\ref{sec:sampling},
+they satisfy the stability condition on each restriction.
+The probability that $J\subseteq S$ equals $d_J b_J$. Indeed,
+put $z_i=1+t$ for $i\in J$ and $z_i=1$ otherwise. The coefficient
+of $t^{|J|}$ on the left is this probability, and on the right
+it is $d_J b_J$ by $\det(I+XY)=\det(I+YX)$.
+
+The resulting polynomial and coefficients are
+\begin{align}
+ p_r(x)
+   &=\sum_{|S|=r}d_S b_S\det(A_S^\T A_S-xI_r)
+     =\sum_{j=0}^r(-x)^{r-j}M_j,\label{eq:volume}\\
+ M_j&=\sum_{|J|=j}d_J b_J^2 .\notag
+\end{align}
+In fact the coefficient of $(-x)^{r-j}$ in an individual
+determinant is $\sum_{J\subseteq S,\,|J|=j} b_J$ by the principal
+minor expansion. Every root is real by Lemma~\ref{lem:rooted},
+and positive since the terms of positive mass come from bases.
+
+For $i$ with $a_i\ne0$, let $A^{(i)}$ have rows given by the
+orthogonal projections of the $a_j$ onto $a_i^\perp$, in an
+orthonormal basis of this hyperplane. Its $i$th row vanishes.
+The new family is isotropic with the same masses. Write
+$p_{r-1}^{(i)}$ for its polynomial. The Gram determinant for
+$J\cup\{i\}$, $i\notin J$, equals $\norm{a_i}^2 b_J^{(i)}$ by
+a Schur complement. Mark one member of each $j$-set in $M_j$
+and sum first in the marked index. This gives
+\[
+ jM_j=\sum_{i:a_i\ne0}d_i\norm{a_i}^4 M_{j-1}^{(i)}\qquad(1\le j\le r).
+\]
+Consequently,
+\begin{equation}\label{eq:diff}
+ r p_r(x)-x p'_r(x)=
+  \sum_{i:a_i\ne0}d_i\norm{a_i}^4 p_{r-1}^{(i)}(x).
+\end{equation}
+
+\subsection{Passing a lower bound through differentiation}
+\begin{lemma}\label{lem:derivative}
+Let $p$ be real-rooted of degree $r\ge2$, positive on
+$(-\infty,0]$. If $rp(x)-xp'(x)>0$ for $0\le x\le c$ with
+$c>0$, then $p(x)>0$ for $0\le x\le (r-1)c/r$.
+\end{lemma}
+\begin{proof}
+On $(0,c]$ the function $p(x)/x^r$ has strictly negative derivative.
+If $p$ has a root $\alpha\le(r-1)c/r$, that root is simple and
+unique in this interval and there is no further root up to $c$.
+Write $p(x)=(x-\alpha)q(x)$. Then $q(c)<0$ and $q'(c)\ge0$
+since $q'(c)/q(c)$ is a sum of terms $1/(c-\beta)$ over
+roots $\beta>c$. Hence
+\[
+ rp(c)-cp'(c)=((r-1)c-r\alpha)q(c)-c(c-\alpha)q'(c)\le0,
+\]
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:budget}]
+We prove by induction for isotropic data with $r\ge3$ that,
+if $L$ contains the nonzero rows and $b>0$ satisfies
+\[
+ \sum_{i\in L\setminus T}d_i\le b
+ \quad\text{whenever } T\subseteq L,\quad |T|=r-3 ,
+\]
+then $p_r(x)>0$ on $[0,21/(8rb)]$.
+For rank three write $s=\sum_{i\in L}d_i$, so $0<s\le b$.
+On $L$ use probabilities $d_i/s$ and the rows $\sqrt{s}a_i$.
+Their covariance is $I$. This change preserves the probabilities
+of triples and multiplies the characteristic polynomial evaluated
+at $x$ by $s^3$ when the new argument is $sx$. Rows outside $L$
+have zero inclusion probability. An invertible change of the three
+column coordinates multiplies the expression on the right of
+\eqref{eq:fourthavg} by the fourth power of its determinant.
+Thus Lemma~\ref{lem:lewis} and Theorem~\ref{th:fourth} prove the
+base case for $sx\le7/8$.
+
+For $r>3$ each contraction uses $L\setminus\{i\}$, so deleting
+another $r-4$ rows leaves mass at most $b$. By induction the
+right side of \eqref{eq:diff} is positive through
+$c=21/(8(r-1)b)$. Lemma~\ref{lem:derivative} gives exactly
+$21/(8rb)$ as claimed. No independence assumption on the
+unselected rows or on their outer products is used.
+
+Finally set $d=w$ and change columns to make the covariance
+the identity. Take $L=E$ and $b=21/(8r)$, so the interval reaches
+one. Theorem~\ref{th:delete} gives strict positivity for a selected
+Gram matrix minus the identity. Undoing the change of coordinates
+proves the assertion.
+\end{proof}
+
+Within the Lean namespace \lean{RA18.Volume} the proof uses \lean{pmass_marginal},
+\lean{expanded}, \lean{split_sum} and
+\lean{part_eq} for the coefficient identities.
+Theorems \lean{derivative_transfer} and
+\lean{all_selection} verify the root argument and
+strict selection in isotropic coordinates. Theorem \lean{RA18.weighted_budget_strict}
+proves the strict comparison in the original coordinates.
+The theorems
+\lean{RA18.weighted_budget} and \lean{RA18.weighted_min}
+give the weak weighted comparison after transfer. For corank $k$
+the second one requires $w_i<1$ for the complementary scaling.
+The inverse estimate in Corollary~\ref{cor:all} is
+\lean{RA18.all_ranks}.
+
+\input{refinement}
+
+\subsection{Computation}
+For fixed $r$, recomputing the average on each possible deletion
+and testing its value at the target uses at most
+$O(n^2\binom nr r^3)$ arithmetic operations by direct enumeration.
+Each Gram matrix and determinant takes $O(r^3)$ operations.
+The deletion proof only requires testing the determinant average
+at the endpoint once positivity has been established. Whitening
+can be avoided by comparing directly with the original covariance.
+For the equal-weight conclusion one can also simply enumerate all
+bases and test the shifted Gram matrix, at cost
+$O(nr^2+\binom nr r^3)$. These procedures give no polynomial-time
+guarantee when the rank and corank both vary.
+
+The program \lean{experiments/descent_check.py} implements deletion
+using rational arithmetic. For a full column rank input and positive
+masses it uses $G=A^\T\diag(d)A$. A shift $x$ in isotropic coordinates
+becomes $xG$ in the original ones. The program checks positive
+definiteness of the selected difference by leading principal minors.
+The accompanying tests also check the marginal probabilities,
+the contraction identities and the linear and cubic descendants.
+The numerical search uses separate code.

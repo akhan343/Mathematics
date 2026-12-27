@@ -1,0 +1,126 @@
+\subsection{Unit directions with a fixed number of excess rows}
+\label{sec:surplus}
+
+There is a fixed-rank version of Corollary~\ref{cor:isotropic}
+in which the rank becomes the number of excess rows.
+For $k\ge2$, $r\ge1$ and $n=k+r$, consider unit vectors
+$u_i\in\R^k$ with $y_i>0$ and
+$\sum_{i=1}^n y_i u_i u_i^\T=I_k$.
+Let $S_{k,r}$ be the supremum of $b(u)$ over these families,
+using the same minimum squared inverse norm on the matrix with
+rows $u_i^\T$. Write $S_{k,r}(d)$ for the restricted supremum
+when $y_i\ge1-1/d$ for every $i$.
+
+\begin{theorem}\label{th:surplus}
+One has $S_{k,r}\le kC_r$. For every integer $d\ge2$ such that
+$dD_r\le n$, where $D_r=\binom{r+1}2$, one has
+\[
+ C_r(n+1-dD_r)\ \le\ S_{k,r}(d)\ \le\ S_{k,r}.
+\]
+In particular, for $k\ge r^2$,
+\[
+ (1-(r^2-1)/k)C_r\ \le\ S_{k,r}/k\ \le\ C_r .
+\]
+Thus GTZ at rank $r$ for all row counts is equivalent to
+$S_{k,r}\le k$ for arbitrarily large $k$.
+\end{theorem}
+\begin{proof}
+Put $V_i=\sqrt{y_i}\,u_i^\T$ and complete $V$ by an isometry $Q$
+of rank $r$. For a diagonal matrix $0<W<I$ put
+$A=(I-W)^{-1/2}Q$. For any $k$-set $I_0$ and its complement $J$,
+\begin{align*}
+ V_{I_0}V_{I_0}^\T\succeq W_{I_0,I_0}
+ &\iff Q_{I_0}Q_{I_0}^\T\preceq (I-W)_{I_0,I_0}\\
+ &\iff A_{I_0}^\T A_{I_0}\preceq I_r\\
+ &\iff A_J^\T A_J\succeq A^\T W A .
+\end{align*}
+The middle step tests whether $A_{I_0}$ has norm at most one.
+The last uses $A^\T(I-W)A=I_r$. For $W=\diag(y_i)/(kC_r)$,
+the trace is $1/C_r$, and $y_i\le1$ ensures $W<I$.
+Theorem~\ref{th:limit} supplies $J$ by the optimal mass bound.
+The first inequality gives $\sigma_{\min}(u_{I_0})^2\ge1/(kC_r)$
+after diagonal congruence.
+
+Conversely, fix $B>1$ bounding $b(u)$ for the restricted class.
+Start from an arbitrary $m$-row rank-$r$ isometry $U$, $m>r$.
+Compress mass $c=(n+1-dD_r)/m$ on each row as in the proof of
+Theorem~\ref{th:limit}. On at most $D_r$ labels this gives
+$v_i>0$ with $\sum_i v_i U_i^\T U_i=cI_r$ and
+$\sum_i v_i\le mc$. Choose integer multiplicities
+$p_i\ge\lceil v_i\rceil+d-1$ summing to $n$.
+This is possible since the sum of these lower bounds is strictly
+less than $mc+dD_r=n+1$.
+
+Let $H$ consist of $p_i$ copies of $U_i$. On these copies set
+$W_{aa}=(1-1/p_i)/B$. Orthonormalize the columns of
+$(I-W)^{1/2}H$ to obtain $Q=(I-W)^{1/2}HR$ with $R$ invertible.
+Each group of identical rows of $Q$ has total squared length
+at most one, since its Gram contribution is rank at most one
+and bounded by $I_r$. A complementary $V$ therefore has
+$y_a=\norm{V_a}^2\ge1-1/p_i\ge1-1/d$. By the choice of $B$,
+some $I_0$ satisfies
+$V_{I_0}V_{I_0}^\T\succeq\diag(y_a:a\in I_0)/B
+\succeq W_{I_0,I_0}$. Applying the equivalences to $A=HR$
+and cancelling $R$ gives
+\[
+ H_J^\T H_J\succeq H^\T WH
+ =B^{-1}\sum_i(p_i-1)U_i^\T U_i\succeq(c/B)I_r.
+\]
+Full rank forces distinct source labels. Hence $t(r,m)^2\le B/c$.
+Taking the supremum over $m$ proves $C_r(n+1-dD_r)\le B$.
+The construction also shows that the restricted class is nonempty.
+Any basis of unit vectors has least squared singular value at most
+one by trace, so $S_{k,r}(d)\ge1$. Let $B$ decrease to this
+supremum. Taking $d=2$ and then $k\to\infty$ proves the remaining
+claims.
+\end{proof}
+
+Even the restricted families satisfy
+\[
+  |\langle u_i,u_j\rangle|\le 1/(d-1)\qquad(i\ne j).
+\]
+Indeed the numerator before row normalization is
+$|Q_i Q_j^\T|\le 1/d$ by Cauchy--Schwarz.
+If $C_r>1$, choose a fixed integer $M$ with
+$C_r(1-D_r/M)>1$ and take $d=\lfloor k/M\rfloor$.
+All large $k$ then admit strict failures with
+$1-y_i=O_r(1/k)$ and pairwise inner products $O_r(1/k)$.
+For a given witness $b(U)>m$ the same conclusion follows
+directly by taking $d=\lfloor(k+r)/m\rfloor$ scaled copies
+of each row, padding by zeros to $k+r$ rows and passing to the
+complement $V$. Here $b(V)=d\,b(U)$ and normalization of its rows
+gives $b(u)\ge(1-1/d)b(V)>k$ for all large $k$.
+
+\begin{corollary}\label{cor:flat-limit}
+For $k\ge2$ define
+$C_k^{\mathrm{eq}}=\sup_{N>k,\,Y\in\mathcal E_{k,N}} b(Y)/N$.
+Then
+\[
+ C_k^{\mathrm{eq}}=\sup_{r\ge1} S_{k,r}/k,\qquad
+ \lim_{k\to\infty} C_k^{\mathrm{eq}}=\sup_{r\ge1}C_r
+\]
+in the extended reals. It suffices to test the equal-length
+conjecture at any unbounded set of ranks and all row counts.
+\end{corollary}
+\begin{proof}
+Normalizing the rows of $Y$ gives the first inequality $\le$.
+Conversely, when all $y_i$ are rational, repeating $u_i^\T/\sqrt L$
+exactly $Ly_i$ times gives $Y\in\mathcal E_{k,Lk}$ for any common
+denominator $L\ge2$, with $b(Y)=L b(u)$.
+For general $V$, approximate it by full-rank rational matrices
+and orthonormalize their columns. Their projections have rational
+diagonal, which stays positive by continuity. The unit directions
+converge, and $b$ is continuous at full rank since its reciprocal
+is a finite maximum of least squared singular values.
+This proves equality. Now $C_k^{\mathrm{eq}}\le C_k$, whereas
+Theorem~\ref{th:surplus} gives $\liminf_k C_k^{\mathrm{eq}}\ge C_r$
+for each fixed $r$.
+\end{proof}
+
+In Lean, \lean{RA18.Surplus.upper}, \lean{spread} and \lean{finite}
+give the finite bounds as implications for uniform selection
+thresholds. The same namespace contains \lean{fixed}, \lean{coherence}
+and \lean{spread_iff} for the fixed-rank tests, and \lean{flat_iff},
+\lean{transfer} and \lean{cofinal_flat} for equal lengths.
+The supremum and limit notation and the direct padded-witness
+example above are conventional consequences.

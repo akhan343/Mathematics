@@ -1,0 +1,221 @@
+\subsection{One scale eliminated and four projective charts}
+\label{sec:balance}
+
+We give two tests in thirteen positive variables for the entire
+rank-three question. One uses a joint quadratic form and the other
+uses open intervals. The latter is a consequence of the strict
+determinant theorem. The first test needs only the earlier weighted
+reduction.
+
+\begin{lemma}\label{lem:join}
+Fix a full frame of row functionals $a_j$ on $\R^r$, a
+nonzero designated functional $a_i$ and positive weights of sum one
+with $0<w_i<1$. For $T$ avoiding $i$, put
+\[
+       M_T[x]=\sum_{j\ne i}(\mathbf1_T(j)-w_j)a_j(x)^2 .
+\]
+Every rescaling of row $i$ by a strictly positive number admits
+a weighted selection of at most $r$ rows if and only if there
+exist sets $I,J$ avoiding $i$, of sizes at most $r,r-1$ respectively,
+with
+\begin{equation}\label{eq:joined}
+  (1-w_i)M_I[x]+w_i M_J[y]\ge0
+      \quad\text{whenever}\quad a_i(x)=a_i(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $t$ be the square of the rescaling. A selection omitting $i$
+requires $M_I\ge w_i t a_i^2$ and one containing it requires
+$M_J\ge -(1-w_i)t a_i^2$. The sets of $t\ge0$ permitted by these
+respective alternatives are closed as finite unions of intersections
+of closed half-lines, allowing empty or constant constraints.
+If their union covers $(0,\infty)$ it covers zero as well.
+The first alternative holds at zero since there one may
+drop $i$. For large $t$ only the second can hold, by testing
+on a vector with $a_i(x)\ne0$. Connectedness gives a common
+scale. Multiply by $1-w_i,w_i$ respectively and add.
+
+Conversely, failure at some $t>0$ supplies strict violations
+on $x,y$ respectively for the proposed $I,J$. If either evaluation
+at $i$ vanishes, use zero for the other vector in \eqref{eq:joined}.
+Otherwise divide each vector by its own evaluation at $i$.
+Adding the two scaled violations contradicts \eqref{eq:joined}.
+\end{proof}
+
+In particular \lean{RA18.Balance.three} proves that \eqref{eq:gtz}
+for all ranks or coranks at most three is equivalent to
+\eqref{eq:joined} for every full six-row frame in dimension three,
+every such weight vector and every nonzero designated row. This
+uses replication in the forward direction. In the reverse direction
+one applies the lemma at scale one to a putative reduced failure.
+The proof of the common-scale step is also useful for gluing
+along a functional.
+
+\begin{lemma}\label{lem:fourwords}
+Consider six points of the real projective plane with no three
+collinear and no conic through all six. In suitable projective
+coordinates and up to relabeling they are $e=(1,0,1)$ and
+\[
+  v_j=
+  \begin{cases}
+    (1,t_j,t_j^2)&\text{for }+,\\
+    (t_j^2,-t_j,1)&\text{for }-,
+  \end{cases}
+  \qquad 0=t_0<t_1<\cdots<t_4,
+\]
+with word in the following table. The last column counts the points
+lying inside the conic through the other five.
+\[
+\begin{array}{c|rr}
+\text{word}&\text{words before reduction}&\text{inside}\\\hline
++---- &5&3\\
++---+ &5&2\\
++--+- &5&3\\
++-+-+ &1&6
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Any five determine a unique nonsingular conic. Indeed, to separate
+one point from the other four use a product of two lines through
+the other four in pairs. A degenerate conic cannot contain the five,
+even allowing complex lines. For a defining symmetric matrix $Q$,
+the omitted point $a$ lies inside exactly when
+$\det(Q)\,a^\T Qa>0$, by reducing to signature $(1,2)$.
+This sign is locally constant under the stated hypotheses.
+For example one can use signed maximal minors of the five
+quadratic evaluation vectors for the coefficients.
+
+First we show that there is an inside label. Carry a chosen
+five-point conic to $xz=y^2$, regarding $(x,y,z)$ as a symmetric
+two-by-two matrix with off-diagonal $y$. If the omitted point is
+outside, it is indefinite and congruence takes it to $(0,1,0)$,
+preserving the conic. The five points on the conic now have the
+form $(1,t,t^2)$ with the usual point at infinity allowed.
+We may perturb the five slightly on the conic to avoid infinity
+and zero since the inside counts are locally constant. Their
+absolute parameters are distinct by noncollinearity with the
+omitted point. Order by absolute value, making the first positive
+by reflection. Each of the sixteen sign choices has connected
+parameter domain, with all triple minors and the six-point conic
+determinant nonzero throughout. Evaluating at absolute parameters
+$1,2,3,4,5$ gives eight cases with two inside labels and eight
+with three. The finite calculation in
+\lean{experiments/balance.py} forms the six signed cofactors
+of each five-row array with rows
+$(x^2,xy,xz,y^2,yz,z^2)$, writes them as $(a,b,c,d,f,g)$ and
+takes the sign of
+\[
+  \det\begin{pmatrix}2a&b&c\\b&2d&f\\c&f&2g\end{pmatrix}
+  (ax^2+bxy+cxz+dy^2+fyz+gz^2)
+\]
+at the omitted label. This proves the assertion also before
+perturbation.
+
+Choose an inside label as the omitted point and repeat the
+normalization. It is now definite, hence we can take it to $e$.
+The linear map
+\[
+             C(x,y,z)=(x-z,2y,x+z)
+\]
+gives the unit circle in the affine chart with last coordinate
+one, with $e$ at its center. No two circle points agree or are
+antipodal. Rotate one point to angle zero and order the others
+by angles modulo $\pi$ in $(0,\pi)$. If the reduced angle is
+$\phi$, put $t=\tan(\phi/2)$ and record whether the actual point
+is at $\phi$ or $\phi+\pi$. These choices give precisely the
+displayed representatives. To change origin or reflect, concatenate
+the word with its sign reversal (change every sign) and read
+five consecutive entries cyclically in either direction, starting
+at a plus. Taking the lexicographic minimum with minus first gives
+the table, also checked by the program. The inside counts can
+again be evaluated at unit gaps.
+
+In particular all absolute maximal minors have nonnegative
+coefficients in the gaps $t_j-t_{j-1}$. For three conic points
+take the product of the absolute two-by-two determinants of
+their generating vectors $(1,t_j)$ or $(t_j,-1)$, by the quadratic
+Vandermonde identity. These factors are $t_j-t_i$ or $1+t_it_j$
+for $i<j$. With $e$ the two factors are precisely the determinant
+and the dot product in absolute value, giving the product
+$(t_j-t_i)(1+t_it_j)$ in either case.
+\end{proof}
+
+\begin{theorem}\label{th:balance}
+In each word take four positive gaps, four positive squared
+scales $\ell_1,\ldots,\ell_4$ with $\ell_0=1$, and five positive
+weights $w_0,\ldots,w_4$ with $s=\sum w_j<1$.
+Put $c_j=Cv_j$ as column vectors and set
+\[
+ M_T=\sum_{j=0}^4\ell_j(\mathbf1_T(j)-w_j)c_j c_j^\T,
+ \qquad K_T=(M_T)_{\{1,2\},\{1,2\}},\quad
+ d_T=\det M_T,\quad k_T=\det K_T,
+\]
+where $K_T$ is the upper left two-by-two block.
+The following universal statements in these data are each
+equivalent to real GTZ at rank three for all row counts.
+One may use just rational parameters and omit the zeros
+of all $k_T$ for pairs and triples.
+\begin{enumerate}
+\item There is a triple $I$ and a pair $J$ with
+\begin{equation}\label{eq:jointblock}
+    s M_I[(x,z)]+(1-s)M_J[(y,z)]\ge0
+    \qquad (x,y\in\R^2,\ z\in\R).
+\end{equation}
+For nonsingular blocks this says
+\[
+ K_I,K_J\succ0,\qquad
+               s d_I k_J+(1-s)d_J k_I\ge0 .
+\]
+\item For the two open intervals, possibly empty or unbounded,
+\[
+ X=\{u>0:d_I-u k_I<0\text{ for all triples }I\},\qquad
+ Y=\{v>0:d_J+v k_J<0\text{ for all pairs }J\},
+\]
+either interval is empty or $s\inf X\ge(1-s)\sup Y$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the first test designate the sixth row, whose image is
+proportional to the last coordinate functional, and assign it
+weight $1-s$. Lemma~\ref{lem:join} gives the displayed form,
+since the two sets can be padded. If the upper blocks are
+nonsingular then they must be positive definite by restriction,
+and minimizing over $x,y$ at fixed $z$ gives the claimed
+Schur complement.
+
+For the second test, let the sixth functional be $\sqrt t\,z$
+and its weight $p\in(0,1-s)$. Put $u=pt$, $v=(1-p)t$.
+The strict determinants in Theorem~\ref{th:strictdet} are,
+by expansion in the last diagonal entry,
+$d_I-u k_I$ and $d_J+v k_J$. The range of the two new
+variables is exactly $u,v>0$, $su<(1-s)v$. This region meets
+$X\times Y$ precisely when the second test fails.
+
+To see completeness, a weighted failure with all weights
+positive and summing to one, or a strict determinant obstruction
+with smaller total weight, persists under small perturbations
+of the row vectors. For the first assertion take one strict
+negative test vector per selection. We may therefore assume
+genericity as in Lemma~\ref{lem:fourwords}, since the exceptional
+sets are zeros of nonzero polynomials. Changes of coordinates
+act by congruence, row signs have no effect, and a common
+positive scaling lets us fix $\ell_0=1$. Thus the normal
+forms suffice. Every $k_T$ is a nonzero polynomial, as seen
+from the coefficient of a product of two different row scales
+from $T$ using the nonzero planar minor. A monomial involving
+$\ell_0$ becomes linear and remains distinct. A failure of
+either test persists on an open set by strict negativity
+on finitely many vectors in the first case, or at fixed $u,v$
+in the second. Hence rational data with nonsingular blocks
+suffice. Conversely, failure of the joint test gives failure
+at some positive scale by the lemma. A violating interval
+pair gives strict negative determinants by construction.
+Replication then returns to the original problem in both cases.
+\end{proof}
+
+The projective and interval steps are conventional.
+The program \lean{experiments/balance.py} implements exact point
+tests including extraction of $u,v$ from any violating intervals.
+Its forty sample evaluations check the formulas only. The two
+universal conditions remain unresolved.

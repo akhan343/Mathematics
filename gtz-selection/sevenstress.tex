@@ -1,0 +1,208 @@
+\subsection{A trace test for seven contacts}\label{sec:sevenstress}
+
+Continue with seven contacts and the rescaled probes of
+\eqref{eq:mask}. Thus $X,Y$ are $3\times7$ and their rows together
+with $k^\T$ form an orthonormal basis. Write $x_t,y_t$ for their
+respective columns. Put
+\[
+ u_{it}=a_i^\T x_t,\qquad v_{it}=c_i^\T y_t,\qquad
+ p_t=x_t^\T H_A x_t,\qquad q_t=y_t^\T H_C y_t .
+\]
+For $f\in\R^7$ put $F=\diag(f)$ and define
+\[
+ B= XFY^\T,\qquad
+ z_i=E_i Z_i/\sqrt{w_i},\qquad
+ b_i=z_i^\T Fz_i,\qquad r_i=Z_i^\T FZ_i.
+\]
+The $z_i$ are unit vectors and $Xz_i=\sqrt{w_i}a_i$.
+Consider the quadratic form
+\begin{equation}\label{eq:stress}
+ \mathcal N(f)=\sum_i w_i
+       \left(\norm{B^\T a_i}^2+b_i(r_i-b_i)\right).
+\end{equation}
+
+\begin{proposition}\label{prop:sevenstress}
+In the seven-contact case of Proposition~\ref{prop:seven-kkt},
+$\mathcal N$ has exactly one positive eigenvalue and at least one negative eigenvalue. The
+$6\times7$ matrix with entries $u_{it}v_{it}$ has rank five.
+The two tests
+\[
+ \sum_t\frac{\sum_{i\in T_t}u_{it}^2v_{it}^2}{p_t}>2,\qquad
+ \sum_t\frac{\sum_{i\notin T_t}u_{it}^2v_{it}^2}{q_t}>2
+\]
+are necessary.
+\end{proposition}
+\begin{proof}
+\emph{A compatible dilation.}
+Write $S_i=\{t:i\in T_t\}$. By Proposition~\ref{prop:contact-span}
+and \eqref{eq:mask}, the $x_t$ for $t\in S_i$ span $\R^3$.
+Indeed their span contains $a_i$, and their projections to
+$a_i^\perp$ span that plane. The operator $E_i X^\T$ is injective.
+For a vector $h\in\R^3$ impose the linear conditions on $(f,h)$
+\begin{equation}\label{eq:compat}
+ E_i(FX^\T a_i-k h^\T a_i)\in\operatorname{im}(E_i X^\T).
+\end{equation}
+Their total codimension is at most $\sum_i(|S_i|-3)=3$.
+
+For small real $\tau$, set
+\[
+ U_\tau=(I+\tau F)^{1/2},\qquad
+ L_\tau=(X+\tau h k^\T)U_\tau^{-1},\qquad
+ X_\tau=(L_\tau L_\tau^\T)^{-1/2}L_\tau,\qquad
+ z_i(\tau)=\frac{U_\tau z_i}{\norm{U_\tau z_i}}.
+\]
+In particular $X_\tau X_\tau^\T=I$.
+Condition \eqref{eq:compat} puts $z_i(\tau)$ within $O(\tau^2)$
+of $\operatorname{im}(E_i X_\tau^\T)$. To check this, take $d$
+with $E_iX^\T d$ equal to the left side of \eqref{eq:compat}.
+Then
+\[
+ E_i(X^\T+\tau k h^\T)(a_i+\tau d)
+   = E_i(I+\tau F)X^\T a_i+O(\tau^2).
+\]
+Multiply by $U_\tau^{-1}$ and use commutativity with $E_i$.
+
+Let $s_i(\tau)$ be the orthogonal projection of $z_i(\tau)$
+onto this image. Its squared norm is $1-O(\tau^4)$.
+Invert $E_i X_\tau^\T$ on its image at $s_i(\tau)$ and normalize
+the resulting vector to obtain $a_i(\tau)$. These operations
+are smooth near zero by full column rank, using the left inverse
+$(X_\tau E_i X_\tau^\T)^{-1}X_\tau E_i$.
+At zero we obtain $a_i$, and the first derivative is linear in $(f,h)$.
+Just as in Theorem~\ref{th:curvature}, Cauchy--Schwarz gives
+\[
+ \norm{E_i X_\tau^\T a_i(\tau)}^2
+ \le \frac{\norm{X_\tau s_i(\tau)}^2}{\norm{s_i(\tau)}^2}
+ =\norm{X_\tau z_i(\tau)}^2+O(\tau^4).
+\]
+For the equality, the projection error is supported on $S_i$ and
+annihilated by $X_\tau$.
+
+Require also solvability of \eqref{eq:contact-tangent} for these
+row variations. This costs at most one more dimension. On the
+resulting linear space of dimension at least six in $(f,h)$ the
+coefficient of $\tau^2$ in $\sum_i\norm{X_\tau z_i(\tau)}^2$
+must be nonnegative. Indeed, the second-order correction argument
+in Proposition~\ref{prop:second-sign} applies to these curves.
+The contact tests have zero first derivatives by
+\eqref{eq:contact-tangent} and the kernel equations. The mass
+plus their sum is exactly $\sum_i\norm{E_i X_\tau^\T a_i(\tau)}^2$
+because $X_\tau X_\tau^\T=I$. The upper bound just proved agrees
+with it at zero.
+
+To evaluate the coefficient put $R=XFX^\T$ and $g=XFk$.
+Insertion of $I=X^\T X+Y^\T Y+kk^\T$ gives
+\[
+ (L_\tau L_\tau^\T)^{-1}
+ = I+\tau R-\tau^2\bigl(BB^\T+(g-h)(g-h)^\T\bigr)+O(\tau^3).
+\]
+By \eqref{eq:mask}, $k^\T z_i=0$, so
+$L_\tau z_i(\tau)=\sqrt{w_i}a_i/\sqrt{1+\tau b_i}$.
+The coefficient is therefore
+\[
+ -\mathcal N(f)-(g-h)^\T H_A(g-h).
+\]
+In particular $f=0$ forces $h=0$, so our subspace projects
+injectively to a subspace of dimension at least six in $f$.
+There $\mathcal N\le0$, proving the upper bound of one on its
+positive index.
+
+\emph{A rank calculation.}
+The kernel of $f\mapsto B$ consists precisely of the constants.
+To prove this, suppose $B=0$. Then
+\[
+ (f_t I-R)x_t=k_t g.
+\]
+If $g=0$, all $x_t$ are eigenvectors of $R$. Since their outer
+products span the symmetric matrices, $R$ commutes with every
+symmetric matrix and is scalar, proving the claim.
+Otherwise the homogeneous quadratic $\det[g,x,Rx]$ vanishes at
+every $x_t$, hence identically by the same spanning property.
+In coordinates with third axis along $g$, comparison of the
+coefficients of $x_1^2,x_1x_2,x_1x_3,x_2x_3$ shows
+$R=\lambda I+\mu gg^\T$. Thus any $x_t$ with $f_t\ne\lambda$
+is parallel to $g$. There are at most two such columns, again
+by spanning. A single exception is impossible by
+$X(F-\lambda I)Y^\T=0$, and two exceptions would give both
+$x_s\parallel x_t$ and $y_s\parallel y_t$.
+
+For clarity, the latter simultaneous parallelism cannot occur.
+Write $x_s=a x_t$, $y_s=b y_t$ with $a,b\ne0$. If $b/a>0$,
+\eqref{eq:probe-dual} forces $b/a=1$ at any nonzero row
+evaluation and hence the two combined probes are parallel,
+contradicting independence of the contact differentials.
+If $b/a<0$, the same equation forces opposite memberships
+on every nonzero evaluation. There are nonzero evaluations
+both inside $T_t$ and outside, since $p_t,q_t>0$ and the kernel
+equations hold. For such indices $i,j$ respectively,
+$b/a=-w_i/(1-w_i)=-(1-w_j)/w_j$.
+This would give $w_i+w_j=1$, contrary to $s<1$.
+
+Now the six rows $(u_{it}v_{it})_t$ satisfy a nontrivial
+dependence with coefficients $d_i$ by $A^\T DC=0$.
+On their common kernel, \eqref{eq:mask} gives
+$b_i-r_i=(d_i/w_i)\,a_i^\T B c_i=0$ for every $i$.
+Thus $\mathcal N(f)>0$ there except on constants. This kernel
+contains the constants and has dimension at least two, so it has
+dimension exactly two by the upper bound on the positive index.
+This proves both rank assertions.
+
+\emph{Strictness.}
+Suppose $\mathcal N$ is positive semidefinite. Then on the
+subspace constructed in the dilation argument we must have
+$\mathcal N(f)=0$ and $h=g$. Moreover each individual
+Cauchy--Schwarz estimate must have zero gap to second order.
+Indeed the sum of the gaps has a nonpositive quadratic coefficient,
+and each gap is nonnegative up to $O(\tau^4)$.
+The gap with upper bound $\norm{X_\tau z_i(\tau)}^2$ is
+\[
+ \norm{(I-a_i(\tau)a_i(\tau)^\T)X_\tau z_i(\tau)}^2+O(\tau^4),
+\]
+because $E_i X_\tau^\T a_i(\tau)$ is proportional to
+$s_i(\tau)$, whose squared norm is $1-O(\tau^4)$.
+Thus $a_i(\tau)$ agrees through first order with the
+normalization of $X_\tau z_i(\tau)$, and
+$E_i X_\tau^\T X_\tau z_i(\tau)$ is proportional to $z_i(\tau)$
+up to $O(\tau^2)$. Multiplying by $U_\tau$ and expanding gives
+\[
+ E_i(X^\T R + k g^\T-FX^\T)a_i
+      \in\operatorname{span}\{E_i X^\T a_i\}.
+\]
+The left side equals $-E_iY^\T B^\T a_i$.
+
+There are three indices with $|S_i|=4$, since each size is three
+or four and the sum is twenty-one. For at least one of these indices,
+$E_iY^\T$ is injective. Otherwise, for each of the three sets the
+four columns $y_t$ lie in a plane, giving a nonzero dependence
+of $y_t y_t^\T$ supported on that set. These dependences are
+proportional because the seven outer products span the symmetric
+matrices. Yet the three sets intersect in at most one contact,
+which cannot support any dependence. Fix an index with the stated
+injectivity. The linear map
+$f\mapsto B^\T a_i=\sum_t f_t u_{it} y_t$ has rank three.
+Indeed the columns $y_t$ with $i\notin T_t$ and $v_{it}\ne0$
+span by Proposition~\ref{prop:contact-span} and complementary
+stationarity, and then $u_{it}\ne0$ by \eqref{eq:mask}.
+Restricting $f$ to a subspace of dimension at least six costs at
+most one rank. Hence $E_iY^\T B^\T a_i$ cannot be confined to a line.
+This proves strictness.
+
+\emph{Trace.}
+By orthogonality,
+$\norm{YF Z_i}^2\le\norm{FZ_i}^2-r_i^2$.
+Since $b_i r_i-b_i^2-r_i^2\le0$, we have
+$\mathcal N(f)\le\sum_t p_t f_t^2$.
+The form normalized by this positive diagonal has trace strictly less than one
+because only one eigenvalue is positive and it is at most one, while some eigenvalue is negative.
+At a coordinate vector,
+\[
+ \mathcal N(e_t)=p_t\norm{y_t}^2-\sum_{i\in T_t}u_{it}^2v_{it}^2,
+\]
+by \eqref{eq:mask}. Since $\sum_t\norm{y_t}^2=3$ the first test
+follows. Interchanging the complementary configurations proves
+the other.
+\end{proof}
+
+These tests are necessary conditions proved by ordinary linear
+algebra and second variations. Their incompatibility has not been
+established.

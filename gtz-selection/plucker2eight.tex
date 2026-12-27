@@ -1,0 +1,198 @@
+\subsection{Eight contacts with a rank-one block}
+\label{sec:rankone-eight}
+
+\begin{theorem}\label{th:rankone-eight}
+If the minimum in Theorem~\ref{th:curvature} is below one and
+the fewest contacts among minimizers is eight, then every
+minimizer with eight contacts has only rank-two contact blocks.
+\end{theorem}
+
+\begin{proof}
+Suppose a rank-one block $S$ occurs. Use the notation of
+Section~\ref{sec:rankone-eleven} with $X=S^c$.
+Write $b,c,d$ for the numbers of contact doubles, of contact
+singles and the indicator of a contact at $X$, respectively,
+so $b+c+d=7$. Let $n_i$ count singles containing $S_i$, and
+$n^i$ singles omitting $X_i$. Label the matches as before,
+so $0\le i<b$ gives a double replacing $S_i$ by $X_i$.
+In each such double one may choose a probe in $\ker M_S$
+annihilated by both exchanged rows. Indeed, choose a nonzero
+probe in the two-plane $\ker M_S$ annihilated by $a_{X_i}$.
+Semidefiniteness of the double forces the other vanishing
+and puts the probe in the kernel of the double.
+
+For each $i$, choose the probe of $S$ itself to vanish at $S_i$.
+Proposition~\ref{prop:contact-span} requires at least three
+nonzero evaluations at $S_i$ in the remaining incidences and at
+least three at $X_i$ among singles and $X$. Applying these facts
+also to the complementary system gives
+\[
+ 3-b+\one_{i<b}\ \le\ n_i,n^i\ \le\ c+d-3.
+\]
+These inequalities give just two possibilities,
+\[
+ \begin{array}{c|c|c}
+   (b,c,d)&(n_0,n_1,n_2)&(n^0,n^1,n^2)\\\hline
+   (2,5,0)&(2,2,1)&(2,2,1)\\
+   (3,3,1)&(1,1,1)&(1,1,1).
+ \end{array}
+\]
+Write $B_i$ for the double replacing $S_i$ by $X_i$.
+Keep the indicated double probes in $\ker M_S$.
+Any two are independent since each
+vanishes at one row of $S$ and is nonzero on the other two.
+Indeed, annihilating two of the three rows would leave at most
+one term in $H_A x=\sum_{i\in S}a_i a_i^\T x$, impossible
+since $H_A\prec I$ gives $a_i^\T H_A^{-1}a_i>1$.
+
+\emph{Removing one test to first order.}
+Choose the probe of $S$ equal to that of $B_0$. The paired
+probes also coincide by \eqref{eq:probe-dual}. Combine their
+multipliers and drop the $S$ column. The remaining seven
+probe pairs still satisfy \eqref{eq:contact-parseval} and
+\eqref{eq:contact-stationarity}. Their seven primal outer
+products span the symmetric matrices by the spanning assertion
+in the proof of Theorem~\ref{th:curvature} with a duplicated
+probe.
+
+For each $S_i$, exactly three retained contacts contain it.
+Their tangent vectors in Proposition~\ref{prop:contact-span}
+positively span the plane. Indeed for this argument alone,
+choose the probe of $S$ to vanish there. Consequently all
+three of those retained evaluations are nonzero and every
+nonzero nonnegative dependence uses all three vectors.
+Stationarity gives such a dependence by orthogonal projection
+to $a_{S_i}^\perp$, nontrivial because $w_{S_i}>0$.
+Thus all the doubles and singles have positive multipliers.
+If $X$ is present, each $X_i$ has four incidences, with the
+double evaluation zero. The other three positively span by
+Proposition~\ref{prop:contact-span}, giving a positive multiplier
+for $X$ as well.
+
+Absorb the square roots of these multipliers into the probes.
+The seven test differentials in the unrestricted variables
+$(A,w)$ are independent. As in Proposition~\ref{prop:seven-kkt},
+any dependence, since the paired probes have rank six and
+the primal outer products span, would require two parallel
+paired probes. This is impossible. Two singles differing on
+a row of $S$ have a nonzero evaluation on that incidence.
+For singles agreeing on $S$, use the same argument on the
+complementary side at an index of $X$. A double and a single
+differ on a retained row of the double in $S$, and the two
+doubles also differ on such rows. A comparison with $X$, if
+present, likewise uses a row of $S$. In every case
+\eqref{eq:probe-dual} forbids parallelism.
+
+\emph{The seven-test second variation.}
+For smooth curves on which all seven tests have zero first
+derivative, with smooth moving probes starting at these
+rescaled probes, the coefficient of order two in the mass
+plus the sum of the seven tests must be nonnegative. In the
+case $b=3$ we impose one extra scalar condition
+\begin{equation}\label{eq:eight-extra}
+       \frac{d}{d\tau}
+       \left(a_{S_0}(\tau)^\T x_{B_0}(\tau)\right)_{\tau=0}=0 .
+\end{equation}
+Indeed in this case use the moving $B_0$ probe also for $S$.
+Its test on $S$ differs from the test on $B_0$ by
+\[
+  (a_{S_0}^\T x_{B_0})^2-(a_{X_0}^\T x_{B_0})^2 .
+\]
+Both evaluations vanish initially, and the difference has
+nonpositive second-order coefficient by \eqref{eq:eight-extra}.
+This persists after any order-two correction. Thus the
+correction argument of Proposition~\ref{prop:second-sign}
+applied to the seven independent tests also controls $S$.
+
+For $b=2$, first suppose the restriction of $\dot M_S$
+to $\ker M_S$ is nonzero. Its diagonal in the basis of the
+two double probes vanishes, since at each probe the $S$
+test has the same differential as the corresponding double.
+Hence this restriction is indefinite and $S$ has a strictly
+negative test to first order. The second-order correction
+argument of Proposition~\ref{prop:second-sign} applies to the
+seven independent tests, since the correction cannot affect
+that first-order strictness.
+
+The remaining directions follow by continuity. In fact varying
+just $G_{S_0 S_1}$ in the smooth coordinates of
+Lemma~\ref{lem:dualchart} gives a direction with all seven
+first derivatives zero and the indicated restriction nonzero.
+One may lift the varying projection smoothly to a basis
+and undo the weight scaling, choosing the basis to recover
+the given $A$ initially. To verify the differential, on
+any contact with $r=A_T x$ and $M_T x=0$ put
+$K=A_T H_A^{-1}A_T^\T-I$. Then $Kr=0$ and
+\[
+ dF_T=r^\T(dK)r
+   =(Dr)^\T(dG_{T,T})(Dr),\qquad
+ D_{ii}=\sqrt{(P_{ii}-w_i)/w_i}\quad(i\in T),
+\]
+where $D$ denotes only the local diagonal congruence in this
+display. The first identity follows from
+$H_A^{-1} A_T^\T r=x$ and the second from $K=D G_{T,T}D$.
+The pair $S_0,S_1$ occurs in none of the seven retained
+triples and the mixed derivative on the two double probes
+is nonzero. Add an arbitrarily small multiple of this direction
+to the initial velocity and pass to the limit.
+
+Every incidence set of the seven retained contacts has size
+three or four. The probe columns in each set span $\R^3$.
+For rows of $S$ this follows from the positive spanning
+just proved and stationarity. For rows of $X$ the dropped
+triple was never incident, so the same argument applies by
+Proposition~\ref{prop:contact-span}. Thus the compatible
+dilation argument of Proposition~\ref{prop:sevenstress}
+applies to the seven columns. More explicitly,
+\eqref{eq:compat} costs at most three dimensions in $(f,h)$,
+and \eqref{eq:contact-tangent} costs at most one more by
+outer-product spanning. With \eqref{eq:eight-extra} when
+$b=3$, this leaves dimension at least $8-b$. There the
+second variation just proved gives
+$\mathcal N(f)+(g-h)^\T H_A(g-h)\le0$ in the notation there.
+Projection onto $f$ is injective. Hence the positive index of
+the stress \eqref{eq:stress} is at most $b-1$.
+
+\emph{A positive $b$-plane.}
+Take $f$ supported on the $b$ double coordinates. Their probes
+also test $S$ with zero value and vanish on the exchanged rows.
+Consequently \eqref{eq:stress} gives
+\[
+ \mathcal N(f)=
+ \sum_{i\in S}\left\|
+     \sum_{t\text{ double}} f_t u_{it}(I-c_i c_i^\T)y_t
+             \right\|^2 .
+\]
+Indeed $x_t^\T H_A x_j=\sum_{i\in S}u_{it}u_{ij}$ on these
+probes. For $i\in S$ the relation $w_i b_i=r_i$ gives
+$w_i b_i(r_i-b_i)=-(\sum_t f_t u_{it}v_{it})^2$,
+and outside $S$ we have $b_i=0$.
+
+For $b=3$ the stacked vectors in this Gram expression are
+independent. Indeed, the $y_{B_j}$ belong to the two-plane of
+complementary probes at $X$, since each also pairs with its
+primal probe on $S$ itself. They are pairwise independent by
+the invertible correspondence \eqref{eq:probe-dual}. The
+vectors $c_{S_i}$ span $\R^3$ since $X$ is a primal contact
+and $S$ therefore a complementary contact. For some $i$ the
+projection $I-c_{S_i}c_{S_i}^\T$ is injective on the two-plane.
+The $S_i$ component then forces the coefficients of both
+$B_j$ with $j\ne i$ to vanish in any relation. The remaining
+$B_i$ vector is nonzero because the other two $c_{S_j}$
+are nonparallel.
+
+For $b=2$ the incidence evaluations of $S_0$ and $S_1$
+on the seven columns have disjoint supports. Thus the two
+vectors $(\sqrt{w_j}a_j,\sqrt{1-w_j}c_j)$ for $j=S_0,S_1$
+are orthogonal by \eqref{eq:probe-dual} and Parseval.
+Yet $a_{S_0},a_{S_1}$ cannot be
+orthogonal, since then $\sum_{i\in S}a_i a_i^\T$ would have
+largest eigenvalue at most two, whereas $M_S$ has largest
+eigenvalue $3-s>2$. Thus $c_{S_0}^\T c_{S_1}\ne0$.
+On $B_0$, the evaluation at $S_1$ is nonzero while
+$y_{B_0}\perp c_{S_0}$, so its component in the $S_1$ block
+is nonzero. The other double has zero component there.
+The symmetric argument uses the $S_0$ block on $B_1$.
+Thus in either case we have positive definiteness on the
+$b$ double coordinates, contradicting the index bound.
+\end{proof}

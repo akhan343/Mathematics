@@ -1,0 +1,3 @@
+# Only the floating search and fresh optimization runs require these packages.
+numpy==2.5.5
+scipy==1.18.1

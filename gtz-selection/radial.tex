@@ -1,0 +1,141 @@
+\section{A necessary condition from all exchange distances}\label{sec:radial}
+
+If every choice has a large inverse norm, then many minors at each
+distance from a fixed basis must carry substantial total mass.
+Here we count exchanges even when their endpoints have zero volume.
+This gives a necessary condition on the spectrum of the interpolation
+matrix of every basis.
+
+\begin{theorem}\label{th:radial}
+Let $U^\T U=I_r$ with $n$ rows, $m=n-r>0$, and assume
+$b(U)\ge 1+D$ with $D>0$. Fix an arbitrary $r$-set $I$ for which
+$B=U_I$ is nonsingular, and put $T=U_{I^c}B^{-1}$. Define
+\[
+ w(S)=\frac{\det(U_S)^2}{\det(B)^2},\qquad
+ V_j=\sum_{\substack{|S|=r\\|S\setminus I|=j}}w(S).
+\]
+For each integer $L\ge1$ with $3n(L-1)\le D$ one has
+\begin{equation}\label{eq:radial}
+  \det(I_r+t^2 T^\T T) =\sum_{i=0}^r V_i t^{2i}
+  \ \ge\ V_j t^{2j}\ \ge\ \frac{(D/2)^j t^{2j}}{(j!)^2}
+  \qquad(0\le j\le L,\ t\ge0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $A=UB^{-1}$. Thus $A_I$ is the identity and
+$w(S)=\det(A_S)^2$. Weight the rows of $A$ in $I^c$ by $t$ and
+apply Cauchy--Binet to the resulting column Gram matrix. This proves
+the generating identity. Equivalently $V_j$ is the sum of squares
+of the $j$-minors of $T$ by expanding $\det(A_S)$ along the
+unchanged identity rows.
+
+Write $S'\sim S$ when $S'$ is obtained by replacing one row in $S$
+by one outside $S$. For nonsingular $U_S$, expanding each replacement
+determinant in the basis of the rows of $U_S$ gives
+\[
+ \sum_{S'\sim S} w(S')
+   = w(S)\norm{U_{S^c}U_S^{-1}}_F^2
+   \ge w(S)\big(\norm{U_S^{-1}}_2^2-1\big)
+   \ge D w(S).
+\]
+Here $1+\norm{U_{S^c}U_S^{-1}}_2^2=\norm{U_S^{-1}}_2^2$ as in
+the classical bound. The inequality between the two ends remains
+true for singular $U_S$ because then $w(S)=0$.
+
+At distance $d=\abs{S\setminus I}$ there are $d^2$ choices that
+decrease the distance, $(r-d)(m-d)$ that increase it, and
+$d(n-2d)$ that keep it fixed. Indeed, to decrease it one removes a
+row in $S\setminus I$ and inserts a row in $I\setminus S$.
+To increase it one removes a row in $S\cap I$ and inserts one outside
+$S\cup I$. The remaining choices preserve the distance.
+Sum the local inequality over distance $j$ and reverse the oriented
+edges. With $V_{-1}=0$ this gives
+\begin{align*}
+ D V_j
+ &\le (j+1)^2 V_{j+1}+j(n-2j)V_j+(r-j+1)(m-j+1)V_{j-1}\\
+ &\le (j+1)^2 V_{j+1}+jnV_j+rm V_{j-1}.
+\end{align*}
+
+We claim $(D/2)V_j\le (j+1)^2 V_{j+1}$ for $0\le j<L$.
+At zero this follows directly. For $j>0$, using the preceding
+step, $rm\le n^2/4$ and $3nj\le D$, we have
+\[
+ rm V_{j-1}\le \frac{2rm j^2}{D}V_j
+              \le\frac{D}{18}V_j,\qquad
+ jn V_j\le\frac{D}{3}V_j .
+\]
+These two terms together cost at most $(D/2)V_j$, proving the claim.
+Iteration from $V_0=1$ proves \eqref{eq:radial}.
+\end{proof}
+
+The Lean proof uses \lean{RA18.Radial.local_exchange} and
+\lean{RA18.Radial.recurrence}. It bounds the two secondary counts
+directly by $jn$ and $rm$. Theorems \lean{RA18.Radial.mass_lower}
+and \lean{RA18.Radial.radial} give the coefficient and determinant
+bounds, respectively.
+
+\input{nuclear}
+\input{tilted}
+\input{shell}
+
+\subsection{Individual singular values around a maximum-volume basis}
+
+The same argument also controls how the necessary nuclear norm can be
+distributed across the singular values of $T$. Let
+$\sigma_1\ge\cdots\ge\sigma_r\ge0$ list these values with zero padding
+and put $R=\sqrt{rm}$.
+
+\begin{theorem}\label{th:bands}
+Under the hypotheses of Theorem~\ref{th:radial}, assume additionally
+that $I$ maximizes absolute determinant. Then
+\begin{equation}\label{eq:bands-upper}
+  \sigma_h\le\frac{2R}{h\log 2}\qquad(1\le h\le r).
+\end{equation}
+Let $C\ge1$ with $C\sqrt{D/2}\ge32R$.
+For $1\le j\le L$ and $1\le h\le r$ satisfying
+$4(h-1)\log C\le j$, one has
+\begin{equation}\label{eq:bands-lower}
+ \sigma_h>\frac{\sqrt{D/2}}{2Cj}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $F(t)=\det(I_r+t^2T^\T T)$ for $t\ge0$. Each weight in
+$V_i$ is at most one, so
+\[
+ F(t)\le\sum_{i=0}^r \binom ri\binom mi t^{2i}
+ \le \sum_{i=0}^r \left(\frac{(tR)^i}{i!}\right)^2
+ \le \exp(2tR).
+\]
+If $\sigma_h>0$, set $t=1/\sigma_h$. The first $h$ factors in
+$F(t)=\prod_i(1+t^2\sigma_i^2)$ are at least two, proving
+\eqref{eq:bands-upper}.
+
+Now set $t=2j/\sqrt{D/2}$. By \eqref{eq:radial} and $j!\le j^j$,
+$\log F(t)\ge j\log4>j$. Suppose $\sigma_h\le 1/(Ct)$.
+For $i<h$ use
+$1+t^2\sigma_i^2\le C^2(1+(t/C)^2\sigma_i^2)$.
+For $i\ge h$ we have $C^2 t^2\sigma_i^2\le1$ and so
+\[
+ \log(1+t^2\sigma_i^2)\le t^2\sigma_i^2
+     \le\frac{2}{C^2}\log(1+C^2 t^2\sigma_i^2).
+\]
+Here $\log(1+z)\ge z/(1+z)$ for $z\ge0$.
+Summing and enlarging the two nonnegative log sums gives
+\[
+ \log F(t)\le\log F(t/C)+2(h-1)\log C+\frac{2}{C^2}\log F(Ct)
+          \le\frac{6tR}C+\frac j2\le \frac{7j}8,
+\]
+a contradiction.
+\end{proof}
+
+For instance if $D\ge\delta rm$ with $\delta>0$ fixed, one may take
+$C=32\sqrt{2/\delta}$, $L=1+\lfloor\delta\min(r,m)/6\rfloor$ and
+$j=\lceil 4h\log C\rceil$ whenever $j\le L$. The singular values
+must then be bounded above and below by positive multiples of $R/h$
+through a positive fraction of the indices, with constants depending
+only on $\delta$. This is a necessary condition, and it does not
+exclude such spectra. The arguments for \eqref{eq:bands-upper} and
+\eqref{eq:bands-lower} are verified in
+\lean{RA18.Radial.max_upper}, \lean{RA18.Radial.count_above} and
+\lean{RA18.Radial.bands} using arbitrary subsets of eigenvalue labels
+to avoid ordering conventions.

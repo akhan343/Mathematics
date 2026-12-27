@@ -1,0 +1,123 @@
+\subsection{Excluding the remaining ten-contact rank-one patterns}
+\label{sec:tenlast}
+
+\begin{theorem}\label{th:tenlast}
+At a minimum of Theorem~\ref{th:curvature} below one, if the
+fewest contacts among minimizers is ten, every such ten-contact
+minimizer has only rank-two contact blocks.
+\end{theorem}
+\begin{proof}
+Retain the notation of Corollary~\ref{cor:ten-extra}. The three
+patterns there have all pairs covered. In each of them $G_{S,S}$
+is the all-ones matrix in the chosen signs. The doubles dropping
+$0,1$ retain the singular pairs $12,02$, respectively. Our
+additional freedom is to move $G_{01}$ \emph{as an entry},
+independently of the angles. Either sign of motion preserves a
+singular pair in $S$ and in each double.
+
+\paragraph{A one-sided derivative at the minimum.}
+Use $G_{ij}=-\sin(\pi z_{ij}/2)$ for the other entries and fix
+the three angles on $S$. On each contact single and on $X$ if
+it is a contact choose a switched angular sum identically one
+on the affine chart. Let $D$ denote differentiation with angular
+speed $(n/\pi)v$ and independent entry speed $a$ at $01$, where
+$n$ is the Fourier denominator of Section~\ref{sec:rankone-eleven}.
+Require that the switched sum evaluated at the velocity $v$
+be nonpositive in each of these constraints. We claim
+\begin{equation}\label{eq:onesidedmass}
+                           Ds\le0 .
+\end{equation}
+
+Indeed move in the \emph{negative} of this direction. In switched
+coordinates $x,y,z$ summing to one, the gradient of the three-row
+determinant is
+\[
+  -\pi\cos(\pi x/2)\cos(\pi y/2)\cos(\pi z/2)\,(1,1,1)
+\]
+by direct differentiation. Thus each relevant determinant
+has nonpositive first derivative. At rank two the adjugate
+is a positive multiple of a kernel projector, so the test on a
+fixed null vector has nonpositive first derivative. At rank one
+all its pair entries have modulus one and hence zero angular
+derivative. For $S$ and the doubles use the null vector of a
+fixed pair. Every omitted triple has a strict negative direction.
+
+Use the smooth pentad reconstruction in Theorem~\ref{th:pentad},
+keeping the sign $\epsilon$ fixed. The first-order probe estimates
+persist under the positive diagonal congruence to $P-W$ because
+the vectors lie in the initial kernels. If $Ds>0$, then along
+the chosen negative direction the mass decreases to first order.
+Increasing every weight by a sufficiently small positive multiple
+of the curve parameter makes the probe derivatives strictly
+negative and leaves the mass decreasing. This contradicts
+minimality, proving \eqref{eq:onesidedmass}. Here one uses the
+equivalence of principal-block and weighted comparisons
+with the projection fixed during the weight increase.
+
+Write $S_*=\sum_i f_i$ and $\Delta=16L-S_*^2$ and set
+\[
+ \eta=-\Delta/S_*^2=1-\frac4{(3-s)^2}.
+\]
+We have $0<\eta<3/32$ since $9/10<s<1$ by
+Theorems~\ref{th:spin} and~\ref{th:attained}.
+At the point in question,
+$D\Delta+\eta D(S_*^2)$ is a positive multiple of $Ds$,
+by differentiating $\Delta/S_*^2$.
+Append to the eighteen sign tests $W$ of
+Section~\ref{sec:rankone-eleven} the form
+$\sum_{i\in X}f_i-\sum_{i\in S}f_i$.
+It has the same strict sign because $P-W_{\rm diag}$ has trace
+$3-s>2$ while its block on $S$ is positive semidefinite of rank
+one and bounded above by the identity. Here $W_{\rm diag}$ denotes
+the diagonal weight matrix. Its shifted projection has diagonal
+entries proportional to $\epsilon f_i$.
+
+\paragraph{Rational certificates.}
+In addition to the earlier tests allow opposite weak signs on
+two nonzero nonnegative combinations of the sign forms, and
+the inequality
+\begin{equation}\label{eq:tenlast}
+ p\left(\Delta+\tfrac{63}{64}u S_*^2\right)
+ +D\Delta+uD(S_*^2)-\sum_{i,j}c_{ij}W_i W_j\ge0
+\end{equation}
+with $p>0$, $c_{ij}\ge0$. All directions and coefficients
+are integers. The check at $u=0$ and at $u=1/8$ or $3/32$
+suffices by affinity. At $u=\eta$ the first term is strictly
+negative, the derivative sum is nonpositive by
+\eqref{eq:onesidedmass}, and so is the remaining term.
+This is impossible.
+
+The scale is $512^2$ for all terms. In differentiating a
+cycle polynomial, a monomial containing edge $01$ contributes
+itself times $a$ in addition to its angular derivative since
+$G_{01}=1$ there. The terminal tests are those of
+Section~\ref{sec:angularinterval}. For some tetrahedra after
+the first edge interpolation we use the opposite edge next.
+Indeed if the remaining barycentric coordinates are $x,y$,
+replace them by $x=1-b-c$, $y=b$, with $b,c\ge0$ and $b+c\le1$.
+A frequency and phase triple $(k,l,r)$ becomes
+$(l-k,-k,r+k)$. This simple substitution is flagged by
+\texttt{dis} in the data.
+
+Enumeration as in Theorem~\ref{th:rankone-ten} gives $549$
+cells with $461+44=505$ representatives in the two values of $d$.
+The data \lean{experiments/plucker2tenlast.txt} use fifteen edge
+bisections and $63$ directional tests. The external integer check
+\lean{experiments/plucker2tenlast.py} re-enumerates the cells,
+verifies the velocity constraints and tests the signs on the
+entire closed simplices. Its terminal count is $409440$.
+As in the eleven-contact case the ten specified contacts persist
+on a closed representative. At an actual candidate there are
+exactly ten and hence all other triples have strict negative
+tests. This completes the exclusion.
+\end{proof}
+
+The optional proposal search in
+\lean{experiments/plucker2tenlast_find.py} uses numerical linear
+programming on angular interpolation coefficients. The audit
+\lean{experiments/plucker2tenlast_audit.py} independently rebuilds
+the two cycle polynomials and their derivatives on every directional
+test by summing directed cycles. For the constant phases it uses
+integer reduction by the cyclotomic polynomial $x^8-x^4+1$ of order
+$24$. These are $252$ additional exact polynomial comparisons.
+The computations in this subsection are external to Lean.

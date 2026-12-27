@@ -1,0 +1,423 @@
+\section{Stationarity for complementary triples}\label{sec:contact-dual}
+
+We continue with the minimization problem of
+Theorem~\ref{th:curvature}. Let $A$ denote the six-row matrix in
+unit-row coordinates. For a triple $T$ put
+\[
+ D_T=\diag(\one_T-w),\qquad
+ D=\diag\bigl(\sqrt{w_i(1-w_i)}\bigr),\qquad
+ M_T=A^\T D_T A .
+\]
+Write $\mathcal F$ for the family of contacts and $m=|\mathcal F|$.
+Indices $t$ label the triples $T_t$ in this family.
+
+\begin{proposition}\label{prop:contact-dual}
+There is a matrix $C$ with six unit rows $c_i^\T$, independent row
+outer products and $A^\T DC=0$, which is also a minimizer with
+the same masses. Its contacts are the complementary triples.
+Choose any nonzero $x_t\in\ker M_{T_t}$. There is a unique $y_t$
+satisfying
+\begin{equation}\label{eq:probe-dual}
+ D_{T_t}A x_t=DC y_t,\qquad
+ D_{T_t^c}C y_t=-DA x_t .
+\end{equation}
+In particular $y_t$ is a nonzero kernel vector for the complementary
+contact. For some $\alpha_t\ge0$ the $6\times m$ matrix $Q$ with
+columns $\sqrt{\alpha_t}(x_t^\T,y_t^\T)^\T$ satisfies
+\begin{equation}\label{eq:contact-parseval}
+ QQ^\T=I_6 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose $DC$ to be any basis matrix of $\ker A^\T$.
+The form $D_T$ has signature $(3,3)$. The orthogonal complement
+of $\operatorname{im} A$ for this form is
+$\operatorname{im}(D_T^{-1}DC)$, and on that basis the restricted
+form is $-C^\T D_{T^c}C$ since $D D_T^{-1}D=-D_{T^c}$.
+A three-plane is nonnegative exactly when its complement is
+nonpositive, and positive exactly when its complement is negative.
+Indeed, after rescaling to the form $\norm u^2-\norm v^2$, a
+nonnegative plane is a graph $v=Lu$ with $\norm L\le1$.
+Its orthogonal complement is $u=L^\T v$, and strictness
+corresponds to $\norm L<1$. This argument applies in both directions.
+Consequently $C$ is another minimizer after column normalization.
+The argument of Theorem~\ref{th:curvature} allows an invertible
+change of columns taking its rows to the unit sphere. Its outer
+products are independent. The kernel condition gives the first
+equation of \eqref{eq:probe-dual} since $DC$ has full column rank.
+The second follows by diagonal multiplication.
+
+For fixed probes $x_t$ consider the derivatives in the variables
+$(A,w)$ of the contact values
+$F_t=x_t^\T M_{T_t}x_t$ and of the objective $s=\sum_i w_i$.
+The entries of $A$ may vary freely, since column normalization
+preserves all comparisons. There is no direction in which these
+$m+1$ linear forms are all strictly negative. Such a direction would
+improve the objective, with the probes certifying feasibility at
+all contacts and strict negative tests persisting elsewhere.
+Separation of the image subspace from the open negative orthant
+gives a nonzero nonnegative linear combination equal to zero.
+The multiplier of $ds$ must be positive, since increasing every
+weight strictly decreases all $F_t$. Normalize it to one, and denote
+the other multipliers by $\alpha_t$. Thus
+\begin{align}
+ \sum_t\alpha_t D_{T_t}A x_t x_t^\T &=0,\qquad
+ \sum_t\alpha_t (a_i^\T x_t)^2=1\quad(1\le i\le6).
+ \label{eq:contact-stationarity}
+\end{align}
+Independence of the six outer products and unit row lengths imply
+$\sum_t\alpha_t x_t x_t^\T=I_3$. The first equation and
+\eqref{eq:probe-dual} give $\sum_t\alpha_t y_t x_t^\T=0$.
+In particular
+\[
+ \sum_{t:i\in T_t}\alpha_t x_t x_t^\T a_i=w_i a_i .
+\]
+Taking the inner product with $a_i$ and using the two possible
+ratios in \eqref{eq:probe-dual} gives
+\[
+ \sum_t\alpha_t(c_i^\T y_t)^2
+ = \frac{(1-w_i)^2 w_i+w_i^2(1-w_i)}{w_i(1-w_i)}=1 .
+\]
+The six outer products for $C$ now give the final identity block.
+\end{proof}
+
+\begin{proposition}\label{prop:contact-span}
+Among the minimizers, choose one with the fewest contacts.
+For each $i$ the vectors
+\[
+ (a_i^\T x_t)(I-a_i a_i^\T)x_t,\qquad i\in T_t ,
+\]
+positively span the tangent plane $a_i^\perp$. The same holds
+for $c_i,y_t$ on $i\notin T_t$. In particular every index belongs
+to at least three and at most $m-3$ contacts.
+\end{proposition}
+
+\begin{proof}
+Otherwise a nonzero $h\perp a_i$ has nonpositive inner product
+with every displayed vector, by separation of a finitely generated
+cone. Replace $a_i$ by $(a_i+\epsilon h)/\norm{a_i+\epsilon h}$
+for small $\epsilon>0$. Keep $H$ fixed by adjusting its coefficients
+in the perturbed outer-product basis. They remain positive and
+their sum remains $\tr H$. For $i\in T_t$ and $a_i^\T x_t\ne0$,
+the squared inner product strictly decreases, even if the first
+derivative is zero, since then $h^\T x_t=0$.
+At least one such contact exists by
+\eqref{eq:contact-stationarity} and $w_i>0$.
+
+If instead $a_i^\T x_t=0$, the matrix
+$M_{T_t}-a_i a_i^\T$ kills $x_t$ and has a negative eigenvalue
+since $H$ is positive definite and only two positive rank-one
+summands remain. A rank-one addition leaves a nonpositive
+direction in the span of these two eigenvectors. Thus all
+contacts retain nonpositive tests, and at least one becomes
+strictly negative. Noncontacts stay noncontacts by continuity,
+contradicting minimality of the count. The complementary
+configuration has the same count, so the proof applies there
+as well. Positive spanning in a plane needs at least three
+nonzero vectors.
+\end{proof}
+
+\subsection{The case of seven contacts}
+
+\begin{proposition}\label{prop:seven-kkt}
+Fix a minimizer with the fewest contacts and suppose it has seven.
+Then every choice of the probes in Proposition~\ref{prop:contact-dual}
+gives seven independent differentials $dF_t$ in $(A,w)$.
+All seven multipliers are uniquely determined and strictly positive.
+\end{proposition}
+\begin{proof}
+Write $q_t=(x_t^\T,y_t^\T)^\T$. A relation among the differentials
+with coefficients $d_t$ is equivalent to
+\[
+ \sum_t d_t q_t x_t^\T=0 .
+\]
+Indeed the weights give the first three rows by independence of
+the outer products, and the variations of $A$ give the last three
+by \eqref{eq:probe-dual}. Since the matrix of unscaled $q_t$ has
+rank six by \eqref{eq:contact-parseval}, the nonzero $d_t x_t$
+in such a relation would be parallel. But $x_t x_t^\T$ span the
+six-dimensional symmetric space by Theorem~\ref{th:curvature}.
+Thus a nontrivial relation would involve just two indices
+and their $q_t$ would be parallel. At any row $i$ on which the
+two triples differ, \eqref{eq:probe-dual} then forces both the
+primal and the complementary inner products to vanish for both
+indices. By Proposition~\ref{prop:contact-span}, $i$ occurs in
+either three contacts or three complementary contacts. On the
+side having exactly three, all three inner products must be
+nonzero. This proves independence and uniqueness.
+
+Suppose now one multiplier vanishes, say that of $t_0$.
+The other six are positive by \eqref{eq:contact-parseval}.
+Call these six the retained contacts. Their $x_t x_t^\T$ form a
+basis. Indeed, if a nonzero symmetric matrix is orthogonal to
+all six, its trace is zero by \eqref{eq:contact-parseval}. Choose
+its sign to have positive evaluation on $x_{t_0}$, possible by
+the spanning property of the seven. Adding a small positive
+multiple to $H$ keeps all six tests and removes the seventh at
+the same mass, a contradiction.
+
+For each $i$, the retained $x_t$ with $i\in T_t$ span
+$\R^3$. Otherwise choose a nonzero $h$ perpendicular to all
+of them, hence to $a_i$ by \eqref{eq:contact-stationarity}.
+Choose its sign to give nonpositive derivative for $t_0$ if
+$i\in T_{t_0}$. The resulting tangent vector contradicts
+Proposition~\ref{prop:contact-span}. Counting eighteen incidences,
+there are exactly three retained probes at each row.
+
+We may therefore perform the coordinate variation in
+Theorem~\ref{th:curvature} on the six retained probes alone.
+For clarity, use as its matrix $Y$ the columns $\sqrt{\alpha_t}x_t$
+of these six probes. It satisfies $YY^\T=I$ and the equations
+$B_i a_i=w_i a_i$ by \eqref{eq:contact-stationarity}.
+Its three-column restrictions in the proof are invertible by
+the preceding paragraph. The calculation of
+\eqref{eq:curvature-sign} uses just these identities and the
+kernel equations. At least one coordinate yields a strictly
+negative quadratic coefficient, since otherwise that proof
+gives $s=3$. For this coordinate, form the smooth curve of unit
+vectors $a_i'$ via the vectors $v_i$ of that proof, and solve
+the six contact equations for $H'$ with the moving probes.
+The sum of the new weights is $\tr H'$, bounded above by
+$\sum_i\norm{Y'z_i'}^2$ by Cauchy--Schwarz, with equality at
+zero. Hence there is a smooth curve in $(A,w)$ with six moving
+zero tests and mass at most $s-c\tau^2$ for some $c>0$
+and all sufficiently small $\abs\tau$.
+
+Reverse the curve if necessary so the derivative of the fixed
+test $F_{t_0}$ is nonpositive. Its value is then bounded above
+by $K\tau^2$ for $\tau>0$ small, for some $K>0$. Independence
+of the seven differentials provides a fixed direction $v$ with
+$dF_{t_0}(v)=-K-1$ and $dF_t(v)=-\eta$ on the other six, where
+$\eta>0$ is chosen so that $\eta\sum_t\alpha_t<c$.
+By stationarity $ds(v)=\eta\sum_t\alpha_t$. Add $\tau^2 v$
+to the curve in the unrestricted variables $(A,w)$. Each moving
+probe can be scaled to agree with its original $x_t$ at zero.
+Continuity of the differentials gives a change
+$\tau^2 dF_t(v)+o(\tau^2)$ in that probe's test, also for the
+fixed probe $t_0$. All seven tests are now strictly negative
+and the mass is smaller. This contradiction proves positivity.
+\end{proof}
+
+\begin{corollary}\label{cor:contact-simple}
+In the setting of Proposition~\ref{prop:seven-kkt}, each contact
+matrix $M_{T_t}$ has nullity one.
+\end{corollary}
+\begin{proof}
+Suppose its kernel contains a two-plane $V$ with orthonormal
+coordinates. Fix the probes at all six other contacts, varying
+$x_t=x$ freely in $V\setminus\{0\}$. The corresponding $q_t=q(x)$
+depends linearly on $x$ by \eqref{eq:probe-dual}. The other six
+$q_j$ must form a basis of $\R^6$. Otherwise they would span
+a five-plane by \eqref{eq:contact-parseval}, and for some nonzero
+$x\in V$ the vector $q(x)$ would lie in that same plane, violating
+\eqref{eq:contact-parseval}.
+
+In this basis write $q(x)=R x$, where $R$ has six rows and two
+columns. Let $J:\R^2\to\R^3$ denote the isometric inclusion of
+$V$, so in the next display $x$ is a two-vector. Stationarity
+says that
+\[
+ \alpha_t R x x^\T J^\T + \sum_{j\ne t}\alpha_j e_j x_j^\T
+\]
+is a fixed matrix, namely the matrix with upper block $I_3$ and
+lower block zero expressed in the chosen basis on the left.
+Here $e_j$ denotes the coordinate vector for the basis element
+$q_j$. Modulo the span of the six $e_j x_j^\T$, the image of
+$Rxx^\T J^\T$ is therefore on a fixed nonzero ray by independence
+and strict positivity of the multipliers. By linearity and the
+fact that the $xx^\T$ span the symmetric two-by-two matrices,
+the image of $R B J^\T$ in this quotient equals the fixed class
+times a linear functional $\ell(B)$ with $\ell(xx^\T)>0$ whenever
+$x\ne0$.
+
+Choose a nonzero row $r_j^\T$ of $R$. For symmetric
+$B\in\ker\ell$, the vector $JB r_j$ must be parallel to $x_j$.
+Yet the map $B\mapsto B r_j$ on this two-dimensional kernel is
+injective. A nonzero member killing $r_j$ would have rank one
+and be a signed multiple of some $xx^\T$, impossible by strict
+positivity. Thus $JB r_j$ ranges over a plane, a contradiction.
+\end{proof}
+
+\subsection{Combining the two second variations}
+
+Suppose the minimum number of contacts is seven. Use the preceding
+propositions and absorb $\sqrt{\alpha_t}$ into each pair of probes. Write
+$Q=[X^\T\ Y^\T]^\T$, with the rescaled columns of $X,Y$ denoted by
+$x_t,y_t$. Choose a unit vector $k\in\ker Q$. Put
+\[
+ Z_i=X^\T a_i,\qquad W_i=Y^\T c_i,\qquad
+ S_i=\{t:i\in T_t\},\qquad d_i=\sqrt{w_i(1-w_i)} .
+\]
+Let $E_i$ be the diagonal projector onto $S_i$.
+From \eqref{eq:probe-dual},
+\begin{equation}\label{eq:mask}
+ E_i Z_i=w_i Z_i+d_i W_i,\qquad
+ (I-E_i) W_i=w_i W_i-d_i Z_i .
+\end{equation}
+
+\begin{lemma}\label{lem:contact-support}
+At least four coordinates of $k$ are nonzero.
+\end{lemma}
+\begin{proof}
+A dependence with fewer than three nonzero coefficients would
+contradict independence of the seven differentials. Suppose the
+support consists of three indices $t$. For each row $i$ the vectors
+$E_i Z_i$ and $(I-E_i)W_i$ are perpendicular to $k$ by
+\eqref{eq:mask}. Thus if just one of those three triples contains
+$i$, the corresponding $a_i^\T x_t$ vanishes. If just one omits $i$,
+the corresponding $c_i^\T y_t$ vanishes. Either vanishing implies
+the other at the same index by \eqref{eq:probe-dual}.
+
+No two of these three triples can share two rows. Indeed, if they
+differ by exchanging $i$ for $j$, the preceding observation at
+$i$ gives a zero evaluation on one of the two probes. The third
+triple agrees with exactly one of the two on $i$.
+Start at the triple whose probe has the zero evaluation on $i$.
+If $i$ is added, the row being removed must also have zero
+evaluation, since the other contact is positive semidefinite.
+If $i$ is removed, the two retained rows minus the target give a
+form with this probe in the kernel and a negative direction.
+The added row must vanish on the probe, since otherwise one
+could add a multiple of the probe to the negative direction
+to annihilate the added row without changing the negative value.
+In either case the probe lies in the kernel of the other contact. By Corollary~\ref{cor:contact-simple} the primal
+probes are parallel, and \eqref{eq:probe-dual} makes the combined
+probes parallel as well, which contradicts independence.
+
+Three triples in six rows meeting pairwise in at most one index
+must meet pairwise in exactly one index and have empty common
+intersection, by inclusion-exclusion. Let $J$ be the three pairwise
+intersections, viewed as a set of three row indices. Each $i\in J$
+belongs to two of the triples and has a vanishing evaluation on the
+third. By Proposition~\ref{prop:contact-span} it therefore has four
+omissions and three incidences among all seven triples. In particular
+its evaluations on the two incidences are nonzero. Each row outside
+$J$ occurs once in the three triples and has zero evaluation there.
+
+Put $H_A=\sum_i w_i a_i a_i^\T$, $W=\diag(w)$ and
+$P=W^{1/2}A H_A^{-1}A^\T W^{1/2}$. Let $z_t$ have entries
+$\one_{i\in T_t}a_i^\T x_t/\sqrt{w_i}$. Then
+$\sum_t k_t z_t=0$ and the kernel equations imply
+$Pz_t=W^{1/2}Ax_t$. On the three indices in the support of $k$,
+the $z_t$ are supported on the three different pairs in $J$,
+with both entries nonzero. The product $(P-W)z_t$ vanishes on
+that pair. It vanishes also on the remaining row of $J$, by
+applying $P-W$ to the relation and using the other two pairs.
+Consequently $(P-W)_{J,J}$ has rank at most one. Its diagonal is
+strictly positive, since $\tr H_A<1$ and $\norm{a_i}=1$, so it
+is positive semidefinite. By the square Gram comparison of
+Section~\ref{sec:signcontact}, $J$ itself is a contact with
+nullity at least two, a contradiction.
+\end{proof}
+
+Consider tangent vectors $\dot a_i\perp a_i$, $\dot c_i\perp c_i$.
+For a $3\times3$ matrix $L$ and vectors $h,g\in\R^3$, set
+\[
+ \dot X=LY+hk^\T,\qquad \dot Y=-L^\T X+gk^\T .
+\]
+In particular $\dot X X^\T=\dot Y Y^\T=0$.
+Use dots also for the resulting variations of $Z_i,W_i$. Impose
+\begin{equation}\label{eq:mask-tangent}
+ E_i\dot Z_i=0,\qquad (I-E_i)\dot W_i=0\quad(1\le i\le6).
+\end{equation}
+There are $24+9+6=39$ variables and $42$ scalar equations. At
+least seven equations are redundant. Indeed, for arbitrary values
+of the variables the image satisfies
+\[
+ \ip{Z_i}{E_i\dot Z_i}
+   = d_i a_i^\T L c_i
+   = \ip{W_i}{(I-E_i)\dot W_i},\qquad
+ \sum_i d_i a_i^\T L c_i=0 .
+\]
+These give six equalities of pairs of output functionals and
+the vanishing sum of the first members. They are independent
+because the twelve functionals act on disjoint output blocks and
+are nonzero by \eqref{eq:mask} and $w_i>0$.
+The solution space has dimension at least four.
+
+Write $H_A=\sum_i w_i a_i a_i^\T$, $H_C=\sum_i w_i c_i c_i^\T$.
+As in Theorem~\ref{th:curvature}, the unit rows and target
+$H_A$ can be varied independently. Require
+\begin{equation}\label{eq:contact-tangent}
+ x_t^\T \dot H_A x_t
+ =2\sum_{i\in T_t}(a_i^\T x_t)(\dot a_i^\T x_t)
+ \qquad(1\le t\le7).
+\end{equation}
+The linear map from the symmetric $\dot H_A$ to the seven
+left sides has rank six by the spanning property, so solvability
+costs at most one dimension. Similarly the complementary conditions
+for $\dot H_C$ cost at most one more. Thus choose a nonzero solution
+in the original $39$ variables and accompanying target variations.
+
+\begin{proposition}\label{prop:second-sign}
+On this solution space of dimension at least two, the quadratic form
+\[
+ \sum_i d_i\dot a_i^\T L c_i = \sum_i d_i\dot c_i^\T L^\T a_i
+\]
+is positive definite. In particular the projection of the solution
+space onto the $L$ variable is injective.
+\end{proposition}
+
+\begin{proof}
+We explain why the primal second variation requires
+\begin{equation}\label{eq:second-primal}
+ 0\le -\sum_i w_i\norm{\dot a_i}^2
+       +2\sum_i d_i\dot a_i^\T L c_i
+       -\tr(H_A\dot X\dot X^\T).
+\end{equation}
+Take smooth curves with the indicated first derivatives, keeping
+the rows unit, using $X+\tau\dot X$ as moving probes and
+$H_A+\tau\dot H_A$ as target. They need only satisfy the
+first-order equations. Write the targets in the varying
+outer-product basis to recover the masses. All first derivatives
+of the contact tests vanish by \eqref{eq:contact-tangent} and
+the kernel equations. By \eqref{eq:contact-stationarity} the
+first derivative of the mass is also zero.
+The coefficient of $\tau^2$ in the mass plus the sum of the seven
+tests must be nonnegative. In fact, denote by $b_t$ the individual
+test coefficients. By independence of the differentials in
+Proposition~\ref{prop:seven-kkt}, one can add $\tau^2$ times a
+fixed perturbation in the unrestricted $(A,w)$ variables changing
+these coefficients by $-b_t-\eta$ for any $\eta>0$.
+The mass coefficient then changes by $\sum_t (b_t+\eta)$ by
+stationarity. If the asserted sum were negative, small $\eta>0$
+would give a smaller mass with all tests negative, which is impossible.
+
+The expression to expand is
+\[
+ \tr H_A+\sum_i\norm{E_i Z_i}^2-\tr(H_A XX^\T)
+\]
+along the curves. Terms involving the target derivative vanish by
+$\dot X X^\T=0$. The squared first derivatives of the masked
+vectors vanish by \eqref{eq:mask-tangent}. The unit-row second
+derivatives give $-\sum_i w_i\norm{\dot a_i}^2$ since
+$X E_i Z_i=w_i a_i$. The mixed term is
+$2\sum_i\dot a_i^\T\dot X E_i Z_i=2\sum_i d_i\dot a_i^\T L c_i$
+by \eqref{eq:mask}. This proves \eqref{eq:second-primal}.
+On the complementary side the same argument applies, since
+\eqref{eq:mask} gives the complementary stationarity equations
+with the same rescaled probes. The required inequality is
+\begin{equation}\label{eq:second-dual}
+ 0\le -\sum_i w_i\norm{\dot c_i}^2
+       +2\sum_i d_i\dot c_i^\T L^\T a_i
+       -\tr(H_C\dot Y\dot Y^\T).
+\end{equation}
+
+On the other hand, \eqref{eq:mask-tangent} gives
+\[
+ 0=\ip{\dot Z_i}{\dot W_i}
+  =-\dot a_i^\T Lc_i + \dot c_i^\T L^\T a_i
+      +(a_i^\T h)(c_i^\T g) .
+\]
+Multiplying by $d_i$ and summing eliminates the last term by
+$A^\T DC=0$, giving the equality in the proposition.
+Since $H_A,H_C$ are positive definite and all $w_i>0$, at least one
+of \eqref{eq:second-primal} and \eqref{eq:second-dual} forces the
+common value to be strictly positive for any nonzero solution.
+\end{proof}
+
+The two mixed terms have the same sign. The necessary positivity
+in Proposition~\ref{prop:second-sign} has not been ruled out.
+These restrictions are conventional arguments and leave the
+possibility of seven or more contacts open.

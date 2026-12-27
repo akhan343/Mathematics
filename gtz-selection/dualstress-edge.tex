@@ -1,0 +1,177 @@
+\subsection{A determinant sign test for unused pairs}
+\label{sec:edge-hessian}
+
+The curvature at an unused pair can be expressed using just
+the signs of eight maximal minors. The following test applies
+to any minimum without a tie-break.
+
+\begin{proposition}\label{prop:edge-hessian}
+Use unit rows and weights as in
+Proposition~\ref{prop:contact-dual}. If the pair $i,j$ is
+contained in no contact, then
+\begin{equation}\label{eq:edge-product}
+ \prod_{k\notin\{i,j\}}
+     \det A_{(i,j,k)}\,\det C_{(i,j,k)}\ge0.
+\end{equation}
+Here the three rows are taken in the indicated order on both
+sides. The same conclusion holds if every contact meets
+$\{i,j\}$. In particular, if the product is negative, some
+contact contains both labels and some contact contains neither.
+\end{proposition}
+
+\begin{proof}
+Write $W=\diag(w)$, $\beta=I-W$ and set
+\[
+ U=W^{1/2}A,\quad V=\beta^{1/2}C,\quad
+ M_+=UU^\T,\quad M_-=VV^\T,\quad M=M_++M_- .
+\]
+The columns of $U$ and $V$ span complementary orthogonal
+three-planes by $U^\T V=0$. Let $P$ be the projection onto the
+first plane. Then $MP=PM=M_+$, and $M$ has unit diagonal.
+Moreover $M_{ij}=0$ at every unused pair. Indeed
+\eqref{eq:contact-parseval} writes $M$ as a nonnegative sum of
+outer products of vectors $U x_T+V y_T$, each supported on $T$
+by \eqref{eq:probe-dual}.
+
+First let $g$ be any symmetric zero-diagonal matrix supported
+on unused pairs. By Lemma~\ref{lem:dualchart} there is a smooth
+curve through the given projection and masses with
+\[
+  P(t)=S(t)(P-W+t g)S(t)+W(t),\qquad
+  S(t)=I+tD+t^2L+O(t^3)
+\]
+for diagonal $S(t)$ and $W(t)=W+tW_1+t^2W_2+O(t^3)$.
+Indeed one varies the normalized off-diagonal coordinates
+by $t g_{kl}/\sqrt{x_k^* x_l^*}$, absorbing the subsequent
+change of diagonal normalizations into $S(t)$.
+All contact blocks are preserved by congruence and strict
+tests persist elsewhere. Thus $\tr W_2\ge0$.
+
+Set $\sigma=W_1+2\beta D,\ \tau=W_1-2WD$, both diagonal,
+and put $F=g+\sigma$, $J=g+\tau$. For the expansion
+$P(t)=P+tP_1+t^2P_2+O(t^3)$ one has
+\[
+ P_1=J+DP+PD,\qquad
+ PFP=0,\qquad (I-P)J(I-P)=0 .
+\]
+The last two equations follow from the tangent projection
+identity and determine $\sigma,\tau$ uniquely by independence
+of the two row outer-product bases. We record the exact formula
+\begin{equation}\label{eq:edge-hess}
+ 0\le\tr W_2
+ =\tr(M_- J^2)-\tr(M_+ F^2)
+    +\tr\big((\beta\tau+W\sigma)(\sigma-\tau)\big).
+\end{equation}
+Indeed the projection identity gives
+$\tr(MP_2)=\tr((M_--M_+)P_1^2)$. Direct expansion gives
+\[
+ \tr(MP_2)=\tr W_2+2\tr(MDg)+\tr(MDPD)-\tr(WD^2),
+\]
+using $MP=M_+$ to cancel the terms containing $L$.
+On the first plane $P_1$ agrees with $(I-P)(F-D)$, and
+on the second plane with $P(J+D)$. Hence
+\[
+\begin{aligned}
+ \tr(M_+P_1^2)&=\tr(M_+(F-D)^2)-\tr(M_+DPD),\\
+ \tr(M_-P_1^2)&=\tr(M_-(J+D)^2)-\tr(M_-D(I-P)D).
+\end{aligned}
+\]
+Substitution, using $2D=\sigma-\tau$, gives \eqref{eq:edge-hess}.
+
+Now choose $g_{ij}=g_{ji}=1$ with all remaining entries zero.
+Suppose none of the eight determinants in \eqref{eq:edge-product}
+vanishes. Write $\sigma_k,\tau_k$ for the diagonal entries
+and $O$ for the other four labels. The signed quantities
+$p_k=\det U_{(i,j,k)}$, $q_k=\det V_{(i,j,k)}$ satisfy
+\[
+ \sum_{k\in O}\sigma_k p_k U_{k,:}=0,
+ \qquad \sum_{k\in O}q_k U_{k,:}=0 .
+\]
+For the first identity multiply $U^\T F U=0$ by the vector
+product of rows $i,j$ of $U$. The second uses $V^\T U=0$.
+Every three rows of $U$ on $O$ are independent by complementary
+minors, since their complementary triples in $V$ have nonzero
+determinants. The two relations are therefore proportional, and
+the first cannot have all coefficients zero. Otherwise $F$ would
+be supported on $\{i,j\}$, contradicting $U^\T F U=0$ and
+independence of these two rows of $U$. It follows that all four
+$\sigma_k$ on $O$ are nonzero and
+\begin{equation}\label{eq:edge-sign}
+   \operatorname{sgn}\prod_{k\in O}\sigma_k
+      =\operatorname{sgn}\prod_{k\in O} p_k q_k .
+\end{equation}
+
+The map $F$ is injective on the first plane, since the
+$O$-coordinates of $F U z=0$ already force $z=0$. As $PFP=0$
+it therefore maps this plane bijectively onto the second plane.
+By symmetry this makes $F$ nonsingular, of signature $(3,3)$,
+as is seen also from its block matrix with zero first diagonal
+block and invertible mixed block. Put $c=1-\sigma_i\sigma_j$.
+Thus $-c\prod_{k\in O}\sigma_k=\det F<0$.
+
+The matrix $cF^{-1}$ has the same off-diagonal entries as $J$
+and maps the second plane into the first. By uniqueness it equals
+$J$. In particular
+\[
+ \tau_i=-\sigma_j,\quad \tau_j=-\sigma_i,\qquad
+ \sigma_k\tau_k=c\quad(k\in O).
+\]
+Expand \eqref{eq:edge-hess} using $g^2$ equal to the coordinate
+projection onto $\{i,j\}$. The mixed terms are zero since
+$(M_-)_{ij}+(M_+)_{ij}=0$ and $\tau_i+\tau_j=-\sigma_i-\sigma_j$.
+The remaining terms give
+\[
+ 0\le \tr W_2
+  =\sum_k(1-2w_k)\sigma_k\tau_k+\sum_{k\in\{i,j\}}(1-2w_k)
+  =\left(6-2\sum_k w_k\right)c.
+\]
+Hence $c>0$, proving the claim by \eqref{eq:edge-sign}. The case
+of a vanishing determinant is immediate. Applying the result to
+the complementary minimum proves the remaining assertion.
+\end{proof}
+
+Equivalently, whenever these eight determinants are nonzero, the
+four signed products in \eqref{eq:edge-product} must split two
+against two at an unused pair. Indeed the products $p_k q_k$ sum
+to zero by $U^\T V=0$ and the omitted row scalings are positive.
+The criterion can therefore be read from the signs of the
+maximal minors of the original matrix alone, using complementary
+minors. Formula~\eqref{eq:edge-hess} also imposes a joint
+positive semidefinite test on the space of all unused pairs.
+
+\begin{corollary}\label{cor:edge-strict}
+At a minimizer with the maximum number of contacts,
+\eqref{eq:edge-product} is strict under either hypothesis
+of Proposition~\ref{prop:edge-hessian}.
+\end{corollary}
+\begin{proof}
+For a single unused pair the identities $FJ=cI$ and
+$\tau_i=-\sigma_j,\ \tau_j=-\sigma_i$ hold even if a triple
+determinant vanishes. Indeed they involve only the plane and
+its orthogonal complement, with $F,J$ uniquely determined by
+the given off-diagonal entries and the two zero compressions.
+These are continuous functions near the given plane by
+outer-product independence. Approximate the plane by perturbing
+its basis matrix to make all maximal minors nonzero, possible
+since the product of the minor polynomials is not identically
+zero. No contact conditions are needed for these identities.
+
+Thus the computed quadratic coefficient
+$\tr W_2=(6-2\sum_k w_k)c$ still applies. It is strictly
+positive by Lemma~\ref{lem:uncovered}, since that lemma
+gives strict negative second derivative for the quotient
+equal to six minus twice the mass. Our parameter
+differs from its single entry by a nonzero affine scaling.
+Consequently $c>0$ and $F$ is invertible. In particular every
+$\sigma_k$ on $O$ is nonzero. The vector of the $\sigma_k p_k$
+is proportional to that of the $q_k$, since the four rows of
+$U$ on $O$ span by outer-product independence. Neither vector
+is zero by independence of the two rows $i,j$ on each side and
+full column rank. If either $p_k$ or $q_k$ vanished, both would
+vanish. By complementary minors this would put the six rows of
+$U$ in the union of two planes through the origin, three on each.
+The product of their two defining linear forms would be a nonzero
+quadratic form vanishing on all rows, impossible. This proves
+strictness. Complementation preserves the number of contacts,
+giving the other case as well.
+\end{proof}

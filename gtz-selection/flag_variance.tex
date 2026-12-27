@@ -1,0 +1,268 @@
+\subsection{An obstruction to concentration of the finite moments}
+\label{sec:flagvariance}
+
+Lemma~\ref{lem:flags} constrains joint moments by positivity. Real
+Gram determinants satisfy a further restriction. The normalized
+moments of an isometry cannot concentrate at any positive value,
+even asymptotically. We prove this by combining the up and down
+operators on the Boolean lattice with a fourth-order tensor identity.
+The numerical constant here is very small. The main point is its
+independence of both dimensions.
+
+\begin{theorem}\label{th:flagvariance}
+Let $U^\T U=I_r$, $n=r+m$, and $r,m\ge20$. Use the coefficients
+$M_j$ of~\eqref{eq:volume} for $A=U$, $d_i=1$, and put
+\[
+   C_j=\frac{(j!)^2 M_{r-j}}{(rm)^j M_r}\qquad(0\le j\le r).
+\]
+Then
+\begin{equation}\label{eq:flag-variance}
+    C_2-C_1^2\ \ge\
+       \frac{C_1^{42}}{19600000000\cdot 8^{40}}
+         -3\left(\frac1r+\frac1m\right).
+\end{equation}
+In particular if $r,m\to\infty$ and $C_2-C_1^2\to0$, then $C_1\to0$.
+\end{theorem}
+
+To relate this to the finite laws, contract to any $h\le r$ and
+apply~\eqref{eq:flags} with $\rho=1/(m+h)$. As in the proof of
+Theorem~\ref{th:flags}, after division by $M_r$ the contraction is
+a convex combination. One mixture of the laws gives
+\[
+ C_j=\frac{(r)_j}{r^j}\left(1+\frac hm\right)^j
+            \mathbb E\frac{(L)_j}{(h)_j},\qquad 0\le j\le h.
+\]
+Thus if $h\to\infty$ and $h/m\to0$, the difference $C_2-C_1^2$
+is the variance of $L/h$ up to a term tending to zero.
+
+\subsubsection*{An inequality for real unit vectors}
+Take real unit vectors $u_i$ with probabilities $p_i$ and put
+\[
+ B=\sum_i p_i u_i u_i^\T,\quad t_j=\tr B^j,\quad
+ X_{ij}=2(u_i^\T u_j)^2-1,\quad
+ x=2t_2-1,\quad y=t_2^2-t_4.
+\]
+Expectations over $i,j$ use independent draws with replacement.
+\begin{lemma}\label{lem:flagangle}
+We have $\mathbb E X_{ij}=x$ and
+\[
+ \mathbb E X_{ij}^2\ge x^2+\tfrac83y.
+\]
+If a law on sets of twenty labels has negatively correlated
+distinct inclusions, let $a_i,b_{ij}$ be its singleton and pair
+probabilities with $b_{ii}=0$. Then
+\begin{align}
+ 19(x^2+\tfrac83 y)-1-18x
+ \ \le\ &4\sum_i|a_i-20p_i|\notag\\
+   &+\tfrac1{10}\sum_{i,j}
+      |b_{ij}-380p_i p_j(1-X_{ij})|.\label{eq:flag-distance}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $u=u_i$ with probability $p_i$ let $T=\mathbb E u^{\otimes4}$
+and let $W$ have entries $B_{ab}B_{cd}$. The two other pairings
+of four positions give tensors $W',W''$. All three have squared
+Frobenius norm $t_2^2$, and distinct pairings have inner product
+$t_4$. Since $T$ is totally symmetric,
+\[
+ \norm{T-W}_F^2\ge
+ \norm{W-(W+W'+W'')/3}_F^2=\tfrac23(t_2^2-t_4).
+\]
+Also $\ip T W=\mathbb E(u^\T B u)^2\ge t_2^2$. Hence
+$\mathbb E(u_i^\T u_j)^4=\norm T_F^2
+ \ge t_2^2+\tfrac23(t_2^2-t_4)$.
+Use $\mathbb E(u_i^\T u_j)^2=t_2$ to obtain the first claims.
+
+Now $\sum_{i,j}(1-X_{ij})(a_i a_j-b_{ij})\ge0$.
+Replacing the two masses by $400p_i p_j$ and
+$380p_i p_j(1-X_{ij})$ gives
+$20(1+18x-19\mathbb E X_{ij}^2)$.
+Bound the replacement error by $|1-X_{ij}|\le2$ and
+\[
+ \sum_{i,j}|a_i a_j-400p_i p_j|\le40\sum_i|a_i-20p_i|,
+\]
+where $\sum_i a_i=20$. Divide by twenty.
+\end{proof}
+
+\subsubsection*{Seven discrepancies for a Gram matrix}
+Let $Y$ be any real matrix with at least twenty independent columns,
+of full column rank. Write $d_J=\det(Y_JY_J^\T)$, including
+$d_\varnothing=1$. Define
+\[
+ F_j=(j!)^2\sum_{|T|=j}d_T,\qquad
+ E_{l,k}=\sum_{|J|=l}\left|
+     \frac{k!(l+k)!}{l!}\!
+       \sum_{\substack{T\supseteq J\\|T|=l+k}}d_T-d_J
+                         \right|.
+\]
+In particular $E_{0,k}=|F_k-1|$. Use the index set
+\[
+ \mathcal A=\{(0,1),(0,2),(0,3),(0,4),(0,20),(1,19),(2,18)\}.
+\]
+\begin{lemma}\label{lem:flag-separation}
+Every such $Y$ satisfies $\sum_{(l,k)\in\mathcal A} E_{l,k}>1/20000$.
+\end{lemma}
+\begin{proof}
+Write row $i$ of $Y$ as $\sqrt{d_{\{i\}}}u_i^\T$, choosing any
+unit vector for a zero row. Use Lemma~\ref{lem:flagangle} with
+$p_i=d_{\{i\}}/F_1$. Now $B=Y^\T Y/F_1$, so the elementary symmetric
+functions of $B$ are $F_j/((j!)^2F_1^j)$ by Cauchy--Binet.
+Newton's identities give
+\[
+ x=1-F_2/F_1^2,\qquad
+ y=\frac{F_2^2}{8F_1^4}-\frac{F_3}{9F_1^3}+\frac{F_4}{144F_1^4}.
+\]
+
+Sample a set of twenty labels with probability proportional to $d_T$.
+Its inclusions are negatively correlated. To verify this, diagonalize
+$YY^\T=V\diag(\lambda)V^\T$ with $V$ orthogonal. First sample twenty
+columns of $V$ with probability proportional to the product of their
+eigenvalues, then sample rows of those columns by squared minors.
+Cauchy--Binet gives the desired distribution. For distinct columns,
+the inclusion probabilities satisfy $p_{ab}'\le p_a' p_b'$ by
+cancellation and $e_{19}^2\ge e_{18}e_{20}$ for the other eigenvalues.
+The last inequality holds coefficientwise, since the coefficient
+of a monomial with $j$ repeated variables is $\binom{38-2j}{19-j}$
+on the left and $\binom{38-2j}{18-j}$ on the right, with impossible
+choices interpreted as zero. For distinct rows $i,j$ the inclusion
+identity preceding~\eqref{eq:volume} yields
+\[
+ b_{ij}\le\sum_{a<b}p_a'p_b'(V_{ia}V_{jb}-V_{ib}V_{ja})^2
+  \le\left(\sum_a p_a' V_{ia}^2\right)
+      \left(\sum_b p_b' V_{jb}^2\right)=a_i a_j.
+\]
+
+With $Z=F_{20}>0$, multiply~\eqref{eq:flag-distance} by $Z$.
+Since $2d_{\{i,j\}}=F_1^2p_i p_j(1-X_{ij})$ for $i\ne j$,
+the triangle inequality gives
+\begin{align*}
+ Z\bigl(19(x^2+\tfrac83y)-1-18x\bigr)\le{}&
+ 80(E_{1,19}+|F_1-Z|)\\
+ &+152E_{2,18}+76|F_1^2-Z|.
+\end{align*}
+Indeed $Za_i/20$ and $Zb_{ij}/760$ are the corresponding first
+terms inside the absolute values in the definitions of the two
+discrepancies. The pair sum uses both orders.
+
+Put $\delta=1/20000$. If all seven errors are at most $\delta$,
+then $x\le5\delta$ and
+\[
+ y\ge\frac{1-3\delta}{8(1+6\delta)}
+      -\frac{1+\delta}{9(1-5\delta)}
+      +\frac{1-\delta}{144(1+6\delta)}>\frac{207}{10000}.
+\]
+Here $|F_j-1|\le\delta$ for $j=1,2,3,4,20$.
+The left side of the preceding discrepancy inequality is at least
+$(1-\delta)/25$ while the right side is at most
+$(240+152+304)\delta$, a contradiction.
+\end{proof}
+
+\subsubsection*{Propagation on the Boolean lattice}
+\begin{proof}[Proof of Theorem~\ref{th:flagvariance}]
+Write $b_S=\det(U_SU_S^\T)$, so $M_s=\sum_{|S|=s}b_S^2$.
+Set $\theta=C_1>0$. Positivity follows by taking any nonsingular
+row basis and deleting one row. For a scale $w>0$ let
+\[
+ (P f)(S)=w\sum_{i\in S}f(S\setminus\{i\}),\qquad
+ (Q f)(S)=w\sum_{i\notin S}f(S\cup\{i\}).
+\]
+These are adjoints between consecutive subset levels with counting
+measure. Between levels $s$ and $s+1$ their squared norms are at most
+$w^2(n-s)(s+1)$ by Cauchy--Schwarz and double counting. On level $s$,
+\[
+      QP-PQ=(n-2s)w^2 I,
+\]
+since terms exchanging two different labels cancel.
+Define $V_l(S)=l!w^l b_S$ on level $r-l$.
+By~\eqref{eq:flag-ext}, $Q V_l=V_{l+1}$. Taking $l=0$ gives
+$w^2 M_{r-1}\le w^2 r(m+1)M_r$, hence $\theta\le2$.
+
+Now fix $w=(rm\theta)^{-1/2}$. Use $c=2/\theta\ge1$,
+$e=nw^2$, and the residuals
+\[
+ R_l=P V_{l+1}-V_l,\qquad
+ \eta=\norm{R_0}^2+e^2 M_r.
+\]
+For $0\le l<20$ the squared operator norm between levels $r-l-1$
+and $r-l$ is at most $w^2r(m+20)\le c$, so
+$\norm{V_l}^2\le c^l M_r$ for $0\le l\le20$. Also
+$\norm{V_1}^2=M_r$ and $\norm{V_2}^2=C_2 M_r/\theta^2$.
+Adjointness and the commutator give
+\[
+ \norm{R_0}^2=\norm{V_2}^2+
+      ((n-2r+2)w^2-2)\norm{V_1}^2+\norm{V_0}^2.
+\]
+Since $e\theta=1/r+1/m\le1$,
+\begin{equation}\label{eq:flag-eta}
+ \eta\theta^2\le M_r\left(C_2-\theta^2+
+                   3(1/r+1/m)\right).
+\end{equation}
+
+We claim, for $l<20$ in the first inequality and $l+k\le20$ in
+the second, that
+\[
+ \norm{R_l}^2\le(4c)^l\eta,\qquad
+ \norm{D_{l,k}}^2\le(4c)^{l+2k}\eta,\qquad
+ D_{l,k}=P^k V_{l+k}-V_l.
+\]
+Indeed
+\[
+ R_{l+1}=Q R_l-(n-2r+2l+2)w^2 V_{l+1},\qquad
+ D_{l,k+1}=P D_{l+1,k}+R_l .
+\]
+The first recurrence bounds $\norm{R_{l+1}}^2$ by
+$2c\norm{R_l}^2+2e^2 c^{l+1} M_r$, proving the first estimate
+by induction. The second recurrence gives the second estimate by
+induction on $k$, starting at $D_{l,0}=0$, since
+$2c(4c)^{l+1+2k}+2(4c)^l\le(4c)^{l+2k+2}$.
+
+\smallskip\noindent\emph{Averaging over row bases.}
+For each nonsingular basis $B$ apply Lemma~\ref{lem:flag-separation}
+to $Y=w(U_BU_B^\T)^{-1}U_B$, padded by zero rows outside $B$.
+Write $E_{l,k}(B)$ for the resulting errors, assigning zero for
+singular $B$. For $T\subseteq B$, Jacobi's complementary-minor
+identity gives
+\[
+ d_T b_B=w^{2|T|} b_{B\setminus T}.
+\]
+Indeed on $B$ the row Gram matrix of $Y$ is $w^2(U_B U_B^\T)^{-1}$.
+For an invertible $G$, replace the rows of $G^{-1}$ outside $T$ by
+identity rows, then multiply on the right by $G$. Expanding the
+determinants along the identity rows before and after multiplication
+gives the stated minor identity.
+
+For a nonsingular $B$ and $l+k\le20$ this gives
+\begin{equation}\label{eq:flag-bridge}
+ b_B E_{l,k}(B)=\frac{w^l}{l!}
+   \sum_{\substack{J\subseteq B\\|J|=l}} |D_{l,k}(B\setminus J)|.
+\end{equation}
+To see the factors, $P^k f(S)=k!w^k\sum_{X\subseteq S,\ |X|=|S|-k} f(X)$
+since the omitted labels may be deleted in any order. The sets $X$
+for $S=B\setminus J$ are exactly $B\setminus T$ for $T$ extending
+$J$ by $k$ labels in $B$. All other terms in the discrepancy are
+zero. For singular $B$ the upper bound in~\eqref{eq:flag-bridge}
+still holds.
+
+Cauchy--Schwarz over $J$ and counting the supersets of $B\setminus J$
+now give
+\begin{align*}
+ \sum_{|B|=r} b_B^2 E_{l,k}(B)^2
+   &\le w^{2l}\binom rl\binom{m+l}l \norm{D_{l,k}}^2\\
+   &\le c^l(4c)^{l+2k}\eta\le (4c)^{40}\eta .
+\end{align*}
+Here $w^2r(m+l)\le c$. By Lemma~\ref{lem:flag-separation}
+and Cauchy--Schwarz over the seven errors,
+\[
+     M_r \le 20000^2\cdot7^2(4c)^{40}\eta .
+\]
+Combine this with~\eqref{eq:flag-eta} and $4c=8/\theta$ to obtain
+\eqref{eq:flag-variance}. The limiting statement follows immediately.
+\end{proof}
+
+The Lean proof uses the namespace \lean{RA18.Volume.FlagVar}.
+Theorem \lean{finite_variance} gives the explicit bound for real
+isometries and \lean{nonconcentration} gives the sequence consequence.
+The negative correlation argument in Lean uses stability and a
+univariate polynomial derivative test. The remainder follows the
+proof above, including \lean{separation}, \lean{jacobi} and
+\lean{Control.aggregate}.

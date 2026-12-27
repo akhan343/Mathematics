@@ -1,0 +1,73 @@
+\subsection{Increasing the quadratic coefficient}\label{sec:quadratic}
+
+A different correction extends the interval further. Its contribution
+depends on the second-degree coefficient of the sampled polynomial.
+
+\begin{lemma}\label{lem:quadratic}
+Under the hypotheses of Corollary~\ref{cor:relaxed}, let $M_1$
+denote the coefficient of $z^2$ in $p_3(z)$. Then
+\[
+ p_3(z)+\tfrac15z^2M_1>0 \qquad(0\le bz\le18/19).
+\]
+\end{lemma}
+\begin{proof}
+For a cubic $f$, write
+\[
+ (\mathcal Q f)(s)=f(s)+\tfrac1{10}\big(f(s)+f(-s)-2f(0)\big).
+\]
+This adds one fifth of the quadratic term. It also commutes with
+rescaling either the argument or the polynomial.
+
+Work first in Lewis position, with $C=tR$, $0\le t\le1$, and
+$s=18/19$. By the third expansion in the proof of
+Lemma~\ref{lem:fourthsquare}, the coefficient of $s^2$ in
+$\Phi(T,C,s)$ is
+\[
+  9(x-y)^2+\ip{aB-U}{K(aB-U)}\ \ge\ 9(x-y)^2,
+\]
+since $K\succeq0$. It therefore suffices to show
+$\Psi_2=\Phi(T,C,s)+\tfrac95s^2(x-y)^2>0$.
+
+Use the operator $\widetilde Y$ and the scalars $Y_1,Z_1,\widetilde q$
+from Lemma~\ref{lem:relaxed}, with the new value of $s$. Put
+\[
+ h_2=h+\tfrac95s^2(x-y)^2+8sy\big(N-mL-c(L-m)\big).
+\]
+For $u>0$, subtracting the two scalar corrections gives the identity
+\begin{align*}
+ u(\Psi_2-h_2)-a\ip U{Y_1H+Z_1B}
+  ={}&s^3u\big((x-y)^3-(\det C)^2\big)\\
+     &+\tfrac23\big(u\tr(K\widetilde Y^2)
+                       -m\norm{\widetilde YB}_F^2\big)\ge0 .
+\end{align*}
+Thus $\Psi_2\ge h_2-\sqrt{\widetilde q}$ by Cauchy--Schwarz.
+For $u=0$ this follows directly from Lemma~\ref{lem:fourthsquare},
+since all terms involving $B,U,H,G,m,L,N$ vanish.
+
+With $f_2=h_2^2-\widetilde q$ and $D=1\,097\,440$, the procedure
+of Lemma~\ref{lem:fourthbern} gives the following integer checks.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Polynomial in $x,p,l$ & Scale & Final boxes & Strict inequalities\\
+\midrule
+$h_2(0)$ & $D$ & 3 & 1029\\
+$h_2(1)$ & $D$ & 1 & 343\\
+$f_2(0)$ & $D^2$ & 8 & 2744\\
+$4f_2(1/2)-f_2(0)-f_2(1)$ & $D^2$ & 16 & 5488\\
+$f_2(1)$ & $D^2$ & 9 & 3087\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check in \lean{experiments/fourth.py --quadratic} and the
+Lean theorem \lean{RA18.Fourth.Quad.cube_pos} give $h_2>0$ and
+$f_2>0$ throughout the cube. This proves $\Psi_2>0$.
+
+It follows that $(\mathcal Q\Phi(T,tR,\cdot))(18/19)>0$ for every
+$t$ in the unit interval. By the rescaling identity for $\Phi$,
+the corrected polynomial for $R$ is positive throughout $[0,18/19]$.
+Applying $\mathcal Q$ to
+$b^3\Phi(T,R,bz)=(\det M)^4p_3(z)$ from the proof of
+Corollary~\ref{cor:relaxed} finishes the transfer. This is verified
+in \lean{RA18.Volume.quadratic_base}.
+\end{proof}

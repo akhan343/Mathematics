@@ -1,0 +1,97 @@
+\section{Propagation to ranks four through six}\label{sec:higher}
+
+We use the rank induction of Petkov \cite{petkov}, based on a
+pivot and a diagonal allowance for the remaining rows
+\cite{lee}. The input to the induction is a weighted bound in
+rank three. We give the recurrence with variable input mass so
+that any further improvement in that bound can be substituted.
+
+Write $\mathcal M_d(s)$ for feasibility in \eqref{eq:weighted}
+for every real matrix with $d$ columns and every nonnegative weight
+vector of mass at most $s$. Write $\mathcal M_d^*(s)$ for the
+corresponding assertion for matrices with $d$ more rows than columns.
+
+\begin{theorem}[Mass recurrence]\label{th:mass-step}
+Let $d=r+1$, $r\ge1$, $m=d(d+1)/2$ and $0<s<b\le1$.
+Suppose
+\begin{equation}\label{eq:mass-step}
+ s(b-s+r+s/m)\le d(b-s+ds/m).
+\end{equation}
+Then $\mathcal M_r(b)$ implies $\mathcal M_d(s)$. If in addition
+$\mathcal M_r^*(b)$ holds, then $\mathcal M_d^*(s)$ holds.
+\end{theorem}
+
+\begin{proof}
+Compress the outer products of the rows as in
+Section~\ref{sec:rank}. This preserves the target covariance, does
+not increase the mass, and leaves at most $m$ positive weights.
+It suffices to select from these rows. A matrix of rank at most $r$
+is covered by $\mathcal M_r(b)$ after writing its rows in coordinates
+on their span and padding with zeros if necessary. We may therefore
+assume full column rank and work with
+$U=W^{1/2}A(A^\T W A)^{-1/2}$, $W=\diag(w_i)$.
+Writing $u_j^\T$ for row $j$ of $U$, the desired condition becomes
+\[
+ \norm{x}^2\le\sum_{j\in S}(u_j^\T x)^2/w_j\qquad(x\in\R^d).
+\]
+
+Let $h=b-s$ and $p_i=\norm{u_i}^2$. The function
+\[
+ F(t)=t+\frac{r t(1-t)}{h+dt}=\frac{t(h+r+t)}{h+dt}
+\]
+is increasing and concave on $[0,1]$. Its derivative has numerator
+$h(h+r)+2ht+dt^2$ over $(h+dt)^2$, and
+$F''(t)=-2rh(h+d)/(h+dt)^3$.
+Padding the weight list with zeros gives
+$\sum_i F(w_i)\le mF(s/m)\le d=\sum_i p_i$.
+Hence some $i$ satisfies $p=p_i\ge F(w_i)>w_i$.
+Set $g_j=u_j^\T u_i$ and $v=rw_i/((p-w_i)p)$. For $j\ne i$ define
+$d_j=w_j+v g_j^2$. Since $\sum_j g_j^2=p$ and $g_i=p$,
+\[
+ \sum_{j\ne i}d_j\le s-w_i+\frac{r w_i(1-p)}{p-w_i}\le b.
+\]
+
+The rows $(u_j-g_j u_i/p)^\T/\sqrt{d_j}$, $j\ne i$, lie in
+$u_i^\perp$, of dimension $r$. With weights $d_j$, their covariance
+is the orthogonal projection onto that space. Apply $\mathcal M_r(b)$
+to get a set $J$ of at most $r$ such rows. Writing
+$y_j=u_j^\T x$ and $t=y_i/p$ gives
+\[
+ \norm{x}^2-pt^2
+ \le\sum_{j\in J}\frac{(y_j-tg_j)^2}{w_j+v g_j^2}
+ \le\sum_{j\in J}\frac{y_j^2}{w_j}+\frac{rt^2}{v}.
+\]
+The second inequality is Cauchy--Schwarz. Since
+$pt^2+rt^2/v=y_i^2/w_i$, the rows $J\cup\{i\}$ suffice.
+
+For the complementary assertion use Lemma~\ref{lem:dual} with the
+same masses when all weights are positive. If one weight vanishes,
+delete that row and use $\mathcal M_r^*(b)$.
+\end{proof}
+
+\begin{corollary}\label{cor:higher}
+For $k=\min(r,n-r)\in\{3,4,5,6\}$ we have
+$t(r,n)\le\sqrt{n/s_k}\le C_k\sqrt n$ with
+\[
+\begin{array}{c|cccc}
+ k&3&4&5&6\\\hline
+ s_k&0.8&0.5619729&0.3722734&0.2368035\\
+ C_k&1.118034&1.333959&1.638963&2.054973
+\end{array}
+\]
+All decimal entries are exact rationals.
+\end{corollary}
+\begin{proof}
+The rank-three weighted theorem gives the first mass in both
+dimensions. Substitution in \eqref{eq:mass-step} with
+$b=s_{d-1}$ and $s=s_d$ proves each successive step.
+Use weights $s_k/n$ in \eqref{eq:weighted} and pad the resulting
+selection if needed. The bound follows from $s_k C_k^2\ge1$.
+\end{proof}
+
+The Lean declarations \lean{RA18.Higher.Both.next} and
+\lean{RA18.Constants.coefficients} verify the recurrence and the four
+numerical inequalities. The coefficients for $k=4,5,6$
+are smaller than the respective values $1.35078$, $1.65902$ and
+$2.07973$ displayed in the abstract of \cite{petkov}.
+The change comes from the starting mass.

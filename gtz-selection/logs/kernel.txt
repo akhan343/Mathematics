@@ -1,0 +1,42 @@
+Supplementary kernel replays in three successful batches. Only the listed modules are counted here.
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose RA18.HalfLarge RA18.HalfSmall RA18.HalfIso RA18.HalfPad RA18.HalfScale RA18.HalfSeed RA18.HalfDefs RA18.HalfCancel RA18.HalfPass RA18.Half RA18.SurplusFlat RA18.Surplus RA18.Isotropic RA18.FlatRepeat RA18.Thin RA18.RatDiag RA18.FlatCore RA18.Flat
+replaying RA18.HalfLarge
+replaying RA18.HalfSmall
+replaying RA18.HalfIso
+replaying RA18.HalfPad
+replaying RA18.HalfScale
+replaying RA18.HalfSeed
+replaying RA18.HalfDefs
+replaying RA18.HalfCancel
+replaying RA18.HalfPass
+replaying RA18.Half
+replaying RA18.SurplusFlat
+replaying RA18.Surplus
+replaying RA18.Isotropic
+replaying RA18.FlatRepeat
+replaying RA18.Thin
+replaying RA18.RatDiag
+replaying RA18.FlatCore
+replaying RA18.Flat
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose RA18.Reflection
+replaying RA18.Reflection
+
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose RA18.Simplex RA18.FlagsBound RA18.SwitchSize RA18.Attainment RA18.MassLimit RA18.Rational RA18.Spectral RA18.Projector RA18.SpinWave RA18.HeightMargin RA18.Dichotomy RA18.Aspect RA18.HeightExplicit RA18.GridTest RA18.Cutoff RA18.Bound
+replaying RA18.Simplex
+replaying RA18.FlagsBound
+replaying RA18.SwitchSize
+replaying RA18.Attainment
+replaying RA18.MassLimit
+replaying RA18.Rational
+replaying RA18.Spectral
+replaying RA18.Projector
+replaying RA18.SpinWave
+replaying RA18.HeightMargin
+replaying RA18.Dichotomy
+replaying RA18.Aspect
+replaying RA18.HeightExplicit
+replaying RA18.GridTest
+replaying RA18.Cutoff
+replaying RA18.Bound

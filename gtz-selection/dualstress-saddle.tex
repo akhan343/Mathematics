@@ -1,0 +1,270 @@
+\subsection{When the three labels of degree four form a contact}
+\label{sec:saddle-contact}
+
+\begin{proposition}\label{prop:saddle-contact}
+Suppose the minimum of Theorem~\ref{th:curvature} is below one
+and the fewest contacts among its minimizers is seven. At a
+seven-contact minimizer the triple $T$ of labels of degree four
+cannot itself be a contact.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:contact-span} the degrees are three or
+four, three labels of each kind. Suppose $T$ is a contact. Use
+the unit-row coordinates of Proposition~\ref{prop:contact-dual}.
+Every contact has nullity one by Corollary~\ref{cor:contact-simple}.
+Write $\beta_i=1-w_i$, $W=\diag(w)$ and let $U$ range over triples.
+For each contact take paired probes $x_U,y_U$ and put
+$u_{iU}=a_i^\T x_U$, $v_{iU}=c_i^\T y_U$. Work with the two blocks
+$T,T^c$ in this order. Set
+\[
+ Z=W_{T^c}^{1/2}A_{T^c}A_T^{-1}(I-W_T)^{-1/2},\qquad
+ K=\begin{pmatrix}I&-Z^\T\\-Z&I\end{pmatrix}.
+\]
+For $I_U=T\triangle U$, write $k_U=|I_U|/2$,
+let $E_U$ be the coordinate inclusion on $I_U$, and put
+\[
+ F_U=\begin{pmatrix}K&E_U\\
+ E_U^\T&\diag(\beta_i:i\in I_U)\end{pmatrix}.
+\]
+Elimination of the last block changes the diagonal entries
+on $I_U$ from one to $-w_i/\beta_i$. Elimination next of the
+three coordinates on $T^c$ contributes $k_U$ negative eigenvalues,
+leaving the form of $M_U$ in coordinates
+$\diag(\sqrt{\beta_i}:i\in T)A_T x$.
+These identities continue for all nearby $Z,w$, by restoring
+a frame with the prescribed row ratios. Indeed one can take
+$A_T=I$ and $A_{T^c}=W_{T^c}^{-1/2} Z(I-W_T)^{1/2}$,
+and column normalization preserves all comparisons.
+
+For contacts define
+\[
+ (r_U)_i=\begin{cases}
+  \sqrt{\beta_i}\,u_{iU},&i\in T,\\
+  -\sqrt{\beta_i}\,v_{iU},&i\in T^c .
+ \end{cases}
+\]
+The eliminations and \eqref{eq:probe-dual} give
+\[
+ K r_U=h_U,\qquad (h_U)_i=\one_{i\in I_U}(r_U)_i/\beta_i.
+\]
+Here $h_U$ is written on all six coordinates.
+The $r_U$ span $\R^6$ by \eqref{eq:contact-parseval} and invertibility
+of $A_T,C_{T^c}$.
+
+\emph{The direction count.}
+The matrix $K$ is positive semidefinite with kernel spanned by
+$q=r_T$. Normalize so that the two blocks of $q$ both have norm
+one, possible by $Kq=0$. At most one entry of each block
+vanishes. Indeed, in a contact kernel the evaluations on its
+three selected rows cannot have only one nonzero entry.
+The kernel equation would give $a_i^\T H_A^{-1}a_i=1$,
+impossible since $H_A\prec I$. Use the same argument in the
+complementary frame.
+
+Each index belongs to exactly three of the six nonempty masks
+$I_U$ from the other contacts. At every one of these incidences
+$(r_U)_i\ne0$ by positive spanning in
+Proposition~\ref{prop:contact-span}, using the complementary side
+for $i\in T$. Each nonempty contact mask intersects
+$J=\operatorname{supp}q$. Otherwise $F_U$ would have the kernel
+vector $(q,0)$, forcing all the corresponding $(r_U)_i$ to vanish
+by nullity one. In a mask of size two, both entries of $q$ are
+therefore nonzero by $q^\T h_U=0$.
+
+Write $K^+$ for the inverse on $q^\perp$, zero on $q$, and put
+\[
+ P=K^+-\diag(\beta),\qquad
+ V_I=\{h\in q^\perp:\operatorname{supp}h\subseteq I\}.
+\]
+For any mask $I=I_U$ intersecting $J$, the number of negative
+eigenvalues of $F_U$ is one plus the positive index of $P$ on
+$V_I$, and the nullities are equal. In fact eliminating $q^\perp$
+in the first block of $F_U$ leaves the negative restriction of
+$P$ to the coordinates $I$, bordered by $q|_I$ with zero corner
+(up to rescaling). Pivot on that corner and a coordinate with
+nonzero border to obtain one sign of each kind and the negative
+form on $V_I$.
+Hence for a nonempty contact mask this restriction of $P$ has
+$k_U-1$ signs of each kind and a one-dimensional kernel
+spanned by $h_U$. For a noncontact meeting $J$ its positive
+index is at least $k_U$.
+
+Vary $Z,w$ along a line with $\dot K q=0$. This leaves ten
+variables, four from maps between the two perpendicular planes
+and six from $w$. The kernel and inertia of $K$ are preserved
+near zero. At each of the six nonempty contact masks choose
+a positive subspace of dimension $k_U-1$ in $V_{I_U}$, and impose
+that $\dot P(h_U,\cdot)$ vanish there and at $h_U$ itself.
+The total number of equations is at most $\sum k_U=9$.
+Choose a nonzero direction satisfying them. On the chosen
+positive subspace enlarged by $h_U$, the affine form
+$P+\tau\dot P$ remains nonnegative near zero. The actual
+$P(\tau)$ dominates this form by convexity of the inverse on
+$q^\perp$, with the coefficient at order two on $h_U$ equal to
+\[
+             (\dot K r_U)^\T K^+ (\dot K r_U).
+\]
+Both assertions follow by differentiating the inverse twice
+on that fixed space, using $K^+h_U=r_U\pmod{\R q}$.
+
+Thus all comparisons stay feasible for either sign of $\tau$,
+including the noncontacts by continuity. Minimality forces the
+affine mass to be constant. By the choice of the fewest contacts,
+none of these restrictions can acquire $k_U$ positive directions.
+The displayed coefficient must vanish, since a positive value
+would give a positive definite enlarged restriction for small
+nonzero $\tau$ by the Schur complement, with mixed entries of
+order two. Consequently $\dot K r_U=0$, since $\dot K r_U\perp q$.
+Spanning gives $\dot K=0$.
+
+Put $\zeta=\dot w\ne0$. Now $P(\tau)=P+\tau\diag(\zeta)$
+exactly. In each enlarged nonnegative space $h_U$ remains a null
+vector, and it must be in the kernel on $V_{I_U}$. Indeed,
+after removing the positive subspace the remaining form is
+nonpositive. We obtain
+\begin{equation}\label{eq:saddle-flat}
+      \zeta_i(h_U)_i=\lambda_U q_i \qquad(i\in I_U).
+\end{equation}
+
+\emph{The short incidence list.}
+Relabel $T=012$ and write masks by concatenation. The following
+table lists the size-two and size-four masks, and whether the
+full mask occurs. The last column partitions the labels.
+\[
+\begin{array}{c|l|l|c|l}
+ &2&4&6&\text{parts}\\\hline
+1&23,24,13,05&0145&1&1234,05\\
+2&23,24,13&0245,0135,0145&0&1234,05\\
+3&23,24,15,05&0134&1&012345\\
+4&23,24,15&0234,0135,0145&0&0234,15\\
+5&23,24,15&0235,0134,0145&0&012345\\
+6&23,14,05&1234,0235,0145&0&23,14,05\\
+7&23,14,05&1234,0245,0135&0&1234,05\\
+8&23,14,05&1235,0245,0134&0&012345
+\end{array}
+\]
+For completeness, let $S$ be the bipartite graph of size-two
+masks and $D$ the graph of complements of size-four masks.
+If the full mask occurs then $D$ has one edge and
+$\deg S=1+\deg D$ at each vertex. The two choices depend on
+whether $S$ contains this edge. Otherwise both graphs have
+three edges and identical degree lists on each side. The
+degrees are at most two in $S$ by absence of a complete
+four-set and its complement. If $S$ is a matching the relative
+permutation gives three choices. If exactly one side has
+degrees $2,1,0$, then the degree-one vertex on that side has
+the same or a different neighbor in the two graphs. If both
+sides have these degrees then $S=D$ is forced. Relabeling
+within either side and interchanging sides by complementary
+selection gives the table.
+
+Only vertices missing from the size-two masks can be outside
+$J$. The support of $\zeta$ is contained in $J$ by
+\eqref{eq:saddle-flat} and nonvanishing on the switched indices.
+Whenever a mask meets this support, $\lambda_U\ne0$ and all its
+vertices in $J$ belong to the support. In each row of the table
+the graph joining vertices of $J$ in a common mask is connected,
+even after deleting any vertices missing from the size-two masks.
+Thus $\operatorname{supp}\zeta=J$ and all six $\lambda_U$ are
+nonzero.
+
+The vectors $h_U=Kr_U$ span $q^\perp$. Restricted to $J$ their
+span has dimension $|J|-1$. By \eqref{eq:saddle-flat} the
+six-by-six incidence matrix of the nonempty masks, restricted to
+columns $J$, has just one column relation up to scale, with all
+coefficients $q_i^2/\zeta_i$ nonzero. The last column of the
+table records a basis of the column relations before restriction.
+For each listed part take the vector supported on it with sign
+$+1$ on $T$ and $-1$ on $T^c$. This can be checked directly
+by setting the two coordinates of each edge in $S$ opposite,
+then imposing zero sum on the larger masks. Thus $J$ must be
+a single part, containing every endpoint of $S$.
+This leaves rows 3, 5, 8 with $J$ full and row 2 with
+$J=1234$.
+
+\emph{Relations between masks.}
+Write $\epsilon_i=1$ on $T$ and $-1$ on $T^c$. After scaling
+$\zeta$ and the six probes, we may take
+\[
+ \zeta_i=\epsilon_i q_i^2,\qquad
+ (h_U)_i=\epsilon_i/q_i\quad(i\in I_U\cap J).
+\]
+For $J$ full write $b_I$ for this signed reciprocal vector
+supported on $I$. If a size-four contact mask contains a
+size-two contact mask, the remaining pair must be a contact
+mask as well. Indeed $b_{I_4}-b_{I_2}$ has zero $P$-value by
+the kernel property and spans the one-dimensional space for
+this remaining pair. A noncontact there would require a strictly
+positive value.
+The same reasoning applies to a full mask containing a
+size-four mask. This excludes row 3 by the remaining pair $25$,
+row 5 by $0235$ and $23$, and row 8 by $1235$ and $23$.
+
+In row 2 take $N=05$, a noncontact mask disjoint from $J$.
+Its bordered form has at least two negative eigenvalues.
+Eliminating $q^\perp$ now leaves a zero row and column for $q$
+and the negative of the two-by-two principal block $P_{N,N}$.
+Thus $P_{N,N}$ is positive definite. But $V_{0245}$ contains
+the whole coordinate plane on $N$, although the positive index
+of $P$ on $V_{0245}$ is only one. This final contradiction
+proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{cor:saddle-eight}
+At every minimizer with the fewest contacts in
+Theorem~\ref{th:curvature}, the number of contacts is at least
+eight and $b(T)\ge10$ for every triple $T$. In particular, if
+there are eight contacts, at most two labels have degree five.
+\end{corollary}
+\begin{proof}
+The seven-contact case is excluded by
+Propositions~\ref{prop:saddle-non} and~\ref{prop:saddle-contact}.
+In general each index belongs to at least three contacts and
+at least three complementary contacts, so $b(T)\ge9$.
+Equality requires exactly three switches at every index.
+The degrees on $T$ are then $m-3$ and those on $T^c$ are three.
+For $m\ge9$ this is impossible. A contact $T$ has at most
+six masks of size two by Theorem~\ref{th:nocomplete}, so
+$b(T)\ge 2(m-1)-6\ge10$. A noncontact is already covered
+by Proposition~\ref{prop:saddle-non}.
+
+It remains to treat $m=8$, $b(T)=9$ with $T$ a contact. There
+are either six size-two masks and the full mask, or five size-two
+masks and two size-four masks. Each contact other than $T$ has
+nullity one, since a two-dimensional kernel could be tested by a
+probe vanishing on any specified switched index, contrary to
+Proposition~\ref{prop:contact-span} on the appropriate side
+and \eqref{eq:probe-dual}. The same applies at $T$: choosing a
+nonzero $q$ in $\ker K$ with a zero at one end of a size-two
+mask would force a zero at the other end by $q^\T h_U=0$,
+and the kernel vector $(q,0)$ at $U$ would then contradict
+nonvanishing at the switched indices.
+
+Use the graphs $S,D$ from Proposition~\ref{prop:saddle-contact}.
+In the full-mask case $S$ is a six-cycle. Otherwise
+$\deg S=1+\deg D$ at each vertex, so that $D$ is a matching
+of size two and $S$ is either a six-vertex path or a four-cycle
+and a disjoint edge. In all cases $J$ is full and the graph of
+vertices in a common mask is connected. In the disconnected
+case of $S$, each size-four mask contains the disjoint edge
+and two vertices of the cycle. The direction count and
+\eqref{eq:saddle-flat} apply unchanged, with seven nonempty
+masks and $\sum k_U=9$. Hence their incidence matrix has just
+one column relation up to scale. This already excludes the
+four-cycle case by taking separate signed relations on its
+two components. For the path case write
+$S=\{23,24,13,15,04\}$. The size-four masks are either
+$0235,0134$ or $0245,0135$, according to the matching of the
+internal vertices. The mask $0235$ contains $23$, and $0245$
+contains $24$. Both would require $05$ by the preceding
+difference argument.
+
+Finally, in the full-mask case the relation again gives the
+signed reciprocals $h_{T^c}$, so that
+$(r_{T^c})_i=\epsilon_i\beta_i/q_i$ on all six labels.
+But $Kq=0$ implies $K\diag(\epsilon)q=2\diag(\epsilon)q$.
+Taking the scalar product with $\diag(\epsilon)q$ in
+$K r_{T^c}=h_{T^c}$ gives $2\sum_i\beta_i=6$, impossible
+for mass below one.
+\end{proof}

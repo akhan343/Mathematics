@@ -1,0 +1,148 @@
+\section{Changing the block at every level}\label{sec:tower}
+
+The additive constant in Theorem~\ref{th:main} comes from inverse
+bounds for submatrices. Along an infinite sequence of blocks those
+bounds could deteriorate. We obtain a uniform result by allowing a
+small loss in the leading coefficient. No quantitative regularity
+of the individual blocks is assumed.
+
+\begin{theorem}\label{th:tower}
+Fix $M\ge2$. At each level $j$ use a real isometry $[a_j\ B_j]$ of
+$m_j$ rows in \eqref{eq:lift}, where $2\le m_j\le M$.
+All rows of a given parent use the same block. Its coefficients,
+row count and number of private columns may change with $j$.
+If $b(U_0)\le b_0 n_0$ with $b_0>0$, then
+\[
+ \sup_{j\ge0}\frac{b(U_j)}{n_j}\le
+ (b_0+C_M)\exp\bigl(3/(1-\theta)\bigr),\qquad
+ C_M=1+4(1+3M)(640M^2)^M ,
+\]
+for every $0<\theta<1$ with $2\theta^{2M+1}\ge1$.
+\end{theorem}
+
+The large constant serves to control the dependence on depth.
+In particular, no sequence of such bounded-size real blocks realizes
+an unbounded factor in the normalized inverse norm.
+
+\subsection{Sampling with controlled pivots}
+Fix $0<t<1/m$. Let $[u]_t$ be obtained from $u\in\R^m$ by setting
+$u_i$ to zero when $u_i^2\le t\norm u^2$.
+A nonzero vector retains at least one coordinate.
+Say that $z$ fits $x$ if $z_i x_i>0$ on $\supp z$.
+
+\begin{lemma}\label{lem:pivot}
+For any nonzero $x$ in a real subspace $E\subseteq\R^m$ of
+dimension $d$, there are $0\ne u\in E$ and a set $S$ of $d-1$
+coordinates such that $[u]_t$ fits $x$,
+$\{w\in E:w_S=0\}=\R u$, and any data $z$ on $S$ admit a lift
+$f\in E$ satisfying
+\[
+ f_S=z,\qquad \norm f^2\le (10/t)^{d-1}\norm z^2 .
+\]
+\end{lemma}
+\begin{proof}
+Call a coordinate live on $E$ if $y_i^2>t\norm y^2$ for some $y\in E$.
+Projection to the live coordinates is injective, since every nonzero
+vector has a live coordinate on which it is nonzero.
+Apply the conformal elimination from Theorem~\ref{th:corr} to the
+projected space and projected $x$. Lift the resulting elementary
+vector to $w\in E$. If all live coordinates of $w$ are nonzero,
+the projected space has dimension one by minimality of the support.
+Take $u=w$ and $S=\varnothing$.
+
+Otherwise choose a live $i$ with $w_i=0$. Recurse on
+$E'=E\cap\{y_i=0\}$ with input $w$. Its dimension is $d-1$.
+The resulting set $S'$ excludes $i$ by the lift property.
+Adjoin $i$ to it. The resulting kernel is the required line. Each
+surviving coordinate of $[u]_t$ is live on $E$, so the signs
+agree first with $w$, then with $x$.
+
+For the lift, scale a vector witnessing liveness to obtain $y\in E$
+with $y_i=z_i$ and $\norm y^2\le z_i^2/t$. This includes $z_i=0$.
+Writing $K=(10/t)^{d-2}$, lift $z_{S'}-y_{S'}$ in $E'$ to $g$
+of squared norm at most $2K(\norm{z_{S'}}^2+\norm y^2)$.
+Then $f=y+g$ works, since
+\[
+ \norm f^2\le 2\norm y^2+2\norm g^2
+ \le (10/t)K(\norm{z_{S'}}^2+z_i^2).
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:robust}
+In the setting of Theorem~\ref{th:corr}, take $0<e\le1$ and
+$t=e^2/(64m^2)$. There are two rays $u,v$ in $E,F$, respectively,
+with the kernel and lifting conclusions of Lemma~\ref{lem:pivot},
+satisfying
+\begin{equation}\label{eq:robust}
+ \norm u^2\norm v^2\le (1+2e)m\ip uv^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose one pair $(u,S)$ in Lemma~\ref{lem:pivot} for each realized
+nonzero sign pattern of $x$ in $E$, including its zero entries in the
+pattern. Use the resulting clipped vectors as the finite list in
+Theorem~\ref{th:corr}, and do the same for $F$. The argument from
+the definition of $d_u$ onward requires only that the list consist
+of nonzero vectors and that each nonzero input in the given space
+have a fitting vector. Thus it applies even when clipping moves the
+listed vectors outside their spaces. For some resulting pair put
+$A=\norm u^2\norm v^2$, $p=\ip{[u]_t}{[v]_t}$ and $q=\ip uv$.
+Clipping removes at most a fraction $mt$ of each squared norm, so
+\[
+ (1-2mt)A\le mp^2,\qquad (p-q)^2\le4mtA .
+\]
+The second bound follows by changing one argument at a time and
+using Cauchy--Schwarz. From
+$e p^2\le(1+e)e q^2+(1+e)(p-q)^2$ and
+$2emt+4(1+e)m^2t\le e^2/4$ we get
+$(1-e/4)A\le (1+e)m q^2$. This implies \eqref{eq:robust}.
+\end{proof}
+
+\subsection{From the two lifts to an effective estimate}
+Keep the spaces $E,F$ from Section~\ref{sec:block}.
+Let $S,Z$ be the coordinate sets of the two rays in
+Lemma~\ref{lem:robust} and put $T=Z^c$. Then $|S|=q$ and $|T|=q+1$,
+where $q$ again denotes the number of private columns.
+Put $d=(1+2e)m$, $L=(10/t)^m$ and $K=2(1+d)L$.
+For every $w$,
+\[
+ R(w)=w-\frac{\ip wv}{\ip uv}u
+ \quad\text{satisfies}\quad
+ \norm{R(w)}^2\le 2(1+d)\norm w^2
+\]
+by \eqref{eq:robust}. For $w\in E$ lift $w_S$ to $f\in E$ with
+$\norm f^2\le L\en wS$. Since $w-f\in\R u$ we have $R(w)=R(f)$,
+which gives \eqref{eq:off} with this $K$.
+
+Lift $w_Z$ instead to $g\in F$ with $\norm g^2\le L\en wZ$.
+Set $h=g-(\ip ug/\ip uv)v$. Pairing between $E$ and $F$ factors through the line
+$\R a$, so $h\perp E$. Moreover $h_Z=w_Z$ since $v_Z=0$, and
+$\norm h^2\le K\en wZ$ by the reversed ray estimate. Thus
+\[
+ \norm{w_Z}^4=\ip{w_T}{h_T}^2\le K\en wT\en wZ .
+\]
+It follows that \eqref{eq:on} holds with $D=1+K$. The argument
+leading to \eqref{eq:local} and the same summation prove
+\begin{align}
+ b(\lift_{a,B}(U)) &\le (1+2e)m b(U)+1+2K\notag\\
+ &\le (1+2e)m b(U)+C_M e^{-2M}.\label{eq:adaptive}
+\end{align}
+
+\begin{proof}[Proof of Theorem~\ref{th:tower}]
+Use $e=\theta^j$ in \eqref{eq:adaptive} at step $j$. Write
+$x_j=b(U_j)/n_j$. Since $n_{j+1}\ge 2^{j+1}$, we have
+\[
+ x_{j+1}\le(1+2\theta^j)x_j+C_M\theta^j.
+\]
+Inductively $x_j$ is bounded by
+$A_j=(b_0+C_M)\exp(3(1-\theta^j)/(1-\theta))$.
+Indeed $C_M\le A_j$ and
+$(1+3\theta^j)A_j\le A_{j+1}$. This proves the result.
+\end{proof}
+
+The proof also works on sets of signals with a prescribed sampling
+budget. The formal statements \lean{uniform_real_block} and
+\lean{tower_bound} use this version. For an isometry take its range
+as the set of signals. An energy bound forces injectivity on the
+chosen coordinates, so a budget equal to the dimension gives a
+square basis.

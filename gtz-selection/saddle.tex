@@ -1,0 +1,128 @@
+\section{An exchange count at a minimum}\label{sec:saddle}
+
+Here is a second variation argument using linear changes of the
+weights and of a rescaled design. A simultaneous change of the
+probe cancels the adverse quadratic terms at a cost of one
+linear constraint per inserted row.
+
+\subsection{The variation in arbitrary dimension}
+Use $N=r+q$ rows, a full column rank design $A$, and positive
+weights $w$ of mass below one. As in \eqref{eq:curvature-fail}
+minimize mass subject to no strictly dominating $r$-set, over
+both the weights and the designs. Suppose that at the resulting
+\emph{fixed weights} no feasible design has fewer contacts.
+We do not yet require a tie-break across different weights.
+Write $\mathcal F$ for the contacts. Fix any $r$-set $T$ and put
+\[
+ X_U=T\setminus U,\quad Y_U=U\setminus T,\quad
+ k_U=|Y_U|,\qquad b(T)=\sum_{U\in\mathcal F}k_U.
+\]
+Define $\beta_i=1-w_i$ and scale each row of $A$ by
+$\sqrt{\beta_i}$ on $T$ and $\sqrt{w_i}$ off $T$, obtaining $B$.
+The test on $U$ in these coordinates is
+\begin{equation}\label{eq:variational-score}
+ M_U[z]=Q(Bz)
+ -\sum_{i\in X_U}\frac{(Bz)_i^2}{\beta_i}
+ +\sum_{i\in Y_U}\frac{(Bz)_i^2}{w_i},\qquad
+ Q(b)=\sum_{i\in T}b_i^2-\sum_{i\notin T}b_i^2 .
+\end{equation}
+This is exactly the selected sum of squares minus the weighted
+total. Every sufficiently small variation of $B,w$ gives actual
+frames by undoing the scalings. Full rank is open, and column
+normalization preserves all comparisons.
+
+\begin{lemma}\label{lem:varspan}
+Choose any one nonzero null probe $z_U$ per contact. These
+vectors span $\R^r$.
+\end{lemma}
+\begin{proof}
+There is a contact since otherwise the mass could be reduced.
+If $y$ is perpendicular to every $z_U$, perturb a single row
+of $A$ by $\tau y$. Each of the chosen quadratic tests remains
+zero. The noncontacts retain negative tests near $\tau=0$,
+so all old contacts must remain contacts by the fixed-weight
+hypothesis. Thus all chosen probes remain in their kernels.
+Choose one $U$ and a row $i$ with $a_i^\T z_U\ne0$, possible
+by full rank. For the perturbation at this row the change in
+$M_U z_U$ is
+$\tau(\one_{i\in U}-w_i)(a_i^\T z_U)y$, forcing $y=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:switch-line}
+Suppose $b(T)\le rq$. Take a nonzero $x$ with
+$Q(Bx)\le0$, and write $b=Bx$. There is a nonzero variation
+\[
+           B(t)=B+tV,\qquad w(t)=w+t\zeta
+\]
+feasible for all sufficiently small $\abs t$, with $V=0$ on
+$T$, $Vx=0$ and $b^\T V=0$. Its mass is constant.
+If every old contact persists, then $V=0$.
+In this case, if $Q(b)<0$ and every label has a nonzero
+evaluation on some switched incidence, no such variation is possible.
+\end{lemma}
+
+\begin{proof}
+First impose the displayed constraints on $V$. Since $B$ has
+full rank and $Q(b)\le0$, some component of $b$ off $T$ is nonzero.
+Thus there remain $(r-1)(q-1)$ dimensions of $V$, and there
+are $N$ further coordinates in $\zeta$. The total is $rq+1$.
+
+For any contact $U$ such that $b$ vanishes on $Y_U$ the probe
+$x$ already works, since \eqref{eq:variational-score} forces
+$Q(b)=0$ and $b$ to vanish on $X_U$. Take $z_U=x$ for this
+contact. Its test stays zero. At each other contact choose a
+null probe $z_U$ and put $u=Bz_U$, $v=Vz_U$. Choose a scalar
+$\lambda$ depending on $U$ and require
+\begin{equation}\label{eq:change-y}
+        v_i-\lambda b_i=\zeta_i u_i/w_i
+                              \qquad(i\in Y_U).
+\end{equation}
+This costs $k_U-1$ equations after eliminating $\lambda$ on a
+coordinate where $b_i\ne0$. At the moving probe $z_U-t\lambda x$
+the scaled observation is exactly $u+t(v-\lambda b)$.
+In \eqref{eq:variational-score} each positive fraction is now
+affine in $t$, equal to $(w_i+t\zeta_i)(u_i/w_i)^2$.
+On $X_U$ use the identity
+\begin{align*}
+ \frac{(u_i-t\lambda b_i)^2}{\beta_i-t\zeta_i}
+ &=\frac{u_i^2}{\beta_i}
+   +t\left(\zeta_i\frac{u_i^2}{\beta_i^2}
+                      -2\lambda b_i\frac{u_i}{\beta_i}\right)
+   +\frac{t^2(\lambda b_i-\zeta_i u_i/\beta_i)^2}
+                   {\beta_i-t\zeta_i}.
+\end{align*}
+Require the total linear coefficient of the moving test to vanish.
+This is one more linear condition. By orthogonality and support,
+$Q(v-\lambda b)=\lambda^2 Q(b)-\norm v^2$. The exact test is therefore
+\begin{equation}\label{eq:motion}
+ t^2\left(\lambda^2 Q(b)-\norm{Vz_U}^2
+   -\sum_{i\in X_U}
+      \frac{(\lambda b_i-\zeta_i u_i/\beta_i)^2}
+           {\beta_i-t\zeta_i}\right)\le0 .
+\end{equation}
+
+In total at most $b(T)$ equations have been imposed on
+$rq+1$ variables. A nonzero solution is feasible for both
+signs near zero, since all moving probes stay nonzero and the
+original noncontacts keep negative tests. Hence mass is constant.
+If contacts persist, \eqref{eq:motion} forces $Vz_U=0$ for all
+$U$, including the earlier choices $z_U=x$. Lemma~\ref{lem:varspan}
+gives $V=0$. For $Q(b)<0$ there are no contacts of that earlier
+type, and every $\lambda$ vanishes. Now \eqref{eq:change-y} and
+\eqref{eq:motion} give $\zeta_i u_i=0$ at all switched incidences,
+proving the last assertion.
+\end{proof}
+
+\subsection{A nontight reference triple}
+\begin{proposition}\label{prop:saddle-non}
+In Theorem~\ref{th:curvature} choose a minimizer with the fewest
+contacts among all minimizers. If $T\notin\mathcal F$ then
+$b(T)\ge10$.
+\end{proposition}
+\begin{proof}
+Choose $x$ with $Q(Bx)<0$. Use Proposition~\ref{prop:contact-span}
+on each side, with \eqref{eq:probe-dual}, to get the required
+nonzero evaluation on a switched incidence at every row.
+The variation in Lemma~\ref{lem:switch-line} would preserve all
+contacts by the choice across all minimizers. Hence $b(T)>9$.
+\end{proof}

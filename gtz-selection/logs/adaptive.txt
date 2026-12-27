@@ -1,0 +1,2 @@
+degrees=(5, 4, 4) certified_boxes=20 coefficients=3000
+lower_bound=3668724830173948199/163840000000000000000000 > 0

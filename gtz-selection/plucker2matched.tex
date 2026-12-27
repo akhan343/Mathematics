@@ -1,0 +1,159 @@
+\subsection{The rank-one case with all three matches}
+\label{sec:matched}
+
+\begin{theorem}\label{th:matched}
+At a minimizer in Theorem~\ref{th:curvature} below mass one,
+no rank-one contact has three contact doubles. There is no
+hypothesis on the total number of contacts.
+\end{theorem}
+
+\begin{proof}
+Suppose $S$ is such a contact. As in
+Section~\ref{sec:rankone-eleven} let $X=S^c$ and match
+$S_i$ with $X_i$ for $i=0,1,2$, so replacing $S_i$ by $X_i$
+gives a contact. Write $H_A$ for the target in the unit-row
+coordinates.
+
+\emph{Coordinates on the matched rows.}
+Put $u_i=a_{S_i}$, $v_i=a_{X_i}$, and
+\[
+ P_i=1-w_{S_i},\quad W_i=w_{X_i},\quad q_i=P_i-W_i,\quad
+ M=\sum_i q_i=3-s>2 .
+\]
+The $u_i$ form a basis and
+$M_S=vv^\T$, where $v=\sum_i h_i u_i$ has squared norm $M$.
+Each $h_i\ne0$ since $H_A=\sum_i u_i u_i^\T-vv^\T$
+has trace below one. In fact, if $h_i=0$, the diagonal entry $i$ of
+$[u_0\ u_1\ u_2]^\T H_A^{-1}[u_0\ u_1\ u_2]$ would be one.
+Switch signs to make all $h_i>0$.
+
+The double condition $vv^\T+v_i v_i^\T-u_i u_i^\T\succeq0$
+implies, after a further switch,
+\[
+ v_i=l_i(u_i-p_i v),\qquad l_i>0,\qquad l_i^2(1-p_i^2)\ge1 .
+\]
+Indeed $u_i,v$ are independent, and evaluating in the two
+coordinates $v^\T x,u_i^\T x$ gives the last inequality.
+Comparing $H_A$ with its weighted outer-product expansion in the
+$u_i$ basis gives
+\begin{equation}\label{eq:matched-match}
+ W_i l_i^2=P_i,\qquad P_i p_i=\lambda h_i,\qquad
+ 2\lambda=1+\sum_i P_i p_i^2.
+\end{equation}
+To see this, the off-diagonal equations say that
+$W_i l_i^2p_i/h_i+W_j l_j^2p_j/h_j$ is constant for $i\ne j$,
+so the three summands are equal. The diagonal equations then
+give the first identity.
+
+Define $L_i=l_i^{-2}=W_i/P_i$ and
+$\beta_i=p_i^2/(1-L_i)\in(0,1]$. Thus
+$P_i p_i^2=q_i\beta_i$. 
+We will use the ten triples meeting $S$ in at most one row.
+
+\emph{Seven quadratic inequalities.}
+Set $t=v^\T x$, $r_i=u_i^\T x$, so $t=\sum h_i r_i$.
+On replacing $u_j,u_k$ by $v_j,v_k$ with $i,j,k$ distinct,
+the comparison form becomes
+\[
+ t^2+\sum_{a=j,k}\bigl(l_a^2(r_a-p_a t)^2-r_a^2\bigr)
+ =(1-\beta_j-\beta_k)t^2+
+ \sum_{a=j,k}(l_a^2-1)
+ \left(r_a-\frac{p_at}{1-L_a}\right)^2 .
+\]
+These coordinates $t,r_j,r_k$ are independent, so
+$\beta_j+\beta_k\ge1$ since a positive definite form is excluded.
+
+Now use the triple $u_i,v_i,v_j$, whose test is
+\[
+ (1-\beta_j)t^2+l_i^2(r_i-p_i t)^2
+    +(l_j^2-1)\left(r_j-\frac{p_jt}{1-L_j}\right)^2-r_k^2 ,
+ \qquad r_k=\frac{t-h_i r_i-h_j r_j}{h_k}.
+\]
+For $\beta_j<1$, the criterion for a positive definite diagonal
+form minus a square to fail positive definiteness gives
+\[
+ h_k^2\le h_i^2 L_i+\frac{h_j^2L_j}{1-L_j}
+       +\frac{(1-h_i p_i-h_j p_j/(1-L_j))^2}{1-\beta_j}.
+\]
+Multiplication by $4\lambda^2(1-\beta_j)$ and
+\eqref{eq:matched-match} imply
+\begin{align}
+ T_{ik}={}&4(1-\beta_j)
+       (W_i q_i\beta_i+P_j W_j\beta_j-P_k q_k\beta_k)
+ \nonumber\\
+ &+(2\lambda-2q_i\beta_i-2P_j\beta_j)^2\ge0 .
+ \label{eq:matched-off}
+\end{align}
+When $\beta_j=1$ the displayed polynomial is already a square.
+
+Finally the test on $X$ is
+\[
+ (1-\textstyle\sum\beta_i)t^2+
+       \sum_i(l_i^2-1)\left(r_i-\frac{p_i t}{1-L_i}\right)^2 .
+\]
+At $t=0$ this is strictly positive for $x\ne0$.
+At $t=1$ minimize the sum of squares subject to $\sum h_i r_i=1$.
+The minimum of that sum is
+\[
+ \frac{(1-\sum h_i p_i/(1-L_i))^2}
+      {\sum h_i^2 L_i/(1-L_i)}
+  =\frac{(\lambda-\sum P_i\beta_i)^2}{\sum_i P_i W_i\beta_i}.
+\]
+Thus lack of positive definiteness gives
+\begin{equation}\label{eq:matched-X}
+ D=4(\textstyle\sum\beta_i-1)\sum_i P_iW_i\beta_i
+       -(2\lambda-2\textstyle\sum P_i\beta_i)^2\ge0 .
+\end{equation}
+
+\emph{Polynomial contradiction.}
+Here we use an exact external coefficient check. Take
+\[
+ x=(1-s,1-P_0,1-P_1,1-P_2,W_0,W_1,W_2).
+\]
+Write $p'_i=1-\beta_i$. These numbers are nonnegative with
+pair sums at most one. If $\sum p'_i\le1$, take $m=0$ and
+$y=(1-\sum p'_i,p'_0,p'_1,p'_2)$. Otherwise take $m=1$,
+$y_0=2(\sum p'_i-1)$ and $y_{i+1}=p'_i-y_0/2$.
+Thus in both cases $y$ is nonnegative of sum one and
+$\beta_i=1-y_{i+1}-m y_0/2$.
+
+Permute to put $y_1\ge y_2\ge y_3$. The inequalities are
+invariant under interchanging $1-P_i$ with $W_i$ simultaneously
+at all indices. Indeed $q_i,\lambda$ are unchanged, the square
+in \eqref{eq:matched-X} is unchanged, and substitution in
+\eqref{eq:matched-off} exchanges $T_{ik}$ and $T_{ki}$.
+Thus order $x_1,\ldots,x_6$ in decreasing order with the first
+index among $1,2,3$. This gives $2\cdot 6!/2=720$ domains.
+In each ordered list replace the entries by nonnegative
+successive differences, keeping the final entry. The variables
+$x_0,y_0$ remain unchanged. In eight domains the verifier
+also compares the new $y_0,y_1$ in both orders, again using
+nonnegative differences.
+
+Homogenize the seven tests to degree two separately in $x$ and
+$y$, using the two original sums of the coordinates as
+homogenizers. The order of the tests is $D$, followed by the
+two $T_{ik}$ for each $j=0,1,2$ with $i=j+1,j+2$ modulo three.
+The program \lean{experiments/plucker2matched.py} reconstructs
+four times these polynomials after the linear substitutions
+using integer polarization in each group of variables.
+For each piece the data in \lean{experiments/plucker2matched.txt}
+specify a sum of these tests multiplied by monomials with
+positive integer coefficients. The program checks that every
+coefficient of the sum is nonpositive and that, for the final
+bidegree $(a,b)$, each term $x_0^a y_j^b$ in the new variables
+has strictly negative coefficient for $j=0,1,2,3$.
+Since $x_0=1-s>0$ and some new $y_j>0$, this sum must be
+strictly negative, contradicting the seven tests.
+
+The command \lean{python3 -IB experiments/plucker2matched.py}
+verifies all $728$ pieces, with the following counts.
+\[
+ \begin{array}{c|rrrrrrr}
+ (a,b)&(2,2)&(2,3)&(3,2)&(3,3)&(3,4)&(4,3)&(4,4)\\\hline
+ \#&152&25&455&90&2&3&1
+ \end{array}
+\]
+The coefficients were found by linear programming and exact
+rational reconstruction. The verifier uses only integer arithmetic.
+\end{proof}

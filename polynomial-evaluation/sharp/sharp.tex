@@ -1,0 +1,785 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.05in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{13466D}
+\usepackage[colorlinks,allcolors=navy,pdfauthor={AI-assisted research draft},
+ pdftitle={Real polynomial evaluation with a multiplication budget}]{hyperref}
+\usepackage{enumitem}
+\setlist{topsep=3pt,itemsep=3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\out}{\mathcal O}
+\newcommand{\Proj}{\mathsf E}
+\newcommand{\Hole}{\mathsf H}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\TA}{\operatorname{TaQ}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\title[Real polynomial evaluation]{Real polynomial evaluation with a multiplication budget\\
+\large A verified finite formula and the asymptotic deficit}
+\author{Research draft for MF-25}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+For a budget of $m$ nonscalar multiplications, let $d(m)$ be the largest
+degree at which real polynomials can be approximated by computable polynomials of
+that same degree. We give a finite sum and product for $d(m)$ whose entries
+are computed by integer polynomial sign tests and rational arithmetic.
+Its proof in Lean~4 includes the passage from exact attainment to density.
+We also prove superadditivity on positive budgets and obtain
+$d(8)\le56$ and $d(9)\le72$ by a verified finite search.
+We transport the sharp asymptotic theorem of Xu and Wang into the span
+model and adjust their construction to obtain the eventual bound
+$m^2-d(m)\le m^2/(\log_2 m+\log_2\log_2 m-10)$.
+The finite formula is computationally expensive. We have not evaluated
+the decision between $30$ and $32$ at the sixth budget.
+\end{abstract}
+\maketitle
+
+\section{The problem and results}
+
+Let $V_0=\operatorname{span}_{\R}\{1,X\}$. A gate chooses $f,g\in V_j$
+and forms $V_{j+1}=V_j+\R fg$. Any member of the last space is an
+allowed output. Let $\mathcal P_m$ be the union of outputs of programs
+of length at most $m$. Zero products pad shorter programs without changing
+their output. This model goes back to the nonscalar multiplication
+problem of Paterson and Stockmeyer~\cite{PS}. Jarlebring and
+Lorentzon~\cite{JL} study the resulting polynomial sets.
+
+Write $[p]_r=([X^i]p)_{i=0}^r$ and set
+\[
+ U_r=\{y\in\R^{r+1}:y_r\ne0\},\qquad
+ \out_{m,r}=\{[p]_r:p\in\mathcal P_m,\ \deg p=r\}.
+\]
+The degree of zero is $-\infty$. Following MF-25~\cite{MF}, define
+\[
+ C(m,r)\quad\Longleftrightarrow\quad U_r\subseteq\cl\out_{m,r},
+ \qquad d(m)=\max\{r\in\N:C(m,r)\}.
+\]
+Closure is Euclidean. Equivalently, $\out_{m,r}$ is dense in $\R^{r+1}$,
+since $U_r$ is dense. All intermediate degrees are allowed. In particular,
+a coefficient above row $r$ must vanish \emph{before} taking closure.
+A limit of higher-degree outputs with small higher coefficients does
+not meet this condition. The maximum exists since $C(m,0)$ holds and
+each gate at most doubles the current maximum degree.
+
+\begin{theorem}[Arithmetic formula]\label{th:sum}
+Sections~\ref{sec:program}--\ref{sec:dense} define a bit $h_{m,r}$ by
+finite operations on integers, rationals and finite lists. With $B=m^2+1$,
+\begin{equation}\label{eq:sum}
+ \boxed{\displaystyle d(m)=
+   \sum_{t=1}^{B}\left(1-\prod_{r=t}^{B}h_{m,r}\right).}
+\end{equation}
+The definition of $h_{m,r}$ uses no oracle for real feasibility.
+\end{theorem}
+
+\begin{theorem}[Budget laws]\label{th:budget}
+For integers $m,n\ge1$ one has $d(m+n)\ge d(m)+d(n)$.
+For every $m\ge8$, $d(m)\le m(m-1)$, with strict inequality for $m\ge10$.
+The upper bound for $m=8,9$ holds already for the maximum degree at
+which the outputs satisfy no nonzero rational polynomial equation.
+\end{theorem}
+
+\begin{theorem}[Deficit]\label{th:deficit}
+Put $T=\log_2 m$ and $V=\log_2 T$. In the above model,
+\begin{equation}\label{eq:asym}
+ m^2-d(m)\sim\frac{m^2}{T}=(\log 2)\frac{m^2}{\log m},
+ \qquad m^2-d(m)=\Theta(m^2/\log m),
+\end{equation}
+where unadorned logarithms are natural. For all sufficiently large $m$
+there exists an integer $r\le d(m)$ such that every real polynomial of
+degree at most $r$ has an exact program of cost at most $m$ and
+\begin{equation}\label{eq:retune}
+ r\ge m^2-\frac{m^2}{\floor{T+V}-9}.
+\end{equation}
+\end{theorem}
+
+\paragraph{Attribution and scope.}
+Hernandez proved $d(m)/m^2\to1$~\cite{H}. The equivalent in
+\eqref{eq:asym} and the strict bound from ten products are theorems
+of Xu and Wang~\cite{XW,XWcode}. Our formalization uses their proofs
+after proving equality of the models for every budget and degree.
+Equation~\eqref{eq:retune} uses their tapered construction with different
+integer parameters. The eight- and nine-product calculations extend
+their finite search. The arithmetic formula is a separate executable
+development. It gives a rule at all budgets, with a substantial cost even
+for very small inputs. A simple closed expression and the numerical
+value of $d(6)$ remain unresolved here.
+
+\section{Circuits and coefficient constraints}\label{sec:program}
+
+\subsection{A numerical cutoff}
+We recall the parameter count, since the endpoint in
+\eqref{eq:sum} must cover all possible values. Order a monic echelon
+basis of the current span by degree, with zero entries at all other
+pivot rows. A redundant gate may be deleted. For an active gate both
+factors have positive degree. Subtracting their constants and rescaling
+each to be monic changes the product by a nonzero scalar and a member
+of the old span. Thus at the $i$th active gate each factor needs at most
+$i-1$ scalars in addition to the discrete choice of its leading pivot.
+Row reduction requires only field operations, including when leading
+terms cancel. A readout requires at most $m+2$ further scalars.
+The total is bounded by
+\[
+ 2\sum_{i=1}^m(i-1)+m+2=m^2+2.
+\]
+For any fixed sequence of pivots the rows are rational functions of
+these parameters over $\Q$, evaluated where the chosen pivots are
+nonzero. There are finitely many sequences, including every possible
+drop in degree. If $r+1>m^2+2$, each sequence therefore satisfies some
+nonzero polynomial equation in the rows through $r$. Their product
+is nonzero and excludes density. The formal proof uses the equivalent
+independent-coefficients argument in Section~\ref{sec:small}.
+
+\subsection{An exact circuit map}
+Use indeterminates for scalar slots. Start with $1,X$. With $i+1$
+registers available at the $i$th gate, take two independent vectors
+of $i+1$ indeterminates and append the product of their two linear
+combinations. A final vector gives the output $P_m(z,X)$.
+This takes $m^2+4m+2$ slots. Inductively the span of the registers
+after specialization is reachable. Conversely, express each desired
+factor in the preceding register span, using any weights representing
+it. This proves equality of the sets of outputs. No independence of
+the registers is needed.
+
+For $m\ge2$ use a shorter map $\widetilde P_m$. Begin with
+\begin{equation}\label{eq:initial}
+ 1,\ X,\ X^2,\ (aX+bX^2)X^2,
+\end{equation}
+and then apply the same rule for the remaining $m-2$ gates and the
+readout. The first original product lies in the quadratic span.
+The second is a polynomial of degree at most four and differs from
+the last member of~\eqref{eq:initial} by a quadratic for suitable
+$a,b$. Consequently the first two original spaces can be enlarged
+to these normalized ones. Replaying the later factors preserves
+containment. Conversely, the four initial registers take two products.
+This proves equality of output sets and saves eight scalar slots.
+For $m<2$ put $\widetilde P_m=P_m$. Denote the resulting number of
+slots by $N_m$.
+
+Let $D$ be a syntactic degree bound, obtained by taking maxima for
+addition and sums for multiplication. Write $p_i=[X^i]\widetilde P_m$.
+Define the Boolean sign tree $B_{m,r}(z,y)$ by the conjunction
+\begin{equation}\label{eq:tree}
+ y_r\ne0,\qquad p_i(z)=0\quad(r<i\le D),\qquad
+ p_i(z)-y_i=0\quad(0\le i\le r).
+\end{equation}
+Rows beyond $D$ are zero. The first test also handles $r=0$.
+The degree of the target and of the specialized output now agree
+exactly. In particular, no high-degree coefficient is merely discarded.
+
+
+\section{A finite projection operator}\label{sec:projection}
+
+A tree has Boolean leaves. Each internal node contains an integer
+polynomial expression $q$ and three successors indexed by
+$\sgn q\in\{-1,0,1\}$. Arithmetic and differentiation in $X$ use formal
+coefficient operations. The following procedure acts on syntax.
+
+\begin{lemma}\label{lem:projection}
+Given a tree $A(x,u)$ there is a computable tree $\Proj_x A$ in
+the remaining variables such that
+\[
+ (\Proj_x A)(u)=1\quad\Longleftrightarrow\quad
+ \exists x\in\R,\ A(x,u)=1.
+\]
+\end{lemma}
+\begin{proof}
+Each accepting path is a conjunction of sign conditions on
+$Q_1,\ldots,Q_k$. Project each conjunction separately and take their
+disjunction. We describe the test for an arbitrary Boolean function
+$g$ of these signs. Scan the coefficients of every $Q_i$ in descending
+order. This computes the specialized degree and leading sign, with
+a separate zero case. Identically zero or constant polynomials have
+fixed signs on that branch and can be removed from the family. If
+nothing remains, evaluate $g$ immediately.
+
+Let $P$ be the product of the remaining polynomials. The signs at both
+ends of the real line are determined by degree parity and leading
+signs. Test these two sign vectors and all sign vectors attained at
+real roots of $P$ or $P'$. This suffices because between successive
+distinct real roots of $P$ all signs are constant and Rolle's theorem
+supplies a root of $P'$. The argument includes repeated roots and the
+case that $P$ has no real root.
+
+For a nonzero test polynomial $F$ and $e\in\{0,1,2\}^k$, form
+\[
+ t_e=\TA\left(F,\prod_i Q_i^{e_i}\right),\qquad
+ \TA(F,G)=\sum_{\substack{x\in\R\\ F(x)=0}}\sgn G(x),
+\]
+counting each distinct root once. If $n_\sigma$ counts roots with sign
+vector $\sigma$, the identity
+\[
+ t_e=\sum_{\sigma\in\{-1,0,1\}^k} n_\sigma
+       \prod_i \sigma_i^{e_i}
+\]
+uses $0^0=1$. Its matrix is a tensor power of the Vandermonde matrix
+on $-1,0,1$ and has a rational inverse. A root is useful precisely
+when some $n_\sigma>0$ and $g(\sigma)=1$. An identically zero
+derivative is handled by taking an empty root sample.
+
+Here are details of the arithmetic implementation. The Sturm--Tarski
+theorem evaluates $\TA(F,G)$ by the difference of sign variations at
+$-\infty$ and $+\infty$ for the signed remainder sequence starting at
+$(F,GF')$~\cite{BPR,Tau}. For consecutive terms $A,B$ with $B\ne0$,
+write $d=\deg B$ and $b=[X^d]B$. Starting at $S=-A$, eliminate the
+terms of degree $d+i$ from high to low by
+\[
+ S\ \longleftarrow\ b\bigl(bS-([X^{d+i}]S)\,X^i B\bigr).
+\]
+The new coefficient at $d+i$ vanishes. Modulo $B$ this step scales
+$S$ by $b^2$. After $j$ steps the result is $b^{2j}$ times the
+ordinary remainder of $-A$ by $B$. Multiply $B$ by the same positive
+factor when passing to the next pair. Every term of a signed
+remainder sequence scales by the common factor under this operation,
+so all variations are preserved. The procedure stops at a zero
+remainder. At every step tests on specialized coefficients choose the
+actual degree, so a vanishing leading coefficient does not lead to
+division by zero. This builds a finite tree using integer expressions.
+The rational inverse above acts on numerical query values at the
+leaves.
+\end{proof}
+
+In the implementation, affine families can be tested by comparing
+roots and their one-sided signs. A single quadratic uses its leading
+sign and discriminant. An equation forced by the path allows
+restriction to the roots of that equation. In the affine case direct
+substitution with the sign of the denominator accounted for suffices.
+Each shortcut has a separate correctness lemma. These optimizations
+leave the meaning of $\Proj_x$ unchanged.
+
+\section{The interior of a rejection set}\label{sec:dense}
+
+For a tree $A$ form a new tree $\Hole A$ recursively.
+\begin{enumerate}[label=\arabic*.]
+\item Complement each leaf.
+\item At a test $q$ which is the zero polynomial, retain just the
+transformed zero successor.
+\item At every other test, replace the zero successor by a false leaf
+and transform the positive and negative successors recursively.
+\end{enumerate}
+Polynomial identity is decided by testing coefficients recursively
+in one variable at a time. At zero variables only integer evaluation
+remains. This distinction matters even for a syntactically nontrivial
+test such as $uv-vu$.
+
+\begin{lemma}\label{lem:hole}
+The acceptance set of $A$ is dense if and only if $\Hole A$ has no
+accepting input.
+\end{lemma}
+\begin{proof}
+Along a path accepted by $\Hole A$, every test that is not an identity
+has a strict sign. The same signs hold on a neighborhood by continuity,
+and $A$ rejects that neighborhood. Conversely, suppose $A$ rejects a
+nonempty open set. The zero sets of its finitely many nonzero test
+polynomials have union of empty interior, since their product is
+nonzero. Choose a point in the open set outside this union. All tests
+on its path are either identities or strict. Its rejecting leaf in $A$
+becomes an accepting one in $\Hole A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sum}]
+Let $\Proj_z$ and $\Proj_y$ indicate elimination of all coordinates
+of the displayed blocks by Lemma~\ref{lem:projection}. Define
+\begin{equation}\label{eq:bit}
+ h_{m,r}=\Proj_y\bigl(\Hole(\Proj_z B_{m,r})\bigr)\in\{0,1\}.
+\end{equation}
+There are no variables left, so each remaining test is an integer
+sign test. By~\eqref{eq:tree}, $\Proj_z B_{m,r}$ has acceptance set
+$\out_{m,r}$. Lemma~\ref{lem:hole} gives $h_{m,r}=0$ exactly when
+$C(m,r)$ holds. For $t\le d(m)$ the product in~\eqref{eq:sum} contains
+the zero factor $h_{m,d(m)}$. For $t>d(m)$ all factors are one.
+The sum therefore equals $d(m)$, independently of gaps in the set of
+covered degrees.
+\end{proof}
+
+\begin{remark}
+For the equation $xy=1$, projection onto $y$ omits zero and has no
+open omission. For $x^2=y$, projection misses all negative $y$.
+Both are Zariski dense. The examples in the distribution check both
+answers. Projection quantifies over all real parameters, so no
+compactness of the parameter space or uniform bound on witnesses
+is assumed. The cost of nested sign determination limits direct use
+of the formula.
+\end{remark}
+
+\section{Combining two budgets}\label{sec:add}
+
+\begin{lemma}\label{lem:share}
+If $m,n\ge1$, $f\in\mathcal P_m$, $g\in\mathcal P_n$ and $c\in\R$,
+then $fg+c\in\mathcal P_{m+n}$.
+\end{lemma}
+\begin{proof}
+Pad each program to its budget. Make $X^2$ once. This contains the
+first product of each program in the resulting span, since each
+first product is quadratic or of lower degree. Replay the other
+$m-1$ and $n-1$ gates, retaining every register. A last product forms
+$fg$. Adding $c$ is free.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Every real polynomial of degree $r+s>0$ has the form $fg+c$ with
+$\deg f=r$ and $\deg g=s$.
+\end{lemma}
+\begin{proof}
+Take $c=p(0)$ so that $p-c=Xq$. Maintain a distinguished factor $X$.
+When either degree to be filled is zero, give that factor of the
+decomposition the constant polynomial $1$. Otherwise $q$ has positive
+degree and admits a real irreducible factor of degree one or two.
+This degree fits in at least one of the two remaining capacities,
+since they are positive and sum to $\deg q+1$. Remove the irreducible
+factor and reduce that capacity. Induction fills both capacities.
+The reserved linear factor makes this argument work when $r$ and $s$
+are both odd.
+\end{proof}
+
+\begin{proof}[Proof of superadditivity]
+Suppose $C(m,r)$ and $C(n,s)$ hold. For $r+s=0$ the claim is
+immediate. Otherwise take the decomposition from Lemma~\ref{lem:split}.
+Approximate $f,g$ by computable outputs of degrees exactly $r,s$.
+Multiplication followed by adding $c$ is a continuous coefficient map,
+and every resulting output has degree $r+s$. Apply
+Lemma~\ref{lem:share} to each approximant. Thus $C(m+n,r+s)$ holds.
+Taking $r=d(m)$ and $s=d(n)$ proves the inequality of
+Theorem~\ref{th:budget}. In particular, $d(m+1)\ge d(m)+2$ for
+$m\ge1$, since $d(1)=2$. The restriction to positive budgets is
+necessary because $d(0)=1$.
+\end{proof}
+
+
+\section{The finite upper bounds}\label{sec:small}
+
+We give the integer enumeration behind a second check of the two small
+bounds. The Lean proof uses a different search, described below.
+Both work with exact pivots and allow cancellations.
+
+\subsection{Independence and cost}
+If no nonzero rational polynomial vanishes on the whole output set,
+there is an output with algebraically independent rows over $\Q$.
+Indeed, use the projected tree from Section~\ref{sec:projection}. The
+product of its nonzero test polynomials cannot vanish on the whole
+output set. At an accepted point outside this zero set the same path
+accepts a ball. A countable union of proper rational hypersurfaces
+cannot contain that ball. One may equivalently take an ultraproduct
+of outputs avoiding each finite family of equations. The formal
+development allows the latter extension-field argument. We will
+exclude an independent output.
+
+Let $m=8$ or $9$ and fix $m(m-1)<r\le m^2+1$. A redundant gate would
+give $r\le(m-1)^2+1$, so every gate increases dimension. Let
+$D=(c>y>u>\cdots>0)$ list the pivot degrees, including zero, and let
+$S$ bound the number of parameters defining a monic reduced basis
+over $\Q$. Start at $D=(1,0)$ and $S=0$. Write
+$L_D(a)=\#\{i\in D:0<i<a\}$. Choose two positive pivots $a,b$,
+up to interchange. The new pivot $z$ is $a+b$ if this is absent
+from $D$. Otherwise allow every missing positive integer less than
+$a+b$. This follows by eliminating the old pivots in decreasing order.
+
+One may increase $S$ by the minimum of the following charges.
+\begin{enumerate}[label=(\alph*)]
+\item There are $z-\#\{i\in D:i<z\}$ missing rows below $z$.
+A new echelon vector with these coefficients specifies the extended
+span. Subtract one further unit for $D=(4,2,1,0)$ and $z=8$, since
+the seventh row is twice the known cubic row of the quartic pivot.
+\item The ordered pair $(a,b)$ costs at most
+\[
+ L_D(a)+\#\{j\in D:0<j<b,\ a+j\le z\ \text{or}\ a+j\in D\}.
+\]
+Specify a monic degree-$a$ factor $F$ modulo constants. Read the
+lower positive coordinates of the degree-$b$ factor $G$ in descending
+order. Its $j$th coordinate enters row $a+j$ of $FG$ with coefficient
+one. Higher coordinates and all reduction coefficients above this
+row are already known. If $a+j>z$ is absent from $D$, the reduced row
+must vanish, fixing this coordinate. This is the forced-row count
+of Xu and Wang~\cite{XWcode}.
+\item Use the preceding bound with $a$ and $b$ interchanged.
+\end{enumerate}
+
+There is also a gap test. If $y<z<c$ and $2u<z$, then $z-y\in D$.
+In fact every active product through the current gate has degree
+at most $c$ by nestedness. Both factors have degree below $c$,
+so each is a scalar multiple of the monic degree-$y$ vector $Y$ plus
+a vector of degree at most $u$. Modulo polynomials of degree $<z$,
+every such product lies in $Y$ times the old span. A vector of
+degree $z$ therefore forces a multiplier of degree $z-y$.
+
+\subsection{Termination and the last two products}
+With $n=m+2-|D|$ products left, stop if $2^n\max D<r$, or if
+\[
+ S+n(2|D|+n-5)+m+2<r+1.
+\]
+The middle term sums the remaining raw two-factor costs. For a chosen
+pair subtract also the numbers of pivots strictly above its two
+degrees from that allowance. At a terminal state require $r\in D$
+and $S+\#\{i\in D:i\le r\}\ge r+1$. No higher output pivot can enter
+the final readout of this echelon basis.
+
+Suppose the penultimate product made a new maximum $x>r$. The final
+product must have degree $x$. A higher degree forces its readout
+coefficient to vanish. A lower degree cannot use the penultimate
+generator and also forces that generator's output coefficient to
+vanish. Either event saves a gate. In the remaining case both products
+have operands in the space before the penultimate gate. Put $d_0=m-1$,
+the number of nonconstant pivots there. The output is a linear
+readout of that old space plus a quadratic form on its $d_0$
+nonconstant vectors, with symmetric rank $t\le4$. Indeed each of the
+two products contributes rank at most two. A rank-$t$ symmetric
+matrix has an invertible principal block $A$ of size $t$ by choosing
+coordinate vectors forming a basis modulo its radical. If $B$ is the
+adjacent rectangular block, the remaining block is $B^\top A^{-1}B$.
+The rank-zero case requires no entries. This costs at most
+$t(t+1)/2+t(d_0-t)\le4d_0-6$ scalars. The final necessary test is
+\[
+ r+1\le S_{\rm before}+m+4d_0-6,
+\]
+where $S_{\rm before}$ is the cost before the last two gates.
+
+The program \code{sieve/check.py} performs precisely these updates.
+Every recursion reduces $n$, with the indicated initial and terminal
+conditions. Caching by the new degree list, cost and penultimate record
+preserves all the tests. The following are the counts after the earlier
+pruning, with the last two exclusions separated.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$&$r$&Unused gate&Rank bound&Remaining\\
+\midrule
+8&56&14&12&384\\
+8&57&1&2&0\\
+8&58--65&0&0&0\\
+9&72&568&182&2128\\
+9&73&3&1&0\\
+9&74--82&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rows denoting intervals give zero at every listed degree. Endpoint
+survivors carry no assertion of feasibility. This proves the required
+exclusions. The strict bound for $m\ge10$ is Theorem~5.5 of~\cite{XW}.
+Together these give the upper bounds in Theorem~\ref{th:budget}.
+
+\subsection{The kernel-checked route}
+The proof in \code{Transfer.Small} instead refines the last-gate and
+four-pivot bounds of~\cite{XWcode}. Write $n=m-1$. If the first $k$
+gates cost at most $k(k-1)-e$ parameters under the accumulated
+charges, the search uses the necessary bound
+\[
+ x^2 2^{n+1+e}\le(n^2+n+1)^2 2^{2k}
+\]
+for every pivot $x$ at that stage. The verified transition lemmas
+restrict the relevant degrees to the largest four and the final
+excess $r-n^2-n$ to $1$ or $2$. There are six possible initial
+quadruples after three products. All twelve searches, one per seed
+and budget, are evaluated by the Lean kernel.
+
+A useful extra test concerns the top four pivots $x>y>u>v$ with
+$x=2y$. A preceding monic product $AB$ made that maximum, with
+both factors of degree $y$. For another monic pair $f,g$ of degrees
+$y,y$, put $L=(f-A)+(g-B)$. Then
+\[
+ fg-AB=A L+(f-A)(g-A).
+\]
+The second term has degree at most $2u$. If the new pivot is $z<x$,
+the old term remaining after eliminating the leading row has degree
+at most $y$. Thus $z>\max(2u,y+v)$ forces $\deg L=u$ and $z=y+u$.
+In particular $z=25$ is impossible at $(32,16,12,8)$.
+The files \code{SmallWindow}, \code{SmallSweep}, \code{SmallGap}
+and \code{SmallPair} prove the restrictions, exhaustive scan and
+terminal estimates. The integer program is independent of this
+kernel calculation.
+
+\begin{corollary}
+For $m\ge8$ and $r>m(m-1)$, or $m\ge10$ and $r=m(m-1)$,
+the coefficient vector
+\[
+  \left(\exp(\alpha^i)\right)_{i=0}^r,\qquad
+  \alpha=2^{1/(r+1)},
+\]
+has positive Euclidean distance from $\out_{m,r}$.
+\end{corollary}
+\begin{proof}
+Eisenstein's criterion makes $1,\alpha,\ldots,\alpha^r$ linearly
+independent over $\Q$. Distinct monomials in the displayed coordinates
+are exponentials at distinct algebraic arguments. The
+Lindemann--Weierstrass theorem~\cite{Tau} gives algebraic independence
+of the coordinates. They avoid the closed rational hypersurface
+containing the outputs.
+\end{proof}
+
+
+\section{The deficit and the construction}\label{sec:deficit}
+
+\subsection{Identifying the two models}
+The Xu--Wang development~\cite{XWcode} uses a suffix predicate
+$\operatorname{Computes}(V,n,p)$. With no gates left this says $p\in V$.
+One more gate chooses two members of $V$ and continues in the extended
+space. In the forward model $\operatorname{Reach}(j,V)$ describes a
+prefix starting at $V_0$. Induction on the prefix shows that
+$\operatorname{Reach}(j,V)$ and $\operatorname{Computes}(V,n,p)$
+give a suffix computation of length $j+n$ from $V_0$.
+Induction on the suffix gives a reachable space at time $j+n$
+containing $p$. In particular these descriptions agree at every
+fixed length, hence also for a length bounded by $m$.
+
+The two exact-degree slices then agree. In the suffix model the
+natural degree condition is accompanied by $y_r\ne0$. This rules out
+zero also at $r=0$. Conversely, exact degree implies the prescribed
+natural degree and nonzero leading coefficient. The coefficient
+spaces, leading-entry condition and topologies coincide. Taking
+closures and suprema now gives equality of the two functions $d$.
+These are \code{Transfer.fixed\_iff}, \code{chart\_eq} and
+\code{d\_eq\_XuWang} in namespace \code{MF25}.
+
+\begin{proof}[Proof of \eqref{eq:asym}]
+Theorem~5.2 of~\cite{XW}, in the form \code{SharpLimits.real\_limit}
+of~\cite{XWcode}, gives
+\[
+ \lim_{m\to\infty}\frac{(m^2-d(m))T}{m^2}=1
+\]
+by the preceding identification. Since $T=\log m/\log 2$, the
+equivalent follows. The constant $\log 2$ is positive, giving the
+stated $\Theta$ relation. In addition, the rational obstruction
+of~\cite{XWcode} excludes every $r\ge m^2-cm^2/T$ eventually for
+each $c<1$. Taking $c=1/2$ and using the construction below gives
+\[
+ \frac{m^2}{2T}<m^2-d(m)\le\frac{m^2}{T}
+ \quad\text{eventually}.
+\]
+For $m\ge10$ the strict upper bound on $d(m)$ ensures that real
+subtraction agrees with natural subtraction followed by coercion.
+\end{proof}
+
+\subsection{Rounding the tapered construction}
+Here is the precise consequence of the geometric and overhead lemmas
+of~\cite{XWcode} used below. For positive integers $a,s$ and an integer
+$k\ge0$, put $p=2^k$, $W=ap$ and $b=(s+1)W+a$. Suppose that
+\[
+  2k\le s,\quad p(s+1)^2\le 2^s,\quad
+  512\cdot 2^s\le Ws^2,\quad s^2\le p.
+\]
+If $s\ge2$, there is an integer $j\le4s$ with $m^2\le2^j$, and
+\begin{equation}\label{eq:cost}
+ b+sa+8\cdot2^{s-k}+1000s^2p\le m,
+\end{equation}
+then the construction evaluates every polynomial through some integer
+degree $r\ge b^2-bW-W^2$ exactly. This is the combination of
+\code{Geometry.target\_bounds} and \code{Geometry.exact} in the
+tapered construction.
+
+\begin{proof}[Proof of \eqref{eq:retune}]
+For sufficiently large $m$ choose
+\begin{align*}
+ s&=\floor{T+V}-9,&
+ k&=\ceil{\log_2((\floor T)^4)}+5,&
+ e&=\frac{m}{32T^3},\\
+ p&=2^k,&
+ a&=\left\lfloor\frac{m-e}{(s+1)p+1}\right\rfloor,&
+ W&=ap.
+\end{align*}
+Eventually $T+3\le s$, $s+1\le2T$, $2k\le s$ and
+\[
+ 2T^4\le p\le64T^4,\qquad
+ 512\cdot 2^s\le mT\le1024\cdot2^s .
+\]
+The first pair of bounds on $p$ follows from $\floor T\ge T/2$ and
+the ceiling. The second pair follows from the floor in $s$.
+Since every fixed power of $T$ is $o(m)$, the rounding unit
+$(s+1)p+1$ is at most $e$. Thus $m-2e\le b\le m-e$ and $a>0$.
+Also $b\le(s+2)W$ and $(s+2)T+s\le s^2$ since $s\ge T+3$.
+For large $m$ we have $sW\ge m/4\ge2eT$, giving
+\[
+ Ws^2\ge bT+sW\ge mT\ge512\cdot2^s .
+\]
+The other two size conditions $s^2\le p$ and $p(s+1)^2\le2^s$
+follow from the same bounds. Take $j=2\ceil T$. For the extra cost,
+\[
+ sa+8\cdot2^{s-k}
+ \le\frac{m+mT/64}{p}\le\frac e2,\qquad
+ 1000s^2p\le\frac e2
+\]
+eventually. This proves~\eqref{eq:cost}. In the formal proof all of
+these eventual estimates are made together, including
+$2^{40}T^9\le m$ and $V\ge13$.
+
+Finally $W\le m/(s+1)$ and
+\[
+ m^2-b^2\le4me=\frac{m^2}{8T^3}
+ \le\frac{m^2}{s(s+1)^2}.
+\]
+The constructed degree therefore satisfies
+\[
+ m^2-r\le m^2\left(\frac1{s(s+1)^2}+\frac1{s+1}
+                 +\frac1{(s+1)^2}\right)=\frac{m^2}{s}.
+\]
+Exact evaluation implies coverage at that degree. This proves the
+claim and completes Theorem~\ref{th:deficit}.
+\end{proof}
+
+In particular, putting $S=T+V$ gives
+\[
+ m^2-d(m)\le \frac{m^2}{S-10}\le
+ \frac{m^2}{S}+10\frac{m^2}{T^2}
+\]
+eventually, since $S-10\ge T$. The bound in
+\code{TaperedConstruction.Degree} of~\cite{XWcode} has coefficient $48$.
+These inequalities do not establish a matching error term on the
+opposite side.
+
+\section{A shorter recurrence and its limits}
+
+In addition to the direct expression~\eqref{eq:sum}, one can exploit
+the proved initial values and the smaller upper bounds. For $m\ge7$
+let
+\[
+ U(m)=\begin{cases}
+ 44&m=7,\\
+ m(m-1)&m=8,9,\\
+ \min\{m(m-1)-1,\ (m-1)^2+1+\floor{\log_2((m^2+1)^2)}\}&m\ge10 .
+ \end{cases}
+\]
+The logarithmic bound in the last line is \code{MF25.upper\_log}
+of the accompanying span development~\cite{K}. The seven-product
+bound and failure at degree $43$ are its \code{seven\_upper} and
+\code{missing43}. Let $L=d(m-1)+2$. For $m\ge7$ the recurrence is
+\begin{equation}\label{eq:recurrence}
+ d(m)=L+\max\left(\{0\}\cup
+  \{j:1\le j\le U(m)-L,\ h_{m,L+j}=0\}\right).
+\end{equation}
+Indeed $L\le d(m)\le U(m)$, so the right side cannot exceed $d(m)$
+and attains it, including the case $d(m)=L$. At $(7,43)$ the failed
+test can be skipped.
+
+The first six values are $1,2,4,8,12,20$ at budgets $0,\ldots,5$.
+Xu's result~\cite{Xu,XWcode} gives $d(6)\in\{30,32\}$, with the larger
+value equivalent to density of the union of three specified output
+families. Their first four product degrees are $2,4,8,12$. Their last
+two pairs of operand degrees are
+\[
+ ((4,12),(16,16)),\quad ((8,12),(12,20)),\quad
+ ((12,12),(8,24)).
+\]
+Use the three polynomials $F_s$ defined by \code{Rank32.wire}
+in~\cite{XWcode}, each with 35 free real slots. Form $A_s$ by applying
+the 35 projections to~\eqref{eq:tree} with polynomial $F_s$ and $r=32$.
+Put
+\[
+ \beta=1-\Proj_y\Hole(A_1\lor A_2\lor A_3).
+\]
+The union is taken before testing for an open omission.
+By the classification and Lemma~\ref{lem:hole}, $d(6)=30+2\beta$.
+Lean verifies this reduction, including the specialization of
+\code{wire} to the integer syntax. No value of $\beta$ is claimed.
+Full rank at one point of each family would only give some open subsets.
+
+\section{Reproduction and scope of verification}
+
+The Lean project uses the toolchain and package revisions in the
+distribution. The script \code{prepare.py} checks the SHA-256 digest
+of the source archive of~\cite{XWcode}, selects the required imports,
+and adapts two proof steps to Lean 4.37.0-rc1. Running \code{check.sh}
+builds those modules, the span model and the new proofs. It then checks
+axiom dependencies and replays the local modules with \code{leanchecker}.
+The audit allows only \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. No external search result is a proof premise.
+The general formula in \code{Transfer.Sum} is independent of the
+monograph. The optimized recurrence uses its classification and bounds.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration in \code{MF25}\\
+\midrule
+Equation~\eqref{eq:sum} & \code{QE.sumFormula\_eq\_d}\\
+Degree-specific test & \code{QE.Compact.check\_iff}\\
+Equation~\eqref{eq:recurrence} and bases & \code{QE.recurrence\_eq\_d}\\
+Sixth stage & \code{QE.Three.value}\\
+Budget combination & \code{Covered.add}, \code{superadditive}\\
+Finite exclusions & \code{upper\_from\_eight}, \code{upper\_ten}\\
+Equation~\eqref{eq:asym} & \code{deficit\_equivalent}, \code{deficit\_theta}\\
+Equation~\eqref{eq:retune} & \code{Retune.floor\_construction}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The executable tests obtain $1,2,4$ from the equations at budgets
+zero through two, using the shortened model at two. The test of
+the recurrence at budgets zero through five uses its proved initial
+values. These are separate regression checks. The correctness theorems
+quantify over all natural budgets and do not use these tests.
+
+\section*{Declaration of AI assistance}
+
+GPT-6, used through OpenAI Codex with two subagents, generated this
+manuscript, the new Lean formalization and the computational experiments.
+The development incorporates the prior formal work cited below.
+No independent human verification of this draft has been recorded.
+
+\begin{thebibliography}{99}
+
+\bibitem{BPR}
+S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real Algebraic
+Geometry}, 2nd ed., Springer, 2006.
+
+\bibitem{H}
+D. Hernandez, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mf25-2026-12-01/SOLUTION.md}{\emph{MF-25 asymptotic solution}}, December 1, 2026.
+
+\bibitem{JL}
+E. Jarlebring and G. Lorentzon, \emph{The polynomial set associated
+with a fixed number of matrix-matrix multiplications}, SIAM J. Appl.
+Algebra Geom. \textbf{10} (2026), 549--581,
+\href{https://doi.org/10.1137/25M1779036}{doi:10.1137/25M1779036}.
+
+\bibitem{K}
+A. Khan, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/467}{\emph{MF-25 obstruction}}, December 2026, and accompanying workspace
+developments \code{MF25.Sharper}, \code{MF25.Budgets} and
+\code{MF25.Gap}. See also the earlier computational draft in
+\code{frontier/} of the distribution.
+
+\bibitem{MF}
+Open Problems in Numerical Linear Algebra,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md}{\emph{MF-25}}, problem and updates through December 24, 2026.
+
+\bibitem{PS}
+M. S. Paterson and L. J. Stockmeyer, \emph{On the number of nonscalar
+multiplications necessary to evaluate polynomials}, SIAM J. Comput.
+\textbf{2} (1973), 60--66, \href{https://doi.org/10.1137/0202007}{doi:10.1137/0202007}.
+
+\bibitem{Tau}
+The Tau Ceti contributors,
+\href{https://github.com/TauCetiProject/TauCeti/tree/e0e414ce57522ba17560057ad0d7f2edab91bf0c/TauCeti}{\emph{Tau Ceti}},
+revision \code{e0e414c}. Sturm theory, sign determination, polynomial
+nonvanishing and Lindemann--Weierstrass. Lean and Mathlib package
+pins appear in the accompanying manifest.
+
+\bibitem{Xu}
+M. Xu, \emph{Real polynomial evaluation with six products: exact costs
+and Euclidean closure}, v2, 2026,
+\href{https://doi.org/10.5281/zenodo.24690891}{doi:10.5281/zenodo.24690891}.
+
+\bibitem{XW}
+M. Xu and Z. Wang, \emph{Structural Competition in Computation},
+version 1, December 2026. Theorems 5.2 and 5.5.
+\href{https://doi.org/10.5281/zenodo.25578336}{doi:10.5281/zenodo.25578336}.
+
+\bibitem{XWcode}
+M. Xu and Z. Wang,
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph}{\emph{Monograph, Lean sources}},
+revision \code{fe18309ba633}, 2026.
+The relevant modules include \code{SharpLimits.Main}, \code{KhanSieve.Main},
+\code{TaperedConstruction} and \code{MatrixCertificates}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,102 @@
+\subsection{A repeated probe at eight contacts forces balanced degrees}
+\label{sec:balanced-repeat}
+
+\begin{proposition}\label{prop:balanced-repeat}
+Suppose eight is the smallest contact count among minimizers in
+Theorem~\ref{th:curvature}. At any eight-contact minimizer with a
+repeated paired probe line, every label occurs in exactly four
+contacts.
+\end{proposition}
+
+\begin{proof}
+Write the repeats as $012,013$ by Proposition~\ref{prop:saddle-distinct}.
+Use a common probe $x$ for them. The zero evaluations of $Ax$
+occur precisely at $2,3$, and both these labels have degree four.
+Put $J=\{0,1,4,5\}$ and $T=\{0,1,2,3\}$. Each other contact $U$
+omits at least one of $0,1$ and contains at least one of $4,5$.
+Indeed, if $U=01j$ for $j=4,5$, the matrix $M_{01}$ has both a
+negative direction and the kernel vector $x$. Adding $a_j a_j^\T$
+still gives a negative direction, by adding a multiple of $x$
+to the original negative direction to annihilate $a_j$. A triple
+contained in $T$ other than the two repeats has a negative test
+on $x$ itself.
+
+Use the six other contacts and their restricted masks
+$L_U=(T\mathbin{\triangle}U)\cap J$. Write $d_i$ for the degrees.
+Each $i\in J$ occurs in at least three of the six masks with
+nonzero evaluation on the corresponding probe, by
+Proposition~\ref{prop:contact-span} on the complementary or primal
+side respectively. Also, the six contacts must have at least
+two nonzero evaluations at $i$ with the opposite membership.
+Indeed the repeats with that membership contribute only one
+direction to the positive span. Thus each mask degree is three
+or four. These four degrees are $8-d_0,8-d_1,d_4,d_5$. Since
+$d_0+d_1+d_4+d_5=16$, each of the two pairs of mask degrees
+has the same sum $b=d_4+d_5$.
+
+Suppose $b\le7$. Use Lemma~\ref{lem:switch-line} with the
+four-label reference $T$ and $x$, as in Corollary~\ref{cor:cut}.
+Here $M_T x=0$. The two repeats have no cost since the probe
+annihilates the exchanged rows. There are eight parameters before
+the contact conditions and at most $b$ equations. Each resulting
+motion preserves mass and all contacts by the choice of the
+minimum. Thus $V=0$. In the notation of the lemma let
+$b_i=(Bx)_i$, $u_i=(Bz_U)_i$ and $\epsilon_i=1$ on $T$,
+$-1$ otherwise. Equality in \eqref{eq:motion} and
+\eqref{eq:change-y} give
+\[
+ \zeta_i u_i=\lambda_U\epsilon_i\delta_i b_i
+       \quad(i\in T\mathbin{\triangle} U),\qquad
+ \delta_i=\begin{cases}1-w_i&i\in T,\\ w_i&i\notin T.\end{cases}
+\]
+In particular $\zeta_2=\zeta_3=0$ by nonzero switched
+evaluations. The space of possible $\zeta$ has dimension at
+least $8-b$.
+
+Take a nonzero $\zeta$. Its support must be all of $J$. Indeed,
+any label in the support requires at least three nonzero
+$\lambda_U$, and each such $L_U$ lies in the support. If a
+label of $J$ is missing, at most three of the masks can have
+nonzero $\lambda_U$. Those three must then each equal the whole
+support. This is impossible since the mask determines $U\cap J$
+and there are at most two ways to complete it using $2,3$.
+Moreover all six $\lambda_U$ are nonzero. Each three- or
+four-element mask contains a label of mask degree three.
+On a two-element mask $\{i,j\}$ with $i\in\{0,1\}$ and
+$j\in\{4,5\}$, zero $\lambda_U$ would force both corresponding
+evaluations to vanish. Then $z_U$ also belongs to the kernel
+at $U-j+i$, one of the two repeats, contradicting its
+one-dimensional kernel and nonzero evaluations there.
+
+By $x^\T(M_T-M_U)z_U=0$ we obtain
+\[
+       \sum_{i\in L_U}\gamma_i=0,\qquad
+       \gamma_i=b_i^2/\zeta_i\quad(i\in J).
+\]
+If $b=6$ all six masks have size two. They are edges between
+$01$ and $45$, with each edge repeated at most twice. Hence
+at least three distinct edges occur, forming a connected graph.
+Thus $\gamma$ is proportional to $\epsilon$ on $J$, so all
+motions have $\zeta$ proportional to $(\epsilon_i b_i^2)_i$,
+contradicting the dimension of at least two.
+
+If $b=7$, either one mask has size four or two have size three,
+with the rest of size two. In the first case the five edges
+again force $\gamma$ proportional to $\epsilon$. For the
+four-element mask this gives
+$(a_i^\T x)(a_i^\T z_U)$ constant and nonzero on $J$. Then
+$x^\T M_T z_U=0$ would imply
+$2-w_0-w_1-w_4-w_5=0$, impossible.
+In the second case the four edges meet every vertex since the
+mask degrees are at least three. They are connected or consist
+of a repeated matching. For a connected graph a three-element
+mask has nonzero sum since $\gamma$ is proportional to
+$\epsilon$. For a matching the mask contains a whole edge
+and one additional vertex, again with nonzero sum. Both
+cases give contradictions. Thus $b=8$ and all four mask
+degrees are four.
+\end{proof}
+
+This argument uses a different reference size from the contacts
+and the fewest-contact tie-break across all minimizers. It is a
+conventional consequence of the motion formula.

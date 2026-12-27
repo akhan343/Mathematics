@@ -1,0 +1,59 @@
+\subsection{Improving the bound from rank four onward}
+
+We can retain part of the information in the cubic even past its
+first root. In this step it is important to modify the leading
+coefficient only in the second of the two estimates.
+
+\input{derivative4}
+
+\begin{theorem}\label{th:refined}
+For $r\ge4$, Theorem~\ref{th:budget} holds with the larger
+right-hand side $11/(4r)$ in \eqref{eq:budget}.
+In particular for $k=\min(r,n-r)\ge4$,
+\[
+ t(r,n)^2\le\frac4{11}\,k(n-k+3).
+\]
+\end{theorem}
+\begin{proof}
+In the induction for Theorem~\ref{th:budget}, let $r=4$.
+Each contraction in \eqref{eq:diff} has support of mass at most $b$.
+For $0\le x\le 7/(8b)$, the cubic is strictly positive.
+For $0\le x\le 11/(12b)$, Corollary~\ref{cor:relaxed} gives strict
+positivity after adding $\frac34 x^3$. The multipliers in
+\eqref{eq:diff} sum to $M_1$. Hence the quartic satisfies both
+hypotheses of Lemma~\ref{lem:derivative4} and is strictly positive
+through $11/(16b)$. Now Lemma~\ref{lem:derivative} at each higher
+rank gives positivity through $11/(4rb)$. Set $b=11/(4r)$ and
+argue as in Theorem~\ref{th:budget}. Uniform weights
+$11/(4k(n-k+3))$ and the complementary argument give the claim.
+\end{proof}
+
+In Lean, \lean{RA18.Volume.refined} instantiates both polynomial
+inputs and \lean{RA18.refined_budget_strict} carries out the
+congruence back to the original rows. The symmetric weighted version
+\lean{RA18.refined_min} uses weights strictly between zero and one.
+Theorem~\lean{RA18.refined_inverse} gives the inverse bound.
+
+\input{long}
+\input{flags}
+\input{flag_variance}
+
+\subsection{Independent scalar checks}
+The program \lean{experiments/volume_audit.py} expands the operator
+identity independently on symmetric coordinates and checks both sets of
+five coefficient arrays by exact interpolation and de Casteljau
+subdivision. A second check of all three scalar inequalities
+uses different substitutions,
+\[
+ m=3p,\quad L=m+(3-m)l,\quad
+ N=(1-n)L^2+3nL,\quad y=(1-x)m/6 .
+\]
+In \lean{experiments/interval_check.py} we interpolate the exact
+values on the tensor grid of multidegree $(6,6,6,2)$ in $(x,p,l,n)$.
+This suffices by the displayed polynomial formulas. Conversion from
+the Lagrange basis to the normalized Bernstein basis and midpoint
+subdivision in the cyclic order $p,x,l$ certify positive coefficients
+on $10,25,3,9,3,18$ boxes respectively for
+$h,f,\widetilde h,\widetilde f,h_2,f_2$.
+Each box has $1029$ coefficients. These calculations are independent
+checks. Neither is needed as a premise of a Lean theorem.

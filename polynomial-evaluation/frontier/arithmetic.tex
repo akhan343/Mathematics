@@ -1,0 +1,222 @@
+\section{A finite formula over the rationals}\label{sec:finite}
+
+Here is one answer to the question of computing the entire function.
+It involves two systems of critical points, regardless of the budget.
+The formula is very large. Its value is that it has no real feasibility
+oracle and no limiting operation on its output. It does not give an
+efficient way to select between the remaining small-budget alternatives.
+
+\subsection{The exceptional set}
+\begin{proposition}\label{prop:generic}
+For every $m,r$, the set $\mathcal C_{m,r}$ is semialgebraic.
+Coverage $C(m,r)$ holds if and only if some nonzero real polynomial
+$Q$ on $\R^{r+1}$ satisfies
+\[
+            Q(y)\ne0\ \Longrightarrow\ y\in\mathcal C_{m,r}.
+\]
+In particular $d(m)$ is the largest $r$ with this exact evaluation
+property.
+\end{proposition}
+\begin{proof}
+Give each scalar in the program, including those of the output, a
+separate indeterminate. By induction the registers are univariate
+polynomials with polynomial coefficients in these indeterminates.
+Conversely every program has such an assignment, since each new
+input is a linear combination of the old registers, and zero products
+can pad the budget. Impose vanishing of every coefficient above $r$
+and nonvanishing of coefficient $r$ before projecting onto the low
+coefficients. Tarski--Seidenberg gives semialgebraicity.
+
+The slice $y_r\ne0$ is dense, so coverage means that the complement
+of $\mathcal C_{m,r}$ has empty interior. Write exact membership as
+a Boolean function of a finite list of polynomial signs. Off the
+zero sets of the nonzero polynomials on the list, all signs are
+locally constant. A missed point there would give a missed open set.
+Take $Q$ to be the product of the nonzero polynomials, with the empty
+product equal to one. Conversely, the nonvanishing locus of any such
+$Q$ is dense.
+\end{proof}
+
+The polynomial in Proposition~\ref{prop:generic} vanishes on the
+\emph{missed} vectors. The equations used in the upper bounds vanish
+on the \emph{attained} vectors. A full-rank real chart can rule out
+the latter equations while leaving both the image and its complement
+with nonempty interior. For a finite sign presentation it suffices
+to check one representative of each realizable sign pattern on which
+no nonzero defining polynomial vanishes. Even if the presentation is
+correct only off an additional proper hypersurface, the same test
+works. A strict sign region is open and cannot be contained in the
+additional hypersurface. We now give a rational construction of
+the test, using a smaller target space.
+
+\subsection{Universal equations}
+Write $C(m,r)$ for the coverage property in Section~\ref{sec:setup}.
+For $m\ge2$ and $3\le r\le2^m$ form a list of polynomials beginning
+with $X,X^2$. Append $m-1$ products, each of two arbitrary scalar
+combinations of the current list. Use distinct indeterminates for
+each of the scalar slots. Form $P$ as the last product plus an
+arbitrary combination of earlier products other than $X^2$.
+Let $v$ be all scalar slots and $y=(y_3,\ldots,y_{r-1})$ the target.
+Use the nonnegative polynomial
+\[
+ F(v,y)=\sum_{i=3}^{2^m}
+    \left([X^i]P-[X^i]\left(X^r+\sum_{j=3}^{r-1} y_jX^j\right)\right)^2 .
+\]
+The terms with $i>r$ are essential.
+
+Indeed, an active first product supplies $X^2$ modulo the initial
+space. Delete inactive gates and append zeros to use the budget.
+Constants in either factor can be dropped since this changes the
+product by an old vector. A scalar multiplying the last product
+is absorbed in one factor, even if the scalar is zero. All coefficients
+through degree two can be changed freely. Thus the zero set projects
+onto precisely the attainable target vectors after leading normalization
+and removal of free coefficients. On the open set of nonzero leading
+coefficients, normalization together with the leading coefficient is
+a homeomorphism onto the product of the monic slice and $\R^\times$.
+Consequently $C(m,r)$ is equivalent to density of that projection.
+
+\subsection{A matrix operation}
+Let $f$ be a polynomial in variables $x=(x_1,\ldots,x_k)$ with
+polynomial coefficients in any additional symbols. Let $e$ be the
+least positive even integer strictly exceeding $\deg_x f$, taking
+$e=2$ for a constant, and put
+\[
+ f_t=f+t\sum_i x_i^e,\qquad
+ x_i^{e-1}\longmapsto-\partial_i f/(et).
+\]
+Replace powers by the indicated rule until every exponent is below
+$e-1$. Each replacement decreases total degree. These pure leading
+powers are pairwise coprime. Equivalently, the two reductions on a
+common multiple commute upon reducing the other original power.
+Induction on total degree gives unique normal forms. The resulting
+monomials $\mathcal B$ form a basis of the quotient by the gradient
+ideal of $f_t$ for every nonzero $t$. Write $M_h$ for multiplication
+by $h$ computed in this basis. Define
+\[
+ H_f(h;t)=\big(\operatorname{tr}M_{hbb'}\big)_{b,b'\in\mathcal B}.
+\]
+For $k=0$ take the one-by-one matrix $(h)$.
+
+At real specializations let $\sigma$ denote signature.
+The real trace-form theorem \cite{bpr,hermite} gives
+\begin{equation}\label{eq:trace}
+ \sigma H_f(h;t)=
+ \sum_{\substack{\nabla f_t(x)=0\\ x\in\R^k}}\operatorname{sign} h(x),
+\end{equation}
+with each distinct point counted once. To recall why this includes
+multiple roots, split the finite real algebra into its local factors.
+On a local factor, multiplication on each successive quotient of the
+maximal ideal filtration acts by the residue. Thus the trace form
+factors through the residue field with a positive integral multiplicity.
+A real residue contributes the indicated sign. A complex residue
+contributes zero since the form on $\mathbb C$ is either zero or has
+one eigenvalue of each sign.
+
+Compute $\sigma$ from the descending coefficients of the characteristic
+polynomial by the sign changes after deleting zeros, minus the changes
+after alternating the signs. This is Descartes' rule with equality for a
+real-rooted polynomial. Indeed the sum of the two variation counts is
+at most the number of nonzero roots with multiplicities by looking at
+successive exponent gaps, and the two Descartes bounds give the reverse
+inequality. For a symbol $t$ evaluated at small positive arguments,
+replace each coefficient by its lowest nonzero power coefficient in $t$,
+retaining identically zero entries as zeros. For rational expressions
+do this in numerator and denominator. Write $\sigma_{t,u}$ for this
+operation first in $t$, then in $u$. This order implements $t$ small
+after $u$ has been fixed small.
+
+\subsection{First calculation}
+Set $h=t-u F_t$. Form
+\[
+ J(y)=\sigma_{t,u}H_F(h;t)+\sigma_{t,u}H_F(h^2;t),
+\]
+where the gradient variables are $v$. The test $J(y)>0$ can be
+evaluated by signs of finitely many nonzero rational polynomials
+$P_1(y),\ldots,P_b(y)$ outside their zero sets. Collect the nonzero
+initial coefficients and denominators, optionally separating their
+factors and dropping constant or even powers when determining signs.
+When dropping a factor, still exclude its zero set in the generic
+argument below. Let $g(\eta)$ be the resulting Boolean test on a sign
+vector $\eta\in\{-1,1\}^b$.
+
+For each fixed target, before removing any exceptional sets, existence
+of a zero of $F$ is equivalent to the following condition. For all
+sufficiently small $u>0$, for all sufficiently small $t>0$, there is
+a real critical point of $F_t$ with $u F_t<t$. In fact a zero $v_0$
+gives the inequality at a global minimizer by comparison with $v_0$
+once $u\sum_i(v_0)_i^e<1$. Conversely fix such a $u$. As $t$ decreases
+to zero, the witnesses stay in $\sum_i v_i^e<1/u$ and have $F<t/u$.
+Compactness gives an actual zero. This argument rejects spurious
+solutions escaping to infinity at a fixed target. It allows unbounded
+parameters along a sequence of different targets. Equation~\eqref{eq:trace}
+counts twice the number of the required critical points, since
+$\operatorname{sign}h+\operatorname{sign}h^2=2\mathbf 1_{h>0}$.
+On the complement of all exceptional zero sets the test agrees with
+$g$.
+
+\subsection{Second calculation and the formula}
+Let $B=\prod_i P_i^2$ and use gradient variables $y$ in the following
+integer associated with a sign vector $\eta$.
+\[
+ T_\eta=\sum_{I\subseteq\{1,\ldots,b\}}
+       \left(\prod_{i\in I}\eta_i\right)
+       \sigma_s H_{-B}\left(B\prod_{i\in I}P_i\,;s\right).
+\]
+Here $\sigma_s$ uses just one lowest-power operation. For empty
+products use one. Define $A(m,r)$ to be one if
+\[
+             \sum_{\eta:\ g(\eta)=\mathrm{false}} T_\eta=0
+\]
+and zero otherwise. For $r\le2$ set $A(m,r)=\mathbf 1_{r\le2^m}$
+and set it to zero whenever $r>2^m$.
+
+\begin{theorem}\label{thm:finite}
+A finite expression for $d$ using rational arithmetic, determinants
+and signs is
+\[
+ \boxed{\displaystyle
+ d(m)=\max_{0\le r\le\min(2^m,m^2+1)} r A(m,r).}
+\]
+\end{theorem}
+\begin{proof}
+For sufficiently small $s>0$, expand
+$\prod_i(1+\eta_i\operatorname{sign}P_i)$ at every real critical
+point of $-B+s\sum y_i^e$. The extra factor $\operatorname{sign}B$
+makes the result vanish where some $P_i$ is zero. Thus $T_\eta$
+is $2^b$ times the number of critical points with the prescribed
+strict signs.
+
+Every nonempty strict sign region contains such a point. Fix one
+point in the region and take $s$ small enough for the perturbed
+function to be negative there. It is coercive and nonnegative on the
+boundary, so its minimum over the closure lies inside. There are only
+finitely many regions indexed by sign vectors. The argument also
+works in zero variables with the unique point. A bad nonempty region
+remains nonempty and open after removing all additional exceptional
+hypersurfaces. On this open subset exact membership fails, which
+excludes density. If there is no bad region, exact membership holds
+off finitely many proper algebraic sets, hence on a Euclidean dense
+subset. This proves $A(m,r)=\mathbf 1_{C(m,r)}$. The degree doubling
+bound and the raw parameter count give the stated range. No monotonicity
+of coverage in $r$ has been assumed.
+\end{proof}
+
+In the first calculation one can replace $H_F(h^2;t)$ by
+$H_F(1;t)$ when computing the ordered limiting signs. Indeed
+$\det M_h$ at $u=0$ is $t^{\card{\mathcal B}}$. For any fixed target
+this Laurent polynomial in $t$ and $u$ is therefore nonzero.
+For all sufficiently small positive $u$, then all sufficiently small
+positive $t$, it is nonvanishing. Multiplication by $h$ is invertible,
+so $h$ vanishes at no critical point. Equation~\eqref{eq:trace}
+now gives equality of the signatures. The code uses this shortcut
+and adds signatures over diagonal blocks.
+
+The implementation \texttt{finite.py} uses the elementary cubic and
+quartic constructions and the octic construction in
+Section~\ref{sec:charts} as shortcuts. The first matrix alone has
+order $(e-1)^{\dim v}$ in the literal representation. Even at six
+products this exceeds practical limits. Quantifier elimination already
+implies computability in principle. The point of the displayed
+formula is to specify the finite operations and the treatment of
+the two different closures explicitly.

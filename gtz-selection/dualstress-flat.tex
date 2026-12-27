@@ -1,0 +1,231 @@
+\subsection{Strict signs without maximizing the contact count}
+\label{sec:flat-edge}
+
+\begin{theorem}\label{th:flat-edge}
+Suppose the minimum in Theorem~\ref{th:curvature} is below one.
+At every minimizer the product
+in \eqref{eq:edge-product} is strictly positive for every pair
+contained in no contact or meeting every contact.
+\end{theorem}
+
+The proof uses the two endpoints of a putative line of minimizers.
+A derivative transverse to this line gives an additional relation
+on the contact probes. The two endpoint tests and the support of
+the relation can then be checked with signs and incidences only.
+
+\begin{proof}
+By complementation take a pair $ij$ contained in no contact.
+We use the notation $U,V,M_+,M_-,M,F,J,\sigma,\tau,c$ of the
+proof of Proposition~\ref{prop:edge-hessian}, with the single
+pair direction $g_{ij}=g_{ji}=1$. In particular $c=1-\sigma_i\sigma_j$.
+Write $x_i^*=P_{ii}-w_i$ as in Lemma~\ref{lem:dualchart}. The
+smooth local coordinates $G$ give a mass function $s(G)$.
+
+\paragraph{A transverse derivative.}
+With $t=G_{ij}=G_{ji}$ and $a=\sqrt{x_i^* x_j^*}$, the
+following formulas hold at every sufficiently nearby point,
+including points away from the minimum.
+\begin{equation}\label{eq:flat-slope}
+ s_t=-2aM_{ij},\qquad
+ s_{tt}=2a^2\big((6-2s)c-2M_{ij}(\sigma_i+\sigma_j)\big).
+\end{equation}
+Indeed the unit-row representatives on both sides can be chosen
+smoothly near the given point by solving for the column metrics
+in the two row outer-product bases. The solutions remain positive
+definite. The path in Proposition~\ref{prop:edge-hessian} changes
+$t$ by the path parameter divided by $a$. In the first derivative,
+$\tr(MP_1)=0$ by the projection identity and $MP=M_+$, giving
+$\tr W_1=-2M_{ij}$. For the quadratic coefficient the equality
+in \eqref{eq:edge-hess} holds without stationarity. The mixed
+terms previously canceled at the unused pair now give
+$-2M_{ij}(\sigma_i+\sigma_j)$ since
+$\tau_i+\tau_j=-\sigma_i-\sigma_j$. All the identities for
+$FJ=cI$ used in this computation hold by the continuity argument
+in Corollary~\ref{cor:edge-strict}.
+
+Suppose the product vanishes. Then $c=0$, since otherwise $F,J$
+would be invertible, forcing all eight determinants to be nonzero
+as in Corollary~\ref{cor:edge-strict}. The mass has zero first
+and second derivatives in $t$. The quotient calculation in
+Lemma~\ref{lem:uncovered} makes the mass constant on an open
+interval of this line. That proof, up to its use of the
+maximum-count assumption, gives a bounded maximal interval
+with two endpoints, both minimizers with at least one new
+contact. Every old contact block is fixed, and the only new
+contacts possible involve $ij$. Moreover no one triple can
+become a contact at both endpoints. Its block would be positive
+semidefinite throughout the segment by convexity, contrary
+to the strict negative test in the interior.
+
+Along the interval the principal minors of $P$ are real analytic
+by the inverse in Theorem~\ref{th:pentad}. At each interior point
+$c=0$ by \eqref{eq:flat-slope}. Hence at least one of the eight
+minors $p_k=\det U_{(i,j,k)}$, $q_k=\det V_{(i,j,k)}$ vanishes,
+by the nonsingular case of Proposition~\ref{prop:edge-hessian}.
+Their vanishing is equivalent to that of the corresponding
+three-index principal minor of $P$ or $I-P$, respectively.
+Consequently at least one vanishes identically, including at
+the endpoints. We can work at an interior point where the only
+vanishing minors among these eight are the identically vanishing
+ones. At most one $p_k$ and at most one $q_k$ can vanish, since
+four coplanar rows contradict outer-product independence. They
+cannot vanish at the same $k$, since this would partition the
+rows of $U$ into two dependent triples.
+
+Suppose first that exactly one vanishes. Let $H$ denote the
+dependent triple in $A$, using complementary minors in case of
+a zero of $V$. Consider the common tangent conditions $dF_T=0$
+for one arbitrary probe per old contact, where $F_T$ is the fixed-probe test
+of Proposition~\ref{prop:contact-dual}. In the coordinates $G$
+these are precisely $r_T^\T(dG)r_T=0$ for the extended kernel
+vectors $r_T$ of the old blocks. This follows from the
+differential congruence in Theorem~\ref{th:rankone-eight}.
+For any such constant direction $h=dG$, the derivative $ds(h)$
+vanishes throughout a neighborhood on the line. In fact the
+old blocks remain fixed along the line and their same probes
+certify feasibility in both directions $\pm h$. Thus
+$d s_t(h)=d s_{tt}(h)=0$. Equation~\eqref{eq:flat-slope}
+first gives $dM_{ij}(h)=0$ and then $dc(h)=0$.
+
+We claim $d\det A_H=0$ on all these tangents. For example,
+let $p_k=0$ be the sole vanishing minor. On the other four
+labels $O$ outside $ij$, the relations of
+Proposition~\ref{prop:edge-hessian} give
+\[
+          \sigma_l p_l=b q_l,\qquad \tau_l q_l=b' p_l
+                \quad(l\in O).
+\]
+These are proportionalities of row relations because both
+systems of four rows have rank three. Here $b'=0$ would imply
+$\tau_l=0$ on $O$, impossible since $V^\T J V=0$ and rows
+$i,j$ of $V$ are independent. Thus $\tau_l\ne0$ for
+$l\ne k$ in $O$. Also $\sigma_k\ne0$, since $b=0$ and
+$U^\T F U=0$ precludes all four $\sigma_l$ vanishing.
+For $l\ne k$ in $O$ we therefore have locally
+\[
+           c=\tau_l\sigma_l
+            =\frac{\tau_l\sigma_k q_l}{q_k p_l}p_k
+\]
+with smooth nonzero factor. The case of a single $q_k=0$
+interchanges the two systems. The corresponding vanishing
+minor differs from $\det A_H$ by a smooth nonzero factor,
+by row rescaling and complementary minors in smooth local bases.
+This proves the claim.
+
+\paragraph{A rank-one moment relation.}
+Choose nonzero $u\in\ker A_H$, $v\in\ker C_{H^c}$.
+Then $DCv$ is a nonzero relation on the rows of $A$ supported
+on $H$. The differential of $\det A_H$ is a nonzero multiple of
+$u^\T(dA)^\T DCv$ by the rank-two adjugate formula.
+The tangent claim applies in unrestricted variables $(A,w)$,
+since the coordinate map preserves all fixed-probe differential
+conditions. Thus this linear form is a linear combination of
+the $dF_T$. Comparing the derivatives in the weights and in
+the rows as in Proposition~\ref{prop:seven-kkt}, we obtain
+real coefficients $b_T$ with
+\begin{equation}\label{eq:flat-moment}
+ \sum_T b_T x_T x_T^\T=0,\qquad
+ \sum_T b_T x_T y_T^\T=u v^\T,\qquad
+ \sum_T b_T y_T y_T^\T=0 .
+\end{equation}
+For the last equality, at each label $l$ the mixed sum of
+evaluations vanishes since $(a_l^\T u)(c_l^\T v)=0$.
+The identity for $v_{lT}^2-u_{lT}^2$ in
+Theorem~\ref{th:scale-response} and independence of the
+complementary outer products give the result. Take as $\mathcal D$ the support of these coefficients.
+
+For each pair of labels $k,l$, partition $\mathcal D$ into four
+cells by their memberships. In each cell consider the sum of
+$b_T(a_k^\T x_T)(a_l^\T x_T)$. It is nonzero in \emph{every}
+cell if exactly one of the labels is in $H$, and zero in every
+cell otherwise. Indeed for the two memberships of $k$ the
+restricted evaluations are
+\[
+  w_k a_k^\T x_T + d_k c_k^\T y_T,\qquad
+  (1-w_k)a_k^\T x_T - d_k c_k^\T y_T .
+\]
+Multiplying by the analogous expression for $l$ and applying
+\eqref{eq:flat-moment} proves the assertion. The evaluations
+of $u$ and $v$ are nonzero on $H^c$ and $H$, respectively,
+by absence of four coplanar rows.
+
+Call a pair across $H,H^c$ a crossing pair. All four cells
+are present for every crossing pair, and both evaluations are
+nonzero in each singleton cell for such a pair. The nine
+crossing pairs require at least five triples, since one triple
+contains at most two crossing pairs. Mark both evaluations in every crossing-pair singleton
+cell. At each $T\in\mathcal D$ form the list of exchange pairs
+$ij$ for which $i\in T$, $j\notin T$ and $T-i+j\in\mathcal D$.
+The two evaluations at $i,j$ on the probe for $T$ are either both
+zero or both nonzero. Indeed if the omitted evaluation vanishes,
+semidefiniteness at $T-i+j$ forces the selected one to vanish too.
+If the selected one vanishes, the corresponding kernel vector
+of the shifted projection is supported on the common pair.
+By semidefiniteness at $T-i+j$ it is a null vector there as well,
+so the omitted evaluation vanishes by the image formula in
+Proposition~\ref{prop:saddle-opposite}.
+Mark both ends of every exchange pair meeting a previously marked
+label or another exchange pair at that triple. The latter rule
+uses the impossibility of three zero evaluations on one contact
+probe, as proved in Theorem~\ref{th:strictdet}. These rules
+allow higher-dimensional contact kernels.
+For a noncrossing pair, a singleton
+cell cannot have both evaluations marked.
+
+\paragraph{Endpoint enumeration.}
+Write $ij=01$. The identified dependencies in $A$ are, after
+permuting the other four labels, either $012$, or $345$, or
+both $012,234$. In the last case there was a zero of each of
+the two types, at distinct indices. At either endpoint these
+dependencies still hold. For a uniform sign perturbation
+consider the $372$ assignments of Lemma~\ref{lem:strictneighbor}.
+Require that independently reversing any subset of the signs
+at the identified dependencies still satisfies all the
+three-term sign relations. Furthermore all actual contacts,
+including those new at the endpoint, must have nonsignable
+charts at every such reversal. These facts follow from the
+independence of differentials of dependent minors proved
+in that lemma. Any further zero signs can be completed
+arbitrarily while making the prescribed reversals. The
+nonsignability argument uses only minimal mass, so it applies
+at the endpoints too.
+
+For each assignment surviving the reversal test take all
+triples whose charts remain nonsignable under every reversal,
+excluding the identified dependent triples. Separate these into
+two lists according to whether the triple omits at least one
+of $0,1$ or contains both. For each subset of the first list
+take the union of the second lists over all assignments
+allowing this subset. The union must have size at least two
+if the subset belongs to the old contacts, since it contains
+a new contact from each endpoint.
+
+With two identified dependencies, $48$ assignments survive
+the reversal test. The possible old subsets of size at least
+eight comprise $54$ of size eight and six of size nine.
+Every union just described has size one. This excludes that
+case by Corollary~\ref{cor:saddle-eight}.
+
+For each single dependency, $120$ assignments survive the
+reversal test. Use $\mathcal D$ as the old subset.
+The following counts are of distinct subsets satisfying the
+crossing-pair coverage conditions, before the marking test.
+\[
+ \begin{array}{c|rrrrrrr|r}
+ H\backslash |\mathcal D|&5&6&7&8&9&10&11&
+       \text{after marking}\\\hline
+ 012&0&50&360&792&678&216&24&12\\
+ 345&0&50&288&402&180&24&0&0
+ \end{array}
+\]
+No larger subset occurs. The twelve survivors all have size
+ten and all have endpoint union of size at most one. This
+contradiction completes the exclusion. The integer computation
+is reproduced by \lean{experiments/dualstress_flat.py} using the
+sign routines of \lean{experiments/dualstress_neighbors.py}.
+\end{proof}
+
+The transverse derivative and the finite sign test here are
+conventional arguments outside Lean. In particular, at a
+fewest-contact minimizer one may impose all the unused-pair
+sign conditions simultaneously in a uniform perturbation.

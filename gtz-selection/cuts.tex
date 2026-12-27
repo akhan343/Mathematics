@@ -1,0 +1,218 @@
+\section{Equality when every deletion from a spanning set succeeds}
+\label{sec:cuts}
+
+A stronger statement is possible at mass one. We use a split
+of $r+1$ labels to mean a partition into two nonempty parts, with
+no choice of first part. Two splits are compatible if some part
+of one is disjoint from some part of the other. Throughout this
+section repetitions of a line are permitted.
+
+\begin{theorem}\label{th:cuts}
+Let $r\ge2$, $w_i>0$, $\sum_iw_i=1$, and let
+$H=\sum_i w_i a_i a_i^\T\succ0$ in $\R^r$.
+Suppose all deletions from a set $B$ of $r+1$ rows dominate
+$H$. Form $C=\sum_{i\in B}a_i a_i^\T-H\succ0$ and
+$c_i=C^{-1/2}a_i$ for every row. The following are equivalent.
+\begin{enumerate}
+\item No $r$ rows strictly dominate $H$.
+\item Every $c_i$ is unit. The $c_i$ on $B$ admit signs with
+strictly negative pairwise inner products. Orient them this way
+and let $v_i=b_i c_i$ with $b_i>0$ and $\sum_{i\in B} v_i=0$.
+Each $c_k$ lies on the line through $\sum_{i\in S}v_i$ for
+some split $S\mid S^c$ of $B$. These splits are pairwise
+compatible. Moreover, for every such row and every $i\in S,j\notin S$,
+\begin{equation}\label{eq:cut-prod}
+       c_i^\T c_j=(c_i^\T c_k)(c_j^\T c_k).
+\end{equation}
+\end{enumerate}
+In this situation there are at most $2r-1$ distinct lines.
+Every row basis dominates $H$ with nullity exactly one in the
+difference.
+\end{theorem}
+
+Here and below the matrix $C$ is positive definite by the
+argument of Theorem~\ref{th:nocomplete}. The positive coefficients
+$b_i$ in the statement exist and are unique up to a common scale
+by the sign argument there. Equation~\eqref{eq:cut-prod} says that
+orthogonal projection perpendicular to the extra direction makes
+the rows on opposite sides of its split orthogonal.
+
+\subsection{The splits}
+Assume the first assertion. In the new coordinates,
+\[
+  I=\sum_{i\in B} c_i c_i^\T-\sum_k w_k c_k c_k^\T.
+\]
+As in Theorem~\ref{th:nocomplete}, the rows of $B$ are unit,
+can be oriented as stated, and every other row has norm at most
+one. The trace forces every norm to be one since all weights
+are positive.
+
+Write $y=c_k$ for a row outside $B$. For any distinct $i,j\in B$,
+put $g=c_i^\T c_j<0$. The same two-by-two Schur complement as
+in Theorem~\ref{th:nocomplete} gives
+\[
+                   (c_i^\T y)(c_j^\T y)\ge g .
+\]
+Indeed the reverse strict inequality gives positive diagonal
+and positive determinant. Thus $u_i=v_i-(v_i^\T y)y$ satisfy
+$u_i^\T u_j\le0$ for $i\ne j$. Choose $f_i$ with
+$y=\sum_i f_i v_i$. By $\sum u_i=\sum f_i u_i=0$,
+\[
+ 0=\bigg\|\sum_i f_i u_i\bigg\|^2
+   =-\sum_{i<j}u_i^\T u_j(f_i-f_j)^2 .
+\]
+Hence \eqref{eq:cut-prod} holds whenever $f_i\ne f_j$.
+Three different values would require three real numbers with
+pairwise negative products. There are precisely two values,
+since one would give $y=0$. They give the asserted split,
+unique because the only relation on the $v_i$ is their sum.
+The original rows give the singleton splits, also satisfying
+\eqref{eq:cut-prod}.
+
+\subsection{A test on four labels}\label{sec:quartet}
+Suppose two splits cross. Take four labels, one from each
+intersection, ordered so the first split has pattern $12\mid34$
+and the second $13\mid24$. We show that a third row induces
+$14\mid23$. Write $y$ for the first split direction.
+There are unique $x,x'$ with
+\[
+ v_i^\T x=\delta_{i1}-\delta_{i2},\qquad
+ v_i^\T x'=\delta_{i3}-\delta_{i4}\quad(i\in B)
+\]
+because the range of this evaluation map consists of all
+zero-sum lists. Both are perpendicular to $y$. The projections
+of the two parts perpendicular to $y$ span orthogonal spaces
+by \eqref{eq:cut-prod}, together spanning $y^\perp$.
+Thus $x$ lies in the first space and $x'$ in the second.
+The identity for $I$ now implies
+\[
+                 0=\sum_k w_k(c_k^\T x)(c_k^\T x').
+\]
+A split gives a positive term precisely for pattern $13\mid24$,
+a negative term precisely for pattern $14\mid23$, and zero
+otherwise. This gives the third row.
+
+Denote these three distinct rows by $y_1,y_2,y_3$, changing signs
+so that $c_1^\T y_j>0$. By \eqref{eq:cut-prod} their inner
+products with the four labels are positive on the side of $1$
+and negative on the opposite side.
+
+We claim that replacing these four labels by the three rows
+strictly dominates the target. For a nonzero test vector $x$,
+write $s_i=c_i^\T x$, $z=\sum_{i=1}^4 s_i c_i$.
+For each $j$, split $y_j^\T z=L_j+R_j$ according to the two
+parts of the quartet, with $1$ on the left.
+Each distinct pair of the four labels is separated twice. Thus
+\[
+  \sum_j L_jR_j=2\sum_{i<k}s_i s_k c_i^\T c_k
+               =\norm z^2-\sum_i s_i^2 ,
+\]
+and we have the identity
+\begin{equation}\label{eq:quartet-square}
+  4\left(\sum_i s_i^2-\norm z^2\right)+\sum_j(y_j^\T z)^2
+           =\sum_j(L_j-R_j)^2 .
+\end{equation}
+For each unit vector $y_j$,
+\[
+ (y_j^\T z)^2\le \tfrac43\norm{z-x}^2+4(y_j^\T x)^2 .
+\]
+Equality requires that $z-x$ be parallel to $y_j$ and
+$y_j^\T(z-x)=3y_j^\T x$. Sum and use $z^\T x=\sum s_i^2$ in
+\eqref{eq:quartet-square} to obtain
+$\sum s_i^2\le\norm x^2+\sum_j(y_j^\T x)^2$.
+Equality would imply $z=x$ since the three lines are distinct,
+and $y_j^\T z=0$ for all $j$. Thus $L_j=R_j=0$ for every $j$.
+On each of the six pairs of labels, the two terms in one such
+zero sum have coefficients of the same strict sign.
+Hence any nonzero $s_i$ forces all other $s_k$ to be nonzero
+with the opposite sign, impossible on three or more indices.
+Thus $x=z=0$. This proves strict dominance, a contradiction.
+
+\subsection{The converse and the number of directions}
+Assume the split conditions. Fix one label as root and orient all
+splits away from it. The resulting sets form a laminar family on
+the other $r$ labels, including all singletons and the full set.
+In its inclusion tree each internal vertex has at least two children,
+so there are at most $2r-1$ sets. Attach the root label as a
+new leaf at the full set. Each edge of this tree corresponds to
+one split, and the leaves are the original $r+1$ labels.
+
+Take any basis and remove its $r$ edges from the tree. Each
+component contains precisely one leaf. Indeed, two leaves in the
+same component could not be separated by any selected split, so
+a nonzero vector evaluating as $1,-1$ at those leaves and zero
+elsewhere on the $v_i$ would be annihilated by the basis.
+There are $r+1$ components. Suppose the basis includes $d$
+internal edges. Retain only these cuts for a moment. Each of
+the $d+1$ resulting components contains one of the omitted
+$d+1$ leaves, since restoring the selected leaf edges only
+reattaches those selected leaves.
+
+Let $X$ have the omitted $c_i$ as columns and $Y$ the inserted
+unit directions on the internal cuts. Consider
+\[
+   D=\begin{pmatrix}
+         X^\T X-I & X^\T Y\\ Y^\T X & Y^\T Y+I
+      \end{pmatrix}.
+\]
+A terminal component of the quotient tree gives one omitted
+leaf $i$ and one cut $y$ separating it from all the remaining
+omitted leaves. Every remaining column $u$ of $X$ or $Y$ lies in
+the span of the $c_j$ on the other side of this cut, since
+for each remaining internal edge we can take the part lying
+entirely there. By \eqref{eq:cut-prod} the pivot block on $i,y$
+and the entries coupling it to $u$ are
+\[
+  \begin{pmatrix}0&p\\p&2\end{pmatrix},\qquad
+  \binom{p}{1}(y^\T u),\quad p=c_i^\T y\ne0 .
+\]
+This pivot contributes one sign of each kind and leaves
+the other entries unchanged, since $(p,1)^\T$ is isotropic for
+the inverse pivot. Remove the terminal component and iterate.
+At the last omitted leaf the diagonal is zero. Thus $D$ has
+$d$ eigenvalues of each sign and nullity one. Eliminating
+$Y^\T Y+I$ instead gives
+$X^\T(I+YY^\T)^{-1}X-I$, negative semidefinite with nullity
+one. Equivalently $I+YY^\T-XX^\T$ is positive semidefinite
+with nullity one. This is the selected difference in the new
+coordinates. A singular selection cannot dominate the positive
+definite target. This proves the converse and the last assertion
+of Theorem~\ref{th:cuts}.
+
+In particular, for an unweighted isometry satisfying the hypotheses
+with $w_i=1/n$, every invertible square row selection has inverse
+norm exactly $\sqrt n$. The theorem assumes a distinguished family
+of $r+1$ successful deletions. It does not show that every extremizer
+has such a family.
+
+\subsection{Formal version}
+The Lean proofs \lean{RA18.Cuts.complete_iff} and
+\lean{RA18.Cuts.complete_all} check both implications, the bound
+on directions and the conclusion on every full-rank selection.
+The proof includes some alternate details, recorded here to
+clarify the statement. The matrix $R$ in \lean{TreeForm} is
+an invertible change giving the identity gap, as above.
+The formal split data are the coefficients $f_i$ given by
+one right inverse of the synthesis map for the $v_i$.
+Theorems \lean{Simple.two} and \lean{Simple.nonconstant}
+show that these take exactly two values. The proof of
+\lean{Simple.cross} gives the factorization
+\eqref{eq:cut-prod} on opposite parts. The predicate
+\lean{Compatible} excludes precisely the two crossing patterns
+on an ordered quartet. In the counting argument, two rows
+with the same split are proportional by \lean{two_value}.
+
+The proof of \lean{Base.sharp} uses a direct congruence in place
+of inertia. At a terminal pair orient $y$ so $p>0$ and set
+\[
+      R_0 x=x-(c_i-py)\frac{(c_i+y)^\T x}{1+p}.
+\]
+This map has determinant $p$, fixes every remaining observation
+$u^\T x$, and satisfies
+$\norm{R_0x}^2=\norm x^2+(y^\T x)^2-(c_i^\T x)^2$.
+The lemma \lean{Base.peel} finds the next pair from laminarity
+and separation of the omitted leaves. At the last label the
+difference is the identity minus a unit outer product.
+The predicate \lean{Sharp} asserts nonnegativity together with
+an explicit nonzero vector whose real multiples constitute
+exactly the zero set of the quadratic form.

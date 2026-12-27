@@ -1,0 +1,220 @@
+\section{Seven products and repeated leading degrees}\label{sec:charts}
+
+For a monic register $P$ write $P^+$ for $P$ plus an arbitrary
+combination of the currently available registers of strictly smaller
+positive degrees. Each occurrence has its own scalars. In these
+formulas we also maintain the constant register. Affine input
+substitutions, leading normalization and their inverses are free.
+
+\subsection{A pair of products}
+In both constructions let $D$ be a monic register of degree twelve
+and let $C$ be the preceding one of degree $c$ equal to six or eight.
+Write $W=\Span\{X,X^2,V_4,C\}$. Choose
+\[
+ M=D^+,\quad U=C^+,\quad A,B\in W,\quad T=t^2>0 .
+\]
+Here $M-D\in W$ and $U-C\in\Span\{X,X^2,V_4\}$.
+Put
+\[
+ H=MU+AB,\qquad E=M^2-A^2+T(U^2-B^2).
+\]
+These expressions together cost exactly two available product slots,
+because
+\[
+ E\pm 2t H=(M\pm tU-A\pm tB)(M\pm tU+A\mp tB).
+\]
+The sum and difference recover $E,H$ by real scalar operations.
+Their degrees are $24$ and $12+c$. In the final gate form
+\[
+                 H^+ E^+
+\]
+and add an arbitrary combination of the old registers. Here $E^+$
+may use $H$. This is a monic polynomial of degree $36+c$ for all
+parameters. In particular, the auxiliary expressions defining $H,E$
+are not evaluated individually.
+
+\subsection{The remaining degree-44 family}
+Start with $X^2,V_4=X^4$, and
+\[
+ C=X^8+uX^6+vX^5+wX^3,\qquad D=V_4^+ C^+ .
+\]
+The octic costs one product from $X,X^2,X^4$. Choose
+$a=(u+1)/2$, $b=(u-1)/2$, $p=av-w$, $q=v-p$ and take
+$(X^4+aX^2+pX)(X^4+bX^2+qX)$, clearing the free quartic
+and quadratic terms. This also shows that every monic octic,
+after centering and restoration of the free terms, costs at most
+three products. A monic cubic or quartic is obtained by multiplying
+$X$ or $X^2$ by a quadratic and restoring low terms.
+
+The preceding formulas give the full family for the first history
+in Section~\ref{sec:which}, up to affine changes and linear readout.
+Indeed a general monic quartic pivot can be reduced to
+$V_4=X^4+gX^3$. The monic octic obtained from two quartic factors
+then has seventh coefficient $2g$, and the degree-$12$ product
+has eleventh coefficient $3g$. Both monic products of degree $24$
+use two monic degree-$12$ inputs, since the previous degree-$24$
+register cannot participate in a degree-$12$ factor.
+For each of the two products write the factors as their midpoint
+plus or minus their half-difference, modulo constants. The two
+midpoints have the form $D+L_1,D+L_2$ with $L_i\in W$, and the
+half-differences are in $W$. The difference of the products has
+degree $20$ precisely when $L_1-L_2$ has degree eight. The reason
+is that all quadratic expressions in $W$ have degree at most $16$.
+Swap the products as necessary, and write the two midpoints as
+$M\pm tU$ with $t>0$ and $U$ monic of degree eight. Write the
+two half-differences as $A\mp tB$. This recovers exactly the two
+products displayed above. The next-to-leading coefficients of $H,E$
+are $5g,6g$ respectively. The final monic polynomial therefore has
+degree-$43$ coefficient $11g$. Centering forces $g=0$, and clearing
+the old pivots in the octic gives the stated form of $C$.
+All these reductions preserve real coefficients.
+
+For centered monic targets the free terms are $1,X,X^2,X^4$.
+Write $I=\{3\}\cup\{5,\ldots,42\}$. The map $\Phi$ to the rows in
+$I$ has 39 scalar variables. In order, they are the three in $C$,
+the five in $D$, the four in $M$, the three in $U$, the two groups
+of four in $A,B$, the single $T$, the five and six in the final
+factors, and four output weights on $C,D,H,E$.
+Thus
+\begin{equation}\label{eq:d7test}
+ d(7)=44\quad\Longleftrightarrow\quad
+ \overline{\Phi(\R^{23}\times(0,\infty)\times\R^{15})}=\R^{39}.
+\end{equation}
+The upper bound, generic exclusions and the affine normalization
+prove both implications. In the necessity direction centering a
+converging sequence is continuous on the nonzero leading slice.
+The omitted algebraic sets cannot fill an open hole. The map has
+full rank somewhere by the verified neighborhoods below.
+
+A regular point above the origin cannot occur for $T>0$.
+Dilation gives each factor parameter the weight equal to its
+leading degree minus the degree it multiplies. For $A$ use leading
+degree twelve and for $B$ use eight. The parameter $T$ has weight
+eight, the three coefficients in $C$ have weights $2,3,5$, and the
+output weights have weight $44$ minus register degree. A change by
+the corresponding powers of $\lambda>0$ multiplies row $i$ by
+$\lambda^{44-i}$. At the origin in the image the radial derivative
+lies in the kernel and has nonzero $T$ component.
+This observation leaves singular and unbounded limits open.
+
+\subsection{Degree 42}
+Use $X^2$, $V_4=X^4+gX^3$ and $C=X^6+bX^5+c'X^3$.
+The quartic comes from $X^2(X^2+gX)$. With $a=b-g$ and $h=c'+ag^2$,
+\[
+ C=(X^2+aX)(V_4+hX)-agV_4-ahX^2 .
+\]
+Now take $D=C^+C^+$ and apply the pair construction with $c=6$.
+The output rows are $3$ through $41$ inclusive. The parameters in
+order are $g,b,c'$, six coefficients in $D$, the same 16 in
+$M,U,A,B,T$ as before, eleven in the last factors, and five readout
+weights on $C,D,H,E,V_4$. The linear and quadratic terms and constant
+are free. Of the 41 parameters the certificate holds two fixed.
+
+\section{Exact neighborhoods and global consequences}\label{sec:boxes}
+
+For comparison the larger-budget constructions need only strictly
+increasing schedules. Start with $1,X$ and append $P_a^+P_b^+$ for
+each pair of pivot degrees in a row. Add all earlier positive-degree
+registers with free weights to the last product. The constant is free.
+The following schedules are encoded by register indices in the files.
+\begin{center}\small
+\begin{tabular}{ccl}
+\toprule
+Budget&Degree&Operand degrees, in order\\\midrule
+7&40&$(1,1),(2,2),(1,4),(5,5),(5,10),(15,15),(10,30)$\\
+8&52&$(1,1),(2,2),(4,4),(4,8),(2,12),(12,14),(12,26),(14,38)$\\
+9&66&$(1,1),(2,2),(2,4),(2,6),(6,8),(6,14),(8,14),(22,22),(22,44)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A common validation argument}
+Let $F$ be the square map from the selected scalar variables to the
+target rows, keeping any remaining parameters fixed. For the strict
+schedules the target rows are $1$ through $r-1$. All maps are
+polynomial, with no square root of $T$ in the coefficient map.
+With $D_*=2^{224}$ the files give integer numerators for centers
+$z$ over $D_*$. For each proposed target $b$, the verifier constructs
+a dyadic matrix $A$ by rounded elimination and then checks, independently
+of how $A$ was obtained, the exact inequalities
+\[
+ \|A(F(z)-b)\|_\infty\le2^{-168},\quad
+ \|A\|_\infty\le2^{40},\quad
+ \|I-AF'(z)\|_\infty\le1/4,\quad M\le2^{72}.
+\]
+Matrix norms are maximum absolute row sums. For $M$ evaluate the
+coefficient formulas with each scalar replaced by its absolute value
+plus one, replacing every subtraction by addition. Take the largest
+target-row value. Since the scalar formulas use only addition,
+subtraction and multiplication with nonnegative monomials in $X$,
+this bounds the sum of absolute Taylor coefficients for each row
+at $z$. The Jacobian is evaluated with first-order dual numbers,
+and all scale changes are by integer powers of $D_*$.
+
+Put $\rho=2^{-120}$. For $\|v\|_\infty\le\rho$, a term of total
+degree $j\ge2$ in the Taylor series contributes a row-sum factor
+at most $j\rho^{j-1}\le2\rho$. Thus the map
+$w\mapsto w-A(F(w)-y)$ is Lipschitz on the closed box of radius
+$\rho$ about $z$ with constant at most
+$1/4+2\rho\,2^{40}2^{72}<1/2$.
+For $\|y-b\|_\infty\le2^{-168}$ the center moves by at most
+$(1+2^{40})2^{-168}<\rho/2$. This gives a fixed point.
+The defect bound implies that $A$ is invertible, so $F(w)=y$.
+It also implies invertibility of $F'(w)$ throughout the box
+using the same derivative estimate. In both repeated-product charts
+the center has $T>2^{-100}$, so the whole box has $T>0$.
+Consequently the factorizations are legal over $\R$.
+
+For $r=40,42,52,66$ the target rows at the center of the target
+box are zero. Given an arbitrary monic degree-$r$ polynomial $p$,
+$L^{-r}p(LX)$ enters this box for large $L>0$.
+Restore any free coefficients and undo the dilation. For nonmonic
+polynomials divide by the leading coefficient first and restore it
+afterwards. Hence every polynomial of the respective degree is
+evaluated exactly at the indicated budget. In particular
+\[
+                   d(7)\in\{42,44\}.
+\]
+The lower statement uses the integer verifier. The upper and missing
+degree results and the transfer from a monic box are verified in Lean.
+
+\subsection{What the degree-44 certificates give}
+For the 39 rows $I$, the certificates give neighborhoods of the unit
+vector at each odd index, both signs at each even index, and the rows
+of
+\[
+              (X-1/32)^{44}+(11/8)(X-1/32)^{43}.
+\]
+There are $59$ boxes. Reflection $X\mapsto-X$ supplies the missing
+odd signs. As a consequence, for every fixed real $q$ of degree at
+most $44$, the polynomial $X^{44}+u q$ has a seven-product evaluation
+for all sufficiently small $|u|$. The radius may depend on $q$.
+
+Here are the details. Normalize the leading coefficient and replace
+$u$ by $u/(1+u q_{44})$ to assume $q_{44}=0$. Center by translating
+by $-u q_{43}/44$ and let $c_i(u)$ be the resulting active rows.
+If the least finite ratio $\operatorname{ord}_0(c_i)/(44-i)$ is
+unique at $j$, divide the polynomial evaluated at $LX$ by $L^{44}$
+with $L=|c_j|^{1/(44-j)}$. All other active rows tend to zero, so
+one of the boxes applies. If $k$ is the smallest nonzero active
+index of $q$, the ratio at $k$ is $1/(44-k)$, and every higher
+active index has larger ratio. For $i<k$ the vanishing order is at
+least $k-i+1$ except for a possible contribution from $q_4$ at
+$i=3$. The strict comparison follows from
+$(k-i+1)(44-k)-(44-i)=(k-i)(43-k)>0$.
+That exceptional contribution, if present and $k>3$, has order
+two and ratio $2/41$, which cannot tie $1/(44-k)$.
+
+If all active rows of $q$ are zero, a vanishing $q_{43}$ leaves
+only free terms and the monomial. Use successive degrees
+$2,4,8,12,20,24,44$. When $q_{43}q_4\ne0$ the cubic ratio $2/41$
+is strictly smallest. In the remaining case $q_{43}\ne0$, $q_4=0$,
+scale before centering by $L=8u q_{43}/11$. This gives precisely
+the translated target above modulo a quadratic. At $u=0$ use the
+monomial schedule. This proves the line statement.
+
+A family of such segments does not imply density. For example,
+the complement of the region $0<a<1$, $a^2<b<2a^2$ in the plane
+has a segment about the origin in every direction and misses an
+open set. In the present problem, the weighted dilations of a
+general fixed polynomial have tied ratios in every nonzero row.

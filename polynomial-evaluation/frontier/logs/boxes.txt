@@ -1,0 +1,127 @@
+degree 42 log2 bounds -224 7 -210 22
+PASS
+Log2 upper bounds for displacement, norm, defect, majorant: -224 8 -207 35
+m=7 degree=40 PASS
+Log2 upper bounds for displacement, norm, defect, majorant: -224 8 -207 37
+m=8 degree=52 PASS
+Log2 upper bounds for displacement, norm, defect, majorant: -224 13 -202 54
+m=9 degree=66 PASS
+degree 44  k= 3  sign= 1  log2 bounds -224 5 -211 18
+PASS
+degree 44  k= 5  sign= 1  log2 bounds -224 15 -201 18
+PASS
+degree 44  k= 6  sign= 1  log2 bounds -224 13 -202 23
+PASS
+degree 44  k= 6  sign=-1  log2 bounds -224 6 -209 18
+PASS
+degree 44  k= 7  sign= 1  log2 bounds -224 13 -202 16
+PASS
+degree 44  k= 8  sign= 1  log2 bounds -224 8 -209 19
+PASS
+degree 44  k= 8  sign=-1  log2 bounds -224 12 -207 16
+PASS
+degree 44  k= 9  sign= 1  log2 bounds -224 10 -206 17
+PASS
+degree 44  k=10  sign= 1  log2 bounds -224 7 -209 18
+PASS
+degree 44  k=10  sign=-1  log2 bounds -224 8 -207 18
+PASS
+degree 44  k=11  sign= 1  log2 bounds -224 6 -208 22
+PASS
+degree 44  k=12  sign= 1  log2 bounds -224 7 -209 17
+PASS
+degree 44  k=12  sign=-1  log2 bounds -224 8 -207 18
+PASS
+degree 44  k=13  sign= 1  log2 bounds -224 8 -209 18
+PASS
+degree 44  k=14  sign= 1  log2 bounds -224 8 -209 19
+PASS
+degree 44  k=14  sign=-1  log2 bounds -224 10 -206 18
+PASS
+degree 44  k=15  sign= 1  log2 bounds -224 7 -210 19
+PASS
+degree 44  k=16  sign= 1  log2 bounds -224 8 -208 18
+PASS
+degree 44  k=16  sign=-1  log2 bounds -224 11 -204 20
+PASS
+degree 44  k=17  sign= 1  log2 bounds -224 9 -207 18
+PASS
+degree 44  k=18  sign= 1  log2 bounds -224 14 -203 17
+PASS
+degree 44  k=18  sign=-1  log2 bounds -224 8 -209 19
+PASS
+degree 44  k=19  sign= 1  log2 bounds -224 7 -209 18
+PASS
+degree 44  k=20  sign= 1  log2 bounds -224 6 -210 20
+PASS
+degree 44  k=20  sign=-1  log2 bounds -224 8 -210 19
+PASS
+degree 44  k=21  sign= 1  log2 bounds -224 10 -208 19
+PASS
+degree 44  k=22  sign= 1  log2 bounds -224 10 -208 18
+PASS
+degree 44  k=22  sign=-1  log2 bounds -224 10 -207 20
+PASS
+degree 44  k=23  sign= 1  log2 bounds -224 9 -207 19
+PASS
+degree 44  k=24  sign= 1  log2 bounds -224 9 -206 18
+PASS
+degree 44  k=24  sign=-1  log2 bounds -224 12 -205 17
+PASS
+degree 44  k=25  sign= 1  log2 bounds -224 10 -207 17
+PASS
+degree 44  k=26  sign= 1  log2 bounds -224 14 -203 19
+PASS
+degree 44  k=26  sign=-1  log2 bounds -224 13 -203 18
+PASS
+degree 44  k=27  sign= 1  log2 bounds -224 7 -208 17
+PASS
+degree 44  k=28  sign= 1  log2 bounds -224 11 -205 17
+PASS
+degree 44  k=28  sign=-1  log2 bounds -224 11 -205 18
+PASS
+degree 44  k=29  sign= 1  log2 bounds -224 9 -206 17
+PASS
+degree 44  k=30  sign= 1  log2 bounds -224 13 -204 17
+PASS
+degree 44  k=30  sign=-1  log2 bounds -224 8 -207 17
+PASS
+degree 44  k=31  sign= 1  log2 bounds -224 10 -205 18
+PASS
+degree 44  k=32  sign= 1  log2 bounds -224 12 -207 18
+PASS
+degree 44  k=32  sign=-1  log2 bounds -224 13 -205 16
+PASS
+degree 44  k=33  sign= 1  log2 bounds -224 11 -204 17
+PASS
+degree 44  k=34  sign= 1  log2 bounds -224 10 -207 17
+PASS
+degree 44  k=34  sign=-1  log2 bounds -224 9 -207 18
+PASS
+degree 44  k=35  sign= 1  log2 bounds -224 10 -204 18
+PASS
+degree 44  k=36  sign= 1  log2 bounds -224 11 -207 17
+PASS
+degree 44  k=36  sign=-1  log2 bounds -224 13 -204 19
+PASS
+degree 44  k=37  sign= 1  log2 bounds -224 13 -202 17
+PASS
+degree 44  k=38  sign= 1  log2 bounds -224 12 -205 18
+PASS
+degree 44  k=38  sign=-1  log2 bounds -224 12 -203 17
+PASS
+degree 44  k=39  sign= 1  log2 bounds -224 13 -204 17
+PASS
+degree 44  k=40  sign= 1  log2 bounds -224 13 -202 16
+PASS
+degree 44  k=40  sign=-1  log2 bounds -224 11 -206 17
+PASS
+degree 44  k=41  sign= 1  log2 bounds -224 13 -202 17
+PASS
+degree 44  k=42  sign= 1  log2 bounds -224 14 -203 16
+PASS
+degree 44  k=42  sign=-1  log2 bounds -224 14 -203 17
+PASS
+degree 44  k=43  sign= 1  log2 bounds -224 13 -204 18
+PASS
+Verified 59 regular neighborhoods for degree 44.

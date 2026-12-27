@@ -1,0 +1,386 @@
+\subsection{An upper bound on contacts in six rows}\label{sec:signcontact}
+
+Two contacts differing in one index constrain the signs of two
+determinants. The constraints at all such exchanges must hold for
+the same assignment of determinant signs. This gives an upper bound
+on the size of the family in Theorem~\ref{th:contact}.
+
+\begin{theorem}\label{th:signcontact}
+Let $U\in\R^{6\times3}$ have orthonormal columns, $0<w_i<1$,
+$W=\diag(w_i)$ and $H=UU^\T-W$. Suppose $H_{ii}>0$ for all $i$.
+At most fourteen triples $S$ have $H_{S,S}$ positive semidefinite
+and singular.
+\end{theorem}
+
+In the six-row instance of Theorem~\ref{th:contact}, set
+$U=W^{1/2}A H_w^{-1/2}$. If $Q$ is the positive definite matrix
+of the interpolating form, then $M=H_w^{1/2}QH_w^{1/2}$ satisfies
+$u_i^\T M u_i=w_i$ for the rows $u_i^\T$ of $U$. Since
+$\tr M=\sum_i w_i<1$, we get $H_{ii}=u_i^\T(I-M)u_i>0$.
+Congruence and equality of the two square Gram spectra identify
+the contacts of Theorem~\ref{th:contact} with the triples counted
+here. Indeed, for $B=A_S H_w^{-1/2}$ the two comparisons reduce
+to $B^\T B\succeq I$ and $BB^\T\succeq I$, with the same nullity
+after subtracting $I$. No strict comparisons are available there.
+
+\begin{proof}[Proof of Theorem~\ref{th:signcontact}]
+Write $P=UU^\T$. The form $H$ is positive definite on the range
+of $P$ and negative definite on $\ker P$. Hence its inertia is
+$(3,3)$, and no principal block on four indices can be positive
+semidefinite. In this proof a contact means one of the triples
+in the theorem. At a contact, $P_{S,S}\succeq W_{S,S}\succ0$,
+so $U_S$ is invertible.
+
+\emph{Rank-one blocks.}
+If a contact block is $H_{S,S}=vv^\T$, then all coordinates of $v$
+are nonzero. Fix $j\notin S$. If two distinct replacements by $j$
+were contacts, then $H_{S,j}$ restricted to each of the two retained
+pairs would be a multiple of $v$ on that pair, by semidefiniteness.
+The multiples coincide on their common index. Thus $H_{S,j}=c v$,
+and $H_{jj}\ge c^2$ from either contact. This would give a positive
+semidefinite four-index block. Hence at most three of the nine
+single replacements are contacts, leaving at most fourteen in all.
+We may now assume each contact block has rank two.
+
+\emph{The sign equations.}
+For a contact $S$, choose a nonzero null vector of $H_{S,S}$,
+extend it by zero to $x^S\in\R^6$, and put $y^S=Hx^S$.
+Consider two contacts $S=J\cup\{i\}$ and $T=J\cup\{j\}$ with
+distinct null lines in $\R^6$. Then $H_{J,J}$ is positive definite.
+Otherwise a nonzero null vector on $J$ would extend by zero to
+both null lines, since both triples are positive semidefinite.
+In particular $x^S_i$ and $x^T_j$ are nonzero.
+
+Write $h=x^S/x^S_i$ and $k=x^T/x^T_j$.
+Take $v\in\operatorname{range}U$ with $v_J=0$ and $v_i=1$,
+using invertibility of $U_S$. Then $v_j\ne0$ by invertibility
+of $U_T$. In the form $H$, the vector $v$ is orthogonal to the
+coordinate plane on $J$ because $Hv=(I-W)v$. Together they span
+a positive definite three-space. Both $h$ and $k$ are orthogonal
+to the coordinate plane, and
+\[
+ a=h^\T Hv=1-w_i,\qquad b=k^\T Hv=(1-w_j)v_j.
+\]
+The nonzero vector $bh-ak$ lies in the negative definite orthogonal
+complement of this three-space. Since $h^\T Hh=k^\T Hk=0$,
+we have $-2ab\,h^\T Hk<0$. It follows that
+\begin{equation}\label{eq:contactsign}
+ \operatorname{sgn}(x^S_i y^S_j)
+   =\operatorname{sgn}(h^\T Hk)
+   =\operatorname{sgn}(v_j)
+   =\operatorname{sgn}\frac{\det U_{S(i\to j)}}{\det U_S}.
+\end{equation}
+Here $y^S$ vanishes on $J$, giving the first equality. For the last,
+replace row $i$ by row $j$ without changing the row order, then use
+the coefficient of row $i$ in the expansion of row $j$ in $U_S$.
+
+On any family of contacts with distinct null lines, let $p_S$
+be the sign bit of $\det U_S$ in increasing order, with $1$ meaning
+negative. Use bits $b_{S,i}$ for the signs of $x^S_i$ on $S$ and
+$y^S_i$ off $S$, assigning unused bits arbitrarily. By
+\eqref{eq:contactsign}, for each ordered pair of neighboring
+members of the family we must have over $\mathbb F_2$
+\begin{equation}\label{eq:contactparity}
+ p_S+p_T+b_{S,i}+b_{S,j}
+   =\#\{k\in S:\min(i,j)<k<\max(i,j)\}\pmod 2 .
+\end{equation}
+The right side accounts for reordering the replacement.
+
+\emph{Repeated null lines.}
+Suppose there are at least fifteen contacts. If two have the same
+null line, it is supported on their common pair $A$ because the
+diagonal is positive. Let $B$ consist of all indices extending
+$A$ to a contact. Every such extension has this null line.
+For $x,y\in B$ distinct, neither triple formed from $x,y$ and
+one element of $A$ can be a contact. Indeed, the common vector
+is in the kernel of the four-index block on $A\cup\{x,y\}$,
+and has both entries on $A$ nonzero. Deleting either coordinate
+of $A$ therefore preserves the range of quadratic form values.
+A positive semidefinite triple would give a positive semidefinite
+four-index block. Thus $|B|\ge3$ would force at least six missing
+triples. We conclude $|B|=2$.
+
+With $C$ the remaining pair, four missing triples are forced,
+namely $A\cup\{c\}$ for $c\in C$ and $B\cup\{a\}$ for $a\in A$.
+The $90$ ordered partitions into three pairs give distinct patterns
+of four missing triples. Any two patterns have at most two triples
+in common, as checked below. Since there are at most five missing
+triples, there is at most one repeated pair.
+
+\emph{Finite check.}
+Use the labels $0,\ldots,5$ and abbreviate triples by concatenation.
+The following calculations are reproduced by
+\lean{experiments/signcontact.py}.
+\begin{enumerate}
+\item With distinct null lines, take any fifteen contacts.
+Enumerate the $\binom{20}{5}=15504$ choices of their five omitted
+triples, keeping one representative per permutation orbit.
+There are $43$ representatives. Reordering the rows preserves
+the problem, with the determinant bits taken in the new order.
+For each representative, form \eqref{eq:contactparity} on the
+fifteen retained triples. All $43$ systems are inconsistent.
+\item With a repeated line, relabel $A=01$, $B=23$, $C=45$.
+Permute the four forced omissions $014,015,023,123$ in all
+$6!$ ways and remove duplicate patterns. This gives the $90$
+patterns above, and comparing all pairs gives the intersection
+bound. Discard $013$ as a duplicate of $012$. If necessary discard
+one further contact other than $012$ to leave fourteen distinct
+null lines. For each of the $14$ possible additional omissions
+besides $014,015,023,123,013$, with $012$ retained, the resulting
+system \eqref{eq:contactparity} is inconsistent.
+\end{enumerate}
+The program tracks row additions in binary elimination and checks
+that the indicated original equations sum to $0=1$ in each case.
+These contradictions prove the bound.
+\end{proof}
+
+\begin{theorem}\label{th:anglecontact}
+In Theorem~\ref{th:signcontact}, suppose in addition that the six
+row outer products of $U$ are independent and $\sum_i w_i<1$.
+Then there are at most thirteen contacts.
+\end{theorem}
+
+The additional hypotheses hold in the six-row instance of
+Theorem~\ref{th:contact}, since the change from $A$ to $U$ consists
+of positive row scalings and an invertible column transformation.
+
+\begin{proof}
+Suppose there are fourteen contacts. Put
+\[
+ x_i=H_{ii}>0,\qquad G_{ij}=H_{ij}/\sqrt{x_ix_j}.
+\]
+The normalized matrix $G$ has diagonal entries one and the same
+inertia and contacts as $H$.
+
+\emph{Excluding rank one.}
+Call a four-set complete if all four triples in it are contacts.
+Its block $K$ in $G$ is nonsingular, since otherwise deleting a
+coordinate nonzero in a null vector would leave a positive
+semidefinite block with the same range of quadratic form values.
+Thus $K$ has inertia $(3,1)$ by interlacing. Its inverse has zero
+diagonal by the cofactor formula, and every off-diagonal entry is
+nonzero. Indeed, a zero would give a two-dimensional totally
+isotropic space, impossible since the form is positive on a
+three-space. Consequently all pairs in $K$ are positive definite
+by complementary minors. Alternatively, a singular pair would
+give a vector in the kernel of $K$ by positivity of both incident
+triples.
+
+We claim that $K$, after simultaneous sign changes on rows and
+columns, has equal entries on each pair of opposite edges. Every
+principal triple of $K^{-1}$ has determinant $1/\det K<0$ by the
+cofactor formula applied to $K^{-1}$. Thus the three entries along
+each triangle have the same negative product $1/(2\det K)$.
+Switch signs to make all edges incident to the first vertex
+negative, so all six edges are negative. The four equal products
+force equality on opposite edges, by multiplying the products on
+the two triangles containing an edge and dividing by those on the
+other two triangles. This symmetry under the three double
+transpositions passes from the inverse to $K$.
+
+For a rank-one contact $S$, the preceding theorem's count forces
+all triples meeting $S$ in at most one vertex to be contacts.
+Hence each $i\in S$ extends $X=S^c$ to a complete four-set. The
+signs used above on $X$ agree up to a common flip for all these
+extensions. To see this, put the extension vertex last.
+For any extension the inverse in the switched coordinates has
+the form
+\[
+ \begin{pmatrix}
+ 0&-a&-b&-c\\-a&0&-c&-b\\-b&-c&0&-a\\-c&-b&-a&0
+ \end{pmatrix},\qquad a,b,c>0.
+\]
+Multiplying its fourth column by the switched $K$ shows that
+$(c,b,a)^\T$ is a positive null vector of the switched block
+$G_{X,X}$. The null line is unique with no
+zero coordinate by definiteness of the pairs. This proves the
+compatibility. By opposite-edge equality we can therefore switch
+signs so that $G_{X,i}=G_{X,j}$ for distinct $i,j\in S$.
+
+Eliminate a pair in $X$ by Schur complementation, writing $k$
+for its remaining index. The resulting block on $k,i,j$ has
+zero diagonal by the contacts. Its entries at $ki,kj$ are equal
+and nonzero by the complete four-sets. Its $ij$ entry is
+$G_{ij}-1\le0$, since the two columns coincide on the eliminated
+pair and the diagonal residuals vanish. If it is negative then
+the block has two positive eigenvalues by the negative determinant
+and zero trace. If it vanishes the block has one positive, one
+negative and one zero eigenvalue. Either way there is a
+nonnegative two-space, impossible in the signature $(1,3)$
+remaining after eliminating a positive pair. This excludes rank one.
+
+\emph{Repeated lines.}
+A repeated pair $A$ as in the preceding proof has exactly two
+extensions. Three extensions force six missing triples on one
+index of $A$ and a seventh on both indices. Four force twelve.
+Relabel the pair as $01$ with extensions $2,3$, and enumerate the
+$\binom{14}2$ choices of two further omissions beyond
+$014,015,023,123$, retaining $012,013$. For each resulting family
+take every set of repeated pairs containing $01$, allowing
+a pair only if it has exactly two extensions and the two forced
+omissions involving both extension indices. Exclude choices putting
+two repeated pairs in one contact, since this would give two
+independent null vectors in a rank-two block. For contacts with
+the same null line choose the very same $x^S$ in the preceding
+proof, and hence the same $y^S$. Thus they may share all six
+$b$ bits. The coordinates changing from inside to outside these
+triples have both $x^S$ and $y^S$ zero and their bits are unused.
+Impose \eqref{eq:contactparity} between every two neighbors with
+different lines. All $98$ resulting systems have a binary
+contradiction, verified by \lean{experiments/signcontact.py}.
+
+\emph{Distinct lines and angles.}
+Among $\binom{20}6=38760$ omission sets there are $94$ permutation
+orbits. Of these, $90$ have binary contradictions. To analyze the
+remaining four we use the variables
+\[
+ z_{ij}=\frac2\pi\arccos G_{ij}-1\in(-1,1)
+\]
+on positive definite pairs, leaving other variables free.
+For each contact $S$ draw an edge $ij$ for each available
+exchange $S(i\to j)$. Given the determinant bits,
+\eqref{eq:contactparity} specifies the differences of the $b$
+bits along these edges. If the three indices of $S$ belong to
+the same connected component, each is incident to an exchange.
+Thus every coordinate of its null vector on $S$ is nonzero and
+every pair in $S$ is positive definite. Put $s_i=(-1)^{b_{S,i}}$.
+Then
+\begin{equation}\label{eq:contactangle}
+ \sum_{i<j,\ i,j\in S}s_i s_j z_{ij}=1 .
+\end{equation}
+Indeed, switching by these signs gives a Gram matrix of three
+planar unit vectors with a positive linear dependence. No two
+are parallel, so their three shorter angular separations sum
+to $2\pi$. Switching a single sign negates each affected $z_{ij}$.
+
+Here are the exact enumeration results. In the last column we
+count determinant assignments modulo independent row sign changes
+and give their consequences from \eqref{eq:contactangle}.
+\[
+\begin{array}{c|r|l}
+ \text{omitted triples}&\text{orbit size}&\text{outcomes}\\ \hline
+ 015,\ 024,\ 035,\ 125,\ 134,\ 234&180&\text{I or } |z_{ij}|>1\\
+ 015,\ 034,\ 124,\ 145,\ 235,\ 345&180&\text{II}\\
+ 014,\ 015,\ 024,\ 135,\ 234,\ 235&60&\text{III}\\
+ 013,\ 023,\ 045,\ 124,\ 125,\ 345&30&\text{inconsistent}
+\end{array}
+\]
+For reproducibility, \lean{experiments/signcontact.py} first
+takes the four displayed orbits and then exhausts all remaining
+orbits by binary elimination. Within each displayed orbit
+representative, set $p_S=0$ on a maximal linearly independent
+set of triple incidence vectors over $\mathbb F_2$. This is
+possible by switching rows of $U$, which adds the corresponding
+incidence columns to the determinant bits. Enumerate the
+remaining bits and propagate the edge equations, discarding any
+assignment inconsistent on a cycle. Solve
+\eqref{eq:contactangle} by rational elimination, verifying each
+outcome on the entire affine solution space. In the first row
+the two assignments give one outcome each. In all three cases
+I--III every pair occurs in an angle equation. The following
+descriptions allow a further sign switch on the six indices.
+In lexicographic order $01,02,\dots,45$ the first two outcomes
+are
+\[
+\begin{aligned}
+ \mathrm{I}:\quad 3z={}&(1,2-v,-2-v,-1,2+v,\\
+ &-2-v,2-v,-1,2+v,1,v-2,-1,v-2,-1,v),\\
+ \mathrm{II}:\quad 3z={}&(-1,1,-1,-v,-4-v,\\
+ &-1,1,4+v,4+v,-1,-4-v,-v,v,v,1).
+\end{aligned}
+\]
+In III, $G$ is invariant under a signed permutation involution
+with underlying permutation $(03)(12)(45)$. This is checked by
+testing sign choices constant on each transposition, using
+$G_{ij}=-\sin(\pi z_{ij}/2)$ for $i\ne j$.
+
+\emph{Projection constraints.}
+Set $u_i=1/2-P_{ii}$, so $w_i=1/2-u_i-x_i$. The off-diagonal
+equations of $P^2=P$ read
+\begin{equation}\label{eq:contactprojection}
+ (u_i+u_j)G_{ij}=\sum_{k\ne i,j}x_k G_{ik}G_{kj}.
+\end{equation}
+These are linear in $(x,u)$ for fixed $G$. We may average their
+solutions over any permutation preserving $G$, retaining $x_i>0$,
+$w_i>0$ and $\sum_i w_i<1$. Only these linear constraints will be
+used for the averaged variables.
+
+In I let $\theta=\pi v/6$, $p=\sin(\pi/3-\theta)$,
+$q=\sin(\pi/3+\theta)$, $r=p-q=-\sin\theta$.
+Here $|v|<1$, so $p,q>0$, and $pq=3/4-r^2$.
+Average by $(01)(23)$, writing
+\[
+ (x_i)=(x,x,y,y,z,w),\qquad (u_i)=(a,a,b,b,c,d).
+\]
+For $X=x+y$, the equations on $01,23,02,03,45,04,25$ give
+\[
+\begin{aligned}
+ -a&=-2pqy+z/4+q^2w,& -b&=-2pqx+p^2z+w/4,\\
+ -p(a+b)&=(-qX+pz-qw)/2,& q(a+b)&=(pX+pz-qw)/2,\\
+ r(c+d)&=-qx+py,\\
+ (a+c)/2&=-x/4-rpy-qrw,& (b+d)/2&=-y/4+rqx+prz .
+\end{aligned}
+\]
+Subtracting the second-row equations gives $a+b=X/2$ and hence
+$pz-qw=-rX$. The top row now yields
+\[
+ (2pq-1/2)X=(1/4+pq)(z+w)+r(pz-qw),
+\]
+so $z+w=X$. Adding the bottom equations gives
+$c+d=-X-2r^2(c+d+X)$, whence $c+d=-X$.
+Thus $w_4+w_5=1-c-d-z-w=1$, a contradiction.
+
+In II we have $-3<v<-1$. Put $p=-\sin(\pi v/6)$,
+$q=\sin(\pi v/6+2\pi/3)$, both positive. Average by
+$(02)(45)$, writing
+\[
+ (x_i)=(x,y,x,z,w,w),\qquad (u_i)=(a,b,a,c,d,d).
+\]
+On $01,03,13,02$ the equations give
+\[
+\begin{aligned}
+ (a+b)/2&=-(x+z)/4+q(p-q)w,\\
+ (a+c)/2&=-(x+y)/4-p(p-q)w,\\
+ -(b+c)/2&=x/2-2pqw,\qquad -a=(y+z)/4-2pqw.
+\end{aligned}
+\]
+Summing gives $0=-(p+q)^2w$, impossible.
+
+\emph{Symmetry in III.}
+First, for any basis matrix of the orthogonal complement of
+$\operatorname{range}U$, its row outer products are independent
+as well. Indeed, permute and change column bases so that the two
+matrices are respectively
+$\binom{I}{T}$ and $\binom{-T^\T}{I}$.
+Independence for the first is equivalent to
+$\det(\prod_{k\ne j}T_{ik})_{i,j=1}^3\ne0$ by taking
+off-diagonal entries. This determinant is unchanged by
+transposing $T$, since each product in its permutation expansion
+includes precisely the entries outside the permutation and
+inversion preserves permutation sign. This proves the assertion.
+
+Let $K$ be the signed permutation involution preserving $G$.
+Write $P'=KPK^\T$, $R=2P-I$, $R'=2P'-I$.
+For the positive diagonal matrix
+$D_{ii}=x_{\sigma(i)}/x_i$ with $\sigma=(03)(12)(45)$,
+the off-diagonal entries give
+$R'=D^{1/2}(R+B)D^{1/2}$ for a diagonal $B$.
+Since $(R')^2=I$,
+\[
+ RDR+RE+ER=F,\qquad E=DB,\quad F=D^{-1}-BDB .
+\]
+Restrict this bilinear identity to each of the two eigenspaces
+of $R$. The diagonal matrices $D\pm2E-F$ vanish as forms
+on the respective eigenspaces, so both matrices are zero by
+the two outer product independence conditions. Thus $B=0$,
+$D=D^{-1}=I$, and $P'=P$.
+
+Consequently $KU=UJ$ for an orthogonal involution $J$ in dimension
+three. Each of the three differences of outer products from
+paired rows lies in the space of symmetric matrices $Z$ with
+$JZJ=-Z$. This space has dimension $d(3-d)\le2$ if the positive
+eigenspace of $J$ has dimension $d$, as seen by taking the
+off-diagonal block in the eigenspace decomposition. The three
+differences must be dependent, contradicting independence.
+This eliminates the final case.
+\end{proof}

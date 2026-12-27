@@ -1,0 +1,100 @@
+\subsection{A test with one coupling matrix of order \texorpdfstring{$2d$}{2d}}
+\label{sec:inertia}
+
+We can keep the number of real variables quadratic in $d$.
+The price is a large finite disjunction over discrete choices.
+Write $\nu_-(T)$ for the number of strictly negative eigenvalues
+of a real symmetric matrix, counted with multiplicity.
+Use the same $t,A,B$ as in Theorem~\ref{th:symtest}. Put
+\[
+ p=2d^2+d+1,\qquad H_0=512d^3p,\qquad
+ \gamma=(2dt)^{-1/2},\qquad \eta=1-1/(4d).
+\]
+Choose the counts as in that theorem, replacing $H$ by $H_0$,
+and allowing at most $p$ counts strictly above $H_0$.
+Only the latter need real variables. Replace the contrast and
+mean tests by the following conditions.
+
+Choose $\eta^2\gamma^2<\lambda<\gamma^2$.
+For each active $S$, meaning $m_S>0$, put
+\[
+ C_S=(B-A)_S,\quad H_S=A_S^\T A_S-\lambda I,\quad
+ F_S=H_S^{-1}A_S^\T C_S,\quad K_S=C_S^\T C_S-C_S^\T A_S F_S .
+\]
+Require $H_S$ invertible, and positive definite if $m_S>1$.
+Take $G,F,K$ to be the respective averages of $H_S^{-1},F_S,K_S$
+with weights $m_S/t$. Require
+\begin{equation}\label{eq:inertia-rule}
+ M=\begin{pmatrix}K&-I-F^\T\\-I-F&-G\end{pmatrix}
+ \text{ invertible},\qquad
+ \nu_-(M)+\sum_{S:m_S>0}\nu_-(H_S)=d .
+\end{equation}
+In particular the inertia sum only needs contributions from
+singleton types. No local inertia with a negative eigenvalue
+is multiplied by a fractional count.
+
+\begin{theorem}\label{th:inertia}
+For arbitrarily large real $t$, require these choices to exist
+for every admissible $A,B$. The original real conjecture is
+equivalent to this assertion holding for an unbounded set of $d$.
+If true it holds for every $d\ge2$. For fixed $d$ the sentence
+can be written with at most $6d^2+d+4$ real variables and no
+eigenvalue variables.
+\end{theorem}
+
+\begin{proof}
+First consider the mean test at a strict squared floor $\lambda$.
+Write $v_S=\sqrt{m_S/t}$ as before. With $x_S,y,z\in\R^d$ use
+the quadratic form
+\[
+ \sum_S\bigl(\norm{A_S x_S+v_S C_S y}^2-\lambda\norm{x_S}^2\bigr)
+       +2z^\T\Bigl(\sum_S v_S x_S-y\Bigr)
+\]
+on the active types and the two extra vectors. Completing the
+squares in $x_S$ gives the direct sum of the $H_S$ and $M$.
+Alternatively, put $u=\sum_S v_S x_S-y$ and substitute for $y$.
+All terms containing $u$ apart from $2z^\T u$ can be absorbed
+by a linear shift in $z$. The remaining form on the $x_S$ is
+exactly the mean form minus $\lambda$ times the input energy.
+The form $2z^\T u$ has $d$ positive and $d$ negative squares.
+Invariance of inertia under invertible congruence now gives
+\eqref{eq:inertia-rule} as a necessary and sufficient condition
+for strict positivity of the shifted mean form.
+
+Suppose the conjecture holds, and use an integral selection
+for each integral $t>1$. Choose $\lambda$ in the indicated
+interval avoiding the finitely many local eigenvalues.
+The required strict tests then hold. Whenever more than $p$
+counts exceed $H_0$, vary just those counts along a nonzero
+linear dependence between the vectors
+\[
+                (1,H_S^{-1},F_S,K_S)\in\R^p ,
+\]
+using one triangle of each symmetric matrix. All these types
+are square and have $H_S$ positive definite. Thus the dependence
+preserves both totals, $M$, and the inertia sum. It has both
+signs by its first coordinate. Stop when the first count reaches
+$H_0$, an integer. Iterating proves the asserted restriction
+on the number of large counts.
+
+For the reverse direction the sentence is semialgebraic.
+In addition to $4d^2$ entries of $A,B$, use at most $p$
+large counts, a lower bound on $t$, $t$ itself and $\lambda$.
+All local inverses can be substituted by cofactors over determinants.
+Inertias of nonsingular symmetric matrices can be read from
+the sign changes of the coefficients of $\det(xI+T)$, ignoring
+zeros. Indeed all roots are real, so Descartes' rule is exact
+by applying it to both signs of $x$ and adding the bounds.
+Consequently a finite disjunction suffices. This proves the
+variable count without bounding the length of the disjunction.
+As in Theorem~\ref{th:symtest}, the sentence supplies the tests
+at all sufficiently large integer $t$. Rounding now incurs an
+operator norm error of at most $4\sqrt{p/(H_0t)}=\gamma/(4d)$.
+The resulting least singular value exceeds
+$\gamma(1-1/(2d))$. Lemma~\ref{lem:symbad} again excludes a
+failure of the conjecture if the assertion holds for unbounded $d$.
+\end{proof}
+
+The strict test was used only at an intermediate threshold.
+It does not discard a selection attaining the conjectured bound
+with equality. The reduction is a conventional proof.

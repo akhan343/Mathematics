@@ -1,0 +1,10 @@
+rank per block 2 blocks 3 denominator 2 profiles 178 passed 68 failed 856
+rank per block 2 blocks 4 denominator 50 profiles 720 passed 482 failed 12388
+rank per block 2 blocks 3 denominator 18 profiles 178 passed 169 failed 755
+d 2 count threshold 65536 rounding cases 3125
+d 3 count threshold 884736 rounding cases 3125
+d 4 count threshold 8388608 rounding cases 3125
+d 5 count threshold 65536000 rounding cases 3125
+d 6 count threshold 452984832 rounding cases 3125
+d 7 count threshold 2877292544 rounding cases 3125
+d 8 count threshold 17179869184 rounding cases 3125

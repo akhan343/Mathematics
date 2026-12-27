@@ -1,0 +1,7 @@
+rank 1 (variables, exponent, constraints, growth, steps) (2, 5, 8, 257, 3) (5, 12, 4, 1731, 62)
+rank 2 (variables, exponent, constraints, growth, steps) (9, 9, 30, 58081, 33) (19, 12, 11, 126855, 230)
+rank 3 (variables, exponent, constraints, growth, steps) (24, 13, 87, 79803883, 139) (105, 12, 50, 8496603, 1262)
+rank 4 (variables, exponent, constraints, growth, steps) (50, 17, 343, 618305852025, 393) (1101, 12, 437, 592026627, 13214)
+covered dimension tuples 128954
+conditional threshold checks 1152
+ordered grid checks 3360

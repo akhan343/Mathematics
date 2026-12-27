@@ -1,0 +1,242 @@
+\section{Equal row lengths at exact half rank}\label{sec:exact-half}
+
+Two auxiliary groups of variables remove the fixed rank deficit in
+Theorem~\ref{th:equal-transfer}. They allow an exact half-rank
+isometry in which even the largest distance between paired rows
+is of order at most the inverse square root of the rank.
+
+\begin{theorem}[Exact half-rank transfer]\label{th:exact-half}
+Let $U$ be any real $n$-row isometry of rank $1\le k<n$ and set
+$B=b(U)/n$. Take integers $L\ge2$ and $N>k$ with $k\mid N$.
+Put
+\[
+ M=nLN,\qquad D=M+2N,\qquad \delta=\sqrt{k/N},\qquad
+ \alpha=\sqrt{1-\delta^2}.
+\]
+There is a matrix $W\in\mathcal E_{D,2D}$ with its rows in pairs
+at distance at most $\sqrt2\delta$ and
+\begin{equation}\label{eq:half-transfer}
+ \frac{b(W)}{2D}\ \ge\
+ \min\left\{\frac{MB-1}{D(1+(2N+k)n/M)},\
+                   \frac{\alpha^2N^2}{2Dk^2}\right\}.
+\end{equation}
+In particular, allowing an infinite limit,
+\begin{equation}\label{eq:full-half}
+ \lim_{d\to\infty}\max_{W\in\mathcal E_{d,2d}}\frac{b(W)}{2d}
+   = \sup_{1\le r<n}\frac{t(r,n)^2}{n}.
+\end{equation}
+For every $C\ge1$, if $B>C$ then for some constant $K$ and all
+large $d$ there is a $W\in\mathcal E_{d,2d}$ with $b(W)>2Cd$
+and paired rows at distance at most $K/\sqrt d$.
+\end{theorem}
+
+\begin{proof}
+Stack $LN$ copies of $U$ scaled by $1/\sqrt{LN}$ to form $A$,
+and partition its $M$ rows into $N$ groups of $L$ copies.
+Write $g(i)$ for the group of label $i$ and $c_i$ for its row
+norm. Then $c_i^2\le n/M$ and
+$\sum_{g(i)=j}c_i^2=k/N$ by the trace identity.
+Choose $V\in\mathcal E_{k,N}$ by stacking $N/k$ copies of $I_k$
+scaled by $\delta$. On the $D$-dimensional Euclidean space of
+variables
+\[
+ x\in\ker A^\T,\qquad y,z\in\R^N,\qquad w\in\R^k
+\]
+take both signs of the following observations
+\begin{equation}\label{eq:half-observations}
+ R_i^\pm=\frac{x_i\pm c_i y_{g(i)}}{\sqrt2},\quad
+ P_j^\pm=\frac{\alpha y_j\pm\delta z_j}{\sqrt2},\quad
+ Q_j^\pm=\frac{\alpha z_j\pm(Vw)_j}{\sqrt2}.
+\end{equation}
+Summing all squares gives the squared norm of the input. The
+coordinate $x_i$ on $\ker A^\T$ has squared functional norm
+$1-c_i^2$ by orthogonal projection. Thus each observation has
+squared norm $1/2$, and the pair distances are $\sqrt2 c_i$
+and $\sqrt2\delta$. In any orthonormal coordinates this gives
+the claimed isometry $W$.
+
+Select $D$ observations and denote the sum of their squares by $E$.
+Let $a$ count the $R$-pairs missed and $h$ those selected twice.
+The number selected from $P,Q$ is $2N+a-h$.
+If $a>k$, a nonzero $x\in\ker A^\T$ supported on missed labels
+gives zero energy with all other variables zero.
+
+If $a=k$, let $T$ be the missed labels. We have
+$b(A)=LN\,b(U)=MB$ since a basis must use distinct original row
+labels. The square matrix $A_T$ and its transpose have the same
+least singular value, so there is a unit vector $v$ supported on
+$T$ with $\lambda=\norm{A^\T v}^2\le1/(MB)$, including the singular
+case. Use $x=(I-AA^\T)v$ and zero other variables. Then
+$\norm x^2=1-\lambda$, $\norm{x_{T^c}}^2\le\lambda$, and
+$x_i^2\le (n/M)\lambda$ on $T^c$. Since $h\le 2N+k$,
+\[
+ \frac{2E}{\norm x^2}\le
+ \frac{(1+(2N+k)n/M)\lambda}{1-\lambda}
+ \le\frac{1+(2N+k)n/M}{MB-1}.
+\]
+
+Now let $a<k$. Impose zero on the selected $P,Q$ and impose
+$y_{g(i)}=0$ for each doubled $R_i$.
+These are at most $2N+a$ equations on $2N+k$ variables.
+If some $j$ has neither a selected $P_j$ nor a doubled $R_i$ in
+group $j$, take $y=e_j$, $z=w=0$. Otherwise take any unit
+solution $(y,z,w)$. In this second case $\norm y\le
+(\delta/\alpha)\norm z$, since each $y_j$ either vanishes or
+occurs in a selected $P_j$.
+
+On a singly selected $R_i$ of sign $s_i$, set
+$x'_i=-s_i c_i y_{g(i)}$, putting zero elsewhere. Use
+$x=(I-AA^\T)x'$. Before projection every selected observation
+vanishes, so $E\le\norm{A^\T x'}^2$. In the first case,
+$\norm{A^\T x'}\le\sum_{g(i)=j}c_i^2=\delta^2$. In the second,
+$\norm{A^\T x'}\le\norm{x'}\le\delta\norm y\le\delta^2/\alpha$.
+The input has norm at least one. Taking reciprocal bounds on
+the squared least singular values proves \eqref{eq:half-transfer}.
+
+For fixed $L$ and growing $N$, the second term in
+\eqref{eq:half-transfer} diverges and the first tends to
+\[
+     B\,\frac{nL}{nL+2}\,\frac{1}{1+2/L}.
+\]
+The ranks $D$ have fixed step $k(nL+2)$. For any intermediate
+$d\ge D$ pad by a direct sum of $d-D$ copies of
+$(1,1)^\T/\sqrt2$. Every basis uses one row of each new pair.
+The normalized lower bound is multiplied by $D/d\to1$, and the
+distance bound is $O_{k,n,L}(1/\sqrt d)$. Taking $L$ large gives
+the assertion for $C<B$. Letting $L$ grow and taking the supremum
+over $U$ gives the lower bound in \eqref{eq:full-half}.
+The opposite bound follows by restriction.
+\end{proof}
+
+In Lean, \lean{RA18.Half.transfer} verifies the finite comparison
+as a bound pulled back from the target size, subject to
+$2C D\delta^4<\alpha^2$ for a proposed squared coefficient $C$.
+Theorem \lean{RA18.Half.sharp_iff} gives the asymptotic statement
+at each real $C>0$. More precisely the global bound $b(U)\le Cn$
+is equivalent to the following condition. For every $\epsilon>0$
+there are arbitrarily large $d$ at which every
+$W\in\mathcal E_{d,2d}$ admits $b(W)\le2(C+\epsilon)d$.
+Thus \lean{RA18.Half.conjecture_iff} tests the original conjecture
+at the single proportion $1/2$. The pairing distances and the
+following obstructions are proved on paper.
+
+The scale $d^{-1/2}$ in this result cannot be reduced in order.
+Indeed, suppose paired rows of $W\in\mathcal E_{d,2d}$ have
+distance at most $\tau\sqrt{2/d}$ for a fixed $0\le\tau<1$.
+Write the two halves as $(A\pm B)/\sqrt2$. Then
+$A^\T A+B^\T B=I$ and $\norm B_F^2\le\tau^2$.
+Averaging $\det(A+SB)$ over diagonal sign matrices $S$ gives
+$\det A$ by row multilinearity, so some choice has
+\[
+ \det(A+SB)^2\ge\det(I-B^\T B)\ge1-\tau^2.
+\]
+The squared singular values of $A+SB$ sum to $d$ since its rows are
+unit. The product of all but the smallest is at most $e$ by
+$u\le e^{u-1}$. Selecting according to $S$ thus gives
+$b(W)\le 2e/(1-\tau^2)$.
+
+
+\subsection{Why completing the paired columns alone is insufficient}
+
+The transfer has small pair differences in norm but many independent
+differences. The following result gives a second obstruction, with
+no restriction on their norms. Its proof is independent of the
+transfer.
+
+\begin{proposition}\label{prop:completion}
+For every fixed $k$ there is a finite $C_k'$ such that
+$b(W)\le C_k'$ for all $W\in\mathcal E_{d,2d}$ whose rows can
+be paired with the difference vectors spanning a space of
+dimension at most $k$. A selection attaining this bound can use
+one row per pair. In particular the conclusion holds if $d-k$
+orthonormal columns with identical entries within pairs are
+completed to an equal-row-length isometry of rank $d$.
+\end{proposition}
+
+\begin{proof}
+We use a rank observation. Suppose every matrix
+$X+\sum_i t_i a_i b_i^\T$ in a finite family of directions is
+singular for all real $t_i$, with $X$ of size $k\times k$.
+Then there are subspaces $L,H$ with $\dim L>\dim H$ such that
+$XL\subseteq H$ and $a_i\in H$ whenever $b_i\not\perp L$.
+Indeed choose a matrix of maximal rank in this affine space
+and use invertible row and column operations to make it
+$\diag(I_s,0)$. Keep the same symbols for transformed directions
+and write $a_i=(a_{i1},a_{i2})$ in these blocks, and likewise
+for $b_i$. For $Z=\sum_i t_i a_i b_i^\T$ near zero, maximality
+gives
+\[
+ Z_{22}-Z_{21}(I_s+Z_{11})^{-1}Z_{12}=0 .
+\]
+Draw an arc $i\to j$ when $b_{j1}^\T a_{i1}\ne0$. There is no
+path from a vertex with $b_{i2}\ne0$ to one with $a_{j2}\ne0$.
+Otherwise take a shortest such path. In the power series on the
+left the product of its vertex variables has nonzero coefficient,
+up to sign the outer product of the last $a_{j2}$ and first $b_{i2}$
+times the arc factors. No other ordering contributes, since a
+different starting vertex or a forward skip would shorten the
+path. A single vertex contributes through $Z_{22}$.
+Let $F$ span the $a_{i1}$ reachable from the starting vertices,
+including those vertices. Every direction maps
+$F\oplus\R^{k-s}$ into $F\oplus0$, by the arc rule and the absence
+of a path. So does the maximal rank matrix. Undo the changes of
+basis to get the asserted $L,H$.
+
+It suffices to treat difference rank exactly $k>0$.
+The zero case is immediate and we can take a maximum of
+finitely many bounds. By an orthogonal column change the two
+halves have the form
+\[
+ W_\pm=2^{-1/2}[\,V,\ UX\pm Y\,],
+\]
+where $[V,U]$ is orthogonal and $U,Y$ have $k$ columns.
+Indeed the first $d-k$ columns come from the common kernel
+of the differences, and the average of the remaining columns
+is orthogonal to $V$. Thus $X^\T X+Y^\T Y=I_k$.
+Write the rows of $U,Y$ as $\sqrt{p_i}a_i^\T,\sqrt{p_i}b_i^\T$
+with $\norm{a_i}=1$. By adding the two squared row norms at each
+label we get
+\[
+ \norm{b_i}^2=a_i^\T(I-XX^\T)a_i,\quad
+ \sum_i p_i a_i a_i^\T=I,\quad
+ \sum_i p_i b_i b_i^\T=I-X^\T X .
+\]
+A zero row of $U$ forces a zero row of $Y$ and can be ignored
+in these sums.
+
+For $G_i=a_i b_i^\T$ let
+$\mathcal T(J)=\sum_i p_i\ip{J}{G_i}_F G_i$.
+Then
+\[
+ \max_S|\det(X+U^\T S Y)|
+ \ \ge\ \max_{\norm J_F\le1}|\det(X+\mathcal T(J))|,
+\]
+where $S$ ranges over diagonal sign matrices. Indeed the
+determinant is affine in each coefficient of a rank-one
+direction, and $|\ip{J}{G_i}_F|\le1$. The right side has a
+positive lower bound depending only on $k$. To see uniformity,
+preserve the two matrix sums and $\mathcal T$ while reducing
+to at most $1+2k^2+k^4$ atoms by convex combination in these
+coordinates, since $\sum p_i=k$. This follows by moving the
+weights along an affine dependence until one vanishes. Padding
+by zero weights gives a compact parameter space, on which the
+right side is continuous.
+
+If the maximum on the right were zero, polynomiality would give
+vanishing for all $J$. The range of $\mathcal T$ equals the span
+of the $G_i$ with $p_i>0$ by taking the orthogonal complement of
+its kernel. Apply the rank observation on those indices.
+With $\Pi$ denoting orthogonal projection, we obtain
+\begin{align*}
+ \dim L-\norm{X\Pi_L}_F^2
+ &=\sum_i p_i\norm{\Pi_L b_i}^2
+ \le\sum_{i:b_i\not\perp L}p_i a_i^\T(I-XX^\T)a_i\\
+ &\le \dim H-\norm{\Pi_H X}_F^2
+ \le \dim H-\norm{X\Pi_L}_F^2.
+\end{align*}
+The second inequality uses $\sum_{i:b_i\not\perp L}p_i a_i a_i^\T
+\preceq\Pi_H$, and the last uses $XL\subseteq H$. This contradicts
+$\dim L>\dim H$. Finally $|\det(X+U^\T S Y)|$ is the absolute
+determinant of $[V,UX+SY]$, whose rows are unit. The same product
+bound by $e$ as above proves the proposition.
+\end{proof}

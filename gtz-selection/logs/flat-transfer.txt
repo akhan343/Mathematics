@@ -1,0 +1,8 @@
+2x1, d=2, L=2: 6x3, 8/20 passing, 8 repeated-label singular
+2x1, d=2, L=10: 30x3, 972/4060 passing, 2440 repeated-label singular
+3x2, d=2, L=4: 16x4, 432/1820 passing, 1091 repeated-label singular
+3x2, d=3, L=9: 63x7, 22235661/553270671 passing, 523623123 repeated-label singular
+4x3, d=2, L=14: 70x5, 495616/12103014 passing, 9315686 repeated-label singular
+Paired 8x3, 32/56 passing
+Paired 12x4, 192/495 passing
+Paired 16x5, 1024/4368 passing

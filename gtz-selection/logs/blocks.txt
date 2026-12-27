@@ -1,0 +1,8 @@
+m=3 q=1 starts=20 finite=20 success=20 max=1 seed=0 median=1
+m=4 q=1 starts=20 finite=16 success=16 max=1 seed=18 median=1
+m=5 q=2 starts=20 finite=15 success=13 max=1 seed=8 median=1
+m=6 q=2 starts=20 finite=8 success=6 max=1 seed=1 median=1
+m=7 q=2 starts=20 finite=6 success=3 max=1 seed=3 median=0.99982345
+m=7 q=3 starts=20 finite=8 success=4 max=1 seed=12 median=0.99555967
+m=8 q=3 starts=20 finite=7 success=0 max=0.99999986708 seed=8 median=0.79210203
+m=9 q=4 starts=20 finite=3 success=0 max=0.84038504629 seed=9 median=0.614129

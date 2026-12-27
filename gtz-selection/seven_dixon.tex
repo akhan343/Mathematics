@@ -1,0 +1,408 @@
+\subsection{Eliminating any remaining number of parameters}
+\label{sec:seven-dixon}
+
+The choice of two directions above gives small univariate degrees.
+Here we give a separate elimination which allows an arbitrary
+number of directions at the cost of much larger degrees. The
+method gives bounds even when the set of optimizing points is
+positive dimensional.
+
+\begin{theorem}\label{th:seven-dixon}
+Choose $3\le k\le7$. A failure in rank three exists if and only
+if, for some $7-k$ projective inputs on one of the $123$ maps
+of Corollary~\ref{cor:seven-short}, at least one point on the
+finite list below passes the tests of Theorem~\ref{th:seven}.
+After solving circle power equations of order at most $48$,
+each remaining branch requires real roots of at most one nonzero
+univariate polynomial. Each real root gives at most one candidate tuple
+in the reduced coordinates by field operations. Bounds on the
+degree of each listed polynomial and the order of the matrix
+used to construct it are both given by
+\[
+\begin{array}{c|rrrrr}
+7-k&4&3&2&1&0\\\hline
+\text{bound}&1296&62208&3732480&268738560&25395793920 .
+\end{array}
+\]
+The case $k=7$ also gives a bound on the optimal constant
+of Theorem~\ref{th:limit},
+\[
+                 [\mathbb Q(C_3):\mathbb Q]\le23\,781\,703\,680 .
+\]
+\end{theorem}
+
+\paragraph{A determinant for elimination.}
+We first prove the exact form of the determinant we use, following
+the idea of
+\href{https://doi.org/10.1112/plms/s2-7.1.49}{Dixon's eliminant}.
+Take $d+1$ polynomials $F=(F_0,\ldots,F_d)$ in $d\ge1$ variables
+of coordinate degrees at most $D_i\ge1$. Form a matrix with rows
+\[
+  F(Y_1,\ldots,Y_j,X_{j+1},\ldots,X_d),\qquad 0\le j\le d .
+\]
+Divide its determinant by $\prod_i(X_i-Y_i)$. The quotient is
+polynomial by subtraction of adjacent rows. It has degree less
+than $iD_i$ in $X_i$ and less than $(d+1-i)D_i$ in $Y_i$ by
+counting rows involving each variable. The matrix of coefficients
+in the two lists of monomials in $X$ and $Y$ with those degree
+bounds is square, of order
+\[
+                        M=d!\prod_i D_i .
+\]
+Write $\mathcal D(F)$ for its determinant. If the $F_j$ have a
+common finite zero then $\mathcal D(F)=0$, by evaluating the
+$X$ monomials there. Indeed before division the first row
+vanishes identically in $Y$, and the divisor remains a nonzero
+polynomial in $Y$. The evaluation vector includes a constant one.
+Also $\mathcal D$ is homogeneous of degree $M$ in each of the
+$d+1$ coefficient lists.
+
+Here is a nonvanishing specialization. Take $F_j=E_j$, the
+elementary symmetric functions of the $X_i^{D_i}$, including
+$E_0=1$. Give the $d$ variable powers distinct positive values
+in all orders and take all complex roots, obtaining $M$ tuples.
+Evaluating the quotient at these tuples on both sides gives
+a diagonal matrix with no zero diagonal. To see this, keep row
+zero and take the differences of consecutive original rows. In
+the generating variable $T$ the divided difference row at $i$,
+up to sign, has polynomial
+\[
+ \frac{X_i^{D_i}-Y_i^{D_i}}{X_i-Y_i}\,T
+   \prod_{j<i}(1+Y_j^{D_j}T)\prod_{j>i}(1+X_j^{D_j}T).
+\]
+For different orders there are $a<b$ with $Y_a^{D_a}=X_b^{D_b}$.
+All $d$ difference rows contain $1+X_b^{D_b}T$ besides $T$,
+since either $a<i$ or $b>i$. They belong to a subspace of
+dimension $d-1$. With the same order a changed root kills a row.
+At equal tuples the rows are independent by evaluation at
+$T=-1/X_i^{D_i}$ for the successive $i$, and row zero supplies
+the constant term. The evaluation matrix factors through the
+coefficient matrix, so its full rank proves $\mathcal D(E)\ne0$.
+
+\paragraph{A list of candidate tuples.}
+We record a general use of this determinant. Consider a product of
+circles and real lines of total dimension $d$, and functions $S,B$
+which are polynomials in the affine variables and trigonometric
+polynomials in the angles. Suppose on a neighborhood of a nonempty
+compact maximizing set we have $S,B>0$, the objective is
+$S/\sqrt B$, and all points of that neighborhood are admissible.
+Take the whole maximizing set in that neighborhood, with a
+relatively compact smaller neighborhood whose boundary has
+strictly smaller objective, allowing empty boundary. Suppose each
+angular coordinate has frequency bounds $c_i,2c_i$ for $S,B$
+respectively, with $c_i$ a positive integer, and each
+affine coordinate has degree bounds $1,2$. Write $w_i=c_i$ for
+the former and $w_i=1/2$ for the latter.
+
+Perturb $S$ by a linear combination, with coefficients $\beta$,
+of the constant one, the functions $\sin\theta_i,\cos\theta_i$
+for angular coordinates, and the coordinate functions for
+affine axes. Maximize this perturbed numerator divided by $\sqrt B$
+over the closure of the smaller neighborhood. By compactness
+and uniform convergence the maxima are interior for sufficiently
+small perturbations and every limit point as $\beta\to0$ is a
+maximizing point of the original function.
+For a dense set of coefficients all critical points there are
+nondegenerate. In fact the gradient equations are submersive in
+$\beta$, since at each point the perturbations prescribe arbitrary
+value and first derivatives, also after division by $\sqrt B$.
+Thus their zero set is a smooth manifold of dimension $\dim\beta$.
+The kernel of the differential of projection to $\beta$ consists
+of the tangent vectors with $\beta$ fixed, precisely the nullspace
+of the Hessian in the point variables. The critical
+values have measure zero. For the equal-dimension statement here,
+on each compact coordinate cube cover the singular points by small
+grid cubes of side $h$. On each such cube linearization at a
+singular point puts the image in an $o(h)$ neighborhood of a
+bounded multiple of an $h$-ball in a hyperplane, uniformly by
+continuous differentiability. Summing the $o(h^{\dim\beta})$
+volumes and taking a countable cover proves the assertion.
+
+Use two rational coordinate patches per circle by taking
+$t_i=\tan(\theta_i/2)$ or $\tan((\theta_i-\pi)/2)$.
+Multiply the perturbed numerator and $B$ by
+$Q=\prod_{\text{angles }i}(1+t_i^2)^{c_i}$ and $Q^2$,
+respectively. Call the resulting polynomials $A,L$. Their
+coordinate degrees are at most $2w_i,4w_i$.
+At a nondegenerate perturbed maximum the equations
+\[
+                  F_j=2L\partial_j A-A\partial_j L=0
+                \qquad (1\le j\le d)
+\]
+have invertible Jacobian and coordinate degrees at most
+$D_i=6w_i$. With these degrees put
+\[
+  F_0=U_0+\sum_i U_i t_i,\qquad
+  R=\mathcal D(F_0,F_1+\eta E_1,\ldots,F_d+\eta E_d).
+\]
+Here $E_j$ denotes the specialization above with these $D_i$.
+The polynomial $R$ is nonzero by taking the highest possible
+power of $\eta$ and $F_0=1$.
+
+Before specializing $\beta,U$, take the nonzero coefficient of
+the lowest power of $\eta$.
+For fixed $\beta$ it vanishes whenever $F_0$ vanishes at the
+chosen nondegenerate critical point. Indeed the critical equations
+continue to have a nearby solution under the $\eta$ perturbation
+by the implicit function theorem. Adjust $U_0$ continuously for
+that solution and divide by the chosen power before passing to
+the limit. Use this argument at all the nondegenerate perturbed
+maxima.
+
+In the resulting polynomial retain only the coefficient of its
+first $\beta$ monomial in lexicographic order, yielding a nonzero
+homogeneous polynomial $R_*(U)$ of degree $M$. This operation
+can be implemented as a limit using the same perturbations for
+all patches. Take the successive $\beta_i$ asymptotic to
+$u^{N_i}$ as $u\downarrow0$, with $N_i$ successively decreasing
+powers of a base larger than all the degrees in $\beta$.
+Distinct monomials give distinct powers of $u$ in lexicographic
+order. Nondegenerate choices are dense, so these asymptotics can
+be imposed simultaneously by taking relative errors tending to
+zero. Along a subsequence the maximizing points converge in a
+patch containing the limit at finite coordinates. Let $t$ be their
+limit. For every $U_1,\ldots,U_d$, adjust $U_0$ as above and
+divide by the lowest power of $u$. It follows that
+\[
+                       U_0+\sum_i t_i U_i\quad\text{divides }R_*.
+\]
+
+These linear factors give a univariate recipe. Choose rational
+vectors $a,b$ with $R_*(b)\ne0$ and with
+$R_*(a+zb)$ having as many distinct complex roots as for an
+indeterminate $a$. This number is computed by a gcd with the
+derivative over the rational function field in $a$. Such choices
+exist. Over $\C$, every distinct irreducible factor after this
+substitution has positive $z$ degree, since $R_*$ is homogeneous
+and $R_*(b)\ne0$. Substitution is an invertible change over
+$\C[a,z]$, so over $\C(a)$ the distinct factors remain relatively
+prime and separable. The exceptional specializations are contained
+in the zeros of finitely many nonzero polynomials by the
+discriminants and resultants. The number of distinct roots is
+maximal precisely when all distinct factors have simple disjoint
+roots on the line after removal of their multiplicities. Indeed
+each factor retains its degree because of the choice of $b$.
+One finite rule is to try $b$ on the integer grid $0,\dots,M$
+in each coordinate, then maximize the distinct root count for $a$
+on the grid $0,\dots,2M^2$, using univariate gcds. The resultant
+of the product of distinct factors on the line and its derivative
+is a nonzero polynomial in $a$ of degree at most $2M^2$ by the
+Sylvester determinant. The grid suffices by repeated univariate
+interpolation.
+
+For each real root $z$ of multiplicity $m$ take the gradient in
+$U$ of the $(m-1)$-st directional derivative of $R_*$ along $b$
+at $a+zb$. If its first component is nonzero, divide the
+remaining components by it to obtain a candidate tuple. Every
+real linear factor normalized as above yields its tuple by the
+product rule. Indeed if $R_*=\ell^m H$ at a root of the
+factor $\ell$, the gradient equals
+$m!\,\ell(b)^{m-1}H(a+zb)\nabla\ell$,
+where $\ell(b)H(a+zb)\ne0$. Test the candidates in the original
+inequalities.
+The construction uses one univariate polynomial per patch even
+when the unperturbed critical equations have common components.
+
+\paragraph{Directions on the charts.}
+We apply this construction using the following explicit rules.
+Columns $v$ are indexed by the fifteen edges. On used pairs
+take ternary columns $v\in\{-1,0,1\}^{15}$ in the kernel of
+the eight signed incidence rows, zero at unused pairs and with
+first nonzero entry positive. Let $s=2$ if every triangle has
+even support intersection and $s=1$ otherwise. For $s=2$ the
+support is a cut, as seen from the triangles through vertex zero.
+Use the direction $v/s$ in the edge angles. A full turn of its
+parameter changes the entries only by a vertex sign switch, so
+all comparisons and the objective are single valued.
+For an affine edge use the corresponding unit column with $s=1$.
+
+Define the weight of a cycle to be $\sum_{e\in C}|v_e|/s$.
+For an angular column take the least integer $c$ bounding
+the weights of triangles, pentads and hexads, and satisfying
+\[
+  2c\ge p_0+p_j+2|v_{0j}|/s \qquad (1\le j\le5),
+\]
+where $p_i$ is the largest pentad weight omitting $i$.
+Assign $c=1$ to the affine columns. Order the columns by
+$(c,e,s,v)$, using the edge index $0,\ldots,14$ for an affine
+column and $e=15$ otherwise. Greedily retain independent columns
+until there are seven. These span all directions needed for the
+chart. Indeed the affine columns come first and the remaining
+columns span the real kernel on the used edges. There the
+reducible equations are a connected torus by the unit pivots.
+Equivalently one can solve on the free angles over the reals
+and use the pivot equations for the rest, so any such basis
+covers the solutions modulo switches.
+
+Keep the first $k$ parameters variable and fix the others by
+the $7-k$ supplied inputs. The latter are all angular. Use the
+usual rational circle parameter for the phase with argument
+equal to the supplied angle divided by its $s$. The cycle
+polynomials, their squares and the determinant tests are
+trigonometric polynomials in the variable angles with integral
+frequencies, by the switch property. For the objective take
+$S=\epsilon\sum_i f_i$ and $B=L$ from
+Theorem~\ref{th:pentad}, trying both signs, so the mass is
+$3-S/(2\sqrt B)$. The frequency bounds are $c,2c$ for $S,B$,
+including the squared edge terms by the definition of $c$.
+In an affine coordinate the degrees are at most one and two,
+since a cycle omitting one endpoint does not involve that edge.
+
+In particular the tests at a candidate require no choice of
+square roots for half angles. In a cycle monomial, expand each
+cosine into its two exponential terms. A column with $s=2$
+contributes an even signed sum of numerators in every term,
+so all exponents of the variable phases are integers. The same
+holds for squared edges. Thus these tests use only field
+operations and sign comparisons in the reduced coordinates.
+For example, a strict test $y<\sqrt B$ with $B>0$ asks for
+$y<0$ or $y^2<B$. To exhibit actual matrix entries one can
+choose either half-angle lift, since the two choices differ
+only by a vertex switch.
+
+\paragraph{Choosing additional equations.}
+Suppose a failure exists. Fix a chart and inputs containing
+a global minimum as in Theorem~\ref{th:seven-two}. Take the
+sign $\epsilon$ for this minimum. The set of global minima
+with these inputs and sign is compact by the same compactness
+argument. In particular no pentad can vanish on a limiting
+minimum, so the sign persists. Of these minima choose one
+with as many contacts as possible.
+Each of the $123$ supports gives every omitted triple at least
+two contact neighbors even from its eight designated triples.
+This count is checked in the code below. Thus by the argument
+of Theorem~\ref{th:strictdet} every noncontact has strictly
+negative determinant at every minimum on the chart. There are
+at most three additional contacts by the upper count of eleven.
+
+Try all choices of at most three additional triples. If a chosen
+triple contains an affine edge, write that edge as a cosine of
+a variable angle, possible at the chosen point by positive
+semidefiniteness. The bound $c=1$ remains valid for the resulting
+frequencies. For each additional triple try all four equations
+\eqref{eq:seventorus}. Each gives a row on the $k$ variables
+with entries
+\[
+             (v_e\pm v_f\pm v_g)/s
+\]
+read separately in each column. These entries are integers by
+the switch property. Unconverted affine variables have zero
+columns here.
+
+Let $h$ be the row rank. Choose independent rows and take the
+leftmost pivot columns by row reduction. The absolute determinant
+$\Delta$ of the pivot submatrix is at most $h!2^h\le48$,
+since all entries have absolute value at most two, as verified
+below. Use $\Delta=1$ for $h=0$. In multiplicative form, first
+set free phases to one. Take all $\Delta$-th roots prescribed
+for pivot phases by the adjugate equations, retaining only
+solutions to the entire chosen system. For each such translate
+use tangent directions given by the primitive integer columns
+of the nullspace obtained by giving one free coordinate a
+positive value and all other free coordinates zero. Each column
+is scaled separately to make it primitive. Real linear
+combinations cover the free angles. Indeed at any solution
+subtract a real null vector lifting arbitrary arguments for
+the free phases. This leaves a solution with free phases one,
+enumerated above. The unconverted affine coordinates simply
+remain real.
+
+On the translate containing our chosen minimum all the prescribed
+contacts have vanishing determinant and are positive semidefinite
+by the angle equations. Thus they remain contacts even at a
+singular point of the determinant equations. At every global
+minimum on this translate with the chosen sign all other
+determinants must still be strictly negative. Otherwise there
+is an additional contact at a minimum with the same chart,
+inputs and sign. The scalar conditions are strict as well.
+Consequently the compact set attaining the optimum is contained
+in the interior of the admissible region on this product of
+circles and lines. A relatively compact neighborhood with the
+boundary property used above exists by taking a sufficiently
+small closed neighborhood of that set. Compactness here follows
+also directly by taking the inverse image of the original compact
+set, since the new angle variables are compact and the remaining
+affine variables are unchanged.
+
+\paragraph{Degree arithmetic.}
+There remain $d=k-h$ variables. If $d=0$ test the translate
+itself. Otherwise for a primitive free column $b$ use the bound
+$w=\sum_i c_i|b_i|$. The triangle inequality for frequencies
+gives the required bounds $w,2w$. For surviving affine axes we
+may use $w=1/2$, doing so in the table only when $h=0$.
+Indeed when $h=0$ every affine axis survives, since a triple
+through such an edge would have coefficient $\pm1$ there.
+The following are upper bounds on the product of the $d$ values
+of $w$.
+\[
+\begin{array}{c|rrrr}
+ k \backslash h&0&1&2&3\\\hline
+ 3&1&6&5&1\\
+ 4&2&12&20&11\\
+ 5&4&36&100&65\\
+ 6&8&96&400&594\\
+ 7&18&432&2058&4563
+\end{array}
+\]
+The verifier \path{python3 -IB experiments/seven_dixon.py}
+checks the table using just integers. It enumerates ternary
+directions on the free edges, solving the eight equations on
+the others. It forms all possible additional rows, removing
+overall signs and duplicates. It tests every independent subset
+of at most three such rows, even allowing different choices
+from the same triple. In reduced row echelon form, for free
+column $j$ take the least common multiple of the denominators
+in column $j$, and multiply the associated rational null vector
+by this integer. This gives precisely the primitive directions
+above. At $k=7$ the numbers of independent subsets checked
+at sizes zero through three are $123,3927,61220,615372$.
+
+For each $k$, taking the largest $d!6^d\prod_i w_i$ over $h$
+gives the first bounds in Theorem~\ref{th:seven-dixon}.
+The determinant construction supplies a successful candidate on
+at least one translate whenever a global minimum below one
+exists. Conversely every successful candidate gives a failure
+by Theorem~\ref{th:seven}.
+
+\paragraph{The degree of the optimal mass.}
+Take $k=7$. If $C_3=1$ there is nothing to prove. Otherwise
+the attained mass is $1/C_3$, by Theorem~\ref{th:attained}.
+For a smaller bound on its algebraic degree, use the determinant
+again with $D_i=4w_i$ and the $d+1$ equations
+\[
+       F_0=L-z A^2,\qquad F_j=\partial_j F_0\quad(1\le j\le d).
+\]
+At a nondegenerate perturbed optimum with $z=L/A^2$, the
+Jacobian in $(z,t)$ is invertible. The first row has sole
+nonzero entry $-A^2$. At fixed $z$, the Hessian of $F_0$
+is $A^2$ times the Hessian of $L/A^2$ there, nonsingular by
+nondegeneracy and positivity of $A,L$. Perturb all equations
+by $\eta E_j$, including $j=0$. The resulting determinant
+is nonzero by its highest $\eta$ coefficient. The same implicit
+function and lowest coefficient argument gives a nonzero
+polynomial vanishing at the limiting $z=B/S^2$, of degree
+at most
+\[
+               (d+1)!4^d\prod_i w_i ,
+\]
+since each equation is affine in $z$.
+
+All phase equations are now homogeneous in multiplicative
+coordinates. The translate uses $\Delta$-th roots of unity.
+Thus the real polynomial coefficients lie in the real part of
+$\mathbb Q(\mathrm i,\zeta_\Delta)$ for a primitive root
+$\zeta_\Delta$, by the integral cycle frequencies and rational
+circle formulas. This field of real elements has degree at
+most $\Delta$ for odd $\Delta$, and at most $\Delta/2$ for
+even $\Delta$, using $\zeta_\Delta^{\Delta/2}=-1$ in the latter
+case and complex conjugation in both. Hence the field degrees
+for $h=0,1,2,3$ are at most $1,1,7,47$. Multiply by these
+bounds and by two for the square root in $1/C_3=3-1/(2\sqrt z)$.
+The largest result is $23\,781\,703\,680$ as claimed.
+
+The proof is conventional, with external integer checks of the
+finite direction data. The program does not evaluate the large
+symbolic determinants or decide whether any candidate passes.
+The bounds on matrix size apply to individual determinants.
+They do not bound the total cost of polynomial arithmetic by
+those same numbers.

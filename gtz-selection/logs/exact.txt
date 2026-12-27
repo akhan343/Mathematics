@@ -1,0 +1,775 @@
+simplex83 8 3 bounds 1 1 56
+hyper83 8 3 bounds 586671/262144 293339/131072 56
+glue84 8 4 bounds 775961/131072 1551929/262144 70
+hyper93 9 3 bounds 31289/8192 125157/32768 84
+glue94 9 4 bounds 134503/32768 16813/4096 126
+graph126 12 6 bounds 45693/32768 365555/262144 924
+binary128 12 8 bounds 1 1 495
+three94 9 4 bounds 43201/32768 21601/16384 126
+five105 10 5 bounds 56393/32768 451153/262144 252
+binary128 n=12 r=8 sets=495 bases=192 pass_one=192 upper_ties=192 lower=1 upper=1 kind=bounds
+five105 n=10 r=5 sets=252 bases=160 pass_one=10 upper_ties=0 lower=56393/32768 upper=451153/262144 kind=bounds
+glue84 n=8 r=4 sets=70 bases=54 pass_one=4 upper_ties=0 lower=775961/131072 upper=1551929/262144 kind=bounds
+glue94 n=9 r=4 sets=126 bases=90 pass_one=6 upper_ties=0 lower=134503/32768 upper=16813/4096 kind=bounds
+graph126 n=12 r=6 sets=924 bases=432 pass_one=144 upper_ties=0 lower=45693/32768 upper=365555/262144 kind=bounds
+hyper83 n=8 r=3 sets=56 bases=56 pass_one=4 upper_ties=0 lower=586671/262144 upper=293339/131072 kind=bounds independent_sextuples=27
+hyper93 n=9 r=3 sets=84 bases=84 pass_one=6 upper_ties=0 lower=31289/8192 upper=125157/32768 kind=bounds independent_sextuples=81
+simplex83 n=8 r=3 sets=56 bases=32 pass_one=32 upper_ties=32 lower=1 upper=1 kind=bounds
+three94 n=9 r=4 sets=126 bases=81 pass_one=12 upper_ties=0 lower=43201/32768 upper=21601/16384 kind=bounds
+checked 9 certificates covering 2189 subsets
+hyper83 lower_accept 2 upper_below 56 upper_equal 0
+hyper93 lower_accept 1 upper_below 84 upper_equal 0
+glue84 lower_accept 1 upper_below 70 upper_equal 0
+glue94 lower_accept 1 upper_below 126 upper_equal 0
+simplex83 lower_accept 32 upper_below 24 upper_equal 32
+graph126 lower_accept 24 upper_below 924 upper_equal 0
+binary128 lower_accept 192 upper_below 303 upper_equal 192
+three94 lower_accept 3 upper_below 126 upper_equal 0
+five105 lower_accept 2 upper_below 252 upper_equal 0
+rejected omission - missing subset
+rejected duplicate - duplicate subset
+rejected zero vector - invalid probe
+rejected false strict claim - invalid upper probe
+rejected rank loss - invalid upper probe
+rejected lower bound too high - failed lower bound
+rejected wrong vector - invalid upper probe
+maxvol fails, alternative passes at n=4 r=2
+equal lengths, n=6 r=3, max |det| before scaling 17640 winners [(0, 2, 3), (1, 2, 3), (0, 1, 4), (0, 1, 5), (2, 4, 5), (3, 4, 5)] GTZ passes [(0, 2, 4), (1, 3, 4), (1, 2, 5), (0, 3, 5)]
+design determinants -18144 1469664
+coefficients for 441 K 68/9 80/9 10 4891/252 -4255/252 -1294/63
+value of 441 K at (1,-1,0) -83/28
+passing triples (zero-based) [(0, 3, 4), (1, 3, 4), (0, 2, 5), (1, 2, 5), (1, 4, 5)]
+8 3 weighted False PASS, best excess approx 1.5723e-15
+8 4 weighted False PASS, best excess approx 1.4751e-15
+9 3 weighted False PASS, best excess approx 7.5578e-16
+9 4 weighted False PASS, best excess approx 1.8075e-15
+6 3 weighted True PASS, best excess approx 2.1078e-15
+12 3 weighted False PASS, best excess approx 3.3774e-15
+supports 1716 singular 414 positive 69 chains 49680
+all 1716 supports covered, dependent 414 without positive interpolant 1233 positive 69
+verified 49680 maximal chains and 298080 prefix incidences
+chain limitation, design determinant 20736 passing triples 10 6 common triples 0
+Normalized graph population {'clique': 34, 'cycle': 15, 'large': 60, 'nonpositive': 388, 'path': 312, 'single': 251, 'two': 30}
+Minimum of 64 scaled path determinants 833
+Regenerated all six extension types and 144 completions
+s=39/50  gap=123/25000  total lower=113/20  upper=45/8  contradiction=1/40
+tested 32768 signings, retained 6144
+counts by number of disjoint positive packings {3: 5760, 5: 384}
+degrees=(5, 4, 4) certified_boxes=20 coefficients=3000
+lower_bound=3668724830173948199/163840000000000000000000 > 0
+Bernstein certificate verified with scale 1250000000000000000, 12 boxes, 1440 strict integer coefficient checks
+a: scale 4096, 2 boxes, 686 positive coefficients
+b: scale 4096, 2 boxes, 686 positive coefficients
+c: scale 16777216, 8 boxes, 2744 positive coefficients
+d: scale 16777216, 7 boxes, 2401 positive coefficients
+e: scale 16777216, 11 boxes, 3773 positive coefficients
+a: scale 55296, 3 boxes, 1029 positive coefficients
+b: scale 55296, 1 boxes, 343 positive coefficients
+c: scale 3057647616, 6 boxes, 2058 positive coefficients
+d: scale 3057647616, 5 boxes, 1715 positive coefficients
+e: scale 3057647616, 2 boxes, 686 positive coefficients
+a: scale 1097440, 3 boxes, 1029 positive coefficients
+b: scale 1097440, 1 boxes, 343 positive coefficients
+c: scale 1204374553600, 8 boxes, 2744 positive coefficients
+d: scale 1204374553600, 16 boxes, 5488 positive coefficients
+e: scale 1204374553600, 9 boxes, 3087 positive coefficients
+a: scale 3764768, 5 boxes, 1715 positive coefficients
+b: scale 3764768, 1 boxes, 343 positive coefficients
+c: scale 14173478093824, 12 boxes, 4116 positive coefficients
+d: scale 14173478093824, 10 boxes, 3430 positive coefficients
+e: scale 14173478093824, 2 boxes, 686 positive coefficients
+Original cubic
+H 10 boxes, 10290 coefficients, lower bound 10073/819200
+H²−radicand 25 boxes, 25725 coefficients, lower bound 21351/671088640
+Relaxed cubic
+H 3 boxes, 3087 coefficients, lower bound 620699/16588800
+H²−radicand 9 boxes, 9261 coefficients, lower bound 1097276533771/208735410585600
+Increased quadratic term
+H 3 boxes, 3087 coefficients, lower bound 45938187/219488000
+H²−radicand 18 boxes, 18522 coefficients, lower bound 333174894302673/30831988572160000
+Shifted original cubic
+H 40 boxes, 41160 coefficients, lower bound 15560669/48189030400
+H²−radicand 55 boxes, 56595 coefficients, lower bound 607435113797/1857746120713699328
+Operator square and identities verified symbolically in 16 variables.
+FourthBernstein.lean verified 1715 root coefficients and 10290 positive final coefficients on [2, 2, 8, 7, 11] boxes.
+RelaxedBernstein.lean verified 1715 root coefficients and 5831 positive final coefficients on [3, 1, 6, 5, 2] boxes.
+Cyclic volume average is 824101/1600000 at 7/8 and -1352/3125 at 1.
+Quartic identities verified with final upper bound (-37/2700) B.
+Contraction normalization, 19 interpolation points
+Newton recursion, 64 interpolation points
+Cubic and quadratic correction, 320 interpolation points
+Endpoint signs, 7 polynomial identities and interval slack 1/1976
+Quadratic case: 47 boxes, 96726 positive coefficients
+All three generated Lean files match.
+Start/High: 3 left, 3 right boxes, 12348 positive coefficients
+Boost/Low: 18 left, 11 right boxes, 71001 positive coefficients
+All seven generated Lean files match.
+All 495 coefficients of the harmonic quartic vanish.
+26 boxes, 53508 positive coefficients [(0, 6), (1, 20)]
+98 boxes, 391020 positive coefficients [(0, 6), (2, 11), (3, 21), (4, 11), (5, 16), (6, 13), (7, 7), (8, 5), (9, 3), (10, 5)]
+All 24 generated Lean files match.
+Passed all six interpolated budget vertices and the large-coordinate case.
+Checked the sign cases in all 720 weight orderings.
+Distinct exact sharp allocations reconstructed 30
+All 20 shifted triples checked. Singular PSD triples [(0, 1, 5), (0, 3, 5), (1, 2, 3), (1, 3, 4), (1, 3, 5)]
+Boxes 26 coefficients 53508 minimum 692315468695591/7347017779200000000
+Boxes 98 coefficients 391020 minimum 25142800509840100043280659/1307181295118598678815703040000
+Corrected cubic, cyclic subdivision boxes 7 minimum 191/14520
+Corrected cubic, cyclic subdivision boxes 65 minimum 64984859789263/1545403175257767936
+27 boxes, 55566 positive coefficients [(0, 10), (1, 17)]
+21 boxes, 74088 positive coefficients [(2, 6), (3, 3), (4, 3), (5, 4), (6, 5)]
+23 boxes, 78204 positive coefficients [(0, 8), (7, 1), (8, 5), (9, 5), (10, 3), (11, 1)]
+All 26 generated Lean files match.
+Boxes 27 coefficients 55566 minimum 75499028199753211/1667328900139008000000
+Boxes 21 coefficients 74088 minimum 68610918801697725485351348768146997889/417165656298338631396439883776000000000000
+Boxes 23 coefficients 78204 minimum 53993513422419539921815867589/424842019716494989983744000000000
+Endpoint values 58363399/30517578125000 -5786425152737/1000000000000000000
+8 boxes, 16464 positive coefficients [(0, 3), (1, 5)]
+13 boxes, 41160 positive coefficients [(2, 6), (3, 6), (4, 1)]
+14 boxes, 49392 positive coefficients [(5, 4), (6, 5), (7, 3), (8, 1), (9, 1)]
+13 boxes, 53508 positive coefficients [(10, 2), (11, 8), (12, 3)]
+28 boxes, 102900 positive coefficients [(13, 6), (14, 2), (15, 1), (16, 4), (17, 3), (18, 7), (19, 1), (20, 4)]
+40 boxes, 131712 positive coefficients [(21, 16), (22, 8), (23, 1), (24, 8), (25, 7)]
+Reproduced six search paths.
+All 54 generated Lean files match.
+Boxes 8 coefficients 16464 minimum 33122079605713/73728000000000000
+Boxes 13 coefficients 41160 minimum 1484166360122386942205597/178120883699712000000000000
+Boxes 14 coefficients 49392 minimum 1241584940404108956496018045437361/648518346341351424000000000000000000
+Boxes 13 coefficients 53508 minimum 832194589009/186624000000000000
+Boxes 28 coefficients 102900 minimum 365636693041/256000000000000
+Boxes 40 coefficients 131712 minimum 36610553926988953852136670917679517853/1224037392359812039390003200000000000000000
+All variance intervals passed. 395136 strict signs.
+k=5 R=34 z=3 min at 5 = 20089/4936800
+k=6 R=40 z=61/20 min at 2 = 23720047/17772480000
+k=8 R=80 z=31/10 min at 3 = 29100193/16587648000
+k=16 R=180 z=79/25 min at 6 = 440190283492639/421170750000000000
+k=32 R=420 z=51/16 min at 14 = 88698790567033/148920716387942400
+k=128 R=600 z=16/5 min at 57 = 27033258800092727/27988101504000000000
+k=256 R=700 z=93/29 min at 115 = 13339767665693247/104470795776771522560
+k=2048 R=5000 z=106/33 min at 921 = 115176625577933527301921/1264267819121558333423616000
+All integer-grid and coefficient checks passed.
+binary128 rows=12 rank=8 sets=495 bases=192 marginals=3797 threshold=81/133 selected=(1, 3, 5, 7, 8, 9, 10, 11)
+five105 rows=10 rank=5 sets=252 bases=160 marginals=638 threshold=11/16 selected=(0, 4, 5, 7, 9)
+glue84 rows=8 rank=4 sets=70 bases=54 marginals=163 threshold=11/14 selected=(3, 4, 6, 7)
+glue94 rows=9 rank=4 sets=126 bases=90 marginals=256 threshold=99/128 selected=(3, 4, 7, 8)
+graph126 rows=12 rank=6 sets=924 bases=432 marginals=2510 threshold=11/18 selected=(1, 6, 7, 8, 10, 11)
+hyper83 rows=8 rank=3 sets=56 bases=56 marginals=93 threshold=43/49 selected=(5, 6, 7)
+hyper93 rows=9 rank=3 sets=84 bases=84 marginals=130 threshold=43/49 selected=(5, 7, 8)
+simplex83 rows=8 rank=3 sets=56 bases=32 marginals=93 threshold=43/49 selected=(5, 6, 7)
+three94 rows=9 rank=4 sets=126 bases=81 marginals=256 threshold=99/128 selected=(0, 3, 6, 8)
+cyclic rows=6 rank=3 sets=20 bases=20 marginals=42 threshold=43/49 selected=(1, 3, 4)
+weighted rows=8 rank=4 sets=70 bases=25 marginals=163 threshold=1155/3406 selected=(3, 4, 6, 7)
+dense rows=12 rank=9 sets=220 bases=220 marginals=4017 threshold=156/361 selected=(0, 1, 2, 4, 6, 8, 9, 10, 11)
+balanced rows=16 rank=8 sets=12870 bases=704 marginals=39203 threshold=108/209 selected=(8, 9, 10, 11, 12, 13, 14, 15)
+holes 012 013 014 015 023  orbit=180  equations=12
+holes 012 013 014 015 234  orbit=60  equations=12
+holes 012 013 014 023 024  orbit=180  equations=12
+holes 012 013 014 023 025  orbit=360  equations=12
+holes 012 013 014 023 045  orbit=360  equations=12
+holes 012 013 014 023 123  orbit=180  equations=12
+holes 012 013 014 023 124  orbit=360  equations=12
+holes 012 013 014 023 125  orbit=720  equations=12
+holes 012 013 014 023 145  orbit=360  equations=12
+holes 012 013 014 023 234  orbit=360  equations=12
+holes 012 013 014 023 235  orbit=360  equations=12
+holes 012 013 014 023 245  orbit=720  equations=12
+holes 012 013 014 025 035  orbit=360  equations=12
+holes 012 013 014 025 125  orbit=180  equations=12
+holes 012 013 014 025 135  orbit=360  equations=12
+holes 012 013 014 025 234  orbit=360  equations=12
+holes 012 013 014 025 235  orbit=720  equations=12
+holes 012 013 014 025 345  orbit=360  equations=28
+holes 012 013 014 234 235  orbit=180  equations=12
+holes 012 013 014 235 245  orbit=180  equations=12
+holes 012 013 023 045 123  orbit=60  equations=12
+holes 012 013 023 045 124  orbit=360  equations=12
+holes 012 013 023 045 145  orbit=180  equations=12
+holes 012 013 023 124 134  orbit=360  equations=12
+holes 012 013 023 124 135  orbit=360  equations=12
+holes 012 013 023 124 145  orbit=720  equations=12
+holes 012 013 023 124 345  orbit=360  equations=12
+holes 012 013 023 145 245  orbit=180  equations=12
+holes 012 013 024 034 125  orbit=360  equations=12
+holes 012 013 024 034 145  orbit=180  equations=12
+holes 012 013 024 035 045  orbit=72  equations=12
+holes 012 013 024 035 125  orbit=720  equations=12
+holes 012 013 024 035 145  orbit=360  equations=12
+holes 012 013 024 035 234  orbit=720  equations=12
+holes 012 013 024 035 245  orbit=720  equations=12
+holes 012 013 024 125 345  orbit=120  equations=28
+holes 012 013 024 134 234  orbit=72  equations=12
+holes 012 013 024 134 235  orbit=360  equations=12
+holes 012 013 024 134 245  orbit=720  equations=12
+holes 012 013 024 135 245  orbit=360  equations=12
+holes 012 013 024 145 235  orbit=360  equations=26
+holes 012 013 024 145 345  orbit=720  equations=12
+holes 012 013 045 145 234  orbit=180  equations=12
+Distinct kernels checked 15504 families in 43 orbits.
+repeated 01  additional hole 024  equations=12
+repeated 01  additional hole 025  equations=12
+repeated 01  additional hole 034  equations=12
+repeated 01  additional hole 035  equations=12
+repeated 01  additional hole 045  equations=12
+repeated 01  additional hole 124  equations=12
+repeated 01  additional hole 125  equations=12
+repeated 01  additional hole 134  equations=12
+repeated 01  additional hole 135  equations=12
+repeated 01  additional hole 145  equations=12
+repeated 01  additional hole 234  equations=12
+repeated 01  additional hole 235  equations=12
+repeated 01  additional hole 245  equations=28
+repeated 01  additional hole 345  equations=12
+Repeated kernels checked 90 patterns and 14 extra holes.
+Fourteen with repeated kernels checked 98 systems.
+holes 015 024 035 125 134 234  orbit=180  ['I', 'outside']
+holes 015 034 124 145 235 345  orbit=180  ['II']
+holes 014 015 024 135 234 235  orbit=60  ['III']
+holes 013 023 045 124 125 345  orbit=30  ['inconsistent']
+holes 012 013 014 015 023 024  orbit=360  equations=12
+holes 012 013 014 015 023 045  orbit=90  equations=12
+holes 012 013 014 015 023 123  orbit=90  equations=12
+holes 012 013 014 015 023 124  orbit=360  equations=12
+holes 012 013 014 015 023 145  orbit=90  equations=12
+holes 012 013 014 015 023 234  orbit=360  equations=12
+holes 012 013 014 015 023 245  orbit=360  equations=12
+holes 012 013 014 015 234 235  orbit=90  equations=12
+holes 012 013 014 023 024 034  orbit=30  equations=12
+holes 012 013 014 023 024 035  orbit=360  equations=12
+holes 012 013 014 023 024 123  orbit=360  equations=12
+holes 012 013 014 023 024 125  orbit=180  equations=12
+holes 012 013 014 023 024 134  orbit=360  equations=12
+holes 012 013 014 023 024 135  orbit=720  equations=12
+holes 012 013 014 023 024 345  orbit=180  equations=12
+holes 012 013 014 023 025 045  orbit=360  equations=12
+holes 012 013 014 023 025 123  orbit=360  equations=12
+holes 012 013 014 023 025 124  orbit=720  equations=12
+holes 012 013 014 023 025 134  orbit=720  equations=12
+holes 012 013 014 023 025 135  orbit=720  equations=12
+holes 012 013 014 023 025 145  orbit=720  equations=12
+holes 012 013 014 023 025 345  orbit=360  equations=12
+holes 012 013 014 023 045 123  orbit=360  equations=12
+holes 012 013 014 023 045 124  orbit=720  equations=12
+holes 012 013 014 023 045 125  orbit=720  equations=12
+holes 012 013 014 023 045 145  orbit=360  equations=12
+holes 012 013 014 023 045 234  orbit=360  equations=12
+holes 012 013 014 023 045 235  orbit=360  equations=12
+holes 012 013 014 023 045 245  orbit=720  equations=12
+holes 012 013 014 023 123 234  orbit=90  equations=12
+holes 012 013 014 023 123 235  orbit=90  equations=12
+holes 012 013 014 023 123 245  orbit=360  equations=12
+holes 012 013 014 023 124 234  orbit=360  equations=12
+holes 012 013 014 023 124 235  orbit=720  equations=12
+holes 012 013 014 023 124 345  orbit=360  equations=12
+holes 012 013 014 023 125 135  orbit=360  equations=12
+holes 012 013 014 023 125 145  orbit=720  equations=12
+holes 012 013 014 023 125 234  orbit=720  equations=12
+holes 012 013 014 023 125 235  orbit=720  equations=12
+holes 012 013 014 023 125 245  orbit=720  equations=12
+holes 012 013 014 023 125 345  orbit=720  equations=20
+holes 012 013 014 023 145 234  orbit=360  equations=12
+holes 012 013 014 023 145 235  orbit=360  equations=12
+holes 012 013 014 023 145 245  orbit=720  equations=12
+holes 012 013 014 023 234 235  orbit=360  equations=12
+holes 012 013 014 023 234 245  orbit=720  equations=12
+holes 012 013 014 023 235 245  orbit=720  equations=12
+holes 012 013 014 023 245 345  orbit=360  equations=12
+holes 012 013 014 025 035 045  orbit=60  equations=12
+holes 012 013 014 025 035 125  orbit=720  equations=12
+holes 012 013 014 025 035 145  orbit=360  equations=12
+holes 012 013 014 025 035 234  orbit=360  equations=12
+holes 012 013 014 025 035 235  orbit=360  equations=12
+holes 012 013 014 025 035 245  orbit=720  equations=12
+holes 012 013 014 025 125 234  orbit=180  equations=12
+holes 012 013 014 025 125 345  orbit=180  equations=28
+holes 012 013 014 025 135 234  orbit=360  equations=28
+holes 012 013 014 025 135 235  orbit=360  equations=12
+holes 012 013 014 025 135 245  orbit=720  equations=12
+holes 012 013 014 025 234 235  orbit=720  equations=12
+holes 012 013 014 025 234 345  orbit=360  equations=20
+holes 012 013 014 025 235 245  orbit=180  equations=12
+holes 012 013 014 025 235 345  orbit=720  equations=12
+holes 012 013 014 234 235 245  orbit=180  equations=12
+holes 012 013 014 235 245 345  orbit=60  equations=12
+holes 012 013 023 045 123 145  orbit=90  equations=12
+holes 012 013 023 045 124 134  orbit=360  equations=12
+holes 012 013 023 045 124 135  orbit=360  equations=20
+holes 012 013 023 045 124 145  orbit=720  equations=12
+holes 012 013 023 045 124 345  orbit=360  equations=12
+holes 012 013 023 124 134 234  orbit=60  equations=12
+holes 012 013 023 124 134 235  orbit=360  equations=12
+holes 012 013 023 124 134 245  orbit=720  equations=12
+holes 012 013 023 124 135 145  orbit=360  equations=12
+holes 012 013 023 124 135 245  orbit=720  equations=12
+holes 012 013 023 124 145 245  orbit=180  equations=12
+holes 012 013 023 124 145 345  orbit=720  equations=12
+holes 012 013 024 034 125 135  orbit=180  equations=12
+holes 012 013 024 034 125 145  orbit=720  equations=12
+holes 012 013 024 034 125 345  orbit=180  equations=20
+holes 012 013 024 034 145 235  orbit=90  equations=28
+holes 012 013 024 035 045 125  orbit=360  equations=12
+holes 012 013 024 035 125 145  orbit=720  equations=12
+holes 012 013 024 035 125 235  orbit=360  equations=12
+holes 012 013 024 035 125 345  orbit=720  equations=30
+holes 012 013 024 035 145 234  orbit=720  equations=20
+holes 012 013 024 035 145 245  orbit=720  equations=12
+holes 012 013 024 035 234 235  orbit=120  equations=12
+holes 012 013 024 035 234 345  orbit=360  equations=12
+holes 012 013 024 035 245 345  orbit=360  equations=12
+Fourteen with distinct kernels checked 90 parity and 4 angle orbits.
+Orbit counts from Burnside's lemma [43, 94]
+15 triples, 0 distinct-line survivors, 1260 marked repeated-line cases, all excluded
+14 triples, 450 distinct-line survivors, 8820 marked repeated-line cases, all excluded
+015 024 035 125 134 234 180 ['I', 'outside']
+015 034 124 145 235 345 180 ['II']
+014 015 024 135 234 235 60 ['III']
+013 023 045 124 125 345 30 ['inconsistent']
+Projection identities I and II verified by integer interpolation
+r=1 m=5 n=2 c=2/5 q=1 pad=0 lifted bases=2/2 grid minima=12,16
+r=1 m=5 n=5 c=1 q=1 pad=1 lifted bases=5/5 grid minima=28,36
+r=1 m=5 n=10 c=2 q=1 pad=3 lifted bases=10/10 grid minima=56,76
+r=1 m=3 n=3 c=1 q=1 pad=0 lifted bases=3/3 grid minima=24,24
+r=2 m=7 n=3 c=1/7 q=3 pad=0 lifted bases=3/3 grid minima=4,15
+r=2 m=7 n=9 c=1 q=3 pad=2 lifted bases=25/36 grid minima=25,47
+r=2 m=7 n=16 c=2 q=3 pad=4 lifted bases=81/120 grid minima=50,78
+r=2 m=4 n=6 c=1 q=2 pad=2 lifted bases=5/15 grid minima=24,40
+r=3 m=10 n=6 c=1/10 q=6 pad=0 lifted bases=19/20 grid minima=3,21
+r=3 m=10 n=15 c=1 q=6 pad=4 lifted bases=285/455 grid minima=29,51
+r=3 m=10 n=25 c=2 q=6 pad=5 lifted bases=1331/2300 grid minima=57,89
+r=3 m=5 n=10 c=1 q=3 pad=5 lifted bases=24/120 grid minima=24,48
+r=4 m=14 n=10 c=1/14 q=10 pad=0 lifted bases=171/210 grid minima=3,36
+r=4 m=14 n=23 c=1 q=10 pad=6 lifted bases=4576/8855 grid minima=41,77
+r=4 m=14 n=37 c=2 q=10 pad=8 lifted bases=31433/66045 grid minima=82,133
+r=4 m=6 n=15 c=1 q=4 pad=9 lifted bases=96/1365 grid minima=24,64
+16 exact comparisons passed, 38069 lifted bases among 79564 row sets
+rank 3 mass 4/5 coefficient 1.118034 rounding slack 6289/312500000000
+step to 4 has slack 206300969/1000000000000000
+rank 4 mass 5619729/10000000 coefficient 1.333959 rounding slack 7738854912449/10000000000000000000
+step to 5 has slack 80800049/250000000000000
+rank 5 mass 1861367/5000000 coefficient 1.638963 rounding slack 3505597249423/5000000000000000000
+step to 6 has slack 51088767/70000000000000
+rank 6 mass 473607/2000000 coefficient 2.054973 rounding slack 1645351469503/2000000000000000000
+(0, 1) squared inverse norm 10
+(0, 2) shifted determinant -50
+(0, 3) shifted determinant -320
+(1, 2) shifted determinant -80
+(1, 3) shifted determinant -50
+(2, 3) squared inverse norm 5/4
+Grid 1/16 degree
+h >= 80, product <= 31/10, transfer 18/5, distance loss 14 degrees
+Boxes outside domain 3, using one, two, three choices [5, 31, 15]
+Two sets of nine strictly positive Bernstein coefficients
+h >= 286, product <= 293/100, transfer 303/100, distance loss 4 degrees
+Boxes outside domain 8, using one, two, three choices [8, 70, 34]
+Two sets of nine strictly positive Bernstein coefficients
+h >= 720, product <= 73/25, transfer 297/100, distance loss 2 degrees
+Boxes outside domain 6, using one, two, three choices [8, 61, 29]
+Two sets of nine strictly positive Bernstein coefficients
+h >= 6000, product <= 291/100, transfer 73/25, distance loss 1/4 degrees
+Boxes outside domain 7, using one, two, three choices [9, 68, 33]
+Two sets of nine strictly positive Bernstein coefficients
+Transfer schedule and depth-41 threshold verified
+h >= 80, verified 415 angular boxes and 4096 transfer intervals
+h >= 286, verified 703 angular boxes and 4096 transfer intervals
+h >= 720, verified 649 angular boxes and 4096 transfer intervals
+h >= 6000, verified 655 angular boxes and 4096 transfer intervals
+7 contacts 225 labelled 8 orbits
+8 contacts 96 labelled 4 orbits
+table row 1 orbit 36 tests beyond column rank []
+table row 2 orbit 36 tests beyond column rank [('isolated pair', 30)]
+table row 3 orbit 9 tests beyond column rank [('missing difference', 63)]
+table row 4 orbit 36 tests beyond column rank []
+table row 5 orbit 72 tests beyond column rank [('missing difference', 63)]
+table row 6 orbit 6 tests beyond column rank []
+table row 7 orbit 18 tests beyond column rank []
+table row 8 orbit 12 tests beyond column rank [('missing difference', 63)]
+eight orbit 18 tests beyond column rank []
+eight orbit 6 tests beyond column rank [('full mask', 63)]
+eight orbit 36 tests beyond column rank [('missing difference', 63)]
+eight orbit 36 tests beyond column rank [('missing difference', 63)]
+Series-parallel certificates match generator.
+one-exchange (5, 3) bases 8 tensor rank 6 complete sets 1
+seven-edge (7, 4) bases 21 tensor rank 12 complete sets 1
+nine-edge (9, 5) bases 55 tensor rank 20 complete sets 1
+three-paths (6, 4) bases 12 tensor rank 8 complete sets 0
+mixed (9, 4) bases 29 tensor rank 20 complete sets 1
+Maximum-volume neighborhood determinants [-32400, -382320, -382320, -226800, -382320, -382320, -226800, -226800, -226800, -6836400] successful triples [(1, 3, 5), (1, 4, 5), (2, 3, 5), (2, 4, 5)]
+Exterior charts by number of inside labels {3: 8, 2: 8}
+Word, multiplicity, inside labels [('+----', 5, 3), ('+---+', 5, 2), ('+--+-', 5, 3), ('+-+-+', 1, 6)]
+Exact example checks {'joined': 40}
+Pentad identity verified on both cycle orientations.
+Angle sign branches by number of inequalities {1: 64, 2: 416, 3: 32}
+Eight-family orbits 63 closed (0, 1, 4, 11, 13, 17, 18, 19) additional support (0, 1, 2, 4, 6, 9, 11, 16)
+9 orbits 107 using extra 1
+10 orbits 89 using extra 1
+11 orbits 38 using extra 0
+Chart counts by closed support, twist bit and unconstrained edges [((False, 0, 0), 76), ((False, 0, 1), 288), ((False, 0, 2), 144), ((True, 0, 3), 31), ((True, 1, 3), 31)]
+Total charts 570 maximum exponent row sum 5
+Checks per chart: all signed exponent identities and eight exact determinant zeros.
+One rational point per chart tested. Obstructions: []
+Eight-contact exceptional orbit [(0, 1, 4, 11, 13, 17, 18, 19)]
+Eight-contact orbit sizes [(90, 1), (120, 1), (180, 5), (360, 19), (720, 37)]
+Contacts 8 orbits 63 misses [(0, 1, 4, 11, 13, 17, 18, 19)]
+Contacts 9 orbits 107 misses [(0, 1, 2, 4, 6, 9, 11, 16, 18)]
+Contacts 10 orbits 89 misses [(0, 1, 2, 4, 5, 8, 9, 13, 16, 19)]
+Contacts 11 orbits 38 misses []
+Supports by free sign bits [(2, 17), (3, 37), (4, 9), (5, 1)]
+Full-rank sign classes 539 rank seven 1
+Charts by exceptional, twist and omitted columns [((False, 0, 0), 76), ((False, 0, 1), 288), ((False, 0, 2), 144), ((True, 0, 3), 31), ((True, 1, 3), 31)]
+Total charts 570
+Independent rational charts checked 570
+Strict-neighbor families covered away from the special support 9 106
+Strict-neighbor families covered away from the special support 10 81
+Strict-neighbor families covered away from the special support 11 37
+After complement and automorphism reduction 46 supports and 284 charts [(0, 72), (1, 186), (2, 26)]
+Forced-triangle classes by outcome and omitted pairs [(('four', 0), 34), (('four', 1), 111), (('four', 2), 15), (('kept', 0), 38), (('kept', 1), 75), (('kept', 2), 10), (('special', 2), 1)]
+Submitted charts checked 570 maximum exponent row sum 5
+Reduced keys for seven.py --chart SUPPORT SIGN 0
+0 0 0
+0 1 0
+2 0 0
+2 1 0
+3 0 0
+3 1 0
+4 0 0
+5 0 0
+7 0 0
+7 1 0
+8 0 0
+9 0 0
+9 1 0
+11 0 0
+11 1 0
+12 0 0
+12 1 0
+13 0 0
+13 1 0
+13 2 0
+13 3 0
+14 0 0
+14 3 0
+15 0 0
+15 1 0
+16 0 0
+16 1 0
+17 0 0
+17 1 0
+23 0 0
+23 1 0
+24 0 0
+24 1 0
+24 2 0
+24 3 0
+27 0 0
+27 2 0
+28 0 0
+28 1 0
+29 0 0
+29 1 0
+29 2 0
+29 3 0
+30 0 0
+30 1 0
+31 0 0
+31 1 0
+31 2 0
+31 3 0
+32 0 0
+32 1 0
+32 2 0
+32 3 0
+33 0 0
+33 1 0
+34 0 0
+35 0 0
+35 1 0
+36 0 0
+36 1 0
+37 0 0
+37 3 0
+38 0 0
+38 3 0
+41 0 0
+41 1 0
+41 2 0
+41 3 0
+42 0 0
+42 1 0
+42 2 0
+42 3 0
+45 0 0
+45 2 0
+45 7 0
+46 1 0
+46 2 0
+46 3 0
+46 4 0
+46 5 0
+46 6 0
+46 7 0
+47 0 0
+47 3 0
+49 0 0
+49 3 0
+50 0 0
+50 1 0
+50 5 0
+51 0 0
+51 2 0
+52 0 0
+52 3 0
+53 0 0
+53 1 0
+53 2 0
+53 3 0
+54 0 0
+54 1 0
+54 3 0
+54 4 0
+54 7 0
+55 0 0
+55 2 0
+55 4 0
+55 6 0
+56 0 0
+56 2 0
+59 0 0
+59 1 0
+59 3 0
+59 5 0
+60 0 0
+60 1 0
+60 2 0
+60 6 0
+60 7 0
+61 0 0
+61 1 0
+61 2 0
+61 3 0
+62 0 0
+62 1 0
+seven-search.txt 1 (0, 0, 0) positive determinant
+seven-search.txt 2 (0, 0, 0) positive determinant
+seven-search.txt 3 (0, 0, 0) nonpositive projection scale
+seven-search.txt 5 (0, 0, 0) positive determinant
+seven-search.txt 6 (0, 0, 0) positive determinant
+seven-search.txt 7 (0, 1, 0) positive determinant
+seven-search.txt 43 (0, 7, 0) mass gap fails
+seven-search.txt 84 (1, 5, 0) mass gap fails
+seven-search.txt 126 (1, 12, 0) positive determinant
+seven-search.txt 288 (5, 3, 0) positive determinant
+seven-search.txt 296 (6, 1, 0) positive determinant
+seven-search.txt 373 (7, 6, 0) positive determinant
+seven-search.txt 2662 (54, 3, 0) mass gap fails
+Verified rejections 13 {'positive determinant': 9, 'nonpositive projection scale': 1, 'mass gap fails': 3}
+seven-mass.txt 1 (0, 0, 0) nonpositive projection scale
+seven-mass.txt 2 (0, 0, 0) positive determinant
+seven-mass.txt 4 (0, 0, 0) positive determinant
+seven-mass.txt 14 (0, 0, 0) nonpositive projection scale
+seven-mass.txt 162 (0, 3, 0) nonpositive projection scale
+seven-mass.txt 417 (1, 0, 0) mass gap fails
+seven-mass.txt 20989 (53, 1, 0) mass gap fails
+Verified rejections 7 {'nonpositive projection scale': 3, 'positive determinant': 2, 'mass gap fails': 2}
+Six base inputs (Fraction(1, 4), Fraction(-2, 5), Fraction(3, 7), Fraction(4, 3), Fraction(-5, 9), Fraction(6, 11))
+Charts by number of unused edges [(0, 38), (1, 75), (2, 10)]
+Complete one-dimensional checks [('additional roots', 3734), ('excluded', 123), ('fibers', 123), ('primary roots', 1322), ('sign tests', 15168)]
+Charts by affine count and number of mixed residual triples [((0, 1), 7), ((0, 2), 15), ((0, 3), 16), ((1, 1), 75), ((2, 0), 10)]
+Sample count 123 largest candidate count bound 194
+At the six-row optimum by volume [Fraction(46656, 1), Fraction(260496, 1), Fraction(129600, 1), Fraction(0, 1)]
+0 [Fraction(46656, 1), Fraction(400464, 1), Fraction(790560, 1), Fraction(436752, 1)] None
+1 [Fraction(260496, 1), Fraction(2761776, 1), Fraction(6302448, 1), Fraction(3930768, 1)] None
+2 [Fraction(129600, 1), Fraction(1949184, 1), Fraction(5489856, 1), Fraction(3930768, 1)] None
+3 [Fraction(0, 1), Fraction(129600, 1), Fraction(519696, 1), Fraction(436752, 1)] None
+Exact comparisons [('inconclusive', 83), ('selected', 85), ('sets', 932), ('shells', 84)]
+First positive root strictly between 1.4457 and 1.4458
+012 013 024 034 125 135 245 345 signs 576 surviving 512
+012 013 024 035 045 125 134 145 234 235 signs 1920 surviving 1920
+024 025 034 035 124 125 134 135 245 345 signs 272 surviving 0
+012 013 024 035 045 125 134 145 234 235 345 signs 672 surviving 0
+012 013 014 015 023 045 123 145 234 235 245 345 signs 16 surviving 16
+012 013 014 015 023 045 124 135 234 235 245 345 signs 0 surviving 0
+012 013 014 023 024 034 125 135 145 235 245 345 signs 0 surviving 0
+012 013 014 023 025 045 124 135 145 234 235 345 signs 0 surviving 0
+012 013 024 035 045 125 134 135 145 234 235 245 signs 192 surviving 0
+012 013 024 035 045 125 134 145 234 235 245 345 signs 0 surviving 0
+014 015 024 025 045 134 135 145 234 235 245 345 signs 8 surviving 0
+023 024 035 045 123 124 135 145 234 235 245 345 signs 8 surviving 0
+024 025 034 035 045 124 125 134 135 145 234 235 signs 256 surviving 0
+Exactly 3 of 13 orbits pass the necessary sign tests.
+Projective polynomial identities verified
+Orders 720 representatives 60
+Nonnegative multiplier terms 1569
+Uniform sign assignments up to row switches 372
+1 neighbors, exclusions by signability 0 by edge sign 81
+2 neighbors, exclusions by signability 54 by edge sign 270
+034 045 125 135 234 245 free pairs 02 35 counts 120 22 0 0
+035 045 124 135 234 245 free pairs 02 25 34 counts 60 8 0 0
+035 045 124 145 234 235 free pairs 02 13 25 34 counts 30 8 0 0
+035 045 125 134 234 245 free pairs 02 35 counts 120 22 1 0
+36 labelled patterns checked
+Single dependency (0, 1, 2) assignments 120
+Cross coverage [(6, 50), (7, 360), (8, 792), (9, 678), (10, 216), (11, 24)] survivors [(10, 12)]
+Single dependency (3, 4, 5) assignments 120
+Cross coverage [(6, 50), (7, 288), (8, 402), (9, 180), (10, 24)] survivors []
+Double dependency, assignments 48 old subsets [(8, 54), (9, 6)]
+Contact count, matches, labelled families, family-sign pairs
+9 1 6 6
+9 2 1 4
+10 2 1 3
+Covered subsets [(6, 297), (7, 2850), (8, 12222)]
+Support size and forced repetitions [((6, 6), 12), ((7, 3), 12), ((8, 1), 54), ((8, 2), 36)]
+Pentad determinant factor -1
+Rank-one contacts at twelve, cells 44
+Discharged cells {'f0': 19, 'polynomial': 1, 'w3': 3, 'w2': 3, 'w34': 16, 'w5': 1, 'f1': 1} terminal sums 17037
+One system with an uncovered pair has an identically zero pentad.
+System  47    copies  1    terminal tests  3267
+System  43    copies  1    terminal tests  2280
+System  19    copies  1    terminal tests   900
+System  20    copies  1    terminal tests   515
+System  41    copies  1    terminal tests  2578
+System  42    copies  1    terminal tests  4364
+System  44    copies  1    terminal tests  1496
+System  45    copies  1    terminal tests  1096
+System  46    copies  1    terminal tests  2112
+System  48    copies  1    terminal tests  1325
+System  57    copies  4    terminal tests    32
+System  58    copies  4    terminal tests    27
+System  77    copies  1    terminal tests   453
+System  80    copies  1    terminal tests   850
+System  96    copies  1    terminal tests  2705
+System 356    copies  6    terminal tests 30702
+System 362    copies 12    terminal tests  1091
+System 363    copies 12    terminal tests   716
+Closed cells 197 representatives 61
+Discharged cells {'pentad': 142, 'polynomial': 51, 'gap': 4} terminal tests 56509
+161 orbits, 77520 families, 386 systems, 197 closed cells.
+Systems and cells {('systems', 12, 3): 3290, ('uncovered', 'pentad'): 124, ('systems', 12, 4): 96, ('systems', 13, 3): 264, ('uncovered', 'polynomial'): 19, ('systems', 14, 2): 496, ('uncovered', 'gap'): 2, ('systems', 13, 2): 3379, 'cells': 4795, ('systems', 14, 1): 1430, ('systems', 15, 1): 384, ('systems', 15, 0): 128}
+Unused pair 19 {'signed involution': 4, 'flat': 6, 'discriminant': 1, 'affine signs': 1, 'empty': 1, 'zero sum': 6} terminal tests 22450
+Four free variables 27 {'relation of size 8': 10, 'relation of size 12': 5, 'pentads': 6, 'dual pentads': 3, 'dual gap': 1, 'gap': 2} terminal tests 2064604
+Lower dimensions after complementary selection 692
+Verified {'pentad': 331, 'sign': 277, 'gap bound': 69, 'gap': 15} terminal half-interval tests 118184
+All twelve-contact cells discharged.
+Cell enumeration {'families': 29, 'branches': 568, (1, 0, 2): 14, (2, 0, 2): 102, (3, 0, 2): 71, (3, 0, 3): 12, (2, 1, 2): 56, (3, 1, 2): 35, (3, 1, 3): 29}
+Certificates {'sign': 187, 'pentad': 90, 'polynomial': 36, 'p': 67, 'split': 32, 'order': 1, 'tangent': 3} terminal tests 42573
+No rank-one block at eleven contacts.
+720 ordered domains, 728 certified pieces {(2, 2): 152, (2, 3): 25, (3, 2): 455, (3, 3): 90, (3, 4): 2, (4, 4): 1, (4, 3): 3}
+No failure with a rank-one contact and three matched doubles.
+Enumeration {'patterns': 12, 'cells': 2443, (0, 0): 18, (1, 0): 409, (2, 0): 758, (2, 1): 49}
+Checks {'sign': 1211, 'terminals': 632080, 'pentad': 99, 'polynomial': 287, 'split': 26, 'order': 60, 'grad': 2, 'p': 3}
+Enumeration {'patterns': 2, 'cells': 199, (2, 0): 171, (2, 1): 14}
+Checks {'sign': 215, 'terminals': 79128, 'order': 8, 'split': 2, 'p': 16, 'polynomial': 2}
+Enumeration {'patterns': 3, 'cells': 549, (2, 0): 461, (2, 1): 44}
+Checks {'sign': 277, 'terminals': 409440, 'slope': 40, 'combo': 159, 'split': 15, 'p': 139, 'smalldis': 11, 'order': 18, 'polynomial': 61, 'slopedis': 9, 'small': 3}
+Independent cycle reconstruction 63 directions and 252 polynomial checks
+k 3 independent row sets [123, 898, 2879, 4265] products [1, 6, 5, 1] degrees [1296, 432, 30, 1]
+k 4 independent row sets [123, 1530, 8835, 29226] products [2, 12, 20, 11] degrees [62208, 15552, 1440, 66]
+k 5 independent row sets [123, 2260, 19771, 106041] products [4, 36, 100, 65] degrees [3732480, 1119744, 129600, 4680]
+k 6 independent row sets [123, 3128, 38477, 299924] products [8, 96, 400, 594] degrees [268738560, 89579520, 12441600, 769824]
+k 7 independent row sets [123, 3927, 61220, 615372] products [18, 432, 2058, 4563] degrees [25395793920, 14511882240, 1920360960, 141927552]
+Relative squared-objective degrees [11890851840, 8918138880, 1517322240, 140175360]
+Absolute C_3 degrees [23781703680, 17836277760, 21242511360, 13176483840]
+rank 1 (variables, exponent, constraints, growth, steps) (2, 5, 8, 257, 3) (5, 12, 4, 1731, 62)
+rank 2 (variables, exponent, constraints, growth, steps) (9, 9, 30, 58081, 33) (19, 12, 11, 126855, 230)
+rank 3 (variables, exponent, constraints, growth, steps) (24, 13, 87, 79803883, 139) (105, 12, 50, 8496603, 1262)
+rank 4 (variables, exponent, constraints, growth, steps) (50, 17, 343, 618305852025, 393) (1101, 12, 437, 592026627, 13214)
+covered dimension tuples 128954
+conditional threshold checks 1152
+ordered grid checks 3360
+2x1, d=2, L=2: 6x3, 8/20 passing, 8 repeated-label singular
+2x1, d=2, L=10: 30x3, 972/4060 passing, 2440 repeated-label singular
+3x2, d=2, L=4: 16x4, 432/1820 passing, 1091 repeated-label singular
+3x2, d=3, L=9: 63x7, 22235661/553270671 passing, 523623123 repeated-label singular
+4x3, d=2, L=14: 70x5, 495616/12103014 passing, 9315686 repeated-label singular
+Paired 8x3, 32/56 passing
+Paired 12x4, 192/495 passing
+Paired 16x5, 1024/4368 passing
+Small auxiliary example with L=1 outside the theorem's L>=2 hypothesis
+n=2 k=1 L=1 N=2 M=4 D=8 rows=[(0, 3), (0, 4)] / sqrt(25)
+  G=100 W W^t, W W^t projection rank 8, diagonal 1/2, pair distances^2 max 1, sum 6
+  B=25/32  b_I(a=k)>=17/14  b_I(a<k)>=2  transfer b(W)/(2D)>=17/224
+  exhaustive: 12870 choices, 12870 representatives
+    a<k dense   singular     1017, invertible     1408
+    a<k sparse  singular      360, invertible      864
+    a=k         singular     2720, invertible     3888
+    a>k         singular     2613, invertible        0
+  exact bracket 2048/341 <= b(W) < 4096/681
+  upper bound witness (zero-based, R P Q, plus before minus) (0, 1, 4, 7, 10, 11, 12, 13)
+Examples within the theorem's hypotheses
+n=2 k=1 L=2 N=2 M=8 D=12 rows=[(0, 7), (0, 1)] / sqrt(50)
+  G=400 W W^t, W W^t projection rank 12, diagonal 1/2, pair distances^2 max 1, sum 6
+  B=25/49  b_I(a=k)>=1208/441  b_I(a<k)>=2  transfer b(W)/(2D)>=1/12
+  exhaustive: 2704156 choices, 75228 representatives
+    a<k dense   singular    71808, invertible    28096
+    a<k sparse  singular    25248, invertible    15744
+    a=k         singular   442528, invertible   310784
+    a>k         singular  1809948, invertible        0
+  exact bracket 2048/293 <= b(W) < 4096/585
+  upper bound witness (zero-based, R P Q, plus before minus) (2, 3, 4, 7, 8, 11, 12, 14, 18, 19, 20, 21)
+n=2 k=1 L=4 N=5 M=40 D=50 rows=[(0, 6), (0, 8)] / sqrt(100)
+  G=4000 W W^t, W W^t projection rank 50, diagonal 1/2, pair distances^2 max 2/5, sum 6
+  B=25/32  b_I(a=k)>=1210/31  b_I(a<k)>=20  transfer b(W)/(2D)>=1/5
+  sample: 5 choices, 5 representatives
+    a<k dense   singular        0, invertible        1
+    a<k sparse  singular        1, invertible        1
+    a=k         singular        0, invertible        1
+    a>k         singular        1, invertible        0
+n=3 k=1 L=2 N=10 M=60 D=80 rows=[(0, 7), (0, 1), (0, 0)] / sqrt(50)
+  G=2000 W W^t, W W^t projection rank 80, diagonal 1/2, pair distances^2 max 1/5, sum 6
+  B=50/147  b_I(a=k)>=38040/2009  b_I(a<k)>=90  transfer b(W)/(2D)>=951/8036
+  sample: 6 choices, 6 representatives
+    a<k dense   singular        0, invertible        1
+    a<k sparse  singular        1, invertible        1
+    a=k         singular        1, invertible        1
+    a>k         singular        1, invertible        0
+n=4 k=2 L=2 N=10 M=80 D=100 rows=[(0, -6), (1, 6), (1, 8), (0, 8)] / sqrt(100)
+  G=4000 W W^t, W W^t projection rank 100, diagonal 1/2, pair distances^2 max 2/5, sum 12
+  B=25/64  b_I(a=k)>=605/21  b_I(a<k)>=20  transfer b(W)/(2D)>=1/10
+  sample: 7 choices, 7 representatives
+    a<k dense   singular        0, invertible        2
+    a<k sparse  singular        1, invertible        1
+    a=k         singular        1, invertible        1
+    a>k         singular        1, invertible        0
+All exact checks passed.
+rank per block 2 blocks 3 denominator 2 profiles 178 passed 68 failed 856
+rank per block 2 blocks 4 denominator 50 profiles 720 passed 482 failed 12388
+rank per block 2 blocks 3 denominator 18 profiles 178 passed 169 failed 755
+d 2 count threshold 65536 rounding cases 3125
+d 3 count threshold 884736 rounding cases 3125
+d 4 count threshold 8388608 rounding cases 3125
+d 5 count threshold 65536000 rounding cases 3125
+d 6 count threshold 452984832 rounding cases 3125
+d 7 count threshold 2877292544 rounding cases 3125
+d 8 count threshold 17179869184 rounding cases 3125
+passed 54 reciprocal and 6 low-aspect exact budget assemblies
+d=2 t=3 den=2 full order=6 compressed order=4
+  lambda=1/13 profiles=178 selections=924 pass=68 fail=856 shifted_singular=0 minimum_equals_lambda=0
+  lambda=1/6 profiles=178 selections=924 pass=2 fail=922 shifted_singular=18 minimum_equals_lambda=18
+  lambda=1/3 profiles=178 selections=924 pass=2 fail=922 shifted_singular=0 minimum_equals_lambda=0
+d=2 t=4 den=50 full order=8 compressed order=4
+  lambda=1/17 profiles=720 selections=12870 pass=578 fail=12292 shifted_singular=0 minimum_equals_lambda=0
+  lambda=1/4 profiles=720 selections=12870 pass=2 fail=12868 shifted_singular=96 minimum_equals_lambda=0
+d=2 t=3 den=18 full order=6 compressed order=4
+  lambda=1/13 profiles=178 selections=924 pass=169 fail=755 shifted_singular=0 minimum_equals_lambda=0
+  lambda=1/18 profiles=178 selections=924 pass=169 fail=755 shifted_singular=1 minimum_equals_lambda=1
+  lambda=1/3 profiles=178 selections=924 pass=0 fail=924 shifted_singular=0 minimum_equals_lambda=0
+Full inertia checked once per profile. Strict positivity checked for every selection.
+All exact tests passed, including coefficient sign changes and the contrast split.
+() () singular
+(0,) (0,) floor exactly 1
+(0,) (1,) floor exactly 1
+(0,) (2,) floor exactly 1
+(1,) (0,) floor exactly 1
+(1,) (1,) floor exactly 1
+(1,) (2,) floor exactly 1
+(2,) (0,) floor exactly 1
+(2,) (1,) floor exactly 1
+(2,) (2,) floor exactly 1
+(0, 1) (0, 1) singular
+(0, 1) (0, 2) singular
+(0, 1) (1, 2) singular
+(0, 2) (0, 1) singular
+(0, 2) (0, 2) floor exactly 1
+(0, 2) (1, 2) floor exactly 1
+(1, 2) (0, 1) singular
+(1, 2) (0, 2) floor exactly 1
+(1, 2) (1, 2) floor exactly 1
+19 tested, 13 exact ties at one, 6 singular.

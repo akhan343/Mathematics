@@ -1,0 +1,47 @@
+Small auxiliary example with L=1 outside the theorem's L>=2 hypothesis
+n=2 k=1 L=1 N=2 M=4 D=8 rows=[(0, 3), (0, 4)] / sqrt(25)
+  G=100 W W^t, W W^t projection rank 8, diagonal 1/2, pair distances^2 max 1, sum 6
+  B=25/32  b_I(a=k)>=17/14  b_I(a<k)>=2  transfer b(W)/(2D)>=17/224
+  exhaustive: 12870 choices, 12870 representatives
+    a<k dense   singular     1017, invertible     1408
+    a<k sparse  singular      360, invertible      864
+    a=k         singular     2720, invertible     3888
+    a>k         singular     2613, invertible        0
+  exact bracket 2048/341 <= b(W) < 4096/681
+  upper bound witness (zero-based, R P Q, plus before minus) (0, 1, 4, 7, 10, 11, 12, 13)
+Examples within the theorem's hypotheses
+n=2 k=1 L=2 N=2 M=8 D=12 rows=[(0, 7), (0, 1)] / sqrt(50)
+  G=400 W W^t, W W^t projection rank 12, diagonal 1/2, pair distances^2 max 1, sum 6
+  B=25/49  b_I(a=k)>=1208/441  b_I(a<k)>=2  transfer b(W)/(2D)>=1/12
+  exhaustive: 2704156 choices, 75228 representatives
+    a<k dense   singular    71808, invertible    28096
+    a<k sparse  singular    25248, invertible    15744
+    a=k         singular   442528, invertible   310784
+    a>k         singular  1809948, invertible        0
+  exact bracket 2048/293 <= b(W) < 4096/585
+  upper bound witness (zero-based, R P Q, plus before minus) (2, 3, 4, 7, 8, 11, 12, 14, 18, 19, 20, 21)
+n=2 k=1 L=4 N=5 M=40 D=50 rows=[(0, 6), (0, 8)] / sqrt(100)
+  G=4000 W W^t, W W^t projection rank 50, diagonal 1/2, pair distances^2 max 2/5, sum 6
+  B=25/32  b_I(a=k)>=1210/31  b_I(a<k)>=20  transfer b(W)/(2D)>=1/5
+  sample: 5 choices, 5 representatives
+    a<k dense   singular        0, invertible        1
+    a<k sparse  singular        1, invertible        1
+    a=k         singular        0, invertible        1
+    a>k         singular        1, invertible        0
+n=3 k=1 L=2 N=10 M=60 D=80 rows=[(0, 7), (0, 1), (0, 0)] / sqrt(50)
+  G=2000 W W^t, W W^t projection rank 80, diagonal 1/2, pair distances^2 max 1/5, sum 6
+  B=50/147  b_I(a=k)>=38040/2009  b_I(a<k)>=90  transfer b(W)/(2D)>=951/8036
+  sample: 6 choices, 6 representatives
+    a<k dense   singular        0, invertible        1
+    a<k sparse  singular        1, invertible        1
+    a=k         singular        1, invertible        1
+    a>k         singular        1, invertible        0
+n=4 k=2 L=2 N=10 M=80 D=100 rows=[(0, -6), (1, 6), (1, 8), (0, 8)] / sqrt(100)
+  G=4000 W W^t, W W^t projection rank 100, diagonal 1/2, pair distances^2 max 2/5, sum 12
+  B=25/64  b_I(a=k)>=605/21  b_I(a<k)>=20  transfer b(W)/(2D)>=1/10
+  sample: 7 choices, 7 representatives
+    a<k dense   singular        0, invertible        2
+    a<k sparse  singular        1, invertible        1
+    a=k         singular        1, invertible        1
+    a>k         singular        1, invertible        0
+All exact checks passed.

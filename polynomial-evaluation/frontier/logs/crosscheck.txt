@@ -1,0 +1,6 @@
+verified 40
+verified 52
+verified 66
+verified 42
+verified 44 at 59 centers
+All program values and all active Jacobian entries match modulo 1000000007

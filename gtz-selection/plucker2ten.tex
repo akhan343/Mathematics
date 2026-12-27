@@ -1,0 +1,125 @@
+\subsection{Five rank-one patterns at ten contacts}
+\label{sec:rankone-ten}
+
+\begin{theorem}\label{th:rankone-ten}
+Suppose the minimum in Theorem~\ref{th:curvature} is below one
+and the fewest contacts among minimizers is ten. At a minimizer
+with ten contacts let $S$ be a rank-one contact, if one exists.
+In the notation of Section~\ref{sec:rankone-eleven} exactly two
+doubles are contacts. Index their matches by $0,1$. Then the
+single $\{S_2,X_0,X_1\}$ is absent.
+\end{theorem}
+
+\begin{proof}
+Write $b,c,d$ for the numbers of contact doubles, contact
+singles and the indicator of a contact on $X$. Thus
+$c=9-b-d$, with $b\le2$ by Theorem~\ref{th:matched}.
+As in the proof of Theorem~\ref{th:rankone-eight}, the row
+and column sums $n_i,n^i$ of the indicator matrix of the
+contact singles satisfy
+\[
+  3-b+\one_{i<b}\le n_i,n^i\le\min(c+d-3,3-d).
+\]
+Here the argument using positive spanning works for any count
+of contacts. The extra bound $3-d$ follows by excluding a
+complete four-set in both configurations, using
+Theorem~\ref{th:nocomplete}.
+
+Record the absent singles by $\mathcal H$ as before.
+If $b=2$, assume for contradiction that $(2,2)\notin\mathcal H$.
+Enumerate the possible $\mathcal H$ of size $b+d$ subject to
+these conditions, modulo transposition and simultaneous
+permutations preserving the set of matched indices. In each
+orbit there is an orientation covering every pair by a contact.
+Indeed each pair in $X$ occurs by the positive column sums.
+A cross pair can be uncovered only if some row has just one
+contact single. This requires $b=2$ and row $2$. The single
+must omit column $2$, as either other omission would put
+the cross pair in a double. Hence the two positions $(2,0)$
+and $(2,1)$ are absent. For the transposed pattern to have
+an uncovered pair as well, both $(0,2)$ and $(1,2)$ must
+also be absent. This contradicts $b+d\le3$.
+Thus the angular enumeration of Section~\ref{sec:rankone-eleven}
+applies. There are $12$ patterns. Clipping gives $2443$ cells,
+and reduction by signed permutations leaves
+\[
+ \begin{array}{c|rrrr}
+   (b,d)&(0,0)&(1,0)&(2,0)&(2,1)\\\hline
+   \#&18&409&758&49
+ \end{array}
+\]
+representatives of dimension three.
+
+Apply the gap and product certificates of
+Section~\ref{sec:rankone-eleven}. That section's arguments
+use the number of contacts only to specify the cells.
+For the stationarity test used here, a branch marked
+\texttt{grad} omits the products and checks
+\[
+    p\,512^2\Delta+
+      \frac{128^3 n}{\pi}\left(S_*\Delta'-2\Delta S_*'\right)
+      \ge0 ,
+\]
+where $p$ is a positive integer. The program verifies that
+the indicated tangent preserves the determinant identities
+of every single contact and of $X$ when present, and fixes
+the block on $S$. The derivative term therefore vanishes
+at a minimizer by \eqref{eq:rank1tangent}.
+The equality of this stationarity test with the expression
+checked in Fourier coordinates follows from the frequency
+normalizations in that section.
+
+The external integer check is
+\lean{python3 -IB experiments/plucker2ten.py -j 2}.
+The data in \lean{experiments/plucker2ten.txt} specify the
+tests and any needed subdivisions. The verifier reconstructs
+the cells, checks their coverage and tests all $1234$
+representatives. The counts are $99$ zero pentads, $287$
+direct gap tests, $1211$ opposite sign tests, $63$ gap
+or product tests on specified pieces and two gradient tests.
+There are $26$ edge bisections and $632080$ terminal tests.
+Each representative gives a contradiction to the necessary
+conditions of Theorem~\ref{th:pentad}, proving the assertion.
+\end{proof}
+
+Under the stated hypotheses, if a rank-one contact does occur,
+the remaining patterns, modulo the indicated symmetries, are
+\[
+\begin{array}{c|l}
+d&\mathcal H\setminus\{(2,2)\}\\\hline
+0&\{(0,0)\},\quad\{(0,1)\},\quad\{(0,2)\}\\
+1&\{(0,0),(1,1)\},\quad\{(0,1),(1,0)\}.
+\end{array}
+\]
+Indeed for $d=0$ there is just one other absence. For $d=1$
+all three row and column sums must be two. This step still
+allows five patterns and the case of no rank-one contacts.
+
+\begin{corollary}\label{cor:unique-ten}
+Under the hypotheses of Theorem~\ref{th:rankone-ten}, at most
+one of the ten contact blocks has rank one.
+\end{corollary}
+\begin{proof}
+Call two contacts adjacent if they share a pair. Every rank-one
+contact must have degree two in this graph, by the theorem.
+In the five patterns just listed the degrees, counted with
+multiplicity, are as follows. The columns give the numbers of
+contacts of degrees two through six.
+\[
+\begin{array}{c|l|rrrrr}
+ d&\mathcal H\setminus\{(2,2)\}&2&3&4&5&6\\\hline
+ 0&\{(0,0)\}&1&5&3&1&0\\
+ 0&\{(0,1)\}&1&2&7&0&0\\
+ 0&\{(0,2)\}&1&3&5&1&0\\
+ 1&\{(0,0),(1,1)\}&1&4&4&0&1\\
+ 1&\{(0,1),(1,0)\}&1&0&8&0&1
+\end{array}
+\]
+For a direct count, let $m_{ij}$ be the number of contacts
+containing a pair $i,j$. A triple has degree
+$\sum_{\{i,j\}\subset T}(m_{ij}-1)$. The three pairs in $S$
+have multiplicities $1,2,2$, the pair in $X$ opposite $X_j$
+has multiplicity $d+n^j$, and the pair $S_i,X_j$ has
+multiplicity $n_i-\one_{(i,j)\notin\mathcal H}+
+\one_{j<2,\ i\ne j}$. This gives the table and proves uniqueness.
+\end{proof}

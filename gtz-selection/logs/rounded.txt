@@ -1,0 +1,6 @@
+8 3 weighted False PASS, best excess approx 1.5723e-15
+8 4 weighted False PASS, best excess approx 1.4751e-15
+9 3 weighted False PASS, best excess approx 7.5578e-16
+9 4 weighted False PASS, best excess approx 1.8075e-15
+6 3 weighted True PASS, best excess approx 2.1078e-15
+12 3 weighted False PASS, best excess approx 3.3774e-15

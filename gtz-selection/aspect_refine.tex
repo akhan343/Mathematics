@@ -1,0 +1,92 @@
+\subsection{Rational proportions and the size of the transfer loss}
+\label{sec:aspect-refine}
+
+At a fixed rational proportion the additive loss in
+Theorem~\ref{th:aspect} can be bounded independently of the row count.
+Near the central rank we also give a sequence where the order
+$\sqrt n$ is sharp for the transfer argument.
+
+\begin{proposition}\label{prop:aspect-rational}
+Fix $r\ge1$, $0<\theta<1$ rational and $b\ge0$. Put
+$\eta=\min(\theta,1-\theta)$. For an integer $H=H(\theta)$
+specified below, whenever $1\le k<n$ and $|k-\theta n|\le b$,
+\[
+    t(k,n)^2\ge C_r\left(n-H D_r-\frac{r+b}{\eta}\right).
+\]
+\end{proposition}
+\begin{proof}
+Set $H(0)=H(1)=1$. At an interior proportion take
+$s=\lfloor 1/\eta\rfloor$ and set
+$H(\theta)=sH(1-s\eta)$. If $\eta=p/q$ then the next argument
+is $(q-sp)/q$ with numerator strictly below $p$. This proves
+termination, even keeping the denominator fixed.
+
+Starting at $(r,m-r)$ with $m>r$, the rules in the proof of
+Theorem~\ref{th:aspect} give a pair of total $Hm$, first
+coordinate $\theta Hm\pm r$ and $F$ at least $H t(r,m)^2$.
+Indeed the two endpoints follow by symmetry. For the induction
+step construct the pair at proportion $1-s\eta$, interchange
+the coordinates and multiply the total by $s$ using row
+duplication with the first coordinate fixed. This gives
+proportion $\eta$ up to the indicated additive error. Interchange
+the coordinates again if $\theta>1/2$.
+
+Take $m=\lfloor(n-(r+b)/\eta)/H\rfloor$. If $m>r$ then
+$\eta(n-Hm)\ge r+b$, so the pair fits in $(k,n-k)$.
+Padding and Theorem~\ref{th:limit} give
+$t(k,n)^2\ge C_r H(m+1-D_r)$, which implies the claim.
+When $m\le r$ the proposed right side is nonpositive for
+$r\ge2$ since $D_r\ge r+1$. For $r=1$ use $C_1=1$ and
+$t(k,n)^2\ge n$.
+\end{proof}
+
+To specify the scope of the next result, fix $r\ge2$ and put
+$c=D_r-1$. Allow any starting inequality
+$F(r,m-r)\ge C_r(m-c)$ with $m>r$, followed by any sequence
+of coordinate exchanges, padding and integer duplications as
+in Theorem~\ref{th:aspect}. Write the resulting lower bound
+at $(k,n-k)$ as $C_r(n-d)$ and call $d$ the loss. In particular
+a duplication multiplies the numerical lower bound by its factor,
+and padding leaves that bound unchanged.
+
+\begin{proposition}\label{prop:aspect-loss}
+Choose $k$ to be a nearest integer to $(n+\sqrt{cn})/2$.
+As $n\to\infty$ the least loss among the transfers just
+defined is
+\[
+                         \sqrt{cn}+O_r(1).
+\]
+\end{proposition}
+\begin{proof}
+Write $R=\sqrt{cn}$ and $w=2k-n$, so $|w-R|\le1$.
+Let $H$ be the product of the duplication factors.
+All padding can be postponed to the end, since each duplication
+acts by a coordinatewise nondecreasing integer map. Without
+padding the two coordinates sum to $Hm$ and are congruent
+to $r,-r$ modulo $m$ in some order. Indeed each duplication
+adds a multiple of the current total to one coordinate.
+Consequently, with $L=n-Hm$ the total final padding, we have
+\[
+ d=L+cH,\qquad
+ w=(2j-H)m\pm 2r+e,\qquad j\in\mathbb Z,\quad |e|\le L.
+\]
+
+Suppose $d<R-c/2-2r-1$. Then $d^2\le c(n-d)$ since
+$R^2-d^2=(R-d)(R+d)\ge cd$. If $2j-H\le0$ then
+$w\le d+2r<R-1$. Otherwise
+\[
+ w\ge m-L-2r,\qquad
+ m-L=\frac{c(n-L)}{d-L}-L\ge\frac{cn}{d}.
+\]
+The last inequality follows on subtracting the right side,
+which gives $L(c(n-d)-d^2+dL)/(d(d-L))\ge0$.
+Since $cn/d\ge 2R-d$, this implies $w>R+1$, again impossible.
+
+Conversely take $m=n-k+r$ and double once to get
+$(m+r,m-r)$. For large $n$ we have $w\ge2r$, so this pair
+fits with padding $w-2r$. The loss is $w-2r+2c=R+O_r(1)$.
+\end{proof}
+
+This last assertion concerns the specified use of the finite
+error estimates. It gives no upper bound on the actual values
+of $t(k,n)^2$. Both propositions here are conventional arguments.

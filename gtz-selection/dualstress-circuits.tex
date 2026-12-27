@@ -1,0 +1,172 @@
+\subsection{Dependencies of regular contact differentials}
+\label{sec:dualcircuits}
+
+Call a contact regular if its kernel is one-dimensional and
+all six $u_{it}$ are nonzero. By \eqref{eq:probe-dual} the
+complementary evaluations are also nonzero. In the square Gram
+comparison the corresponding normalized blocks on both sides
+have rank two with all pairs positive definite. A singular pair
+would support a kernel vector, whereas the respective lines have
+entries $u_{it}/\sqrt{w_i}$ on $T_t$ and $v_{it}/\sqrt{w_i}$ on $T_t^c$.
+
+\begin{theorem}\label{th:dualcircuits}
+At a minimum as in Proposition~\ref{prop:contact-dual},
+the differentials $dF_t$ at regular contacts have at most one
+independent relation. Any such relation has support, up to
+relabelling,
+\begin{equation}\label{eq:tenpattern}
+ 012,013,024,035,045,125,134,145,234,235 .
+\end{equation}
+In this case every contact is regular, $11\le m\le12$, and the ten
+combined probes $q_t=(x_t^\T,y_t^\T)^\T$ on this support lie in a
+common hyperplane.
+\end{theorem}
+
+\begin{proof}
+Use unscaled probes. For a relation with support $\mathcal D$ and
+nonzero coefficients $f_t$, differentiation with respect to the
+masses and unrestricted rows as in Proposition~\ref{prop:seven-kkt}
+gives
+\[
+  \sum_{t\in\mathcal D} f_t x_t x_t^\T=0,\qquad
+  \sum_{t\in\mathcal D} f_t y_t x_t^\T=0 .
+\]
+The identity $v_{it}^2-u_{it}^2=(1-2w_i)u_{it}v_{it}/d_i$ gives
+$\sum_t f_t v_{it}^2=0$, so independence of the complementary
+outer products yields
+\begin{equation}\label{eq:dualzero}
+          \sum_{t\in\mathcal D} f_t q_t q_t^\T=0 .
+\end{equation}
+The probes on the two sides of the sign partition span the same
+space $V$, of dimension at most $|\mathcal D|/2$.
+
+\emph{Finite reduction.}
+For each row $i$ the functions $e_{it}u_{it}$ and
+$(1-e_{it})u_{it}$ are linear functionals of $q_t$ by
+\eqref{eq:probe-dual}. For a pair $i,j$ partition $\mathcal D$
+by the two memberships $e_{it},e_{jt}$. In each class
+$\sum_t f_t u_{it}u_{jt}=0$ by \eqref{eq:dualzero}.
+No class can be a singleton. Also on either membership of one
+row the sum of $f_t u_{it}^2$ vanishes. A varying membership
+must split the family into two parts each of size at least four.
+Indeed a part of size two or three would force every other
+membership to be constant there, repeating triples.
+There is a varying membership since a relation requires at least
+two distinct triples. Hence $8\le|\mathcal D|\le12$ by
+Theorem~\ref{th:thirteen}.
+
+On this support let $B$ have rows indexed by pairs and columns by
+triples, with entry $\operatorname{sgn}(u_{it}u_{jt})$ when both
+rows are in $T_t$ and zero otherwise. The vector of ones is in
+the row space by \eqref{eq:contactangle}. Further, $B$ has a
+kernel vector with precisely the signs of $f$. Indeed put
+$r_{it}=\sqrt{x_i^*/w_i}\,u_{it}$ for rows of $T_t$.
+These are coefficients of a dependence among three planar unit
+vectors with Gram matrix $G_{T_t,T_t}$. The absolute area
+\[
+          h_t=|r_{it}r_{jt}|\sqrt{1-G_{ij}^2}
+\]
+of the parallelogram on two of the scaled vectors is positive
+and independent of the pair since the three scaled vectors sum
+to zero. Applying the class equations for both rows inside
+gives $B(f_t h_t)_t=0$. The same row-space and kernel conditions
+hold with both rows outside, using the complementary configuration.
+There $v_{it}v_{jt}$ and $u_{it}u_{jt}$ have the same sign.
+
+The exact calculation in \lean{experiments/dualstress_find.py}
+uses labels $0,\ldots,5$. Enumerate families of eight to twelve
+triples with nondecreasing row degrees, discarding singleton
+classes as above. Removing duplicates under permutations leaves
+13 families. Use bits for the signs of $f_t,u_{it}$ and the
+increasing-order determinants at the contacts. Make the first
+$f_t$ positive and switch rows and probes to make the first row
+and column of the evaluation array positive. Impose
+\eqref{eq:contactparity} on every ordered adjacency. The kernel
+entries on the triple and the residual entries off it there are
+positive multiples of the respective $u_{it}$.
+For each nonempty class in the sum equations require both signs
+among the summands. The calculation eliminates binary linear
+constraints and enumerates the free bits. For every remaining
+assignment test the row-space conditions for both matrices and
+reject full column rank. At nullity one check the required signs
+of the kernel generator. At higher nullity the sign check can be
+omitted for this reduction. Integer elimination leaves precisely
+three families up to row permutation. They are the eight transversals
+of three disjoint pairs, the ten triples of \eqref{eq:tenpattern},
+and the twelve triples containing a pair of a fixed partition
+into three pairs.
+
+\emph{Eight transversals.}
+No three combined probes of the support lie in a two-dimensional
+space. Indeed they are pairwise nonproportional by
+\eqref{eq:probe-dual} and regularity. Three distinct lines in a
+plane cannot be covered by the kernels of the two membership
+functionals of a row unless one vanishes identically on that
+plane. For a row varying among the three probes neither does.
+
+Here $\dim V\le4$. For a matched pair $i,j$ the four probes with
+$i$ present span a space of dimension at least three.
+The two forms
+\[
+ v_i-\gamma_i u_i,\qquad v_j+\gamma_j^{-1}u_j,
+ \qquad \gamma_i=\sqrt{(1-w_i)/w_i}
+\]
+vanish on them, where $u_i(x,y)=a_i^\T x$ and $v_i(x,y)=c_i^\T y$.
+Neither form vanishes identically on $V$, so $\dim V=4$ and
+they are proportional there. Similarly $v_i+\gamma_i^{-1}u_i$
+and $v_j-\gamma_j u_j$ are proportional on $V$.
+Choose nonzero $(r,0),(0,s')\in V$ by dimension.
+Either $a_i^\T r=a_j^\T r=0$ or $c_i^\T s'=c_j^\T s'=0$.
+Otherwise evaluating at $(0,s')$ gives the same proportionality
+constant in both cases, and evaluating at $(r,0)$ then gives
+$\gamma_i\gamma_j=1$, contrary to $w_i+w_j<1$.
+For at least two pairs the same alternative holds.
+Four coplanar rows contradict outer-product independence.
+
+\emph{Twelve triples.}
+Label the pairs $A_1,A_2,A_3$.
+Each $A_j\cup A_k$ is a complete four-set as in the proof of
+Theorem~\ref{th:anglecontact}. On this four-set switch vertex
+signs to make every off-diagonal entry of the inverse negative.
+All triple kernel vectors then have constant sign, by taking
+columns of the inverse, and the switched block has equal entries
+on opposite edges. Let $\lambda_{jk}$ be the product of the two
+switching signs on $A_j$ used in $A_j\cup A_k$.
+
+Write $b_t=f_t h_t$. Every edge joining the two pairs is in just
+two triples of the family. The corresponding entries of $B$ agree
+by the common switch, so the two coefficients $b_t$ are opposite.
+Thus the two triples containing $A_j$ in this four-set have a
+common coefficient $b_{jk}$ and $b_{kj}=-b_{jk}$.
+On $A_j$ the equation $Bb=0$ gives
+$\sum_{k\ne j}\lambda_{jk} b_{jk}=0$. Multiplication yields
+$\prod_{j<k}\lambda_{jk}\lambda_{kj}=1$.
+There are therefore signs $\eta_j$ with
+$\eta_j\eta_k=\lambda_{jk}\lambda_{kj}$.
+Simultaneously exchange the vertices of each $A_j$ and multiply
+both by $\eta_j$. This signed involution preserves $G$ by the
+opposite-edge equalities in each switched four-set.
+The symmetry argument for case III of
+Theorem~\ref{th:anglecontact} now forces the three differences of
+paired row outer products to be dependent, which is impossible.
+
+\emph{The remaining relation.}
+The triples in \eqref{eq:tenpattern} and their complements each
+cover every pair twice. All pair blocks on both sides are thus
+positive definite, making all contacts regular. The dimension
+bound gives $\dim V\le5$, so there must be another contact to
+account for the rank in \eqref{eq:contact-parseval}.
+Two distinct supports of size ten in a family of at most twelve
+would differ by at most two triples on each side. After
+cancellation every pair has the same incidence count on both
+sides. Any vertex occurring exactly once on one side forces that
+same triple on the other. Thus every occurring vertex has degree
+at least two on each side, leaving at most three vertices.
+These support only one triple, contradicting the required degrees
+unless cancellation was complete. This proves uniqueness of the
+support. Two independent relations on
+it would give a smaller support by cancellation.
+\end{proof}
+
+This necessary restriction uses a finite sign check external to
+Lean. It leaves open the ten-triple pattern inside a larger family.

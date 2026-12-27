@@ -1,0 +1,67 @@
+\begin{lemma}\label{lem:derivativeLong}
+Let $r\ge8$, $b>0$ and $A=1/5$.
+Suppose $p(x)=\sum_{j=0}^r(-x)^{r-j}M_j$ has real coefficients,
+only real roots and positive values on $(-\infty,0]$. Write
+\begin{align*}
+ q_1(x)&=M_r-\frac{xM_{r-1}}r,\\
+ q_3(x)&=M_r-\frac{3xM_{r-1}}r+\frac{6x^2M_{r-2}}{r(r-1)}
+                 -\frac{6x^3M_{r-3}}{r(r-1)(r-2)} .
+\end{align*}
+Assume that $q_1$ and $q_3$ are positive on $[0,7/(8b)]$ and
+\[
+ q_3(x)+A\,\frac{6x^2M_{r-2}}{r(r-1)}>0
+ \qquad (0\le x\le18/(19b)).
+\]
+Then $p(x)>0$ for all $x\le54/(19rb)$.
+\end{lemma}
+
+\begin{proof}
+If the assertion fails, continuity gives a root $a$ with
+$0<a\le54/(19rb)$. Put $t=ra/3$, so $0<t\le18/(19b)$.
+The factorization
+\[
+ p(tx)=M_r(1-rx/3)\prod_{i=1}^{r-1}(1-z_i x)
+\]
+uses $z_i=t/\beta_i$ for the remaining roots $\beta_i$, counted
+with multiplicity and padded by setting $z_i=0$ for missing factors.
+Let $S$ be the mean of the $z_i$, set $u=1/r$, $v=1-3u$, and define
+\[
+ D=\frac{\sum_i(z_i-S)^2}{r(r-1)(r-2)},\qquad
+ K=\frac{\sum_i z_i(z_i-S)^2}{r(r-1)(r-2)}.
+\]
+Both are nonnegative. Expanding the first three coefficients gives
+\begin{align*}
+ q_3(tx)/M_r&=1-E_1x+E_2x^2-E_3x^3=:f(x),\\
+ E_1&=1+3(1-u)S,\\
+ E_2&=2S+3(1-2u)S^2-3(r-2)D,\\
+ E_3&=S^2+vS^3-\bigl(r+(3r-7)S\bigr)D+2K.
+\end{align*}
+In particular,
+\begin{equation}\label{eq:varianceCubic}
+ f(x)\le(1-Sx)^2\bigl(1-(1+vS)x\bigr)
+ \quad\text{if } x\ge0,\quad
+ x\bigl(r+(3r-7)S\bigr)\le3(r-2).
+\end{equation}
+
+Since $12t/13\le7/(8b)$ and $q_1(12t/13)/M_r=1-4E_1/13>0$, we have $S\le1$.
+For $x_0=1/(1+vS)$ the condition in \eqref{eq:varianceCubic}
+holds by $S\le1$, $r\ge8$ and $v\ge5/8$. Hence $f(x_0)\le0$,
+so positivity of $f$ on $[0,12/13]$ forces $x_0>12/13$.
+Thus $S\le Z:=1/(12v)<1/4$. This sharper bound makes
+\eqref{eq:varianceCubic} applicable also at $x=1$. It follows that
+\[
+ f(1)+AE_2\le S G(S),\qquad
+ G(y)=-1+2A+3u+\bigl(2+3A-6u(1+A)\bigr)y-vy^2.
+\]
+The quadratic $G$ is increasing on $[0,Z]$, since $u\le1/8$
+and $2vZ=1/6$. But
+\[
+ 720v G(Z)=-720v^2+432v+7\le-17/4\quad(v\ge5/8).
+\]
+This contradicts the relaxed cubic inequality at $t$.
+\end{proof}
+
+The Lean theorem \lean{RA18.Volume.long_transfer} proves this
+scalar implication, including the factorization and all coefficient
+and moment estimates. The hypotheses on $q_1$ and $q_3$ must be
+verified in any application.

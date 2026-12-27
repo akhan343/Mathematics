@@ -1,0 +1,1087 @@
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 8 November 2026. Version 4.89.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  inertia.tex
+Category 'changed_user':
+  inertia.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory=".build"  "decision.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./decision.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype-pdftex.d
+ef) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.cfg)
+) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty))) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (.build/decision.aux)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(.build/decision.out) (.build/decision.out)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmss.fd) [1{/usr/local
+/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/tex
+live/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2026
+basic/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2026basic
+/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2026basic/texmf-di
+st/fonts/enc/dvips/lm/lm-mathsy.enc}] (./asymptotic.tex [2{/usr/local/texlive/2
+026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}] [3]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd))
+(./seven_height.tex [4] [5] [6]) (./cutoff.tex [7] [8]) (./aspect.tex [9]
+[10]) (./aspect_refine.tex [11]) (./equal_transfer.tex [12] [13])
+(./surplus.tex [14]) (./completion.tex [15] [16] [17]) (./pair_threshold.tex
+[18] [19] [20]) (./symmetric_blocks.tex [21] [22] (./inertia.tex [23]))
+(./rational_flat.tex [24] [25]) (./flat_all.tex [26] [27] [28] [29]) [30]
+pdfTeX warning (font expansion): font should be expanded before its first use
+[31] (.build/decision.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/local/texlive/2026bas
+ic/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026basic/te
+xmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2026basic/texmf-di
+st/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/
+type1/public/lm/lmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmmi6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publi
+c/lm/lmmi8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/l
+mmi9.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr10.p
+fb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr6.pfb></us
+r/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local
+/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texliv
+e/2026basic/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/202
+6basic/texmf-dist/fonts/type1/public/lm/lmri9.pfb></usr/local/texlive/2026basic
+/texmf-dist/fonts/type1/public/lm/lmss8.pfb></usr/local/texlive/2026basic/texmf
+-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2026basic/texmf-dist
+/fonts/type1/public/lm/lmsy6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts
+/type1/public/lm/lmsy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmsy9.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publi
+c/lm/lmtt10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/ams
+fonts/symbols/msam10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/p
+ublic/amsfonts/symbols/msbm10.pfb>
+Output written on .build/decision.pdf (31 pages, 562734 bytes).
+Transcript written on .build/decision.log.
+Latexmk: Getting log file '.build/decision.log'
+Latexmk: Examining '.build/decision.fls'
+Latexmk: Examining '.build/decision.log'
+Latexmk: References changed.
+Latexmk: Log file says output to '.build/decision.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  .build/decision.aux
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory=".build"  "decision.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./decision.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype-pdftex.d
+ef) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.cfg)
+) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty))) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (.build/decision.aux)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(.build/decision.out) (.build/decision.out)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmss.fd) [1{/usr/local
+/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/tex
+live/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2026
+basic/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2026basic
+/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2026basic/texmf-di
+st/fonts/enc/dvips/lm/lm-mathsy.enc}] (./asymptotic.tex [2{/usr/local/texlive/2
+026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}] [3]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd))
+(./seven_height.tex [4] [5] [6]) (./cutoff.tex [7] [8]) (./aspect.tex [9]
+[10]) (./aspect_refine.tex [11]) (./equal_transfer.tex [12] [13])
+(./surplus.tex [14]) (./completion.tex [15] [16] [17]) (./pair_threshold.tex
+[18] [19] [20]) (./symmetric_blocks.tex [21] [22] (./inertia.tex [23]))
+(./rational_flat.tex [24] [25]) (./flat_all.tex [26] [27] [28] [29]) [30]
+pdfTeX warning (font expansion): font should be expanded before its first use
+[31] (.build/decision.aux) )
+(see the transcript file for additional information)</usr/local/texlive/2026bas
+ic/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026basic/te
+xmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2026basic/texmf-di
+st/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/
+type1/public/lm/lmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmmi6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publi
+c/lm/lmmi8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/l
+mmi9.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr10.p
+fb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr6.pfb></us
+r/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local
+/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texliv
+e/2026basic/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/202
+6basic/texmf-dist/fonts/type1/public/lm/lmri9.pfb></usr/local/texlive/2026basic
+/texmf-dist/fonts/type1/public/lm/lmss8.pfb></usr/local/texlive/2026basic/texmf
+-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2026basic/texmf-dist
+/fonts/type1/public/lm/lmsy6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts
+/type1/public/lm/lmsy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmsy9.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publi
+c/lm/lmtt10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/ams
+fonts/symbols/msam10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/p
+ublic/amsfonts/symbols/msbm10.pfb>
+Output written on .build/decision.pdf (31 pages, 562734 bytes).
+Transcript written on .build/decision.log.
+Latexmk: Getting log file '.build/decision.log'
+Latexmk: Examining '.build/decision.fls'
+Latexmk: Examining '.build/decision.log'
+Latexmk: Log file says output to '.build/decision.pdf'
+Latexmk: All targets (.build/decision.pdf) are up-to-date
+
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  gtz.tex
+  inertia.tex
+Category 'changed_user':
+  gtz.tex
+  inertia.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory=".build"  "gtz.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./gtz.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype-pdftex.d
+ef) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.cfg)
+) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty))) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (.build/gtz.aux)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(.build/gtz.out) (.build/gtz.out) [1{/usr/local/texlive/2026basic/texmf-var/fon
+ts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/
+enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips
+/lm/lm-mathit.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/l
+m-mathsy.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-rm.
+enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+(.build/gtz.toc)
+pdfTeX warning (font expansion): font should be expanded before its first use
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmss.fd) [2] [3]
+[4] [5] [6] [7] (./tower.tex [8]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd))
+(./exchange.tex [9] [10] [11]) (./recursive2.tex [12] [13] [14] [15]) [16]
+[17] [18] (./ternary.tex [19]) [20] (./bounded.tex [21] [22]) (./contact.tex
+[23]) (./signcontact.tex [24] [25] [26] [27] [28]) (./plucker2.tex [29]
+[30] [31] [32] [33] [34] [35]) (./curvature.tex [36] [37]) (./kkt.tex [38]
+[39] [40] [41] [42]) (./saddle.tex [43] [44]) (./dualstress-saddle.tex [45]
+[46] [47]) (./saddle-general.tex [48]) (./complete.tex [49]) (./cuts.tex
+[50] [51] [52]) (./series.tex [53] [54] [55] [56]) (./sevenstress.tex [57]
+[58]) (./stresscor.tex [59] [60]) (./dualstress.tex [61] [62] [63] [64])
+(./dualstress-circuits.tex [65] [66]) (./dualstress-uncovered.tex [67])
+(./dualstress-four.tex [68] [69]) (./plucker2twelve.tex [70] [71] [72])
+(./plucker2eleven.tex [73] [74] [75]) (./plucker2eight.tex [76] [77])
+(./dualstress-active.tex [78] [79] [80]) (./dualstress-repeat.tex [81])
+(./dualstress-matching.tex [82] [83] [84]) (./dualstress-opposite.tex [85])
+(./dualstress-edge.tex [86] [87]) (./dualstress-neighbors.tex [88] [89]
+[90]) (./dualstress-simple.tex [91]) (./balance.tex [92] [93] [94])
+(./dualstress-quadratic.tex [95] [96]) (./dualstress-interpolation.tex [97])
+(./plucker2matched.tex [98] [99]) (./plucker2ten.tex [100] [101])
+(./plucker2tenextra.tex) (./plucker2tenlast.tex [102] [103])
+(./plucker2nine.tex [104] [105] [106]) (./dualstress-flat.tex [107] [108])
+(./dualstress-ranks.tex [109] [110]) (./dualstress-transverse.tex [111])
+(./opposite.tex [112] [113]) (./dualstress-projective.tex [114] [115] [116])
+(./seven.tex [117] [118] [119]) (./seven_short.tex [120]) (./fiber.tex [121]
+[122]) (./seven_two.tex [123] [124] [125]) (./seven_dixon.tex [126] [127]
+[128] [129] [130]) (./fractional.tex [131] [132]) (./price.tex [133] [134])
+(./tracepair.tex [135]) (./angle.tex [136] [137]) (./adaptive.tex [138]
+[139]) (./higher.tex [140]) (./asymptotic.tex [141] [142]) (./seven_height.tex
+[143] [144] [145]) (./cutoff.tex [146] [147]) (./aspect.tex [148] [149])
+(./aspect_refine.tex [150]) (./equal_transfer.tex [151]) (./surplus.tex
+[152] [153]) (./completion.tex [154] [155] [156]) (./paired_rank.tex [157]
+[158]) (./pair_threshold.tex [159] [160] [161]) (./pair_strict.tex [162]
+[163]) (./two_families.tex [164]
+
+LaTeX Warning: Reference `eq:families' on page 165 undefined on input line 51.
+
+
+LaTeX Warning: Reference `eq:families' on page 165 undefined on input line 73.
+
+[165]
+
+LaTeX Warning: Reference `eq:families-data' on page 166 undefined on input line
+ 148.
+
+
+LaTeX Warning: Reference `eq:families' on page 166 undefined on input line 184.
+
+
+) (./symmetric_blocks.tex [166] [167] (./inertia.tex [168]))
+(./rational_flat.tex [169] [170]) (./flat_all.tex [171] [172] [173] [174])
+(./lewis.tex [175]) (./sampling.tex [176] [177]) (./fourth.tex [178] [179]
+[180] [181]) (./relaxed.tex [182]) (./shift.tex [183]) (./spin.tex [184]
+[185] [186] [187] [188] [189] [190] [191] [192] [193] [194] [195] [196]
+[197] [198] [199]) (./quadratic.tex [200]) (./descent.tex [201] [202]
+(./refinement.tex (./derivative4.tex [203]) (./long.tex (./derivativeLong.tex
+[204]) [205]) (./flags.tex [206] [207]) (./flag_variance.tex [208] [209]
+[210] [211]))) (./radial.tex [212] (./nuclear.tex [213]) (./tilted.tex [214])
+(./shell.tex [215] [216] [217]) [218]) (./recompress.tex [219])
+(./near_tetra.tex (./near_axis.tex [220] [221])) (./sphere.tex [222] [223]
+[224] [225]) (./dualstress-sphere.tex [226]) (./sphere_lean.tex [227])
+(./stability.tex [228] [229]) (./stablebound.tex [230] [231]) (./tree-local.tex
+[232] [233] [234] [235]) (./coherence.tex [236] [237] [238]) [239] [240]
+[241]
+Underfull \vbox (badness 10000) has occurred while \output is active [242]
+[243]
+pdfTeX warning (font expansion): font should be expanded before its first use
+[244] (.build/gtz.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/local/texlive/2026bas
+ic/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026basic/te
+xmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2026basic/texmf-di
+st/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/
+type1/public/lm/lmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmmi6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publi
+c/lm/lmmi7.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/l
+mmi8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmmi9.p
+fb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/loca
+l/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texli
+ve/2026basic/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2026
+basic/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026basic/t
+exmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026basic/texmf-
+dist/fonts/type1/public/lm/lmri9.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmss8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/t
+ype1/public/lm/lmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/
+public/lm/lmsy6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public
+/lm/lmsy7.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lm
+sy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmsy9.pf
+b></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symbols/msam1
+0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symb
+ols/msbm10.pfb>
+Output written on .build/gtz.pdf (244 pages, 1863680 bytes).
+Transcript written on .build/gtz.log.
+Latexmk: Getting log file '.build/gtz.log'
+Latexmk: Examining '.build/gtz.fls'
+Latexmk: Examining '.build/gtz.log'
+Latexmk: References changed.
+Latexmk: Log file says output to '.build/gtz.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  .build/gtz.aux
+  .build/gtz.toc
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory=".build"  "gtz.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./gtz.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype-pdftex.d
+ef) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.cfg)
+) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty))) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (.build/gtz.aux)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(.build/gtz.out) (.build/gtz.out) [1{/usr/local/texlive/2026basic/texmf-var/fon
+ts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/
+enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips
+/lm/lm-mathit.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/l
+m-mathsy.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-rm.
+enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+(.build/gtz.toc)
+pdfTeX warning (font expansion): font should be expanded before its first use
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmss.fd) [2] [3]
+[4] [5] [6] [7] (./tower.tex [8]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd))
+(./exchange.tex [9] [10] [11]) (./recursive2.tex [12] [13] [14] [15]) [16]
+[17] [18] (./ternary.tex [19]) [20] (./bounded.tex [21] [22]) (./contact.tex
+[23]) (./signcontact.tex [24] [25] [26] [27] [28]) (./plucker2.tex [29]
+[30] [31] [32] [33] [34] [35]) (./curvature.tex [36] [37]) (./kkt.tex [38]
+[39] [40] [41] [42]) (./saddle.tex [43] [44]) (./dualstress-saddle.tex [45]
+[46] [47]) (./saddle-general.tex [48]) (./complete.tex [49]) (./cuts.tex
+[50] [51] [52]) (./series.tex [53] [54] [55] [56]) (./sevenstress.tex [57]
+[58]) (./stresscor.tex [59] [60]) (./dualstress.tex [61] [62] [63] [64])
+(./dualstress-circuits.tex [65] [66]) (./dualstress-uncovered.tex [67])
+(./dualstress-four.tex [68] [69]) (./plucker2twelve.tex [70] [71] [72])
+(./plucker2eleven.tex [73] [74] [75]) (./plucker2eight.tex [76] [77])
+(./dualstress-active.tex [78] [79] [80]) (./dualstress-repeat.tex [81])
+(./dualstress-matching.tex [82] [83] [84]) (./dualstress-opposite.tex [85])
+(./dualstress-edge.tex [86] [87]) (./dualstress-neighbors.tex [88] [89]
+[90]) (./dualstress-simple.tex [91]) (./balance.tex [92] [93] [94])
+(./dualstress-quadratic.tex [95] [96]) (./dualstress-interpolation.tex [97])
+(./plucker2matched.tex [98] [99]) (./plucker2ten.tex [100] [101])
+(./plucker2tenextra.tex) (./plucker2tenlast.tex [102] [103])
+(./plucker2nine.tex [104] [105] [106]) (./dualstress-flat.tex [107] [108])
+(./dualstress-ranks.tex [109] [110]) (./dualstress-transverse.tex [111])
+(./opposite.tex [112] [113]) (./dualstress-projective.tex [114] [115] [116])
+(./seven.tex [117] [118] [119]) (./seven_short.tex [120]) (./fiber.tex [121]
+[122]) (./seven_two.tex [123] [124] [125]) (./seven_dixon.tex [126] [127]
+[128] [129] [130]) (./fractional.tex [131] [132]) (./price.tex [133] [134])
+(./tracepair.tex [135]) (./angle.tex [136] [137]) (./adaptive.tex [138]
+[139]) (./higher.tex [140]) (./asymptotic.tex [141] [142]) (./seven_height.tex
+[143] [144] [145]) (./cutoff.tex [146] [147]) (./aspect.tex [148] [149])
+(./aspect_refine.tex [150]) (./equal_transfer.tex [151]) (./surplus.tex
+[152] [153]) (./completion.tex [154] [155] [156]) (./paired_rank.tex [157]
+[158]) (./pair_threshold.tex [159] [160] [161]) (./pair_strict.tex [162]
+[163]) (./two_families.tex [164] [165]) (./symmetric_blocks.tex [166] [167]
+(./inertia.tex [168])) (./rational_flat.tex [169] [170]) (./flat_all.tex
+[171] [172] [173] [174]) (./lewis.tex [175]) (./sampling.tex [176] [177])
+(./fourth.tex [178] [179] [180] [181]) (./relaxed.tex [182]) (./shift.tex
+[183]) (./spin.tex [184] [185] [186] [187] [188] [189] [190] [191] [192]
+[193] [194] [195] [196] [197] [198] [199]) (./quadratic.tex [200])
+(./descent.tex [201] [202] (./refinement.tex (./derivative4.tex [203])
+(./long.tex (./derivativeLong.tex [204]) [205]) (./flags.tex [206] [207])
+(./flag_variance.tex [208] [209] [210] [211]))) (./radial.tex [212]
+(./nuclear.tex [213]) (./tilted.tex [214]) (./shell.tex [215] [216] [217])
+[218]) (./recompress.tex [219]) (./near_tetra.tex (./near_axis.tex [220]
+[221])) (./sphere.tex [222] [223] [224] [225]) (./dualstress-sphere.tex
+[226]) (./sphere_lean.tex [227]) (./stability.tex [228] [229])
+(./stablebound.tex [230] [231]) (./tree-local.tex [232] [233] [234] [235])
+(./coherence.tex [236] [237] [238]) [239] [240] [241]
+Underfull \vbox (badness 10000) has occurred while \output is active [242]
+[243]
+pdfTeX warning (font expansion): font should be expanded before its first use
+[244] (.build/gtz.aux) )
+(see the transcript file for additional information)</usr/local/texlive/2026bas
+ic/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026basic/te
+xmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2026basic/texmf-di
+st/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/
+type1/public/lm/lmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmmi6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publi
+c/lm/lmmi7.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/l
+mmi8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmmi9.p
+fb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/loca
+l/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texli
+ve/2026basic/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2026
+basic/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026basic/t
+exmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026basic/texmf-
+dist/fonts/type1/public/lm/lmri9.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmss8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/t
+ype1/public/lm/lmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/
+public/lm/lmsy6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public
+/lm/lmsy7.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lm
+sy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmsy9.pf
+b></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symbols/msam1
+0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symb
+ols/msbm10.pfb>
+Output written on .build/gtz.pdf (244 pages, 1863749 bytes).
+Transcript written on .build/gtz.log.
+Latexmk: Getting log file '.build/gtz.log'
+Latexmk: Examining '.build/gtz.fls'
+Latexmk: Examining '.build/gtz.log'
+Latexmk: Log file says output to '.build/gtz.pdf'
+Latexmk: All targets (.build/gtz.pdf) are up-to-date
+
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 8 November 2026. Version 4.89.
+Latexmk: Nothing to do for 'decision.tex'.
+Latexmk: All targets (.build/decision.pdf) are up-to-date
+
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  two_families.tex
+Category 'changed_user':
+  two_families.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory=".build"  "gtz.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./gtz.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype-pdftex.d
+ef) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.cfg)
+) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty))) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (.build/gtz.aux)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(.build/gtz.out) (.build/gtz.out) [1{/usr/local/texlive/2026basic/texmf-var/fon
+ts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/
+enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips
+/lm/lm-mathit.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/l
+m-mathsy.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-rm.
+enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+(.build/gtz.toc)
+pdfTeX warning (font expansion): font should be expanded before its first use
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmss.fd) [2] [3]
+[4] [5] [6] [7] (./tower.tex [8]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd))
+(./exchange.tex [9] [10] [11]) (./recursive2.tex [12] [13] [14] [15]) [16]
+[17] [18] (./ternary.tex [19]) [20] (./bounded.tex [21] [22]) (./contact.tex
+[23]) (./signcontact.tex [24] [25] [26] [27] [28]) (./plucker2.tex [29]
+[30] [31] [32] [33] [34] [35]) (./curvature.tex [36] [37]) (./kkt.tex [38]
+[39] [40] [41] [42]) (./saddle.tex [43] [44]) (./dualstress-saddle.tex [45]
+[46] [47]) (./saddle-general.tex [48]) (./complete.tex [49]) (./cuts.tex
+[50] [51] [52]) (./series.tex [53] [54] [55] [56]) (./sevenstress.tex [57]
+[58]) (./stresscor.tex [59] [60]) (./dualstress.tex [61] [62] [63] [64])
+(./dualstress-circuits.tex [65] [66]) (./dualstress-uncovered.tex [67])
+(./dualstress-four.tex [68] [69]) (./plucker2twelve.tex [70] [71] [72])
+(./plucker2eleven.tex [73] [74] [75]) (./plucker2eight.tex [76] [77])
+(./dualstress-active.tex [78] [79] [80]) (./dualstress-repeat.tex [81])
+(./dualstress-matching.tex [82] [83] [84]) (./dualstress-opposite.tex [85])
+(./dualstress-edge.tex [86] [87]) (./dualstress-neighbors.tex [88] [89]
+[90]) (./dualstress-simple.tex [91]) (./balance.tex [92] [93] [94])
+(./dualstress-quadratic.tex [95] [96]) (./dualstress-interpolation.tex [97])
+(./plucker2matched.tex [98] [99]) (./plucker2ten.tex [100] [101])
+(./plucker2tenextra.tex) (./plucker2tenlast.tex [102] [103])
+(./plucker2nine.tex [104] [105] [106]) (./dualstress-flat.tex [107] [108])
+(./dualstress-ranks.tex [109] [110]) (./dualstress-transverse.tex [111])
+(./opposite.tex [112] [113]) (./dualstress-projective.tex [114] [115] [116])
+(./seven.tex [117] [118] [119]) (./seven_short.tex [120]) (./fiber.tex [121]
+[122]) (./seven_two.tex [123] [124] [125]) (./seven_dixon.tex [126] [127]
+[128] [129] [130]) (./fractional.tex [131] [132]) (./price.tex [133] [134])
+(./tracepair.tex [135]) (./angle.tex [136] [137]) (./adaptive.tex [138]
+[139]) (./higher.tex [140]) (./asymptotic.tex [141] [142]) (./seven_height.tex
+[143] [144] [145]) (./cutoff.tex [146] [147]) (./aspect.tex [148] [149])
+(./aspect_refine.tex [150]) (./equal_transfer.tex [151]) (./surplus.tex
+[152] [153]) (./completion.tex [154] [155] [156]) (./paired_rank.tex [157]
+[158]) (./pair_threshold.tex [159] [160] [161]) (./pair_strict.tex [162]
+[163]) (./two_families.tex [164] [165]) (./symmetric_blocks.tex [166] [167]
+(./inertia.tex [168])) (./rational_flat.tex [169] [170]) (./flat_all.tex
+[171] [172] [173] [174] [175]) (./lewis.tex) (./sampling.tex [176] [177]
+[178]) (./fourth.tex [179] [180] [181]) (./relaxed.tex [182]) (./shift.tex
+[183]) (./spin.tex [184] [185] [186] [187] [188] [189] [190] [191] [192]
+[193] [194] [195] [196] [197] [198] [199]) (./quadratic.tex [200])
+(./descent.tex [201] [202] (./refinement.tex (./derivative4.tex [203])
+(./long.tex (./derivativeLong.tex [204]) [205]) (./flags.tex [206] [207])
+(./flag_variance.tex [208] [209] [210] [211]))) (./radial.tex [212]
+(./nuclear.tex [213]) (./tilted.tex [214]) (./shell.tex [215] [216] [217])
+[218]) (./recompress.tex [219]) (./near_tetra.tex (./near_axis.tex [220]
+[221])) (./sphere.tex [222] [223] [224] [225]) (./dualstress-sphere.tex
+[226]) (./sphere_lean.tex [227]) (./stability.tex [228] [229])
+(./stablebound.tex [230] [231]) (./tree-local.tex [232] [233] [234] [235])
+(./coherence.tex [236] [237] [238]) [239] [240] [241]
+Underfull \vbox (badness 10000) has occurred while \output is active [242]
+[243]
+pdfTeX warning (font expansion): font should be expanded before its first use
+[244] (.build/gtz.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/local/texlive/2026bas
+ic/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026basic/te
+xmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2026basic/texmf-di
+st/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/
+type1/public/lm/lmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmmi6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publi
+c/lm/lmmi7.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/l
+mmi8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmmi9.p
+fb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/loca
+l/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texli
+ve/2026basic/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2026
+basic/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026basic/t
+exmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026basic/texmf-
+dist/fonts/type1/public/lm/lmri9.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmss8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/t
+ype1/public/lm/lmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/
+public/lm/lmsy6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public
+/lm/lmsy7.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lm
+sy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmsy9.pf
+b></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symbols/msam1
+0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symb
+ols/msbm10.pfb>
+Output written on .build/gtz.pdf (244 pages, 1864626 bytes).
+Transcript written on .build/gtz.log.
+Latexmk: Getting log file '.build/gtz.log'
+Latexmk: Examining '.build/gtz.fls'
+Latexmk: Examining '.build/gtz.log'
+Latexmk: References changed.
+Latexmk: Log file says output to '.build/gtz.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  .build/gtz.aux
+  .build/gtz.toc
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory=".build"  "gtz.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./gtz.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype-pdftex.d
+ef) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.cfg)
+) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty))) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (.build/gtz.aux)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(.build/gtz.out) (.build/gtz.out) [1{/usr/local/texlive/2026basic/texmf-var/fon
+ts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/
+enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips
+/lm/lm-mathit.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/l
+m-mathsy.enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-rm.
+enc}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+(.build/gtz.toc)
+pdfTeX warning (font expansion): font should be expanded before its first use
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmss.fd) [2] [3]
+[4] [5] [6] [7] (./tower.tex [8]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd))
+(./exchange.tex [9] [10] [11]) (./recursive2.tex [12] [13] [14] [15]) [16]
+[17] [18] (./ternary.tex [19]) [20] (./bounded.tex [21] [22]) (./contact.tex
+[23]) (./signcontact.tex [24] [25] [26] [27] [28]) (./plucker2.tex [29]
+[30] [31] [32] [33] [34] [35]) (./curvature.tex [36] [37]) (./kkt.tex [38]
+[39] [40] [41] [42]) (./saddle.tex [43] [44]) (./dualstress-saddle.tex [45]
+[46] [47]) (./saddle-general.tex [48]) (./complete.tex [49]) (./cuts.tex
+[50] [51] [52]) (./series.tex [53] [54] [55] [56]) (./sevenstress.tex [57]
+[58]) (./stresscor.tex [59] [60]) (./dualstress.tex [61] [62] [63] [64])
+(./dualstress-circuits.tex [65] [66]) (./dualstress-uncovered.tex [67])
+(./dualstress-four.tex [68] [69]) (./plucker2twelve.tex [70] [71] [72])
+(./plucker2eleven.tex [73] [74] [75]) (./plucker2eight.tex [76] [77])
+(./dualstress-active.tex [78] [79] [80]) (./dualstress-repeat.tex [81])
+(./dualstress-matching.tex [82] [83] [84]) (./dualstress-opposite.tex [85])
+(./dualstress-edge.tex [86] [87]) (./dualstress-neighbors.tex [88] [89]
+[90]) (./dualstress-simple.tex [91]) (./balance.tex [92] [93] [94])
+(./dualstress-quadratic.tex [95] [96]) (./dualstress-interpolation.tex [97])
+(./plucker2matched.tex [98] [99]) (./plucker2ten.tex [100] [101])
+(./plucker2tenextra.tex) (./plucker2tenlast.tex [102] [103])
+(./plucker2nine.tex [104] [105] [106]) (./dualstress-flat.tex [107] [108])
+(./dualstress-ranks.tex [109] [110]) (./dualstress-transverse.tex [111])
+(./opposite.tex [112] [113]) (./dualstress-projective.tex [114] [115] [116])
+(./seven.tex [117] [118] [119]) (./seven_short.tex [120]) (./fiber.tex [121]
+[122]) (./seven_two.tex [123] [124] [125]) (./seven_dixon.tex [126] [127]
+[128] [129] [130]) (./fractional.tex [131] [132]) (./price.tex [133] [134])
+(./tracepair.tex [135]) (./angle.tex [136] [137]) (./adaptive.tex [138]
+[139]) (./higher.tex [140]) (./asymptotic.tex [141] [142]) (./seven_height.tex
+[143] [144] [145]) (./cutoff.tex [146] [147]) (./aspect.tex [148] [149])
+(./aspect_refine.tex [150]) (./equal_transfer.tex [151]) (./surplus.tex
+[152] [153]) (./completion.tex [154] [155] [156]) (./paired_rank.tex [157]
+[158]) (./pair_threshold.tex [159] [160] [161]) (./pair_strict.tex [162]
+[163]) (./two_families.tex [164] [165]) (./symmetric_blocks.tex [166] [167]
+(./inertia.tex [168])) (./rational_flat.tex [169] [170]) (./flat_all.tex
+[171] [172] [173] [174] [175]) (./lewis.tex) (./sampling.tex [176] [177]
+[178]) (./fourth.tex [179] [180] [181]) (./relaxed.tex [182]) (./shift.tex
+[183]) (./spin.tex [184] [185] [186] [187] [188] [189] [190] [191] [192]
+[193] [194] [195] [196] [197] [198] [199]) (./quadratic.tex [200])
+(./descent.tex [201] [202] (./refinement.tex (./derivative4.tex [203])
+(./long.tex (./derivativeLong.tex [204]) [205]) (./flags.tex [206] [207])
+(./flag_variance.tex [208] [209] [210] [211]))) (./radial.tex [212]
+(./nuclear.tex [213]) (./tilted.tex [214]) (./shell.tex [215] [216] [217])
+[218]) (./recompress.tex [219]) (./near_tetra.tex (./near_axis.tex [220]
+[221])) (./sphere.tex [222] [223] [224] [225]) (./dualstress-sphere.tex
+[226]) (./sphere_lean.tex [227]) (./stability.tex [228] [229])
+(./stablebound.tex [230] [231]) (./tree-local.tex [232] [233] [234] [235])
+(./coherence.tex [236] [237] [238]) [239] [240] [241]
+Underfull \vbox (badness 10000) has occurred while \output is active [242]
+[243]
+pdfTeX warning (font expansion): font should be expanded before its first use
+[244] (.build/gtz.aux) )
+(see the transcript file for additional information)</usr/local/texlive/2026bas
+ic/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026basic/te
+xmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2026basic/texmf-di
+st/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/
+type1/public/lm/lmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmmi6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publi
+c/lm/lmmi7.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/l
+mmi8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmmi9.p
+fb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/loca
+l/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texli
+ve/2026basic/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2026
+basic/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026basic/t
+exmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026basic/texmf-
+dist/fonts/type1/public/lm/lmri9.pfb></usr/local/texlive/2026basic/texmf-dist/f
+onts/type1/public/lm/lmss8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/t
+ype1/public/lm/lmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/
+public/lm/lmsy6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public
+/lm/lmsy7.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lm
+sy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmsy9.pf
+b></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symbols/msam1
+0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symb
+ols/msbm10.pfb>
+Output written on .build/gtz.pdf (244 pages, 1864630 bytes).
+Transcript written on .build/gtz.log.
+Latexmk: Getting log file '.build/gtz.log'
+Latexmk: Examining '.build/gtz.fls'
+Latexmk: Examining '.build/gtz.log'
+Latexmk: Log file says output to '.build/gtz.pdf'
+Latexmk: All targets (.build/gtz.pdf) are up-to-date
+

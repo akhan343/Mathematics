@@ -1,0 +1,256 @@
+\subsection{A matched arrangement of eight contacts}\label{sec:matched-repeat}
+
+\begin{proposition}\label{prop:matched-repeat}
+In the setting of Proposition~\ref{prop:balanced-repeat}, suppose
+the repeated line occurs on $012,013$. The remaining six contacts
+cannot consist of $245,345$ and, for each $k=2,3$, two triples
+$i m k$ matching $i\in\{0,1\}$ bijectively to $m\in\{4,5\}$.
+The two matchings may be the same or different.
+\end{proposition}
+
+\begin{proof}
+Put $I=\{0,1\}$, $J=\{4,5\}$, $\beta_i=1-w_i$. Let $(x,y)$
+be the common paired probe for the repeats, normalized by $\norm{x}=1$.
+The row evaluations vanish at $2,3$ on both sides. Choose row
+signs so that $b_i=a_i^\T x>0$ on $I\cup J$.
+
+\emph{A block with opposite signs.}
+Use \eqref{eq:contact-parseval} with positive multipliers by
+Proposition~\ref{prop:saddle-active}. Absorb their square roots into
+the columns, collapsing the repeated column to a single positive
+multiple of $(x,y)$. Write $X,Y$ for the resulting $3\times7$
+matrices of primal and complementary probes. Partition the six
+other columns into the two blocks of three according to $k=2,3$.
+Their matrices are denoted by $X_k,Y_k$.
+
+For either block the two row vectors
+$x^\T X_k$ and $y^\T Y_k$ are proportional. Indeed for $j=2,3$
+the row $c_j^\T Y$ is a multiple of $a_j^\T X$ separately on each
+block by \eqref{eq:probe-dual}, with distinct multipliers on the
+two blocks. Both full rows vanish on the repeated column and are
+orthogonal to $x^\T X,y^\T Y$ by \eqref{eq:contact-parseval}.
+Thus $x^\T X_k,y^\T Y_k$ are perpendicular to both
+$a_j^\T X_k$, $j=2,3$. These latter rows are independent since
+$X_k$ is invertible. In fact its columns span $a_k$ by
+\eqref{eq:contact-stationarity}, and their projections span the
+orthogonal plane by Proposition~\ref{prop:contact-span}.
+Also $a_2,a_3$ are independent by outer-product independence.
+
+The full rows $x^\T X,y^\T Y$ are orthogonal and have strictly
+positive product on the repeated column. Choose a block with
+negative scalar product. There is a unit vector $r$ and scalars
+$p_0,q_0$ with
+\[
+ X_k r=p_0 x,\qquad Y_k r=q_0 y,\qquad p_0q_0<0 .
+\]
+Indeed take $r$ in the common row direction just obtained.
+The two images are orthogonal respectively to $a_2,a_3$ and
+$c_2,c_3$, since the latter row evaluations are multiples of the
+former on this block. Set $v=p_0/(p_0-q_0)\in(0,1)$.
+
+\emph{Coordinates on the four other labels.}
+The equality $M_{01}x=0$ gives
+\[
+ S=\sum_{i\in I}\beta_i b_i^2
+   =\sum_{m\in J} w_m b_m^2>0,\qquad
+ H=\frac1{\sqrt S}\sum_{i\in I}\beta_i b_i a_i
+   =\frac1{\sqrt S}\sum_{m\in J}w_m b_m a_m .
+\]
+Write $t_i=\sqrt{\beta_i}b_i/\sqrt S$ on $I$ and
+$t_m=\sqrt{w_m}b_m/\sqrt S$ on $J$. Each pair is a unit vector.
+Choose perpendicular unit pairs $u$ on each set and put
+$\alpha_i=u_i/t_i$, $\gamma_m=u_m/t_m$ on the respective sets.
+By orthogonal changes of two coordinates we have
+\[
+ \sqrt{\beta_i}a_i=t_i(H+\alpha_i A_*),\qquad
+ \sqrt{w_m}a_m=t_m(H+\gamma_m B_*),
+ \qquad A_*,B_*\perp x .
+\]
+Write $L$ for the restriction of $M_{01k}$ to $x^\perp$ and
+$\ell$ for the other element of $\{2,3\}$. Then
+\[
+ L=A_*A_*^\T-B_*B_*^\T+\beta_k a_k a_k^\T-w_\ell a_\ell a_\ell^\T
+ \succ0 .
+\]
+The strict assertion uses the line kernel. Define
+$P=A_*^\T L^{-1} A_*$, $R=B_*^\T L^{-1}B_*$,
+$C_*=A_*^\T L^{-1} B_*$. In particular $P>1$.
+To see this, test $L$ on a nonzero vector in the plane
+perpendicular to $a_k$ and use independence of $a_k,a_\ell$
+and Cauchy--Schwarz in the $L$-inner product.
+
+For $d=0,1,2$ set
+\[
+ U_d=\sum_{i\in I} t_i^2\beta_i\alpha_i^d,\qquad
+ V_d=\sum_{m\in J} t_m^2 w_m\gamma_m^d,\qquad D_0=U_0-V_0>0 .
+\]
+We have $\beta_i=U_0+\alpha_i U_1$ and $w_m=V_0+\gamma_m V_1$.
+The following matrix has rank two and is indefinite:
+\[
+ F=\begin{pmatrix}
+ -D_0&-U_1&V_1\\
+ -U_1&P-U_2&-C_*\\
+ V_1&-C_*&R+V_2
+ \end{pmatrix}.
+\]
+Indeed border $M_{01k}$ by the four columns $H+\alpha_i A_*$
+and $H+\gamma_m B_*$, with the new diagonal block
+$\diag(\beta_i/t_i^2,-w_m/t_m^2)$. Eliminating this diagonal
+block gives $M_{45k}$, so the bordered matrix has four positive
+and two negative eigenvalues and one zero. Alternatively eliminate
+$L$ and then the hyperbolic plane from the $x$ coordinate and
+a coefficient vector pairing nontrivially with it. The remaining
+form is the restriction to coefficients $(\xi_i,-\eta_m)$ with
+$h=\sum_i\xi_i=\sum_m\eta_m$, since each column pairs to
+$\sqrt S$ with $x$. In coordinates
+$(h,\sum_i\alpha_i\xi_i,\sum_m\gamma_m\eta_m)$
+this form is $-F$. For instance,
+$\xi_i=t_i^2(h+\alpha_i\sum_j\alpha_j\xi_j)$.
+This proves the inertia assertion. With just columns $i,m$ the
+same argument gives
+\[
+ F[(1,\alpha_i,\gamma_m)]=0
+ \quad\text{if } 01k-i+m \text{ is a contact}.
+\]
+
+Taking the Schur complement of $-D_0$ in $F$ gives a rank-one
+positive semidefinite matrix. Hence some real $p,q$ satisfy
+\begin{align*}
+ p^2&=D_0(P-U_2)+U_1^2,& q^2&=D_0(R+V_2)+V_1^2,&
+ pq&=D_0 C_*+U_1 V_1.
+\end{align*}
+For a contact $01k-i+m$ this gives
+\begin{equation}\label{eq:matched-root}
+ p\alpha_i-q\gamma_m=s(\beta_i-w_m),\qquad s\in\{1,-1\}.
+\end{equation}
+
+\emph{Using the matching.}
+Let $i,j$ and $m,n$ label $I$ and $J$ so that $01k-i+m$ and
+$01k-j+n$ are the two matched contacts. Choose signs of the
+perpendicular pairs so that $a=\alpha_i>0$, $b=\gamma_m>0$,
+giving $\alpha_j=-1/a$, $\gamma_n=-1/b$. Write
+\[
+ p'=p(a+1/a),\quad q'=q(b+1/b),\quad
+ \delta=\beta_i-\beta_j,\quad e=w_m-w_n.
+\]
+Then $U_1=\delta/(a+1/a)$, $V_1=e/(b+1/b)$. In fact
+\begin{equation}\label{eq:matched-large}
+ |p'|>w_i+w_j,\qquad |q'|>w_m+w_n .
+\end{equation}
+Indeed $D_0>1-U_2$ and $D_0>V_2$ by $\sum w<1$.
+Thus $p^2>(1-U_2)^2+U_1^2$ and $q^2>V_2^2+V_1^2$.
+Now $(a+1/a)(1-U_2)=a w_i+w_j/a\ge 2\sqrt{w_i w_j}$
+and $(b+1/b)V_2=bw_m+w_n/b\ge2\sqrt{w_mw_n}$.
+
+Let $z$ be the primal probe at the first matched contact.
+Its kernel equation tested on $x$ gives $b_i a_i^\T z=b_m a_m^\T z$.
+This value is nonzero since otherwise $z$ is in the kernel of
+$M_{01k}$ and $b_i>0$. Temporarily normalize it to one.
+The projection of $z$ onto $x^\perp$ equals
+$L^{-1}(a A_*-b B_*)/\sqrt S$. Therefore
+\begin{align*}
+ \frac{S a_j^\T z}{b_j}
+  &=(1+a^2)(\beta_i-P+C_* b/a)
+    =\frac{\beta_i-w_m}{D_0}(\delta-s p'),\\
+ \frac{S a_n^\T z}{b_n}
+  &=(1+b^2)(w_m+R-C_* a/b)
+    =\frac{\beta_i-w_m}{D_0}(e-s q').
+\end{align*}
+For the first equalities subtract the evaluations divided by
+$b_i,b_m$ respectively, using the displayed projection.
+The second equalities use \eqref{eq:matched-root}.
+
+In the chosen block the first matched contact is the only
+one containing $j$ and also the only one omitting $n$.
+For any label $l$, writing $E_l$ for the diagonal indicator of
+its incidence in the block, \eqref{eq:probe-dual} gives
+\[
+ a_l^\T X_k E_l
+  =w_l a_l^\T X_k+\sqrt{w_l\beta_l}\,c_l^\T Y_k .
+\]
+Pair with $r$ using the original column normalization and apply
+the identity for $j$ and its omission version for $n$. The
+resulting scalars divided by $b_j,b_n$ are respectively
+$(p_0-q_0)(v-\beta_j)$ and $(p_0-q_0)(v-w_n)$,
+by the membership of $j,n$ on the repeats. Since both scalars
+come from the same column, the two evaluations above imply
+\[
+       (v-\beta_j)(e-s q')=(v-w_n)(\delta-s p').
+\]
+Let the sign in \eqref{eq:matched-root} for the second contact
+be $s'$. If $s'=s$, subtraction gives $p'-q'=s(\delta-e)$.
+The last equation then implies $\beta_j=w_n$ since
+$|q'|>|e|$, impossible. Thus $s'=-s$ and
+$p'-q'=s(\beta_i+\beta_j-w_m-w_n)$. Substitution gives
+\[
+           2v=w_m+w_n-s q'=\beta_i+\beta_j-s p'.
+\]
+To check the relative sign of $p',q'$, observe
+that $F$ at the two absent exchanges has strictly positive
+quadratic value. Indeed their bordered matrices, after eliminating
+the new diagonal, have at least two negative directions in total
+from the missing contact and the one negative diagonal entry.
+Thus the residual scalar is negative. Consequently the alternating
+sum of the four values $F[(1,\alpha_l,\gamma_h)]$, taking the
+two matched values with positive sign, gives
+$-2 C_*(a+1/a)(b+1/b)<0$. Hence $C_*>0$.
+Since $|pq|>|U_1 V_1|$ and $pq=D_0C_*+U_1V_1$, we conclude
+$pq>0$. If $s q'>0$ then $2v<0$ by \eqref{eq:matched-large}.
+If $s q'<0$ then $s p'<0$ and $2v>2$ by
+\eqref{eq:matched-large}, again impossible.
+\end{proof}
+
+\begin{corollary}\label{cor:repeat-joint}
+Under the hypotheses of Proposition~\ref{prop:balanced-repeat}
+with repeats $012,013$, some contact contains both $2,3$
+and some contact contains neither.
+\end{corollary}
+
+\begin{proof}
+The two labels have degree four. Suppose that each triple contains
+exactly one of them. The other six triples then include both
+$245,345$ and four exchanges, by the incidence counts in
+Proposition~\ref{prop:balanced-repeat}. There are two exchanges
+in each block $k=2,3$, with each label of $I\cup J$ used twice
+in total. If each block gives a matching, the preceding proposition
+applies. Otherwise both exchanges in a block drop the same label
+or both insert the same label. Exchanging the primal and
+complementary systems and relabelling if necessary, assume each
+block drops a single label, different in the two blocks.
+
+Use the preceding proof's four-label coordinates, now with
+$k$ denoting the block dropping $i$ and $j$ the other element of
+$I$. The values $p,q$ are specific to this block. Put
+$G_{im}=\beta_i-w_m>0$, $m\in J$. The two signs in
+\eqref{eq:matched-root} must be opposite since otherwise
+$|q|=|V_1|$, which is impossible by the formula for $q^2$.
+Change the common sign of $p,q$ so that
+\[
+        p\alpha_i-q\gamma_4=G_{i4},\qquad
+        p\alpha_i-q\gamma_5=-G_{i5}.
+\]
+Write $R_i=(\alpha_i-\alpha_j)p$. Taking the average with
+weights $t_4^2,t_5^2$ gives
+\[
+       t_j^2 R_i=t_4^2 G_{i4}-t_5^2 G_{i5},
+\]
+since $\gamma_m$ has weighted mean zero and
+$t_j^2(\alpha_i-\alpha_j)=\alpha_i$.
+The two absent exchanges in this block give the strict inequalities
+\[
+       |G_{i4}-R_i|>G_{j4},\qquad
+       |-G_{i5}-R_i|>G_{j5}
+\]
+by the same bordered matrix argument. Also
+$|R_i|>|\beta_i-\beta_j|$ by \eqref{eq:matched-large}.
+If $R_i>0$, the first inequality forces
+$R_i>G_{i4}+G_{j4}$, and if $R_i<0$ the second forces
+$-R_i>G_{i5}+G_{j5}$. Thus for one of $m=4,5$ we have
+\[
+       t_j^2<t_m^2\frac{G_{im}}{G_{im}+G_{jm}}.
+\]
+Sum this strict inequality over the two blocks. The left sides
+sum to one. If the chosen $m$ is the same, the right sides
+sum to $t_m^2$. Otherwise they sum to less than
+$t_4^2+t_5^2=1$. This proves the contradiction.
+\end{proof}

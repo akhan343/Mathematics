@@ -1,0 +1,3 @@
+Normalized graph population {'clique': 34, 'cycle': 15, 'large': 60, 'nonpositive': 388, 'path': 312, 'single': 251, 'two': 30}
+Minimum of 64 scaled path determinants 833
+Regenerated all six extension types and 144 completions

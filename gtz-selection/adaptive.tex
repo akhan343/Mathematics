@@ -1,0 +1,150 @@
+\section{An adaptive pivot at mass four fifths}\label{sec:adaptive}
+
+The trace obstruction allows a larger mass than the signed-triangle
+argument. The proof below retains the pivot and determinant marginal
+of Section~\ref{sec:price}. It uses neither the sign enumeration nor
+Theorem~\ref{th:coefficient}.
+
+\begin{theorem}\label{th:fourfifths}
+The weighted inequality \eqref{eq:weighted} holds in rank or
+corank three for total mass at most $4/5$. In particular,
+\[
+  t(r,n)\le\frac{\sqrt5}{2}\sqrt n
+  \qquad(r=3\text{ or }n-r=3).
+\]
+\end{theorem}
+
+As before it suffices to consider a rank-three projection $P$ in
+six coordinates and positive weights of sum $s=0.8$. Suppose every
+triple fails \eqref{eq:three-psd}. Use $p_i=P_{ii}$, $x_i=p_i-w_i$
+and set $b=1-s=0.2$. For $z>0$ let
+\[
+ f_z(t)=\frac{2t(1-t)}{z+3t}.
+\]
+By the pivot estimate $x_i<f_b(w_i)$. Since $\sum x_i=2.2$,
+we may increase $z$ from $b$ to the first contact, so that
+\[
+ x_i=f_z(w_i)\text{ for some }i,\qquad
+ x_j\le f_z(w_j)\text{ for all }j.
+\]
+The function is strictly concave in $t$ on $[0,1]$, with
+$f_z''(t)=-4z(z+3)/(z+3t)^3$. Jensen's inequality first gives
+$2.2\le6 f_z(s/6)$, hence $z\le0.231$. Keeping one or two weights
+separate gives
+\begin{align}
+ 2.2 &\le f_z(t)+5f_z((s-t)/5),\label{eq:oneenv}\\
+ 2.2 &\le f_z(t)+f_z(l)+4f_z((s-t-l)/4),\label{eq:twoenv}
+\end{align}
+where $t=w_j$ and $l=w_k$ with $j\ne k$. In \eqref{eq:oneenv}
+replace $z$ by $b$ to increase the right side. Clearing denominators
+gives $-0.0304+0.896t-2.76t^2\ge0$ and in particular
+$0.03\le t\le0.3$. Put $\delta=z-b$.
+
+\subsection{A five-row residual}
+Delete the contact index $i$ and on the remaining five coordinates put
+\[
+ L_{jk}=P_{jk}-P_{ji}P_{ik}/p_i,\qquad
+ v_j=w_j+2w_i P_{ij}^2/(p_i x_i).
+\]
+Then $L$ is a rank-two projection. The contact equation gives
+$\sum_{j\ne i}v_j=1+\delta$. No principal pair of $L-\diag v$
+is positive semidefinite, by the same Schur argument as before.
+Use $q_j=L_{jj}$, $a_j=(q_j-v_j)_+$, $S=\sum a_j$ and
+$r_j=q_j+a_j$. Thus $1-\delta\le S\le1$, by summation and
+Lemma~\ref{lem:tracepair}.
+
+Introduce the upper bounds
+\[
+ p(t)=t+f_z(t),\qquad
+ m(t)=t+f_z(t)\,\frac{2z+3(0.03+t)}{b+2(0.03+t)} .
+\]
+We have $q_j\le p(t)$ and $r_j\le m(t)$ for $t=w_j$.
+Indeed the factor multiplying $f_z$ in $m$ exceeds one.
+It suffices to bound
+$2q_j-v_j=t+2x_j-2P_{ij}^2/x_i$ when $x_j>0$.
+The determinant marginal \eqref{eq:pair-price}, with the present
+$b$, holds also when the pair determinant is nonpositive since the
+right side after moving the negative terms is then positive.
+After using $x_i=f_z(w_i)$ it yields
+\[
+ 2q_j-v_j \le t+
+ \frac{(z+3w_i)x_j+2t(1-t)}{b+2(w_i+t)}
+ \le t+f_z(t)\frac{2z+3(w_i+t)}{b+2(w_i+t)}.
+\]
+The last fraction decreases with $w_i$, proving the claim.
+
+\subsection{Removing the trace loss}
+For $0.03\le l\le0.3$ define
+\[
+ R(l)=m(l)/l,\qquad
+ C(l)=\frac{\delta R(l)}{1+\delta(R(l)-1)/2}.
+\]
+Here $1\le R(l)\le18$ by $f_z(l)\le7l$ and the multiplier
+bound $2.1$, so $0\le C(l)<1$. The individual trace terms satisfy
+\[
+ \frac{r_k}{1+(1-S)a_k/(q_k-a_k)}
+ \ge r_k-C(w_k)a_k .
+\]
+This is immediate if $a_k=0$, using the convention in
+Lemma~\ref{lem:tracepair}. Otherwise $D_k=q_k-a_k=v_k\ge w_k$.
+The difference between $r_k$ and the fraction, divided by $a_k$,
+is $e u/(1+e(u-1)/2)$, where $e=1-S\in[0,\delta]$ and
+$u=r_k/D_k\in[1,R(w_k)]$. This function increases in both
+arguments in the stated ranges.
+
+Take $j$ from Lemma~\ref{lem:tracepair} and a different index $k$
+maximizing $C(w_k)$ among the other four. Set $t=w_j$, $l=w_k$,
+$C=C(l)$. Summing the individual estimates gives
+\[
+ 2\ge 2+S-r_j-C(S-a_j),\qquad
+ (1-C)(1-\delta-m(t))\le C p(t).
+\]
+After clearing the denominator of $C$, the last statement reads
+\begin{equation}\label{eq:loss}
+ H=(1-\delta-m(t))\bigl(1-\delta(1+R(l))/2\bigr)
+                 -\delta R(l)p(t)\le0 .
+\end{equation}
+
+\subsection{An exact polynomial contradiction}
+Let $J$ denote the right side of \eqref{eq:twoenv} minus $2.2$.
+It is nonnegative. Define
+\[
+ D=\bigl(4z+3(s-t-l)\bigr)
+  \prod_{u\in(t,l)}(z+3u)\bigl(b+2(0.03+u)\bigr),\qquad
+ F=D\bigl(H-(11z-0.8)J\bigr),
+\]
+where the product takes both factors even if $t=l$.
+All denominators are positive on
+$[0.2,0.231]\times[0.03,0.3]^2$. The apparent denominator $l$
+in $R(l)$ cancels. Hence $F$ is a polynomial and \eqref{eq:loss}
+implies $F\le0$.
+
+For completeness the following finite calculation establishes the
+opposite inequality. On each box pull back the coordinates affinely
+to $[0,1]^3$. Use the tensor products of the basis functions
+$\binom di x^i(1-x)^{d-i}$ for respective degrees $(5,4,4)$,
+which bound the coordinate degrees of $F$ by inspection. Compute
+the coefficients by interpolating on the tensor grid of points
+$i/d$ in each coordinate. Exact rational inversion in each coordinate
+recovers the unique coefficients. Whenever any coefficient is
+nonpositive, subdivide as specified in
+\lean{experiments/adaptive_check.py}. All $3000$ coefficients of the
+20 terminal boxes are positive. The basis functions are nonnegative
+and sum to one, so this proves $F>0$ on the entire domain,
+including the faces. The calculation is independent of the search
+for a multiplier and of the Lean representation.
+This contradiction proves Theorem~\ref{th:fourfifths}.
+
+The separate Lean proof uses degrees $(5,4,3)$. After the
+initial affine substitution it multiplies by
+$1250000000000000000$ and uses unnormalized basis functions
+$x^i(1-x)^{d-i}$. Expanding $x^j(x+(1-x))^{d-j}$ gives the
+integer coefficients. It alternates bisections in $t$ and $l$,
+stopping as soon as all coefficients are positive. On a split
+axis of degree $d$ the child arrays have an extra factor $2^d$
+to keep the entries integral. The $12$ leaves give $1440$
+strict integer tests. \lean{RA18.Adapt.poly_pos} verifies the
+identity, subdivisions and signs in Lean. The application in
+\lean{RA18.four_fifths} discharges the hypothesis of
+\lean{RA18.Adapt.reduction}. The file
+\lean{experiments/bernstein.py} reproduces the proof data.

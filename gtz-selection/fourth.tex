@@ -1,0 +1,264 @@
+\section{A uniform bound in rank three}\label{sec:fourth}
+
+We prove a positivity estimate for the volume average in
+Section~\ref{sec:sampling}. The main step is to complete a square
+in the operator of fourth moments. Its positive remainder controls
+the interaction between the second and fourth moments, even when
+the covariance is far from a scalar matrix.
+
+\begin{theorem}\label{th:fourth}
+Let $d_i>0$ have sum one and let $b_i\in\R^3$ satisfy
+$\sum_i d_i\norm{b_i}^2 b_i b_i^\T=3I$. Then the polynomial
+of \eqref{eq:objective} satisfies
+\[
+  \Phi(T,R,s)>0\qquad(0\le s\le 7/8).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:fourth}
+Every real matrix with three columns satisfies \eqref{eq:weighted}
+for every nonnegative $w$ of mass at most $7/8$. In particular,
+\[
+   t(3,n) = t(n-3,n) \le \sqrt{8n/7}\qquad(n>3).
+\]
+\end{corollary}
+\begin{proof}
+First suppose the columns are independent and $w_i>0$.
+Put $s=\sum_i w_i$ and $d_i=w_i/s$. Apply Lemma~\ref{lem:lewis}.
+Theorem~\ref{th:fourth} and \eqref{eq:fourthavg} give the interval
+hypothesis of Theorem~\ref{th:delete}. Thus some triple $S$ satisfies
+$G_S\succ sR$, which gives the desired comparison in the original
+coordinates. For at least three rows, full-rank matrices and positive
+weights of the prescribed mass bound are dense among the allowed
+data. The conclusion with $\succeq$ is closed, being a finite union
+of closed conditions. With fewer than three rows take all of them.
+Use weights $7/(8n)$ for an isometry. The complementary-subspace
+identity follows since the two complementary square blocks of an
+orthogonal matrix have the same least singular value. Indeed the
+off-diagonal block $B$ gives their squared least singular values
+as $1-\lambda_{\max}(BB^\T)$ and $1-\lambda_{\max}(B^\T B)$.
+\end{proof}
+
+\subsection{Second and fourth moments}
+We identify matrices with their vectorizations and use the
+Frobenius inner product throughout the proof. Take $0\le t\le 1$
+and put $C=tR$. The identity
+$\Phi(T,C,s)=\Phi(T,R,st^2)$ allows us to fix $s=7/8$ once
+the algebraic identities are established. Define
+\[
+ K=T-I^{\otimes 2},\qquad
+ a=\tr(C)/3,\quad B=C-aI,\quad x=a^2,\quad
+ u=\norm B_F^2,\quad y=u/6,\quad H=KB .
+\]
+Operator products and traces involving $K$ use all nine ordered
+coordinates. Put
+\[
+ m=\frac{u}{1-x},\qquad L=\frac{\ip B H}{u},\qquad
+ N=\frac{\norm H_F^2}{u},
+\]
+with a zero quotient when its denominator vanishes.
+
+\begin{lemma}\label{lem:fourthbounds}
+One has $0\preceq K\preceq 3I_{9}$,
+$0\le x\le 1$, $m(1-x)=u$ and
+\[
+ 0\le m\le L\le3,\qquad L^2\le N\le3L,\qquad
+ (\det C)^2\le(x-y)^3.
+\]
+For every self-adjoint operator $Y$,
+\[
+ \tr(KY^2)\ge0,\qquad u\tr(KY^2)\ge m\norm{YB}_F^2.
+\]
+\end{lemma}
+\begin{proof}
+Use expectation under $d$. Write $X_i=b_i b_i^\T$,
+$\rho_i=\norm{b_i}^2/3$ and $Q_i=X_i-\rho_i I$.
+Normalization gives $\mathbb E\rho_i X_i=I$ and
+$\mathbb E\rho_i^2=1$. Hence $K=\mathbb E Q_i^{\otimes 2}$,
+$\mathbb E\rho_i Q_i=0$ and $a=t\mathbb E\rho_i$.
+Also $K\preceq T\preceq 3I_9$ since for every $Z$,
+\[
+ \mathbb E\ip Z{X_i}^2\le
+ \mathbb E\norm{b_i}^2\norm{Zb_i}^2=3\norm Z_F^2 .
+\]
+Now $B=\mathbb E[(t-a\rho_i)Q_i]$, and the scalar factor has
+second moment $t^2-x$. Cauchy--Schwarz gives
+\[
+  \ip B Z^2\le (1-x)\ip Z{KZ}.
+\]
+In particular $x=1$ forces $B=0$. Testing at $Z=B$ gives
+$m\le L$ when $u>0$. Testing at the columns of $Y$ and summing
+gives the trace bound since $m(1-x)=u$. The interval for $N$
+follows from Cauchy--Schwarz and $K^2\preceq3K$.
+Finally $x-y=((\tr C)^2-\tr C^2)/6$ is the arithmetic mean
+of the three pair products of the nonnegative eigenvalues of $C$.
+Their geometric mean is $(\det C)^{2/3}$.
+\end{proof}
+
+\subsection{Completing the operator square}
+For symmetric traceless $V$ define
+\[
+ J_V(Z)=\tfrac12(VZ+ZV)-\tfrac13\tr(Z)V-\tfrac13\ip V Z I.
+\]
+This is self-adjoint and preserves the space of symmetric traceless
+matrices. Introduce
+\[
+ U=B^2-\tfrac u3 I,\quad G=aB+2U,\quad
+ c=\tfrac98+\tfrac38sx-\tfrac32sy,\quad
+ Y=K+\tfrac32sJ_G-cI_9 .
+\]
+
+\begin{lemma}\label{lem:fourthsquare}
+For every real $s$,
+\begin{align*}
+ \Phi(T,C,s)
+  ={}&18-18sx-6su+9s^2(x-y)^2-s^3(\det C)^2-4c^2\\
+     &+3s\ip B H-2s\norm H_F^2+\tfrac23\tr(KY^2)\\
+     &+s^2\left(\tfrac34x\ip B H-3a\ip U H
+                    -\tfrac34\norm G_F^2\right).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Write $V=C^{\otimes2}$ for this calculation. Expanding the
+polarized determinants gives
+\begin{align*}
+ \tfrac16\mathcal D(T,T,T)
+ &=18-\tfrac32\tr(K^2)+\tfrac23\tr(K^3),\\
+ \tfrac12\mathcal D(T,T,V)
+ &=\left(18+\tfrac12\tr(K^2)\right)x+
+    \left(6-\tfrac13\tr(K^2)\right)u\\
+ &\quad-3\ip B H+2\norm H_F^2-2\tr(K^2J_G),\\
+ \tfrac14\mathcal D(T,V,V)
+ &=9(x-y)^2+\ip{aB-U}{K(aB-U)}.
+\end{align*}
+The analogous trace identities are
+\[
+ \tr K=6,\qquad \tr(KJ_G)=0,\qquad
+ \tr(KJ_G^2)=\tfrac12\norm G_F^2+\tfrac16\ip G{KG}.
+\]
+Here are explicit instructions to verify these polynomial
+expansions. The entries $T_{ij,kl}$ are symmetric in all four
+indices and $\sum_i T_{ii,kl}=3\delta_{kl}$. In the order
+$11,22,33,12,13,23$, retaining the same entry for a reversed
+pair, the resulting array has the form
+\[
+ \begin{pmatrix}
+ 3-p-q&p&q&d&e&-h-i\\
+ p&3-p-r&r&f&-e-g&h\\
+ q&r&3-q-r&-d-f&g&i\\
+ d&f&-d-f&p&-h-i&-e-g\\
+ e&-e-g&g&-h-i&q&-d-f\\
+ -h-i&h&i&-e-g&-d-f&r
+ \end{pmatrix}.
+\]
+For each of the two copies of $D$ sum over the $36$ pairs
+of permutations $\pi,\tau$ of $1,2,3$, using the three entries
+$(\pi(j),\tau(j))$ with coefficient
+$\operatorname{sgn}(\pi)\operatorname{sgn}(\tau)$.
+Substitute the displayed array and six free symmetric entries
+for $C$, then collect monomials. These computations are checked
+by \lean{RA18.Fourth.moment1}, \lean{moment2}, \lean{moment3},
+\lean{tr_k}, \lean{tr_jordan} and \lean{tr_jordan_sq} in the
+same namespace. In the trace identities $G$ can be any traceless
+symmetric matrix.
+
+Expanding $\tr(KY^2)$ by cyclicity now produces the cubic and
+quadratic traces in the polarized determinants, with the choice
+of $c$ giving exactly the coefficient of $\tr(K^2)$.
+The remaining quadratic form simplifies by
+\[
+ \ip{aB-U}{K(aB-U)}-\tfrac14\ip G{KG}
+   =\tfrac34x\ip B H-3a\ip U H.
+\]
+This proves the formula.
+\end{proof}
+
+\subsection{Reduction to four real variables}
+Set $s=7/8$ and put $W=x+4y$. Define
+\begin{align*}
+ h_0={}&18-18sx-36sy+9s^2(x-y)^2-s^3(x-y)^3
+              -4c^2-\tfrac92s^2 y W\\
+       &+\tfrac23m\left(c^2-6syc+\tfrac94s^2 y W\right),\\
+ X_0={}&18sy+\tfrac92s^2yx+\tfrac23m(-2c+6sy),\\
+ Y_0={}&-18s^2y+2sm,\qquad
+ Z_0=-18s^2y+\tfrac23m(-3sc+9s^2y),\\
+ h={}&h_0+(\tfrac23m-12sy)N+X_0 L,\\
+ q={}&xy(Y_0^2N+2Y_0Z_0 L+Z_0^2).
+\end{align*}
+We claim $\Phi(T,C,s)\ge h-\sqrt q$.
+Indeed $\norm U_F^2=u^2/6$ and $J_G B=aU+(u/3)B$ by
+Cayley--Hamilton for traceless $B$, namely
+$B^3=(u/2)B+\tr(B^3)I/3$.
+For $u>0$ substitute
+\[
+ YB=H+\tfrac32sa U+(su/2-c)B,\qquad
+ \norm G_F^2=xu+4a\ip U B+2u^2/3
+\]
+in Lemma~\ref{lem:fourthsquare} and collect terms. Explicitly,
+\begin{align*}
+ u(\Phi-h)-a\ip U{Y_0H+Z_0B}
+  ={}&s^3u\big((x-y)^3-(\det C)^2\big)\\
+     &+\tfrac23\big(u\tr(KY^2)-m\norm{YB}_F^2\big)\ge0
+\end{align*}
+by Lemma~\ref{lem:fourthbounds}. Cauchy--Schwarz bounds the
+square of $a\ip U{Y_0H+Z_0B}$ by $u^2q$. When $u=0$,
+$B=U=H=G=0$ and $m=L=N=q=0$, so the formula in
+Lemma~\ref{lem:fourthsquare} gives $\Phi\ge h$ directly.
+
+\begin{lemma}\label{lem:fourthbern}
+Under the scalar bounds of Lemma~\ref{lem:fourthbounds},
+$h>0$ and $h^2-q>0$.
+\end{lemma}
+\begin{proof}
+The following finite coefficient check uses only integers.
+Take $x,p,l,n\in[0,1]$ and substitute
+\[
+ L=3l,\qquad m=Lp,\qquad y=m(1-x)/6,\qquad
+ N=L^2+L(3-L)n.
+\]
+These substitutions cover the full range, including $L=0$ and
+$L=3$. Write $f=h^2-q$. The two polynomials $h,f$ have degrees
+at most one and two in $n$. The coefficients in the bases
+$1-n,n$ and $(1-n)^2,n(1-n),n^2$ are listed in the table.
+Scale them as indicated and express each in the tensor product of
+the three bases $z^j(1-z)^{6-j}$, $0\le j\le6$, for $z=x,p,l$.
+In one variable a monomial $z^k$ contributes
+$\binom{6-k}{j-k}$ to index $j\ge k$ and zero otherwise.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Polynomial in $x,p,l$ & Scale & Final boxes & Strict inequalities\\
+\midrule
+$h(0)$ & $2^{12}$ & 2 & 686\\
+$h(1)$ & $2^{12}$ & 2 & 686\\
+$f(0)$ & $2^{24}$ & 8 & 2744\\
+$4f(1/2)-f(0)-f(1)$ & $2^{24}$ & 7 & 2401\\
+$f(1)$ & $2^{24}$ & 11 & 3773\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Stop on a box if all $7^3$ coefficients are strictly positive.
+Otherwise bisect the axis that minimizes the total count of
+nonpositive coefficients across its two children, breaking ties
+in the order $x,p,l$. Each line $(a_0,\ldots,a_6)$ of coefficients
+along the chosen axis gives the two new lines
+\[
+ a'_i=2^{6-i}\sum_{j=0}^i\binom{6-j}{i-j}a_j,\qquad
+ a''_i=2^i\sum_{j=i}^6\binom ji a_j.
+\]
+These are the expansions after substituting $z/2$ or $(1+z)/2$
+and multiplying by $64$. This procedure terminates with the
+counts shown, as verified by \lean{experiments/fourth.py} and
+independently by the Lean kernel in \lean{RA18.Fourth.cube_pos}.
+The basis functions are nonnegative and at least one is positive
+at every point, including the boundary. This proves both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fourth}]
+Lemma~\ref{lem:fourthbern} gives $h-\sqrt q>0$.
+We have proved $\Phi(T,tR,7/8)>0$ for every $0\le t\le1$,
+hence positivity on the entire interval by scaling. The Lean
+theorem \lean{RA18.Fourth.positive} verifies this conclusion.
+\end{proof}

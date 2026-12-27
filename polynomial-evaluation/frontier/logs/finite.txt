@@ -1,0 +1,9 @@
+[x*y - 1] True
+[x**2 - y] False
+[x**2 - y**2] True
+[x**2 + 1] False
+[x - y, x + y] False
+[x**3 - y] True
+sign cells PASS
+small budgets [1, 2, 4, 8]
+PASS

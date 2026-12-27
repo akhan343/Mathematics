@@ -1,0 +1,167 @@
+\section{A bounded reduction by rank and corank}\label{sec:pair}
+
+There is an all-rank version of the two interpolation conditions.
+It uses minimality in the number of rows on both sides of the
+complementary selection. A bound on the number of rows by itself
+already follows from compression of the outer products
+\cite{sun,evko,petkov}. The point here is to impose positive definite
+interpolation simultaneously in the two spaces, including away from
+the maximum support size.
+
+\begin{definition}
+Let $\mathcal B_R$ denote \eqref{eq:gtz} for all sizes with
+$\min(r,n-r)\le R$. Call a matrix $B$ \emph{critical for $u$} if
+it has full column rank, its row outer products are linearly
+independent, its rows lie on a common centered ellipsoid of level one,
+and $(B,u)$ fails \eqref{eq:weighted}. A paired obstruction at $R$
+consists of
+\begin{gather}
+ r+k=m,\qquad 3\le s=\min(r,k)\le R,\qquad
+ m\le \tbinom{s+1}{2},\label{eq:sizes}\\
+ B\in\R^{m\times r},\quad N\in\R^{m\times k},\quad B^\T N=0,
+ \quad 0<u_i<1,\quad\sum_i u_i=1,\label{eq:matrices}
+\end{gather}
+with both $B$ and $DN$ critical for $u$, where
+$D_{ii}=1/\sqrt{u_i(1-u_i)}$ and $D$ is diagonal.
+\end{definition}
+
+\begin{theorem}\label{th:bounded}
+For each nonnegative integer $R$, $\mathcal B_R$ holds if and only
+if there is no paired obstruction at $R$. A failing isometry with
+$n$ rows and $\min(r,n-r)\le R$ yields such an obstruction with
+$m\le n$. In particular, only $m\le\binom{R+1}{2}$ need be considered.
+\end{theorem}
+
+\begin{proof}
+Suppose an isometry fails. Its rows with uniform masses fail
+\eqref{eq:weighted}, since a successful selection could be padded
+to the required size. Minimize $m$ over \emph{all} weighted failures
+on $m$ rows in dimension $d$ satisfying
+\[
+ d\le R\quad\text{or}\quad m\le R+d .
+\]
+The inequality $d+2<m$ follows from Lemma~\ref{lem:dual}. There
+can be no mass zero, since deleting that row preserves failure
+and the size restriction. Increase masses to sum one. They are now
+all strictly between zero and one. The restriction on dimension
+is preserved on passing to dimension $m-d$ at this size.
+
+For any such failure $A$ choose a full $(m-d)$-column matrix in the
+kernel of $A^\T$. By Lemma~\ref{lem:dual}, after row scaling by $D$
+it too fails with these masses. Thus we may begin with a full matrix
+$B$ in dimension $r$. Choose $N$ with $k=m-r$ independent columns
+in $\ker B^\T$. We have two full failures $B,DN$ with the same
+weights and minimal row count. Since each has at least three more
+rows than columns, $r,k\ge3$.
+
+Consider either one and denote it by $A$. We claim that the following implication holds.
+\begin{equation}\label{eq:rigid}
+ \sum_i f_i\ge0,\qquad \sum_i f_i a_i a_i^\T\preceq0
+ \quad\Longrightarrow\quad f=0.
+\end{equation}
+Indeed a nonzero $f$ would have a positive component. Moving the
+masses to $u-\tau f$ until the first zero preserves nonnegativity,
+does not increase total mass and increases the target in the
+semidefinite order. Deleting the zero gives a smaller failure.
+In particular the outer products are independent, by applying
+\eqref{eq:rigid} to one of the two signs of a relation. Counting
+their dimensions on both sides gives \eqref{eq:sizes}.
+
+It remains to obtain an ellipsoid even when there are fewer
+conditions than coefficients. Work in the product of the space of
+symmetric matrices with $\R$. The subspace
+\[
+ L=\operatorname{span}\{(a_i a_i^\T,-1):1\le i\le m\}
+\]
+is disjoint from the compact convex set
+\[
+ K=\{(Z,t): Z\succeq0,\ t\ge0,\ \tr Z+t=1\}.
+\]
+Indeed, negating the coefficients of any point in the intersection
+would contradict \eqref{eq:rigid}. For compactness note that
+$|Z_{ij}|^2\le Z_{ii}Z_{jj}\le1$. Strict separation gives a linear
+functional $F$ vanishing on $L$ and strictly positive on $K$,
+since a linear functional bounded above on a subspace vanishes
+there. Thus $F(0,1)>0$, and
+\[
+ Q(x)=F(xx^\T,0)/F(0,1)
+\]
+is strictly positive for $x\ne0$ by normalizing $xx^\T$ to trace one.
+It takes the value one on each $a_i$. This finishes the forward
+implication.
+
+Conversely suppose $\mathcal B_R$ and take the side $A$ of a paired
+obstruction with $s$ columns. For every natural $j$ repeat row $i$
+$p_i=\lfloor j u_i\rfloor+1$ times. The stack has full rank and
+$M=\sum_i p_i\le j+m$ rows. Normalize its columns and apply
+$\mathcal B_R$ at $(M,s)$, which is allowed since $s\le R$.
+No two copies of one row can occur in an invertible choice. Undoing
+the normalization gives an $s$-set $I_j$ of original indices with
+\[
+ (j+m)\sum_{i\in I_j}(a_i^\T x)^2
+ \ \ge\ M\sum_{i\in I_j}(a_i^\T x)^2
+ \ \ge\ \sum_i p_i(a_i^\T x)^2
+ \ \ge\ j\sum_i u_i(a_i^\T x)^2
+\]
+for every $x$. Along an unbounded subsequence the set is constant.
+Divide by $j$ and pass to the limit, contradicting failure.
+Equivalently, choose a violating vector for each set and take $j$
+larger than all the finitely many resulting thresholds.
+\end{proof}
+
+\begin{corollary}
+$\mathcal B_2$ holds. At $R=3$ the only possible pair has
+$m=6$ and $r=k=3$. At $R=4$ the additional possibilities, up to
+interchange, are $(r,k)=(4,4),(4,5),(4,6)$.
+\end{corollary}
+\begin{proof}
+The lower bound $2s\le m$ and \eqref{eq:sizes} give the list.
+\end{proof}
+
+\subsection{A finite polynomial question}
+In each pair make independent invertible changes of column coordinates
+in $B$ and $DN$ taking the two ellipsoids to unit spheres. Write the
+resulting rows as $a_i^\T,c_i^\T$. Put $d_i=\sqrt{u_i(1-u_i)}$.
+The equalities become
+\begin{equation}\label{eq:unit}
+ \norm{a_i}^2=\norm{c_i}^2=1,\qquad
+ d_i^2=u_i(1-u_i),\quad d_i>0,\qquad
+ \sum_i d_i a_i c_i^\T=0 .
+\end{equation}
+Conversely these equations restore \eqref{eq:matrices} by taking
+$B_i=a_i^\T$ and $N_i=d_i c_i^\T$, with the mass conditions retained.
+Test full rank and independence by nonzero Gram determinants (for
+the latter use the matrix of squared inner products). For each
+$r$-set require a negative principal minor of
+$\sum_{i\in I}a_i a_i^\T-\sum_i u_i a_i a_i^\T$, and impose the
+analogous tests for $k$-sets of $c_i$. These are finite polynomial
+conditions on bounded real variables at each fixed $R$. No relaxation
+of the orthogonality equation is involved. One side's failure
+suffices when both matrices have full rank, by
+Lemma~\ref{lem:dual} applied also in reverse with the kernel
+matrix $D^{-1}B$. The reduction supplies no finite cutoff on $R$.
+
+\subsection{Recovery of the masses in dimension three}
+For the six unit pairs in \eqref{eq:unit}, even the masses are
+determined by the ordered pair of configurations if they exist.
+To see this, write $A,C$ for the two row matrices. The columns of
+$\diag(d)C$ span $\ker A^\T$. If $e$ is any other solution of
+$A^\T\diag(e)C=0$, there is a $3\times3$ matrix $T$ with
+$\diag(e)C=\diag(d)CT$. Every $c_i^\T$ is a left eigenvector.
+The two-by-two minors of the matrix with rows $x^\T$ and $x^\T T$
+are homogeneous quadratics vanishing on these six vectors. Independence
+of their outer products makes all these quadratics identically zero.
+Hence every vector is a left eigenvector and $T$ is scalar, as seen
+by testing coordinate vectors and their pairwise sums.
+
+Suppose now that two positive probability vectors $u,v$ have
+$u_i(1-u_i)=\rho v_i(1-v_i)$ for all $i$. Let $L$ and $H$ be the
+extreme ratios $u_i/v_i$. At a maximum, $\rho$ is $H$ times the
+$v$-weighted average of the other ratios, so $\rho\ge HL$. At
+a minimum $\rho\le LH$. If $L<H$, equality would force any third
+index to have both ratios, impossible. Thus $u=v$.
+Consequently for a fixed pair of independent six-point configurations
+the linear nullspace and a one-dimensional scaling test suffice to
+recover all compatible masses. This observation still leaves a
+continuous family of configurations.
+

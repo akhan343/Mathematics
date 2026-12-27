@@ -1,0 +1,162 @@
+\subsection{An exchange count in every rank}\label{sec:general-saddle}
+
+Here we change the rule for breaking ties. This bypasses the short
+incidence list and gives a bound valid in arbitrary dimensions.
+The point of the rule is to forbid affine motions of the weights.
+
+\begin{theorem}\label{th:general-saddle}
+Suppose $\mathcal B_R$ fails. There are $3\le r\le R$ and
+$r\le q$, with $N=r+q\le r(r+1)/2$, for which the following holds.
+Minimize mass among $N$-row real isometries of rank $r$ and
+nonnegative weights of sum at most one subject to the absence of
+a strictly dominating $r$-set. Among minimizers maximize
+$\sum_i w_i^2$, then minimize the number $m$ of contacts.
+The resulting mass is below one, all weights are positive,
+and for \emph{every} $r$-set $T$,
+\[
+ \boxed{\qquad\sum_{U\in\mathcal F}\abs{T\setminus U}\ge rq+1.\qquad}
+\]
+In particular $m\ge N+2$. If $\operatorname{rank}A_T=r-l$
+and $l\ge1$, the lower bound increases by
+$(l-1)(m-N+l+1)$.
+\end{theorem}
+
+\begin{proof}
+Choose the least $N$ admitting such a failure with smaller side at
+most $R$, in the weighted formulation of Theorem~\ref{th:bounded}.
+That reduction gives the size bounds and a strict failure at rank $r$
+on the smaller side. Slightly decreasing all masses gives a feasible
+point of mass below one. The two continuous extrema exist by
+compactness, and the last choice is among finitely many counts.
+All weights are positive, since otherwise restrict to the span of
+the rows of positive weight, increase these weights slightly and
+apply minimality of $N$ on this span. The resulting selection
+strictly dominates the old target on this span. Complete it to a
+basis to obtain a strict comparison everywhere. A zero-dimensional
+span already gives a zero target. This argument includes the case
+in which the remaining row count equals the dimension of the span.
+
+The hypotheses of Lemma~\ref{lem:switch-line} now hold for any
+reference set with $b(T)\le rq$. Along its two-sided feasible line
+the squared norm of the weight vector attains its maximum at zero,
+forcing $\zeta=0$. All old contacts then persist by the last
+tie-break. Thus $V=0$ too, a contradiction.
+
+To see the stronger estimate, let $L=\ker A_T$ with $\dim L=l\ge1$.
+The form $Q(Bx)$ is strictly negative for nonzero $x\in L$.
+Thus at a contact $U$ the map $x\mapsto(Bx)|_{Y_U}$ is injective on
+$L$ by \eqref{eq:variational-score}. Require $V|_L=0$ and
+$\operatorname{im}V\perp BL$, retaining support off $T$.
+This leaves $(r-l)(q-l)+N$ variables. At each contact replace
+$\lambda x$ by a vector of $L$ that may depend on the contact.
+The equations \eqref{eq:change-y} cost $k_U-l$ constraints by
+injectivity. The linear coefficient costs one more, and the
+estimate \eqref{eq:motion} applies with $\lambda b$ now the image
+of the chosen vector. Both tie-breaks work as before. This proves
+\[
+       b(T)-(l-1)m\ge (r-l)(q-l)+N ,
+\]
+the claimed refinement.
+
+Finally write $d_1\ge\cdots\ge d_N$ for the contact degrees
+in decreasing order and take $T$ on the first $r$ labels.
+For $m=N$ the first $r$ degrees sum to at least $r^2$ by
+averaging. For $m=N+1$ they sum to at least $r(r+1)$.
+Indeed either $d_r\ge r+1$ or the other $q$ degrees are at
+most $r$ and all degrees sum to $r(N+1)$. Both cases give
+$b(T)=rm-\sum_{i\le r} d_i\le rq$, a contradiction.
+\end{proof}
+
+The tie-break of Theorem~\ref{th:general-saddle} can be imposed
+before taking the contact count even when some contact kernels
+have dimension greater than one. It does not impose the
+fewest-contact condition among \emph{all} minimizers used in
+Proposition~\ref{prop:contact-span}. The rank-three conclusion
+for that different choice follows from the preceding two
+propositions. In Lean, \lean{RA18.Contact.Extremal.switches} proves the
+exchange count $b(T)\ge rq+1$, and \lean{Extremal.many} proves
+$m\ge N+2$. The equivalences \lean{switch_band_iff} and
+\lean{switch_three} include the existence of the extremal data
+from a hypothetical failure. The proof uses
+\lean{Switch.Motion.bound} for the estimate in \eqref{eq:motion}
+and injectivity of a linear map with one extra scalar for each
+probe. The separate untied rank-three arguments are conventional proofs.
+
+\begin{corollary}\label{cor:cut}
+With the tie-break of Theorem~\ref{th:general-saddle}, let $T$
+be of \emph{any} size and put $b(T)=\sum_{i\notin T}d_i$.
+If the selected sum on $T$ does not strictly dominate the target,
+then
+\[
+ b(T)\ge N+(r-1)(N-|T|-1).
+\]
+In particular, in the rank-three six-row problem any four rows
+whose two omitted labels have degree sum at most seven must
+strictly dominate the target.
+\end{corollary}
+\begin{proof}
+A nonpositive direction $x$ for the reference set still exists.
+The perturbation of Lemma~\ref{lem:switch-line} uses $N-|T|$
+outside coordinates, at least one by full rank. It needs only
+the cardinalities of $U\setminus T$. The cost of the equations
+is therefore at most $b(T)$, and the two tie-breaks give the
+same injectivity. Lean checks both conclusions about the test
+in \lean{Extremal.cut} and \lean{Extremal.cut_strict}.
+\end{proof}
+
+\begin{theorem}\label{th:wide}
+Use the tie-break in Theorem~\ref{th:general-saddle}.
+For an arbitrary set $T$ let $L\subseteq\R^r$ be an $l$-dimensional
+subspace on which the selected sum minus the target is
+nonpositive. With $a_+=\max(a,0)$ we have
+\begin{equation}\label{eq:wide}
+ N+(r-l)(N-|T|-l)\le
+       \sum_{U\in\mathcal F}\big(\abs{U\setminus T}+1-l\big)_+ .
+\end{equation}
+\end{theorem}
+\begin{proof}
+We prove the motion statement even without the tie-break. Return to
+\eqref{eq:variational-score}. The map $x\mapsto (Bx)|_{T^c}$
+is injective on $L$, by full column rank and nonpositivity.
+Allow $V$ supported off $T$, zero on $L$ and with image orthogonal
+to $BL$. Together with the weight direction $\zeta$ this gives
+the left side of \eqref{eq:wide} as the number of variables.
+
+For a contact $U$ with noninjective map
+$x\mapsto(Bx)|_{Y_U}$ on $L$, choose a nonzero $x$ in the
+kernel. Its score is nonpositive before and after motion.
+Indeed the positive fractions vanish and the negative ones
+can only lower $Q(Bx)$. This costs no equations.
+Otherwise use the moving probe $z_U-t x_U$ for $x_U\in L$
+and require
+\[
+ (Vz_U-Bx_U)_i=\zeta_i(Bz_U)_i/w_i\quad(i\in Y_U)
+\]
+together with zero linear coefficient in the score. The $l$
+components of $x_U$ cancel $l$ of the $|Y_U|+1$ equations.
+The same estimate as in \eqref{eq:motion} holds with
+$\lambda b$ replaced by $Bx_U$, since $Vx_U=0$ and
+$Q(Vz_U-Bx_U)\le-\norm{Vz_U}^2$.
+Thus a deficit of equations produces a two-sided feasible
+line with nonzero $(V,\zeta)$, of constant mass by minimality.
+When all old contacts persist, the negative square and
+Lemma~\ref{lem:varspan} force $V=0$.
+The weight tie-break gives $\zeta=0$, a contradiction.
+\end{proof}
+
+The Lean proof \lean{RA18.Contact.Extremal.subspace} uses a
+linear map out of $\R^r/L$ and adds the probe variables just
+for the injective restriction maps. It includes the cases $l=0$
+and $l=r$. Taking $l=1$ recovers the cut bound. In the
+rank-deficient case of Theorem~\ref{th:general-saddle}, all
+restriction maps are injective on $\ker A_T$, so no truncation
+is necessary there.
+
+As an independent check on the two short lists preceding
+Theorem~\ref{th:general-saddle}, \lean{experiments/saddle.py}
+enumerates all choices of six or seven nonempty masks with
+three switches per label and at most two size-two incidences
+per label. The $225$ and $96$ labelled systems give eight and
+four orbits, respectively. The code reads the displayed table
+from the source and checks coverage, connectivity, column
+relations, and the final alternatives by integer arithmetic.

@@ -1,0 +1,155 @@
+holes 012 013 014 015 023  orbit=180  equations=12
+holes 012 013 014 015 234  orbit=60  equations=12
+holes 012 013 014 023 024  orbit=180  equations=12
+holes 012 013 014 023 025  orbit=360  equations=12
+holes 012 013 014 023 045  orbit=360  equations=12
+holes 012 013 014 023 123  orbit=180  equations=12
+holes 012 013 014 023 124  orbit=360  equations=12
+holes 012 013 014 023 125  orbit=720  equations=12
+holes 012 013 014 023 145  orbit=360  equations=12
+holes 012 013 014 023 234  orbit=360  equations=12
+holes 012 013 014 023 235  orbit=360  equations=12
+holes 012 013 014 023 245  orbit=720  equations=12
+holes 012 013 014 025 035  orbit=360  equations=12
+holes 012 013 014 025 125  orbit=180  equations=12
+holes 012 013 014 025 135  orbit=360  equations=12
+holes 012 013 014 025 234  orbit=360  equations=12
+holes 012 013 014 025 235  orbit=720  equations=12
+holes 012 013 014 025 345  orbit=360  equations=28
+holes 012 013 014 234 235  orbit=180  equations=12
+holes 012 013 014 235 245  orbit=180  equations=12
+holes 012 013 023 045 123  orbit=60  equations=12
+holes 012 013 023 045 124  orbit=360  equations=12
+holes 012 013 023 045 145  orbit=180  equations=12
+holes 012 013 023 124 134  orbit=360  equations=12
+holes 012 013 023 124 135  orbit=360  equations=12
+holes 012 013 023 124 145  orbit=720  equations=12
+holes 012 013 023 124 345  orbit=360  equations=12
+holes 012 013 023 145 245  orbit=180  equations=12
+holes 012 013 024 034 125  orbit=360  equations=12
+holes 012 013 024 034 145  orbit=180  equations=12
+holes 012 013 024 035 045  orbit=72  equations=12
+holes 012 013 024 035 125  orbit=720  equations=12
+holes 012 013 024 035 145  orbit=360  equations=12
+holes 012 013 024 035 234  orbit=720  equations=12
+holes 012 013 024 035 245  orbit=720  equations=12
+holes 012 013 024 125 345  orbit=120  equations=28
+holes 012 013 024 134 234  orbit=72  equations=12
+holes 012 013 024 134 235  orbit=360  equations=12
+holes 012 013 024 134 245  orbit=720  equations=12
+holes 012 013 024 135 245  orbit=360  equations=12
+holes 012 013 024 145 235  orbit=360  equations=26
+holes 012 013 024 145 345  orbit=720  equations=12
+holes 012 013 045 145 234  orbit=180  equations=12
+Distinct kernels checked 15504 families in 43 orbits.
+repeated 01  additional hole 024  equations=12
+repeated 01  additional hole 025  equations=12
+repeated 01  additional hole 034  equations=12
+repeated 01  additional hole 035  equations=12
+repeated 01  additional hole 045  equations=12
+repeated 01  additional hole 124  equations=12
+repeated 01  additional hole 125  equations=12
+repeated 01  additional hole 134  equations=12
+repeated 01  additional hole 135  equations=12
+repeated 01  additional hole 145  equations=12
+repeated 01  additional hole 234  equations=12
+repeated 01  additional hole 235  equations=12
+repeated 01  additional hole 245  equations=28
+repeated 01  additional hole 345  equations=12
+Repeated kernels checked 90 patterns and 14 extra holes.
+Fourteen with repeated kernels checked 98 systems.
+holes 015 024 035 125 134 234  orbit=180  ['I', 'outside']
+holes 015 034 124 145 235 345  orbit=180  ['II']
+holes 014 015 024 135 234 235  orbit=60  ['III']
+holes 013 023 045 124 125 345  orbit=30  ['inconsistent']
+holes 012 013 014 015 023 024  orbit=360  equations=12
+holes 012 013 014 015 023 045  orbit=90  equations=12
+holes 012 013 014 015 023 123  orbit=90  equations=12
+holes 012 013 014 015 023 124  orbit=360  equations=12
+holes 012 013 014 015 023 145  orbit=90  equations=12
+holes 012 013 014 015 023 234  orbit=360  equations=12
+holes 012 013 014 015 023 245  orbit=360  equations=12
+holes 012 013 014 015 234 235  orbit=90  equations=12
+holes 012 013 014 023 024 034  orbit=30  equations=12
+holes 012 013 014 023 024 035  orbit=360  equations=12
+holes 012 013 014 023 024 123  orbit=360  equations=12
+holes 012 013 014 023 024 125  orbit=180  equations=12
+holes 012 013 014 023 024 134  orbit=360  equations=12
+holes 012 013 014 023 024 135  orbit=720  equations=12
+holes 012 013 014 023 024 345  orbit=180  equations=12
+holes 012 013 014 023 025 045  orbit=360  equations=12
+holes 012 013 014 023 025 123  orbit=360  equations=12
+holes 012 013 014 023 025 124  orbit=720  equations=12
+holes 012 013 014 023 025 134  orbit=720  equations=12
+holes 012 013 014 023 025 135  orbit=720  equations=12
+holes 012 013 014 023 025 145  orbit=720  equations=12
+holes 012 013 014 023 025 345  orbit=360  equations=12
+holes 012 013 014 023 045 123  orbit=360  equations=12
+holes 012 013 014 023 045 124  orbit=720  equations=12
+holes 012 013 014 023 045 125  orbit=720  equations=12
+holes 012 013 014 023 045 145  orbit=360  equations=12
+holes 012 013 014 023 045 234  orbit=360  equations=12
+holes 012 013 014 023 045 235  orbit=360  equations=12
+holes 012 013 014 023 045 245  orbit=720  equations=12
+holes 012 013 014 023 123 234  orbit=90  equations=12
+holes 012 013 014 023 123 235  orbit=90  equations=12
+holes 012 013 014 023 123 245  orbit=360  equations=12
+holes 012 013 014 023 124 234  orbit=360  equations=12
+holes 012 013 014 023 124 235  orbit=720  equations=12
+holes 012 013 014 023 124 345  orbit=360  equations=12
+holes 012 013 014 023 125 135  orbit=360  equations=12
+holes 012 013 014 023 125 145  orbit=720  equations=12
+holes 012 013 014 023 125 234  orbit=720  equations=12
+holes 012 013 014 023 125 235  orbit=720  equations=12
+holes 012 013 014 023 125 245  orbit=720  equations=12
+holes 012 013 014 023 125 345  orbit=720  equations=20
+holes 012 013 014 023 145 234  orbit=360  equations=12
+holes 012 013 014 023 145 235  orbit=360  equations=12
+holes 012 013 014 023 145 245  orbit=720  equations=12
+holes 012 013 014 023 234 235  orbit=360  equations=12
+holes 012 013 014 023 234 245  orbit=720  equations=12
+holes 012 013 014 023 235 245  orbit=720  equations=12
+holes 012 013 014 023 245 345  orbit=360  equations=12
+holes 012 013 014 025 035 045  orbit=60  equations=12
+holes 012 013 014 025 035 125  orbit=720  equations=12
+holes 012 013 014 025 035 145  orbit=360  equations=12
+holes 012 013 014 025 035 234  orbit=360  equations=12
+holes 012 013 014 025 035 235  orbit=360  equations=12
+holes 012 013 014 025 035 245  orbit=720  equations=12
+holes 012 013 014 025 125 234  orbit=180  equations=12
+holes 012 013 014 025 125 345  orbit=180  equations=28
+holes 012 013 014 025 135 234  orbit=360  equations=28
+holes 012 013 014 025 135 235  orbit=360  equations=12
+holes 012 013 014 025 135 245  orbit=720  equations=12
+holes 012 013 014 025 234 235  orbit=720  equations=12
+holes 012 013 014 025 234 345  orbit=360  equations=20
+holes 012 013 014 025 235 245  orbit=180  equations=12
+holes 012 013 014 025 235 345  orbit=720  equations=12
+holes 012 013 014 234 235 245  orbit=180  equations=12
+holes 012 013 014 235 245 345  orbit=60  equations=12
+holes 012 013 023 045 123 145  orbit=90  equations=12
+holes 012 013 023 045 124 134  orbit=360  equations=12
+holes 012 013 023 045 124 135  orbit=360  equations=20
+holes 012 013 023 045 124 145  orbit=720  equations=12
+holes 012 013 023 045 124 345  orbit=360  equations=12
+holes 012 013 023 124 134 234  orbit=60  equations=12
+holes 012 013 023 124 134 235  orbit=360  equations=12
+holes 012 013 023 124 134 245  orbit=720  equations=12
+holes 012 013 023 124 135 145  orbit=360  equations=12
+holes 012 013 023 124 135 245  orbit=720  equations=12
+holes 012 013 023 124 145 245  orbit=180  equations=12
+holes 012 013 023 124 145 345  orbit=720  equations=12
+holes 012 013 024 034 125 135  orbit=180  equations=12
+holes 012 013 024 034 125 145  orbit=720  equations=12
+holes 012 013 024 034 125 345  orbit=180  equations=20
+holes 012 013 024 034 145 235  orbit=90  equations=28
+holes 012 013 024 035 045 125  orbit=360  equations=12
+holes 012 013 024 035 125 145  orbit=720  equations=12
+holes 012 013 024 035 125 235  orbit=360  equations=12
+holes 012 013 024 035 125 345  orbit=720  equations=30
+holes 012 013 024 035 145 234  orbit=720  equations=20
+holes 012 013 024 035 145 245  orbit=720  equations=12
+holes 012 013 024 035 234 235  orbit=120  equations=12
+holes 012 013 024 035 234 345  orbit=360  equations=12
+holes 012 013 024 035 245 345  orbit=360  equations=12
+Fourteen with distinct kernels checked 90 parity and 4 angle orbits.

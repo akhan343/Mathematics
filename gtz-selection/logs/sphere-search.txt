@@ -1,0 +1,9 @@
+verified regions 4760
+bytes 595698529
+boxes 741656
+triangles 30225883
+cuts 18131392
+pairs 1677368
+subdivisions 1124890311
+redundant 757
+manifest sha256 b4956f3640b12d1c4d639b92d3a14b114b7ab9c84f7104d71881c03d0d30e3ff

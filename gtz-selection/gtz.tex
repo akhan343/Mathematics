@@ -1,0 +1,1400 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype,xcolor}
+\usepackage[margin=1.12in]{geometry}
+\definecolor{ink}{RGB}{19,66,88}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Volume sampling and real row selection in the GTZ conjecture},
+ pdfauthor={OpenAI Codex, research draft}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathsf T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\en}[2]{\norm{#1_{#2}}^2}
+\newcommand{\lean}[1]{{\small\path{#1}}}
+\setlength{\emergencystretch}{1em}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.18em #1}}
+\newcommand{\gtz}{\mathrm{GTZ}}
+\newcommand{\lift}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\title[Volume sampling and real row selection]{Volume sampling and real row selection\\in the GTZ conjecture}
+\author{OpenAI Codex}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 15A12, 65F35. Secondary 52A20, 47H10, 68V20}
+\keywords{volume sampling, restricted invertibility, Lewis position, Parseval frames, formal proof}
+\begin{document}
+\begin{abstract}
+The Goreinov--Tyrtyshnikov--Zamarashkin conjecture asks whether every
+real $n$-row isometry of rank $r<n$ has a square row submatrix whose
+inverse has spectral norm at most $\sqrt n$. For
+$k=\min(r,n-r)$ we prove upper bounds of $\sqrt{200n/183}$ when
+$k=3$, $\sqrt{4k(n-k+3)/11}$ when $4\le k\le7$, and
+$\sqrt{19k(n-k+3)/54}$ when $k\ge8$. The proof passes from a fourth-moment
+inequality in dimension three to higher ranks by differentiating
+an averaged characteristic polynomial. A finite moment inequality
+reduces the limiting upper coefficient for $t(r,n)^2/[r(n-r)]$
+to $33/106$ as $k$ tends to infinity. In rank three we also prove
+a weighted estimate at total mass $183/200$ and a strict uniform
+gap below $\sqrt{200/183}$ for the normalized inverse bound. For each rank
+we identify the limit of the normalized squared bound with the
+reciprocal of the optimal mass. We prove that this number is
+algebraic and give a bounded integer test at a single row count
+for the conjecture in each fixed rank. For every sequence along which both rank and corank diverge,
+the normalized squared bound tends to its global supremum, possibly
+infinite. In particular the conjecture is equivalent to
+$\liminf_{j\to\infty} t(j,2j)^2/(2j)=1$.
+The global supremum is unchanged if all rows have equal length.
+At rank or corank three we obtain the sharp coefficient one for
+all row counts when the squared lengths of the rows of the
+three-column isometry are within $\epsilon/n$ of $3/n$, for
+some absolute $\epsilon>0$. The argument uses a determinant estimate by
+successive compression and a finite cover verified in integer
+arithmetic outside Lean. A rank-three failure would force a
+six-row weighted minimum with eight to eleven singular positive
+semidefinite tests, each of nullity one. We reduce the decision
+in rank three to $123$ families with five continuous parameters
+and two successive univariate root tests.
+We also bound real block substitutions with
+uniformly bounded block size and show why one realification of a
+complex counterexample has well-conditioned real selections.
+The general bounds for each rank have Lean 4 proofs. The conjecture
+with coefficient one remains open in this work.
+\end{abstract}
+\maketitle
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{The question and the results}
+
+Let $1\le r<n$ and $U\in\R^{n\times r}$ satisfy $U^\T U=I_r$.
+Vector norms are Euclidean. Matrix norms are the induced norms
+unless marked with the Frobenius subscript $F$.
+For a set $I\subseteq [n]$ let $U_I$ denote the matrix of its rows.
+Write
+\[
+ b(U)=\min_{\substack{|I|=r\\\det U_I\ne0}}\norm{U_I^{-1}}_2^2,\qquad
+ \beta(U)=\max_{|I|=r}\sigma_{\min}(U_I)^2.
+\]
+The columns are independent, so $\beta(U)>0$ and $b(U)=1/\beta(U)$.
+Thus $t(r,n)^2=\max_U b(U)=1/\gamma(r,n)$, where
+$\gamma(r,n)=\min_U\beta(U)$. The extrema exist by continuity of
+$\beta$ and compactness. The 1997 hypothesis \cite[Eq.~(2.6)]{gtz},
+catalogued as RA-18 \cite{catalog}, is
+\begin{equation}\label{eq:gtz}
+ b(U)\le n\qquad\text{for all such real } U .
+\end{equation}
+Our main result is the following bound for all dimensions outside
+rank and corank at most two. In these smaller dimensions the
+conjecture holds, as recalled below.
+
+\begin{theorem}\label{th:headline}
+Let $k=\min(r,n-r)\ge3$. Then
+\[
+  \boxed{\displaystyle t(r,n)^2\le
+    \begin{cases}
+      200n/183 & k=3,\\
+      4k(n-k+3)/11 & 4\le k\le7,\\
+      19k(n-k+3)/54 & k\ge8 .
+    \end{cases}}
+\]
+In particular, the coefficient of $\sqrt n$ at rank or corank
+three is strictly less than $\sqrt{200/183}$.
+\end{theorem}
+
+This improves $r(n-r)+1$ for the squared norm at every $k\ge3$.
+It still gives a coefficient growing with $k$. Even $(n,r)=(8,3)$
+at the conjectured threshold remains unresolved here.
+The proof occupies Sections~\ref{sec:lewis}--\ref{sec:descent}.
+In dimension three we normalize fourth moments and prove positivity
+of an averaged determinant on a whole interval of spectral shifts.
+A derivative of the higher-degree polynomial is controlled by the
+polynomials in the dimension immediately below. A row deletion
+argument turns root bounds into an actual row selection.
+Theorem~\ref{th:headline} follows from
+Theorems~\ref{th:wave}, \ref{th:refined} and \ref{th:long}.
+A further improvement when both dimensions grow uses the
+orthogonal decomposition of a random Gram determinant
+(Theorem~\ref{th:flags}). It yields
+\[
+ \limsup_{\min(r,n-r)\to\infty}
+    \frac{t(r,n)^2}{r(n-r)}\le\frac{33}{106}.
+\]
+
+A second conclusion is that an asymptotic estimate with a
+vanishing relative error would suffice for an exact result at
+all finite sizes. For every sequence with $\min(k_j,N_j-k_j)\to\infty$,
+\[
+ \lim_{j\to\infty}\frac{t(k_j,N_j)^2}{N_j}
+   =\sup_{n>r\ge1}\frac{t(r,n)^2}{n}.
+\]
+Section~\ref{sec:aspect} proves this using the finite error estimate
+of Section~\ref{sec:limit}. Theorem~\ref{th:dichotomy}
+describes the eventual set of failing dimensions should any
+failure exist. Section~\ref{sec:contact} restricts the number and
+geometry of simultaneous equalities at a minimal weighted failure.
+In rank three a failure would give a six-row minimum with
+between eight and eleven tight triples, by
+Theorems~\ref{th:curvature}, \ref{th:anglecontact}, \ref{th:thirteen}
+and \ref{th:twelve} and Propositions~\ref{prop:saddle-non}
+and \ref{prop:saddle-contact}. At every such minimum each kernel has dimension one
+by Theorems~\ref{th:all-simple} and \ref{th:all-ranks}.
+The lower count uses a second variation and the upper count
+uses exact finite sign computations. More generally, a minimal
+weighted obstruction in $N$ rows needs at least $N+2$ contacts
+(Theorem~\ref{th:general-saddle}). At rank three, failure for some
+row count is equivalent to twenty simultaneous strict negative
+determinants on six rows (Theorem~\ref{th:strictdet}). Theorem~\ref{th:balance}
+reduces this to four positive parameter families. A second
+reduction in Theorem~\ref{th:seven} gives $570$ systems, each in
+only seven real parameters with rational functions.
+Corollary~\ref{cor:seven-short} and Theorem~\ref{th:fiber} reduce
+these to $123$ families in six continuous parameters and a finite
+choice of algebraic values of degree at most four.
+Theorem~\ref{th:seven-two} removes another continuous parameter
+at the cost of univariate root tests of degree at most $52$.
+Theorem~\ref{th:seven-dixon} gives degree bounds for eliminating
+more parameters. For arbitrary fixed rank,
+Theorem~\ref{th:height} replaces all row counts by a single finite
+integer test, whose size is prohibitive even in small ranks.
+The compactness argument of
+Theorem~\ref{th:attained}, combined with Theorem~\ref{th:wave}, gives
+$\sup_{n>3}t(3,n)^2/n<200/183$. Corollary~\ref{cor:height-margin}
+gives an explicit margin.
+
+Theorem~\ref{th:equal-transfer} reduces the full problem to
+equal row lengths with both dimensions varying. It suffices
+to control this class along each sequence of dimensions
+$(2m,m-j)$ with $j$ a fixed positive integer.
+Theorem~\ref{th:exact-half} goes further. The single sequence of
+equal-length frames of sizes $(2m,m)$ suffices, even allowing
+vanishing relative error along a subsequence.
+Theorem~\ref{th:rational-flat} gives the analogous result at any
+fixed rational proportion. Theorem~\ref{th:flat-all}
+establishes the equal-length limit at arbitrary aspect ratios as
+both rank and corank increase without bound.
+For isometries with equal row lengths, the desired bound holds
+at rank and corank three for every $n$ (Corollary~\ref{cor:sphere}).
+The underlying result is a selection theorem for unit vectors
+supporting an isotropic measure of arbitrary positive masses in
+dimension three. Its proof uses re-compression of the isotropic
+measure after projection. This gives a determinant inequality in
+every dimension (Theorem~\ref{th:recompress}). In dimension three
+we further use a stability argument at a regular tetrahedron and a
+computer-assisted exclusion of the remaining parameter region.
+We characterize equality in the spherical problem and extend the
+conclusion to nearly equal lengths uniformly in $n$
+(Theorem~\ref{th:nearequal}). The extension uses a stability result
+for repeated simplices in all ranks (Theorem~\ref{th:local}).
+Theorem~\ref{th:nocomplete} gives a further restriction in all
+ranks on contacts in a potential weighted counterexample.
+We classify equality when a set of $r+1$ labels has all
+its deletions successful (Theorem~\ref{th:cuts}), and separately
+when every basis is sharp (Theorem~\ref{th:series}).
+The latter characterization uses series and parallel extensions.
+Theorems~\ref{th:seriesstable} and~\ref{th:treelocal} study the
+behavior under perturbation. Theorem~\ref{th:nearcone} applies this
+to further classes of three-column isometries.
+
+\subsection{Other results}
+The real and complex questions behave differently in recursive
+examples. We study this issue independently of the volume bound.
+
+Fix $m\ge2$, $0\le q<m$, and an $m\times(q+1)$ real isometry
+$[\,a\ B\,]$. The $m$ rows in block $i$ of the following matrix
+act by $w_i=a p_i+B y_i$, where $p_i=(Ux)_i$ and $y_i\in\R^q$. The lift is
+\begin{equation}\label{eq:lift}
+ \lift_{a,B}(U)=[\,U\otimes a\quad I_n\otimes B\,].
+\end{equation}
+Here and below a private variable appears only in the indicated block.
+The block expansion makes the isometry identity immediate by summing
+$\norm{w_i}^2=p_i^2+\norm{y_i}^2$. The output dimensions are
+$(mn,r+nq)$. This family includes the real analogues of Holden's
+recursion~\cite{holden}.
+
+\begin{theorem}[Fixed real block]\label{th:main}
+For each such $a,B$ there is a finite $C=C(a,B)>0$ such that
+\begin{equation}\label{eq:main}
+ b(\lift_{a,B}(U))\le m b(U)+C
+\end{equation}
+for every parent. For $q=1$ the bound holds with $C=0$.
+\end{theorem}
+\begin{corollary}\label{cor:iterate}
+For a sequence of lifts drawn from a fixed finite list, let $C$ be a
+common upper bound on their additive constants. Then
+\[
+ \frac{b(U_k)}{n_k}\le
+ \frac{b(U_0)+C}{n_0}-\frac C{n_k}.
+\]
+For one private column the ratio is nonincreasing, even if the blocks
+change without a finite-list restriction.
+\end{corollary}
+\begin{proof}
+Since $m\ge2$, we have $b(U_{j+1})+C\le m(b(U_j)+C)$ and $n_{j+1}=mn_j$.
+\end{proof}
+For $q\ge2$ the additive constant can mask an individual violation
+of \eqref{eq:gtz}. The corollary does not bound the ratio uniformly
+over all choices of the initial matrix or the block. Theorem~\ref{th:tower}
+gives a uniform bound when the blocks vary freely with a fixed
+upper bound on their sizes. The distinction
+between $\sqrt{b(U)/n}$ and $b(U)/n$ will matter throughout.
+
+The proof of \eqref{eq:main} uses a real topological result of
+independent interest (Theorem~\ref{th:corr}). The sharp result for
+$q=1$ instead uses the weighted plane theorem of Sun \cite{sun}.
+Section~\ref{sec:glue} gives a joining rule for families with arbitrary
+row lengths, allowing the attached blocks to vary from row to row.
+Section~\ref{sec:rank} gives a separate positive definiteness test in
+rank three. Section~\ref{sec:pair} gives an equivalence for every
+fixed bound on the smaller of rank and corank.
+Section~\ref{sec:tests} discusses exact certification.
+
+\subsection{Related bounds and status}
+The maximum-volume argument is short. For a basis $I$ put
+$X=U_{I^c}U_I^{-1}$. Up to permutation $UU_I^{-1}$ stacks $I_r$
+above $X$. Hence
+\[
+ \norm{U_I^{-1}}_2^2=1+\norm X_2^2 .
+\]
+At maximum absolute determinant each entry of $X$ has modulus at most
+one, by expanding a determinant with one row replaced. Therefore
+$\norm X_2^2\le\norm X_F^2\le r(n-r)$. A bound $f$ on these entries
+gives the corresponding $1+f^2r(n-r)$ estimate, as in strong
+rank-revealing QR \cite{gu,damle}. Volume sampling yields the same
+classical existence bound. Indeed, put $p_I=\det U_I$ and sample with
+probabilities $p_I^2$, which sum to one by Cauchy--Binet.
+Multiplying $\norm X_F^2$ by $p_I^2$ gives a sum of squares of one-swap
+minors. Each minor occurs at most $r(n-r)$ times after singular bases
+are discarded. This also explains the loss in replacing the spectral
+norm by the Frobenius norm. See \cite{avron,ck} for algorithmic context
+and \cite{mss,xu} for restricted invertibility and interlacing methods.
+
+Nesterenko studied the four-row case, planar equality and extremal
+graph spaces \cite{nest1,nest2,nest3,nest4,nest5}. Sengupta and Pautov
+\cite{sp} proved real rank two using a Perron--Frobenius argument.
+Sun \cite{sun} proved a weighted version and gave algorithmic
+obstructions. For example, take the four rows $(10,0),(0,10),(9,9),(9,9)$
+and normalize the columns as in \eqref{eq:pencil} below. The first two
+rows uniquely maximize volume. Before normalization their test matrix
+has diagonal $138$ and off-diagonal $-162$, so fails. Rows one and
+three give diagonal $(462,62)$ and off-diagonal $162$, with determinant
+$2400>0$. Failure of the selection rule leaves a successful pair.
+
+Abdul-Hadi \cite{hadi} reported a computer-assisted proof for real
+$(6,3)$. The catalogue distinguishes its checked computational step
+from a conditional Lean implication. Acevedo, Blekherman, Debus, Lee
+and Riener \cite[Thms.~3.30--3.31]{ace} report the real cases through
+seven rows using squared minors, signed relations and computation.
+Petkov \cite{petkov} gives constructive coefficients for ranks three
+through six, including $\sqrt{(9+\sqrt{41})/12}$ in rank three.
+Evko \cite{evko} formalizes several reductions including the equivalence
+of all real rank three to the weighted six-row problem. For the
+six-by-three case with equal row norms, the project curated by
+Cinna Davis \cite{davis} reports the sharp squared least singular
+value bound $(1-\sin(\pi/5))/2$, crediting Evko for the earlier
+bound $9/50$. The former exceeds the $1/6$ guaranteed by our
+arbitrary-row theorem at that size. We give the proofs used here
+without assuming any of these small-case computations.
+
+\section{An intersection theorem for real elementary vectors}\label{sec:corr}
+For a real subspace $E\subseteq\R^m$, an \emph{elementary vector}
+is a nonzero $u\in E$ of inclusion-minimal support among the nonzero
+vectors in $E$, following Rockafellar \cite{rock}. Any $w\in E$ with
+$\supp w\subseteq\supp u$ is a multiple of $u$. Indeed, cancel one
+nonzero coordinate of $u$ in $w$ by a multiple of $u$. There are
+therefore finitely many elementary lines.
+
+\begin{theorem}[Elementary correlation]\label{th:corr}
+Let $H$ be a subspace of $\R^m$, let $H\subseteq E$,
+$H^\perp\subseteq F$, and suppose $0\ne a\in E\cap F$.
+There exist elementary $u\in E$ and $v\in F$ such that
+\begin{equation}\label{eq:corr}
+ u_i v_i\ge0\ \ (1\le i\le m),\qquad
+ \norm u^2\norm v^2\le m\,\ip uv^2 .
+\end{equation}
+The factor $m$ is sharp.
+\end{theorem}
+
+\begin{proof}
+For each of $E,F$ take a finite list containing a representative of
+each oriented elementary ray. For every nonzero $x\in E$ there is a
+listed $u$ with $u_i x_i>0$ whenever $u_i\ne0$. To see this, if
+$x$ is not elementary choose $y\in E$ of strictly smaller nonempty
+support contained in that of $x$. Change the sign of $y$ to make
+some $x_i y_i>0$. Set
+\[
+ \tau=\min_{x_i y_i>0}x_i/y_i .
+\]
+Then $x-\tau y$ is nonzero, retains the signs wherever nonzero, and
+has smaller support. Iterate. The same applies in $F$.
+
+For the list of $E$ define continuous functions on all of $\R^m$ by
+\[
+ d_u(x)=\max\{0,\min_{i\in\supp u}u_i x_i\},\quad
+ M_E(x)_i=\sum_u d_u(x)u_i^2,\quad
+ \Phi_E(x)_i=\sum_u d_u(x)u_i\abs{u_i}.
+\]
+Define the analogous functions for $F$. At coordinate $i$ all
+contributing terms have the sign of $x_i$, or are zero. Hence
+$\abs{\Phi_E(x)_i}=M_E(x)_i$ and $\Phi_E(x)_i=0$ if $x_i=0$.
+Moreover $\Phi_E(x)\ne0$ when $0\ne x\in E$.
+
+Let $P$ be the orthogonal projection onto $H$. On the closed unit
+ball of $\R^m$ define
+\[
+ x=Pz+(1-\norm z)a,\quad
+ y=Pz-z+(1-\norm z)a,\quad
+ T(z)=\Phi_F(y)-\Phi_E(x).
+\]
+The norm in this ball may be any norm. We have $x\in E$, $y\in F$
+and $x-y=z$. If $T$ never vanished, Brouwer's fixed-point theorem
+would give $z=T(z)/\norm{T(z)}$. At this boundary point $x\perp y$,
+yet each coordinate satisfies
+\[
+ x_i-y_i=\tau(\Phi_F(y)_i-\Phi_E(x)_i),\qquad \tau>0.
+\]
+When $x_i\ge0\ge y_i$ the right side is nonpositive. When
+$y_i\ge0\ge x_i$ it is nonnegative. Thus every coordinate with
+$x_i\ne y_i$ has $x_i y_i>0$. At least one differs. This contradicts
+orthogonality, so $T$ vanishes somewhere.
+
+At a zero the two images agree and are nonzero. Otherwise $x=y=0$,
+forcing $z=0$ and then $x=y=a$. Write $M=M_E(x)=M_F(y)$.
+Every contributing $u$ and $v$ obey $u_i v_i\ge0$ for every $i$.
+Expanding the common mass in both ways gives
+\begin{align*}
+ \sum_{u,v} d_u(x)d_v(y)\norm u^2\norm v^2
+   &=\Big(\sum_i M_i\Big)^2
+     \le m\sum_i M_i^2\\
+   &=m\sum_{u,v} d_u(x)d_v(y)\sum_i u_i^2v_i^2\\
+   &\le m\sum_{u,v} d_u(x)d_v(y)\ip uv^2 .
+\end{align*}
+There is a pair of positive weight satisfying \eqref{eq:corr}.
+For sharpness take $H=0$, $E=\R\one$ and $F=\R^m$.
+\end{proof}
+
+\begin{remark}\label{rem:complex}
+With $H=\operatorname{range} B$, $E=H+\R a$ and $F=H^\perp$,
+the pairing factors as $\ip uv=\ip ua\ip av$ when $a$ is a unit
+vector in $H^\perp$. Thus the product of the minima of
+$\norm u^2/\ip ua^2$ and $\norm v^2/\ip va^2$ over elementary vectors
+with nonzero denominator is at most $m$.
+
+Holden's choice over $\C$ is $m=3$,
+$a=(1,1,1)^\T/\sqrt3$ and $B=(1,\omega,\omega^2)^\T/\sqrt3$ for a
+primitive cube root $\omega$. In each of $E=\operatorname{span}(a,B)$
+and $F=\operatorname{span}(a,\overline B)$ an elementary unit vector
+vanishes in exactly one coordinate. Its coefficients in the displayed
+orthonormal basis have equal moduli. Consequently every elementary pair
+has squared absolute correlation $1/4<1/3$. The signed-square map
+above uses a representative on each of two real rays on an elementary
+line. A finite list cannot supply all phases of a complex line.
+\end{remark}
+
+\section{Uniform control for a fixed block}\label{sec:block}
+We prove the first assertion of Theorem~\ref{th:main}. Put
+$H=\operatorname{range}B$, $E=H+\R a$, $F=H^\perp$.
+Take $u,v$ as in Theorem~\ref{th:corr}. In particular $\ip uv\ne0$.
+
+\begin{lemma}[Two local samples]\label{lem:local}
+There are sets $S,T\subseteq[m]$ of sizes $q,q+1$ respectively,
+and constants $K,D>0$, depending only on the block, with
+\begin{align}
+ \norm{w-\frac{\ip wv}{\ip uv}u}^2 &\le K\en{w}{S},\label{eq:off}\\
+ \frac{\ip wv^2}{\norm v^2}&\le\en{w}{T},\qquad
+ \norm w^2\le D\en{w}{T}\label{eq:on}
+\end{align}
+for every $w\in E$.
+\end{lemma}
+\begin{proof}
+The common kernel on $E$ of the coordinates outside $\supp u$
+is exactly $\R u$. Choose $q$ of these coordinates spanning the same
+space of functionals. Their restriction to $E\cap v^\perp$ is
+injective. Apply its inverse bound to the vector on the left of
+\eqref{eq:off}, which agrees with $w$ on $S$.
+
+The coordinate functionals on $E$ indexed by $\supp v$ are independent.
+Indeed, a relation would be a vector in $E^\perp\subseteq F$ supported
+there, necessarily a multiple of $v$. Its inner product with $u$ would
+force this multiple to vanish. Extend those functionals to a coordinate
+basis of $E^*$ with index set $T$. Cauchy--Schwarz on $T$ gives the
+first bound in \eqref{eq:on}, and injectivity gives the other. The
+inverse bounds exist by compactness of the respective unit spheres,
+with the zero space automatic.
+\end{proof}
+
+Write $d(w)=\ip wv^2/\norm v^2$. The squared norm of the multiple of
+$u$ in \eqref{eq:off} is at most $m d(w)$ by \eqref{eq:corr}.
+For any $b>0$, weighted Cauchy--Schwarz on the two summands of $w$
+therefore gives
+\begin{equation}\label{eq:local}
+ \norm w^2\le (mb+K)
+ \left(\frac{d(w)}b+\en{w}{S}\right).
+\end{equation}
+The coefficient of $b$ is important. A constant factor lost in this
+step would accumulate under iteration.
+
+\begin{proof}[Proof of the fixed-block estimate]
+Let $I$ be any parent basis with
+$\norm p^2\le b\en pI$ for all $p=Ux$. Sample $T$ on blocks in $I$
+and $S$ elsewhere, giving exactly $nq+r$ rows. Put
+$L=\sum_{i\notin I}\norm{(w_i)_S}^2$ and
+$R=\sum_{i\in I}\norm{(w_i)_T}^2$.
+Since $v\perp H$, $d(w_i)$ is the same nonnegative multiple of
+$p_i^2$ for all $i$. Thus
+\[
+ \sum_{i\notin I} d(w_i)\le \sum_i d(w_i)
+ \le b\sum_{i\in I}d(w_i)\le bR .
+\]
+Summing \eqref{eq:local} off $I$ and \eqref{eq:on} on $I$ gives
+\[
+ \sum_i\norm{w_i}^2\le (mb+K)(L+R)+DR
+ \le(mb+K+D)(L+R).
+\]
+In particular a nonzero input cannot vanish on all selected coordinates.
+Take $b=b(U)$ and $C=K+D$.
+\end{proof}
+
+This proof gives a finite procedure even though the existence argument
+used Brouwer's theorem. Enumerate the elementary lines in each local
+space by imposing zero coordinates until the kernel is a line, then
+test the finitely many pairs for \eqref{eq:corr}. Linear algebra
+finds $S,T$. The preprocessing can be exponential in $m$.
+For a fixed block and a supplied parent set the child list takes
+$O(mn)$ time to write. This procedure does not find an optimal parent
+set.
+
+For comparison, in Holden's complex block the row count triples.
+A nonsingular choice must use one or two rows in every block, since
+a missing private column or a dependent triple is fatal. Exactly $r$
+blocks contribute pairs. Subtraction within each pair forces its
+private variable to vanish in the kernel, so the doubled blocks index
+a parent basis $I$. Let $\norm x=1$ minimize $\en{(Ux)}I=g$. In a
+block with $k_i=1$ or $2$ chosen phases and phase sum $s_i$,
+put $y_i=-\overline{s_i}p_i/k_i$. Since $\abs{s_i}=1$,
+the selected energy is $\sum_i(k_i-1/k_i)|p_i|^2/3=g/2$.
+The total energy is $2-3g/4$. This recovers
+$b_{\rm child}\ge4b_{\rm parent}-3/2$ from \cite{holden}
+without sampling any bases. Three nonzero real numbers of the same
+modulus cannot sum to zero. Realification introduces additional
+choices of unpaired coordinates. The count of paired choices alone
+therefore gives no real obstruction.
+
+\input{tower}
+\input{exchange}
+\input{recursive2}
+
+\section{Sharp selection under joining}\label{sec:glue}
+
+\subsection{Weighted rows}
+Let $f_i$ be real-valued functions of a common variable $x$. We say
+the family has property $G_k$ if for every $w_i,c_i\ge0$ with
+$\sum_i w_i\le1$ there exists a set $S$ of at most $k$ rows such that
+\begin{equation}\label{eq:G}
+ \sum_{i\in S}c_i f_i(x)^2\ge \sum_i w_i c_i f_i(x)^2
+ \qquad\text{for every }x .
+\end{equation}
+Allowing $c_i$ permits arbitrary fixed rescalings of individual rows.
+For full-rank linear data with positive weights and $c_i=1$, fewer
+than $r$ rows cannot dominate in dimension $r$. With $f_i(x)=(Ux)_i$
+and $w_i=1/n$, this is the conjectured bound at $k=r$. Any shortage
+in the count can be padded with additional distinct rows.
+
+Here is the link with diagonal weights. For $w_i>0$ put
+$A_i=U_i/\sqrt{w_i}$. Then $\sum_i w_i A_i^\T A_i=I_r$ and
+$A_I^\T A_I\succeq I_r$ is equivalent to
+$\norm{U_I^{-1}\diag(\sqrt{w_i})_{i\in I}}_2\le1$ for a nonsingular
+selection. Conversely, whiten the positive definite covariance of
+arbitrary spanning rows. Zero weights in the inverse formulation
+follow by approximating the weights by positive ones of sum at most
+one and passing to a constant subsequence of nonsingular choices.
+For degenerate targets in \eqref{eq:G} we use its direct inequality.
+
+At fixed rank, allowing all ambient sizes makes the universal weighted
+and unweighted questions equivalent \cite{holden,evko}. Indeed pad the
+total mass to one by increasing weights. For positive rational masses
+$m_i/N$, stack $m_i$ copies of each spanning row and whiten the
+columns. An invertible square choice cannot repeat the same row.
+The uniform lower bound gives exactly \eqref{eq:G} on the originals,
+with scales absorbed. Approximate arbitrary weights and use finiteness
+of the choices. If the rows do not span, one can also approximate by
+spanning rows when there are at least $r$ rows, and otherwise take
+all rows. A weighted failure with $m$ rows need not be an unweighted
+failure at that same size.
+
+\begin{lemma}[One omission]\label{lem:omit}
+If $\sum_i f_i z_i=0$ is a fixed nontrivial real relation on all
+attainable tuples $z$, one index can be omitted while retaining
+$\sum_{j\ne i}z_j^2\ge\sum_j w_j z_j^2$ for every such tuple.
+\end{lemma}
+\begin{proof}
+Omit a zero-weight row if there is one. A single row of weight one
+vanishes by its relation. Otherwise assume $0<w_i<1$ and maximize
+$K=f_i^2/[w_i(1-w_i)]$. Then
+\[
+ f_i^2 z_i^2
+ \le \left(\sum_{j\ne i}\frac{f_j^2}{1-w_j}\right)
+      \sum_{j\ne i}(1-w_j)z_j^2
+ \le K(1-w_i)\sum_{j\ne i}(1-w_j)z_j^2 .
+\]
+Cancellation proves the claim.
+\end{proof}
+
+\begin{lemma}[Plane theorem, following Sun \cite{sun}]\label{lem:plane}
+If all functions are linear combinations of the same two real
+functions, the family has $G_2$.
+\end{lemma}
+\begin{proof}
+Absorb $\sqrt{c_i}$ into the rows. More generally, suppose their
+squares are linear combinations of $d$ fixed functions, with vectors
+of coefficients $v_i\in\R^d$. Delete zero masses. For more than $d$
+rows choose a nonzero dependence $\sum f_i v_i=0$, with
+$\sum f_i\ge0$ by changing its sign. Some $f_i$ is positive. Replace
+$w$ by $w-\tau f$ for $\tau=\min_{f_i>0} w_i/f_i$.
+The target is unchanged, total mass does not increase, and a row drops
+out. In the plane $d=3$, using the two squares and their product.
+On the remaining three rows apply Lemma~\ref{lem:omit}. If at most
+two remain, take them.
+\end{proof}
+
+\subsection{The joining rule}
+\begin{theorem}\label{th:join}
+Suppose two disjoint lists $A,B$ acquire properties $G_{k+1}$ and
+$G_{\ell+1}$ respectively upon appending the same nonzero function $t$
+to each. Then $A\cup B$ has $G_{k+\ell+1}$.
+\end{theorem}
+\begin{proof}
+For one side $A$, write $E_A(S)$ for selected energy minus weighted
+demand, with all original scales fixed. Give the added row $t$ a
+weight $p>0$ so that the augmented total is at most one. Its scale
+$z$ in \eqref{eq:G} may be any nonnegative real number.
+Consider two sets of $z$ defined by the following alternatives,
+each required to hold for all inputs. We use
+\begin{align}
+ &|S|\le k+1,\qquad E_A(S)\ge p z t^2,
+       &&\text{the added row is omitted},\label{eq:omit}\\
+ &|S|\le k,\qquad E_A(S)\ge -(1-p) z t^2,
+       &&\text{the added row is used}.\label{eq:take}
+\end{align}
+Each set is closed, by finite union over choices and intersection
+over inputs. Together they cover $[0,\infty)$. At zero the first
+alternative is available even if the original choice used $t$.
+The first set is bounded, by testing an input where $t\ne0$.
+By connectedness some scale admits both choices.
+
+On side $A$ take $p=1-\sum_{i\in A}w_i$ and on side $B$ use $1-p$.
+Both totals are admissible. At least one added weight is positive.
+Obtain both choices on a positive side, then take either available
+choice on the other side at that same scale. Make the opposite
+decision on the first side. Adding cancels the two terms involving
+$t$ and uses at most $k+\ell+1$ original rows.
+\end{proof}
+
+In particular any row $t$ of a family with $G_{k+1}$ can be replaced
+by an arbitrary list $u_jt+v_jy$, for one new signal $y$, increasing
+the count to $k+2$. The augmented list with $t$ is planar.
+Repeated joining proves the sharp bound on trees of planar pieces
+with rank equal to the resulting budget, including nonuniform
+choices of the planar coefficients. In linear data the joining
+operation models a represented matroid $2$-sum when the two spans
+meet exactly in the marked line and the usual nondegeneracy
+conditions hold. No such matroid assumption is needed in the theorem.
+For linear inputs the scale can be found by enumerating local choices
+and intersecting their closed positive semidefinite feasibility
+intervals in one variable. This is a finite algorithm, with no
+polynomial cost claim for arbitrary decompositions.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} for $q=1$]
+Let $I$ be a parent set capturing a fraction $\theta$ of total energy,
+that is, $\en pI\ge\theta\norm p^2$ for every $p=Ux$. Assume first
+$0<\theta<1$. In the plane $(t,y)$, use the $m$ rows $a_j t+B_j y$
+with weights $\theta/m$, and append $t$ with weight $1-\theta$.
+By Lemma~\ref{lem:plane} and the closed-set argument there is one
+scale $z$ allowing both choices. The two-row choice has excess at
+least $(1-\theta)zt^2$ and the one-row choice at least $-\theta zt^2$,
+where excess is computed against $\theta/m$ times the block energy.
+Use the former on $I$ and the latter elsewhere, with $t=p_i$.
+Summing gives excess at least $z(\en pI-\theta\norm p^2)\ge0$.
+This captures $\theta/m$ with at most $n+r$ rows. Take
+$\theta=\beta(U)$, passing to the limit by finiteness if $\beta(U)=1$.
+\end{proof}
+
+For the two-row block $a=(1,1)^\T/\sqrt2$, $B=(1,-1)^\T/\sqrt2$
+the factor is exact. Every nonsingular selection must contain one
+row of each block, doubling exactly $r$ blocks $I$. To test a child
+fraction $\theta/2$ with $0<\theta<1$, multiply the excess by two.
+Minimizing over $y_i$ gives $(2-\theta)p_i^2$ on a doubled block,
+and $-\theta(2-\theta)p_i^2/(1-\theta)$ on a singleton by completing
+the square. The sum has the sign of
+$\en pI-\theta\norm p^2$. Also $\beta_{\rm child}\le1/2$ by testing
+a private variable on a singleton. Hence
+$\beta_{\rm child}=\beta(U)/2$. This example allows equality at every step.
+
+\section{A six-point reduction in rank three}\label{sec:rank}
+
+For a matrix $A$ write $a_i^\T$ for row $i$ and
+$C_A(w)=\sum_i w_i a_i a_i^\T$. For specified $w\ge0$ of mass at
+most one, call $(A,w)$ feasible if a set $S$ of at most $r$ rows
+satisfies
+\begin{equation}\label{eq:weighted}
+ \sum_{i\in S}a_i a_i^\T\succeq C_A(w).
+\end{equation}
+Here $r$ is the number of columns. No rank assumption is implicit.
+
+\begin{lemma}[Complementary selection]\label{lem:dual}
+Suppose $A$ has $r+k$ rows, $0<w_i<1$, and $N$ is a matrix with
+$k$ independent columns in $\ker A^\T$. Set
+$D=\diag((w_i(1-w_i))^{-1/2})$. Feasibility of $(DN,w)$ implies
+feasibility of $(A,w)$ by taking complementary sets.
+In particular, \eqref{eq:weighted} holds for every matrix on at most
+$r+2$ rows, including zero weights.
+\end{lemma}
+\begin{proof}
+Pad a selection for $DN$ to $k$ rows $J$. Its inequality says
+\[
+ \sum_{i\notin J}\frac{y_i^2}{1-w_i}
+ \le\sum_{j\in J}\frac{y_j^2}{w_j}
+ \qquad(y\in\operatorname{range} N).
+\]
+Consequently $N_J$ is invertible, by injectivity. For $x$ in the
+range of $A$ prescribe $y_j=w_jx_j$ on $J$. Put
+$L=\sum_{j\in J}w_jx_j^2$. Then orthogonality gives
+\[
+ L^2=\Big(\sum_{i\notin J}y_ix_i\Big)^2
+ \le L\sum_{i\notin J}(1-w_i)x_i^2 .
+\]
+Whether $L$ vanishes or is positive, $J^c$ works. For the last
+assertion discard rows of zero weight, take all rows if at most $r$
+remain and use Lemma~\ref{lem:omit} for $r+1$. For $r+2$ positive
+weights each is strictly below one. Nullity permits $k=2$, and
+Lemma~\ref{lem:plane} applies to $DN$.
+\end{proof}
+
+Write $h(x)=(x_1^2,x_2^2,x_3^2,x_1x_2,x_1x_3,x_2x_3)^\T$.
+Let $M(A)$ have rows $h(a_i)^\T$. For $z\in\R^6$ the form
+$Q_z(x)=h(x)^\T z$ has half the mixed coefficients in the
+off-diagonal positions of its symmetric matrix.
+
+\begin{theorem}[Ellipsoid condition]\label{th:ell}
+If \eqref{eq:weighted} fails for real three-column data, six of the
+original rows form a matrix $B$ such that
+\begin{enumerate}
+\item $M(B)$ is invertible,
+\item the unique quadratic form taking value one on the six rows
+is positive definite, and
+\item $(B,u)$ fails for some positive weights $u$ of sum one.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use the dependence elimination in the proof of
+Lemma~\ref{lem:plane}, now with the six monomials in $h$. It
+preserves the target covariance while restricting the available
+choices. A failure therefore persists. By Lemma~\ref{lem:dual}
+at most five rows cannot suffice for failure. We are left with
+six rows of positive mass and an invertible $M=M(B)$, since a
+dependence would permit another elimination. Increase the masses
+to total one if necessary. This can only make the target harder.
+
+Write $Mz=\one$. If $Q_z(y)\le0$ for some $y\ne0$, solve
+$M^\T f=-h(y)$. Then
+\[
+ \sum_i f_i=-Q_z(y)\ge0,\qquad \sum_i f_i b_i b_i^\T=-yy^\T .
+\]
+As $f\ne0$, some component is positive. Take
+$\tau=\min_{f_i>0}u_i/f_i$. The new masses $u-\tau f$ are
+nonnegative, have total at most one, and vanish somewhere. Their
+covariance is $C_B(u)+\tau yy^\T$. Lemma~\ref{lem:dual} on the
+remaining rows gives a selection for this larger matrix, a
+contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:quadric}
+If all rows of $A$ in dimension three satisfy $Q(a_i)=1$ for a
+common homogeneous quadratic form that is not positive definite,
+then \eqref{eq:weighted} holds for every admissible $w$. This includes
+every three-column isometry on such a level set in \eqref{eq:gtz}.
+\end{corollary}
+\begin{proof}
+Any six rows as in Theorem~\ref{th:ell} would have $Q$ as their
+unique interpolant. For the last claim take uniform masses.
+\end{proof}
+
+Here are further restrictions on a possible six-row failure.
+The rows of $B$ span $\R^3$, since otherwise a nonzero linear
+form squared would vanish on all of them. Choose $N$ with three
+independent columns in $\ker B^\T$ and take $D$ from
+Lemma~\ref{lem:dual} for the masses $u$. Then $(DN,u)$ must also
+fail. In this size the six-row subfamily of Theorem~\ref{th:ell}
+is necessarily the entire family. Both designs must therefore be
+invertible and there must exist positive definite symmetric $H,K$
+with
+\begin{equation}\label{eq:two}
+ b_i^\T H b_i=1,\qquad n_i^\T K n_i=u_i(1-u_i),
+ \qquad i=1,\ldots,6 ,
+\end{equation}
+where $n_i^\T$ are the rows of $N$. A change of coordinates by
+$H^{1/2}$ reduces the first configuration to six unit vectors.
+Indeed, invertible congruence preserves both feasibility and linear
+independence of the outer products. This leaves a concrete finite
+problem. For six unit vectors in this position, positive masses
+summing to one and the complementary condition in \eqref{eq:two},
+must one of the twenty triples satisfy \eqref{eq:weighted}?
+The unweighted six-row result alone does not decide this question.
+
+\begin{example}[The second test can exclude more data]
+Take $u_i=i/21$ for $1\le i\le6$ and
+\[
+ B=\begin{pmatrix}0&0&3\\0&3&0\\1&-2&-2\\1&2&2\\2&-1&-2\\2&1&2\end{pmatrix},
+ \qquad
+ N=\begin{pmatrix}-4&-2&-6\\-4&-3&-5\\-3&-6&-6\\3&0&0\\0&3&0\\0&0&3\end{pmatrix}.
+\]
+Here $B^\T N=0$, and $\det M(B)=-18144$, $\det M(N)=1469664$.
+The first interpolant is $H=I_3/9$. The coefficients of the form
+for $441K$ in the order of $h$ are
+\[
+ (68/9,80/9,10,4891/252,-4255/252,-1294/63).
+\]
+Substitution gives values $i(21-i)$ on the rows of $N$, but
+$-83/28$ at $(1,-1,0)$. Thus the second test forces a successful
+triple. The supplied integer calculation finds five such triples.
+\end{example}
+
+\input{ternary}
+
+\subsection{Sharpness}
+For $(n,r)=(8,3)$ take two copies of the four rows
+$e_1^\T,e_2^\T,e_3^\T,(1,1,1)$ and call the result $A$.
+They lie on $(x_1-x_2)^2+x_3^2=1$. Thus some triple captures $1/8$.
+Every triple omits at least one row type. If it omits $e_j^\T$,
+use the probe $v=\one-4e_j$. If it omits the fourth type, use
+$v=\one$. In either case $\norm{Av}^2=24$ and $\norm{A_I v}^2=3$.
+This proves equality after normalization, even though some triples
+are singular and have minimum singular value zero.
+
+For completeness, a repeated simplex gives $t(r,n)\ge\sqrt n$ at
+all sizes (compare \cite{holden,nest4}). Partition $n$ into $r+1$
+positive multiplicities $m_i$ and set $d_i=\sqrt{m_i(n-m_i)}$.
+Take $m_i$ copies of $e_i^\T/d_i$ for $i\le r$ and $m_{r+1}$ copies
+of $-\one^\T/d_{r+1}$. Denote this full-rank matrix by $A$ and
+normalize it to the isometry $U=A(A^\T A)^{-1/2}$. Since this
+invertible column change preserves the image, the values $z_i$
+on the distinct row types of $U$ range over the hyperplane $\sum_i d_i z_i=0$. Every basis omits
+one type $j$. Its threshold inequality is
+\[
+ m_jz_j^2\le\sum_{i\ne j}(n-m_i)z_i^2 .
+\]
+Cauchy--Schwarz gives this with equality attainable, since
+$\sum_{i\ne j}d_i^2/(n-m_i)=n-m_j$ and we can take
+$z_i=d_i/(n-m_i)$ for $i\ne j$. Thus every nonsingular basis of
+this isometry has squared inverse norm exactly $n$.
+The Lean theorem \lean{RA18.Simplex.exact_selection} permits any
+surjection from the rows to $r+1$ types.
+Theorems \lean{RA18.lower}, \lean{RA18.exact_iff} and \lean{RA18.t_small}
+establish $t(r,n)\ge\sqrt n$, equivalence of \eqref{eq:gtz} with
+equality, and equality for $\min(r,n-r)\le2$.
+
+
+\input{bounded}
+\input{contact}
+\input{signcontact}
+\input{plucker2}
+\input{curvature}
+\input{kkt}
+\input{saddle}
+\input{dualstress-saddle}
+\input{saddle-general}
+\input{complete}
+\input{cuts}
+\input{series}
+\input{sevenstress}
+\input{stresscor}
+\input{dualstress}
+\input{dualstress-circuits}
+\input{dualstress-uncovered}
+\input{dualstress-four}
+\input{plucker2twelve}
+\input{plucker2eleven}
+\input{plucker2eight}
+\input{dualstress-active}
+\input{dualstress-repeat}
+\input{dualstress-matching}
+\input{dualstress-opposite}
+\input{dualstress-edge}
+\input{dualstress-neighbors}
+\input{dualstress-simple}
+\input{balance}
+\input{dualstress-quadratic}
+\input{dualstress-interpolation}
+\input{plucker2matched}
+\input{plucker2ten}
+\input{plucker2tenextra}
+\input{plucker2tenlast}
+\input{plucker2nine}
+\input{dualstress-flat}
+\input{dualstress-ranks}
+\input{dualstress-transverse}
+\input{opposite}
+\input{dualstress-projective}
+\input{seven}
+\input{seven_short}
+\input{fiber}
+\input{seven_two}
+\input{seven_dixon}
+\input{fractional}
+\input{price}
+\input{tracepair}
+\input{angle}
+\input{adaptive}
+\input{higher}
+\input{asymptotic}
+\input{seven_height}
+\input{cutoff}
+\input{aspect}
+\input{aspect_refine}
+\input{equal_transfer}
+\input{surplus}
+\input{completion}
+\input{paired_rank}
+\input{pair_threshold}
+\input{pair_strict}
+\input{two_families}
+\input{symmetric_blocks}
+\input{rational_flat}
+\input{flat_all}
+\input{lewis}
+\input{sampling}
+\input{fourth}
+\input{relaxed}
+\input{shift}
+\input{spin}
+\input{quadratic}
+\input{descent}
+\input{radial}
+\input{recompress}
+\input{near_tetra}
+\input{sphere}
+\input{dualstress-sphere}
+\input{sphere_lean}
+\input{stability}
+\input{stablebound}
+\input{tree-local}
+\input{coherence}
+
+\section{Exact tests and experiments}\label{sec:tests}
+
+\subsection{The rational criterion}
+Let $A$ be real of full column rank and $G=A^\T A$. Its positive
+square root $R=G^{1/2}$ is invertible and $U=AR^{-1}$ satisfies
+$U^\T U=I$. For a selection $I$,
+\begin{equation}\label{eq:pencil}
+ nU_I^\T U_I-I_r=R^{-1}(nA_I^\T A_I-G)R^{-1}.
+\end{equation}
+The congruence is reversible. In particular, $U_I$ passes the
+threshold if and only if $nA_I^\T A_I-G$ is positive semidefinite.
+If $A_I$ is singular, a nonzero kernel vector has strictly negative
+quadratic value on that pencil.
+
+\begin{proposition}\label{prop:rat}
+At fixed admissible $n,r$, failure of \eqref{eq:gtz} is equivalent
+to existence of a rational $A$ with $\det(A^\T A)\ne0$ and rational
+$v_I$ for every $r$-set such that
+\begin{equation}\label{eq:strict}
+ n\norm{A_Iv_I}^2-\norm{Av_I}^2<0 .
+\end{equation}
+One can approximate any failing real isometry arbitrarily closely by
+such rational input matrices $A$.
+\end{proposition}
+\begin{proof}
+A certificate implies failure by \eqref{eq:pencil}. Conversely, take
+a failing isometry. For each $I$ the strict negative set of the
+quadratic form is nonempty and open. Choose a rational vector in it.
+Keep these finitely many vectors fixed. Each strict inequality and
+the nonzero Gram determinant persist in a common open neighborhood
+of the matrix. Choose rational entries in that neighborhood as close
+as desired. Strictness precludes a zero vector.
+\end{proof}
+
+This argument permits clearing denominators separately in the matrix
+and each probe. It gives a terminating search on any fixed input,
+and a semi-decision procedure for a negative answer across all sizes.
+It gives no upper bound on a required denominator or dimension.
+
+\subsection{Projection and Pl\"ucker tests}
+The projection $P=UU^\T$ satisfies $P^2=P=P^\T$ and $\tr P=r$.
+Conversely, by the real spectral theorem these identities give an
+orthogonal projection with an orthonormal basis $U$ of its range.
+The principal block $P_{I,I}=U_I U_I^\T$ has the same spectrum as
+$U_I^\T U_I$, including zeros. Thus the required local inequality is
+$P_{I,I}\succeq I_r/n$ for at least one set $I$. In particular,
+failure does not say that the negative of each shifted block is
+positive semidefinite.
+
+Let $D_I$ be the diagonal selector of $I$. Cauchy--Binet applied to
+$U^\T(D_I-tI_n)U$ gives the identity
+\begin{equation}\label{eq:pl}
+ \det(P_{I,I}-tI_r)=
+ \sum_{|J|=r}p_J^2(1-t)^{|I\cap J|}(-t)^{r-|I\cap J|}.
+\end{equation}
+After putting $t=1/n-z$, all coefficients in $z$ are nonnegative
+exactly for a passing block. Indeed the product of the shifted linear
+factors has that property for nonnegative shifted eigenvalues, and
+a negative one produces a positive root, impossible with nonnegative
+coefficients and leading coefficient one. Keeping only the constant
+coefficient loses the parity of the number of negative eigenvalues
+when that coefficient is positive.
+
+There is a serious constraint on the use of \eqref{eq:pl}.
+For ordered alternating minors on $r-2$ fixed indices $S$ and four
+further distinct indices, expansion gives
+\[
+ p_{Sab}p_{Scd}-p_{Sac}p_{Sbd}+p_{Sad}p_{Sbc}=0 .
+\]
+For instance, quotient by the span of the rows in $S$ and use the
+two-dimensional determinant identity, with the dependent case
+automatic. Over the reals the largest of the three product magnitudes
+equals the sum of the other two. Over the complex numbers a strict
+triangle is possible. Thus arbitrary nonnegative masses summing to
+one in \eqref{eq:pl} discard important information. Even the complex
+examples respect Hermitian projection and normalization constraints.
+We did not obtain an exclusion of all real signed configurations.
+
+\subsection{Independent integer checks}
+For an input matrix $A$, let $g=n\beta(AR^{-1})$. To verify
+$L\le g\le H$, a lower certificate supplies one $I$ with
+$nA_I^\T A_I-LG\succeq0$. For every $I$, an upper certificate
+supplies a nonzero $v_I$ with
+$n\norm{A_I v_I}^2\le H\norm{Av_I}^2$. The files require strict
+upper inequalities when $L<H$. A strict obstruction at one would
+have to pass \eqref{eq:strict} on \emph{every} set.
+
+The generator uses integer Schur complements. A positive pivot $d$
+with off-diagonal vector $h$ replaces the trailing block $C$ by
+$dC-hh^\T$. A nonpositive witness $v$ for that block lifts to
+$(-h^\T v,dv)$. A negative diagonal or a zero diagonal with nonzero
+coupling gives a negative direction on at most two coordinates.
+A zero row and column can be dropped after recording a null vector.
+The second implementation enumerates bit masks, tests all principal
+minors for semidefiniteness, and evaluates probe energies row by row.
+A third pass reconstructs the examples and tests the bounds without
+trusting the probes. No optimization library is required for these
+checks. Testing a fixed threshold directly by Schur elimination takes
+$O(nr^2+\binom nr r^3)$ arithmetic operations in a dense implementation,
+without a bit complexity guarantee. Checking all principal minors
+incurs an additional exponential factor in $r$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Exact counts. The last column counts sets passing at one.
+A star denotes an exact certificate of $g=1$.}\label{tab:exact}
+\begin{tabular}{lrrrrr}
+\toprule
+Input & $n$&$r$&Sets&Bases&Passing\\
+\midrule
+Repeated simplex$^*$ &8&3&56&32&32\\
+Hyperboloid &8&3&56&56&4\\
+Planar joins &8&4&70&54&4\\
+Hyperboloid &9&3&84&84&6\\
+Planar joins &9&4&126&90&6\\
+Three-row block &9&4&126&81&12\\
+Five-row block &10&5&252&160&10\\
+Reduced incidence of $K_{3,4}$ &12&6&924&432&144\\
+Binary lift$^*$ &12&8&495&192&192\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:exact} accounts for $2189$ row sets, including every
+singular selection. The two hyperboloid examples have integer rows
+on $x^2+y^2-z^2=1$. All triples are independent. Of the
+$\binom86=28$ and $\binom96=84$ sextuples, respectively $27$ and
+$81$ have independent outer products. Thus the quadric criterion
+can work even when a linear dependence among the six monomials
+cannot finish the reduction.
+
+\subsection{Exploratory search}
+We used charts $A=[I_r\ X^\T]^\T$ after pivoted QR on random
+isometries, optimizing over $X$ and optionally positive masses of
+sum one. We minimized the upper envelope over $I$ of
+the least generalized eigenvalues of
+$(A_I^\T A_I,C_A(w))$ using an epigraph formulation. For a simple
+eigenvalue $\lambda$ with $v^\T C_A(w)v=1$, differentiation gives
+\[
+ \nabla_{a_i}\lambda=2(\one_{i\in I}-\lambda w_i)(a_i^\T v)v,
+ \qquad \partial_{w_i}\lambda=-\lambda(a_i^\T v)^2 .
+\]
+A single eigenvector is unreliable at a multiple eigenvalue.
+The experiments use sequential least squares programming and a
+separate QR and singular value recomputation. They cannot certify
+stationarity, let alone global optimality.
+
+There were 24 starts in each of nine problems. The best scores in
+the first four unweighted sizes $(8,3),(8,4),(9,3),(9,4)$ rounded
+to one. Many such points had nearly parallel rows and several dozen
+near-maximizing sets. Neither weighted rank-four run series returned
+a successful optimizer status. We converted six selected outputs,
+including weighted $(6,3)$, to exact rational data using the stored
+binary floating-point values and normalizing masses. Exhaustive
+bisection and independent endpoint checks put each score strictly
+above one in intervals of width $2^{-76}$. The excesses were between
+$7\cdot10^{-16}$ and $4\cdot10^{-15}$. These bounds apply only to
+those rational data.
+
+\begin{table}[ht]
+\centering\small
+\caption{Multistart searches. A denotes equal masses and W variable
+masses. Success counts solver reports out of 24. Near counts all
+recomputed scores within $10^{-7}$ of one. The last two columns
+refer to the selected seed for exact replay and its positive excess,
+rounded here in units of $10^{-15}$.}\label{tab:search}
+\begin{tabular}{rrcrrrrr}
+\toprule
+$n$ & $r$ & Mass & Success & Near & Median score & Seed & Excess \\
+\midrule
+8 & 3 & A & 24 & 10 & 1.032297 & 7 & 1.5723\\
+8 & 4 & A & 24 & 10 & 1.017876 & 19 & 1.4751\\
+9 & 3 & A & 24 & 9 & 1.022183 & 18 & 0.7558\\
+9 & 4 & A & 24 & 3 & 1.045643 & 1 & 1.8075\\
+10 & 5 & A & 23 & 0 & 1.059462 & --- & ---\\
+12 & 3 & A & 22 & 5 & 1.023462 & 10 & 3.3774\\
+6 & 3 & W & 11 & 10 & 1.000009 & 4 & 2.1078\\
+8 & 4 & W & 0 & 0 & 1.000124 & --- & ---\\
+10 & 4 & W & 0 & 0 & 1.000280 & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To reproduce Table~\ref{tab:search}, the search uses seeds zero
+through 23, box constraints $|X_{ij}|\le8$ and, for variable masses,
+$w_i\ge10^{-4}$. The medians include terminal iterates of unsuccessful
+runs. The exact replay treats each stored entry as a rational number
+before clearing denominators. For the variable-mass case let $q_i$
+be the positive cleared masses and $D=\sum_i q_i$. At rational
+threshold $a/b$ with $b>0$ the verifier tests the integer matrix
+\[
+ bD\sum_{i\in I}a_i a_i^\T-a\sum_i q_i a_i a_i^\T .
+\]
+It requires one passing set at the lower endpoint and no passing
+set at the upper endpoint. This avoids any eigenvalue separation
+or rounding assumption.
+
+
+A separate block search minimized local sample costs over the
+$q$- and $(q+1)$-sets and attempted to maximize their product
+divided by $m$. For a block $[a\ B]$, the first cost is the minimum
+squared norm of $a+By$ after forcing $q$ independent private rows
+to zero. The second is the minimum squared norm of a vector supported
+on a local basis with $B^\T v=0$ and $a^\T v=1$. These are the two
+elementary-vector minima of Remark~\ref{rem:complex} for isometric
+blocks. Indeed, each first vector spans the kernel of the imposed
+coordinates on $E$, and a minimal second support is a minimal
+dependence of the rows of $B$. Conversely the coordinate choices
+of Lemma~\ref{lem:local} realize these minima, applied to elementary
+vectors with nonzero pairing. Singular solves interrupted many
+starts. Theorem~\ref{th:corr} explains the obstruction independently
+of all these numerical experiments.
+
+
+\section{Verification and scope}
+
+The Lean 4 library \lean{RA18} uses Mathlib and the Brouwer theorem
+from TauCeti \cite{tau}. Its formalization of \eqref{eq:gtz} uses
+all injections of $r$ indices into $n$ and a universal squared
+Euclidean inequality. We record the main correspondences.
+\begin{itemize}
+\item \lean{floor_iff_inverse}, \lean{projection_iff} and
+\lean{normalize_iff} identify the inverse, principal-block and Gram
+tests. Theorem \lean{Projector.conjecture_iff} treats arbitrary symmetric projections
+of trace $r$. Theorem \lean{universal_iff} establishes the full rational
+equivalence, including approximation. It gives no proof of either
+side of that equivalence in isolation.
+\item \lean{elementary_correlation} assumes a linear splitting
+with the stated orthogonality and a common nonzero vector. Projection
+onto $H$ supplies such a splitting.
+\lean{real_block} proves the energy and cardinality conclusion of
+Section~\ref{sec:block}, with a constant chosen before the parent.
+\lean{bounded_growth} proves the numerical iteration for fixed $m$.
+\item \lean{tower_bound} verifies the uniform estimate for changes
+of block at bounded size. \lean{Holden.optimal} computes the
+squared inverse norm of the indicated realification.
+\lean{Exchange.signable} handles the signable optimal-basis case.
+\item \lean{glue}, \lean{plane}, \lean{substitute} and
+\lean{real_lift} prove the joining and single-private-variable
+estimates, the last for capture fractions in $[0,1)$.
+\lean{matrix_capture} and \lean{structured} give the passage to
+square selections.
+\item \lean{paired_reduction} proves the simultaneous conditions
+\eqref{eq:two} in monomial coordinates, with strictly positive masses
+summing to one. Theorems \lean{rank_three_quadric} and
+\lean{sharp83} give the sharp structured result and the eight-row
+example.
+\item \lean{weighted_of_six_chains} proves that the chain tests
+on the indicated six-row supports suffice for all weights.
+The ternary enumeration in Theorem~\ref{th:ternary} is external.
+\item \lean{bounded_reduction} and \lean{paired_iff} prove
+Theorem~\ref{th:bounded}, including both the strict separation
+argument and integral replication. The formal separation takes
+place in the full matrix space with the extra scalar. Its compact
+slice imposes entry bounds and the nonnegative quadratic test.
+The subspace consists of symmetric first components, so this
+gives the same conclusion. \lean{rank_three_band} gives the
+six-row equivalence. \lean{Contact.band_iff} gives the contact
+reduction. The stronger seven-contact argument of
+Section~\ref{sec:curvature} is a conventional proof, with the
+coordinate descent calculation checked under its stated hypotheses.
+The sign enumeration in Section~\ref{sec:signcontact} is external.
+The stationarity, trace and projection error conditions of
+Section~\ref{sec:contact-dual} are written arguments.
+\item \lean{Contact.Extremal.switches} and \lean{Contact.Extremal.many}
+give the exchange and contact counts with the stated tie-break.
+\lean{Contact.Extremal.subspace} proves Theorem~\ref{th:wide}.
+The exclusion of higher nullities for the other tie-break
+in Theorem~\ref{th:all-simple} uses external integer computations.
+\lean{Balance.three} proves the six-row common-scale equivalence.
+\lean{Seven.bad_principal}, \lean{Seven.Chart.refutes} and
+\lean{Seven.Fiber.candidate} verify individual steps in the principal
+block, chart and univariate arguments. Coverage, the elimination
+degree bounds and the strict determinant equivalence are conventional
+proofs with external computations.
+\lean{Complete.no_complete} excludes complete families below
+unit mass. \lean{Cuts.complete_iff} handles the case with a
+distinguished set of successful deletions.
+\lean{Series.Built.select} and \lean{Series.Built.equality}
+give the constructive implication for series--parallel spaces,
+also allowing arbitrary rank-two starting spaces. The converse
+classification and linear stability are conventional proofs.
+\item \lean{Volume.Recompress.volume} verifies the determinant
+bound in every rank. \lean{Joint.volume_cut} and
+\lean{NearTetra.near_tetra} are among the formal ingredients
+of the spherical argument. Section~\ref{sec:sphere-lean}
+specifies the remaining external computation. The compactness
+arguments for uniform neighborhoods are conventional.
+\item \lean{Direct.fractional_pair_psd} covers positive contractions
+of trace two. \lean{Coherence.five} and \lean{Coherence.sharp}
+verify the five-direction criterion and sharpness of its threshold.
+Theorems \lean{weighted_three} and \lean{weighted_four_fifths}
+are the independent mass $39/50$ and $4/5$ estimates.
+\item \lean{weighted_seven_eighths}, \lean{shifted_three},
+\lean{spin_three}, \lean{blend_three}, \lean{sharp_three} and \lean{beyond_three}
+and \lean{wave_three} give the fourth-moment results. Each of \lean{all_ranks},
+\lean{refined_inverse} and \lean{long_inverse} has no hypotheses beyond the dimension restrictions and real
+orthonormal columns. Its conclusion is a nonsingular selection
+and a squared Euclidean inequality on its inverse.
+\item \lean{mass_iff}, \lean{normalized_limit} and
+\lean{diagonal_iff} verify the optimal mass, fixed-rank limit and
+single-sequence criterion. The last has the original conjecture as
+one side of an equivalence. Theorems \lean{Aspect.any_sequence}
+and \lean{Aspect.balanced_iff} extend the result to arbitrary
+aspect ratios. Theorem \lean{Height.decision_all} identifies
+the original conjecture with a family of finite Boolean tests. Theorems \lean{Contact.attainment}
+and \lean{Contact.strict_wave} include the compact optimization
+formula and the strict rank-three bound.
+\item \lean{t} is the square root of the infimum of common squared
+inverse bounds. Theorem \lean{t_sq_le_iff} proves the threshold
+equivalence including the endpoint, and \lean{t_sq_le_n_iff}
+recovers \lean{statement}. Theorems \lean{t_complement}, \lean{t_wave},
+\lean{t_refined}, \lean{t_long}, \lean{t_flags} and \lean{t_flags_large} state the symmetry and upper estimates directly
+for this function. Theorems \lean{Radial.radial},
+\lean{Radial.nuclear_bound} and \lean{Radial.bands} verify the
+finite spectral restrictions in Section~\ref{sec:radial}.
+\lean{Volume.Shell.exact_distance} treats a prescribed number of
+exchanges. The interpolation algorithm and asymptotic estimates
+are written proofs.
+\end{itemize}
+The assembly of the energy bounds into the Kronecker notation,
+the block endpoint limit, iteration over a finite list, the unit-coordinate polynomial tests,
+recovery of the masses, the Pl\"ucker discussion and the
+complex comparison are written arguments. The external integer
+checks are independent of the Lean proofs. The accompanying audit
+gives a more detailed correspondence. No general proof for rank
+three, real counterexample or absolute upper constant for all ranks
+is obtained here.
+
+\subsection*{Open questions}
+The conditions of Section~\ref{sec:pair} leave a polynomial
+feasibility question in each rank. The first test is to
+exclude a paired obstruction on six rows. Independently, one could
+ask whether the additive constant in Theorem~\ref{th:main} can be
+removed for all blocks with two private columns. The joining proof
+would give that assertion if the augmented three-column family had
+the weighted property. Theorem~\ref{th:tower} rules out unbounded
+growth with bounded block sizes. It remains to understand
+unbounded block sizes and more than one input per block.
+
+\subsection*{Acknowledgments}
+Sidney Holden's recursive construction motivated the block problem.
+The weighted reductions of Sun and the complementary argument of
+Holden motivated the joining and rank-three questions. The work of
+Nesterenko, Sengupta and Pautov, Abdul-Hadi, Acevedo and collaborators,
+Petkov and Evko informed the comparisons and choice of tests.
+No endorsement or independent human review of this work is implied.
+
+\section*{Declaration of AI assistance}
+
+GPT-6, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments. No independent human
+verification has been recorded for this draft.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{hadi}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/paper.pdf}{Computer-assisted proof for the real $(6,3)$ GTZ problem},
+pinned manuscript, 2026.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/452}{Catalogue review and submission}.
+
+\bibitem{ace}
+J.~Acevedo, G.~Blekherman, S.~Debus, S.~Lee and C.~Riener,
+\emph{Eigenvalues of locally positive semidefinite matrices:
+Frames, Grassmannians, Graphs, and the GTZ Conjecture},
+\arx{2612.26932}, 2026.
+
+\bibitem{anari}
+N.~Anari and S.~Oveis Gharan, \emph{The Kadison--Singer problem
+for strongly Rayleigh measures and applications to asymmetric TSP},
+\arx{1412.1143}, 2014.
+
+\bibitem{avron}
+H.~Avron and C.~Boutsidis,
+\emph{Faster subset selection for matrices and applications},
+\arx{1201.0127}, 2012.
+
+\bibitem{bandelt}
+H.-J.~Bandelt and H.~M.~Mulder,
+\emph{Distance-hereditary graphs}, J. Combin. Theory Ser. B
+\textbf{41} (1986), 182--208,
+\href{https://doi.org/10.1016/0095-8956(86)90043-2}{doi:10.1016/0095-8956(86)90043-2}.
+
+\bibitem{bpr}
+S.~Basu, R.~Pollack and M.-F.~Roy,
+\href{https://doi.org/10.1007/3-540-33099-2}{\emph{Algorithms in Real
+Algebraic Geometry}}, 2nd ed., Springer, 2006, chapter on quantifier
+elimination.
+
+\bibitem{ck}
+A.~Cortinovis and D.~Kressner,
+\emph{Adaptive randomized pivoting for column subset selection,
+DEIM, and low-rank approximation}, \arx{2412.13992}, 2024.
+
+\bibitem{damle}
+A.~Damle, \emph{Computing strong rank-revealing factorizations for
+matrices with orthonormal rows}, preprint, \arx{2607.13532}, 2026.
+
+\bibitem{davis}
+C.~Davis and OpenAI Codex (curators),
+\href{https://itsdavis.com/solved-conjectures/results/gtz-real-submatrices/}{\emph{Sharp GTZ bound for six equal-norm rows}},
+\href{https://itsdavis.com/}{Solved conjectures}, 2026.
+
+\bibitem{evko}
+G.~Evko, \href{https://github.com/GrigoryEvko/gtz}{GTZ, Lean formalization
+of reductions of the conjecture}, GitHub repository, consulted
+December 26, 2026.
+
+\bibitem{fnz}
+F.~Fodor, M.~Nasz\'odi and T.~Zarn\'ocz,
+\href{https://doi.org/10.2140/pjm.2019.301.89}{\emph{On the volume
+bound in the Dvoretzky--Rogers lemma}}, Pacific J. Math. \textbf{301}
+(2019), no.~1, doi:10.2140/pjm.2019.301.89.
+
+\bibitem{gtz}
+S.~A.~Goreinov, E.~E.~Tyrtyshnikov and N.~L.~Zamarashkin,
+\href{https://doi.org/10.1016/S0024-3795(96)00301-1}{\emph{A theory of
+pseudoskeleton approximations}}, Linear Algebra Appl. \textbf{261}
+(1997), 1--21.
+
+\bibitem{gu}
+M.~Gu and S.~C.~Eisenstat,
+\href{https://math.berkeley.edu/~mgu/MA273/Strong_RRQR.pdf}{\emph{Efficient algorithms
+for computing a strong rank-revealing QR factorization}},
+SIAM J. Sci. Comput. \textbf{17} (1996), 848--869.
+
+\bibitem{holden}
+S.~Holden, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-ra18-2026-09-13/manuscript/ra18.tex}{\emph{A recursive counterexample to the complex extension
+in RA-18}}, OpenProblemsInNLA, September 13, 2026.
+
+\bibitem{lewis}
+D.~R.~Lewis,
+\href{https://doi.org/10.4064/sm-63-2-207-212}{\emph{Finite dimensional subspaces of $L_p$}},
+Studia Math. \textbf{63} (1978), 207--212.
+
+\bibitem{mss}
+A.~W.~Marcus, D.~A.~Spielman and N.~Srivastava,
+\emph{Interlacing families III: Sharper restricted invertibility estimates},
+\arx{1712.07766}, 2017.
+
+\bibitem{lee}
+S.~Lee, \href{https://github.com/TheNitromeFan/locally-psd-gtz/blob/main/gtz/6-3/proof.tex}{\emph{Locally PSD matrices and the real GTZ conjecture}},
+six-row proof and exact verification files, 2026.
+
+\bibitem{nest1}
+Y.~Nesterenko, \emph{Submatrices with the best-bounded inverses:
+revisiting the hypothesis}, \arx{2303.07492}, 2023.
+
+\bibitem{nest2}
+Y.~Nesterenko, \emph{Submatrices with the best-bounded inverses:
+studying $\R^{n\times2}$ and $\C^{n\times2}$},
+\arx{2408.16631}, 2024.
+
+\bibitem{nest4}
+Y.~Nesterenko, \emph{About subspaces the most deviating from the
+coordinate ones}, \arx{2511.02387}, 2025.
+
+\bibitem{nest3}
+Y.~Nesterenko, \emph{Submatrices with the best-bounded inverses:
+the equality criterion for $\R^{n\times2}$}, \arx{2604.14050}, 2026.
+
+\bibitem{nest5}
+Y.~Nesterenko, \emph{Submatrices with the best-bounded inverses:
+an asymptotically tight upper bound for $\C^{n\times2}$},
+\arx{2604.24087}, 2026.
+
+\bibitem{catalog}
+OpenProblemsInNLA,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/randomized-and-low-rank-approximation/RA-18/README.md}{RA-18, The Goreinov--Tyrtyshnikov--Zamarashkin conjecture on
+square-submatrix inverse norms}, consulted December 26, 2026.
+
+\bibitem{petkov}
+S.~Petkov,
+\href{https://hexagonmath.org/2612.02360v1}{\emph{Constructive square-root
+upper bounds for the real Goreinov--Tyrtyshnikov--Zamarashkin conjecture at
+ranks three through six}}, Hexagon 2612.02360v1, 2026.
+\href{https://github.com/SamPetkov/gtz-cjs-lean}{Code and proofs}.
+
+\bibitem{rock}
+R.~T.~Rockafellar,
+\href{https://sites.math.washington.edu/~rtr/papers/rtr020-ElemVectors.pdf}{\emph{The elementary vectors of a subspace of $R^n$}},
+in \emph{Combinatorial Mathematics and its Applications}, 1969.
+
+\bibitem{sp}
+R.~Sengupta and M.~Pautov, \emph{On the submatrices with the
+best-bounded inverses}, \arx{2604.05944}, 2026.
+
+\bibitem{sun}
+B.~Sun, \emph{Selecting $2\times 2$ submatrices with optimally
+bounded inverses}, \arx{2611.34506}, 2026.
+
+\bibitem{tau}
+TauCeti Project,
+\href{https://github.com/TauCetiProject/TauCeti/tree/e0e414ce57522ba17560057ad0d7f2edab91bf0c}{TauCeti},
+Lean library, module \lean{AlgebraicTopology.Singular.BrouwerFixedPoint},
+revision \lean{e0e414ce57}.
+
+\bibitem{xu}
+Z.~Xu, \emph{New lower bounds for the minimum singular value in
+matrix selection}, \arx{2508.10452}, 2025.
+
+\end{thebibliography}
+\end{document}

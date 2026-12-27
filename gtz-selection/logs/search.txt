@@ -1,0 +1,9 @@
+n=8 r=3 weighted=False starts=24 success=24 min=1 median=1.0322972 near_one=10 best_seed=7 active=20 parallel_pairs=6
+n=8 r=4 weighted=False starts=24 success=24 min=1 median=1.017876 near_one=10 best_seed=19 active=32 parallel_pairs=2
+n=9 r=3 weighted=False starts=24 success=24 min=1 median=1.0221832 near_one=9 best_seed=18 active=36 parallel_pairs=8
+n=9 r=4 weighted=False starts=24 success=24 min=1 median=1.0456432 near_one=3 best_seed=1 active=52 parallel_pairs=2
+n=6 r=3 weighted=True starts=24 success=11 min=1 median=1.0000089 near_one=10 best_seed=4 active=12 parallel_pairs=2
+n=10 r=5 weighted=False starts=24 success=23 min=1.00961165569 median=1.0594615 near_one=0 best_seed=4 active=50 parallel_pairs=3
+n=12 r=3 weighted=False starts=24 success=22 min=1 median=1.0234615 near_one=5 best_seed=10 active=67 parallel_pairs=14
+n=8 r=4 weighted=True starts=24 success=0 min=1.00002672543 median=1.0001243 near_one=0 best_seed=19 active=1 parallel_pairs=1
+n=10 r=4 weighted=True starts=24 success=0 min=1.00001406239 median=1.0002797 near_one=0 best_seed=13 active=1 parallel_pairs=1

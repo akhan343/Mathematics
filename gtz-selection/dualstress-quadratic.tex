@@ -1,0 +1,216 @@
+\subsection{A four-dimensional quadratic form from maximal minors}
+\label{sec:dualquadratic}
+
+Use the setting of Proposition~\ref{prop:contact-dual}, and suppose
+all the contact kernels are lines. We give a second-order restriction
+for perturbations of the whole design and the weights. In particular
+it applies to every minimizer with eight contacts when eight is
+the smallest possible count. Keep the probes $x_t,y_t$ unscaled.
+Write
+\[
+ M_t=M_{T_t},\qquad N_t=C^\T D_{T_t^c} C,\quad
+ \beta_i=1-w_i,\quad d_i=\sqrt{w_i\beta_i}.
+\]
+Both $M_t,N_t$ have rank two by the complementary form argument.
+The notation $M^+$ means inversion on the range of a symmetric
+matrix, extended by zero on its kernel. Write $\det_+ M_t$ for
+the product of its two positive eigenvalues. Given stationarity
+multipliers $\alpha_t$ as in \eqref{eq:contact-stationarity},
+put
+\[
+ \lambda_t=\frac{\alpha_t\norm{x_t}^2}{\det_+ M_t},\qquad
+ g_I=\sum_t\lambda_t\prod_{i\in I}(\one_{i\in T_t}-w_i)
+ \quad (|I|=3).
+\]
+For $S\in\R^{3\times3}$ choose $P\in\R^{6\times3}$ with
+$P^\T DC=S$. Define the quadratic form
+\begin{equation}\label{eq:quadJ}
+ J_\alpha(S)=
+ \sum_{|I|=3}g_I\tr\big((\operatorname{adj}(A_I)P_I)^2\big).
+\end{equation}
+This uses adjugates even at singular triples. In particular
+no uniformity of the signs or nonvanishing of minors is required.
+
+\begin{proposition}\label{prop:quadJ}
+The form \eqref{eq:quadJ} is independent of the lift $P$ and
+annihilates, in its associated bilinear form, all
+$A^\T\diag(f)DC$ for $f\in\R^6$. Thus its rank is at most four.
+For $S\in\R^{3\times3}$ and $\zeta\in\R^6$ impose
+\begin{equation}\label{eq:quadT}
+ 2x_t^\T S y_t=x_t^\T D_A(\zeta)x_t\quad(1\le t\le m)
+\end{equation}
+with $D_A,D_C$ as in Theorem~\ref{th:scale-response}. Set
+\[
+ \widetilde S=S+\tfrac12 A^\T
+   \diag\big((1-2w_i)\zeta_i/d_i\big) C,\quad
+ u_t=S y_t-\tfrac12 D_A(\zeta)x_t,\quad
+ v_t=\widetilde S^\T x_t-\tfrac12 D_C(\zeta)y_t .
+\]
+For each such tangent pair there exist stationarity multipliers
+such that
+\begin{equation}\label{eq:quadcost}
+ 0\le
+ \frac12\sum_i\frac{1-2w_i}{d_i^2}\zeta_i^2
+ -J_\alpha(S)
+ -2\sum_t\alpha_t
+       \left(u_t^\T M_t^+ u_t+v_t^\T N_t^+ v_t\right).
+\end{equation}
+If the set of multipliers is a point or a segment, one choice
+works simultaneously for all pairs.
+\end{proposition}
+
+\begin{proof}
+Let $p_I=\det A_I$. The derivative of $\det M_t$ is the derivative
+of the fixed-probe test multiplied by
+$\det_+ M_t/\norm{x_t}^2$. Thus the weighted sum of determinant
+derivatives with coefficients $\lambda_t$ plus the mass derivative
+is zero. In particular Cauchy--Binet gives
+\[
+ \sum_I g_I p_I\tr(\operatorname{adj}(A_I)P_I)=0
+ \quad\text{for every }P.
+\]
+Two lifts differ by $A B$, since $\ker(C^\T D)=\operatorname{im}A$.
+Pairing $P$ against $AB$ in \eqref{eq:quadJ} gives the last
+vanishing sum with $P$ replaced by $PB$. Pairing it against
+$\diag(f)A$ gives the sum with $P$ replaced by $\diag(f)P$.
+This proves the assertions about the form, since the space of
+row scaling directions has dimension five by the constant-kernel
+argument in Theorem~\ref{th:scale-response}.
+
+We record a single-contact identity. Use $D_t=D_{T_t}$, take
+any lift $P$ with $S=P^\T DC$, and suppose $x_t^\T S y_t=0$.
+Then
+\begin{align}
+ \frac{\norm{x_t}^2}{\det_+ M_t}
+ \sum_I\Big(\prod_{i\in I}(D_t)_{ii}\Big)
+     \tr(\operatorname{adj}(A_I)P_I)^2
+   &=- (S y_t)^\T M_t^+ (S y_t)
+       -(S^\T x_t)^\T N_t^+ (S^\T x_t).
+ \label{eq:quad-wedge}
+\end{align}
+On the left the square is outside the trace.
+To prove this, compute the coefficient of $ab$ in
+$\det((A+aP)^\T D_t(A+bP))$. By Cauchy--Binet it is the
+displayed sum before the prefactor. Alternatively write
+$K=A^\T D_tP$ and expand the determinant in a basis diagonalizing
+$M_t$, with first vector $x_t/\norm{x_t}$. The entry $K_{11}$
+in this basis is zero since $K^\T x_t=S y_t$.
+After multiplying by the prefactor the result is
+\[
+ x_t^\T P^\T D_t P x_t
+ -(Kx_t)^\T M_t^+ Kx_t
+ -(K^\T x_t)^\T M_t^+ K^\T x_t .
+\]
+The first two terms are the $D_t$-square of
+$z=Px_t-A M_t^+Kx_t$. We have $A^\T D_t z=0$ and
+$C^\T D z=S^\T x_t$. Write $z=D_t^{-1}DC h$.
+Then $-N_t h=S^\T x_t$, so $z^\T D_t z=-h^\T N_t h$
+is the second negative term on the right of
+\eqref{eq:quad-wedge}.
+
+Now put $b_i=-\zeta_i/d_i^2$ and use the smooth variation
+\[
+ \frac{1-w_i(\tau)}{w_i(\tau)}=\frac{\beta_i}{w_i}e^{\tau b_i},
+ \qquad
+ A(\tau)=\diag\!\left(\sqrt{w_i/w_i(\tau)}\right)
+           (A+\tau P_0),\qquad
+ P_0=P-\tfrac12\diag(\beta_i b_i)A .
+\]
+Its first derivatives are $\zeta,P$. Condition \eqref{eq:quadT}
+makes all contact derivatives zero, and hence also the mass
+derivative. The mass coefficient of $\tau^2$ is the first sum
+in \eqref{eq:quadcost}. The contact determinant is the sum over
+$I$ of
+\[
+  \left(\prod_{i\in I}(D_t)_{ii}\right)
+    e^{\tau b_{It}} \det(A_I+\tau(P_0)_I)^2,\qquad
+  b_{It}=\sum_{i\in I\cap T_t}b_i .
+\]
+Set $L_I=\operatorname{adj}(A_I)(P_0)_I$. The quadratic coefficient
+after stripping off the constant product is
+\[
+  2\left(\tr L_I+\tfrac12 b_{It}p_I\right)^2-\tr(L_I^2).
+\]
+This expansion follows for invertible $A_I$ by the determinant
+identity for $I_3+\tau A_I^{-1}(P_0)_I$ and extends by polynomial
+continuity. The last terms summed with multipliers give
+$-J_\alpha(S)$, by invariance under row scaling.
+For the first square apply \eqref{eq:quad-wedge} to
+$P_t=P_0+\tfrac12\diag(\one_{i\in T_t}b_i)A$. In fact
+\[
+ S_t=P_t^\T DC=S-\tfrac12 A^\T
+    \diag\!\left(\frac{d_i\zeta_i}{(D_t)_{ii}}\right)C,\qquad
+ S_t y_t=u_t,\quad S_t^\T x_t=v_t
+\]
+by \eqref{eq:probe-dual}. In particular $x_t^\T S_t y_t=0$.
+We have now obtained the right side of \eqref{eq:quadcost} as
+the mass coefficient plus the weighted sum of determinant
+coefficients.
+
+If this sum were negative for every choice of multipliers, a
+fixed order-two correction to the design and weights could
+make the mass and all contact determinant coefficients strictly
+negative. Indeed otherwise separating the image of the first
+derivatives from the open orthant translated by the negatives
+of the coefficients gives a nonnegative combination annihilating
+the derivatives and having nonnegative weighted coefficient.
+Its mass multiplier must be positive since increasing all weights
+strictly decreases all contact determinants to first order.
+Normalizing gives exactly one of the stationarity systems above.
+Such a correction is impossible at a minimum, because a negative
+determinant suffices for a negative direction and all original
+strict tests persist.
+
+Finally suppose the multipliers range over a segment and the
+two endpoint quadratic forms on \eqref{eq:quadT} have no
+positive semidefinite convex combination. Separating the compact
+segment of forms from the positive semidefinite cone gives a
+positive semidefinite test matrix pairing strictly negatively
+with both. Decomposing it into rank-one terms gives a sum
+of pairs of values of the forms which is strictly negative
+in both components. This sum can be realized at one vector.
+Indeed, writing $q$ for the pair of forms, rotate any two vectors
+$p,r$ to $p\cos t+r\sin t,-p\sin t+r\cos t$. The pair sum
+$q(p)+q(r)$ stays fixed. If it is nonzero, the determinant of
+the first pair of values against the sum changes sign between
+$t=0$ and $t=\pi/2$ or is already zero. At a zero one of the
+two pairs is a positive multiple of the sum and can be rescaled
+to it. A zero sum is realized at zero. Iteration proves the
+claim, contradicting the pointwise assertion of
+\eqref{eq:quadcost}.
+\end{proof}
+
+\begin{corollary}\label{cor:quadJ}
+Under the hypotheses of Proposition~\ref{prop:quadJ}, the probes
+cannot be covered by a plane on each side. More precisely, for
+any two planes through zero $L,L'\subset\R^3$ there is a contact
+with $x_t\notin L$ and $y_t\notin L'$.
+
+If eight is the smallest contact count among minimizers, then at
+each eight-contact minimizer there is a choice of multipliers
+for which $J_\alpha$ has at least two negative eigenvalues.
+\end{corollary}
+\begin{proof}
+With $\zeta=0$, the last sum in \eqref{eq:quadcost} is strictly
+positive for $S\ne0$. Indeed $S y_t\perp x_t$ by tangency and
+the $y_t$ with positive multipliers span by
+\eqref{eq:contact-parseval}. Thus $J_\alpha(S)<0$ is necessary.
+For $S$ of rank one we can take a rank-one lift $P$, so
+$\tr((\operatorname{adj}(A_I)P_I)^2)
+=\tr(\operatorname{adj}(A_I)P_I)^2$. Summing
+\eqref{eq:quad-wedge} then gives $J_\alpha(S)$ equal to the
+negative of that positive sum, violating \eqref{eq:quadcost}.
+A covering by $L,L'$ would yield such an $S$ by taking the
+outer product of their normals.
+
+For the second assertion, Propositions~\ref{prop:saddle-active}
+and \ref{prop:saddle-distinct} and Theorem~\ref{th:rankone-eight}
+give line kernels and a point or segment of multipliers.
+The fixed-weight tangent space has dimension at least $10-m$,
+since $\sum_t\alpha_t x_t y_t^\T=0$.
+The simultaneous version of \eqref{eq:quadcost} proves the stated
+inertia bound.
+\end{proof}
+
+These are conventional necessary conditions. They do not
+exclude the whole eight-contact case.

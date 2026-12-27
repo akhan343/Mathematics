@@ -1,0 +1,10 @@
+.build/
+.venv/
+__pycache__/
+*.npz
+*.zip
+*.aux
+*.out
+*.fls
+*.log
+*.fdb_latexmk

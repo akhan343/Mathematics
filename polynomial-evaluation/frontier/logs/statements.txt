@@ -1,0 +1,51 @@
+def MF25.Covered : ℕ → ℕ → Prop :=
+fun m r => ∀ (y : MF25.Vec r), y (Fin.last r) ≠ 0 → y ∈ closure (MF25.outputs m r)
+def MF25.d : ℕ → ℕ :=
+fun m => sSup {r | MF25.Covered m r}
+def MF25.MonicBox : ℕ → ℕ → Prop :=
+fun m r =>
+  ∃ ρ, 0 < ρ ∧ ∀ (y : MF25.Vec r), y (Fin.last r) = 1 → (∀ (i : Fin (r + 1)), ↑i < r → |y i| ≤ ρ) → y ∈ MF25.outputs m r
+MF25.Screen.necessary {r R m : ℕ} (h : ¬MF25.Obstruction m r) (ge : R ≤ r) : MF25.Screen.possible m R = true
+MF25.Screen.exact_necessary {r m : ℕ} (h : ¬MF25.Obstruction m r) : MF25.Screen.exactScan r m 0 [1, 0] = true
+MF25.upper_log (m : ℕ) : MF25.d m ≤ (m - 1) ^ 2 + 1 + Nat.log 2 ((m ^ 2 + 1) ^ 2)
+MF25.four_upper : MF25.d 4 ≤ 12
+MF25.five_upper : MF25.d 5 ≤ 20
+MF25.six_upper : MF25.d 6 ≤ 32
+MF25.six_gap : MF25.Obstruction 6 31
+MF25.seven_upper : MF25.d 7 ≤ 44
+MF25.seven_forbidden {r : ℕ} (h : r = 43 ∨ 45 ≤ r) :
+  MF25.witness r (Fin.last r) ≠ 0 ∧ MF25.witness r ∉ closure (MF25.outputs 7 r)
+MF25.eight_upper : MF25.d 8 ≤ 58
+MF25.MonicBox.exact {m r : ℕ} (h : MF25.MonicBox m r) (y : MF25.Vec r) (hy : y (Fin.last r) ≠ 0) : y ∈ MF25.outputs m r
+MF25.seven_alternatives (h : MF25.MonicBox 7 42) : MF25.d 7 = 42 ∨ MF25.d 7 = 44
+MF25.attainment {X : Type} [TopologicalSpace X] {F G : X → ℝ} (cf : Continuous F) (cg : Continuous G)
+  (pf : ∀ (x : X), 0 ≤ F x) (pg : ∀ (x : X), 0 ≤ G x) (compact : ∀ (b : ℝ), IsCompact {x | G x ≤ b}) :
+  (∃ x, F x = 0) ↔
+    ∀ᶠ (u : ℝ) (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      ∃ x, u * (F x + t * G x) < t ∧ ∀ (y : X), F x + t * G x ≤ F y + t * G y
+MF25.Universal.all_spaces (m : ℕ) :
+  ∃ σ ι, Finite σ ∧ Finite ι ∧ ∃ p, ∀ (V : MF25.Space ℝ), MF25.Reach m V ↔ ∃ v, MF25.Universal.span p v = V
+MF25.Universal.all_outputs (m : ℕ) :
+  ∃ σ, Finite σ ∧ ∃ p, ∀ (f : Polynomial ℝ), MF25.Can m f ↔ ∃ v, MF25.Universal.run v p = f
+MF25.outputs_semialgebraic (m r : ℕ) : TauCeti.IsSemialgebraic (MF25.outputs m r)
+def MF25.GenericExact : ℕ → ℕ → Prop :=
+fun m r => ∃ p, p ≠ 0 ∧ ∀ (x : MF25.Vec r), (MvPolynomial.eval x) p ≠ 0 → x ∈ MF25.outputs m r
+MF25.covered_iff_genericExact (m r : ℕ) : MF25.Covered m r ↔ MF25.GenericExact m r
+MF25.greatest_genericExact (m : ℕ) : IsGreatest {r | MF25.GenericExact m r} (MF25.d m)
+def MF25.signs : {r n : ℕ} → (Fin n → MF25.Relation r) → MF25.Vec r → Fin n → SignType :=
+fun {r n} p x i => SignType.sign ((MvPolynomial.eval x) (p i))
+def MF25.regular : {r n : ℕ} → (Fin n → MF25.Relation r) → (Fin n → SignType) → Prop :=
+fun {r n} p s => ∀ (i : Fin n), p i ≠ 0 → s i ≠ 0
+MF25.sign_test {m r n : ℕ} {p : Fin n → MF25.Relation r} {q : MF25.Relation r} {g : (Fin n → SignType) → Prop}
+  {T : Set (MF25.Vec r)} (hq : q ≠ 0)
+  (desc :
+    ∀ (x : Fin (r + 1) → ℝ),
+      (MvPolynomial.eval x) q ≠ 0 → MF25.regular p (MF25.signs p x) → (x ∈ MF25.outputs m r ↔ g (MF25.signs p x)))
+  (samples : ∀ (x : MF25.Vec r), MF25.regular p (MF25.signs p x) → ∃ y ∈ T, MF25.signs p y = MF25.signs p x) :
+  MF25.Covered m r ↔ ∀ y ∈ T, MF25.regular p (MF25.signs p y) → g (MF25.signs p y)
+MF25.finite_sign_test (m r : ℕ) :
+  ∃ n p g T,
+    T.Finite ∧
+      MF25.signs p '' T = Set.range (MF25.signs p) ∧
+        (∀ (x : MF25.Vec r), x ∈ MF25.outputs m r ↔ g (MF25.signs p x)) ∧
+          (MF25.Covered m r ↔ ∀ y ∈ T, MF25.regular p (MF25.signs p y) → g (MF25.signs p y))

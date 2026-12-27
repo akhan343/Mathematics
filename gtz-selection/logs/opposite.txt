@@ -1,0 +1,2 @@
+Pentad identity verified on both cycle orientations.
+Angle sign branches by number of inequalities {1: 64, 2: 416, 3: 32}

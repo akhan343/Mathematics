@@ -1,0 +1,180 @@
+\section{The optimal mass and the limit in a single sequence}\label{sec:limit}
+
+One can ask whether the conjectured inequality might fail only at
+isolated dimensions. We prove that failure would persist in a
+quantitative sense. In particular the full problem reduces to an
+asymptotically sharp estimate along just one sequence of sizes.
+
+For $r\ge1$ put
+\[
+ D_r=\binom{r+1}2,\qquad a_{r,n}=\frac{t(r,n)^2}{n},\qquad
+ C_r=\sup_{n>r}a_{r,n}.
+\]
+Here $1\le C_r\le r$ by the sharp examples and the classical bound.
+
+\begin{theorem}\label{th:limit}
+For $n>r\ge1$ one has
+\begin{equation}\label{eq:rate}
+ 0\le C_r n-t(r,n)^2\le C_r(D_r-1).
+\end{equation}
+In particular $a_{r,n}\to C_r$ as $n\to\infty$ with $r$ fixed,
+and $C_r$ is nondecreasing in $r$. The largest mass $s$ for
+which $\mathcal M_r(s)$ holds is $1/C_r$, including the endpoint.
+\end{theorem}
+\begin{proof}
+Suppose first $n\ge D_r$. Fix any $m>r$ and any isometry $U$
+of size $m\times r$ with rows $u_i^\T$. Set
+$c=(n+1-D_r)/m>0$. Compress the masses $c$ on the original rows
+as in Section~\ref{sec:rank}. This leaves $1\le q\le D_r$ positive
+masses $v_i$ on a subset $J$ satisfying
+\[
+ \sum_{i\in J}v_i u_i u_i^\T=cI,\qquad
+ \sum_{i\in J}v_i\le n+1-D_r.
+\]
+Indeed, while the outer products are dependent, choose the sign
+of a nonzero relation so its coefficient sum is nonnegative.
+Subtract a positive multiple of the relation until a mass vanishes.
+This preserves the matrix and cannot increase total mass.
+
+Repeat each retained row $\lceil v_i\rceil$ times. The number of
+copies is strictly less than $n+1-D_r+q\le n+1$, hence at most $n$.
+Pad to $n$ by any original rows to obtain $B$ with
+$B^\T B\succeq cI$. Normalize columns, use the optimal bound
+$t(r,n)^2$ and undo the normalization. The resulting basis cannot
+use two copies of the same row. It therefore gives an $r$-set $S$
+of original indices with
+\[
+ cI\preceq B^\T B\preceq t(r,n)^2 U_S^\T U_S .
+\]
+Taking the worst case in the original size gives
+\begin{equation}\label{eq:compare}
+  \frac{t(r,m)^2}{m}\le \frac{t(r,n)^2}{n+1-D_r}.
+\end{equation}
+Taking the supremum over $m$ gives \eqref{eq:rate}.
+For $n<D_r$ the upper bound on the difference is immediate since
+$n\le D_r-1$.
+
+Padding an isometry with zero rows shows
+$t(r,n)\le t(r,n+1)$. Applying this to the complementary dimension
+gives $t(r,n)\le t(k,n-r+k)$ for $k\ge r$. Consequently
+\begin{equation}\label{eq:tall}
+  C_r(N-k+r+1-D_r)\le t(k,N)^2 \qquad (r\le k<N).
+\end{equation}
+Divide by $N$ and pass to the limit for fixed $k$ to see
+$C_r\le C_k$.
+
+For $s>0$, the mass inequality with weights $s/n$ gives
+$t(r,n)^2\le n/s$ for all $n>r$, hence $s C_r\le1$.
+Conversely, suppose $s C_r\le1$. On a full column rank matrix $A$
+with $m>r$ rows and masses $w_i\ge0$ summing to at most $s$,
+repeat row $i$ exactly $\lfloor j C_r w_i\rfloor+1$ times.
+There are at most $j+m$ rows. Normalize and select as before,
+using $C_r(j+m)$ as squared bound. Some set $S$ recurs along
+an unbounded sequence of integers $j$, so
+\[
+ j C_r\sum_i w_i a_i a_i^\T\preceq C_r(j+m)G_S .
+\]
+Divide by $j C_r$ and pass to the limit. For at most $r$ rows use
+all rows. For dependent columns restrict to the row span of
+dimension $d<r$, using $C_d\le C_r$ if $d>0$. Zero matrices and
+$s=0$ are immediate.
+\end{proof}
+
+\begin{corollary}\label{cor:single}
+Let $k_j\to\infty$ with $k_j<N_j$ and $k_j/N_j\to0$. Then
+\[
+  \lim_{j\to\infty} a_{k_j,N_j}
+  =\sup_{n>r\ge1}a_{r,n}
+\]
+in the extended reals. In particular the following are equivalent.
+\begin{enumerate}
+\item The real GTZ conjecture holds.
+\item For every $\epsilon>0$, arbitrarily large integers $j$
+satisfy $t(j,j^2)^2\le(1+\epsilon)j^2$.
+\end{enumerate}
+If the conjecture fails there is an $\epsilon>0$ for which
+$t(j,j^2)^2>(1+\epsilon)j^2$ for all sufficiently large $j$.
+A dimension-independent upper bound $t(r,n)\le K\sqrt n$ exists
+exactly when the sequence $t(j,j^2)/j$ for $j\ge2$ is bounded.
+\end{corollary}
+\begin{proof}
+For each fixed $r$, inequality \eqref{eq:tall} gives a lower
+limit of at least $C_r$. The supremum of all $C_r$ is an upper
+bound on every term, so the asserted limit follows even when the
+supremum is infinite. Apply this to $k_j=j$ and $N_j=j^2$.
+\end{proof}
+
+Inequality \eqref{eq:compare} also gives the explicit propagation
+rule that if $a_{r,m}\ge 1+\eta$ with $\eta>0$, then the conjectured
+bound fails at every $n>r$ with
+$n>(D_r-1)(1+\eta)/\eta$. The rule requires a genuine violation.
+
+The Lean proofs are \lean{RA18.t_compare}, \lean{RA18.finite_error},
+\lean{RA18.normalized_limit}, \lean{RA18.ceiling_mono} and
+\lean{RA18.mass_iff}. Theorem \lean{RA18.tall_iff} states the
+constant-by-constant version of the limit, with a universal bound
+$C$ equivalent to frequently attaining $C+\epsilon$ or less for
+each $\epsilon>0$. The special case and its negation are
+\lean{RA18.diagonal_iff} and \lean{RA18.diagonal_gap}. These
+equivalences do not evaluate the limit.
+
+\ifdefined\gtzshort
+\subsection{An attained minimum}
+\else
+\subsection{An attained minimum and a strict gap in rank three}
+\fi
+
+There is a compact optimization formula for the optimal mass. The
+weak failure condition in it tests the absence of a \emph{positive
+definite} selection. In particular the formula remains valid in the
+case $C_r=1$.
+
+\begin{theorem}\label{th:attained}
+For $r\ge1$, $1/C_r$ is the minimum of $\sum_i w_i$ over
+$1\le m\le D_r$, $A\in\R^{m\times r}$ with $A^\T A=I$,
+and $w_i\ge0$ with $\sum w_i\le1$, subject to
+\[
+ \forall S\subseteq[m],\quad |S|=r
+ \ \Longrightarrow\ 
+ \exists x\ne0,\qquad x^\T(G_S-H_w)x\le0.
+\]
+\ifdefined\gtzshort\else In particular $C_3<8/7$.\fi
+\end{theorem}
+\begin{proof}
+For each $m$ the constraint is closed by normalizing the probes
+to the unit sphere, so the set of attainable sums is compact.
+It contains one by using $A=I_r$ with mass one at the first row.
+If a feasible sum were less than $1/C_r$, increase all masses by
+the same positive amount to obtain sum $1/C_r$. The increase in
+the target is positive definite by full rank. The mass theorem
+then provides a selection, which after padding would strictly
+dominate the earlier target, a contradiction.
+
+If $C_r>1$, fix $1/C_r<s<1$. Some $n>r$ has $a_{r,n}>1/s$.
+An isometry witnessing this strict inequality admits no weak
+selection with masses $s/n$. Compress these masses to at most
+$D_r$ positive ones without changing the target $(s/n)I$ or
+increasing their sum. The compressed rows have full rank, and a
+successful selection would work before compression too. Normalize
+their columns by an invertible change. This supplies a feasible
+point of sum at most $s$. Compactness gives the endpoint.
+
+\ifdefined\gtzshort\else
+Suppose now $C_3>1$. The minimizing sum is strictly below one.
+The minimizing instance must have six rows, since otherwise
+adding a small positive mass everywhere and applying the
+corank-at-most-two result would contradict feasibility.
+Every weight must be positive by the deletion argument in
+Theorem~\ref{th:curvature}. The strict comparison of
+Theorem~\ref{th:budget} implies $1/C_3>7/8$. The case $C_3=1$
+already gives the conclusion.
+\fi
+\end{proof}
+
+Lean checks compactness in \lean{RA18.Contact.compact_levels}.
+The attainment theorem is \lean{RA18.Contact.attainment}.
+\ifdefined\gtzshort\else
+The rank-three estimate is \lean{RA18.Contact.strict_three}. The formal union includes $m=0$ as an empty
+case for positive rank. The strict improvement is uniform in the
+row count. This proof does not quantify the distance from $8/7$.
+\fi

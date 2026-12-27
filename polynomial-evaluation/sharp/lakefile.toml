@@ -1,0 +1,79 @@
+name = "Mathematics"
+version = "0.1.0"
+defaultTargets = ["Transfer"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "v4.37.0-rc1"
+[[lean_lib]]
+name = "MF25"
+srcDir = "../lean"
+
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "BudgetAsymptotics"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "Connections"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "CutRanks"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "KhanBounds"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "KhanSieve"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "MatrixCertificates"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "Packing"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "Pools"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "ReverseBounds"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "SharpLimits"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "Specialization"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "TaperedConstruction"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "Variations"
+srcDir = "upstream"
+moreLeanArgs = ["--trust=0"]

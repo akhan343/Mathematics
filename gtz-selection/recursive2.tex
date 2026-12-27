@@ -1,0 +1,327 @@
+\subsection{Independent phases at every terminal row}\label{sec:phase-recursion}
+
+The exact half-energy selector above uses particular coordinate axes.
+Here we allow each output coordinate of $V_k$ to be multiplied by an
+arbitrary complex unit before realification. This changes the set of
+real selections. The following estimate uses two shared real coordinates
+per block and one selected real component per complex output.
+
+\begin{theorem}\label{th:phase-recursion}
+Let $R_k(D)$ be the realification of $D V_k$ for any diagonal unitary
+$D$. Uniformly in $D$, one can select a single component of each complex
+row with squared inverse norm at most
+\[
+ 1+12(73/25)^k .
+\]
+Consequently $b(R_k(D))/(4\cdot3^k)\to0$ uniformly.
+The original GTZ inequality holds in this family for $k\ge41$ and
+also for $0\le k\le2$, allowing paired selections for the latter.
+This proof leaves depths $3$ through $40$ undecided for arbitrary $D$.
+\end{theorem}
+
+The proof uses a rational interval certificate in
+\lean{experiments/recursive2_check.py}. A second implementation,
+\lean{experiments/recursive2_audit.py}, uses algebraic cosine bounds.
+
+\paragraph{One level at a prescribed threshold.}
+For $d$ on the unit circle put
+\[
+ L_d(p)=\tfrac12(|p|^2+\operatorname{Re}(dp^2)).
+\]
+The available squared components are $L_d,L_{-d}$, where $d$
+is the square of the phase. Thus a component pair is specified by
+a point on a circle of circumference $180^\circ$ in the argument
+of $d$. For $h>1$ let $\delta=1/(1+h)$, $a=1-2\delta$ and
+$R=4\delta(1-\delta)$. For three signed choices $d_j$ put
+\[
+ f_b=\tfrac13\sum_{j=0}^2 d_j\omega^{bj},\quad
+ (x,y,z)=(|f_0|^2,|f_1|^2,|f_2|^2),\qquad
+ c=1+\max(y,z)/x .
+\]
+Here $x+y+z=1$ and we use only choices with $x>0$.
+
+For $K\ge1$ define
+\[
+ \phi_h(K)=1+\frac{(K-1)(1+K/h)}{(1+2K/(h-1))^2}.
+\]
+If $a^2>z$ and $c\le\phi_h(K)$, the three observations
+$w_j=(p+\omega^j q)/\sqrt3$ satisfy
+\begin{equation}\label{eq:phase-local}
+ \sum_j(L_{d_j}(w_j)-\delta|w_j|^2)
+ \ \ge\ \frac{1-\delta}{K} L_e(p)-\delta K L_{-e}(p)
+\end{equation}
+for some unit $e$. Simultaneously reversing all three signs replaces
+$e$ by $-e$. To check this, minimize over the private variable $q$,
+whose quadratic part is positive definite since $a>|f_2|$. Completing
+the square gives
+\[
+ \tfrac12\left(J|p|^2+\operatorname{Re}(g p^2)\right),\quad
+ J=\frac{a(x-R)}{1-z-R},\qquad
+ g=f_0+\frac{\bar f_2 f_1^2}{1-z-R}.
+\]
+The matrix $(f_{i+j\bmod3})_{0\le i,j\le2}$ is unitary of determinant
+$-d_0d_1d_2$, by the three-point Fourier transform. Its first and
+last diagonal cofactors give
+\begin{equation}\label{eq:phase-axis}
+ (1-z-R)g=d_0d_1d_2\bar f_0^2-R f_0 .
+\end{equation}
+The characteristic polynomial of the minimized form, multiplied by
+$1-z-R$, is
+\[
+ x a^2(\lambda-1+\delta)(\lambda+\delta)
+ +y(a\lambda+R/2)^2-zR(\lambda-a/2)^2 .
+\]
+Indeed the trace is $J$. For the determinant, the real three-row
+selection on $(p,q)$ has squared nonzero singular values, with zeros
+retained to make three entries, $1,(1\pm |f_1|)/2$. To see this, append
+the complex input with coefficients $\omega^{2j}/\sqrt3$, making
+the full three-channel transform unitary. The two-column real map
+on the appended input has Gram eigenvalues $(1\pm |f_1|)/2$ by
+the formula for $L_d$. Subtract its row Gram from $I_3$.
+Dividing the shifted four-dimensional determinant by the private
+determinant $(1-z-R)/4$ now gives the asserted constant term.
+At $(1-\delta)/K$ the polynomial is nonpositive even after dropping
+its last term, by $y/x\le\phi_h(K)-1$. At $-\delta K$ it is
+nonnegative even after dropping the middle term, by the analogous
+bound on $z/x$. This proves \eqref{eq:phase-local} with $e=g/|g|$
+when $g\ne0$, and any axis in case of a tie.
+
+The right side of \eqref{eq:phase-local} is a positive multiple of
+$L_e(p)-\delta' |p|^2$ with $1/\delta'-1=h/K^2$.
+Hence two successive comparisons with factors $K,K'$ in a group
+of nine have combined factor $KK'$. The first three comparisons
+within the group must use the same $K$ so their positive multipliers
+are equal. One may always enlarge the combined factor on the right
+of \eqref{eq:phase-local}.
+
+\paragraph{Choice of phases in two levels.}
+For each row of the following table and any $h\ge H$, the nine
+component choices can be made so that the two-level comparison
+holds with combined factor $M$. The last column records the numbers
+of accepted angular boxes using one, two and three choices in the
+test below.
+\[
+\begin{array}{c|r|r|r|r}
+ H&G&M&2\eta\ \text{in degrees}&\text{boxes}\\ \hline
+ 80&3.10&3.60&14&5,31,15\\
+ 286&2.93&3.03&4&8,70,34\\
+ 720&2.92&2.97&2&8,61,29\\
+ 6000&2.91&2.92&1/4&9,68,33
+\end{array}
+\]
+First, by the certificate,
+\begin{equation}\label{eq:phase-product}
+ \phi_H(K)\phi_{H/K^2}(M/K)>G \qquad(1\le K\le M).
+\end{equation}
+Each factor is nondecreasing in $H$ by differentiation. It thus
+suffices to find child choices with maximum cost $c_*$ and a choice
+on their three resulting axes with cost $c'$ such that $c_*c'\le G$.
+In fact $\phi_h(1)=1$ and $\phi_h(M)>G$ by \eqref{eq:phase-product}.
+Use continuity to choose $K$ with $\phi_h(K)=c_*$, then use $M/K$.
+The condition on the private quadratic part follows first from
+$z\le1-1/G<((H-1)/(H+1))^2$, and at the second step from $c'\le2$
+and $((H-M^2)/(H+M^2))^2>1/2$.
+
+For each first-step option with $c\le G$, one has $x\ge1/(2G-1)$.
+By \eqref{eq:phase-axis} its output axis differs from the unshifted
+axis $d_0d_1d_2\bar f_0/f_0$ by at most $\eta$, since
+\[
+ R/\sqrt x \le 4H\sqrt{2G-1}/(H+1)^2<\sin\eta .
+\]
+Here the change in argument is bounded by drawing the two tangents
+from zero to the disk of radius $R|f_0|$ about $d_0d_1d_2\bar f_0^2$.
+In particular these axes are well defined.
+
+On the circle of circumference $180^\circ$, three axes fit in a
+shortest arc of width $W\le120^\circ$. Unwrap along this arc, using
+the independent signs to realize all three arguments there. The
+cost of this choice is at most the increasing function
+\[
+ C(W)=
+ \begin{cases}
+ (7+2\cos W)/(5+4\cos W), & W\le90^\circ,\\
+ 1+(1+4\sin^2(W+120^\circ))/(1+4\sin^2 W), & W\ge90^\circ .
+ \end{cases}
+\]
+In particular $C(120^\circ)=2$. To verify the formula, rotate the
+arguments to $-W/2,\theta,W/2$ and set $t=\cos\theta$.
+Then $9x=1+4b^2+4bt$ with $b=\cos(W/2)$. The two other expressions
+$9y,9z$ replace $b$ by $b_\pm=\cos(W/2\pm120^\circ)$, in some order.
+The ratios to $x$ decrease in $t$ since
+$(b_\pm-b)(1-4bb_\pm)\le0$. Minimality of the arc means neither
+interior gap exceeds $180^\circ-W$. Thus $t\ge b$ in the first
+case and $t\ge-\cos(3W/2)$ in the second. Substitution gives
+the stated bound.
+
+For each of the three children use the shortest-arc option as the
+first choice. Fix the choices on two children, leaving a child of
+largest first-choice cost free. For this last child arrange its
+circular gaps as $A\le B\le180^\circ-A-B$ by rotation and reflection.
+Its input axes can now be represented at $0,A,A+B$. Reflection
+and permutation preserve the cost, interchanging $y,z$ if necessary.
+They preserve distances between the unshifted output axes.
+Consider the three sign strings
+\[
+ (+++),\quad (++-),\quad (+--).
+\]
+For these options let $c_i$ be their costs. Use nonincreasing
+thresholds $T_i\in[0,120^\circ]$ such that
+$\max_{j\le i}c_j\, C(T_i)\le G$, discarding any unused options.
+A resulting width $\le T_i$ for some option $i$ suffices.
+The certificate gives one of the following tests, writing $d_{ij}$
+for lower bounds on the circular distances between the shifted
+outputs. For the last two tests $T_1\ge90^\circ$.
+\begin{enumerate}
+\item $T_1=120^\circ$.
+\item $T_1+T_2\ge180^\circ$ and
+$d_{12}+2T_1+T_2\ge360^\circ$.
+\item $T_1+T_3\ge180^\circ$ and the sum of the two smallest
+$d_{ij}$ is at least $360^\circ-T_1-2T_3$.
+\end{enumerate}
+Indeed place the two fixed axes at $0,\alpha$ with
+$0\le\alpha\le90^\circ$. Failure of the first choice implies
+$\alpha<180^\circ-T_1$, since that gap remains or is split,
+and splitting it would leave the other gap of size at least
+$90^\circ$. Thus $\alpha<T_i$ for every tested option.
+Failure of option $i$ requires its angle to be in
+$(T_i,180^\circ+\alpha-T_i)$ by inspection of the three gaps.
+For the second test this places the two angles closer than $d_{12}$.
+For the third test all three angles lie in an interval shorter
+than the sum of the two smallest distance bounds, which is impossible
+by ordering the angles. This proves the two-level comparison.
+
+\paragraph{Reproducing the interval check.}
+Run \lean{python3 -IB gtz-selection/experiments/recursive2_check.py}
+from the workspace root. The program bisects the longer side of boxes
+starting with $[0,60^\circ]\times[0,90^\circ]$, retaining the domain
+$A\le B$, $A+2B\le180^\circ$. For each sign option it bounds
+$9x,9y,9z$ by expanding their squared sums with pairwise cosines.
+For two signed sums $S_i,S_j$ the cosine of the unshifted circular
+distance is
+\[
+ \left|2\frac{\operatorname{Re}(S_i\bar S_j)^2}{|S_i|^2|S_j|^2}-1\right|.
+\]
+Up to sign, the three real parts for $12,13,23$ are
+$1+2\cos A,1+2\cos B,1-2\cos(A+B)$.
+Subtract $2\eta$ from each unshifted distance lower bound.
+The grid for angles, thresholds and distance bounds has step
+$1/16$ degree. The boxes cover the continuous angular domain.
+The cosine table uses the series through degree $22$ on the first
+quadrant, with remainder at most $2^{24}/24!$. The program bounds
+$\pi$ by Machin's formula and alternating series, with error below
+$10^{-17}$, then rounds with total cosine allowance $2\cdot10^{-14}$.
+It also clears the positive denominators in \eqref{eq:phase-product}
+and verifies all nine Bernstein coefficients on each half of $[1,M]$
+are positive. The cleared polynomial has degree at most eight.
+The check uses exact rational arithmetic and verifies the interpolation
+at nine distinct points per half.
+
+The second implementation starts from the positive root of
+$8t^3-6t+1=0$ in $(3/4,4/5)$ for $\cos40^\circ$ and the radical
+for $\cos36^\circ$. Subtracting the angles and halving eight times
+gives the generator of a $1/64$ degree table. Rectangular enclosures
+of the complex Fourier sums give a separate check on $2\,422$ boxes,
+including boxes outside the domain. The program verifies
+\eqref{eq:phase-product} by $4\,096$ rational intervals per row.
+
+\begin{proof}[Proof of Theorem~\ref{th:phase-recursion}]
+Define $h_0=6$, $h_1=31$, $h_2=80$, $h_3=286$ and
+$h_k=12(73/25)^k$ subsequently. We prove single-component selection
+at threshold $1/(1+h_k)$ for every set of phases. At depth zero
+choose the two doubled phases with nonpositive real inner product.
+The selected energy fraction is at least $(1-1/\sqrt2)/2>1/7$.
+At depth one use $K=2.26$ and the shortest-arc choices, since
+$\phi_{31}(K)\ge2$ and $31/K^2\ge6$.
+
+At depth $k\ge2$ use the two-level comparison with $h=h_k$.
+For $k=2,3,4,5$ take table rows $1,2,3,3$ respectively, and subsequently
+row $4$. Then $h_k\ge H$ and $h_k/M^2\ge h_{k-2}$.
+Each group of nine gives an axis for its parent. The induction
+hypothesis chooses one component on each of these axes.
+The opposite component is always available by reversing the signs
+throughout the group. Summing the comparisons proves the claim,
+as their right sides have a common factor after enlargement to $M$.
+The estimate implies the stated limit and the GTZ inequality from
+$k=41$ onward by $1+12(73/25)^{41}<4\cdot3^{41}$.
+
+For $k\le2$ one can instead select both components at each row
+of a complex basis. Such choices are insensitive to the terminal
+phases. Select one complex child per row and two on a parent basis.
+At a child threshold $\delta<1/3$, minimizing the energy excess
+over the private variable gives the coefficients
+$-\delta(2-3\delta)/(1-3\delta)$ and
+$(1-\delta)(1-3\delta)/(2-3\delta)$ on $|p|^2$, respectively.
+Thus a parent energy fraction of
+$\delta(2-3\delta)^2/(1-3\delta+3\delta^2)\le4\delta$ suffices.
+Starting from $1/2$ at depth zero gives at least $1/(2\cdot4^k)$,
+which suffices through depth two.
+\end{proof}
+
+\paragraph{The limit of complete-pair choices.}
+The same calculation gives an exact recursion for the squared inverse
+norm $b_k^{\rm pair}$ optimized over complete pairs only, independently
+of $D$. These are precisely the complex selections in Holden's example.
+Write
+\[
+ F(t)=\frac{t(2-3t)^2}{1-3t+3t^2}
+ =4t-\frac{3t^3}{1-3t+3t^2}.
+\]
+A nonsingular complete-pair choice uses singles and doubles in complex
+rows, with the doubled blocks forming a parent basis as shown above.
+The two private minima are attained for each fixed parent value.
+Indeed rotate the private variable so the chosen phase in a single
+or the omitted phase in a double is $1$. Its minimizing values are
+$-p/(1-3t)$ and $p/(2-3t)$, respectively. Their minimum coefficients
+on $|p|^2$ have positive difference
+$(1-3t+3t^2)/((1-3t)(2-3t))$, taking the double minus the single.
+Thus for $0<t<1/3$ a child fraction of $t$ is attainable exactly
+when the parent fraction $F(t)$ is attainable. The function $F$
+increases from $0$ to $1$ on $[0,1/3]$, since
+\[
+ F'(t)=4-\frac{9t^2(1-t)^2}{(1-3t+3t^2)^2}
+\]
+is positive in the interior. Starting with $b_0^{\rm pair}=2$ gives
+$t=1/b_{k+1}^{\rm pair}<1/7$ by $F(1/7)>1/2$, and
+\[
+ b_{k+1}^{\rm pair}
+   =4 b_k^{\rm pair}-\frac{3t}{(2-3t)^2}
+   >4 b_k^{\rm pair}-\frac{21}{121}.
+\]
+Consequently
+$b_k^{\rm pair}\ge(235\cdot4^k+7)/121> (19/10)4^k+1/12$.
+This exceeds $4\cdot3^k$ for every $k\ge3$.
+The obstruction concerns complete pairs only.
+
+\paragraph{Formal scope.}
+In the namespace \lean{RA18.RecTwo}, the Lean theorem
+\lean{ternary_node} proves \eqref{eq:phase-local} for the three
+actual complex observations, with the unit phases and their cost
+hypotheses, and \lean{axis_formula} checks \eqref{eq:phase-axis}.
+The four continuous product inequalities are checked as polynomial
+identities with positive coefficients, generated by
+\lean{experiments/recursive2_lean.py}. The theorem
+\lean{split_factor} uses them to split the cost at every larger $h$.
+The lemmas \lean{two_arcs} and \lean{three_arcs} check the linear
+incompatibility of the indicated open intervals.
+\lean{depth_step} and \lean{eventual_depth} check the arithmetic
+schedule and final depth comparison.
+
+The Lean model starts at the two equal outputs $(p,p)$, giving
+the same range as $V_0$ by rescaling the input. It uses the displayed
+ternary recursion and compares selected energy with total output
+energy. The lemma \lean{choose_three} proves a single-level cost at
+most two by maximizing the modulus of the signed sum.
+The theorems \lean{phase_bound} and \lean{depth_41} assemble the
+selectors at all levels and express the choice as a real or imaginary
+part of each phased output. Both depend explicitly on \lean{Angular},
+the nine-phase sign choice giving $c_*c'\le G$, $c'\le2$ and
+nonzero intermediate axes. Its trigonometric proof and the two
+independent rational subdivisions remain outside Lean.
+
+For complete-pair selection \lean{paired_tower} and \lean{paired_small}
+prove the upper bound $2\cdot4^k$ and its comparison with the real
+row count for $k\le2$. The theorems \lean{paired_lower} and
+\lean{paired_fails} prove the weaker strict lower bound
+$(19/10)4^k+1/12$ and failure for $k\ge3$, even allowing fewer
+than half the pairs. These paired results require no angular lemma.
+The exact recursion for $b_k^{\rm pair}$ is an ordinary proof.

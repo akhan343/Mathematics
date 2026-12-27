@@ -1,0 +1,49 @@
+\subsection{A bound from the two lowest odd degrees}
+
+When the original polynomial has sufficiently large degree,
+its linear and cubic descendants jointly restrict its smallest
+root. The following calculation retains the variance of the
+reciprocals of the other roots.
+
+\input{derivativeLong}
+
+\begin{theorem}\label{th:long}
+For $r\ge8$, Theorem~\ref{th:budget} holds with $54/(19r)$
+in place of the right side of \eqref{eq:budget}. In particular,
+for $k=\min(r,n-r)\ge8$,
+\[
+ t(r,n)^2\le\frac{19}{54}\,k(n-k+3).
+\]
+\end{theorem}
+\begin{proof}
+Use the isotropic setting and mass bound $b$ of the proof of
+Theorem~\ref{th:budget}. For a polynomial $p$ in dimension $d$
+write $\mathcal D_dp=p-xp'/d$. By \eqref{eq:diff} this is a
+positive combination of polynomials from contractions. Iterating
+through dimension three gives $q_3$ in Lemma~\ref{lem:derivativeLong}.
+Indeed each monomial $x^j$ acquires the factor
+$\binom{3}{j}/\binom{r}{j}$, interpreted as zero for $j>3$.
+All the resulting cubic terms come from support mass at most $b$.
+Consequently $q_3>0$ throughout $[0,7/(8b)]$. Increasing the
+quadratic coefficient by one fifth commutes with the sum, so
+Lemma~\ref{lem:quadratic} gives the other cubic hypothesis.
+
+Continuing the contractions down to dimension one gives $q_1$,
+and support mass still cannot increase. In dimension one write
+$u_i=\norm{a_i}^2$, so $\sum_i d_i u_i=1$. Cauchy--Schwarz
+gives $M_1=\sum_i d_i u_i^2\ge1/b$. Thus $M_1-x>0$ throughout
+$[0,7/(8b)]$. This proves the hypothesis on $q_1$.
+
+Lemma~\ref{lem:derivativeLong} now applies to $p_r$. Set
+$b=54/(19r)$ to reach $x=1$. Apply deletion and undo the
+isotropic normalization. The same use of uniform weights and
+complementary selection as in Corollary~\ref{cor:all} proves the
+bound on $t$.
+\end{proof}
+
+Theorems \lean{RA18.Volume.desc_support} and
+\lean{RA18.Volume.first_support} carry the support condition
+through the contractions. Theorem \lean{RA18.Volume.long}
+combines the estimates. Theorems \lean{RA18.long_budget_strict},
+\lean{RA18.long_inverse} and \lean{RA18.t_long} give the final
+comparisons.

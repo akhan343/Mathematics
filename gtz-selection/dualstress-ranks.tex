@@ -1,0 +1,141 @@
+\subsection{Line kernels at every minimum}
+\label{sec:all-ranks}
+
+We now remove the contact-count tie-break in
+Theorem~\ref{th:all-simple}. The strict product of
+Theorem~\ref{th:flat-edge} also applies to some pairs that
+do occur in contacts.
+
+\begin{corollary}\label{cor:flat-zero}
+At any mass minimizer below one, suppose that in each contact
+containing $ij$ there exists a nonzero kernel probe with zero
+evaluation at at least one of $i,j$. Then the product
+in \eqref{eq:edge-product} is strictly positive. The same
+holds in the complementary system.
+\end{corollary}
+\begin{proof}
+As in Lemma~\ref{lem:zero-edge}, changing $G_{ij}$ alone
+keeps a nonpositive direction on every triple and removes every
+contact containing $ij$ for all sufficiently small nonzero
+changes. If the product vanished, $c=0$ and the mass would be
+constant near the point by \eqref{eq:flat-slope} and the
+quotient calculation of Lemma~\ref{lem:uncovered}. This would
+produce a minimum with the pair unused and zero second derivative,
+contradicting the strict curvature in \eqref{eq:flat-slope}.
+Indeed Theorem~\ref{th:flat-edge} now makes all eight minors
+nonzero, giving $c>0$ by Proposition~\ref{prop:edge-hessian}. Thus $c\ne0$ and the second
+derivative gives $c>0$. The sign now follows from
+\eqref{eq:edge-sign} and the determinant identity in its proof.
+\end{proof}
+
+\begin{theorem}\label{th:all-ranks}
+Suppose the minimum in Theorem~\ref{th:curvature} is below one.
+At every minimizer all contact kernels are lines.
+\end{theorem}
+\begin{proof}
+The minimum number of contacts is at least eight, and by
+Theorem~\ref{th:rankone-eight} a rank-one contact $S$ requires
+$m\ge9$. Use the labels $S=012$, $X=345$, $S_i=i$ and
+$X_i=i+3$. By Theorem~\ref{th:matched} there are $b\le2$ contact
+doubles, which have the form $B_i=S-S_i+X_i$ for $0\le i<b$.
+Other contacts are singles $S_i\cup(X\setminus\{X_j\})$,
+indexed by $(i,j)$, and possibly $X$.
+
+\paragraph{A short sign enumeration.}
+For each $i<b$ take a common probe at $S,B_i$ as in the proof
+of Theorem~\ref{th:rankone-eight}. It has zero evaluations
+precisely at $S_i,X_i$ on both sides. Write $[ijk],[ijk]'$
+for the ordered determinant signs of the two systems.
+By the same normal-vector calculation as in
+Theorem~\ref{th:eight-distinct}, the four products
+\[
+                    [S_i X_i l][S_i X_i l]'
+                    \qquad(l\notin\{S_i,X_i\})
+\]
+have one common sign on $S$ and the opposite sign on $X$.
+All determinants used here are nonzero. The signs may thus be
+read after a small uniform perturbation.
+
+On the primal side mark a pair if it lies in no contact other
+than possibly $S$ and those $B_i$ where it meets $\{S_i,X_i\}$.
+On the complementary side use exactly the same rule after taking
+complements of all the triples, including $S$ and the $B_i$.
+Every marked pair has strictly positive product
+\eqref{eq:edge-product} by Corollary~\ref{cor:flat-zero}.
+Indeed at $S$ a two-dimensional kernel permits a probe vanishing
+at any specified row, and at $B_i$ use the indicated common probe.
+The complementary probes have the same zeros.
+
+Enumerate the $372$ uniform sign assignments of
+Lemma~\ref{lem:strictneighbor}, imposing these product and
+common-probe tests and excluding signable charts at every contact.
+Choose any subset of the nine singles and $X$ giving $m\ge9$.
+Here are all the surviving counts with the matches fixed as above.
+The last column counts families together with their permissible
+assignments.
+\[
+\begin{array}{cc|rr}
+m& b&\text{labelled families}&\text{family--sign pairs}\\\hline
+9&1&6&6\\
+9&2&1&4\\
+10&2&1&3
+\end{array}
+\]
+The integer check \lean{experiments/dualstress_ranks.py} also
+verifies that when $b=1$ exactly two of the other contacts
+contain $S_0$, and that for $b=2$ the singles are precisely
+the six positions $i\ne j$.
+
+\paragraph{Elimination.}
+For ten contacts this is the pattern with $d=1$ and the three
+diagonal absences in Theorem~\ref{th:tenlast}. Its exclusion
+there uses only the prescribed contacts, the strict tests on
+the remaining triples and minimality of the mass. No contact-count
+tie-break enters the one-sided test \eqref{eq:onesidedmass}
+or the certificate on that pattern.
+
+Suppose $m=9$, $b=1$. Use the probe at $B_0$ also at $S$.
+Let $i=S_0$ and denote the two other contacts containing $i$
+by $U,V$. Stationarity gives
+\[
+ w_i a_i=\alpha_U(a_i^\T x_U)x_U+\alpha_V(a_i^\T x_V)x_V .
+\]
+Both coefficients must be nonzero. Indeed an incident probe
+cannot be parallel to its row since $H_A\prec I$ and the
+selected sum on that probe equals its $H_A$-value. Take a
+nonzero vector $h$ orthogonal to $x_U,x_V$, hence also to $a_i$.
+Replace $a_i$ by the unit normalization of $a_i+t h$ for small
+nonzero $t$, keeping $H_A$ fixed in the new outer-product basis.
+The weights remain positive with unchanged sum. The old probes at
+$U,V$ give strictly negative tests by the normalization factor.
+At $S$ choose a nonzero vector in the original kernel annihilated
+by the new row. It still has nonpositive value. All other
+contacts are unchanged and noncontacts keep strict tests.
+There would be a minimizer with at most seven contacts.
+
+Finally suppose $m=9$, $b=2$, so $X$ is absent.
+Fix these nine contacts and the condition that $M_S$ has rank
+at most one. The subset of mass minimizers satisfying these
+closed conditions is compact. By the preceding exclusions the
+count throughout is nine, since the trace excludes rank zero.
+Maximize $\sum_i w_i^2$ on this subset. Use the motion proof
+of Theorem~\ref{th:wide} with reference $S$ and $L=\ker M_S$.
+There are seven variables and only six equations after eliminating
+probe displacements. The resulting nonzero feasible line has
+constant mass, and the restriction to $L$ at $S$ stays zero.
+In fact the scaled design is unchanged on $L$, and the affine
+variation $V$ obeys $\operatorname{im}V\perp BL$ with support
+off $S$, so the cross terms with $L$ are unchanged as well.
+The form stays strictly positive on the complementary line
+for small changes. Thus $S$ stays a rank-one contact.
+All nine contacts persist since the count cannot drop while
+$S$ has rank one. The squared-weight maximum forces $\zeta=0$,
+and persistence forces $V$ to kill all the chosen contact probes
+by the negative square in \eqref{eq:motion}, including those
+automatically killed in $L$. These probes span by
+\eqref{eq:contact-parseval}, which holds without a tie-break.
+Thus $V=0$, a contradiction.
+\end{proof}
+
+This argument is conventional, including an integer sign test and
+the already used certificate on one ten-contact pattern.

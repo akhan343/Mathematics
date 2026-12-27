@@ -1,0 +1,8 @@
+Eight-family orbits 63 closed (0, 1, 4, 11, 13, 17, 18, 19) additional support (0, 1, 2, 4, 6, 9, 11, 16)
+9 orbits 107 using extra 1
+10 orbits 89 using extra 1
+11 orbits 38 using extra 0
+Chart counts by closed support, twist bit and unconstrained edges [((False, 0, 0), 76), ((False, 0, 1), 288), ((False, 0, 2), 144), ((True, 0, 3), 31), ((True, 1, 3), 31)]
+Total charts 570 maximum exponent row sum 5
+Checks per chart: all signed exponent identities and eight exact determinant zeros.
+One rational point per chart tested. Obstructions: []

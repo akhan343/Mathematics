@@ -1,0 +1,94 @@
+\subsection{Reducing the list by complementation and forced contacts}
+\label{sec:seven-short}
+
+\begin{corollary}\label{cor:seven-short}
+In Theorem~\ref{th:seven} it suffices to test $123$ of the maps.
+All use reducible supports. The numbers of maps with zero, one and
+two affine parameters are respectively $38,75,10$.
+\end{corollary}
+
+\begin{proof}
+We explain the coverage checks in
+\path{experiments/seven_audit.py}. Throughout this proof a support
+is a family of eight triples. For a fixed support act on its
+signings both by the row and column switches above and by the
+permutations of the six labels preserving the support. A permutation
+relabels the matrix, preserving feasibility. Keep the first chart
+in the enumeration of Theorem~\ref{th:seven} in each resulting
+class on a reducible support.
+
+First consider the $63$ supports listed before the additional
+one in that theorem. Replacing each triple by its complementary
+triple takes these orbits in $29$ fixed points and $17$ pairs.
+This operation is available by Proposition~\ref{prop:contact-dual}.
+It replaces the whole minimizer and preserves its number of
+contacts. In particular, if a support occurs as a subfamily, its
+complementary support occurs in the new minimizer.
+For each pair keep the support with fewer full-rank signing classes
+under the preceding operations, breaking ties lexicographically.
+All $46$ retained supports are reducible. In particular the unique
+nonreducible support has complement $(0,1,2,6,8,15,18,19)$.
+
+For $m>8$ impose the neighbor count of Lemma~\ref{lem:strictneighbor}.
+The two uncovered orbits with $m=9,10$ in the earlier enumeration
+fail this condition. In their lexicographically first representatives
+the noncontacts $135$ and $125$ respectively have just one contact
+neighbor. We can also avoid using the particular support
+\[
+                         S_*=(0,1,2,4,12,15,17,19)
+\]
+whenever $m>8$. Indeed, form the list of all relabelings of the
+other $45$ retained supports and their complements. Enumerate the
+$m$-families as before, then apply the neighbor count. The numbers
+of remaining orbits at $m=9,10,11$ are $106,81,37$ respectively.
+For each representative, at least one of its $\binom m8$
+subfamilies belongs to this list. These checks give a choice among
+the $46$ supports for every possible minimum under consideration,
+with $S_*$ used only at $m=8$.
+
+For each remaining signing take the exponent rows $E_e$ of its
+used pairs. There are no sign factors on these reducible supports.
+Mark a triangle of used pairs $e,f,g$ if
+\[
+               E_e+\delta E_f+\eta E_g=0
+               \qquad\text{for some }\delta,\eta\in\{-1,1\}.
+\]
+This test is unchanged by an invertible change of the free exponent
+coordinates or by sign reversal of any individual row. The signed
+monomial relation~\eqref{eq:seventorus} then holds throughout
+the chart. All three entries have absolute value at most one, so
+the triangle is positive semidefinite and singular. Thus every
+marked triangle is a contact in any minimum giving this chart.
+Discard a chart if four marks contain one pair or lie on one
+four-set, by Theorem~\ref{th:nocomplete} and duality. One additional
+chart on $S_*$ forces a ninth contact, the triple of index $7$.
+It is excluded by our choice to use $S_*$ only when $m=8$.
+The counts obtained by these integer tests are
+\[
+\begin{array}{c|rrr|r}
+ b&0&1&2&\text{total}\\\hline
+ \text{before marking}&72&186&26&284\\
+ \text{four forbidden marks}&34&111&15&160\\
+ \text{extra mark on }S_*&0&0&1&1\\\hline
+ \text{retained}&38&75&10&123
+\end{array}
+\]
+This covers the forward implication. The reverse implication is
+unchanged from Theorem~\ref{th:seven}.
+\end{proof}
+
+The standalone audit generates sign classes by binary elimination on
+the $24$ incidences and computes exponents by Cramer's rule.
+It tests the supports, the automorphism action, the marked triangles
+and the counts using integer arithmetic. On the exceptional support
+in the original enumeration it extends a seven-column minor of
+absolute value one to check rank, and verifies the two branches
+by a binary kernel computation on eight pivot columns.
+The command
+\path{python3 -IB experiments/seven_audit.py --short}
+also checks the output of \path{experiments/seven.py} against these
+data and prints the $123$ retained chart keys. It verifies an
+integer change of basis of determinant $\pm1$ on the free rows,
+checks the full exponent matrix and uses Gaussian integer powers
+to test sample points, including projective points at infinity.
+The finite coverage and reduction here are external to Lean.

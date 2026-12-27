@@ -1,0 +1,166 @@
+\section{Stability with unequal row lengths}\label{sec:local}
+
+The two deletions in Theorem~\ref{th:nocomplete} also control
+perturbations of a sharp example. In this section the number of rows
+is allowed to vary, even along a convergent sequence of examples.
+
+\begin{theorem}\label{th:local}
+Let $b_1^0,\ldots,b_{r+1}^0$ be a spanning family in $\R^r$, and
+$m_i^0>0$ with $\sum_i m_i^0=1$. Set $H_0=\sum_i m_i^0 b_i^0(b_i^0)^\T$.
+Suppose every deletion from this family dominates $H_0$ with singular
+difference. Then there is an $\epsilon>0$ with the following property.
+
+Let $a_k$ be a finite family in $\R^r$ of weights $w_k\ge0$ with
+$s=\sum_k w_k\le1$ and $H=\sum_k w_k a_k a_k^\T$.
+Suppose the labels are partitioned into $r+1$ nonempty clusters and
+a possibly empty remainder, such that
+\begin{enumerate}
+\item The rows of cluster $i$ are within $\epsilon$ of $b_i^0$ after
+individual sign changes, and its total mass $m_i$ is within $\epsilon$
+of $m_i^0$.
+\item $\norm{H-H_0}<\epsilon$.
+\end{enumerate}
+Then some $r$ rows dominate $H$. In the absence of a strict
+selection, $s=1$ and the positive-mass rows in each cluster are
+identical up to sign. In that case every deletion from any choice
+of one positive-mass row per cluster dominates $H$.
+There is no individual size restriction on rows of the remainder.
+\end{theorem}
+
+\begin{proof}
+Work with the signs so chosen. Take one representative $b_i$ per
+cluster and form
+\[
+ C=\sum_i b_i b_i^\T-H,\qquad c_i=C^{-1/2}b_i,\qquad
+ \eta_i=\norm{c_i}^2-1,\quad E=\sum_i\eta_i.
+\]
+The limiting matrix $C_0=\sum_i b_i^0(b_i^0)^\T-H_0$ is positive
+definite, and the limiting $c_i^0$ are unit. The sign argument of
+Theorem~\ref{th:nocomplete} applies to them, since it uses only
+positive definiteness of the target and equality at all deletions.
+Orient the clusters once so that all limiting pairwise inner products
+are strictly negative. Every $r$ of the $c_i^0$ are independent since
+the corresponding $r$ original rows dominate a positive definite matrix.
+
+All estimates below are uniform over choices of representatives.
+In detail, take $\epsilon$ small enough that $C$ ranges in a compact
+subset of the positive definite cone, $\norm{c_i}\le 2$, every
+$r$-row inverse of this family is bounded, and
+$-c_i^\T c_j\ge q_0>0$ on distinct pairs. These conditions follow
+by continuity at the original data. We write $K$ for positive
+constants depending only on those data, increasing them when needed.
+The inverse varies by at most a constant times the matrix increment
+by the difference-of-inverses identity.
+
+Assume there is no strict selection. Then $\eta_i\ge0$ by deletion,
+and $E$ tends uniformly to zero as $\epsilon$ tends to zero.
+
+\emph{Controlling every other row.}
+For any remaining label put $y=C^{-1/2}a_k$ and $t=\norm y^2$.
+We claim
+\begin{equation}\label{eq:extra}
+                           t-1\le K E .
+\end{equation}
+Suppose $t>1$. Choose $i,j$ by Lemma~\ref{lem:projectpair} and
+use $a,b,q$ from Theorem~\ref{th:nocomplete}. The same two-by-two
+Schur complement now has $\eta_i,\eta_j$ subtracted from its diagonal.
+Before subtraction it is positive definite of trace at most eight
+and determinant at least $q_0^2(t-1)/(t+1)$. Its least eigenvalue is
+therefore at least $q_0^2(t-1)/(8(t+1))$. After subtraction it is
+not positive definite, so this last expression is at most $E$. For
+$E\le q_0^2/16$ this gives \eqref{eq:extra}, with $K=32/q_0^2$.
+
+\emph{Controlling variation within one cluster.}
+Replace $b_j$ by another representative $b_j'=b_j+h$ in its cluster.
+Primes denote quantities computed with the new tuple. We claim
+\begin{equation}\label{eq:clusterdiff}
+                      \norm h\le K(E+E').
+\end{equation}
+In the coordinates of the original tuple put $d=C^{-1/2}h$ and
+$D=c_jd^\T+dc_j^\T+dd^\T$. Then $\norm D\le K\norm h\le1/2$.
+For $i\ne j$ the new deletion matrix, in these coordinates, is
+$I-c_i c_i^\T+D$. On the orthogonal complement of
+$u=c_i/\norm{c_i}$ it is at least half the identity.
+It is not positive definite, so its Schur complement along $u$
+is nonpositive. This gives $u^\T D u\le\eta_i+2\norm D^2$.
+Dropping the nonnegative square from $dd^\T$ yields
+\[
+ 2(b_i^\T C^{-1}b_j)(b_i^\T C^{-1}h)
+           \le K(E+\norm h^2).
+\]
+The same estimate from the new tuple back to the original one
+replaces $h$ by $-h$. Replacing $C'^{-1},b'_j$ on that left side
+by $C^{-1},b_j$ costs at most $K\norm h^2$, by the inverse
+estimate above. The coefficient $\abs{b_i^\T C^{-1}b_j}$ is at
+least $q_0$. Since the $r$ vectors $C^{-1}b_i$ for $i\ne j$
+form a uniformly invertible system, we obtain
+$\norm h\le K(E+E'+\norm h^2)$. Absorb the square using
+$\norm h\le2\epsilon$ to prove \eqref{eq:clusterdiff}.
+
+\emph{Averaging.}
+Choose the representatives independently, with probabilities
+$w_k/m_i$ within cluster $i$. Write $\mathbb E$ for this finite
+expectation. Let $R$ be the remainder, of total mass
+$\mu\le(r+1)\epsilon$. Taking the trace of $C^{-1}C$ gives
+\[
+ 1-s+\sum_i(1-m_i)\eta_i
+   =\sum_{k\in R}w_k(a_k^\T C^{-1}a_k-1)
+     +\sum_j m_j\mathbb E_{b_j'}\tr(C^{-1}\Delta_j),
+ \qquad
+ \Delta_j=b'_j(b'_j)^\T-b_j b_j^\T ,
+\]
+where $b'_j$ is an independent draw from cluster $j$ with the
+original representatives fixed. By \eqref{eq:extra} the first
+sum is at most $K\mu E$. For each term in the second sum, average
+also over the original representatives. Swapping $b_j,b'_j$ gives
+\[
+ \mathbb E\tr(C^{-1}\Delta_j)
+ =\tfrac12\mathbb E\tr((C^{-1}-C'^{-1})\Delta_j)
+ \le K\mathbb E\norm h^2
+ \le K\epsilon\mathbb E E .
+\]
+Here both factors in the product are bounded by $K\norm h$,
+and the final bound uses \eqref{eq:clusterdiff}, $\norm h\le2\epsilon$
+and identical distributions of $E,E'$. Since all $1-m_i$ are
+bounded below by a fixed $\delta>0$, the trace identity gives
+\[
+          1-s+\delta\mathbb E E\le K\epsilon\mathbb E E .
+\]
+For small enough $\epsilon$ this forces $s=1$ and $E=0$ on every
+tuple of positive probability. The deletion test and
+\eqref{eq:clusterdiff} give all the conclusions.
+\end{proof}
+
+\begin{theorem}\label{th:nearequal}
+There is an absolute $\epsilon>0$ such that every real $n\times3$
+isometry $U$ with
+\[
+       \big| n\norm{U_{i,:}}^2-3\big|\le\epsilon
+                      \qquad(1\le i\le n)
+\]
+has a triple with squared least singular value at least $1/n$.
+The same holds at corank three if the $3$ on the left is replaced
+by $n-3$.
+\end{theorem}
+\begin{proof}
+Suppose failures exist for $\epsilon\to0$. Take rows $a_i$ of
+$\sqrt n\,U$ and weights $1/n$, giving target $I_3$. Compress the
+weights, preserving $I_3$ and without increasing their total, to at
+most six positive masses by linear elimination. There is still no
+successful triple. Pass to a subsequence with a fixed number of
+retained labels and convergent rows and masses. All limiting rows
+have length $\sqrt3$, and the limiting mass is one by the trace
+identity. A strict triple in the limit would persist along this
+subsequence. Divide the limiting rows by $\sqrt3$ and multiply the
+masses by three. By Theorem~\ref{th:sphere-equality} the limiting
+positive masses are supported on four tetrahedral lines with original
+mass $1/4$ on each. Use their labels as clusters and all other
+labels as the remainder. These data satisfy Theorem~\ref{th:local}
+for every sufficiently late member of the sequence, a contradiction.
+The corank version follows by orthogonal completion.
+\end{proof}
+
+The preceding stability results are conventional proofs. The use of
+Theorem~\ref{th:sphere-equality} in Theorem~\ref{th:nearequal} includes
+the external certificate verification. This compactness argument
+does not specify a numerical value of $\epsilon$.

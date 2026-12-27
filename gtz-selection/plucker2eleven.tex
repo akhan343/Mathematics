@@ -1,0 +1,230 @@
+\subsection{Eleven contacts with a rank-one block}
+\label{sec:rankone-eleven}
+
+\begin{proposition}\label{prop:rankone-eleven}
+If a minimizer in Theorem~\ref{th:curvature} has eleven contacts,
+then all its contact blocks have rank two.
+\end{proposition}
+
+\begin{proof}
+As in Proposition~\ref{prop:rankone-twelve}, suppose $S$ is a
+rank-one contact and switch to $G_{S,S}=J$. Take labels
+$S_i=i$, $X_i=3+i$ for $0\le i<3$, where $X$ complements $S$.
+Use $b$ for the number of contact doubles and $d$ for the
+indicator of a contact at $X$. Record the absent singles by
+\[
+ \mathcal{H}=\{(i,k):\{S_i\}\cup(X\setminus\{X_k\})\text{ is absent}\}.
+\]
+Thus $|\mathcal{H}|=b+d-1$. A row without an absence is called
+full. For $d=1$ two full rows would give two complete extensions
+of $X$, already excluded. Thus
+\[
+           (b,d)\in\{(1,0),(2,0),(3,0),(2,1),(3,1)\}.
+\]
+The exceptional positions in the $b$ matched columns are distinct
+by the argument in Proposition~\ref{prop:rankone-thirteen}. Relabel
+so column $X_i$ for $i<b$ has value $\alpha_i$ at row $S_i$
+and value $\beta_i\ne\alpha_i$ elsewhere. In an unmatched
+column, equal entries of modulus at most one would give an
+additional double and hence are impossible.
+
+We may transpose $\mathcal H$. Indeed, on passing to the
+complementary configuration from Proposition~\ref{prop:contact-dual},
+the new rank-one contact is $X$. To check the rank, the kernels
+on $S$ and $X$ of the respective shifted projections are paired
+by the invertible map $x\mapsto D^{-1}(P-W)x$ from
+Proposition~\ref{prop:rankone-thirteen}, with $x$ extended by
+zero. The inverse correspondence follows from the same formula
+for the negative inverse. Taking complements exchanges the two
+indices of a single and preserves each matching of a double.
+
+\emph{A possible unused cross pair.}
+Every pair inside $X$ occurs in a contact. Indeed for $d=0$
+there are at most two absent singles, and for $d=1$ use $X$
+itself. An unused cross pair requires two absences in one row,
+so $b=3$ since the case $b=2,d=1$ has its two absences in
+different rows. Such a pair is necessarily $S_i,X_i$ and both
+off-diagonal positions in row $i$ belong to $\mathcal H$.
+If transposition does not remove this possibility there must
+also be two off-diagonal absences in one column. Up to
+simultaneous permutations the only pattern is
+\[
+ b=3,\quad d=1,\quad
+ \mathcal{H}=\{(0,1),(0,2),(2,1)\}.
+\]
+Put $\kappa_i=G_{X_j X_k}$ for $\{i,j,k\}=\{0,1,2\}$.
+The extension of $X$ by $S_1$ is complete. By opposite-edge
+equality from Theorem~\ref{th:anglecontact}, after switching
+$X$ and possibly all of $S$ we have
+\[
+ \beta_0=\kappa_0,\qquad \alpha_1=\kappa_1,\qquad
+ \beta_2=\kappa_2 .
+\]
+All three singles on $X_1,X_2$ are contacts. The distinct roots
+of their determinant quadratics give
+$\beta_1=2\kappa_0\beta_2-\alpha_1$ and
+$\alpha_2=2\kappa_0\beta_1-\beta_2$.
+With $\delta_i=\alpha_i-\beta_i$ this says
+\[
+ \delta_1=-2(\beta_2\beta_0-\kappa_1),\qquad
+ \delta_2=2(\beta_0\beta_1-\kappa_2).
+\]
+Consequently the pentad formula of
+Proposition~\ref{prop:rankone-twelve} gives $f_{X_1}=-f_{X_2}$,
+a contradiction. We may now assume all pairs are covered.
+
+\emph{Angular reduction in a full row.}
+Switch $X$ so that
+\[
+ \kappa_i=-\cos(\pi t_i),\qquad t_i\ge0,\qquad
+ t_0+t_1+t_2\le1
+\]
+with equality exactly for $d=1$. This follows by choosing the
+switched angular sum equal to one on a contact and larger
+than one on an absent triple. Write
+$G_{S_iX_j}=-\sin(\pi z_{ij}/2)$ with $|z_{ij}|\le1$.
+Suppress the row index for a single row. A contact single on
+columns $j,k$, opposite $X_l$, requires one of
+\begin{equation}\label{eq:single11}
+ z_j+z_k=\pm 2t_l,\qquad z_j-z_k=\pm 2(1-t_l).
+\end{equation}
+The triple is absent precisely when the absolute left side of
+one equation exceeds its positive-side bound strictly.
+
+In a full row all $|z_j|<1$ by the Schur argument of
+Proposition~\ref{prop:rankone-thirteen}. After subtracting the
+outer product of the three cross entries from $G_{X,X}$,
+the resulting diagonal is positive and all principal pairs
+are singular positive semidefinite. The product of the three
+off-diagonal entries must be negative, since a positive product
+would give a rank-one positive semidefinite residual and a
+positive semidefinite four-set. The sum equation in
+\eqref{eq:single11} corresponds to a negative residual entry
+and the difference equation to a positive one by the cosine
+addition formulas. Two difference equations are impossible.
+Indeed, if $z_i-z_j=\pm 2(1-t_k)$ and
+$z_i-z_k=\pm 2(1-t_j)$, their signs must agree since otherwise
+$|z_j-z_k|\ge2$. Combining them with $z_j+z_k=\pm 2t_i$
+would imply $|z_i|\ge2-\sum_l t_l\ge1$.
+Thus a full row satisfies three sum equations and is given by
+\[
+ z_j=\sum_l r_l t_l-2r_jt_j,\qquad r_l\in\{-1,1\}.
+\]
+For $d=1$ the signs must all agree, as an exceptional sign
+would put a coordinate at an endpoint.
+
+\emph{Enumeration.}
+The code \lean{experiments/plucker2eleven.py} traverses
+the five possibilities for $b,d$ and the corresponding absent
+sets, up to the permutations preserving the matching and the
+allowed transposition. Keep the covered orientation and, if
+$d=1$, exclude two full rows also after transposition.
+For full rows use the formula above. For a row with two
+contacts choose its coordinate on the common column freely
+and solve \eqref{eq:single11} in all four ways for each
+other coordinate. For a row with one contact choose two
+coordinates freely and solve for the third in the same way.
+In row zero the first right-side sign can be fixed positive
+by a simultaneous switch of $S$.
+
+Solve the equalities at matched pairs of entries and impose
+$\sum t_i=1$ if $d=1$. Clip to the closed angular ranges and
+branch on the strict absence inequalities and the required
+inequalities of entries in each column. Here distinct cross
+entries are compared by their angles. A pair occurring in
+three or more contacts has strict angular bounds by the
+inverse-diagonal argument used for repeated lines. Use
+strict bounds as well in each full cross row, and on $X$
+when it has a complete extension. Retain strict feasibility
+and reduce signed permutations as in Theorem~\ref{th:thirteen}.
+The $29$ patterns give $568$ cells, reduced to the following
+representatives by number of free coordinates.
+\[
+\begin{array}{c|rr}
+ (b,d)&2&3\\\hline
+ (1,0)&14&0\\
+ (2,0)&102&0\\
+ (3,0)&71&12\\
+ (2,1)&56&0\\
+ (3,1)&35&29
+\end{array}
+\]
+
+\emph{Stationarity as an extra identity.}
+Use the fifteen angular entries in increasing pair order,
+now writing $z$ for the whole list. Let $h$ be a direction
+fixing the three coordinates on $S$ and annihilating the
+switched linear form of every contact single and of $X$
+if it is a contact. The code checks that each such equation
+holds identically on the affine chart. Every double and $S$
+itself still have a singular principal pair. For the other
+listed contacts the determinant stays zero along
+$z+\tau h$, even beyond an angular endpoint. Indeed a switched
+sum of one gives a cosine addition identity for all real
+angles. Therefore no listed contact can become positive
+definite. This argument uses the same eleven triples after
+cell identification, since all eleven are still contacts on
+the closed cell and the actual point has no further contacts.
+All omitted triples retain a strict negative test for small
+$|\tau|$.
+
+Put $S_*=\sum f_i$ to distinguish the pentad sum from the
+rank-one triple. By the inverse construction of
+Theorem~\ref{th:pentad}, for small $|\tau|$ we obtain a feasible
+configuration for the mass minimization, whose mass is
+$3-\epsilon S_*/(2\sqrt L)$. Its derivative is zero. Thus
+for the directional derivative denoted by a prime,
+\begin{equation}\label{eq:rank1tangent}
+      S_*\Delta'-2\Delta S_*'=0 .
+\end{equation}
+This identity is used only where the corresponding direction
+has been checked. To calculate derivatives, append the variable
+$\tau$ to the affine substitution before the Fourier expansion.
+With frequencies in units of $\pi/n$, the operator
+$(n/\pi)\partial_\tau$ at zero multiplies by $\mathrm i k$
+at frequency index $k$ and drops the last variable.
+The factor $\mathrm i$ is a constant phase shift by $n/2$ indices
+since $n$ is even.
+
+\emph{Certificates.}
+Form the list $W$ of eighteen functions, in order the six
+$f_i$, the six $B_i=S_*-4(f_i+h_i)$, and the six
+$C_i=\sum_{j\ne i} f_jG_{ij}^2-f_i-2h_i$.
+All must be strictly of one sign by the same argument as for
+$C_5$ in Section~\ref{sec:angularinterval}. Hence it suffices to
+establish a pair of opposite weak signs or an inequality
+\[
+  \Delta-\sum_{a,b}c_{ab}W_a W_b
+       +c\bigl(S_*\Delta'-2\Delta S_*'\bigr)\ge0,\qquad
+                 c_{ab}\ge0 .
+\]
+The derivative term may be omitted entirely. Verify these
+inequalities by Section~\ref{sec:angularinterval}, optionally
+bisecting a simplex at the midpoint of a specified edge and
+checking both resulting simplices. The product coefficients
+are rational. For the derivative certificates the program
+uses the gap and products at scale $512^2$ multiplied by a
+positive integer, adding \eqref{eq:rank1tangent} at scale
+$128^3 n/\pi$. All multipliers and directions are recorded
+in \lean{experiments/plucker2eleven_data.py}.
+
+Run \lean{python3 -IB experiments/plucker2eleven_check.py}
+to enumerate the cells and verify the certificates from scratch.
+The calculation gives $90$ representatives with a zero pentad
+and $36$ with a direct nonnegative gap test. For the others,
+after triangulation and $32$ edge bisections, there are
+$187$ pairs of opposite weak signs, $68$ product inequalities
+and three inequalities using the derivative correction.
+The verification uses $42573$ terminal tests in total.
+Thus no representative can contain the assumed configuration.
+\end{proof}
+
+The proof of Proposition~\ref{prop:rankone-eleven} uses exact
+external arithmetic. Its numerical searches for coefficients
+play no role in checking the inequalities.
+An optional discovery program, \lean{experiments/plucker2eleven_find.py},
+uses NumPy and SciPy to sample signs and fit product inequalities
+by linear programming. It reuses the recorded bisections and
+candidate tangent directions. Its default example, representative
+$158$, includes a fit using approximate Bernstein coefficients.
+The recovered rational coefficients can vary between runs.

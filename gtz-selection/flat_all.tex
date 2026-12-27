@@ -1,0 +1,368 @@
+\section{Equal row lengths along arbitrary sequences}\label{sec:flat-all}
+
+The restrictions on the aspect ratio can also be removed from the
+equal-length limit. The proof below is a conventional argument.
+It uses Theorem~\ref{th:exact-half} and does not require the
+rational-aspect construction.
+
+\begin{theorem}\label{th:flat-all}
+Along every sequence of integers $1\le r<n$ with
+$\min(r,n-r)\to\infty$,
+\[
+     \lim \max_{U\in\mathcal E_{r,n}}\frac{b(U)}n
+             =\sup_{1\le k<m}\frac{t(k,m)^2}m .
+\]
+The limit may be infinite.
+\end{theorem}
+
+\begin{proof}
+The maximum is over a nonempty compact set. Indeed, start with
+any isometry and rotate pairs of rows whose squared lengths lie
+strictly on opposite sides of $r/n$. A rotation can bring the
+first row to the target by continuity. Leaving that row fixed,
+continue until all squared lengths agree. Compactness follows
+from the defining equalities and bounded column lengths.
+The upper bound is immediate. For the lower bound fix a positive
+$C$ strictly less than the supremum. Suppose, passing to a
+subsequence, that all equal-length isometries in the given
+dimensions satisfy $b(U)\le Cn$.
+
+\subsection*{Reduction of the proportion}
+To allow for rounding, we track the following assumption.
+All but a bounded number $e$ of the $n$ labels
+are regular. Write $\theta$ for their prescribed squared row norm
+and $\lambda_j\in(0,1)$ for those on the exceptional labels.
+Thus
+\[
+       r=(n-e)\theta+\sum_{j=1}^e\lambda_j .
+\]
+Every isometry with these prescribed lengths is assumed to
+have a set $T$ of size $r$ such that, on its column space $E$,
+\begin{equation}\label{eq:graph-weights}
+ \sum_{i\notin T}\mu_i v_i^2
+       \le H\sum_{i\in T}\nu_i v_i^2
+       \qquad(v\in E).
+\end{equation}
+The two sets of weights equal one on regular labels and are
+positive on the exceptions. We require $H/n\to C$. Initially
+$e=0$ and $H=Cn$ works by dropping the selected terms on the left.
+
+Two operations preserve this assumption.
+\begin{itemize}
+\item Pass to the orthogonal complement, replacing all squared
+lengths by their complements to one and $(\mu,\nu)$ by
+$(1/\nu,1/\mu)$. Indeed \eqref{eq:graph-weights} forces $E$ to
+be the graph of a linear map $F$ from the selected coordinates
+to the others. The complementary space is the graph of $-F^\T$
+in the reverse direction. Transpose the operator bound for
+$\diag(\sqrt{\mu_{T^c}}) F\diag(1/\sqrt{\nu_T})$. Every candidate
+space in the new problem arises by taking a complement.
+\item Group regular labels in lots of a fixed size $d$ with
+$d\theta<1$, keeping any remaining lot of size $a<d$ as one new
+exception if $a>0$. Each lot of size $b$ is replaced by one row
+of squared length $b\theta$. To check the new assumption, expand
+any candidate by copying such rows $b$ times at scale
+$1/\sqrt b$. A passing selection uses at most one copy.
+Dropping the unselected copies of selected labels on the left of
+\eqref{eq:graph-weights} gives the new inequality with $H/d$,
+the same left weights, and right weights $d/b$ on the new labels
+and $d\nu_i$ on the old exceptions. The number of labels is
+$n/d+O(1)$, as required.
+\end{itemize}
+
+Fix a small $\theta_0>0$, to be specified independently of
+the reductions. By subsequences take limits of the proportions
+and fix all finite choices of remainders. Start by complementing
+if the limiting proportion exceeds $1/2$. If the limit $t$ is
+at least $\theta_0$ and is not reciprocal to an integer,
+group with $d=\lfloor1/t\rfloor$ and complement. The new limit
+$1-dt$ lies strictly between zero and $t$. This procedure takes
+only finitely many steps before reaching a limit below $\theta_0$
+or a reciprocal. Otherwise the nondecreasing bounded integers $d$
+would stabilize, whereas $t\mapsto1-dt$ reverses strict order.
+
+At a reciprocal limit $1/q$ with $q\ge2$, pass to a further
+subsequence fixing the sign of $q\theta-1$. If $n|q\theta-1|\to\infty$
+and $\theta>1/q$, group with $q-1$ and complement. This puts
+the proportion below $1/q$ while maintaining the divergence,
+since $q(1-(q-1)\theta)-1=-(q-1)(q\theta-1)$.
+In either case of diverging discrepancy we can thus group with
+$q$ and complement. The resulting regular proportion $1-q\theta$
+tends to zero with the rank still diverging, by the count
+$n/q+O(1)$ of new labels. Otherwise we may assume
+$n|q\theta-1|$ is bounded. In this last case every exception
+has $\lambda_j=\lambda_j^*+O(1/n)$ with $0<\lambda_j^*<1$.
+Indeed the preceding regular proportions are related by fixed
+invertible affine maps, and each exception was formed from a
+proper nonempty remainder at a positive limiting proportion,
+possibly followed by complements. In all cases we have reached
+one of the following two regimes, with both rank and corank
+still tending to infinity,
+\[
+ \text{(i)}\quad 0<\theta\le\theta_0,\qquad
+ \text{(ii)}\quad \theta=1/q+O(1/n).
+\]
+Dimension symbols henceforth refer to the reduced sequence.
+
+\subsection*{A common construction}
+Choose a fixed equal-length isometry $U$ of rank $k$ on $2k$ rows
+with normalized value $B=b(U)/(2k)>C$. By
+Theorem~\ref{th:exact-half} we can take $k$ arbitrarily large,
+which will be useful in (ii). In (i) fix this choice before
+choosing $\theta_0$. Choose a small constant $\sigma>0$,
+and a multiple $M$ of $2k$ within $2k$ of $r/(1+\sigma)$.
+Take
+\[
+      N=r+k-M-e,\qquad N/M\longrightarrow\sigma .
+\]
+Let $A$ be the scaled repetition of $U$ with $M$ rows, so
+$b(A)=MB$ and each row has squared norm $p=k/M$.
+Use the $r$ variables
+\[
+ x\in\ker A^\T,\qquad y\in\R^N,\qquad u\in\R^e .
+\]
+The exceptional rows are the observations $\sqrt{\lambda_j}u_j$.
+
+Each main label $i\le M$ gives $d$ regular rows
+\begin{equation}\label{eq:flat-main}
+          a_t x_i+b_t\ip{\xi_i}{y},\qquad 1\le t\le d ,
+\end{equation}
+where $\xi_i$ are unit vectors in $\R^N$, chosen below. Put
+$w=p+d\theta-1$. We use
+\[
+  \sum_t a_t^2=1,\quad \sum_t a_tb_t=0,\quad
+  \sum_t b_t^2=w,\quad (1-p)a_t^2+b_t^2=\theta .
+\]
+Here are explicit choices, with $a_t>0$.
+\begin{itemize}
+\item In (i) let $d$ be the smallest even integer at least
+$1/\theta$, so $0<w\le p+2\theta$. Take
+$a_t=1/\sqrt d$ and $b_t=\pm\sqrt{w/d}$ with equal counts.
+\item In (ii) use $d=q$. Take $k$ large enough that $w$ is
+between positive constant multiples of $1/n$, using
+$p\ge k/n$ for large $n$. Set $b_1=-b_2=\sqrt{w/2}$ and all
+other $b_t=0$, with $a_t^2=(\theta-b_t^2)/(1-p)$.
+Thus $\max_t a_t^2=(1+o(1))/q$.
+\end{itemize}
+In particular $\max_t |b_t/a_t|=O(\sqrt w)$ in either regime,
+and this maximum equals $\sqrt w$ in (i).
+
+In both constructions $w\sum_i\xi_i\xi_i^\T$ will be diagonal,
+say with entries $\rho_j$. The remaining regular observations
+on $(y,u)$ must contribute the quadratic form
+\begin{equation}\label{eq:chain-budget}
+       \sum_j(1-\rho_j)y_j^2+\sum_j(1-\lambda_j)u_j^2 .
+\end{equation}
+We give their coefficients in units of $\sqrt\theta$, so every
+row to be specified is a unit vector before this scaling. The
+budgets, or squared coefficients to be assigned to each variable,
+are
+\[
+       t_j=(1-\rho_j)/\theta,\qquad s_j=(1-\lambda_j)/\theta
+\]
+for $y_j,u_j$ respectively. They sum to the integer
+$n-e-dM$ by the trace identity, since $\sum_j\rho_j=Mw$.
+Consequently filling them exactly by unit rows will give precisely
+the required row count. A pure row of a variable spends one unit.
+Two rows
+\[
+ \sqrt{(2-b)/2}\,v\ \pm\ \sqrt{b/2}\,v'
+\]
+on two variables spend $2-b$ on the first and $b$ on the second
+without a cross term, for $0\le b\le2$. These rules together with
+\eqref{eq:flat-main} verify the isometry and all prescribed
+lengths once the budgets are filled.
+
+\subsection*{The chain when the proportion is small}
+In (i) assign the $\xi_i$ as evenly as possible to the coordinate
+vectors of $\R^N$, at most $J=\lceil 2/\sigma\rceil+1$ per
+coordinate for large $n$. Thus $\rho_j\le J(p+2\theta)$.
+Take $\theta_0$ small enough in terms of $\sigma$ that eventually
+$t_j\ge 8$. For each exceptional coordinate use $\lfloor s_j\rfloor$
+pure rows, and assign any fractional part to a pair as above
+with $v'=u_j$ and $v=y_j$. This costs at most two units at each
+of $e$ distinct $y$ coordinates. In particular $N\ge e$ for
+large $n$.
+
+Work successively through $y_1,\ldots,y_N$. At each but the last,
+let $t$ be the remaining budget at the current coordinate,
+including the deduction from the preceding step.
+It is at least five. Use $\lfloor t\rfloor-3$ pure rows and
+four rows on this and the next coordinate, two copies of each sign
+of
+\[
+      \sqrt{(3+f)/4}\,y_j
+      \ \pm\ \sqrt{(1-f)/4}\,y_{j+1},\qquad
+      f=t-\lfloor t\rfloor .
+\]
+They spend $3+f$ and $1-f$, respectively. The last coordinate
+has a nonnegative integer budget left by the total count and is
+filled by pure rows. Setting either sign to zero forces
+$|y_j|\le |y_{j+1}|/\sqrt3$.
+
+\subsection*{Chains near a reciprocal}
+In (ii) put $b_0=q-1/\theta$ and $w_0=w/\theta$.
+We assign the deficits $\Delta_j=q-t_j$ by partitioning the $y$
+coordinates into a bounded number of chains. Their total satisfies
+\[
+   F=Nb_0+Mw_0=(N+M)b_0+k/\theta=qk+(r-e)b_0.
+\]
+Each $s_j$ has limit $s_j^*>0$. Take $l_j=\lceil s_j^*\rceil-1$
+pure rows for $u_j$, leaving $\tau_j=s_j-l_j$ tending to a
+number in $(0,1]$, with $\tau_j\le 1+C_0/n$. Here $C_0$ and a
+bound for $n|b_0|$ depend only on the reduced sequence. Choose $k$
+sufficiently large in terms of these bounds, $q$ and $e$, before
+choosing $\sigma$. We then have $F=qk+O(1)$ with the constant
+independent of $k,\sigma$ for all sufficiently large $n$.
+In particular $F-\sum_j\tau_j$ is a positive integer, by the
+integer total of the budgets. Use this many chains of target
+deficit one and one additional chain of target deficit $\tau_j$
+for each exception.
+
+Here are details ensuring an exact assignment. For targets $f_a$
+assign consecutive chains of lengths $N_a=N f_a/F+O(1)$ summing
+to $N$, rounding with error at most one. All $N_a$ tend to infinity.
+The number of main labels to be assigned to chain $a$, with
+fractional sharing allowed, is
+\[
+           m_a=(f_a-N_a b_0)/w_0
+                =N_a M/N+O(1).
+\]
+Indeed $F/N=b_0+Mw_0/N$ and $N w_0$ is bounded below
+by a positive constant. These demands are positive and sum to
+$M$. Divide the $M$ labels into consecutive pairs, and allocate
+them to these demands in order. A pair straddling a boundary
+shares its two units in proportions $v,1-v$ by taking
+\[
+        \xi_i=\sqrt v\,e_b\pm\sqrt{1-v}\,e_c ,
+\]
+one of each sign, with $b,c$ coordinates in the adjacent chains.
+This cancels all off-diagonal terms. There is at most one
+straddling pair at each boundary for large $n$. Distribute the
+remaining labels of each chain as evenly as possible to its
+coordinate vectors. Their average number per coordinate is
+$(m_a+O(1))/N_a=M/N+o(1)$, with rounding error at most one.
+Straddling pairs add at most four to the squared coefficients at
+any coordinate. Hence $\sum_i(\xi_i)_j^2$ differs from $M/N$
+by at most eight for large $n$, and each coordinate occurs
+in only a bounded number of directions.
+
+It follows that
+$\Delta_j=F/N+O(w_0)$ with error at most $8w_0$.
+By taking $\sigma$ small, we ensure for large $n$ that
+\[
+    (C_0+1)/n\ \le\ \Delta_j\ \le\ C_1/n
+\]
+for some fixed $C_1$. Indeed $F\ge qk/2$, $N/M\to\sigma$,
+$M\le n$ and $nw_0$ is bounded above independently of
+$0<\sigma<1$ for fixed $k$. The sum in each chain is exactly its
+target by construction.
+
+Index a chain locally by $1,\ldots,l$, and write $r_j$ for
+the cumulative deficit through $j$. For $j<l$ we have
+$0<r_j<1$, even for a target slightly above one. Use $q-2$
+pure rows at $y_j$ and a pair with expenditures $2-r_j,r_j$
+on $y_j,y_{j+1}$. Together with the preceding expenditure
+$r_{j-1}$ these fill $q-\Delta_j$ exactly. At the last variable
+of a unit-target chain the remaining budget is $q-1$, used on
+pure rows. In a chain ending at exception $u_b$, use $q-2$
+pure rows at the last $y$ variable and a pair spending
+$2-\tau_b,\tau_b$ on that variable and $u_b$. All budgets
+are thus filled. An internal pair with a selected row imposes
+\[
+    |y_j|=\sqrt{r_j/(2-r_j)}\,|y_{j+1}|
+           \le \exp(-(1-r_j))\,|y_{j+1}|
+\]
+when that row is set to zero. The inequality follows from
+$\log((1+t)/(1-t))\ge 2t$ on $[0,1)$ by differentiation.
+
+\subsection*{Testing all selections}
+Suppose $T$ passes \eqref{eq:graph-weights}, and write $E_T$ for
+the sum of squares of the selected observations. The selected
+rows must be a basis, so they include at most two rows from any
+main label by \eqref{eq:flat-main}. Let $a$ count the missed
+main labels and $h$ those used
+twice, so $|T|=r$ leaves $N+e-k+a-h$ selected rows outside the
+main labels. If $a>k$, a nonzero $x\in\ker A^\T$ supported on
+the missed labels gives a kernel.
+
+If $a=k$, use $x$ from the projection onto the complementary
+space in the proof of Theorem~\ref{th:exact-half}, with $y=u=0$.
+For clarity, a unit vector $v$ on the missed labels satisfies
+$\lambda=\norm{A^\T v}^2\le1/(MB)$ for a suitable choice by
+singular value symmetry. Then $x=(I-AA^\T)v$ has squared norm
+$1-\lambda$ and, outside those labels, total squared mass at
+most $\lambda$ with each term at most $p\lambda$. The selected
+energy $E_T$ thus satisfies
+\[
+ \frac{nE_T}{\norm x^2}
+ \le\frac{n\max_t a_t^2}{MB-1}\,(1+(N+e)p).
+\]
+All nonzero observations are regular. Since
+$\max_t a_t^2\le(1+o(1))\theta$ and $n\theta/r\to1$, the right
+side has upper limit at most $(1+\sigma)(1+k\sigma)/B$.
+Choose $\sigma$ small enough that this is strictly below $1/C$.
+This contradicts \eqref{eq:graph-weights}, which requires
+$(1+H)E_T\ge\norm x^2$.
+
+If $a<k$, impose zero on the selected auxiliary and exceptional
+rows, and impose $\ip{\xi_i}{y}=0$ on each doubled main label.
+There are at most $N+e-k+a<N+e$ equations on $(y,u)$.
+We may choose a nonzero solution satisfying
+\begin{equation}\label{eq:chain-l1}
+     \norm y_1\le 3\norm y\quad\text{in (i)},\qquad
+     \norm y_1=o(\sqrt n)\norm y\quad\text{in (ii)},
+\end{equation}
+where $\norm y_1=\sum_j |y_j|$.
+To see this, initially omit the bounded number of equations from
+straddling pairs in (ii). Every remaining equation sets one
+variable to zero or relates two by a nonzero ratio. Hence the
+kernel has a basis on disjoint connected components of these
+relations, with at most one basis vector per component. The
+$y$ coordinates in a component form an interval of one chain,
+as exception variables attach only at single vertices. In (i)
+take any one such vector and sum the geometric bound on its
+interval. In (ii), for an interval ending at $b$, the entry
+$j$ places to its left is bounded in modulus by
+\[
+       \exp\bigl(-j(j-1)/(2n)\bigr)|y_b|,
+\]
+since $1-r_{b-i}\ge(i-1)/n$ for $1\le i\le j$ by the deficit
+bounds. The last $\lceil n^{2/3}\rceil$ places contribute
+$O(n^{1/3})\norm y$ to the sum of moduli by Cauchy--Schwarz,
+and the rest contribute $o(1)\norm y$. Restoring $J'$ omitted
+equations, a nonzero solution can be taken in the span of at most
+$J'+1$ of these basis vectors by dimension. As $J'$ is bounded,
+disjointness and Cauchy--Schwarz give \eqref{eq:chain-l1}.
+
+Set $x'_i=-(b_t/a_t)\ip{\xi_i}{y}$ on each singly selected
+label, using its chosen $t$, and set $x'_i=0$ elsewhere.
+Use $x=(I-AA^\T)x'$. Before this projection the selected
+observations all vanish. Consequently
+\[
+ E_T\le 2\max_t a_t^2\,\norm{A^\T x'}^2,\qquad
+ \norm{A^\T x'}\le
+ \sqrt p\,\max_t|b_t/a_t|\sum_i|\ip{\xi_i}{y}|.
+\]
+If $y=0$ there is a kernel. Otherwise all selected energy is
+regular, and the total regular energy is at least $\norm y^2$
+since the exceptions involve only $u$. Equation
+\eqref{eq:graph-weights} therefore gives $(H+1)E_T\ge\norm y^2$.
+In (ii), the sum of absolute values is $O(\norm y_1)$ by bounded
+occurrence, and $pw=O(n^{-2})$. This gives
+$n E_T=o(1)\norm y^2$, a contradiction.
+In (i) the sum is at most $3J\norm y$ and hence
+\[
+    n E_T\le 18 J^2 n\theta\, p(p+2\theta)\norm y^2 .
+\]
+Since $n\theta\,p\to k(1+\sigma)$, we obtain the same
+contradiction by requiring
+$36J^2 k(1+\sigma)\theta_0<1/C$.
+
+In (i) all choices of $k,\sigma,J,\theta_0$ depend only on $C$
+and the initial fixed example. They can therefore be made before
+the reductions, with no bound needed on the exceptional weights.
+In (ii) the choices of $k$ and then $\sigma$ are made separately
+after the reductions. These contradictions prove the theorem.
+\end{proof}
+

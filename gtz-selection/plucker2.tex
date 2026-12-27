@@ -1,0 +1,588 @@
+\subsection{Eliminating the projection by alternating cycle sums}
+\label{sec:pentad}
+
+The six-row projection constraints admit an explicit inverse in
+the off-diagonal coordinates of Section~\ref{sec:signcontact}.
+This gives a test with just fifteen real variables, without
+equations for the frame, projection, or masses. The five-cycle
+polynomial is the classical pentad of factor analysis
+(see Drton, Sturmfels and Sullivant,
+\href{https://doi.org/10.1007/s00440-006-0033-2}{\emph{Algebraic
+factor analysis: tetrads, pentads and beyond}}). We give the
+identities needed for the inverse here.
+
+Let $G$ be any real symmetric matrix on the labels $0,\ldots,5$
+with $G_{ii}=1$. For a cyclic list $C$ let $g(C)$ be the product
+of the entries of $G$ along its edges, including the closing edge.
+In the next sums each cycle is used once, identifying the two
+directions of traversal and all choices of starting vertex.
+Use $\operatorname{sgn}(i,C)$ for the sign of the list obtained
+by prepending $i$ to $C$, and $\operatorname{sgn}(C;i)$ for the
+sign of the list of a six-cycle starting at $i$. Define
+\[
+ f_i=\sum_{C\text{ on }[6]\setminus\{i\}}
+         \operatorname{sgn}(i,C)g(C),\qquad
+ h_i=-\tfrac12\sum_{C\text{ on }[6]}
+         \operatorname{sgn}(C;i)g(C)
+\]
+where $[6]=\{0,\ldots,5\}$ in this subsection. The signs used
+are independent of the remaining choices of representation.
+There are twelve terms for $f_i$ and sixty for $h_i$.
+
+\begin{theorem}\label{th:pentad}
+Failure of $\mathcal B_3$ is equivalent to existence of a matrix
+$G$ as above satisfying all the following tests.
+\begin{enumerate}
+\item Each three-index principal submatrix of $G$ fails to be
+positive definite.
+\item There is a common sign $\epsilon$ such that $x_i=\epsilon f_i>0$
+for all $i$. Put $u_i=\epsilon h_i$ and
+\[
+ L=u_0^2+x_0\sum_{j\ne0}x_j G_{0j}^2.
+\]
+\item With $\lambda=\sqrt L$ one has
+\[
+ \max_i(x_i+u_i)<\lambda<\tfrac14\sum_i x_i .
+\]
+\end{enumerate}
+In the forward direction one can require between seven and thirteen
+singular positive semidefinite triples. All tests can be written with
+polynomials of degree at most twelve in the fifteen entries.
+\end{theorem}
+
+\begin{proof}
+Two cycle identities are
+\begin{equation}\label{eq:pentad}
+ \sum_i h_i=0,\qquad
+ (h_i+h_j)G_{ij}=\sum_{k\ne i,j} f_k G_{ik}G_{kj}.
+\end{equation}
+Indeed moving one step around a six-cycle changes the sign in
+the first sum. On the right in the second identity, a five-cycle
+without edge $ij$ has a unique length-two path from $i$ to $j$.
+Exchanging its middle vertex with the omitted $k$ cancels the
+term. In a five-cycle containing $ij$, insert $k$ between $i$
+and $j$. The term now gives $G_{ij}$ times the signed product
+on a six-cycle in which $i,j$ have distance two. The sign is
+the negative of the list sign starting at $i$ because $k$
+moved past $i$. These cycles occur once each, exactly as in
+$h_i+h_j$.
+
+For a Gram representation $G_{ij}=v_i^\T v_j$ on the
+off-diagonal entries with $v_i\in\R^3$, let $[M]$ list the
+six upper-triangular entries of a symmetric matrix in row order.
+Then
+\begin{equation}\label{eq:pentad-det}
+ f_i=(-1)^{i+1}\det\begin{pmatrix}
+ [I_3]\\ ([v_jv_j^\T])_{j\ne i}
+ \end{pmatrix},
+\end{equation}
+the remaining rows being in increasing order. Here are details
+of the expansion. For $i=0$ sum over all ordered lists of the
+remaining vertices and divide by ten. Label each of the five
+edges by the coordinate used in its scalar product. Alternating
+the vertex labels gives a determinant with one column for each
+unordered pair of consecutive coordinate labels, allowing equal
+labels. A repeated pair kills the determinant. The five pairs
+form a closed walk on three coordinates, so their degrees are
+even. They must therefore include all three off-diagonal pairs
+and two loops. For fixed loops there are ten such labelings,
+from the rotations and reversals of a triangle with those loops
+inserted. They give the same signed determinant. When the omitted
+loop is $11$, the five columns can be ordered as
+$12,22,23,33,13$, an odd permutation of the order left after
+removing $11$. A transposition of two coordinates permutes the
+six pairs evenly and hence gives the same rule for each other
+omitted loop. This proves the formula by expansion along the
+first row. Moving $i$ to the front adds the sign $(-1)^i$.
+
+Now start at the minimum in Theorem~\ref{th:curvature} and use
+the projection $P$ and normalized $G$ of
+Section~\ref{sec:signcontact}. Write
+$a_i=P_{ii}-w_i>0$ and $P=UU^\T$. The rows of
+$V=\diag(a_i^{-1/2})U$ give the off-diagonal Gram representation
+above, and $I_3=\sum_i a_i v_i v_i^\T$. By
+\eqref{eq:pentad-det}, all $f_i$ equal $-a_i$ times the same
+nonzero determinant of the six outer products. Thus
+$x_i=c a_i$ for some $c>0$. Equation~\eqref{eq:contactprojection}
+and \eqref{eq:pentad} show that $u_i=c(1/2-P_{ii})$. Indeed
+their differences sum to zero on the endpoints of every nonzero
+edge, and each vertex belongs to a nonzero odd cycle since all
+$f_i$ are nonzero. The diagonal projection equation gives
+$\lambda=c/2$. Thus
+$x_i+u_i=c(1/2-w_i)$ and $\sum x_i=c(3-\sum w_i)$, proving
+all the inequalities. The contact count follows from
+Theorems~\ref{th:curvature} and~\ref{th:anglecontact}.
+
+Conversely form the symmetric matrix $R$ with diagonal $-u_i$
+and off-diagonal entries $\sqrt{x_ix_j}G_{ij}$.
+By \eqref{eq:pentad}, $R$ has trace zero and $R^2$ is diagonal.
+Every two vertices belong to a common nonzero five-cycle since
+one may omit any third vertex. Since $R^2$ commutes with $R$,
+its diagonal is constant. Hence $R^2=\lambda^2 I_6$ and
+$\lambda>0$. It follows that
+\[
+ P=\frac{\lambda I_6+R}{2\lambda},\qquad
+ w_i=\frac{\lambda-u_i-x_i}{2\lambda}
+\]
+give a rank-three orthogonal projection and strictly positive
+masses of sum below one. The shifted matrix
+$P-\diag(w_i)$ is congruent to $G$ by the diagonal scaling
+$\sqrt{x_i/(2\lambda)}$. Increasing all masses equally to sum one
+makes every triple fail even the positive semidefinite comparison.
+The weighted reduction proves failure of $\mathcal B_3$.
+Finally the square root is removed by squaring the upper test
+and treating each lower test separately according to the sign
+of $x_i+u_i$.
+\end{proof}
+
+The two cycle identities and the determinant expansion are checked
+symbolically by \lean{experiments/plucker2pentad.py}. The reduction
+is a conventional argument and leaves the feasibility test open.
+
+\subsection{Excluding rank-one contacts at the upper endpoint}
+\label{sec:rankone-thirteen}
+
+\begin{proposition}\label{prop:rankone-thirteen}
+At any minimizer in Theorem~\ref{th:curvature} with thirteen
+contacts, every normalized contact block $G_{S,S}$ has rank two.
+\end{proposition}
+
+\begin{proof}
+Use the notation $P,W,H,G$ of Section~\ref{sec:signcontact}.
+We first record that $G^{-1}$ has strictly negative diagonal.
+In unit-row coordinates for $A$ let $D_{ii}=\sqrt{w_i(1-w_i)}$
+and choose a basis $C$ of the complementary space
+$\ker(A^\T D)$. If $P'$ projects onto the range of $W^{1/2}C$, then
+\[
+ -D H^{-1}D=P'-W.
+\]
+Indeed writing $H=W^{1/2}(A H_w^{-1}A^\T-I)W^{1/2}$ and inverting
+gives the right side as $I-W$ minus the projection onto the range
+of $(I-W)^{1/2}A$. The complementary selection argument in
+Proposition~\ref{prop:contact-dual} makes $C$ a minimizer as well.
+It therefore has a positive definite interpolating form, giving
+$P'_{ii}>w_i$ by the same trace argument as for $A$. Positive
+diagonal congruence gives the claim for $G^{-1}$.
+
+Suppose $S$ is a rank-one contact, with complementary triple $X$.
+Switch signs so that $G_{S,S}$ is all ones. For each $j\in X$
+at most one triple using $j$ and two elements of $S$ is a contact,
+as in Theorem~\ref{th:signcontact}. Hence at least nine of the ten
+triples meeting $S$ in at most one element are contacts. If $X$
+is a contact, at least two sets $X\cup\{i\}$ with $i\in S$ are
+complete. The rank-one exclusion in Theorem~\ref{th:anglecontact}
+uses just two such extensions in its Schur complement contradiction.
+Thus $X$ is absent and all nine triples using one element of $S$
+and two of $X$ are contacts. Each $j\in X$ also extends a pair
+in $S$ to a contact.
+
+For each $j\in X$, the three entries $G_{ij}$ with $i\in S$
+have two equal values and a distinct third value. Indeed equality
+on the extended pair follows from semidefiniteness. Equality on all
+three would give a positive semidefinite four-set. The exceptional
+positions for different $j$ are distinct. Otherwise the difference
+of two coordinate vectors on $S$ would be sent by $G$ to a vector
+supported on the remaining index $k$ of $X$. That vector must be
+nonzero, giving $(G^{-1})_{kk}=0$, a contradiction.
+
+Index both triples by $1,2,3$ according to these exceptional
+positions. Write $\alpha_j$ for the exceptional entry and $\beta_j$
+for the others. All the cross entries have absolute value
+strictly below one. Indeed, after eliminating the one diagonal
+entry at $i\in S$ from $X\cup\{i\}$, every principal pair of the
+Schur complement is singular positive semidefinite. A zero
+diagonal entry would force its whole row zero, leaving a positive
+semidefinite pair and thus a positive semidefinite four-set.
+
+Write $c_{jk}$ for the off-diagonal entries within $X$. For each
+$j\ne k$, use the contact on this pair with the third index in
+$S$ to obtain
+\[
+ (c_{jk}-\beta_j\beta_k)^2=(1-\beta_j^2)(1-\beta_k^2).
+\]
+The three left-hand factors before squaring have negative product.
+Positive product would make $G_{X,X}-\beta\beta^\T$ a rank-one
+positive semidefinite matrix, contradicting absence of $X$ and
+the exclusion of strict comparisons. Switch signs on $X$ to make
+all three factors negative. With $\beta_j=\cos\theta_j$ and
+$0<\theta_j<\pi$, this gives $c_{jk}=\cos(\theta_j+\theta_k)$.
+The contact using the exceptional entry in column $j$ shows that
+$\alpha_j$ satisfies the same quadratic as $\beta_j$ with $k$
+fixed. They are distinct roots, so
+\[
+ \alpha_j=2c_{jk}\beta_k-\beta_j=\cos(\theta_j+2\theta_k)
+ \qquad(k\ne j).
+\]
+Comparing the two choices of $k$ shows that either those two
+angles coincide or $\theta_1+\theta_2+\theta_3$ is a multiple of
+$\pi$. In the latter case the three successive gaps
+$\theta_1+\theta_2,\theta_2+\theta_3,\theta_3+\theta_1$ sum to
+a multiple of $2\pi$. They realize $G_{X,X}$ as a planar unit
+Gram matrix, again impossible. Thus the three angles coincide.
+
+Put $\beta=\cos\theta_1$, $t=\beta^2$, $c=2t-1$ and
+$\delta=-4\beta(1-t)$. The cross block is $\beta J+\delta I$
+with $J$ the all-ones matrix, and $G_{X,X}=(1-c)I+cJ$.
+Since $\delta\ne0$ and $X$ fails semidefiniteness, $0<t<1/4$.
+All simultaneous permutations of the triples preserve $G$.
+In Theorem~\ref{th:pentad} the cycle sums are unchanged by these
+even permutations up to the corresponding relabeling. Hence
+$x_i$ equals $x$ on $S$ and $y$ on $X$, while $u_i$ equals $a$
+on $S$ and $-a$ on $X$.
+
+On corresponding vectors with coordinate sum zero in the two
+triples, the matrix $R$ of that theorem acts by
+\[
+ \begin{pmatrix}
+ -a-x & \sqrt{xy}\,\delta\\
+ \sqrt{xy}\,\delta & a-cy
+ \end{pmatrix}.
+\]
+Its square is $\lambda^2 I$, so $x=-cy$ since the off-diagonal
+entry is nonzero. On constant vectors the upper row of the
+corresponding two-by-two matrix is
+$(-a+2x,\sqrt{xy}(3\beta+\delta))$. Therefore
+\[
+ \lambda^2=(a+x)^2+xy\delta^2
+          =(a-2x)^2+xy(3\beta+\delta)^2.
+\]
+Substitution gives $2a/y=1-7t+8t^2$ and
+\[
+ \lambda^2-\left(\tfrac34(x+y)\right)^2
+     =4t(1-t)^2(1-4t)y^2>0.
+\]
+This contradicts the strict upper test in Theorem~\ref{th:pentad}.
+\end{proof}
+
+\subsection{An exact angular test excluding thirteen contacts}
+\label{sec:thirteen}
+
+\begin{theorem}\label{th:thirteen}
+Every minimizer in Theorem~\ref{th:curvature} has at most twelve
+contacts. Consequently, if $\mathcal B_3$ fails, the test in
+Theorem~\ref{th:pentad} has a solution with seven to twelve
+singular positive semidefinite triples.
+\end{theorem}
+
+\begin{proof}
+Suppose there are thirteen contacts. Each contact block has rank
+two by Proposition~\ref{prop:rankone-thirteen}. We retain the
+notation of Section~\ref{sec:signcontact}, using $G$ for the
+normalized shifted projection. In the notation of
+Theorem~\ref{th:pentad}, a necessary strict inequality is
+\begin{equation}\label{eq:pentad-gap}
+ \Delta=16\left(h_0^2+f_0\sum_{j\ne0} f_jG_{0j}^2\right)
+       -\left(\sum_{i=0}^5 f_i\right)^2 <0 .
+\end{equation}
+We exclude this by a finite computation. The code is
+\lean{experiments/plucker2faces.py} for enumeration and
+\lean{experiments/plucker2proof.py} for the trigonometric test.
+The command \lean{python3 -IB experiments/plucker2proof.py}
+runs both parts using integer and rational arithmetic.
+
+\emph{Repeated lines.}
+A repeated null line is supported on a pair $A$. The set $B$
+of extension labels must have size two. Indeed, three or more
+extensions would give a nonzero vector on $A$ whose image by
+$G$ is supported on at most one label outside $A$. Invertibility
+and strict negativity of the diagonal of $G^{-1}$ exclude this
+as in Proposition~\ref{prop:rankone-thirteen}. Thus every repeated
+line is specified by ordered disjoint pairs $A,B$ with the two
+extensions of $A$ present and the four forced omissions in
+Section~\ref{sec:signcontact}. No triple belongs to two such lines.
+
+\emph{Enumeration of angular equations.}
+Enumerate the $\binom{20}{7}$ sets of omitted triples, using one
+representative per permutation orbit. For each family take every
+collection of repeated lines satisfying the preceding restrictions,
+including the empty collection. Each repeated line forms a group
+of two triples. All other groups are singletons.
+
+Use \eqref{eq:contactparity} on exchanges between distinct groups
+and identify the $b$ bits within a group. Within each group, the
+equations specify differences of the six bits. Sum around cycles
+to eliminate them, retaining the determinant bits. A spanning
+forest suffices, since assigning one bit per component and using
+the tree edges solves all equations exactly when all the remaining
+edges agree. Skip inconsistent determinant systems. For each
+consistent one, enumerate its determinant assignments up to the
+six independent row sign changes. Then exhaust all $2^5$ bit
+words per group up to common flip, keeping the words that satisfy
+the exchange equations.
+
+On any pair used in a contact, $|G_{ij}|\le1$. Write
+$G_{ij}=-\sin(\pi z_{ij}/2)$ with $|z_{ij}|\le1$ on these
+pairs. For each retained word, impose \eqref{eq:contactangle} on
+every triple in the group. The equation holds also for a zero
+coordinate of the null vector. In that case the switched pair
+on the support consists of antipodal unit vectors, and the
+three shorter separations still sum to $2\pi$ whichever sign is
+chosen for the third vector. For a repeated pair $ij$ add
+$s_i s_j z_{ij}=1$ because the two switched vectors are antipodal.
+On pairs occurring at least twice without a repeated line the
+bound $|z_{ij}|<1$ is strict by definiteness of the overlap.
+
+Drop duplicate equation systems within each family. Reduce the
+linear equations over the rationals and discard inconsistencies
+and forbidden constant coordinates, using the strict bounds
+where applicable. The counts by number of equations and remaining
+free angular coordinates are
+\[
+\begin{array}{c|rrrr}
+ &0&1&2&3\\ \hline
+ 13&0&0&240&10\\
+ 14&0&80&24&0\\
+ 15&32&0&0&0
+\end{array}
+\]
+One of these $386$ systems has an unused pair. Before imposing
+any bounds on that pair, the Fourier calculation below gives
+an identically zero $f_i$. This holds for arbitrary real values
+of the unused $G_{jk}$, because the polynomial in that free entry
+vanishes when the entry varies throughout $[-1,1]$.
+This contradicts Theorem~\ref{th:pentad}.
+
+\emph{Closed cells.}
+For the other systems impose the angular bounds. On each omitted
+triple $ijk$, require at least one of
+\[
+ a z_{ij}+b z_{ik}+ab z_{jk}>1,\qquad a,b\in\{-1,1\}.
+\]
+Indeed an omitted triple fails positive semidefiniteness by
+minimality's exclusion of positive definite triples. The four
+opposite weak inequalities are exactly the three triangle
+inequalities and the perimeter bound $2\pi$ on the angles
+$\arccos G_{ij}$. For angles $\alpha,\beta,\gamma\in[0,\pi]$
+these conditions say that $\cos\gamma$ lies between
+$\cos(\alpha+\beta)$ and $\cos(\alpha-\beta)$, which is the
+nonnegative Gram determinant condition.
+
+Branch over the four choices for each omission. Compute closed
+intersections first, retaining a list of strict tests. Begin with
+the box on the free coordinates. At each cut keep vertices on the
+allowed side and add every crossing edge intersection. In dimension
+$d\le3$ it suffices to test pairs sharing $d-1$ independent
+supporting hyperplanes, since this includes every edge. Retain a
+branch only if the average of its vertices satisfies the strict
+tests. Any strictly feasible point implies this property by
+linearity and convexity. The resulting closed cells cover all
+possibilities. Identify two cells only after matching their vertex
+sets by a permutation and sign changes of the six labels. The
+$f_i,h_i$ are invariant under sign changes and transform under
+permutations by relabeling and an overall sign. The choice of
+vertex $0$ in \eqref{eq:pentad-gap} is immaterial under the
+necessary common sign condition by the proof of
+Theorem~\ref{th:pentad}. Thus any actual counterexample is
+preserved by this identification.
+
+\emph{Fourier test.}
+On a cell the entries $z_{ij}$ are rational affine functions
+of the free coordinates $t$. Expand
+\[
+ 2G_{ij}=\exp\bigl(\mathrm i\pi(z_{ij}+1)/2\bigr)
+       +\exp\bigl(-\mathrm i\pi(z_{ij}+1)/2\bigr).
+\]
+Use integer coefficients indexed by a rational frequency vector
+and constant phase, in units of $\pi$. For constant phases with
+common denominator $n$ reduce polynomials in
+$\exp(\mathrm i\pi/n)$ modulo the cyclotomic polynomial
+$\Phi_{2n}$. Collect terms with identical frequencies. For
+convenience use $128 f_i$, $128 h_0$ and $128^2\Delta$.
+The finite calculation gives
+\[
+\begin{array}{l|rr}
+ &\text{cells}&\text{representatives}\\ \hline
+ \text{some }f_i\text{ identically zero}&142&40\\
+ \Delta\text{ identically zero}&4&3\\
+ \Delta\ge0\text{ by interpolation}&51&18\\ \hline
+ \text{total}&197&61
+\end{array}
+\]
+
+Here are details of the last line of tests. Eliminate a variable
+$t_j$ between rational affine functions $l\le h$ of the others,
+with $h-l<2$. For polygons cut at the first coordinates of all
+vertices and read the lower and upper edge on each resulting
+interval. The sole three-dimensional representative requiring
+interpolation is a tetrahedron. In lexicographic order of its
+vertices $v_0,v_1,v_2,v_3$, write a point as
+\[
+ v_2+3a(v_0-v_2)+b(v_1-v_2)+c(v_3-v_2),\qquad
+ a,b,c\ge0,\quad 3a+b+c\le1.
+\]
+Eliminate $c$, then $b$, then $a$.
+
+Write the frequencies of $t_j$ as $k/q$ with $q$ the least
+positive common denominator and $|k|\le d$. Put
+\[
+ W=(1-s)\exp(\mathrm i\pi l/(2q))
+       +s\exp(\mathrm i\pi h/(2q)),\qquad 0\le s\le1 .
+\]
+This chord avoids zero and its argument sweeps the intervening
+arc. Thus $W/\overline W$ sweeps all required values of
+$\exp(\mathrm i\pi t_j/q)$. Multiplying by $|W|^{2d}$ replaces
+a factor of frequency $k/q$ by
+$W^{d+k}\overline W^{d-k}$. Expand in
+$s^j(1-s)^{2d-j}$, leaving Fourier polynomials in the other
+variables as coefficients. For explicit replication, choosing
+$i$ upper endpoints from the first factor and $r$ from the second
+adds a term to coefficient $j=i+r$, with multiplier
+\[
+ \binom{d+k}{i}\binom{d-k}{r}
+ \exp\left(\mathrm i\pi
+     \left(\frac{k l}{q}+\frac{(i-r)(h-l)}{2q}\right)\right).
+\]
+Nonnegativity of every coefficient's real part suffices, since
+the basis functions are nonnegative. Apply the rule recursively.
+
+The implementation tests $56509$ nonempty terminal sums, of the
+form $\sum a_k\cos(\pi k/n)$ with integer $a_k$, $0\le k<n$.
+For a rigorous interval use
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and the alternating series
+through $72$ terms with a next-term bound. Use the cosine series
+through degree $110$, enclosing each absolute term by the recurrence
+multiplying by the squared argument and dividing by
+$(2j-1)(2j)$, rounding outward at scale $10^{80}$. The omitted
+tail is nonnegative and bounded by the last included absolute
+term since the argument lies in $[0,\pi]$. When the lower
+enclosure fails to certify nonnegativity, the sum is verified
+to be zero by reducing $\sum a_k(Z^k+Z^{-k})$ modulo
+$\Phi_{2n}(Z)$. All terminal tests pass. This excludes the strict
+inequality \eqref{eq:pentad-gap} in every remaining case.
+\end{proof}
+
+\subsection{Twelve contacts with a rank-one block}
+\label{sec:rankone-twelve}
+
+\begin{proposition}\label{prop:rankone-twelve}
+At a minimizer in Theorem~\ref{th:curvature} with twelve contacts,
+every contact block has rank two.
+\end{proposition}
+
+\begin{proof}
+As in Proposition~\ref{prop:rankone-thirteen}, assume $G_{S,S}=J$
+and put $X=S^c$. Call triples using two and one vertices of $S$
+doubles and singles, respectively. Write $B,C$ for the numbers of
+contact doubles and singles, and $D$ for the indicator that $X$ is
+a contact. We have $B\le3$, $C\le9$, $B+C+D=11$. When $D=1$,
+two complete extensions of $X$ are impossible as before. Hence
+\[
+ (B,C,D)\in\{(2,9,0),(3,8,0),(3,7,1)\}.
+\]
+In the last case the two absent singles use different vertices of
+$S$. Every cross entry has modulus at most one, since each vertex
+of $S$ occurs in at least two contact singles. For every column of
+the cross block whose vertex extends a pair of $S$ to a contact,
+the two entries on that pair coincide, and the third differs.
+The exceptional positions are distinct by the inverse diagonal
+argument in Proposition~\ref{prop:rankone-thirteen}.
+
+\emph{Two doubles.}
+Label the triples $S_0,S_1,S_2$ and $X_0,X_1,X_2$ so the cross
+block is
+\[
+ \begin{pmatrix}
+ \alpha_0 & \beta_1 & r\\
+ \beta_0 & \alpha_1 & s\\
+ \beta_0 & \beta_1 & \beta_2
+ \end{pmatrix}.
+\]
+All entries have modulus strictly below one by the Schur complement
+argument for nine singles in Proposition~\ref{prop:rankone-thirteen}.
+The entries in the final column are distinct, or there would be a
+third double. As there, using the last row and switching signs on $X$
+gives $\beta_i=\cos\theta_i$, $0<\theta_i<\pi$,
+$G_{X_iX_j}=\cos(\theta_i+\theta_j)$ for $i\ne j$. The other
+quadratic roots with column $1$ fixed give
+\[
+ \alpha_0=\cos(\theta_0+2\theta_1),\qquad
+ r=\cos(\theta_2+2\theta_1).
+\]
+The contact on $S_0,X_0,X_2$ requires
+$\cos(\theta_0+\theta_2)$ to be either
+$\cos(\theta_0-\theta_2)$ or
+$\cos(\theta_0+\theta_2+4\theta_1)$. The first is impossible, so
+either $\theta_1=\pi/2$ or $\theta_0+2\theta_1+\theta_2\in\pi\mathbb Z$.
+The same alternatives hold with $0,1$ exchanged. If neither angle
+is $\pi/2$, subtracting the two conditions forces them equal,
+giving $r=s$. Thus say $\theta_0=\pi/2$. Then row $1$ of the
+cross block is the negative of row $2$ by the same quadratic
+roots, and row $0$ is independent of them since $\alpha_0\ne0$.
+Adding \eqref{eq:pentad} for $(S_1,X_j)$ and $(S_2,X_j)$ for each
+$j$ cancels the terms from $X$ on the right. This expresses
+$2f_{S_0}$ times row $0$ as a multiple of row $1$, impossible.
+
+\emph{Three doubles.}
+Now use labels $0,1,2$ on $S$ and $3,4,5$ on $X$, with
+$X_i=3+i$, so column $X_i$ of the cross block has entry $\alpha_i$
+at row $i$ and $\beta_i$ elsewhere. Switch signs on $X$ so
+$\delta_i=\alpha_i-\beta_i>0$. For $\{i,j,k\}=\{0,1,2\}$ write
+$\kappa_i=G_{X_jX_k}$. Expanding the twelve terms of the pentad
+gives
+\[
+ f_{X_i}=\delta_j\delta_k(\beta_j\beta_k-\kappa_i).
+\]
+At least one pair $X_j,X_k$ occurs in all three contact singles.
+For this pair
+$(\kappa_i-\beta_j\beta_k)^2=(1-\beta_j^2)(1-\beta_k^2)$,
+so both $\beta$'s are interior since $f_{X_i}\ne0$.
+Also $\delta_j=2(\kappa_i\beta_k-\beta_j)$ and
+$\delta_k=2(\kappa_i\beta_j-\beta_k)$ by the distinct roots.
+If $\kappa_i>\beta_j\beta_k$, writing
+$\beta_l=\cos\theta_l$ for $l=j,k$ gives
+$\kappa_i=\cos(\theta_j-\theta_k)$. Then $\delta_j,\delta_k$
+are $2\sin(\theta_j-\theta_k)$ times $\sin\theta_k,-\sin\theta_j$,
+respectively. This is impossible, proving $f_{X_i}>0$ and hence
+all six pentads are positive.
+
+Write $\beta_i=-\cos(\pi a_i)$, $\alpha_i=-\cos(\pi b_i)$ and
+$\kappa_i=\cos(\pi c_i)$. We have $0\le a_i<b_i\le1$ and
+$0<c_i\le1$, since $\kappa_i<\beta_j\beta_k$. When $D=1$ take
+$c_i<1$ by the one complete extension of $X$. Use four affine forms
+\[
+ T(x,y,z)=(x+y-z,\,2-x-y-z,\,x+z-y,\,y+z-x).
+\]
+For $X$ these apply to $(c_0,c_1,c_2)$. For the singles using
+$X_j,X_k$ they apply to $(a_j,a_k,c_i)$ in row $i$ and
+$(b_j,a_k,c_i)$ in row $j$, interchanging $j,k$ for row $k$.
+The common minus signs on the cross entries amount to switching
+the single vertex. As before, contact requires some zero and
+absence some strict negative in $T$.
+
+Here are details reducing the branching. A contact in row $i$
+forces $c_i=\min(a_j+a_k,2-a_j-a_k)$ by
+$\kappa_i<\beta_j\beta_k$. Absence forces $c_i$ strictly larger
+than this minimum. Whenever there is a contact in row $j$ or $k$
+we have $a_j+a_k<1$. Indeed otherwise replacing one $a$ by
+its larger $b$ decreases the perimeter upper bound below $c_i$.
+In this situation $c_i\ge a_j+a_k$, so a contact in row $j$
+cannot use the third zero of $T(b_j,a_k,c_i)$. If row $i$ is a
+contact too, row $j$ cannot use the first zero either. The same
+rules apply to row $k$. If row $i$ is absent there is always a
+contact in row $j$ or $k$, so use $c_i>a_j+a_k$.
+
+The remaining calculation is reproduced by
+\lean{python3 -IB experiments/plucker2rankone.py}. Denote the
+single on row $l$ and the pair opposite $X_i$ by $(l,i)$.
+For $D=0$ the one absent single can be taken to be $(0,0)$
+or $(0,1)$ by simultaneous permutations. For $D=1$ take the
+two absent singles to be $(0,i),(1,j)$ in all nine ways. Branch
+on the indicated zeros and strict negatives. Solve the equalities
+over the rationals and clip the free box as in
+Theorem~\ref{th:thirteen}. This gives $44$ cells, counting
+coincident branches. Use the same interpolation on each cell
+to certify at least one of the following weak inequalities, with
+$E_l=4(f_l+h_l)-\sum_m f_m$.
+\[
+\begin{array}{l|r}
+ \text{inequality}&\text{branches}\\ \hline
+ -f_l\ge0\text{ for some }l&20\\
+ E_l\ge0\text{ for some }l&7\\
+ E_3+E_4\ge0&16\\
+ \Delta\ge0&1
+\end{array}
+\]
+The successful tests use $17037$ nonempty terminal sums.
+Each inequality contradicts a strict necessary test in
+Theorem~\ref{th:pentad}. This finishes the proof.
+\end{proof}

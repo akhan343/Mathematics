@@ -1,0 +1,188 @@
+\begin{proof}
+The proof works for an isotropic family of any finite size satisfying
+the stated maximum-volume hypothesis. Suppose there is no good triple.
+Sign changes are allowed throughout. Pair tests against another row
+remain valid when a label repeats, since then the triple is singular.
+
+Put $x=X_1$, $\delta=x-1/3$ and $\alpha=1-\sum_i X_i$. Thus
+$0<\delta\le1/2000$. We have $X_3>0$, since otherwise the failure
+polynomial above is at most $3x^2<4/9$. We claim that
+$\alpha<4\delta^2$. Indeed if $\alpha\ge4\delta^2$, set
+$w=1-2x-4\delta^2>0$. The polynomial is bounded by its value at
+$(x,x,w)$. To see this, increase the two smaller coordinates
+when $X_3\le w$. Otherwise move $X_3-w$ from the smallest to the
+middle coordinate and then increase the latter to $x$.
+This transfer does not decrease the polynomial because the difference
+of the corresponding partial derivatives is
+$(X_2-X_3)(2-3x)\ge0$ throughout. But the value at $(x,x,w)$ is
+$4/9-\delta^2(1-2\delta-4\delta^2)<4/9$. In particular
+\[
+ -3\delta\le\alpha<4\delta^2,\qquad
+ 1/3-2.01\delta\le X_i\le1/3+\delta.
+\]
+
+Denote the chosen rows by $a_1,a_2,a_3$, put $h=a_1+a_2+a_3$ and
+write $g_i=(a_j+a_k)/2$ for $\{i,j,k\}=\{1,2,3\}$. Then
+\[
+ U_i=\norm{g_i}^2=(1-X_i)/2\in[.33308,.33384],\qquad
+ g_i^\T g_j=\alpha/4\quad(i\ne j).
+\]
+For a row $y$ let $u_i=g_i^\T y$, $S=\sum_i u_i=h^\T y$,
+$T=\sum_i u_i^2$ and $P=\sum_{i<j}u_i u_j$.
+The Gram matrix of the $g_i$ has absolute off-diagonal row sums
+at most $.00075$. Its eigenvalues, which are also those of
+$\sum_i g_i g_i^\T$, give $.332\le T\le.335$.
+The pair $a_j,a_k$ has half sum $g_i$ and half difference
+$\pm(g_j-g_k)$. The test $F>4/9$ gives
+\begin{equation}\label{eq:near-signed}
+ (2+3X_i)u_i^2+(2-3X_i)(u_j-u_k)^2+X_i^2>4/9 .
+\end{equation}
+Replacing $X_i$ by $1/3$ on the left changes it by at most
+$1.68\cdot2.01\delta$, because
+$\abs{3(u_i^2-(u_j-u_k)^2)+X_i+1/3}\le1.68$ by the bound on $T$.
+Consequently $u_j u_k\le u_i^2+.002$ for all $i$.
+
+\smallskip\noindent
+\emph{Finding a fourth row.}
+Suppose first that every row satisfies $\abs S\le.65$.
+We show
+\[
+ P\le.005,\qquad P\ge-.016\ \Longrightarrow\
+ \abs{u_i u_j}\le.036\quad(i\ne j).
+\]
+After reordering and a possible global sign change, write the
+projections as $u,v,w$. If $u\ge v\ge w\ge0$, then $u\ge.332$
+by the lower bound on $T$ and $w\le.22$ by the bound on $S$.
+Now $.332v\le uv\le w^2+.002\le.22v+.002$ gives $v\le.018$,
+so $uv\le.002324$ and $P\le2uv+v^2<.005$.
+Otherwise let $u,v\ge0\ge w$. Then
+$(u+v)\abs w\ge2(uv-.002)$ by $w^2\ge uv-.002$ and
+$u+v\ge2\sqrt{uv}$. Thus $P\le.004-uv$. If $P\ge-.016$ then
+$uv\le.020$ and $(u+v)\abs w\le.036$, as required.
+
+For each $i$ the mass-weighted mean of $u_i^2+15P$ is
+$(U_i+45\alpha/4)/3\ge.105$ by isotropy. Choose a row $y_i$
+reaching at least this mean. On that row $P\ge-.016$ by
+$u_i^2\le.335$, and $u_i^2\ge.030$ by $P\le.005$. For $j\ne i$
+we have $u_j^2\le.036^2/u_i^2$. Substituting in
+$u_i^2\ge.332-\sum_{j\ne i}u_j^2$ twice gives successively
+$u_i^2\ge.245$ and $u_i^2\ge.321$. Thus $u_j^2\le.0041$.
+For distinct $i,j$ put $u=g_i^\T y_i$, $v=g_i^\T y_j$.
+Cauchy--Schwarz on $U_i y_i-u g_i$ gives
+\[
+ \abs{U_i y_i^\T y_j-uv}^2\le U_i(U_i-u^2)\le.066^2 .
+\]
+Since $\abs{uv}\le.038$, the three chosen rows have all pairwise
+correlations at most $1/3$ in magnitude. They form a good triple
+by the test on $F$, a contradiction.
+
+We may therefore orient a row $y$ so that $S>.65$. Write
+$y=\sum_i b_i a_i$, $s=\sum_i b_i$, $w_i=a_i^\T y$ and $w=Gb$.
+Cramer's rule gives $\abs{b_i}\le1$ by maximality. Since each
+off-diagonal entry of $G$ differs from $-1/3$ by at most $.00101$,
+\[
+ \abs{w_i-(4b_i-s)/3}\le.00202,\qquad
+ \abs{S-s/3}\le.00606 .
+\]
+In particular $s>1.9$ and $S\le1.007$. Multiply the first approximation
+by $w_i$ and sum, using $b^\T w=1$ and $\sum_i w_i=S$. This gives
+\[
+ \abs{\sum_i w_i^2+S^2-4/3}\le.00606(1+1.007)<.013 .
+\]
+Now $w_j^2+w_k^2+w_j w_k=(\sum_i w_i^2+S^2)/2-Sw_i$.
+The inequality $F(-X_i,w_j,w_k)>4/9$ shows $Sw_i\le.345$,
+using $X_i^2\le.334^2$ and $\abs{3X_i-1}\le.00303$.
+Put $M=.345/S$. Expanding
+$\sum_{i<j}(M-w_i)(M-w_j)\ge0$ yields
+\[
+ 4/3-.013\le \sum_i w_i^2+S^2
+ \le 2S^2-4\cdot.345+6\cdot.345^2/S^2.
+\]
+The right hand side is convex in $S^2$ and below $4/3-.013$ at
+both endpoints of $[.39,.97]$. Since $S>.65$, we conclude
+$S>.98$, whence $s>2.9$ and $b_i>.9$ for each $i$.
+
+\smallskip\noindent
+\emph{Consequences of the fourth row.}
+Set $a_4=-y=-h+E$ with $E=\sum_i(1-b_i)a_i$.
+Since $w_i>.9-2\cdot.334$,
+\[
+ 2\alpha=(\one-b)^\T G(\one+b)
+ =\sum_i (1-b_i)(1-X_j-X_k+w_i)
+ \ge .56\sum_i(1-b_i).
+\]
+Thus $0\le\alpha<4\delta^2$ and $\norm E\le15\delta^2$.
+
+Use isotropy to choose a new row $y$ with $u_1^2\ge U_1/3$,
+and put $t_i=\abs{u_i}$. The Gram matrix of the $g_i/\sqrt{U_i}$
+has absolute off-diagonal row sums at most $2\delta^2/.33308$.
+Hence
+\begin{equation}\label{eq:near-norm}
+ \sum_i t_i^2/U_i\le1+7\delta^2,\qquad
+ T\le(1/3+1.005\delta)(1+7\delta^2)\le1/3+1.01\delta .
+\end{equation}
+We claim
+\begin{equation}\label{eq:near-tests}
+ (2+3X_i)t_i^2+(2-3X_i)(t_j-t_k)^2+X_i^2
+ \ge4/9-130\delta^2.
+\end{equation}
+In addition to \eqref{eq:near-signed}, use the pair $a_i,a_4$,
+whose inner product differs from $-X_i$ by at most
+$\alpha+\norm E\le19\delta^2$. For that pair evaluate $F$ instead
+with pair entry $-X_i$ and last entry $-h^\T y$ in place of
+$a_4^\T y$. The first change costs at most $4\cdot19\delta^2$
+and the second at most $3.5\cdot15\delta^2$, by factoring the
+differences of squares in $F$. Here the pair entry has magnitude
+below $.335$, and $\abs{h^\T y}\le1+15\delta^2$.
+The half sum and difference of $a_i,-h$ are $-g_i$ and $g_j+g_k$.
+Taking the smaller of $(u_j-u_k)^2$ and $(u_j+u_k)^2$ now gives
+\eqref{eq:near-tests}.
+
+Replacing $X_i$ by $1/3$ in \eqref{eq:near-tests} costs at most
+$1.68\cdot2.01\delta$ as before. Thus
+\[
+ 2(t_jt_k-t_i^2)\le T-1/3+130\delta^2+1.68\cdot2.01\delta
+ \le5\delta .
+\]
+We have $t_1\ge.333$. Write $m=\min(t_2,t_3)$ and $l=\max(t_2,t_3)$.
+Then $.333l-m^2\le2.5\delta$. If $.004\le m\le.328$,
+$m(.333-m)>2.5\delta$ by checking both endpoints. If $m<.004$
+then $.329l\le2.5\delta$, so $l\le8\delta$.
+Putting $v=X_2-1/3$, we have $-\delta/2-2\delta^2\le v\le\delta$.
+Since $t_1^2\le U_1$ by Cauchy--Schwarz, the left side of
+\eqref{eq:near-tests} at $i=2$, less $4/9$, is at most
+\[
+ 4(8\delta)^2+(1-3v)U_1+X_2^2-4/9
+ =256\delta^2-\delta/2-v/3+3v\delta/2+v^2<-130\delta^2 .
+\]
+Thus all $t_i\ge.328$.
+
+Put $r_i=t_i/U_i$, $r=\min_i r_i\ge.98$ and $q=1-r^2\le.05$.
+Since $U_1(r_1^2-1)\ge\delta/2$ and $\sum_i U_i=1+\alpha/2$,
+\eqref{eq:near-norm} gives $(U_2+U_3)q\ge\delta/2-7\delta^2$.
+In particular $q\ge.73\delta$. Also
+\[
+ (r_i+r)(t_i-U_i r)=U_i(r_i^2-r^2)\le q+7\delta^2,
+\]
+so $0\le t_i-U_i r\le.54q$. Therefore
+$\abs{t_j-t_k}\le.54q+1.52\delta$.
+Choose $i$ attaining $r$ and set $v=X_i-1/3$.
+We have $(2+3X_i)U_i^2\ge.33$ and
+\[
+ (2+3X_i)U_i^2+X_i^2-4/9=3v^2(1+v)/4\le4\delta^2 .
+\]
+Substitution in \eqref{eq:near-tests} gives
+\[
+ 0\le134\delta^2-.33q+1.01(.54q+1.52\delta)^2
+ \le139\delta^2-.33q+.60q^2<0 ,
+\]
+where the last step uses $.73\delta\le q\le.05$.
+\end{proof}
+
+The theorem \lean{RA18.NearTetra.near_tetra} checks the assertion
+for an arbitrary finite real unit frame with nonnegative isotropic
+masses of sum three, given a maximizing triple satisfying the three
+absolute correlation bounds. Its conclusion is an injective selection
+of three rows with the quadratic-form bound \lean{floorAt 3}.
+The proof includes the signs and ordering, both alternatives for $S$,
+and the passage back to a square submatrix.

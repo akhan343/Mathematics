@@ -1,0 +1,8 @@
+Orbit counts from Burnside's lemma [43, 94]
+15 triples, 0 distinct-line survivors, 1260 marked repeated-line cases, all excluded
+14 triples, 450 distinct-line survivors, 8820 marked repeated-line cases, all excluded
+015 024 035 125 134 234 180 ['I', 'outside']
+015 034 124 145 235 345 180 ['II']
+014 015 024 135 234 235 60 ['III']
+013 023 045 124 125 345 30 ['inconsistent']
+Projection identities I and II verified by integer interpolation

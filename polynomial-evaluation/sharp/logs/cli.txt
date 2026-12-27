@@ -1,0 +1,12 @@
+5
+20
+2 compact
+4
+2 check 5
+false
+1 direct
+2
+1 sum
+2
+2 sum
+4

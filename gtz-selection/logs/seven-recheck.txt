@@ -1,0 +1,22 @@
+seven-search.txt 1 (0, 0, 0) positive determinant
+seven-search.txt 2 (0, 0, 0) positive determinant
+seven-search.txt 3 (0, 0, 0) nonpositive projection scale
+seven-search.txt 5 (0, 0, 0) positive determinant
+seven-search.txt 6 (0, 0, 0) positive determinant
+seven-search.txt 7 (0, 1, 0) positive determinant
+seven-search.txt 43 (0, 7, 0) mass gap fails
+seven-search.txt 84 (1, 5, 0) mass gap fails
+seven-search.txt 126 (1, 12, 0) positive determinant
+seven-search.txt 288 (5, 3, 0) positive determinant
+seven-search.txt 296 (6, 1, 0) positive determinant
+seven-search.txt 373 (7, 6, 0) positive determinant
+seven-search.txt 2662 (54, 3, 0) mass gap fails
+Verified rejections 13 {'positive determinant': 9, 'nonpositive projection scale': 1, 'mass gap fails': 3}
+seven-mass.txt 1 (0, 0, 0) nonpositive projection scale
+seven-mass.txt 2 (0, 0, 0) positive determinant
+seven-mass.txt 4 (0, 0, 0) positive determinant
+seven-mass.txt 14 (0, 0, 0) nonpositive projection scale
+seven-mass.txt 162 (0, 3, 0) nonpositive projection scale
+seven-mass.txt 417 (1, 0, 0) mass gap fails
+seven-mass.txt 20989 (53, 1, 0) mass gap fails
+Verified rejections 7 {'nonpositive projection scale': 3, 'positive determinant': 2, 'mass gap fails': 2}

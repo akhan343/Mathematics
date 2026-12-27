@@ -1,0 +1,214 @@
+\subsection{A formalized bound from unit probes}\label{sec:cutoff}
+
+An alternative elimination argument uses a unit vector for every
+selection. This increases the number of variables, but gives a
+polynomial of degree at most twelve for the constraint and allows
+a direct calculation of the coefficient bound in Lean.
+
+\begin{theorem}\label{th:cutoff}
+For each $r\ge1$ set
+\begin{align*}
+ m&=D_r, & b&=\binom mr, & \ell&=1+(m+b)(r+1),\\
+ q&=1+r^2+2b, & A_0&=2+m+r+2mr^2, & K&=3+12q A_0^2,\\
+ M_*&=12^\ell, & H_*&=\big(1+K^{12\ell+2}\big)^{M_*},
+ & N_*&=2m H_* .
+\end{align*}
+The number $\delta=1-1/C_r$ is a root of a nonzero polynomial
+in $\mathbb Z[y]$ of degree at most $M_*$ and coefficient absolute
+sum at most $H_*$. A failure of~\eqref{eq:gtz} in rank $r$ occurs at
+some row count if and only if there is an integer certificate of
+Theorem~\ref{th:height} with $N=N_*$, including the restriction to
+at most $m$ distinct rows.
+\end{theorem}
+
+\begin{proof}
+\emph{An attained polynomial problem.}
+Choose a support size $s\le m$ attaining the minimum in
+Theorem~\ref{th:attained}. Use a matrix $U\in\R^{s\times r}$
+with rows $u_i^\T$, variables $h_i$ for the weights $w_i=h_i^2$,
+and a variable $a$ for the unused mass $a^2$. For each $r$-set
+$S\subseteq[s]$ take $x_S\in\R^r$ and a scalar $c_S$.
+Collect all the variables in $z$. Define $g(z)=a^2$ and let $p(z)$
+be the sum of squares of the polynomials below, with a separate
+square for each of the $r^2$ entries of the matrix.
+\begin{align*}
+ &\sum_i h_i^2+a^2-1,\qquad U^\T U-I_r,\\
+ &x_S^\T x_S-1,\qquad
+   \sum_{i\in S}(u_i^\T x_S)^2+c_S^2-
+   \sum_i h_i^2(u_i^\T x_S)^2 \quad (|S|=r).
+\end{align*}
+Thus $p\ge0$ and the maximum of $g$ on $p=0$ is $\delta$.
+Indeed at a zero the unit probes certify feasibility in
+Theorem~\ref{th:attained}. Conversely, normalize its probes to have
+unit length and take square roots of all the nonnegative weights
+and slacks. Every zero lies in $[-1,1]^{\ell'}$, where
+$\ell'=1+(s+\binom sr)(r+1)\le\ell$. For the slack bound,
+$\sum_i h_i^2(u_i^\T x_S)^2\le\norm{Ux_S}^2=1$.
+
+There are at most $q$ summands in $p$. Before squaring, each
+polynomial has degree at most six and coefficient absolute sum
+at most $A_0$. For the last constraint each squared inner product
+has coefficient absolute sum at most $r^2$, and each of the two
+sums involves at most $m$ terms. Hence $\deg p\le12$ and
+$\abs p_1\le qA_0^2$. Use total degree, with degree zero for
+the zero polynomial in the following maximum. Set
+\[
+ d=1+\max_i\max\{\deg\partial_i g,\deg\partial_i p\}.
+\]
+Then $1\le d\le12$. Differentiating a monomial multiplies its
+coefficient by at most its total degree, so for each $i$,
+\[
+ 1+\abs{\partial_i g}_1+\abs{\partial_i p}_1\le K .
+\]
+
+\emph{A sequence of stationary points.}
+For $t>0$ tending to zero, maximize on $[-2,2]^{\ell'}$ the function
+\[
+ t g(z)-p(z)-t^2 B(z),\qquad B(z)=\sum_i z_i^{d+1}/(d+1).
+\]
+Take a convergent subsequence of maximizers $z_t$.
+At a zero $z_0$ of $p$ attaining $g(z_0)=\delta$, comparison gives
+\[
+ 0\le p(z_t)\le t\big(g(z_t)-\delta-t(B(z_t)-B(z_0))\big).
+\]
+Consequently the limit is a zero of $p$ and $g(z_t)\to\delta$.
+Since every zero is interior to the larger cube, we may discard
+a finite initial segment and use the stationary equations
+\begin{equation}\label{eq:cutoff-station}
+ t^2(z_t)_i^d=t\,\partial_i g(z_t)-\partial_i p(z_t).
+\end{equation}
+
+\emph{The polynomial and its size.}
+Index a column $v(z)$ by monomials $z^\alpha$ with
+$0\le\alpha_i<d$, including $1$. Its length is
+$M'=d^{\ell'}\le M_*$. Put $F=\ell'd+2$.
+Reduce each $g(z)z^\alpha$ in $F$ steps, working linearly over
+$\mathbb Z[t]$. For a term divisible by $z_i^d$ choose one such
+$i$ and replace this factor by $t\partial_i g-\partial_i p$.
+Otherwise multiply the term by $t^2$. At the stationary points
+each step multiplies the value by $t^2$. Each replacement lowers
+the total degree in $z$ by at least one, and the starting degree is
+at most $F$. Thus all resulting monomials belong to the list.
+The coefficient absolute sum grows by at most a factor $K$ per
+step, using submultiplicativity and the derivative estimate.
+The starting sum is one.
+
+The reduced expressions are the rows of a matrix $B_0(t)$
+over $\mathbb Z[t]$, each row having coefficient absolute sum
+at most $K^F$. We have
+\[
+ B_0(t)v(z_t)=t^{2F}g(z_t)v(z_t).
+\]
+Therefore $\Phi(t,y)=\det(t^{2F}yI-B_0(t))$ vanishes at
+$(t,g(z_t))$. At $t=1$ it is the monic characteristic polynomial
+of $B_0(1)$, so $\Phi\ne0$. Its degree in $y$ is at most $M'$.
+In the permutation expansion the sum of coefficient bounds for
+the products is at most the product of the row sums, as allowing
+all functions in place of permutations only adds nonnegative
+terms to this bound. Hence
+\[
+ \abs\Phi_1\le (1+K^F)^{M'}\le H_*.
+\]
+Take the coefficient $Q(y)$ of the lowest power of $t$ occurring
+in $\Phi$. Dividing by this power and passing to the limit gives
+$Q(\delta)=0$. The degree and coefficient bounds pass to $Q$.
+
+\emph{From separation to sparse isometries.}
+If there is any failure then $C_r>1$. As in
+Theorem~\ref{th:height}, the lowest nonzero coefficient of $Q$
+has absolute value at least one, which gives
+$1\le\delta H_*$. Put $N=N_*$. Then
+\[
+ N(C_r-1)\ge2mC_r,\qquad C_r(N+1-m)>N+2 ,
+\]
+where the strict inequality uses $(m+1)C_r>2$.
+The proof of~\eqref{eq:compare} applies using only $N$-row
+isometries with at most $m$ distinct rows. Indeed one pads
+with copies of a retained row before column normalization, which
+also preserves equality of rows. If every such isometry admitted
+a selection with squared inverse norm at most $N+2$, that proof
+would give $C_r\le (N+2)/(N+1-m)$, a contradiction.
+There is thus such an isometry $R$ for which every $r$-row
+selection $I$ admits a unit vector $u$ with
+$(N+2)\norm{R_I u}^2<1$, including singular selections. In
+particular
+\[
+ N\norm{R_I u}^2-\norm{Ru}^2\le -1/N .
+\]
+
+\emph{Rounding.}
+We have $H_*\ge4$, hence $N\ge8$ and $N>r$.
+Round $N^4R,N^4u$ consistently to nearest integers $Z,v$.
+Put $W=Z/N^4$, $y=v/N^4$ and $e=1/(2N^3)$.
+Then $\norm{W-R}_2\le e$ by the Frobenius bound, and
+$\norm{y-u}\le e$. This gives full column rank of $Z$ and
+\[
+ \norm{Wy-Ru}\le e(1+e)+e\le 5e/2.
+\]
+The same bound holds after restricting coordinates to $I$.
+Since both unperturbed norms are at most one, the increase in
+the quadratic test is at most
+\[
+ (N+1)\big(5e+(5e/2)^2\big)\le6(N+1)e\le 1/(2N).
+\]
+Multiplying the rounded test by $2N^{16}$ proves
+\eqref{eq:height-cert}. All integer entries are at most $N^4$
+in absolute value and rounding preserves equal rows.
+The converse follows from the strict negative tests and full
+column rank by normalization.
+\end{proof}
+
+The Lean proof uses \lean{RA18.Height.exists_design},
+\lean{RA18.Penalty.station}, \lean{RA18.Penalty.table_eval}
+and \lean{RA18.Penalty.output_correct} for the elimination.
+The simultaneous degree and coefficient bounds are checked in
+\lean{RA18.Height.bounded_polynomial}.
+The sparse transfer and rounding appear in
+\lean{RA18.Height.sparse_margin} and \lean{RA18.Grid.certificate}.
+In \lean{RA18.Height.decide_iff} a failure in rank $r$ is
+equivalent to existence of an $N_*\times r$ integer matrix
+satisfying \lean{RA18.Grid.good} with at most $D_r$ distinct rows.
+
+\begin{theorem}\label{th:rational-margin}
+For the parameters of Theorem~\ref{th:cutoff}, let $c,B$ be
+integers with $1\le c\le B$. Then
+\[
+ \frac cB<\frac1{C_r}
+ \quad\Longrightarrow\quad
+ \frac1{C_r}\ge \frac cB+\frac{1}{B^{M_*+1}H_*}.
+\]
+\end{theorem}
+\begin{proof}
+Set $a=B-c$ and write $Q(y)=\sum_i q_i y^i$ for the polynomial
+from Theorem~\ref{th:cutoff}. The polynomial
+\[
+ G(Y)=\sum_i q_i B^{M_*-i}(a-Y)^i
+\]
+has integer coefficients and is nonzero since
+$G(a-By)=B^{M_*}Q(y)$. Scaling the difference by $B$
+keeps the coefficient absolute sum of the linear factor at
+$a+1\le B$. Thus $\abs G_1\le B^{M_*}H_*$.
+It has the positive root
+$Y=a-B\delta=B(1/C_r-c/B)$.
+If $Y\le1$, the lowest nonzero coefficient gives
+$Y\ge1/(B^{M_*}H_*)$. For $Y>1$ this lower bound holds
+immediately. Dividing by $B$ proves the result.
+\end{proof}
+
+\ifdefined\gtzshort
+Lean checks the separation in \lean{RA18.Height.rational_margin}.
+\else
+\begin{corollary}\label{cor:wave-margin}
+With $M_*,H_*$ evaluated at rank three,
+\[
+       \frac1{C_3}\ge\frac{183}{200}
+                +\frac{1}{200^{M_*+1}H_*}.
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:rational-margin} to the strict inequality
+of Theorem~\ref{th:wave}.
+\end{proof}
+Lean checks these two results in \lean{RA18.Height.rational_margin}
+and \lean{RA18.Height.wave_margin}.
+\fi

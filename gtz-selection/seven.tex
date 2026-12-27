@@ -1,0 +1,231 @@
+\section{Seven real parameters for the rank-three decision}
+\label{sec:seven}
+
+The following reduction uses the contact count to remove eight
+of the fifteen variables of the pentad test. It gives a list of
+rational functions with small exponents. A real solution of any
+one of the resulting systems would disprove the original conjecture.
+The proof of coverage uses the minimum only in the forward direction.
+
+\begin{theorem}\label{th:seven}
+There is a real failure of \eqref{eq:gtz} in rank three at some row
+count if and only if one of the $570$ maps below passes the following
+test at some point of its domain. The domain is
+$(\mathbb{RP}^1)^{7-b}\times\R^b$ with $0\le b\le3$.
+Each map produces a real symmetric six-by-six matrix $G$ with
+diagonal one and eight specified vanishing principal determinants
+of order three. Require
+\begin{enumerate}
+\item all twelve other principal determinants of order three to be
+nonpositive,
+\item the common sign and strict scalar inequalities in parts two
+and three of Theorem~\ref{th:pentad}.
+\end{enumerate}
+All tests are semialgebraic over the rationals. After clearing
+positive denominators, each polynomial has degree at most $24$
+in each projective pair and at most $12$ in each affine parameter.
+\end{theorem}
+
+\subsection*{Selecting the eight equations}
+
+Take a minimum with the fewest contacts as in
+Theorem~\ref{th:curvature}. By Corollary~\ref{cor:saddle-eight}
+and the upper count, there are $8\le m\le11$ contact triples.
+In the normalized matrix $G$ their determinants vanish. The other
+determinants are negative by the proof of Theorem~\ref{th:strictdet}
+before perturbing the target, since diagonal congruence and the
+square Gram comparison preserve inertia. Use the following finite
+list of necessary conditions on the family.
+\begin{enumerate}
+\item Each degree is between $3$ and $m-3$ by positive spanning.
+The sum of the three smallest degrees is at least ten, by applying
+$b(T)\ge10$ to the three highest degrees.
+\item No four triples contain the same pair and no four are
+contained in a four-set, by Theorem~\ref{th:nocomplete} and duality.
+\item If every triple contains exactly one of two labels, some
+replacement in each direction between these labels must be absent,
+by Proposition~\ref{prop:saddle-opposite}.
+\end{enumerate}
+
+Order the twenty triples of $0,\dots,5$ lexicographically starting
+at zero. Take the lexicographically least representative of each
+orbit under the $720$ permutations. Call a family reducible here
+if one can repeatedly remove a triangle with an edge used by no
+other remaining triangle until none remain. Keep the $63$ orbits
+of size-eight families satisfying the conditions above. Only
+one representative fails to reduce, namely
+\[
+                    (0,1,4,11,13,17,18,19).
+\]
+Add the reducible family $(0,1,2,4,6,9,11,16)$. The following
+counts are obtained by enumerating all $\binom{20}m$ subsets,
+testing the three conditions and checking all size-eight subfamilies
+against the permutation orbits.
+\[
+\begin{array}{c|rrrr}
+ m&8&9&10&11\\\hline
+ \text{admissible orbits}&63&107&89&38\\
+ \text{without any of the first 62 reducible types}&1&1&1&0\\
+ \text{still uncovered after both additions}&0&0&0&0
+\end{array}
+\]
+The exceptional nonreducible support is needed only at $m=8$.
+The computation is in \path{experiments/seven.py}.
+
+For each used pair $e$ take a complex number $z_e$ on the unit
+circle with real part $G_e$. This is possible because each such
+pair lies in a contact. The determinant condition on a triangle
+with edges $e,f,g$ is precisely
+\begin{equation}\label{eq:seventorus}
+ z_e^{a_e}z_f^{a_f}z_g^{a_g}=1
+                 \quad\text{for some }a_e,a_f,a_g\in\{-1,1\}.
+\end{equation}
+Indeed at entries $u,v,w$ the determinant is
+$(1-u^2)(1-v^2)-(w-uv)^2$. Its vanishing says exactly that
+$w$ is the real part of one of the two products using either
+$z_f$ or its conjugate with $z_e$. This includes entries $\pm1$.
+The signs may differ from triangle to triangle.
+
+We verify that the eight rows of exponents can be taken independent.
+On a reducible support, successive private edges give pivots
+$\pm1$ for every signing. For the exceptional support the degrees
+are $3,3,4,4,5,5$ in increasing order, and each used edge belongs
+to exactly two triangles. All kernels are lines by
+Theorem~\ref{th:all-simple}. There is no repeated paired probe
+line by Proposition~\ref{prop:balanced-repeat}. Consequently each
+used pair is positive definite. Indeed a null vector on a singular
+pair would extend by zero to both triples and give the same paired
+line, by the invertible probe transformation in the proof of
+Theorem~\ref{th:dualprojective}.
+
+Here is a direct independence check. Write $r_t$ for the expanded
+kernel vectors of the eight normalized blocks. They span six
+dimensions by \eqref{eq:contact-parseval} and that same
+transformation. No three lie in a plane by the covering argument
+of Proposition~\ref{prop:saddle-distinct}. Thus
+$r_t r_t^\T$ are independent. To see this, use six as a basis.
+The two extra vectors $u,v$ then each have at least three
+nonzero coordinates. A dependence off the diagonal would give
+$a u_i u_j+b v_i v_j=0$ for all $i\ne j$. If $ab\ne0$ the
+supports coincide, and the ratios $u_i/v_i$ are constant on
+the support by comparing any two against a third. That contradicts
+distinctness. If $ab=0$, both coefficients vanish immediately.
+The diagonal coefficients must now vanish too.
+
+These outer products are, up to nonzero scalar multiples, the
+differentials of the determinants on unrestricted symmetric matrices.
+All annihilate the diagonal congruence directions $DG+GD$, $D$
+diagonal. Those directions span every diagonal variation since
+$G_{ii}=1$. So independence persists on the subspace of
+zero-diagonal changes. On the used pairs, taking angles is a local
+change of coordinates since no sine vanishes. The differential of
+each determinant in these coordinates is nonzero and annihilates
+the plane tangent to \eqref{eq:seventorus}. It is therefore a
+nonzero multiple of the corresponding signed incidence row.
+This proves independence on the exceptional support.
+
+\subsection*{Constructing the maps}
+
+Make the bipartite graph of the eight triangles and all their used
+edges, with one sign per incidence. Flipping a triangle sign inverts
+its equation. Flipping an edge sign replaces its circle variable by
+its inverse, leaving the real part unchanged. Set all signs along
+a spanning forest to $+1$, by starting at a root in each component
+and switching at new vertices. Try all signs on the remaining
+incidences. The code obtains a forest by processing incidences in
+lexicographic order and joining different components.
+
+For a reducible support solve \eqref{eq:seventorus} for each pivot
+circle variable in reverse order of removal. Choose the first
+available triangle and private edge in the indicated ordering at
+each removal. All the other used edges are free phases.
+For the exceptional support make a graph with eight vertices
+(the triangles) and twelve edges (the used pairs, joining their
+two triangles). This graph is connected. Eliminate seven tree
+variables from the leaves to the root. Start the tree at the first
+triangle and add the least edge leaving the current tree until
+all vertices have been reached. Each non-tree variable then has
+coefficient $0$ or $\pm2$ in the root equation. In fact its two
+incidences each contribute a sign along their paths to the root.
+If all coefficients vanish, discard the signing by independence.
+Otherwise divide the coefficients by two and set the resulting
+monomial equal to $+1$ or $-1$. These are exactly the two square
+roots of one. Solve for the first variable of nonzero coefficient.
+Both branches are necessary in this parametrization.
+
+In either case write $E$ for the integer exponent matrix expressing
+the used phases in terms of the $7-b$ free ones, with the possible
+sign factors kept separately. Here $b$ is the number of unused pairs,
+each assigned an arbitrary real entry. To shorten the products,
+replace a column by its sum or difference with another column when
+this decreases the ordered pair consisting of its maximum absolute
+entry and sum of squares, in lexicographic order. Each such change
+is invertible over the integers and hence on the product of circles.
+Restart with the first ordered column pair and subtraction before
+addition after each change. The procedure terminates since each
+column score can decrease only finitely often. The code uses twice
+the exponent matrix during these operations and divides by two
+afterwards. For every resulting matrix
+\[
+      E_{ej}\in\{-1,0,1\},\qquad \sum_j |E_{ej}|\le5.
+\]
+The counts by $b$ are
+\[
+\begin{array}{c|rrrr}
+ b&0&1&2&3\\\hline
+ \text{reducible}&76&288&144&0\\
+ \text{exceptional, positive branch}&0&0&0&31\\
+ \text{exceptional, negative branch}&0&0&0&31 .
+\end{array}
+\]
+The checks include all eight integer exponent identities and
+the products of the sign factors on all triangles.
+
+Finally use $[a:b']\in\mathbb{RP}^1$ for each free phase, with
+\[
+       Z([a:b'])=\frac{a^2-(b')^2+2\mathrm i ab'}{a^2+(b')^2}.
+\]
+This covers the entire circle by the half-angle formula. In
+particular $[0:1]$ is allowed. On a used edge take the real part
+of the indicated signed monomial in these phases. Negative
+powers use complex conjugation. Thus each entry has a common
+positive denominator of degree two in each projective pair,
+and the numerator after putting over this denominator also has
+degree two in each such pair. Each unused edge variable enters
+linearly. The degree bound now follows from the degree-twelve
+bound in Theorem~\ref{th:pentad}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:seven}]
+The minimum has supplied one of the listed matrices, after
+permutation and a choice of phases. Conversely each of the eight
+designated determinants vanishes identically by construction.
+The other twelve are required to be nonpositive. Consequently
+no three-by-three principal block can be positive definite.
+The converse in Theorem~\ref{th:pentad} reconstructs the required
+projection and weights. No selected contact pattern or local
+minimality is assumed in this direction.
+\end{proof}
+
+\subsection*{Formal and computational scope}
+
+\lean{RA18.Seven.distinct} checks the coordinate independence
+argument. The additional lemma \lean{two_more} shows how to gain two
+independent equations when a probe is repeated, provided the
+two extra polarized directions are independent modulo the
+repeated probe in the stated basis. The support selection above
+avoids needing this second lemma.
+Theorem \lean{RA18.Seven.Chart.refutes} checks the implication
+from the polynomial reconstruction identities, strict scalar
+conditions and twenty determinant signs to failure of both
+$\mathcal B_3$ and the universal conjecture. Specifically it takes
+$x,u,t$ with $t=\lambda$ in the notation of Theorem~\ref{th:pentad},
+checks the projection algebra from the diagonal and off-diagonal
+identities in its hypotheses, and uses
+\lean{RA18.Projector.factor} to obtain an isometry.
+\lean{RA18.Seven.bad_principal} verifies in every rank why
+nonpositive determinants suffice with a strict mass gap.
+The coverage, cycle identities and parametrizations in this section
+are conventional and computational. The file
+\path{experiments/seven.py} supplies the actual rational functions
+and exact point tests. Point tests do not decide any full parameter
+domain. The feasibility question on these maps is open here.

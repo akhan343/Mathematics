@@ -1,0 +1,237 @@
+\subsection{A strict determinant reduction in rank three}
+\label{sec:strictdet}
+
+The existence of a real rank-three failure can be tested by
+twenty strict determinant inequalities. In general a nonpositive
+direction alone does not force a negative determinant. We obtain
+the stronger condition by first passing to a minimum. Call triples
+\emph{neighbors} when they have two labels in common.
+
+\begin{lemma}\label{lem:strictneighbor}
+Choose a minimizer with the fewest contacts in
+Theorem~\ref{th:curvature}. Every noncontact has at least two
+neighbors among the contacts, and at least three if $m\ge10$.
+\end{lemma}
+\begin{proof}
+We use two sign restrictions. First, no contact $T$ has a
+signable chart $A_{T^c} A_T^{-1}$. Indeed $A_T$ is invertible by
+the positive target. The chart support graph must be connected,
+since a splitting into independent coordinate blocks would
+contradict spanning by the row outer products. If the chart $L$
+were signable, switch signs so that $L\ge0$. In the coordinates
+of the rows in $T$, the weighted total is
+$W_T+L^\T W_{T^c}L$, with $W=\diag(w)$. This nonnegative
+irreducible matrix has largest eigenvalue one by the contact
+condition, with a simple positive eigenvector. Equivalently,
+after normalizing the weighted total to the identity the
+least eigenvalue in Proposition~\ref{prop:exchange-identity} is
+simple and equal to one, with strictly positive evaluations
+both on $T$ and outside. The proposition contradicts $s<1$
+since every exchange determinant there is nonpositive.
+
+Second, consider a pair $i,j$ contained in no contact, or
+meeting every contact. Among arbitrarily small perturbations
+of $A$ making all triple minors nonzero, some have the
+\emph{positive} sign in \eqref{eq:edge-product}, computed from
+their minors and signed complementary minors. Indeed the sign
+when nonzero is nonnegative at the original matrix by
+Proposition~\ref{prop:edge-hessian}. If the product vanishes,
+the vanishing minors of $A$ can be given arbitrary signs
+independently. To see this, two rows cannot be proportional and
+four rows cannot be coplanar by outer-product independence.
+Distinct dependent triples therefore meet in at most one label,
+so a row belongs to at most two dependent triples. At any
+shared row the two determinant derivatives in that row are
+nonzero normals to two distinct planes and are independent.
+Thus the differentials of all vanishing minors are independent.
+A single perturbation direction can give each its prescribed
+nonzero derivative. The eight minors used in the product,
+after complementation on the $C$ side, are distinct. Hence the
+positive sign can always be attained for the given pair.
+In these perturbations the original contacts need only retain
+their nonsignable charts, an open condition. We need no simultaneous
+choice of positive signs for different pairs.
+
+Fix a noncontact $R$. Let $k$ count contacts meeting $R$ in
+two labels and $\ell$ count those meeting it in one.
+Corollary~\ref{cor:saddle-eight} gives
+\[
+               2k+\ell=b(R^c)\ge10,\qquad \ell\le9 .
+\]
+Thus $k=0$ is impossible and $k=1$ requires $\ell\ge8$.
+For $k=2$ and $m\ge10$ we have $\ell\ge7$. If $R^c$ is
+a contact, some label in $R$ occurs with all three pairs of
+$R^c$, giving a complete four-set contrary to
+Theorem~\ref{th:nocomplete}. Hence $\ell=m-2\ge8$ in this case.
+
+We detail the remaining finite check, reproduced by
+\lean{experiments/dualstress_neighbors.py} in integer arithmetic.
+Take $R=012$ with labels $0$ through $5$. Prescribe $k=1$ or
+$2$ of the nine possible neighbors and eight of the nine triples
+meeting $R$ once as contacts. For a uniform perturbation encode
+the signs of the twenty increasing minors as bits, one for
+negative. By switching rows set the six bits at
+$012,013,014,015,023,123$ to zero. All $64$ patterns on those
+six triples are attained by the $64$ row switches. For each of
+the $2^{14}$ remaining assignments require the three terms in
+\[
+ [iab][icd]+[iac][idb]+[iad][ibc]=0
+\]
+to have both signs for all distinct labels displayed, with brackets
+in the indicated order. This leaves $372$ assignments. At every
+prescribed contact use the signs of the nine replacement minors
+in unreordered positions. By Cramer's rule their three sign rows
+cannot all coincide up to overall row signs, since that would give
+a signable chart.
+
+Finally test the pairs inside $R$ contained in none of its $k$
+contact neighbors, and the pairs inside $R^c$ meeting all $k$.
+They satisfy one of the two pair hypotheses even if another
+triple meeting $R$ once or $R^c$ itself is a contact. For each
+such pair, at least one surviving assignment must give positive
+product in \eqref{eq:edge-product}, with the sign for $C_I$
+taken as $(-1)^{\sum_{i\in I}i}$ times that for $A_{I^c}$.
+A common orientation sign cancels in the product. For $k=1$
+all $81$ prescriptions fail this last test. For $k=2$, $54$
+of $324$ prescriptions have no surviving assignment before
+the pair test and all other $270$ fail the pair test. This
+proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{th:strictdet}
+A real rank-three failure of \eqref{eq:gtz} exists for some
+row count if and only if there are six positive weights of sum
+less than one and a real $6\times3$ matrix $A$ such that
+\begin{equation}\label{eq:strictdet}
+  \det\!\left(\sum_{i\in R}a_i a_i^\T
+                -\sum_i w_i a_i a_i^\T\right)<0
+              \qquad\text{for every triple }R .
+\end{equation}
+In the existence statement one may require rational data, all
+maximal minors nonzero, and exactly one negative eigenvalue in
+each test.
+\end{theorem}
+\begin{proof}
+A negative determinant forces a negative direction, and also
+forces full column rank here. Thus \eqref{eq:strictdet} gives a
+weighted failure and hence a failure of the ordinary conjecture
+by the weighted reduction. Explicitly, raise the weights to
+positive rationals summing to one, write them as multiplicities
+divided by their common denominator, and repeat each row that
+many times. After column normalization a selection with distinct
+labels still fails, and a selection repeating a label is singular.
+
+For the converse, take a minimizer as in Lemma~\ref{lem:strictneighbor}
+and work in unit-row coordinates. We claim every noncontact $R$
+already has strictly negative determinant. For any contact
+$T=R-i+j$,
+\[
+ M_R+a_j a_j^\T=M_T+a_i a_i^\T\succeq0 ,
+\]
+so $M_R$ has only one negative eigenvalue. If it is singular
+take a nonzero $x\in\ker M_R$. Then $a_j^\T x=0$, since otherwise
+adding a multiple of $x$ to a negative direction to annihilate
+$a_j$ contradicts the display. Also $a_i^\T x=0$ by testing
+$M_T$ at $x$, and $x\in\ker M_T$. Two distinct contact neighbors
+give at least three labels at which $Ax$ vanishes. This is
+impossible for a contact kernel probe. Indeed it can vanish at
+at most one of the three selected labels, since a single
+nonvanishing summand in the kernel equation would imply
+$a_i^\T H^{-1}a_i=1$ despite $H\prec I$ and $\norm{a_i}=1$.
+The same bound on omitted labels follows from
+Proposition~\ref{prop:contact-dual}. This proves the claim.
+
+Choose $v\in\R^3$ with nonzero orthogonal projection onto each
+contact kernel. For sufficiently small $\epsilon>0$ the restriction
+of $vv^\T-\epsilon I$ to each kernel is nonsingular with exactly
+one positive eigenvalue. Replace $H$ by
+$H+\tau(vv^\T-\epsilon I)$ for small $\tau>0$. Each contact
+matrix acquires exactly one negative eigenvalue and is nonsingular.
+Indeed the Schur complement on its kernel is $-\tau$ times the
+stated restriction plus $O(\tau^2)$, while the range block
+stays positive definite. The noncontact inertias are unchanged.
+The perturbed target still has a representation in the original
+outer-product basis with positive coefficients of sum less than
+one by continuity. This gives \eqref{eq:strictdet}. All strict
+conditions survive small perturbations, so we may avoid every
+zero maximal minor and then take rational data.
+\end{proof}
+
+\begin{proof}[Alternative proof of the reduction without the sign enumeration]
+Here we prove Theorem~\ref{th:strictdet} independently of
+Lemma~\ref{lem:strictneighbor}. We use only the weaker count
+$2k+\ell\ge9$ from Proposition~\ref{prop:contact-span},
+strengthened to $2k+\ell\ge10$ by
+Proposition~\ref{prop:saddle-non} when $R^c$ is a noncontact.
+If $k\le1$, then $\ell\ge7$, forcing $R^c$ to be a noncontact
+by the same complete four-set argument as before. Thus $k=1$
+and $\ell\ge8$. The first proof applies unless there is a
+noncontact $R$ with singular matrix and exactly one contact
+neighbor, so suppose this happens.
+
+Write $R=abc$, $R^c=def$ and $T=abd$ for the unique contact
+neighbor. At least eight of the nine triples meeting $R$ once
+are contacts. Every noncontact other than $R$ has at least two
+contact neighbors. Indeed $def$ has at least eight. A triple
+meeting $R$ once has four neighbors meeting it once, obtained
+by changing its one label in $R$ or its omitted label in $R^c$.
+A triple meeting $R$ twice has four neighbors meeting it once,
+obtained by dropping one of its two labels in $R$ and adding
+one of its two missing labels in $R^c$. At least three of the
+four are contacts in either case. Thus every noncontact except
+$R$ has strictly negative determinant by the kernel argument
+in the first proof.
+
+Also, every contact has rank two. Indeed the exchanges at
+$T$ dropping $a$ or $b$ and adding $e$ or $f$ form a two-by-two
+rectangle of four possible neighbors, at least three of them
+contacts. Thus two contact exchanges use the same dropped label
+or the same added label. The same conclusion holds for a
+contact meeting $R$ once. Of its four neighbors meeting $R$
+once, the two changing the label in $R$ have the same dropped
+label and the two changing the omitted label in $R^c$ have the
+same added label. Again at least three are contacts.
+If $M_U=vv^\T$ at a contact $U$, a neighboring contact
+$U-i+j$ would imply $a_i\in\operatorname{span}(v,a_j)$.
+Neither $a_i$ nor $a_j$ can be parallel to $v$, since otherwise
+a nonzero vector perpendicular to $v$ and another selected row
+of $U$ would be a kernel probe vanishing at two selected labels.
+Two such exchanges sharing an endpoint therefore put three
+rows in one plane containing $v$. Its normal is a kernel probe
+with three zeros, impossible as in the first proof.
+
+Take $x$ of norm one in $\ker M_R$. The common-kernel
+argument gives $a_c^\T x=a_d^\T x=0$.
+First add $\tau(I-xx^\T)$ to the target $H$ for small
+$\tau>0$. All contacts without kernel $\R x$ acquire one
+negative eigenvalue and keep two positive ones. The remaining
+contacts still have kernel $\R x$. The matrix at $R$ has the
+same kernel and retains mixed signs on $x^\perp$. Now change
+$a_c$ to $a_c+\eta x$ with $\eta$ small and nonzero, holding the
+new target fixed. For any test containing $c$ and still killing
+$x$, the sum on its two other rows minus the target kills $x$
+and has mixed signs on $x^\perp$. Indeed it has positive trace
+and a negative direction by positive definiteness of the
+target. Adding the new row square therefore gives a negative
+determinant, namely $\eta^2$ times the determinant of that
+two-dimensional restriction. This applies in particular to $R$.
+Finally add a sufficiently small positive scalar matrix to the
+target to open one negative direction at each remaining singular
+contact. All tests then have strictly negative determinants
+with precisely one negative eigenvalue. The independent small
+changes of rows and target are permitted by the outer-product
+basis, and the rational approximation step is unchanged.
+\end{proof}
+
+There is a symmetric polynomial form of the reduction. For
+$r_i=\sqrt{w_i/(1-w_i)}$, put
+$B=\diag\big((w_i(1-w_i))^{1/4}\big)A$ and $z_I=\det(B_I)^2$.
+Then Cauchy--Binet gives
+\[
+ \left(\prod_{i\in T} r_i\right)\det M_T
+    =\sum_{|I|=3}(-1)^{|I\setminus T|}
+         \left(\prod_{i\in I\mathbin{\triangle}T}r_i\right)z_I .
+\]
+The variables $z_I$ must be squares of minors of one real matrix.
+The proofs in this subsection are conventional. The stronger
+neighbor count uses a finite integer sign check outside Lean.

@@ -1,0 +1,309 @@
+\section{Equality at every row basis}\label{sec:series}
+
+Nesterenko \cite{nest4} constructs extremizers from connected
+series--parallel matroids and proves a uniqueness result for the
+edge scalings in that setting. Here we ask for a converse starting
+from an arbitrary real subspace, and for stability against
+perturbations that can change its matroid.
+
+Use the following linear definition. Start from a line in two
+coordinates, both active. Allow repetition of a coordinate,
+nonzero individual coordinate scales, permutations and passage to
+the orthogonal complement. Call these the series--parallel spaces.
+Parallel extension repeats an observation up to a nonzero factor.
+Its dual is series extension. In particular the definition works
+directly with representations. In a reduced incidence matrix,
+adding a parallel edge repeats a row, and subdividing an edge
+duplicates its observation on the space of circulations, explaining
+the correspondence to the graph construction.
+
+Let $E\subset\R^N$ have dimension $r$, $1\le r<N$, and let $w_i>0$
+have sum $s\le1$. A basis is an $r$-set $T$ for which restriction
+$E\to\R^T$ is an isomorphism. It succeeds if the diagonal form
+$D_T=\diag(\one_T-w)$ is nonnegative on $E$. Call a basis
+\emph{sharp} if it succeeds with a nontrivial kernel. For $w_i=1/N$
+this means that its inverse norm in orthonormal columns is
+$\sqrt N$.
+
+\begin{theorem}\label{th:series}
+Every series--parallel space has a successful basis.
+If none succeeds strictly then $s=1$ and every basis is sharp.
+Conversely, if every basis of a real space is sharp, then $s=1$
+and the space is series--parallel. In all these equality cases the
+kernel on each basis is one-dimensional and its nonzero vectors
+have no zero coordinates.
+
+For a prescribed construction and prescribed positive masses of
+sum one there is exactly one equality space up to coordinate signs.
+\end{theorem}
+
+\subsection{The constructive direction}
+
+The dual space at the given weights is
+$E^*=D^{-1}E^\perp$, where
+$D=\diag(\sqrt{w_i(1-w_i)})$. By the argument in
+Proposition~\ref{prop:contact-dual}, success, strict success and
+nullity are preserved on complementary bases. Bases themselves
+correspond since the only vector in $E^\perp$ supported on a
+basis of $E$ is zero. The operation is involutive and invertible
+row scalings turn into inverse scalings on the dual.
+
+If two rows are proportional, retain the longer of them and
+write the other as $t$ times it, $0<|t|\le1$. Give the retained
+row the sum of its mass and $t^2$ times the discarded mass.
+All comparisons using only retained rows are unchanged. For a
+line, a coordinate of largest absolute evaluation on a spanning
+vector succeeds, and the absence of strict success forces equal
+absolute evaluations everywhere and mass one. Induction using
+these two operations proves success. In the absence of a strict
+basis the smaller instance has no strict basis, hence has mass
+one. Thus $|t|=1$, and every basis upstairs is a copy of a basis
+downstairs with exactly the same comparison. This also proves
+the construction and uniqueness statement by reversing the
+operations with the specified masses. Duality uses the weighted
+dual at each stage, allowed by the free coordinate scalings.
+Prescribing a construction here means specifying the initial
+pair and the labelled repetitions and dualities, with the
+individual scales to be determined.
+
+The selection and equality implications in this direction are
+verified by \lean{RA18.Series.Built.select} and
+\lean{RA18.Series.Built.equality}. Their closure starts even with
+arbitrary one- or two-column data. The plane step uses
+\lean{RA18.Equality.plane}. The latter starting class adds no new
+equality examples, since a plane without a strict basis has just
+three distinct lines, and after merging is dual to a line.
+Lean includes arbitrary nonzero scalings and surjective repetition
+maps, and uses full column rank for selection. The assertions
+about uniqueness, the converse and the local estimate below
+are separate written results.
+
+\subsection{The converse}
+
+Write the observations in any basis as $(z,Tz)$. The bipartite
+graph of the support of $T$ gives a direct sum over its components.
+Conversely, any splitting of the space as a direct sum on disjoint
+coordinate sets splits every such graph, since a basis selects a
+basis in each summand. Thus connectivity is independent of the
+basis. If every basis is sharp, all component bases succeed.
+At least one component admits no strict basis since otherwise
+one could choose strict bases in all components. An isolated
+coordinate cannot be such a component, as all $w_i<1$, and
+positive definiteness in dimension zero is vacuous. Restrict
+to the indicated connected component. We will show that this
+component is series--parallel. The constructive direction will
+then force mass one there, ruling out any remaining coordinates.
+
+Let $M$ be the matrix of the comparison in coordinates $z$,
+\[
+ M=\diag(1-w_i:i\text{ selected})-
+           T^\T\diag(w_j:j\text{ unselected})T .
+\]
+It is positive semidefinite and singular. Choose $0\ne a\in\ker M$
+and put $b=Ta$. For $t=T_{ji}\ne0$ the exchange of $i$ for $j$
+gives another basis. Its success gives
+\begin{equation}\label{eq:signprobe}
+              z^\T Mz+(Tz)_j^2\ \ge\ z_i^2 .
+\end{equation}
+At $z=a$ this implies that $b_j=0$ forces $a_i=0$. If $b_j\ne0$,
+use $z=e_i-(t/b_j)a$ to obtain
+\[
+                 (1-t a_i/b_j)^2\le M_{ii}<1 .
+\]
+Thus zeros propagate in both directions and every product
+$t a_i b_j$ is positive on the support. Connectivity now gives
+nonvanishing of all evaluations, simplicity of the kernel by
+taking linear combinations, and signability of $T$ in every
+basis.
+
+Here is a direct reduction of such graphs. Switch the current
+matrix to be nonnegative. Pivoting at a positive entry $t$ in
+a block
+$\left(\begin{smallmatrix}t&u\\v&W\end{smallmatrix}\right)$
+changes it to
+\[
+  \begin{pmatrix}1/t&-u/t\\v/t&W-vu/t\end{pmatrix}.
+\]
+On any all-positive square of size two the fourth entry after
+pivoting has to be nonpositive, by the product of signs on
+a four-cycle. Pivoting instead on the other diagonal gives the
+reverse determinant inequality, so every such square has
+determinant zero. An induced cycle of length at least six is
+impossible. Pivot on one edge and keep the other vertices.
+The two neighbors of its endpoints acquire a negative entry,
+all other cycle entries stay positive, and the resulting
+shorter cycle has negative product. A domino (two squares
+sharing one edge with no further edges among their vertices)
+is also impossible. Its submatrix, by the zero determinants
+and positive rescaling of rows and columns, is
+\[
+              \begin{pmatrix}1&1&1\\1&1&0\\1&0&1\end{pmatrix}.
+\]
+Pivoting on the middle diagonal entry gives a six-cycle of
+negative product. Positive rescalings leave the argument
+unchanged, since they pass through a pivot as positive rescalings.
+
+For completeness we give the graph step, related to the
+distance-hereditary characterization in \cite{bandelt}.
+In a connected bipartite graph with no induced longer cycle or
+domino there is a pendant vertex or two vertices with identical
+neighborhoods. Use distance layers from a root. Any two vertices
+$p,q$ in a layer having a common neighbor in the next layer have
+identical predecessor sets. To see this, a shortest path between
+them through earlier layers, together with the common successor,
+is an induced cycle, so they have a common predecessor $u$.
+If $p$ has another predecessor $v$ missing at $q$, then $u,v$
+have common successor $p$ and the same shortest-path argument
+gives them a common predecessor. The resulting two squares form
+an induced domino, impossible. The root layer allows no such
+distinct predecessors.
+
+The neighborhoods of two last-layer vertices that intersect
+are nested. Otherwise take one common predecessor and one private
+predecessor for each. The three have a common predecessor by
+the preceding paragraph, giving a domino. Now take a last-layer
+vertex of minimum degree. Either it is pendant or two of its
+predecessors have identical neighborhoods by nesting and the
+predecessor property.
+
+A pendant row vertex or two identical row neighborhoods give a
+pair of proportional observations, using the vanishing square
+determinants for the latter. Column vertices give the same on the
+dual, represented by the transpose up to signs and order.
+Remove one of the proportional observations, unless already at the
+initial pair. Connectivity is retained, as this deletes a pendant
+vertex or one of two twins in the indicated basis. Every remaining
+basis is also an old basis, so all its transfer matrices are
+signable. Duality also preserves this property on every basis.
+Induction proves the required reduction and
+Theorem~\ref{th:series}.
+
+
+\subsection{A linear estimate in the full Grassmannian}
+
+\begin{theorem}\label{th:seriesstable}
+Suppose every basis of $E_0$ is sharp for fixed positive $w^0$
+as in Theorem~\ref{th:series}. Then, for all sufficiently close
+$E,w$ with $\dim E=r$, $w>0$ and $\sum_i w_i\le1$, one has
+\begin{equation}\label{eq:sp-stability}
+ \max_{|T|=r}\ \min_{x\in E,\ \norm x=1} x^\T D_T x
+ \ \ge\ c\left(1-\sum_iw_i+\norm{P_E-P_{E_*(w)}}_F\right)
+\end{equation}
+for a constant $c>0$. Here $P$ denotes orthogonal projection
+and $E_*(w)$ is the continuation of the specified equality example
+with weights $w/\sum_i w_i$ and the same signs.
+The nearby subspace $E$ is arbitrary. In particular for fixed
+uniform weights each such example is a strict local minimizer
+of the best squared least singular value, with at least linear
+growth in the distance of projections.
+\end{theorem}
+
+\begin{proof}
+We establish an assertion about the derivatives at the equality
+space $E_0$, writing $E,w$ temporarily for the equality data.
+At each basis choose a nonzero vector $x_T$ in the kernel of
+the restricted form, and put $y_T=D_T x_T\in E^\perp$.
+We claim that
+\begin{align}
+ &\operatorname{span}\{y_T x_T^\T\}=\operatorname{Hom}(E,E^\perp),
+ \qquad \sum_T \lambda_T y_T x_T^\T=0
+                         \quad\text{with every }\lambda_T>0,
+ \label{eq:sp-span}\\
+ &\operatorname{span}\{x_T:i\in T\}=E,\qquad
+   \operatorname{span}\{y_T:i\notin T\}=E^\perp
+                         \quad\text{for every }i. \label{eq:sp-cond}
+\end{align}
+We identify the indicated maps with matrices zero on $E^\perp$.
+The assertions are invariant under rescaling any probe and
+under coordinate signs. On a line take the all-ones vector
+for every $x_T$ after switching. Then $y_{\{j\}}=e_j-w$,
+and coefficients $w_j$ give the required dependence. Even
+after one index is dropped the remaining $y$'s span.
+Under weighted duality the probes become $D^{-1}y_T,-D x_T$
+on the complementary sets, preserving all the assertions.
+
+It remains to duplicate one coordinate $j$, splitting its mass
+into positive parts $u,v$. Let $P$ duplicate that coordinate.
+The new observations are $Px$, and a basis using $j$ has two
+lifts, each selecting one copy. An omitting basis has one lift.
+Use $x'=Px_T$ in all lifts and $y'=D'_{T'}x'$, so $P^\T y'=y_T$.
+Split $\lambda_T$ on the two lifts in proportions $u:v$.
+The conditional mean of $y'$ splits the old coordinate of $y_T$
+in the same proportions, for either membership. This proves the
+positive relation. Under the map $y'\mapsto P^\T y'$ on
+$(PE)^\perp$ the kernel is the line of the difference of the
+copies. The difference of the two lifted $y'$'s is this difference
+vector times $(x_T)_j$, always nonzero by Theorem~\ref{th:series}.
+The first part of \eqref{eq:sp-cond} for $j$ now shows that the
+new tensors span the entire kernel of the induced map on tensors.
+They span the quotient as well, proving \eqref{eq:sp-span}.
+
+The conditional claim on $x'$ follows directly. For $y'$ omitting
+an old label $i\ne j$, we have spanning after applying $P^\T$,
+and some basis containing $j$ omits $i$. Indeed deleting $i$
+retains rank and the nonzero observation $j$ can be extended to
+a basis there. These facts follow from connectivity, since a
+zero observation or one required in every basis would split
+off a coordinate. Thus both lifts occur and their difference
+supplies the missing direction. For omission of the first copy
+of $j$ there is one lift per old basis, with first copy entry
+$-u(x_T)_j$. The map recording $P^\T y'$ and this entry is an
+isomorphism onto $E^\perp\oplus\R$. The last entry cannot be a
+linear function of $y_T$: multiplying such an equality by
+$\lambda_T(x_T)_j$ and summing would contradict
+\eqref{eq:sp-span}. This proves spanning, and the other copy
+is identical in argument. This completes the induction.
+
+Return to the original notation. The equality space $E_*(w)$
+varies smoothly for $w$ near $w^0$ by the construction using
+duplication and weighted duality. At this space with normalized
+weights $\widehat w=w/\sum_i w_i$, put $E$ in the graph chart
+of $L:E_*(w)\to E_*(w)^\perp$ and write $b=1-\sum_i w_i$.
+At each original basis the zero eigenvalue is simple.
+The differential of the minimum on its left side in
+\eqref{eq:sp-stability}, for unit probes at the base point, is
+\[
+             2 y_T^\T Lx_T+b\sum_i\widehat w_i(x_T)_i^2 .
+\]
+This follows by testing $x+Lx$ and differentiating the Rayleigh
+quotient at the simple eigenvalue. At $w^0$ the maximum of these
+linear forms is positive for any nonzero $(L,b)$ with $b\ge0$,
+by \eqref{eq:sp-span}. It has a positive minimum on the compact
+unit hemisphere. The bound persists uniformly at nearby base
+points by continuity, using orthonormal frames in the graph chart.
+The finite list of simple eigenvalues has a uniform quadratic
+Taylor remainder there. Finally
+$\norm{P_E-P_{E_*(w)}}_F\le\sqrt2\norm L_F$ by the graph formula
+for the projection. This proves \eqref{eq:sp-stability}.
+\end{proof}
+
+The preceding result fixes the number of observations and keeps
+all masses near positive ones. Theorem~\ref{th:treelocal} below
+allows an arbitrary number of additional observations under the
+extra deletion hypothesis. Neither assertion implies that a global
+minimum must be one of these configurations.
+
+
+\subsection*{Exact examples}
+The file \lean{certificates/series/examples.json} gives five
+examples, specified as $E=\operatorname{im}(\diag(\sqrt{\ell_i})B)$
+with rational $B,\ell,w$ and $\ell_i>0$. In order, the pairs
+$(N,r)$ are $(5,3),(7,4),(9,5),(6,4),(9,4)$.
+Their basis counts are $8,21,55,12,29$ respectively.
+The fourth has no five-set on which every deletion gives a basis,
+so a complete set of deletions is unnecessary for equality at all
+bases.
+
+The generator \lean{experiments/series_make.py} follows the
+recursive construction. The separate checker
+\lean{experiments/series_check.py} enumerates all bases by
+determinants. On each it finds the kernel by cofactors and
+checks positive definiteness on a transverse coordinate hyperplane.
+Write the kernel vector in $E$ as $\diag(\sqrt{\ell_i})u_T$,
+normalizing $(u_T)_1=1$ with one-based indices. Dividing out the
+common invertible row and column scalings from the tensors
+in \eqref{eq:sp-span} leaves $D_T u_Tu_T^\T$. The checker verifies
+that their listed positive combination vanishes and that their
+ranks as a family are respectively $6,12,20,8,20$, by rational
+elimination.
+

@@ -1,0 +1,107 @@
+\subsection{An explicit sufficient test}\label{sec:radius}
+
+Here is a quantitative version of the selection argument. It
+uses just one tuple of representatives. The proof gives a second
+way to obtain the selection in Theorem~\ref{th:local}.
+
+\begin{theorem}\label{th:radius}
+Let $w_k\ge0$, $s=\sum_k w_k\le1$ and $H=\sum_k w_k a_k a_k^\T$.
+Choose a set $S$ of $r+1$ representatives with
+$C=\sum_{i\in S}a_i a_i^\T-H\succ0$. Write $y_k=C^{-1/2}a_k$,
+$c_i=y_i$ for $i\in S$, $\eta_i=\norm{c_i}^2-1$ and
+$E=\sum_{i\in S}\eta_i$. Suppose $0<m,d\le1$ and
+\begin{align*}
+ & c_i^\T c_j\le-m\quad(i\ne j),\qquad
+  \operatorname{conv}\{c_i:i\in S\}\supseteq \{x:\norm x\le m\},
+  \qquad 8E\le m^2.
+\end{align*}
+Partition the rows into clusters indexed by $j\in S$, each of mass
+at most $1-d$ and containing its own representative, and a remainder
+of mass at most $dm^2/64$. For each $y=y_k$ in cluster $j$ require
+\begin{equation}\label{eq:radiusconditions}
+ \operatorname{dist}(y,\R c_j)\le dm^2/256,\qquad
+ (c_j^\T y)^2\le 1+\eta_j(1+\norm y^2).
+\end{equation}
+Then some $r$ rows dominate $H$. If no $r$ rows strictly dominate $H$,
+then $s=1$, $E=0$, and every deletion from $S$ dominates $H$.
+\end{theorem}
+
+The last inequality in \eqref{eq:radiusconditions} holds automatically
+if the representatives maximize $\det C$ among choices of one per
+cluster. Indeed the determinant ratio upon replacing $j$ is
+\[
+ \det(I+yy^\T-c_j c_j^\T)=(c_j^\T y)^2-\eta_j(1+\norm y^2)
+\]
+by the matrix determinant lemma. Thus in a sufficiently small
+neighborhood in Theorem~\ref{th:local} take such a maximizer.
+Uniform $d>0$ exists by positivity of all limiting cluster masses.
+Uniform $m>0$ exists by strict obtuseness and the positive dependence
+of the limiting simplex. For instance its support function has a
+positive minimum on the unit sphere and varies uniformly by at most
+the maximum vertex displacement. Then $E\to0$ uniformly, and the
+remainder mass and cluster distances tend to zero as required.
+
+\begin{proof}
+Assume no strict selection. As before $\eta_i\ge0$, so
+$1\le\norm{c_i}^2\le 1+E\le2$. For a row $y=y_k$ outside $S$
+put $t=\norm y^2$, and for $i\ne j$ in $S$ set
+$p_i=c_i^\T y$, $p_j=c_j^\T y$, $g=c_i^\T c_j$.
+The test omitting $i,j$ and adding $k$ gives
+\begin{equation}\label{eq:radiuspair}
+ 2g p_i p_j\le g^2(1+t)+4E(1+t).
+\end{equation}
+Indeed, the two-by-two Schur complement before subtracting
+$\diag(\eta_i,\eta_j)$ has diagonal $p_i^2/(1+t),p_j^2/(1+t)$
+and off-diagonal $p_i p_j/(1+t)-g$. Its least eigenvalue is
+at most $E$. Its determinant is at most $4E$, as the trace is
+at most four and nonnegative. Expanding gives the claim.
+For $t>1$ Lemma~\ref{lem:projectpair} gives a pair with
+$g p_i p_j\ge g^2 t$. Hence $m^2(t-1)\le4E(1+t)$.
+Using $8E\le m^2$ gives $t\le3$ and then
+\begin{equation}\label{eq:radiusfar}
+                        m^2(t-1)\le16E .
+\end{equation}
+Both conclusions also hold if $t\le1$.
+
+Now consider a row $y$ in cluster $j$. We claim
+\begin{equation}\label{eq:radiusnear}
+                    t\le 1+\eta_j+dE/4 .
+\end{equation}
+This holds for the representative. Otherwise assume $t>u=1+\eta_j$
+and orient $y$ so $p_j\ge0$. Put $z=y-(p_j/u)c_j$ and $l=\norm z$.
+Then $p_j^2=u(t-l^2)$ and the last inequality of
+\eqref{eq:radiusconditions} gives $t-u\le u l^2$. Thus $l>0$.
+Since $l\le dm^2/256$, we also have $p_j\ge1/2$.
+The ball hypothesis furnishes $i$ with $c_i^\T z\le-ml$, necessarily
+$i\ne j$. Write $q=-c_i^\T c_j\in[m,2]$. Then
+\[
+ -p_i p_j\ge q(t-l^2)+ml p_j.
+\]
+Combine this with \eqref{eq:radiuspair} to obtain
+\[
+ m^2 l\le 2qml p_j\le 2q^2l^2+4E(1+t)-q^2(t-1)
+                              \le 8l^2+16E .
+\]
+It follows that $m^2l\le32E$ and $l^2\le dE/8$, proving
+\eqref{eq:radiusnear}.
+
+The trace of $C^{-1}C$ now gives
+\[
+ 1-s+E=\sum_k w_k(\norm{y_k}^2-1)
+       \le (1-d)E + dE/4 + dE/4.
+\]
+Here \eqref{eq:radiusnear} and the cluster budgets give the
+first two terms, and \eqref{eq:radiusfar} and the remainder
+budget give the third. This forces $s=1$ and $E=0$.
+Each $I-c_i c_i^\T$ is consequently positive semidefinite.
+\end{proof}
+
+The Lean theorems \lean{RA18.Stable.boundary} and
+\lean{RA18.Stable.selection} use $y_k$ as input and the quadratic
+identity expressing $\sum_{i\in S}c_i c_i^\T-\sum_k w_k y_k y_k^\T=I$.
+The structure \lean{Shape} spells out spanning, a strictly positive
+linear dependence and the supporting inequalities for the ball.
+These follow from the stated ball inclusion since there are $r+1$
+points. The determinant comparison is supplied as the scalar
+inequality in \eqref{eq:radiusconditions}. The conclusions apply
+in the original coordinates by congruence.

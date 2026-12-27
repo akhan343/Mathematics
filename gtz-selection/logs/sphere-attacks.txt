@@ -1,0 +1,11 @@
+missing file contents REJECT byte 0: incomplete tree
+skipped box REJECT byte 1: box deletion
+zero dual REJECT byte 29: weighted separation
+impossible threshold REJECT byte 29: unexcluded direction
+out of cover REJECT byte 0: box out of range
+skipped patch REJECT byte 3: patch deletion
+truncated REJECT byte 7619: incomplete tree
+extra bytes REJECT byte 7620: trailing data or read error
+invalid record REJECT byte 1: bad separator code
+zero joint bound REJECT byte 2954: joint bound
+negative joint threshold REJECT byte 2954: negative thresholds

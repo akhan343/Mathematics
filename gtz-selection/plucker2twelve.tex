@@ -1,0 +1,286 @@
+\subsection{The twelve-contact angular systems}\label{sec:twelve}
+
+In this subsection we use the same normalization and cycle
+polynomials as in Theorem~\ref{th:pentad}. We work at a mass
+minimizer with the largest possible contact count among all
+minimizers. This property is preserved by the complementary
+construction in Proposition~\ref{prop:contact-dual}, which
+takes every contact to its complementary triple. Suppose this
+count is twelve. All contact blocks on either side have rank two
+by Proposition~\ref{prop:rankone-twelve}.
+
+\begin{lemma}\label{lem:twelveassign}
+At twelve contacts the determinant bits and the compatible
+words $b$ in Theorem~\ref{th:thirteen} can be chosen with the
+following additional properties.
+\begin{enumerate}
+\item The determinant bits on the contacts extend to the signs
+of all twenty nonzero ordered minors of a real six-row frame,
+using increasing order for each triple.
+\item For each group of contacts, its six signs $b$ occur as
+the signs of a vector in the column space of this same frame.
+For each member $S$ of the group, flipping those signs precisely
+on $S$ gives the signs of a vector in the orthogonal complement.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use $x=x^S$ and $y=Hx$ from Section~\ref{sec:signcontact}.
+They can be taken identical throughout each group. Both have
+at least two nonzero entries, by positivity of the diagonal of
+$G$ and negativity of the diagonal of $G^{-1}$.
+In the notation of Proposition~\ref{prop:rankone-thirteen},
+\[
+ Px=Wx+y,\qquad P'D^{-1}y=WD^{-1}y-Dx.
+\]
+The range of $P'$ is a positive diagonal rescaling of the
+orthogonal complement of the range of $P$, by the formula
+for $P'$ there. Thus the two asserted sign patterns are
+attained on the nonzero coordinates. There are at most two
+zero coordinates. In either subspace their values can be set
+independently by a small perturbation of the vector there.
+Indeed any two rows of the corresponding basis matrix are
+independent by independence of their outer products.
+Consequently any choices on the zeros are allowed, including
+the choices needed for a common group word. The vectors with
+the flipped signs may be different for different members.
+
+Now perturb $U$ slightly so every triple minor is nonzero.
+This is possible since the product of these minors is a nonzero
+polynomial. The contact determinants keep their signs, and
+orthogonal projections onto both subspaces vary continuously.
+Projecting the finitely many vectors above into their respective
+new subspaces preserves all their strict signs.
+\end{proof}
+
+Here is the enumeration for which \lean{experiments/plucker2twelve.py}
+provides the code. Encode signs by bits, and express an ordered
+minor as $[ijk]$, extending from increasing order by antisymmetry.
+By row sign changes make the signs on $012,013,014,015,023,123$
+positive. The map from the six row bits to these six sign changes
+is invertible over $\mathbb F_2$, also checked by enumeration.
+For every five distinct indices require mixed signs in the
+three terms of the identity
+\[
+ [iab][icd]+[iac][idb]+[iad][ibc]=0 .
+\]
+One ordering of $a,b,c,d$ suffices. Of $2^{14}$ assignments,
+$372$ survive. We need only this necessary test.
+
+For each assignment, test all $64$ six-sign words $z$ by the
+following rule on every four-set $L=\{i_0<i_1<i_2<i_3\}$.
+The four products
+\[
+ (-1)^j [L\setminus\{i_j\}]\, z_{i_j},\qquad 0\le j\le3 ,
+\]
+must have mixed signs, since replacing $z_{i_j}$ by the
+actual coordinates gives a zero sum by cofactor expansion.
+For the complementary space use the signs of
+$(-1)^{\sum_{i\in T}i}[T^c]$ at $T$, by complementary minors
+of an orthogonal matrix, up to an immaterial global sign.
+For every surviving assignment, each list has $32$ words
+and they are disjoint, as checked by the calculation.
+Use both tests on the words in Lemma~\ref{lem:twelveassign}.
+
+Enumerate the families of twelve triples, the groups of repeated
+lines, the compatible words satisfying \eqref{eq:contactparity}
+and the angular equations just as in Theorem~\ref{th:thirteen},
+now using the preceding additional tests. Within each grouping
+identify systems related by switching the six labels. This can
+be done by traversing edges in order of the equation supports
+and making the first coefficient on each new spanning-forest
+edge positive. An unused edge is still unconstrained, so is
+not given any angular restriction at this stage. The system
+counts after linear elimination and the constant-coordinate tests
+are as follows, with columns giving the free dimension.
+\[
+\begin{array}{c|rrrrr}
+ \text{equations}&0&1&2&3&4\\ \hline
+ 12&0&0&0&3290&96\\
+ 13&0&0&3379&264&0\\
+ 14&0&1430&496&0&0\\
+ 15&128&384&0&0&0
+\end{array}
+\]
+Of the $9467$ systems, $145$ have an unused pair. On $124$ of
+these a pentad is identically zero, and on two more the gap
+\eqref{eq:pentad-gap} is identically zero. As before the identities
+extend by polynomiality to unrestricted real values on unused
+pairs. Lemma~\ref{lem:uncovered} and the calculation following it
+dispose of the nineteen remaining systems with an unused pair.
+
+On the covered systems impose the angular bounds and the strict
+omission tests, by the same closed-cell construction as in
+Theorem~\ref{th:thirteen}. In dimension four use integer
+elimination to test independence of three common supporting
+hyperplanes. There are $4795$ resulting cells and $1154$ after
+identifying vertex sets by signed permutations.
+
+\subsection{An interval test for three or fewer angular variables}
+\label{sec:angularinterval}
+
+For the lower-dimensional cells we describe the exact verification
+method in \lean{experiments/plucker2cells.py}. Write
+\[
+ S=\sum_i f_i,\quad B_i=S-4(f_i+h_i),\quad
+ C_5=\sum_{j\ne5} f_jG_{5j}^2-f_5-2h_5 .
+\]
+At a counterexample, Theorem~\ref{th:pentad} requires all twelve
+numbers $f_i,B_i$ to be strictly of one sign. Moreover
+$f_5 C_5=\lambda^2-(x_5+u_5)^2>0$ since $|u_5|\le\lambda$
+and $-\lambda<x_5+u_5<\lambda$.
+Thus it suffices to
+certify $\Delta\ge0$ on a cell, or to find one of these thirteen
+functions nonnegative and one nonpositive throughout the cell.
+An identically vanishing function suffices for both signs.
+
+\emph{Reduction to one variable.}
+Use the Fourier expansion of Theorem~\ref{th:thirteen}. Cover
+the cell by simplices with its vertices. In dimension three
+one may join a vertex to each opposite facet triangulated by a
+fan, using the analogous construction in dimension two. To find
+the facets test all triples for a supporting plane, or all pairs
+for a supporting line in dimension two. Empty interior is
+handled by passing to the affine hull. In a simplex with
+barycentric variables $y_j$ a Fourier term has the form
+\[
+ c\exp\Big(\mathrm i\pi\sum_j a_jy_j\Big),
+ \qquad \sum_j y_j=1,
+\]
+with $a_j$ rational. Merge two vertices numbered $i,j$ by
+holding $v=y_i+y_j$ fixed and eliminating $y_j$ on $[0,v]$.
+The frequencies of this variable are $a_j-a_i$. Choose
+$\delta\in(0,2)$ of which these are integer multiples.
+Apply the chord formula in Theorem~\ref{th:thirteen} with
+$1/q=\delta$. It only needs $\delta v<2$ and integral frequency
+indices. The remaining coefficients are again Fourier sums,
+now in barycentric variables including $v$. Repeat until the
+last interval. The order can be chosen to reduce intermediate
+degrees. It suffices to prove nonnegativity of the real part of
+each final coefficient on $[0,1]$.
+
+\emph{Last interval.}
+The high common denominators of some frequencies make it useful to
+switch to Taylor bounds in this step. Write the function as
+\[
+ F(t)=\sum_{k,r} c_{k,r}\cos\bigl(\pi(kt+r)/n\bigr)
+\]
+with integers $c_{k,r}$ and $0\le r<n$. On the left half put
+$t=z/2$, $0\le z\le1$. The right half is handled by first replacing
+$t$ by $1-t$. Choose $J$ from $44,68,96$. For each term let
+$\theta=\pi r/n$, $\alpha=\pi|k|/(2n)$ and
+$\eta=\operatorname{sgn}(k)$ with $\eta=1$ allowed at $k=0$.
+Use the Taylor polynomial of degree $J-1$ at $z=0$ and express
+it in the degree-$J$ Bernstein basis
+$\binom Jh z^h(1-z)^{J-h}$. The individual cosine coefficient at
+index $h$ is
+\begin{equation}\label{eq:taylorangular}
+ \sum_{j=0}^{\min(h,J-1)}
+    \binom hj \frac{\alpha^j}{(J)_j}
+    \cos(\theta+\eta j\pi/2),\qquad
+    (J)_j=\frac{J!}{(J-j)!}.
+\end{equation}
+This follows directly from the binomial theorem. Taylor's theorem
+bounds the error in the function by $\alpha^J z^J/J!$. Thus
+subtracting $\sum |c_{k,r}| \alpha^J/J!$ from the last summed
+coefficient alone gives a minorant. If all its Bernstein
+coefficients are nonnegative the test succeeds.
+
+\emph{Integer enclosures.}
+Here are the error details for replicating this calculation.
+Put $M=2^{160}$, $A=\sum |c_{k,r}|$ and use the bounds on
+$\pi$ and cosines from Section~\ref{sec:thirteen}.
+The program checks $n\le32768$ and $|k|\le12n$. It rounds the
+trigonometric constants in \eqref{eq:taylorangular} to multiples
+of $1/M$ with absolute error at most $2/M$. Compute
+\[
+ \widehat\alpha=\frac{|k|}M
+       \left(1+\left\lfloor\frac{M\pi_{\rm hi}}{2n}\right\rfloor\right),
+ \qquad t_0=M,\qquad
+ t_{j+1}=\left\lfloor \frac{t_j\widehat\alpha}{J-j}\right\rfloor .
+\]
+Then $\alpha\le\widehat\alpha<19$ and
+$\widehat\alpha-\alpha\le2^{20}/M$. Also
+\[
+  \left|t_j/M-\widehat\alpha^j/(J)_j\right|\le 2^{28}/M ,
+\]
+since each rounding error propagated $l$ steps is multiplied by
+at most $19^l/l!$ and $e^{19}<2^{28}$. Replacing $\alpha$ by
+$\widehat\alpha$ in a whole sum \eqref{eq:taylorangular} costs
+at most $2^{20}e^{19}/M$ by differentiation and
+$\binom hj/(J)_j\le1/j!$. Rounding the trigonometric constants
+costs at most $2e^{19}/M$. The error from the recurrence then costs
+at most $2^{J+29}/M$ by summing binomial coefficients. For the last
+coefficient one can subtract $(t_J+1)/M$ per absolute multiplier
+and allow $2^{28}/M$ additional error. Thus
+\[
+             A\,2^{J+34}/M
+\]
+is a valid total error allowance per summed coefficient.
+The arithmetic uses integers at scale $M^2$. For speed the
+unadjusted coefficients are packed at spacing $640$ bits with
+a half-base offset when unpacking. The checked bound
+$A M^2 2^{J+34}<2^{639}$ excludes overlap, since the same estimates
+bound the absolute values of the packed coefficients.
+
+For a leading run of coefficients before index $J$ the test may
+also verify exact vanishing. At index $h$ with the preceding
+moments zero it suffices to verify
+\[
+ \sum_{k,r} c_{k,r} k^h
+         \bigl(Z^r+(-1)^h Z^{-r}\bigr)=0,\qquad Z=e^{\mathrm i\pi/n}.
+\]
+This is the $h$-th derivative test, and uses reduction modulo
+$\Phi_{2n}$ as before. An entire zero function can instead be
+recognized by the same reduction at each frequency after pairing
+opposite frequencies.
+
+\begin{theorem}\label{th:twelve}
+Every minimizer in Theorem~\ref{th:curvature} has at most eleven
+contacts. Thus a failure of $\mathcal B_3$ would yield a solution
+of the pentad test in Theorem~\ref{th:pentad} having between seven
+and eleven singular positive semidefinite triples.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{th:thirteen} already gives the upper bound twelve.
+If attained, a minimizer with twelve contacts has maximum count.
+Apply Proposition~\ref{prop:rankone-twelve} and
+Section~\ref{sec:twelve}. All pairs must be covered. Of the $1154$
+cell representatives, Lemma~\ref{lem:dualfour} excludes the $27$
+with four free angles.
+
+For speed, group the $1154$ representatives by contact family up
+to permutation. For a minimizer, the complementary family must
+occur as well by Proposition~\ref{prop:contact-dual}. Thus it
+suffices to test one of each such pair of families. Choose the
+one with fewer representatives, breaking ties by the smaller
+family bit mask, with bits in lexicographic order of triples
+starting at the least significant bit. For a self-complementary
+family retain the whole family. Exclude the four-angle cases
+already handled. There remain $692$ representatives.
+
+The exact calculation is reproduced by
+\lean{python3 -IB experiments/plucker2check.py -j 2}, which
+also runs the unused-pair and four-angle computations. The
+untrusted choices in \lean{experiments/plucker2hints.py} specify
+which two functions to test for the sign criterion, with
+indices $0$--$5$ for $f_i$, $6$--$11$ for $B_i$ and $12$ for
+$C_5$. They affect only the search order. Every indicated
+inequality is verified from scratch. The results are
+\[
+\begin{array}{l|r}
+ \text{certificate}&\text{representatives}\\ \hline
+ \text{identically zero pentad}&331\\
+ \text{identically zero gap}&15\\
+ \text{two opposite weak signs}&277\\
+ \text{nonnegative gap by interpolation}&69
+\end{array}
+\]
+There are $118184$ terminal half-interval tests in these
+lower-dimensional calculations. This contradicts all possibilities
+from Section~\ref{sec:twelve} and proves the theorem.
+\end{proof}
+
+This proof uses exact integer computations external to Lean. It
+does not exclude all contact counts from seven to eleven.

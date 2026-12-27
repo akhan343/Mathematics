@@ -1,0 +1,153 @@
+\section{A sharp five-direction criterion in rank three}\label{sec:coherence}
+
+\begin{theorem}\label{th:five}
+Let $v_1,\ldots,v_5$ be real unit vectors in $\R^3$. If
+$\max_{i\ne j}|\ip{v_i}{v_j}|\le 1/\sqrt3$, then some triple has
+Gram matrix at least $I_3/3$ in the positive semidefinite order.
+The coherence threshold $1/\sqrt3$ cannot be increased.
+\end{theorem}
+
+No tightness assumption is needed. In particular, suppose five rows
+of $A$ have squared norms at least $s>0$ and their normalized directions
+satisfy Theorem~\ref{th:five}. The selected square matrix has
+$A_I^\T A_I\succeq sI_3/3$, by equality of the two Gram spectra
+before restoring row lengths. This proves \eqref{eq:weighted} whenever
+$\sum_i w_i a_i a_i^\T\preceq sI_3/3$, writing the rows as $a_i^\T$.
+For the ordinary GTZ problem it suffices to take $s=3/n$.
+Given the five rows, ten triple tests suffice.
+
+\begin{proof}
+Set $c=1/\sqrt3$, $d=1/3$, $k=\sqrt3-1$.
+For the three pairwise scalar products $x,y,z$ of a triple put
+\[
+ F(x,y,z)=x^2+y^2+z^2-3xyz.
+\]
+The shifted Gram matrix has diagonal $2/3$, positive two-by-two
+principal minors, and determinant $\frac23(4/9-F)$. Suppose every
+triple fails, so $F>4/9$ throughout.
+
+Call an edge small when its absolute scalar product is less than $d$.
+A triangle with all edges small is impossible since $3d^2+3d^3=4/9$.
+A triangle with positive sign product must have precisely one small
+edge. Indeed on each of the boxes $[d,c]^3$ and $[0,d]^2\times[d,c]$
+the maximum of $F$ occurs at a corner by separate convexity, and
+every corner value is at most $4/9$. The same argument works with a
+zero scalar product assigned either sign.
+Two more inequalities for edge magnitudes will be used.
+\begin{enumerate}
+\item In a positive triangle with small edge $a$ and large edges $b,e$,
+\begin{equation}\label{eq:cohpos}
+ b+e>c+d+ka .
+\end{equation}
+Put $z=b+e-c\ge0$. Since $(c-b)(c-e)\ge0$, $be\ge cz$,
+so $F(a,b,e)\le F(a,c,z)$. At $z=0$, $F(a,c,z)\le4/9$.
+At $z=d+ka$ the function of $a$ is convex and equals $4/9$ at both
+$0$ and $d$. Convexity in $z$ gives \eqref{eq:cohpos}.
+\item For two small edges $a,b$ and a large edge $e$,
+$a+b+e>c+d$. In fact $F\le (a+b)^2+e^2$ since $3e\le2$.
+If $a+b\le c+d-e$, the right side is at most $c^2+d^2=4/9$
+by convexity on $d\le e\le c$.
+\end{enumerate}
+
+Encode each signed edge by $\pm1$ for small and $\pm2$ for large.
+Permuting vertices and switching signs at vertices preserve the
+triangle restrictions. The following finite check uses only the two
+restrictions on the number of small edges. Every labeling contains
+one of the following patterns after switches and permutation.
+The table lists edges in lexicographic order, on four or five vertices.
+\[
+\begin{array}{ll}
+\text{Nonpositive} & \text{all ten signs negative}\\
+\text{Clique}&(-2,-2,-2,-2,-2,-2)\\
+\text{Single}&(1,-2,-2,-2,-2,-2)\\
+\text{Path}&(1,-2,-2,1,-2,1)\\
+\text{Cycle}&(-2,1,1,-2,1,1,-2,-2,-2,-2)\\
+\text{Two}&(-2,1,-2,-2,1,-2,-2,-2,-2,-1)\\
+\text{Large}&(-2,-1,-2,-2,-1,-2,-2,-2,2,-1).
+\end{array}
+\]
+For reproducibility, switch the first four incident edges to negative.
+Loop over the $2^{10}$ magnitude choices and $2^6$ remaining sign choices,
+discarding every labeling with an all-small triangle or a positive
+triangle having other than one small edge. This leaves $1090$.
+For each pattern on $m$ vertices, test all injections into the five
+slots and all $2^{m-1}$ switches fixing the first sign.
+The program \path{experiments/critical_coherence.py} checks coverage
+and the integer determinants below.
+The Lean proof takes a smaller route through the cases.
+After fixing a positive triangle with its unique small edge, switch
+the remaining two vertices to have negative signs toward the vertex
+opposite that edge. Of the $32$ ways each remaining vertex can join
+the triangle, six survive the triangle and four-vertex tests.
+The $6^2\cdot4=144$ completions are discharged in
+\lean{RA18.SharpCases} by explicit applications of inequalities.
+The code generator \path{experiments/critical_generate.py} supplies
+proof terms that Lean checks without trusting the generator.
+
+We exclude these patterns in turn. Write $g_{ij}=\ip{v_i}{v_j}$
+in the switched configuration.
+\begin{enumerate}
+\item \emph{Nonpositive.}
+Since $\sum_{ij}g_{ij}\ge0$ and $g_{ij}^2+cg_{ij}\le0$ off the
+diagonal, $\sum_{ij}g_{ij}^2\le 5(1+c)<25/3$.
+The reverse bound follows by applying Cauchy--Schwarz to the eigenvalues
+of $\sum_i v_i v_i^\T$, whose trace is five.
+\item \emph{Clique.} The squared norm of the four-vector sum is at most
+$4-12d=0$. Equality forces every edge magnitude to equal $d$, giving
+$F=4/9$.
+\item \emph{Single.} Write $a$ for the small magnitude.
+Twice applying \eqref{eq:cohpos} gives
+$-\sum_{i<j}g_{ij}>2(c+d)+d+(2k-1)a>2$
+on these four vertices. Their sum would have negative squared norm.
+\item \emph{Path.} Multiply the four-by-four Gram matrix by twelve.
+The positive entries above the diagonal belong to $[0,4]$ and
+the negative ones to $[-7,-4]$. Its determinant is concave in each
+individual symmetric off-diagonal pair, since the quadratic coefficient
+is the negative of the complementary two-by-two principal minor.
+At the $64$ corners its minimum is $833$. This contradicts rank at most three.
+\item \emph{Cycle.} Let $T$ be the sum of the four small magnitudes
+and $X=-\sum_{j=1}^4g_{j5}$. Summing \eqref{eq:cohpos} gives
+$2X>4(c+d)+kT$. Therefore
+\[
+ \left\|\sum_{j=1}^4v_j+4c v_5\right\|^2
+ <4+16c^2-4d+2T-4c\bigl(4(c+d)+kT\bigr)\le0.
+\]
+The upper bound is increasing in $T$ and vanishes at $T=4d$.
+\item \emph{Two.} Let $T=g_{13}+g_{23}$.
+Apply \eqref{eq:cohpos} to each of these two edges with each
+of vertices four and five. The edges $34$ and $35$ are counted twice.
+It follows that
+$-\sum_{i<j}g_{ij}>4(c+d)-2c+d+(2k-1)T>5/2$,
+again impossible.
+\item \emph{Large.} Put $X=v_3+v_5$, $Y=v_1+v_2+v_4$,
+and $T=|g_{13}|+|g_{23}|+|g_{45}|\le1$.
+Each triangle through $35$ is positive, so \eqref{eq:cohpos} yields
+$-\ip{X}{Y}>1+\sqrt3 T$ after subtracting the three copies
+of $g_{35}\le c$ and adding the small magnitudes.
+The triangle $123$ has two small edges, so
+$-g_{12}>c+d-T$ and $\norm{Y}^2<1-2c+2T$.
+Using $\norm{X}^2\le2+2c$ gives
+$\norm{X+2Y}^2<2-6c+(8-4\sqrt3)T\le10-6\sqrt3<0$.
+\end{enumerate}
+
+For sharpness take $0<\epsilon<1/12$ and the following five vectors,
+using both signs in the first and third lines:
+\[
+\begin{aligned}
+ v_{1,2}&=\left(\sqrt{(1+\epsilon)/2},\ \pm\sqrt{(1-\epsilon)/2},\ 0\right),\\
+ v_3&=\left(0,-\sqrt{2/3},\sqrt{1/3}\right),\\
+ v_{4,5}&=\left(-\sqrt{2/3+\epsilon},\ 0,\ \pm\sqrt{1/3-\epsilon}\right).
+\end{aligned}
+\]
+Define nonnegative $a,b,t$ by $a^2=(1+\epsilon)(2/3+\epsilon)/2$,
+$b^2=(1-\epsilon)/3$, $t^2=1/9-\epsilon/3$ and let $w=1/3+2\epsilon$.
+The coherence tends to $c$ from above. For $345$, $F=4/9+\epsilon+2\epsilon^2$.
+For $i45$ with $i=1,2$, $F-4/9=(2/3-w)(3a^2-2/3-w)>0$.
+For $i34$ and $i35$ it suffices that
+$a^2+b^2+t^2-3abt\ge4/9+\epsilon/6+\epsilon^2/2$,
+which follows from $a^2 b^2 t^2\le1/81$.
+Finally, $F\ge(2-3\epsilon)b^2>4/9$ on every triple containing
+$12$. This proves sharpness for the five-direction criterion alone.
+The construction imposes no Parseval condition and gives no disproof
+of GTZ.
+\end{proof}

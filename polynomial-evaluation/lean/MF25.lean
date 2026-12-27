@@ -1,5 +1,7 @@
 module
-public import MF25.Witness
+public import MF25.Frontier
+public import MF25.Attainment
+public import MF25.GenericExact
 public import MF25.Histories
 #print axioms MF25.generic_output
 #print axioms MF25.Frame.overshoot
@@ -16,3 +18,18 @@ public import MF25.Histories
 #print axioms MF25.History.count
 #print axioms MF25.History.complete
 #print axioms MF25.History.in_table
+#print axioms MF25.upper_log
+#print axioms MF25.Screen.bound
+#print axioms MF25.six_gap
+#print axioms MF25.seven_upper
+#print axioms MF25.seven_forbidden
+#print axioms MF25.eight_upper
+#print axioms MF25.MonicBox.exact
+#print axioms MF25.seven_alternatives
+#print axioms MF25.attainment
+#print axioms MF25.Universal.all_outputs
+#print axioms MF25.outputs_semialgebraic
+#print axioms MF25.covered_iff_genericExact
+#print axioms MF25.greatest_genericExact
+#print axioms MF25.sign_test
+#print axioms MF25.finite_sign_test

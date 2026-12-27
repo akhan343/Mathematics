@@ -1,0 +1,149 @@
+\subsection{Four free angles and complementary signs}
+\label{sec:dualfour}
+
+\begin{lemma}\label{lem:dualfour}
+In the enumeration of Section~\ref{sec:twelve}, none of the
+$27$ closed cell representatives with all pairs covered and four
+free angles can arise from a maximum-contact minimizer with
+twelve contacts.
+\end{lemma}
+
+\begin{proof}
+The checks below use
+\lean{python3 -IB experiments/dualstress_four.py}. They are
+exact integer and rational computations outside Lean.
+All twelve equations have triangular support. In each of the $27$
+representatives the vertex mean satisfies $|z_{ij}|<1$ for all
+pairs. A repeated null line would have imposed an identically
+saturated pair on its whole cell, also after permutation and
+switching. Thus the system associated to the actual groups has no
+repeated lines. Passing between identical closed cells is harmless
+here. At the vertex mean the omitted comparisons are strict by
+the clipping test. The contact triangles and their switched
+equations are therefore determined by the cell, since each
+contact block has rank two with a unique kernel sign pattern up
+to reversal at that point.
+
+There can be no repeated line in the complementary system either.
+Indeed a repetition on two adjacent complementary triples makes
+their common complementary probe vanish at the exchanged indices.
+The second equation of \eqref{eq:probe-dual} then gives the same
+primal evaluation vector on both triples, forcing a primal
+repetition.
+
+\emph{The unique row relation.}
+Exact elimination gives a single dependence of the angular rows.
+On its support, every used pair occurs at least twice, both for
+the triples and for their complements. Thus at an actual minimum
+all these pairs would be positive definite by the distinct-line
+argument in Section~\ref{sec:signcontact}. In particular every
+contact in the relation is regular.
+
+The angular row dependence therefore gives a dependence of the
+same support among the $dF_t$. Indeed with $H_w=A^\T W A$ one has
+\[
+ \det G_{T,T}
+ = \left(\prod_{i\in T}\frac{w_i}{P_{ii}-w_i}\right)
+      \frac{\det M_T}{\det H_w}
+\]
+by the square Gram comparison. At a contact of rank two,
+$d\det M_T$ is a nonzero multiple of $dF_t$ by the adjugate
+formula. In the three angle variables the determinant on the left
+vanishes on the switched plane \eqref{eq:contactangle} near
+the point. Its gradient is nonzero, since its adjugate is a
+nonzero multiple of the outer product of the null vector,
+all coordinates of that vector are nonzero, and each cosine
+has nonzero derivative there. Differentiating in $(A,w)$ now
+gives the assertion.
+
+There are ten representatives with relation support of size
+eight, and five of size twelve. Theorem~\ref{th:dualcircuits}
+excludes these. The other twelve have support of size ten,
+covering every pair twice. Their common contact family is
+\[
+ 014,015,023,025,034,123,124,135,145,235,245,345 .
+\]
+Every pair is positive definite in both systems.
+
+\emph{Complementary signs.}
+For four of these representatives we pass to the complementary
+problem. Let $r$ span the kernel on $T$, extended by zero.
+The vector $Gr$ is supported on $T^c$ and is a kernel vector
+of $(G^{-1})_{T^c,T^c}$ there. By the inverse formula in
+Proposition~\ref{prop:rankone-thirteen}, the complementary
+normalized contact block is congruent by positive diagonal
+scaling to the negative of this inverse block. Thus the signs
+of $Gr$ on $T^c$ give the complementary angular equation.
+
+Here the signs can be read at the vertex mean. For each
+$\ell\notin T$, write $T=ijk$ with $ij\ell$ also a contact.
+Such a choice always exists in this family. Write
+$q_{jk}=\operatorname{sgn}(r_j r_k)$, and use $q'_{j\ell}$
+for the corresponding pair sign in $ij\ell$. With
+$\theta_{ij}=(1+z_{ij})/2$, set
+\[
+ \delta=\theta_{ik}-q_{jk}q'_{j\ell}\theta_{i\ell}.
+\]
+Realize the two planar Gram triples on the same oriented pair
+$i,j$, placing $i$ at angle zero and $j$ at $\pi\theta_{ij}$.
+The sign of the sine of the angle for $k$ is $-q_{jk}$ by the
+linear dependence, with the analogous rule for $\ell$.
+The resulting planar inner product of $k,\ell$ is
+$\cos(\pi\delta)$, giving
+\[
+ (Gr)_\ell=r_k\bigl(G_{k\ell}-\cos(\pi\delta)\bigr).
+\]
+The difference cannot vanish on the part of the cell satisfying
+strict pair and omission tests. Otherwise the four vectors
+would realize the whole four-set in a plane, contrary to its
+having an omitted triple. The strict region is convex, so the
+sign is constant there. At the vertex mean it is computed by
+comparing $\theta_{k\ell}$ with the distance of $\delta$ to
+$2\mathbb Z$. Relabel and switch the resulting complementary
+system and apply the same angular clipping with strict pair
+comparisons. Each of the four systems gives a single closed cell.
+
+\emph{Four-dimensional trigonometric checks.}
+In six original cells and three complementary cells the
+certificates give $f_0\le0$ and $f_3\ge0$ in the labels of the
+tested system. This contradicts the common strict sign from
+Theorem~\ref{th:pentad}. In two original cells and one
+complementary cell they give $\Delta\ge0$, contradicting
+\eqref{eq:pentad-gap}. These tests use five vertices at a time.
+The only six-vertex cell tested directly has, in the program's
+order starting at zero, $2v_2+4v_5=3v_3+3v_4$. It is covered
+by the two hulls omitting $v_2$ and $v_5$, respectively,
+by subtracting a suitable multiple of the relation from
+any convex combination.
+
+For completeness, the generalization of the chord interpolation
+in Section~\ref{sec:thirteen} to these hulls is as follows.
+Write $v=\sum_i\lambda_i v_i$ with $\lambda_i\ge0$,
+$\sum_i\lambda_i=1$. After clearing denominators the expression
+to certify is the real part of a finite sum
+\[
+ \sum_b c_b\exp(\mathrm i\pi b^\T\lambda/n),
+ \qquad c_b\in\mathbb Z,\quad b\in\mathbb Z^k .
+\]
+One may negate $b$ or add $n$ to all its coordinates, in the
+second case negating $c_b$. For two indices $i,j$ choose a
+common divisor $0<g<2n$ of all $b_i-b_j$. Set
+$a=(b_i-b_j)/g$, $d=\max_b|a|$, and
+$y=\lambda_i+\lambda_j$. Along this segment replace
+$\exp(\mathrm i\pi g\lambda_i/n)$ by $W/\bar W$ with
+\[
+ W=(1-u)+u\exp(\mathrm i\pi gy/(2n)),\qquad 0\le u\le1 .
+\]
+The chord avoids zero and sweeps the required arguments.
+Multiplication by $|W|^{2d}$ replaces the variable power by
+$W^{d+a}\bar W^{d-a}$. Expand in $u^l(1-u)^{2d-l}$.
+For a term with phase multiplier
+$\exp(\mathrm i\pi tgy/(2n))$, the new denominator is $2n$,
+the coordinate at $y$ is $2b_j+tg$, and all unaffected
+coordinates double. This gives the same problem in $k-1$
+barycentric coordinates for each coefficient separately.
+At the last step use the rational cosine bounds and exact
+cyclotomic zero test of Section~\ref{sec:thirteen}. Nonnegativity
+of all terminal real parts proves the required signs on the
+whole hull.
+\end{proof}

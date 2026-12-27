@@ -1,0 +1,122 @@
+\subsection{Excluding repeated lines at eight contacts}
+\label{sec:eight-distinct}
+
+\begin{lemma}\label{lem:zero-edge}
+At a minimizer with the fewest contacts, choose one nonzero
+null probe $x_T$ at each contact. If $ij$ lies in at least one
+contact and
+\[
+                (a_i^\T x_T)(a_j^\T x_T)=0
+                \quad\text{whenever }ij\subset T ,
+\]
+then the product in \eqref{eq:edge-product} is strictly positive.
+This also holds on the complementary side with the complementary
+probes.
+\end{lemma}
+\begin{proof}
+Vary just $G_{ij}=G_{ji}$ in Lemma~\ref{lem:dualchart}. In a
+contact containing the pair the corresponding kernel vector for
+$G_{T,T}$ has entries proportional to the row evaluations by
+positive diagonal factors, as in the proof of
+Theorem~\ref{th:rankone-eight}. At least two of the three
+entries are nonzero, since the diagonal entries of $G$ are one.
+Thus exactly one of the two entries at $i,j$ vanishes.
+The fixed vector still has quadratic value zero for all values
+of the parameter, but ceases to be a kernel vector as soon as
+the parameter changes. The block therefore has a negative
+direction. The other contacts are preserved and noncontacts keep
+negative tests for small changes.
+
+The mass has strictly positive second derivative in this
+parameter. Indeed the quotient calculation in
+Lemma~\ref{lem:uncovered} applies locally without alteration,
+since it needs only feasibility along the parameter line.
+A zero second derivative at the minimum would make the quotient
+locally constant and produce a minimizer with fewer contacts.
+Also $M_{ij}=0$ in the notation of
+Proposition~\ref{prop:edge-hessian}, by the same decomposition
+using \eqref{eq:contact-parseval}, since every incident term
+vanishes. Hence the expansion \eqref{eq:edge-hess} and
+the continuity and invertibility argument of
+Corollary~\ref{cor:edge-strict} give the strict product claim.
+The complementary minimizer has the same count, and the product
+is unchanged by interchanging the two designs.
+\end{proof}
+
+\begin{theorem}\label{th:eight-distinct}
+If the minimum of Theorem~\ref{th:curvature} is below one and
+the fewest contacts among minimizers is eight, then at every
+eight-contact minimizer the eight paired probe lines are distinct.
+In particular the eight test differentials are independent and
+the stationarity multipliers are unique and strictly positive.
+\end{theorem}
+\begin{proof}
+Suppose the repeated contacts are $012,013$, with common
+paired probe $(x,y)$. The other six contacts have the
+restrictions of Proposition~\ref{prop:balanced-repeat}
+and Corollary~\ref{cor:repeat-joint}. Namely every label has
+degree four, $014,015,023,123$ are absent and some contact
+contains $23$. There are $36$ labelled possibilities. The
+table gives representatives under swaps within $01,23,45$ and
+passage to the complementary system with labels $i\mapsto 5-i$.
+
+The second column lists each pair $ik$, $i\in\{0,1\}$,
+$k\in\{2,3\}$, contained in none of the other six contacts,
+and each pair $mk$, $m\in\{4,5\}$, $k\in\{2,3\}$, meeting
+all six. Each first kind lies in one repeated contact, and
+each second kind lies in one complementary repeated contact.
+Since $Ax,Cy$ vanish at $2,3$, Lemma~\ref{lem:zero-edge}
+applies in all cases.
+\[
+\begin{array}{c|l|rrrr}
+\text{other contacts}&\text{pairs}&1&2&3&4\\\hline
+034,045,125,135,234,245&02,35&120&22&0&0\\
+035,045,124,135,234,245&02,25,34&60&8&0&0\\
+035,045,124,145,234,235&02,13,25,34&30&8&0&0\\
+035,045,125,134,234,245&02,35&120&22&1&0
+\end{array}
+\]
+
+We explain the four successive sign tests. As in
+Lemma~\ref{lem:strictneighbor}, perturb $A$ slightly to make
+all its triple minors nonzero, taking the complementary signs
+for $C$. Write $[ijk]$ and $[ijk]'$ for the signs of the ordered
+minors on the two sides. The signs prescribed by the original data
+in tests 1, 2 and 4 below are nonzero, so one sufficiently small
+perturbation suffices. Use the $372$ assignments modulo row
+switches from that lemma.
+\begin{enumerate}
+\item Require positive product in \eqref{eq:edge-product}
+simultaneously on all the listed pairs.
+\item Require $[23i][23i]'$ to have one common sign for
+$i=0,1$ and the opposite sign for $i=4,5$. Indeed $a_2,a_3$
+are independent and $x$ is normal to them. Thus $[23i]$
+is the sign of $a_i^\T x$ up to a common factor.
+The complementary argument with $y$ and
+\eqref{eq:probe-dual} gives the assertion. The four evaluations
+on either side are all nonzero.
+\item Exclude signable charts on all eight contacts, as
+in Lemma~\ref{lem:strictneighbor}. The condition of being
+nonsignable persists under small perturbations.
+\item For $k=2,3$, require at every contact obtained by
+replacing $i\in\{0,1\}$ by $m\in\{4,5\}$ in $01k$ that
+\[
+           [01k]\,[(01k)(i\to m)]=[23i][23m] ,
+\]
+where the replacement leaves the row order unchanged. This is
+\eqref{eq:contactsign}, since the kernel entries on a triple
+are positive rescalings of the corresponding evaluations,
+and the entries of the image under the shifted projection off
+the triple are likewise positive rescalings. The exchanged
+evaluations are nonzero and the lines are distinct.
+\end{enumerate}
+The counts of surviving assignments are the last four columns.
+For reproducibility, \lean{experiments/dualstress_simple.py}
+checks all patterns by choosing six of the fourteen available
+triples, and verifies each sign count using integer arithmetic.
+The fourth test leaves none. The remaining conclusions follow
+from Propositions~\ref{prop:saddle-active}
+and~\ref{prop:saddle-distinct}.
+\end{proof}
+
+This exclusion uses a finite sign computation outside Lean.

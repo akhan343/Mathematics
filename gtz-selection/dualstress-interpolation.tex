@@ -1,0 +1,133 @@
+\subsection{An interpolation operator at a contact minimum}
+\label{sec:interpolation}
+
+We give another restriction on the same data. It uses an operator
+on the nine-dimensional space of $3\times3$ matrices. Its definition
+needs only the inverses at the contacts and the paired probes.
+The sign conditions below hold simultaneously on whole subspaces.
+
+\begin{proposition}\label{prop:interpolation}
+Assume the hypotheses of Proposition~\ref{prop:quadJ} and that the
+stationarity multipliers form a point or a segment. Let $n_0$ be the
+number of distinct paired probe lines. For a suitable common choice
+of multipliers $\alpha_t$ the linear operator
+\[
+ \mathcal L(S)=-\sum_t\alpha_t v_t y_t^\T,\qquad
+ v_t=A_{T_t}^{-1} P_{T_t} x_t,\qquad P^\T DC=S
+\]
+is independent of the lift $P$ and has rank at least $15-n_0$.
+For the Frobenius product and $R(f)=A^\T\diag(d_i f_i)C$,
+\begin{align}
+ 2\ip{S+R(\zeta/w)}{\mathcal L(S)}
+   &\ge \tfrac13\norm{S}_F^2
+       &&\text{for all }(S,\zeta)\text{ in \eqref{eq:quadT}},
+       \label{eq:interpolation-weight}\\
+ \ip{R(f)}{\mathcal L(R(f))}
+   &<0 &&\text{if }f\text{ is nonconstant}.
+       \label{eq:interpolation-scale}
+\end{align}
+The ratio $\zeta/w$ is entrywise. Thus the symmetric part of
+$\mathcal L$ has at least five negative and $10-n_0$ positive
+eigenvalues. In particular if the fewest contacts at a minimum is
+eight, the operator at an eight-contact minimum has rank at least
+seven, with at least two positive eigenvalues of the symmetric part.
+\end{proposition}
+
+\begin{proof}
+Every $A_{T_t}$ is invertible by positivity of the target.
+A change of lift by $A B$ adds $B x_t$ to $v_t$, which cancels
+in $\mathcal L$ by \eqref{eq:contact-parseval}. Take the simultaneous
+multipliers of Proposition~\ref{prop:quadJ}.
+Along $A+\tau P,w+\tau\zeta$, with any probe motion of the
+form $x_t+\tau h_t$, the weighted sum of quadratic coefficients
+in the contact tests is nonnegative on \eqref{eq:quadT}.
+Indeed for a matrix path $M_t+\tau E_t+\tau^2 F_t+O(\tau^3)$
+with $x_t^\T E_t x_t=0$, the minimum quadratic coefficient
+over such probe motions is
+\[
+ x_t^\T F_t x_t-(E_t x_t)^\T M_t^+ E_t x_t .
+\]
+In a basis starting with $x_t/\norm{x_t}$, the Schur complement
+shows that this equals the determinant coefficient multiplied by
+$\norm{x_t}^2/\det_+ M_t$. Changing second derivatives of the
+matrix and weight paths while preserving their first derivatives
+does not change the weighted sum of these minima plus the mass
+coefficient, by \eqref{eq:contact-stationarity}. Hence the
+simultaneous assertion follows from \eqref{eq:quadcost}.
+
+Use the motion $h_t=-v_t$ and put $z_t=P x_t-A v_t$.
+This vector vanishes on $T_t$. The observation vector on all
+six rows is
+$A x_t+\tau z_t-\tau^2 P v_t$.
+Thus the quadratic coefficient of its test equals
+\[
+ -\sum_i w_i (z_t)_i^2
+ -2\sum_i\zeta_i(a_i^\T x_t)(z_t)_i
+ -2v_t^\T S y_t ,
+\]
+where the last term uses \eqref{eq:probe-dual}.
+On the support of $z_t$ we have
+$w_i a_i^\T x_t=-d_i c_i^\T y_t$.
+Together with $\sum_t\alpha_t z_t y_t^\T=A\mathcal L(S)$
+this gives
+\[
+   2\ip{S+R(\zeta/w)}{\mathcal L(S)}
+          \ge \sum_t\alpha_t \sum_i w_i (z_t)_i^2 .
+\]
+But $C^\T D z_t=S^\T x_t$, so Cauchy--Schwarz bounds
+$\norm{S^\T x_t}^2$ by
+$\sum_{i\notin T_t}\beta_i$ times the inner sum. This factor
+is less than three, proving \eqref{eq:interpolation-weight}.
+
+For $P=\diag(f)A$ put $u_{it}=a_i^\T x_t$. Stationarity gives
+\[
+   \sum_t\alpha_t\sum_{i\in T_t}\beta_i f_i^2 u_{it}^2
+   =\sum_t\alpha_t\sum_{i\notin T_t} w_i f_i^2 u_{it}^2
+   =\sum_i d_i^2 f_i^2 .
+\]
+Here $a_i^\T v_t=f_i u_{it}$ on $T_t$. Expansion using these
+two equalities gives
+\[
+ -2\ip{R(f)}{\mathcal L(R(f))}
+   =\sum_t\alpha_t\left(
+       v_t^\T M_t v_t+\sum_i w_i(z_t)_i^2\right).
+\]
+The first term is nonnegative and the second sum after weighting
+is at least $\norm{R(f)}_F^2/3$ as above.
+The constant-kernel argument of Theorem~\ref{th:scale-response}
+proves \eqref{eq:interpolation-scale}.
+
+Finally \eqref{eq:quadT} imposes at most $n_0$ equations on
+fifteen variables. Its solution space projects injectively to
+$S$ since the primal probe outer products span by
+Theorem~\ref{th:curvature} and the row outer products are independent.
+The rank bound follows from \eqref{eq:interpolation-weight}.
+At fixed weights at most $n_0-1$ conditions remain by
+$\sum_t\alpha_t x_t y_t^\T=0$. This proves the inertia assertions.
+The eight-contact specialization uses
+Propositions~\ref{prop:saddle-active} and~\ref{prop:saddle-distinct}.
+\end{proof}
+
+There is also a test involving only one $3\times3$ matrix.
+Take any $B$ with $C^\T D B=I$ and set $L_t=A_{T_t}^{-1}B_{T_t}$.
+Writing $\operatorname{cof}$ for the cofactor matrix, define
+\[
+ G=\sum_t \alpha_t
+  \left.\frac{d}{dh}\operatorname{cof}(L_t+h x_t y_t^\T)\right|_{h=0}.
+\]
+This is independent of $B$ since a change adds the same matrix to
+every $L_t$ and $\sum_t\alpha_t x_t y_t^\T=0$.
+On the fixed-weight tangent space,
+\[
+       \ip{S}{\mathcal L(S)}=\ip{\operatorname{cof} S}{G}.
+\]
+Indeed take $P=B S^\T$ and use
+$2\ip{\operatorname{cof} S}{\operatorname{cof} L}
+=\ip{S}{L}^2-\tr((S^\T L)^2)$, obtained by summing
+the principal minors of order two of $S^\T L$. Differentiate
+in direction $x_t y_t^\T$ and use $x_t^\T S y_t=0$.
+If $n_0=7$ then $G$ has rank at least two. For rank one the form
+on the right is, after orthogonal changes, a multiple of one
+two-by-two minor and has positive index two. This contradicts
+positivity on a subspace of dimension at least three.
+These restrictions are conventional proofs.

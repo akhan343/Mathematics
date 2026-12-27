@@ -1,0 +1,134 @@
+\begin{proposition}\label{prop:pair-strict}
+Under the same row bound $\max_i\norm{B_i}\le K/\sqrt D$,
+if either $\limsup H<3$ or the second smallest singular value of $A$
+stays bounded below by a positive constant, then in fact
+$\limsup b(W)/(2D)<1$.
+\end{proposition}
+\begin{proof}
+Suppose equality holds. Take the subsequence giving this limit
+in the preceding proof. We may use $\theta=1+o(1)$ throughout,
+with $\tau=0$ and $G=0$. Keep the notation $u,v,T,c,P,\beta$
+there and put $Q=P^c$. The two selection estimates force
+$c=\sqrt2$ and
+\[
+ D u_i^2\longrightarrow 1/\beta\text{ on }P,\qquad
+ D v_i^2\longrightarrow 1/(1-\beta)\text{ on }Q
+\]
+in proportion, meaning that for any positive tolerance the
+exceptions number $o(D)$. Indeed $c\le\sqrt2$, and the determinant
+test for the second selection would be strict if $c<\sqrt2$ or
+either limiting squared threshold were exceeded. A positive
+fraction above threshold by a fixed amount would still permit
+the choice of $i,j$ in that proof. Convergence in proportion
+now follows from the means and boundedness.
+
+Both row and column norms of $T$ are $O(D^{-1/2})$. For columns
+use $\Lambda=B_0^\T B_0=I-\Sigma_0^2$ and
+$(U_0\Lambda U_0^\T)_{ii}\le\norm{B_i}^2$.
+Also $T_{ii}=O(D^{-1})$ since
+\[
+ T=B_0\Sigma_0 U_0^\T+B_0\Sigma_0^{-1}\Lambda U_0^\T,
+ \qquad (B_0\Sigma_0 U_0^\T)_{ii}=-\sigma u_i v_i
+\]
+by row orthogonality. We claim $\norm{T_{P,Q}}_F$ is bounded
+away from zero. Write $L=(I+T^\T T)^{-1}$. The identities
+$TLT^\T=B_0 B_0^\T$, $I-L=U_0\Lambda U_0^\T$ give, with
+$\tr_P$ the trace restricted to $P$,
+\[
+ \tr_P(TLT^\T+L-I)=\sum_{i\in P}((1-\sigma^2)u_i^2-v_i^2)
+ \longrightarrow1.
+\]
+If $\norm{T_{P,Q}}_F=o(1)$ along a subsequence, zeroing this
+block changes the displayed trace by $o(1)$. Indeed the two
+quadratic terms in $T$ before inversion change by $o(1)$ in
+nuclear norm by $\norm{XY^\T}_*\le\norm X_F\norm Y_F$,
+and the inverse difference identity preserves this bound.
+Here $TLT^\T=I-(I+TT^\T)^{-1}$.
+Yet for a zero block the trace is nonpositive. Writing $E=T_{P,P}$,
+we have $L_{P,P}\preceq(I+E^\T E)^{-1}$ by dropping the
+$Q$ rows before inversion, so
+$\tr_P(TLT^\T+L-I)=\tr((I+E^\T E)L_{P,P})-|P|\le0$.
+
+First choose independent fair signs on $Q$, zero on $P$, writing
+$S_0$ for this diagonal matrix and $R_0=(I+S_0 T)^{-1}$.
+The estimates \eqref{eq:pair-random} still apply by the same
+second moments. We can simultaneously achieve
+\begin{equation}\label{eq:pair-residual}
+ v'=v-TR_0S_0v,\qquad
+ \sum_{i\in P}|u_i|\min(|v'_i|,1/D)\ge\delta/\sqrt D
+\end{equation}
+for a fixed $\delta>0$. To see this, first replace $v'$ by
+$v-TS_0v$. A positive fraction of rows $i\in P$ have
+$\sum_{j\in Q} T_{ij}^2 v_j^2\ge c_0/D^2$ for some fixed
+$c_0>0$. Indeed the sum over $i$ is bounded below by a positive
+multiple of $1/D$ by the block bound and convergence in proportion,
+using the column norm bound on exceptional labels. Each row sum
+is $O(D^{-2})$. By expanding the fourth moment, any Rademacher
+sum with variance $s^2$ has fourth moment at most $3s^4$,
+so by Cauchy--Schwarz has probability at least $1/12$ of
+magnitude at least $s/\sqrt2$. By symmetry, shifting by $v_i$
+preserves at least half this probability.
+Thus the expectation of the left side is at least a fixed
+positive multiple of $D^{-1/2}$. It is at most $D^{-1/2}$
+pointwise, giving a positive probability of the required size.
+Finally $\mathbb E\norm{TS_0TS_0v}^2=O(D^{-2})$. The diagonal
+part has norm $O(D^{-1})$ by the diagonal estimate for $T$,
+and the off-diagonal second moment is bounded by
+$2\sum_{i,j}\norm{Te_i}^2 T_{ij}^2 v_j^2=O(D^{-2})$.
+As $\norm{TR_0S_0v-TS_0v}\le
+\norm{(I+TS_0)^{-1}}_2\norm{TS_0TS_0v}$,
+the replacement costs $O(D^{-1})$ on the chosen event.
+All the moment estimates can be imposed there by choosing large
+fixed constants in Markov's inequality.
+
+Put $u'=R_0^\T u$, $T'=TR_0$, which still has row and column
+norms $O(D^{-1/2})$. Choose signs $S_1$ on $P$ independently,
+zero elsewhere, with diagonal mean $J$ satisfying
+$|J_{ii}|\le\gamma$ and
+\[
+ J_{ii} v'_i=\gamma\,\operatorname{sign}(u_i)\min(|v'_i|,1/D)
+ \qquad(i\in P),
+\]
+where $\gamma>0$ is a sufficiently small fixed number.
+For $Z=S_1-J$, the earlier second moments give simultaneous bounds
+\[
+ \norm{T'ZT'}_F+\norm{(u')^\T ZT'}=O(D^{-1/2}),\qquad
+ \norm{T'Zv'}+|(u')^\T Zv'|=o(D^{-1/2}).
+\]
+Here $\norm{v'_P}=o(1)$ and
+$\norm{u'-u}=O(D^{-1/2})$, so $\norm{u'}_\infty=O(D^{-1/2})$.
+Set $S=S_0+S_1$, $R=(I+ST)^{-1}$. All inverses below are
+uniformly bounded for small $\gamma$, since the centered products
+$(T'Z)^2,(ZT')^2$ tend to zero, and the perturbation by $J$
+is $O(\gamma)$. Resolvent identities give
+\[
+ RSv=R_0S_0v+R_0 S_1(I+T'S_1)^{-1}v'.
+\]
+Consequently
+\[
+ \sqrt D\,u^\T RSv\ge\gamma\delta-O(\gamma^2)-o(1).
+\]
+Indeed replacing the inverse by $I$ in the term with $J$
+costs $O(\gamma^2/\sqrt D)+o(D^{-1/2})$, since
+$\norm{T'S_1v'}=O(\gamma/\sqrt D)+o(D^{-1/2})$ by clipping.
+In the term with $Z$ it costs $o(D^{-1/2})$ by
+$\norm{(u')^\T ZT'}\norm{(I+S_1 T')^{-1}}_2\norm{S_1v'}$.
+The main term now follows from \eqref{eq:pair-residual}.
+
+We have $Ru=u$ since $Tu=0$. Also
+$\norm{u^\T(R-I)}=O(\gamma)+o(1)$ by
+$R=R_0(I+S_1 T')^{-1}$, so $\norm{u^\T R}^2=1+O(\gamma^2)+o(1)$.
+Finally $\norm{TRSv}=O(D^{-1/2})$ by the resolvent formula.
+For the small-output unit input using all single rows with
+these signs, $RSv-Sv=-ST\,RSv=O(D^{-1/2})$, so
+$p=-Sv\,w+O(D^{-1/2})$ and $Tp=O(D^{-1/2})$.
+Equation~\eqref{eq:pair-signal} with $G=0$ gives
+$1=2w^2+o(1)$, hence $|w|\to1/\sqrt2$.
+But $u^\T p=0$ implies $u^\T Rq=(\sigma+u^\T RSv)w$, giving
+\[
+ (\sqrt2+\gamma\delta-O(\gamma^2)-o(1))|w|
+ \le\sqrt D\,|u^\T Rq|\le1+O(\gamma^2)+o(1),
+\]
+impossible for small fixed $\gamma$. All constants in these
+bounds are independent of $\gamma$.
+\end{proof}

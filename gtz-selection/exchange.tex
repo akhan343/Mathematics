@@ -1,0 +1,193 @@
+\section{Exact selection in the realified three-phase tower}\label{sec:realified}
+
+The freedom to take just one real coordinate from a complex row
+can change the optimum at every depth of Holden's construction
+\cite{holden}. We use the standard realification that writes
+each complex coordinate as the ordered pair of its real and imaginary
+parts. Define
+\[
+ V_0 z=(z,z)^\T/\sqrt2,\qquad
+ (V_{k+1}(x,y))_{i,j}
+   =\frac{(V_k x)_i+\omega^j y_i}{\sqrt3},
+ \quad j=0,1,2,\quad \omega=e^{2\pi\mathrm i/3}.
+\]
+The vector $y$ has one complex coordinate per row of $V_k$. Write
+$R_k$ for the realification of $V_k$. Thus $R_k$ has $4\cdot3^k$ rows
+and $2\cdot3^k$ columns.
+
+\begin{theorem}\label{th:realified}
+The columns of $R_k$ are orthonormal and $b(R_k)=2$ for every $k\ge0$.
+There are two complementary selections that each preserve exactly half
+of the squared norm of every input.
+\end{theorem}
+\begin{proof}
+Start by selecting the real part of the first row of $V_0$ and the
+imaginary part of the second. Propagate each decision to all three
+children of the row. These choices and their complements each take
+one coordinate per complex row. For $f=\operatorname{Re}$ or
+$\operatorname{Im}$ and any $p,y\in\C$,
+\[
+ \frac13\sum_{j=0}^2 f(p+\omega^j y)^2=f(p)^2+\frac12|y|^2 .
+\]
+Indeed the linear terms sum to zero, and the squares of the three
+rotated components sum to $3|y|^2/2$. The identity proves the
+half-energy assertion inductively. Adding the complementary identities
+gives the full isometry. For the reverse bound, the range of $R_0$
+contains the all-ones vector. At every step, multiply the previous
+input by $\sqrt3$ and set $y=0$ to obtain an all-ones output again.
+Every selection of half the real rows takes exactly half of its energy.
+\end{proof}
+
+The selections can be generated in linear time in the row count.
+This statement concerns the displayed tower with its specified
+coordinate axes. Independent phase changes of the complex rows can
+alter the available real selections. The theorem and its two explicit
+selectors are verified in \lean{RA18.Holden.optimal}.
+
+\section{An exchange test for a signable basis}\label{sec:exchange}
+
+For a row basis $B=U_I$ let $C=U_{I^c}$ and $T=CB^{-1}$. Call $T$
+\emph{signable} if independent sign changes of its rows and columns
+can make every entry nonnegative. Its support graph has one vertex
+per column and one per row, with edges at nonzero entries. Signability
+is equivalent to a positive product of entry signs around every cycle.
+Indeed propagate the signs along a spanning forest, then test each
+remaining edge on its fundamental cycle. In particular every forest
+support is signable. We call $I$ locally optimal if no single row
+exchange strictly increases $\sigma_{\min}(B)$.
+
+\begin{theorem}\label{th:signable}
+Suppose $T$ is signable. If the support graph is connected and $I$
+is locally optimal, then $\norm{B^{-1}}_2^2\le n$.
+For a globally optimal $I$ the conclusion holds with arbitrary
+support. Consequently every optimal basis of a real counterexample
+would have a support cycle with negative sign product.
+\end{theorem}
+
+\begin{proof}
+Change the signs of the corresponding rows of $U$ so $T\ge0$ entrywise.
+In the coordinates $z=Bx$ the complete observation is $(z,Tz)$.
+The squared inverse norm for the initial selection is $1+c$, where
+$c=\norm{T}_2^2$. First assume the graph connected. Take a nonnegative
+maximizer $a\ne0$ of $\norm{Tz}^2/\norm z^2$ by taking componentwise
+absolute values. Let $b=Ta$. Then $T^\T b=ca$, and $a,b$ are strictly
+positive since a zero would propagate through the graph. Put
+\[
+ p_{ij}=T_{ji}a_i b_j,\quad
+ (Dz)_{ij}=\sqrt{p_{ij}}\left(\frac{z_i}{a_i}
+                   -\frac{(Tz)_j}{b_j}\right).
+\]
+The row and column sums of $p$ are $ca_i^2$ and $b_j^2$.
+Expanding the square gives
+\begin{equation}\label{eq:exchange-energy}
+ \norm{Dz}^2=c\norm z^2-\norm{Tz}^2 .
+\end{equation}
+Here $\ker D=\R a$ by connectedness. Let $\ell_{ij}$ be the diagonal
+of the orthogonal projection onto $\operatorname{range}D$ at $(i,j)$.
+Cauchy--Schwarz gives $(Dz)_{ij}^2\le\ell_{ij}\norm{Dz}^2$, and
+$\sum_{ij}\ell_{ij}=r-1$.
+
+For every exchange $i,j$ local optimality supplies a nonzero $z$
+such that, with $u=z_i$ and $v=(Tz)_j$,
+\[
+ \norm{Dz}^2\le(1+c)(u^2-v^2).
+\]
+This follows by comparing the new selected energy
+$\norm z^2-u^2+v^2$ with $(\norm z^2+\norm{Tz}^2)/(1+c)$.
+The identity
+\[
+ (u/a_i-v/b_j)^2-(a_i^{-2}-b_j^{-2})(u^2-v^2)
+    =(u/b_j-v/a_i)^2
+\]
+now implies
+\begin{equation}\label{eq:edge-test}
+ p_{ij}(a_i^{-2}-b_j^{-2})\le(1+c)\ell_{ij}.
+\end{equation}
+Indeed only $a_i^{-2}>b_j^{-2}$ needs consideration. In that case
+$z$ cannot be a multiple of $a$, so division by $\norm{Dz}^2$ is
+valid. Summing \eqref{eq:edge-test} yields
+\[
+ rc-(n-r)\le(1+c)(r-1),
+\]
+which rearranges to $1+c\le n$.
+
+For arbitrary support, the coordinates $(z,Tz)$ split as an
+orthogonal direct sum over components. A component consisting of
+one selected coordinate has squared inverse norm one, and a zero
+row requires no selection. If $1+c>n$, every component attaining
+$1+c$ exceeds its own row count. By the connected case each of
+these components admits a strictly improving single exchange.
+Making these exchanges simultaneously strictly improves the maximum
+of the component squared inverse norms, contradicting global
+optimality.
+\end{proof}
+
+The two conclusions are checked in \lean{RA18.Exchange.connected}
+and \lean{RA18.Exchange.signable}. In Lean the leverage bound is
+obtained by successively removing orthogonal directions. The sign
+condition is a hypothesis on the indicated basis. No existence of
+an optimal basis with these signs is assumed for general frames.
+
+\begin{example}
+Take the matrix with blocks $I_2$ and
+$T=\left(\begin{smallmatrix}2&2\\2&-1\end{smallmatrix}\right)$
+and normalize its columns on the right. The first basis has squared
+inverse norm $10$ by the eigenvalues $3,-2$ of $T$. For the four
+single exchanges, with unnormalized pair $S$, the determinants
+of $10 S^\T S-(I+T^\T T)$ are $-50,-320,-80,-50$ in lexicographic
+row order. Every exchange worsens the value. Taking both lower
+rows gives squared inverse norm $1+\norm{T^{-1}}_2^2=5/4$.
+The negative four-cycle thus matters for the local statement.
+\end{example}
+
+\subsection{A signed identity for weighted exchanges}
+
+We record a separate determinant form of the test. The following
+identity is proved here by ordinary linear algebra. The Lean results
+above use the unweighted energy argument.
+
+\begin{proposition}\label{prop:exchange-identity}
+Let $B$ be an invertible $r$ by $r$ matrix with rows $d_i^\T$ and
+let $C$ have rows $c_j^\T$. Suppose
+$B^\T W_B B+C^\T W_C C=I$, where $W_B,W_C$ are positive diagonal
+matrices on the respective disjoint row sets, with entries $w_i,w_j$
+and combined trace $s$. Write $T=CB^{-1}$. Suppose the least eigenvalue
+$\lambda$ of $B^\T B$ is simple, with unit eigenvector $x$, and that
+$a=Bx$, $b=Cx$ have no zero coordinates. Put $H=B^\T B-\lambda I$,
+$H_{ij}=H+c_jc_j^\T-d_id_i^\T$. Then
+\[
+ \sum_{i,j}\frac{w_j T_{ji}}{a_i b_j}\det H_{ij}
+     =(\lambda^{-1}-s)\det{}_+ H,
+\]
+where $\det{}_+$ multiplies the nonzero eigenvalues, with empty
+product one.
+\end{proposition}
+\begin{proof}
+Write $H^+$ for the inverse on $x^\perp$, extended by zero on $x$.
+With $v_{ij}=a_i c_j-b_jd_i$, the rank-two determinant formula gives
+\[
+ \det H_{ij}/\det{}_+H=b_j^2-a_i^2-v_{ij}^\T H^+v_{ij}.
+\]
+Indeed replace $H$ by $H+\epsilon xx^\T$ with inverse
+$R=H^++\epsilon^{-1}xx^\T$. The determinant multiplier is
+$(1+c_j^\T R c_j)(1-d_i^\T R d_i)+(c_j^\T R d_i)^2$.
+After cancellation of the terms in $\epsilon^{-2}$, multiply by
+$\epsilon\det{}_+H$ and take the limit.
+
+For $\rho_{ij}=w_j T_{ji}/(a_i b_j)$ use $Ta=b$ and
+$T^\T W_C b=(\lambda^{-1}I-W_B)a$. First,
+$\sum_{ij}\rho_{ij}(b_j^2-a_i^2)=r/\lambda-s$.
+Also,
+\[
+ \sum_{ij}\rho_{ij}v_{ij}v_{ij}^\T
+   = B^\T(\lambda^{-1}I-W_B)B-C^\T W_C C=H/\lambda .
+\]
+Taking the trace against $H^+$ gives $(r-1)/\lambda$ and proves the claim.
+\end{proof}
+
+At a local optimum all $\det H_{ij}\le0$, since $H+c_jc_j^\T$ is
+positive definite and removing a rank-one term creates at most one
+nonpositive eigenvalue. Thus if $\lambda^{-1}>s$, at least one
+strictly worsening exchange must have $T_{ji}a_i b_j<0$. This is a
+necessary condition under the hypotheses of
+Proposition~\ref{prop:exchange-identity}.

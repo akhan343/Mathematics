@@ -1,0 +1,89 @@
+\subsection{What the Lean verifier proves}
+\label{sec:sphere-lean}
+
+The finite hypothesis for Theorems~\ref{th:sphere}
+and~\ref{th:sphere-equality} can itself be stated in terms of
+integer computations.  In the namespace \lean{RA18.Sphere},
+\lean{Fixed.of_short} and \lean{Fixed.short_equality} both have
+the premise \lean{Fixed.ShortReplay}.  All other hypotheses
+in the two implications are those of the spherical selection
+problem.  In particular, the formal reduction permits zero masses.
+It obtains six labels by compression and padding and takes account
+of arbitrary signs and permutations.  The conclusion in the
+equality case uses the three midpoint lines characterized by
+\lean{Regular.axis_equiv}.  For unit families, both the implication
+from the tetrahedral configuration to absence of a strict triple
+and the equivalence between absence of a strict triple and the weak
+correlation tests require no cover hypothesis.
+
+Here is the precise finite obligation.  On a root box let $m$
+be $k$ if $k\ge0$ and $-k-1$ otherwise.  The three absolute
+coordinates, scaled by $32$, have lower endpoints $i,j,m$
+and upper endpoints $i+1,j+1,m+1$.  Bound the sum of squares
+and the signed product by these endpoints, retaining the sign
+of $z$.  Delete roots excluded by the two determinant bounds
+or the correlation comparison in \eqref{eq:sphere-domain}
+with $\ge4/9$ in place of $>4/9$.
+The implication justifying this filter and evaluation of its
+surviving list length are kernel checked.  Exactly $1145$ entries
+remain.
+
+Three additional tests avoid replay on another $315$ of these
+boxes.  First, the identity
+\[
+ D=(1-x^2)(1-y^2)-(z+xy)^2
+\]
+implies $(1-i^2/32^2)(1-j^2/32^2)\ge12/25$.
+Second, adding the lower bounds for $D$ and for
+$x^2+y^2+z^2+3xyz$ gives $xyz\ge-17/225$.  For $k<0$
+we therefore require $ij(k+1)/32^3\ge-17/225$.
+Finally, $x^2+y^2+z^2+3xyz$ is convex in each variable
+separately, so some corner must yield at least $4/9$.
+The kernel checks both the validity of the three tests in
+\lean{Fixed.front_ok} and the resulting list length of $830$
+in \lean{Fixed.short_count}.
+The kernel also verifies exact representability of all initial
+midpoint subdivisions.  The external replay processes the
+original grid, so the extra tests save work only in the Lean
+formulation.
+
+For each entry the remaining goal is that some finite tree of
+instructions, of type \lean{Fixed.Page}, passes a Boolean check.
+\lean{Fixed.check_sound} proves the validity of this check for
+arbitrary trees.  Its arithmetic uses unbounded signed integers
+at scale $2^{44}$, with proved bounds for outward rounding,
+reciprocals and square roots.  The formal argument includes
+tensor interpolation for all $27$ inverse controls, normalized
+fourth directions, the joint inequality, and rejection of
+directions by recursively rounded triangle coefficients.
+For the mass test let $b_i$ be the six upper bounds on scores
+and let $C$ bound the pivot capacity.  The checker tries the
+six possible cutoff values $\beta=b_i$ in
+\[
+        3\beta+C\sum_i\max\{b_i-\beta,0\}.
+\]
+This majorizes the weighted score by clipping each excess over
+$\beta$.  Taking the last score that receives positive mass in
+the greedy calculation gives exactly that calculation.  Every
+deferred triangle must be checked in all eight child boxes.
+
+The optional decoder \path{lean/RA18/SphereReplay.lean} reads the
+same byte format as the external verifier.  An example input to
+the formal checker can thus be obtained without any search in
+Lean.  We have evaluated sample trees with the Lean interpreter.
+The full replay reported in Section~\ref{sec:sphere} is external.
+The finite premise has not been discharged in the Lean kernel.
+Neither the decoder nor the compiled C++ executable is assumed
+correct by the Lean implications.
+
+The bridge to equal-length isometries is also formal.
+Under the same finite premise, \lean{Fixed.short_bound} yields
+the inverse spectral bound for $\min(r,n-r)=3$ and
+\lean{Fixed.short_strict} yields a strict improvement if
+$4\nmid n$.  Theorems \lean{Fixed.short_three} and
+\lean{Fixed.short_corank} give the two classifications of
+Corollary~\ref{cor:sphere-equality}.  The positive-multiple-of-four
+constructions \lean{equal_three_sharp} and
+\lean{equal_corank_sharp} need no cover hypothesis.  The former
+uses all four sign vectors in $\{\pm1\}^3$ with coordinate product
+$-1$, each repeated $n/4$ times and scaled by $1/\sqrt n$.

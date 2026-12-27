@@ -1,0 +1,178 @@
+\section{A superlinear deficit from the quadratic parameter count}
+\label{sec:dyadic}
+
+The argument in this section permits intermediate degrees of arbitrary
+size. It combines two counts. Several pivots of comparable degree
+reduce the number of scalar parameters needed to describe the spaces.
+Pivots at widely separated degrees force many independent directions
+above the prescribed output degree in the differential of the program.
+
+\begin{theorem}\label{thm:dyadic}
+For each integer $m\ge512$,
+\[
+ d(m)\le m^2+1-\frac{m^{3/2}}{64}.
+\]
+Indeed, for every integer $r$ above the right side, all exact-degree
+$r$ outputs with at most $m$ products satisfy a common nonzero rational
+polynomial equation in their coefficients.
+\end{theorem}
+
+As in the generic-output argument, assume there is no such equation
+and work over a field $K$ of characteristic zero with a program whose
+output $p$ has degree $r$ and algebraically independent coefficients
+$p_0,\ldots,p_r$ over $\Q$. Delete gates whose product belongs to the
+preceding space, rewriting later linear combinations in the remaining
+generators. Write $n\le m$ for the remaining number of products.
+Each gate creates one new pivot, and each of its two factors is
+nonconstant. For a positive integer $d$, its bin is the unique interval
+$[2^j,2^{j+1})$ containing $d$, with $j\ge0$.
+
+\begin{lemma}\label{lem:bin-parameters}
+If $N_j$ counts new pivot degrees in bin $j$, then
+\[
+ r\le n^2+1-\sum_{j\ge0}\binom{N_j}{2}.
+\]
+\end{lemma}
+\begin{proof}
+Before the next gate let $V$ have dimension $t$, pivot set $D$,
+and monic echelon representatives known over the field of recorded
+parameters. Suppose the new pivot $z$ is in $[L,2L)$ and put
+$N=\card{\{i\in D:i\ge L\}}$. We claim a cost of at most
+$2(t-2)-N$ additional parameters for the enlarged space.
+
+Let one factor have degree $a$. Its monic normalization $F$ modulo
+constants costs $t-2-h$, where $h=\card{\{i\in D:i>a\}}$. If $a<L$
+then $h\ge N$, and normalizing the other factor costs at most $t-2$.
+Otherwise form the auxiliary space $W=V+FV$. Its basis is obtained
+by field operations on known polynomials. If $E$ is its pivot set then
+$D\subseteq E$ and $\card{E\setminus D}\le t-1$, since $F\cdot1\in V$.
+For each old pivot $i\ge L$, the degree $a+i$ is a pivot in $W$
+strictly above $z$. Of these $N$ distinct degrees, at most $h$ already
+belong to $D$. Thus at most $t-1-N+h$ fresh pivots are at or below $z$.
+
+The actual enlarged space lies in $W$. Take its new monic pivot
+representative of degree $z$, expand it in an echelon basis of $W$
+retaining the old representatives, and discard the coefficients
+on $D$ modulo $V$. The coefficient at $z$ is one and those above $z$
+are zero. At most $t-2-N+h$ additional scalars therefore suffice.
+Adding the cost of $F$ proves the claim, including when the product
+has undergone cancellation.
+
+At gate $i$ one has $t=i+1$. Each pair of new pivots in the same bin
+contributes at least one saving at the later gate. Summing and adding
+$n+2$ output coefficients gives the assertion by algebraic independence.
+\end{proof}
+
+\begin{lemma}\label{lem:sumset-paths}
+Let $A,D$ be finite nonempty sets of nonnegative integers, with
+the positive elements of $D$ in increasing order growing by factors
+of at least four, and $0\notin D$. For $a=\card A$ and $b=\card D$,
+\[
+ \card{A+D}\ge\min\left\{\frac{ab}{12},\frac{\sqrt a\,b^2}{24}\right\}.
+\]
+\end{lemma}
+\begin{proof}
+All sums $\sum_{d\in D}\epsilon_d d$ with
+$\epsilon_d\in\{-1,0,1\}$ are distinct. For the largest differing
+label $d$, all smaller terms together can change the sum by less
+than $2d/3$.
+
+Use a bipartite graph on disjoint copies of $A$ and $A+D$, with an
+edge labelled $d$ from $x$ to $x+d$. Put $t=ab/\card{A+D}$.
+If $t\le12$ the claim follows, so assume $b\ge t>12$. Successively
+delete vertices of current degree strictly less than $b/2$ on the left
+or $t/2$ on the right. A nonempty subgraph remains, since deleting
+all vertices would remove strictly fewer than $ab$ edges.
+
+From a surviving left vertex count walks of four edges with four
+distinct labels. No two incident edges have the same label, so the
+successive numbers of choices are at least $b/2,t/4,b/4,t/4$.
+The difference between endpoint and start is $d_1-d_2+d_3-d_4$.
+It determines the two positive and two negative labels by uniqueness
+of signed sums. There are at most four possible orders, each fixing
+the walk. Thus $b^2t^2/128\le4a$, so $t\le24\sqrt a/b$, as desired.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyadic}]
+Write the products as $u_i=f_i g_i$, $1\le i\le n$, keeping
+$1,x,u_1,\ldots,u_{i-1}$ as inputs for both linear combinations.
+Use independent formal scalar variables for every coefficient of both
+factors and of the final linear combination. Evaluate the Jacobian at
+the given program, viewing its columns as polynomials over $K$.
+There are $n^2+4n+2$ columns.
+
+Their span contains $1,x,\ldots,x^r$. Indeed, the derivation
+$\partial/\partial p_j$ on $\Q(p_0,\ldots,p_r)$ extends to $K$. To see this,
+adjoin a transcendence basis on which it is zero, then extend uniquely
+over the algebraic extension by separability. Explicitly, for a root
+$\alpha$ of a minimal polynomial $P$ the extension assigns
+$-(\partial P)(\alpha)/P'(\alpha)$ to $\alpha$, where $\partial P$
+differentiates the coefficients. The chain rule on the program now
+expresses $x^j$ as a linear combination of the columns. The coefficients
+above $r$ vanish in $K$, so their derivatives vanish as well.
+
+Let $H_i$ be the effect on the output of adding an infinitesimal unit
+to $u_i$ before subsequent gates. By the product rule,
+\[
+ H_i\in\Span_K\bigl(\{1\}\cup\{H_j f_j,H_j g_j:j>i\}\bigr).
+\]
+In detail, if the output weights are $c_i$ and the coefficients of
+$u_i$ in $f_j,g_j$ are $a_{ji},b_{ji}$, respectively, then
+$H_i=c_i+\sum_{j>i}H_j(a_{ji}g_j+b_{ji}f_j)$.
+The two columns at gate $i$ for an old input $v$ are $vH_i g_i$ and
+$vH_i f_i$. The total rank is at most $n^2+2$. To see this,
+perturb each factor separately by $1$ and by itself. These are four
+independent directions in the parameter block of gate $i$ since both
+factors are nonconstant. Their images are among $H_i g_i,H_i f_i,H_i u_i$.
+All three belong to the span of later columns, including the output
+block, by the displayed recurrence and the availability of $f_i,g_i,u_i$
+as linear combinations at every later gate. Subtracting later parameter
+directions therefore gives four kernel vectors per active gate,
+independent across gates by their first nonzero blocks.
+
+Put $\Delta=m^2+1-r$. If $n<7m/8$, the bound
+$r\le n^2+1$ suffices. Otherwise split the program after
+$k=\lceil m/2\rceil$ gates. Let $V_k$ be the early space and set
+\[
+ W=\Span_K\{H_i f_i,H_i g_i:k<i\le n\}.
+\]
+The $2(n-k)(k+2)$ columns from early inputs into late factors span
+the space generated by products of elements of $V_k$ and $W$.
+If $\dim W<m/2$, the rank loss in these columns alone gives
+\[
+ \Delta\ge(k+2)(2(n-k)-m/2)-4m
+ \ge (m/2)(m/4-1)-4m\ge m^2/16.
+\]
+Here we used the unrestricted column count, without adding the
+previous kernel savings to this loss.
+
+Suppose then that the pivot set $A$ of $W$ has size at least $m/2$.
+Of the bins occupied by the first $k$ new pivots, let $B$ count bins
+containing a pivot above $r$. If $B\ge3\sqrt m$, select one residue
+class of bin indices modulo three containing at least $B/3$ such bins.
+From each selected bin take one early pivot above $r$ to form $D$.
+These pivots grow by factors of at least four. Every degree in $A+D$
+is represented in the column span by a product of two echelon
+representatives. The degrees are above $r$, so the representatives
+are independent modulo the polynomials of degree at most $r$.
+By the total rank bound and Lemma~\ref{lem:sumset-paths},
+\[
+ \Delta\ge\card{A+D}
+ \ge\min\left\{\frac{(m/2)\sqrt m}{12},
+                \frac{\sqrt{m/2}\,m}{24}\right\}
+ \ge \frac{m^{3/2}}{64}.
+\]
+
+Otherwise $B<3\sqrt m$. Since $r\le m^2+1$, there are at most
+$2\log_2(2m)\le\sqrt m$ bins containing positive degrees at most $r$,
+where the last inequality holds for $m\ge512$. The total number $q$
+of bins occupied by the first $k$ new pivots is therefore at most
+$4\sqrt m\le k/2$. Lemma~\ref{lem:bin-parameters} with
+Cauchy--Schwarz on these pivots yields
+\[
+ \Delta\ge\frac{k^2}{2q}-\frac{k}{2}
+ \ge\frac{k^2}{4q}\ge\frac{m^{3/2}}{64}.
+\]
+This proves the stated estimate. The common equation excludes
+Euclidean coverage by continuity.
+\end{proof}

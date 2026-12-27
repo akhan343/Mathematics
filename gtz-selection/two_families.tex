@@ -1,0 +1,214 @@
+\subsection{An exchange test for two isotropic families}
+\label{sec:two-families}
+
+For $m\ge1$, take finite real matrices $X,Y$ of $m$ columns with
+positive row weights satisfying
+\begin{equation}\label{eq:families-data}
+ X^\T\diag(p)X=Y^\T\diag(q)Y=I_m,\qquad
+                \sum_i p_i+\sum_j q_j=1 .
+\end{equation}
+Given any $C\in\R^{m\times m}$, ask for $0\le l\le m$ and
+row sets $I,J$ of $X,Y$, respectively, both of size $l$, such that
+\begin{equation}\label{eq:families}
+ \sigma_{\min}
+ \begin{pmatrix}X_I^\T&-C\\0&Y_J\end{pmatrix}\ge1 .
+\end{equation}
+For $l=0$ the matrix is $-C$. Denote this universal assertion
+in dimension $m$ by $\mathcal X_m$.
+
+\begin{theorem}\label{th:families}
+Real GTZ is equivalent to $\mathcal X_m$ for all $m\ge1$.
+One may restrict both row counts to at most $D_m=m(m+1)/2$.
+One may even simultaneously restrict to $m\ge2$ and
+$C=\diag(1/2,\ldots,1/2,2)$.
+\end{theorem}
+\begin{proof}
+Assume GTZ and take invertible $C$. Form $X_t,Y_t$ by repeating
+rows with multiplicities $tp_i+O(1),tq_j+O(1)$, rounded to give
+$t$ rows altogether. Apply the full-rank formulation of GTZ to
+\[
+              \begin{pmatrix} I\\ t^{-1/2}Y_t C^{-1}X_t^\T\end{pmatrix}.
+\]
+Omitting $l$ rows of the identity requires choosing $l$ bottom
+rows. The corresponding $l\times l$ submatrix of the lower
+matrix is invertible by elimination. Thus $l\le m$ and neither
+list uses a source label twice. Pass to a subsequence with fixed
+source sets $I,J$, ordered consistently.
+
+Given $s\in\R^l,w\in\R^m$, use input $x$ with omitted coordinates
+$s$ and choose the remaining coordinates $z$ of least norm
+such that $X_t^\T x=Cw$. The remaining rows $Z$ of $X_t$ have
+$Z^\T Z/t\to I_m$. Thus for large $t$ the choice is possible and
+\[
+ t\norm z^2=(Cw-X_I^\T s)^\T(Z^\T Z/t)^{-1}(Cw-X_I^\T s)
+                     \longrightarrow\norm{Cw-X_I^\T s}^2.
+\]
+GTZ gives
+\[
+ t\norm z^2+\norm{Y_Jw}^2\ge
+           \norm s^2+\norm z^2+t^{-1}\norm{Y_t w}^2 .
+\]
+Take the limit to prove \eqref{eq:families}. The subsequence was
+chosen independently of $s,w$. The conclusion extends to singular
+$C$ by continuity and finiteness of the choices.
+
+At each fixed $m$ one can compress support on each side as in
+Theorem~\ref{th:limit}. This preserves the two identities
+without increasing either total. If necessary increase the
+weights proportionally to give combined mass one and scale the
+rows down by the square root of the same factor. Restoring the
+original rows multiplies the block matrix on the right on the
+$s$ coordinates and on the left on the last $l$ coordinates
+by diagonal factors at least one. A passing choice still passes.
+
+Conversely take any $n$-row real isometry $U$ of rank $r$ and
+$0<\beta<1$. Use $m=r+1$ and the specified diagonal $C$.
+Start $X$ with the rows of $\sqrt{n/\beta}\,[U,0]$, each with
+weight $\beta/n$. Compress these rows to at most $D_r$, keeping
+the covariance and not increasing the total. Add a multiple of
+the last coordinate vector with a positive weight smaller than
+$1-\beta$ to supply the remaining unit variance. Use the remaining
+mass on $Y$, a scaled identity with equal weights giving identity
+covariance. Both counts are at most $D_m$.
+The first $r$ output coordinates in \eqref{eq:families} must
+receive $r$ independent columns from $X_I^\T$. Otherwise a unit
+vector supported there and orthogonal to these columns has image
+of norm $1/2$ under the transpose, which is impossible.
+Testing inputs with $w=0$ forces the columns of $X_I^\T$ to be
+independent and gives them least singular value at least one.
+Thus exactly $r$ selected rows from the original group give a
+square basis of $U$ with least squared singular value at least
+$\beta/n$. Let $\beta$ increase to one, using finiteness.
+\end{proof}
+
+For $m=1$ the test holds. If $|C|\ge1$ take $l=0$.
+Otherwise take rows $x,y$ with $x^2\ge1/\beta$ and
+$y^2\ge1/(1-\beta)$, where $\beta=\sum p_i$.
+The determinant test is $(x^2-1)(y^2-1)\ge C^2$.
+More generally if GTZ holds in rank $m$, then $\mathcal X_m$
+holds for $\norm C_2\le1$. By Theorem~\ref{th:limit} take
+$m$ rows on each side with the two respective squared singular
+floors $1/\beta$ and $1/(1-\beta)$ by applying the weighted
+bound with each family's weights normalized to one. In the
+Schur complement of $X_I X_I^\T-I$, it suffices that
+\[
+ Y_J^\T Y_J-I\succeq C^\T(X_I^\T X_I-I)^{-1} C .
+\]
+The left side is at least $\beta I/(1-\beta)$, which bounds the
+right side. Thus the mixed singular values of $C$ are of interest
+even in dimension two, where the original conjecture is known.
+Here three labels on each side suffice, giving just
+$1+9+9=19$ choices with three labels. No decision for this mixed
+case is claimed.
+
+There is an exact boundary example for this test. Take
+$X=Y$ with rows $2e_1^\T,2e_1^\T,2e_2^\T$ and weights
+$(1/8,1/8,1/4)$ on each side. Let all entries of $C$ be $3/2$.
+For $l=0$ the matrix is singular. For $l=1$ eliminate the
+upper left scalar $3$ of the shifted Gram matrix. The remaining
+matrix, up to permutation, is
+\[
+             \begin{pmatrix}3&0\\0&-1\end{pmatrix}
+                   +\frac32\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\]
+positive semidefinite with determinant zero. For $l=2$, a repeated
+direction gives a singular matrix. Otherwise the same elimination
+gives $3I-C^\T C/3$, again positive semidefinite and singular.
+Thus six choices are singular and all thirteen others attain
+the floor one. The supplementary program
+\path{experiments/exchange_exact.py} checks every principal minor
+needed for these comparisons.
+
+\begin{proposition}\label{prop:exchange-pairs}
+Suppose $\mathcal X_m$ holds for $1\le m\le h$. In the notation
+of Theorem~\ref{th:pair-threshold}, if $\max_i\norm{B_i}\le
+K/\sqrt D$ and $\limsup H<2(h+1)$, then
+$\limsup b(W)/(2D)\le1$. One may use at most $h$ doubled pairs.
+\end{proposition}
+\begin{proof}
+Suppose on the contrary that for some fixed $0<\theta<1$ every
+such selection of $\sqrt2 W$ has a unit input of output norm at
+most $\theta/\sqrt D$, along a sequence with $D\to\infty$.
+Take $\tau>0$ below $1/3$ small enough that
+$(1+\tau)^6\theta^2<1-\tau^2$ and
+\[
+ \limsup H <(h+1)((1+\tau)^{-4}+1-\tau^2).
+\]
+Use the decomposition for $A+GB$ in Theorem~\ref{th:pair-threshold}.
+Starting with zero bias, arrange $\norm G_2\le\tau$ and
+\[
+               \sum_i \norm{U_i}\norm{V_i}\longrightarrow0 .
+\]
+Indeed if this sum stays above a positive constant on a subsequence,
+one entry of $U^\T F V$ for suitable diagonal signs $F$ stays
+bounded away from zero by summing absolute values and aligning
+signs. The block elimination there permits a perturbation by
+an arbitrarily small fixed multiple of $F$, reducing the number
+$m$ of vanishing singular values by at least one on a further
+subsequence. Allocate the bias budget in successively halved
+amounts. The determinant estimate prevents $m=0$, so this stops.
+
+The same row bound as in that proof, applied to
+$[I-(A+GB)(A+GB)^\T]U=U(I-\Sigma^2)$, gives
+$\norm{U_i}\le((1+\tau)^2+o(1))\norm{B_i}$ uniformly.
+Also $\norm{V_i}\le\norm{B_i}$, and after extraction
+$V^\T V\to L$ with $(1-\tau^2)I\preceq L\preceq I$.
+On $P=\{i:\norm{U_i}\ge\norm{V_i}\}$ the $V$ energy vanishes,
+and off $P$ the $U$ energy vanishes. Hence
+$H\ge m((1+\tau)^{-4}+1-\tau^2)-o(1)$ and $m\le h$.
+
+Take weak limits of the measures assigning mass $1/D$ to each
+$\sqrt D\,U_i$ on $P$ and to each $\sqrt D\,V_j L^{-1/2}$
+off $P$, respectively. The supports are uniformly bounded.
+Their second moment matrices are identity and their masses sum
+to one. By convex combination in the compact sets of outer
+products, choose finite families $X,Y$ in the respective supports
+satisfying \eqref{eq:families-data}. Apply $\mathcal X_m$ with
+$C=\sqrt{D/2}\,\Sigma L^{-1/2}$. Pass to a subsequence with
+the same $l,I,J$. No bound on $C$ is needed.
+
+Miss $l$ labels from $P$ and double $l$ from its complement so
+their scaled rows tend to the chosen atoms. As in
+\eqref{eq:pair-pivot}, for $T=B_0\Sigma_0^{-1}U_0^\T$ impose
+$\norm{Te_i}=o(1)$ on all missed labels $i$ and
+$T_{ji}=o(D^{-1/2})$ for all doubled $j$ and missed $i$.
+This is possible because every fixed neighborhood of each atom
+has a positive limiting lower proportion, and the excluded
+columns and pairs are $o(D)$ and $o(D^2)$ respectively.
+Choose the other signs as in \eqref{eq:pair-random} and
+\eqref{eq:pair-pivot}. Those estimates apply entrywise to the
+fixed number of columns of $U,V$, since every pair of columns
+has vanishing absolute overlap. Centered signs are zero on the
+designated labels.
+
+Use the notation $q,p,r,w,R$ of that proof with $w\in\R^m$,
+so $p=Rq-R(U\Sigma+SV)w$, $U^\T p=0$ and $RU=U$.
+Write $s$ for the missed entries of $q$, $\widehat q$ for $q$
+with these set to zero, and $r_J$ for the doubled entries of $r$.
+All inputs and $s$ are bounded. For the small-output unit input,
+\[
+ \norm{\widehat q}^2+2\norm{r_J}^2\le(1+\tau)^2\theta^2/D,\qquad
+ 1\le(1+\tau)^4(\norm s^2+2\norm w^2)+o(1).
+\]
+Indeed $p$ is the extension of $s$ by zeros minus $SVw$, up to
+$o(1)$, with $Tp=o(1)$ and disjoint supports in the main terms.
+Applying $U^\T$ and the doubled rows of $T$ to the formula for
+$p$ gives
+\[
+ \norm{X_I^\T s-\sqrt D\,\Sigma w}\le\sqrt D\,\norm{\widehat q}+o(1),
+ \qquad \sqrt D\,r_J=Y_J L^{1/2}w+o(1).
+\]
+In the first estimate the possibly large term is exact because
+$RU=U$. Applying \eqref{eq:families} to $(s,\sqrt2 L^{1/2}w)$
+now gives
+\[
+ (1+\tau)^2\theta^2\ge
+ \norm s^2+2\norm{L^{1/2}w}^2-o(1)
+ \ge (1-\tau^2)(1+\tau)^{-4}-o(1),
+\]
+a contradiction.
+\end{proof}
+
+This argument is conventional. In particular, an affirmative
+solution of the two-dimensional mixed test would extend the
+pairing range from $\limsup H<4$ to $\limsup H<6$.

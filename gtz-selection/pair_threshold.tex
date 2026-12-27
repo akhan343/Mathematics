@@ -1,0 +1,281 @@
+\subsection{Small total squared distance in the pairing}
+\label{sec:pair-threshold}
+
+For $W\in\mathcal E_{D,2D}$ write the pairs as
+$(A_i\pm B_i)/\sqrt2$, with $A,B$ square.
+Put $H=\norm B_F^2$, half the sum of the squared pair distances.
+In particular
+\begin{equation}\label{eq:pair-balance}
+ A^\T A+B^\T B=I,\qquad
+ \norm{A_i}^2+\norm{B_i}^2=1,\qquad A_iB_i^\T=0 .
+\end{equation}
+
+\begin{theorem}\label{th:pair-threshold}
+For each $\epsilon>0$, $H\le2-\epsilon$ implies
+$b(W)\le C(\epsilon)$ independently of $D$.
+At $H=2$ there are examples for every even $D\ge4$ with all
+pair distances $2/\sqrt D$ and $b(W)\ge D/2$.
+
+Fix $K<\infty$. Along any sequence with $D\to\infty$ and
+$\max_i\norm{B_i}\le K/\sqrt D$ one has
+\[
+ \limsup_{D\to\infty}\frac{b(W)}{2D}\le1
+\]
+if either $\limsup H<4$ or the second smallest singular value
+of $A$ stays bounded away from zero. The boundedness conclusion
+uses only selections of one row per pair, and the asymptotic
+upper bound permits at most one doubled pair.
+\end{theorem}
+
+\begin{proof}
+\emph{A necessary condition for unboundedness.}
+Write $b_0,b_1$ for the minima defining $b$ restricted to
+selections with at most zero or one doubled pair, respectively.
+Suppose $H$ stays bounded and $b_0(W)\to\infty$.
+Then $D\to\infty$ by Proposition~\ref{prop:completion}.
+For any diagonal sign matrix $S$, the rows of $A+SB$ are unit.
+As above, the product of all but its smallest squared singular
+value is at most $e$. The smallest is at most $2/b_0(W)$, so
+row multilinearity gives
+\begin{equation}\label{eq:pair-det}
+ \sup_{\substack{F\ {\rm diagonal}\\\norm F_2\le1}}
+ |\det(A+FB)|\longrightarrow0.
+\end{equation}
+We allow diagonal biases $G$ with $\norm G_2\le1/3$.
+For any diagonal contraction $F$, $X=A+FB$ satisfies
+\[
+ D-H\le\norm X_F^2\le D,\qquad
+ \norm{X^\T X-I}_F=O(1),\qquad \norm X_2\le2
+\]
+by \eqref{eq:pair-balance} and expansion.
+Thus along a subsequence exactly $m=O(1)$ singular values of
+$A+GB$ tend to zero and the rest stay above some $\eta>0$.
+Indeed the number with square below $1/2$ is bounded.
+The product of the remaining singular values is bounded below
+uniformly on this subsequence. Their squares $s_i$ satisfy
+$\sum_i(s_i-1)\ge-H-4m$ and $\sum_i(s_i-1)^2=O(1)$,
+so use $\log s\ge s-1-C_\eta(s-1)^2$ on $[\eta^2,4]$.
+In particular $m\ge1$ by \eqref{eq:pair-det}.
+
+After an orthogonal change of input coordinates write
+\[
+ A+GB=[U\Sigma,\ U_0\Sigma_0],\qquad B=[V,\ B_0],
+\]
+where $[U,U_0]$ is orthogonal, $\norm\Sigma_2=o(1)$,
+and $\Sigma_0$ is diagonal with entries at least $\eta$.
+Suppose that for some diagonal contractions $F$, $U^\T FV$
+has $h$ singular values above a fixed $\rho>0$.
+Then for arbitrarily small fixed $t>0$ at least $D-m+h$
+singular values of $A+(G+tF)B$ are bounded away from zero.
+Indeed, in row coordinates $[U,U_0]$ its lower right block
+$\Sigma_0+tU_0^\T F B_0$ has smallest singular value at least
+$\eta/2$ for $t<\eta/2$. The Schur complement differs from
+$\Sigma+t U^\T FV$ by at most $2t^2/\eta$ in norm, so retains
+$h$ singular values above $t\rho/2$ for small fixed $t$ and large $D$.
+Block elimination and its inverse have bounded norm.
+The case $h=m$ is impossible by \eqref{eq:pair-det} and the
+product bound above. In particular when $m=1$, writing $U=u,V=v$,
+we have $\sum_i|u_i v_i|=o(1)$ by aligning signs.
+
+\emph{Counting small singular values.}
+First take $G=0$. Then $V^\T V\to I_m$ and, with
+$\lambda=1-\norm\Sigma_2^2\to1$,
+\[
+ \norm{B_i}^2\ge
+ \max\{\lambda\norm{U_i}^2,\norm{V_i}^2\}
+\]
+by \eqref{eq:pair-balance}. Thus $H\ge m-o(1)$.
+For $m=1$ even $H\ge2-o(1)$ by summing and using
+$\min(u_i^2,v_i^2)\le|u_i v_i|$. This proves the boundedness
+assertion.
+
+We show that if $H\le4-\epsilon$, we can obtain $m=1$ by
+arbitrarily small fixed bias in norm. It remains to consider
+$m=2,3$. For $m=2$ we have
+$\sum_i\norm{U_i}\norm{V_i}\ge 4-H-o(1)$ by summing the
+minima of $\lambda\norm{U_i}^2$ and $\norm{V_i}^2$.
+Aligning signs in one of the four entries of $U^\T FV$ gives
+$h=1$, as required.
+
+For $m\in\{2,3\}$ and $H\le m+1-\epsilon$, every unit
+$z\in\R^m$ satisfies
+\[
+ \sum_i\min\{\norm{U_i}^2, |V_i z|^2\}\ge\epsilon-o(1).
+\]
+Indeed the part of $|V_i z|^2$ in excess of $\norm{U_i}^2$
+sums to at most $H-m\lambda$. The reverse estimate, with
+$V_i$ and $U_i$ interchanged, follows by bounding the excess
+of $\lambda |U_i z|^2$ by $\norm{B_i}^2-\norm{V_i}^2$.
+Hence some $U^\T F V$ sends $z$ to a vector of norm at least
+$\epsilon/6$ for large $D$. Sum $\norm{U_i}|V_i z|$ and
+align signs for the largest coordinate sum.
+The same holds for the transposes. Choose such matrices on a
+finite $\epsilon/12$-net of the unit sphere for both tests
+and take subsequential limits. Their span has a member of
+rank at least two. Otherwise all have a common right or left
+null vector, excluded by the net tests since the norms are at most one.
+Indeed, relative to a nonzero rank-one member every other
+nonzero member must share its image or its kernel, and two
+sharing only opposite alternatives have rank-two sum.
+Any fixed linear combination is a bounded multiple of an
+admissible one, so $h=2$ is possible. The block argument gives
+the desired bias when $m=3$ and a contradiction when $m=2$.
+In particular if $\limsup H<3$, one can take $G=0$.
+
+\emph{One small singular value.}
+Suppose the asymptotic bound fails for $b_1$. On a subsequence
+every such selection of $D$ rows of $\sqrt2 W$ has a unit input with output
+norm at most $\theta/\sqrt D$ for fixed $0<\theta<1$.
+Thus $b_0(W)\to\infty$. Fix $0<\tau<1/3$ small enough that
+$(1+\tau)^6\theta^2<1-\tau^2$. Under either hypothesis we now
+have a bias $\norm G_2\le\tau$ with $m=1$, passing to a further
+subsequence. Use the decomposition for this bias and write
+$\Sigma=(\sigma)$. The determinant estimate and product lower
+bound give $\sqrt D\,\sigma\to c\ge0$ after extraction.
+We have $1-\tau^2-o(1)\le\norm v^2\le1$ by applying
+\eqref{eq:pair-balance} to the first input coordinate.
+Also $\norm u_\infty+\norm v_\infty=O(D^{-1/2})$.
+For $u$ use
+$(1-\sigma^2)|u_i|\le(1+\tau)^2\norm{B_i}$ by expanding
+$[I-(A+GB)(A+GB)^\T]u$. The $i$-th rows of $I-AA^\T$ and
+$AB^\T$ have norms at most $\norm{B_i}$, since
+$(I-AA^\T)^2\preceq I-AA^\T$ and
+$AB^\T BA^\T\preceq I-AA^\T$.
+
+Set $T=B_0\Sigma_0^{-1}U_0^\T$. Then
+$\norm T_F=O(1)$ and $\max_i\norm{T_i}=O(D^{-1/2})$.
+For a unit input $(w,x)$ put $p=U_0\Sigma_0 x$, $r=Tp+vw$.
+We have $p\perp u$ and
+\begin{equation}\label{eq:pair-signal}
+ 1=\norm{p+\sigma u w-Gr}^2+\norm r^2
+ \le(1+\tau)^2(\norm p^2+\sigma^2 w^2+\norm r^2).
+\end{equation}
+Choose independent signs of means $G_{ii}$ and subtract their
+means to form a centered diagonal matrix $S$. We allow two
+designated entries of $S$ to be set to zero for a missed and
+a doubled pair. At all other labels the selected observations
+are the corresponding entries of
+$q=(I+ST)p+(\sigma u+Sv)w$.
+
+\emph{Choice of signs.}
+There are choices with $R=(I+ST)^{-1}$ satisfying
+\begin{align}
+ &\norm R_2=O(1),\quad u^\T R=u^\T+O(D^{-1/2}),\quad
+ RSv=Sv+O(D^{-1/2}),\quad u^\T RSv=o(D^{-1/2}).
+ \label{eq:pair-random}
+\end{align}
+For designated $i,j$ with $\norm{Te_i}=o(1)$ and
+$T_{ji}=o(D^{-1/2})$, one may simultaneously require
+\begin{equation}\label{eq:pair-pivot}
+ Re_i=e_i+o(1),\quad
+ u^\T Re_i=u_i+o(D^{-1/2}),\quad
+ T_j Re_i=o(D^{-1/2}),\quad T_j RSv=o(D^{-1/2}).
+\end{equation}
+Here errors for vectors are in Euclidean norm. We give the details.
+For deterministic $X,Y$ of compatible sizes,
+\[
+ \mathbb E\norm{XSY}_F^2\le\sum_\ell\norm{Xe_\ell}^2\norm{Y_\ell}^2.
+\]
+Consequently $TST,TSv,u^\T ST$ have root mean square norms
+$O(D^{-1/2})$. For $u^\T Sv$ the second moment bound
+$\sum u_\ell^2 v_\ell^2=o(1/D)$ uses the vanishing overlap.
+For $u^\T STe_i$ and $T_jSv$ the root mean square bounds are
+$o(D^{-1/2})$ and $O(D^{-1})$ respectively.
+Finally $u^\T STSv$ has mean bounded in absolute value by
+$\max_\ell|T_{\ell\ell}|\sum|u_\ell v_\ell|=o(D^{-1/2})$,
+and variance at most
+$2\norm u_\infty^2\norm v_\infty^2\norm T_F^2=O(D^{-2})$.
+Indeed distinct unordered pairs give uncorrelated quadratic
+monomials, and the diagonal variables have second moment at most
+one and fourth moment at most $(1+\tau)^2<2$.
+All bounds hold simultaneously for some
+choice of signs by Markov's inequality with a fixed sufficiently
+large factor. Since $(ST)^2,(TS)^2$ tend to zero in norm,
+both $R$ and $(I+TS)^{-1}$ are bounded. Now use
+$TR=(I+TS)^{-1}T$, $R=I-STR$ and
+$R=I-ST+STSTR$. In particular the remainder in
+$u^\T RSv$ is bounded by $(1+\tau)\norm{u^\T ST}\norm{TRSv}=O(1/D)$.
+These identities also give \eqref{eq:pair-pivot}.
+
+\emph{Two selections.}
+First use \eqref{eq:pair-random} with all single rows.
+For the unit input giving $\norm q\le\theta/\sqrt D$,
+\[
+ p=Rq-R(\sigma u+Sv)w=-Sv\,w+O(D^{-1/2}),\qquad
+ Tp=O(D^{-1/2}).
+\]
+Since $\norm{Sv}\le1+\tau$ and $\norm v\le1$,
+\eqref{eq:pair-signal} gives
+$1\le 2(1+\tau)^4 w^2+o(1)$. The equation $u^\T p=0$
+gives $c|w|\le\theta+o(1)$ by \eqref{eq:pair-random}.
+Thus $c\le\sqrt2(1+\tau)^2\theta<\sqrt2$.
+
+Partition the labels into $P=\{i:|u_i|\ge|v_i|\}$ and its
+complement. By vanishing overlap the $u$-mass on $P$ tends to one,
+and the $v$-mass off $P$ is at least $1-\tau^2-o(1)$.
+Pass to $|P|/D\to\beta\in(0,1)$, using the sup norm bounds.
+Choose $i\in P$, $j\notin P$ with
+\[
+ \sqrt D\,u_i\to a,\quad \sqrt D\,v_j\to b,\qquad
+ a^2\ge1/\beta,\quad b^2\ge(1-\tau^2)/(1-\beta)
+\]
+and satisfying the assumptions of \eqref{eq:pair-pivot}.
+Indeed for each fixed tolerance below these squared thresholds
+a positive fraction of labels on each side qualifies, by boundedness
+and the means. Only $O(\sqrt D)$ columns have norm above
+$D^{-1/4}$ and only $O(D^{3/2})$ entries exceed $D^{-3/4}$ in
+absolute value by the Frobenius bound. Take successively smaller
+tolerances and a diagonal subsequence.
+
+Miss pair $i$, double pair $j$, and choose the other signs as in
+\eqref{eq:pair-random}--\eqref{eq:pair-pivot}, with $S_{ii}=S_{jj}=0$.
+Write $\widehat q=q-q_i e_i$. The doubled observations contribute
+$2[(q_j-G_{jj} r_j)^2+r_j^2]$ to the squared output norm,
+at least $2(q_j^2+r_j^2)/(1+\tau)^2$ by the triangle inequality.
+For the unit input with small output we have
+$\norm{\widehat q}^2+2r_j^2\le(1+\tau)^2\theta^2/D$.
+Pass to a subsequence with $q_i\to s$ and $w\to t$.
+Then $p=q_i e_i-Sv\,w+o(1)$ and $Tp=o(1)$.
+Using $S_{ii}=0$ in \eqref{eq:pair-signal} gives
+$1\le(1+\tau)^4(s^2+2t^2)$.
+In $p=Rq-R(\sigma u+Sv)w$ apply $u^\T$ and $T_j$ respectively.
+The two estimates above give
+\[
+ \liminf\sqrt D\,\norm{\widehat q}\ge|as-ct|,\qquad
+ \sqrt D\,(T_jp+v_j w)\to bt.
+\]
+Consequently
+\[
+ (1+\tau)^2\theta^2\ge(as-ct)^2+2b^2 t^2
+ \ge(1-\tau^2)(s^2+2t^2).
+\]
+Indeed $2(a^2-1)(b^2/(1-\tau^2)-1)\ge2>c^2$, so the
+two-by-two determinant test gives
+$(as-ct)^2+2b^2 t^2/(1-\tau^2)\ge s^2+2t^2$.
+This contradicts the choice of $\tau$.
+
+\emph{Endpoint example.}
+Let $D=2N$, $N\ge2$, and use the input
+$(x,y,w)\in\one^\perp\oplus\R^N\oplus\R$ with $x\in\R^N$.
+Set
+\[
+ A(x,y,w)=(x,\sqrt{1-1/N}\,y),\qquad
+ B(x,y,w)=(y/\sqrt N,w\one/\sqrt N).
+\]
+These satisfy \eqref{eq:pair-balance}, with each $\norm{B_i}^2=1/N$.
+If any first-group pair $i$ is missed, take
+$x=e_i-\one/N$, $y=w=0$. The squared output for $W$ is at most
+$(N-1)/N^2$ and the input has squared norm $(N-1)/N$.
+Otherwise let $h$ first-group pairs be doubled.
+Impose zero on the $N-h$ selected second-group observations and
+$y_i=0$ on the $h$ doubles. A unit solution $(y,w)$ exists by
+dimension. Set $x'_i=\mp y_i/\sqrt N$ to cancel each selected
+first-group sign, using zero on doubles, and project $x'$ onto
+$\one^\perp$ to obtain $x$. The squared output for $W$ is at most
+$\norm{x-x'}^2\le1/N$, while the input has norm at least one.
+Thus $b(W)\ge N$.
+\end{proof}
+
+Theorem~\ref{th:pair-threshold} is a conventional argument.
+It leaves open the general transfer regime of
+Theorem~\ref{th:exact-half}, in which $H=3k$.

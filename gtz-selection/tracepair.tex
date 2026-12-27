@@ -1,0 +1,77 @@
+\section{A trace obstruction on five coordinates}\label{sec:tracepair}
+
+A rank-two projection on five coordinates occurs after fixing one
+pivot in the six-row problem. Even when the requested diagonal mass
+exceeds one, failure of every pair still imposes the following
+restriction. It uses a squared Gram matrix as in the rank-two
+Perron--Frobenius method of Sengupta and Pautov \cite{sp}.
+
+\begin{lemma}\label{lem:tracepair}
+Let $L$ be a real rank-two orthogonal projection on five coordinates
+and $w_i>0$. Suppose no principal pair of $L-\diag(w)$ is positive
+semidefinite. Write
+\[
+  q_i=L_{ii},\qquad a_i=(q_i-w_i)_+,\qquad
+  d_i=q_i-a_i,\qquad S=\sum_i a_i .
+\]
+Then $S\le1$ and there exists an index $j$ such that
+\begin{equation}\label{eq:tracepair}
+  \sum_{i\ne j}\frac{q_i+a_i}{1+(1-S)a_i/d_i}\le2 ,
+\end{equation}
+where a summand with $q_i=0$ is zero.
+\end{lemma}
+
+\begin{proof}
+Theorem~\ref{th:fractional} gives $S\le1$. Put
+$B_{i\ell}=L_{i\ell}^2-a_i a_\ell$.
+All entries are nonnegative by the pair determinant test when both
+excesses are positive, and directly otherwise. Its row sums are
+$m_i=q_i-Sa_i$ since $L^2=L$. Normalize by setting
+$N_{i\ell}=B_{i\ell}/\sqrt{m_i m_\ell}$, using zero on a zero row
+or column. This gives exactly the summands of \eqref{eq:tracepair} as
+the diagonal entries of $N$. Indeed $m_i=d_i+(1-S)a_i$, and
+$d_i>0$ whenever $q_i>0$.
+
+The quadratic form of $N$ is at most that of $I$, by applying
+$2yz\le y^2+z^2$ with $y=x_i/\sqrt{m_i}$ and
+$z=x_\ell/\sqrt{m_\ell}$ and summing against $B_{i\ell}$.
+Moreover $N=XX^\T-bb^\T$ with $X$ having only three columns.
+To see this, write $L_{i\ell}=u_i u_\ell+v_i v_\ell$, and use
+the three coordinates $u_i^2,v_i^2,\sqrt2\,u_i v_i$, divided
+by $\sqrt{m_i}$, and $b_i=a_i/\sqrt{m_i}$, with the same zero
+convention. Choose two orthonormal vectors $y,z$ in $\ker X^\T$.
+For $M=I-N$ we have $y^\T M y,z^\T M z\ge1$.
+Thus $\tr M\ge2$. We show the stronger bound
+\[
+  \tr M\ge2+\rho,\qquad \rho=\min_i M_{ii}.
+\]
+It suffices to consider $\rho>0$.
+
+Write $D=\diag(M_{ii})$. Since $N$ is entrywise nonnegative,
+$x^\T(2\diag(N_{ii})-N)x\le |x|^\T N |x|\le\norm{x}^2$,
+where absolute values are componentwise. Hence $0\preceq M\preceq2D$.
+For the symmetric square root $C=M^{1/2}$ with rows $c_i^\T$,
+it follows that
+\[
+ \sum_i\frac{\ip{c_i}{v}^2}{M_{ii}}\le 2
+ \quad\text{for every unit vector }v.
+\]
+Indeed for $t=D^{-1}Cv$ the left side is
+$t^\T D t=\ip{C^\T t}{v}$, whose square is at most
+$t^\T M t\le2t^\T D t$.
+
+By Bessel's inequality the quantities
+$h_i=1-(\ip{c_i}{y}^2+\ip{c_i}{z}^2)/M_{ii}$ are nonnegative.
+Their sum is at least $5-2-2=1$. Consequently
+\[
+ \tr M-y^\T M y-z^\T M z=\sum_i M_{ii}h_i\ge\rho.
+\]
+Taking $j$ with $M_{jj}=\rho$ gives
+$\sum_{i\ne j} N_{ii}=4-\tr M+\rho\le2$.
+\end{proof}
+
+The Lean theorem \lean{RA18.TracePair.bound} verifies both conclusions
+of Lemma~\ref{lem:tracepair}, including zero diagonal entries.
+It constructs the three-column factor directly from idempotence and
+trace. Its hypotheses include the failure of every pair. The theorem
+does not assume a numerical estimate on $S$ or an external certificate.

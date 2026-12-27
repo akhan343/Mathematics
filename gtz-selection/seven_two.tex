@@ -1,0 +1,222 @@
+\subsection{Five input parameters using two coordinate directions}
+\label{sec:seven-two}
+
+We next give an explicit second elimination. Its main cost is a
+univariate resultant calculation. A special feature of the contact
+supports is that few of the remaining determinants can vary in
+both chosen coordinates.
+
+\begin{theorem}\label{th:seven-two}
+A real rank-three failure exists at some row count if and only if
+the following search succeeds. Choose one of the $123$ charts of
+Corollary~\ref{cor:seven-short} and five points of $\mathbb{RP}^1$.
+Use the list below of at most $224$ values of a coordinate $Y$,
+then for each of them at most $17$ values of a coordinate $X$.
+At least one resulting point must pass the tests of
+Theorem~\ref{th:seven}. The listed values are projective poles
+or real roots of nonzero univariate polynomials of degree at most
+$52$ for $Y$ and at most four for $X$. Coefficients use field
+operations and equality tests on the inputs and, in the second
+step, on $Y$.
+\end{theorem}
+
+\begin{proof}
+\emph{The two directions.}
+Use the unused edge entries in order as affine variables first,
+then supply the remaining directions by rotations of the edges
+at distinct vertices. A rotation at $i$ requires that all five
+incident pairs be used. Choose signs $d_e=\pm1$ at these pairs,
+put $d_e=0$ elsewhere, and require $Ad=0$ for the signed incidence
+matrix $A$. Multiplying the used phases by $z^{d_e}$ preserves
+the eight equations. For the first coordinate $X$, if it is a
+rotation require that $i$ belong to at least four of the eight
+triples. For the second coordinate $Y$, at least three suffice.
+In label order take the first eligible distinct centers, trying
+the signs in edge order with the first sign positive.
+These choices exist on all $123$ charts, as verified in
+\path{experiments/seven_two.py}.
+
+Here are details on the five additional inputs. A rotation vector
+$d$ has integer coordinates $v$ in the reduced exponent matrix,
+so $Ev=d$ on used pairs. Indeed the rows indexed by the free
+pairs form a unimodular matrix, and the pivot equations then
+determine the other entries. The chosen rotations are linearly
+independent since each has a pair incident only to its own center
+among the chosen centers. Choose the lexicographically first
+nonsingular row minor of the matrix of their coordinate columns.
+Set the corresponding free phases to one. There are now five
+free phases, parametrized as in Theorem~\ref{th:seven}.
+The rotations recover the full original torus because the square
+minor acts surjectively on the corresponding circles, by solving
+for real arguments. As in Theorem~\ref{th:fiber}, a half turn
+is a vertex sign switch, so a rotating variable $t$ ranges over
+$\mathbb{RP}^1$ with $z=(1+\mathrm i t)/\sqrt{1+t^2}$ and the
+additional choice $z=\mathrm i$.
+
+\emph{Degrees.}
+Write $a,b$ for the degrees attached to $X,Y$, respectively,
+using one for an affine variable and two for a rotating variable.
+In this proof $b$ is a degree. Write $Q$ for the product of
+$1+t^2$ over the rotating variables. On the finite coordinate
+chart put
+\[
+ S=Q\sum_i f_i,\qquad
+ B=Q^2\left(h_0^2+f_0\sum_{j\ne0}f_jG_{0j}^2\right).
+\]
+They have bidegrees bounded by $(a,b)$ and $(2a,2b)$.
+Indeed each cycle uses zero or two edges at a rotating vertex
+and at most one copy of each affine variable. In the summand
+with $G_{0j}^2$, a pentad omitting a given endpoint is independent
+of all edges there. The objective to maximize is $S^2/B$.
+Set
+\[
+ U=2B S_X-S B_X,\qquad V=2B S_Y-S B_Y .
+\]
+The highest coefficients cancel in the differentiated coordinate,
+giving bounds $(3a-2,3b)$ and $(3a,3b-2)$ respectively.
+
+For each of the other twelve triples multiply its determinant
+by $1+t^2$ for each rotating center it contains. The resulting
+polynomial has bidegree at most $(2,2)$. Disregard identically
+zero polynomials. Form the square-free product of the rest and
+separate it into
+\[
+                v(X)\,h(Y)\,p(X,Y),
+\]
+where $p$ has no univariate factors. Constant products are
+allowed. The bounds are
+\begin{equation}\label{eq:two-shape}
+  \deg v\le11,\qquad\deg h\le13,\qquad\deg p\le(3,3).
+\end{equation}
+For two rotations, at most six determinants can vary in $X$
+and seven in $Y$. A mixed triple contains both centers, so the
+number $m$ of potential mixed triples is between one and three,
+since their pair is used and has multiplicity at most three.
+If the angles on a triangle are $u,v',w$, its determinant is
+\[
+ 4\sin\tfrac{u+v'+w}2\sin\tfrac{-u+v'+w}2
+       \sin\tfrac{u-v'+w}2\sin\tfrac{u+v'-w}2.
+\]
+Each center changes two angles with slopes $\pm1$. Of the four
+sine factors on a mixed triangle, one is constant, one varies
+in each single angle, and one varies in both angles. This follows
+by choosing the two signs relative to the edge joining the
+centers. Clearing the denominators gives a univariate linear
+factor for each variable and a bilinear factor. The latter has
+coefficient matrix of determinant $\pm1$ by the sine addition
+law, so contributes no further univariate factors. Hence the
+bounds $2(6-m)+m$, $2(7-m)+m$ and $(m,m)$ hold. These content
+bounds can also be computed over the coefficient field by gcds.
+
+For one affine variable $X$ and one rotation, only one triple
+can vary in both. Its determinant factors as
+\[
+         (X-\cos(u+v'))(\cos(u-v')-X).
+\]
+One cosine is constant and the other has numerator of degree at
+most two in $Y$ over $1+Y^2$. The latter cosine is nonconstant,
+so this factor introduces no univariate divisor after clearing
+the denominator. There are at most three other determinants in
+$X$ and six in $Y$. For two affine variables each occurs in four
+determinants, and at most one triple contains both pairs. This
+proves~\eqref{eq:two-shape} in every case.
+
+\emph{Choice at the minimum.}
+Fix the five inputs at a point attaining the global minimum mass
+as in Theorem~\ref{th:fiber}. The set attaining that mass with
+these inputs is compact. Indeed, normalize every reconstructed
+design as in Lemma~\ref{lem:uncovered}. The compact set of
+normalized minimizers has strictly positive masses and strictly
+positive $P_{ii}-w_i$, uniformly by continuity. The normalized
+entries $G_{ij}$ stay bounded, including all affine inputs.
+At any limit they are the entries of a minimizing configuration,
+whose six row outer products are independent. By
+\eqref{eq:pentad-det} the pentads therefore remain nonzero, and
+the strict scalar tests still hold by reconstruction from that
+minimum. At a projective pole use local choices of circle signs,
+which preserve every test. This proves compactness.
+
+Choose the least $Y$ on this maximizing set, preferring its pole
+when available, then likewise the least $X$ at that $Y$.
+Include the $Y$ pole whenever allowed. For a finite $Y$ with $X$
+at its pole, restrict the determinants and the objective to that
+pole. Include the roots of the nonzero varying determinants
+and of the nonzero derivative numerator there, at most
+$14+4=18$ roots by the one-variable argument. Below we consider
+both coordinates finite.
+
+\emph{The resultant lists.}
+Use only nonzero polynomials and take resultants in $X$. All
+divisors and gcds are taken after specialization to the five
+inputs. For degrees $(i,j),(k,l)$ a nonzero resultant has degree
+at most $il+jk$ in $Y$, by its Sylvester determinant. In the
+following rules include all real roots of the indicated polynomials.
+Skip a resultant when a required first factor is a nonzero
+constant. Dividing out a common factor always means exact
+polynomial division.
+\begin{enumerate}
+\item Include $h$, $\mathrm{Res}(v,p)$, and
+$\mathrm{Res}(v/\gcd(v,V),V)$. These cover any horizontal line,
+any crossing of a vertical line and a mixed curve, and critical
+values along a vertical line, respectively. If $V$ vanishes
+identically on a vertical line and there is no other active
+factor, the objective is constant on a neighborhood along that
+line, contradicting minimality of $Y$. Indeed all other tests
+remain strict there or vanish along the line.
+\item For a mixed curve include
+\[
+   \mathrm{Res}(p,p_X),\qquad
+   \mathrm{Res}\big(p/\gcd(p,W),W\big),\qquad
+   W=p_X V-p_Y U.
+\]
+The first resultant is nonzero for nonconstant $p$ by square
+freeness and absence of factors in $Y$ alone.
+If $p_X\ne0$ the local branch is a graph $X=X(Y)$.
+All active determinant equalities persist locally along this
+branch, since a point on two distinct factors would have
+$p_X=0$ or fall under the preceding case. Stationarity gives
+$W=0$. If the vanishing factor divides $W$, the objective is
+locally constant on the branch, again impossible.
+\item Away from the determinant zeros, both $U,V$ vanish at a
+maximum. If both vanish identically there can be no such least
+$Y$. Otherwise put $C=\gcd(U,V)$ and include
+$\mathrm{Res}(U/C,V/C)$ when both numerators are nonzero.
+For the remaining case $C=0$ at the point, write its square-free
+part as $h_c(Y)c(X,Y)$ with $c$ free of factors in $Y$ alone.
+Include $h_c$ and $\mathrm{Res}(c,c_X)$. Indeed whenever $c_X$
+is nonzero on a branch of $c=0$, both derivatives of the
+objective vanish along that branch, contradicting minimality of
+$Y$. This also handles one identically zero derivative.
+\end{enumerate}
+
+The first two steps contribute at most $13+33+44$ and $15+48$
+roots respectively. For the last step write $(i,j)=\deg C$.
+The two common-factor tests cost at most $2ij$ roots in total,
+using the degree bound on $c$ after removing $h_c$ and treating
+$i=0$ separately. If only one derivative is nonzero this gives
+at most $48$ roots when $i>0$, and at most six otherwise.
+If both are nonzero the total, including the coprime part, is
+bounded by
+\[
+  (4-i)(4-j)+(6-i)(6-j)+2ij\le52
+                  \qquad(0\le i,j\le4).
+\]
+When $i=0$ the possible $j$ horizontal roots instead of $2ij$
+are absorbed by the slack in this inequality. Thus including the
+pole cases gives $1+18+90+63+52=224$ values. Each polynomial has
+degree at most $52$. Finally apply the one-coordinate test of
+Theorem~\ref{th:fiber} in $X$. The first center, if needed,
+was chosen in at least four triples, so at most six quadratic
+determinants vary. This verifies the $17$ bound and proves
+necessity. Sufficiency follows from Theorem~\ref{th:seven}.
+\end{proof}
+
+The standalone command \path{python3 -IB experiments/seven_two.py}
+checks the two directions in every retained chart. With
+\path{--sample} it also constructs the univariate candidate
+polynomials over the rationals for a fixed five-tuple, using
+primitive polynomial remainders and integer interpolation of
+Sylvester determinants. The program generates the first root
+list as polynomials. It does not test all resulting algebraic
+points for feasibility. The elimination argument is conventional
+and the computations are external to Lean.

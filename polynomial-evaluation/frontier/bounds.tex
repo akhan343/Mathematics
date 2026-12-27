@@ -1,0 +1,181 @@
+\section{Upper bounds at finite budgets}\label{sec:small}
+
+We give the counts used for the finite exclusions. Everything here
+allows inactive gates, out-of-order degrees and arbitrary cancellations.
+
+\subsection{Generic output and pivots}
+Call a nonzero rational polynomial in $r+1$ variables vanishing on
+all degree-$r$ outputs an \emph{equation}. Its zero set is closed
+with empty interior, so an equation excludes $C(m,r)$. If there is
+no equation, one may work over a characteristic-zero extension $K$
+with a single program of exact degree $r$ whose coefficients through
+degree $r$ are algebraically independent over $\Q$. Indeed, for each
+finite family of nonzero rational polynomials choose a real program
+avoiding the zero set of their product. Pad all to $m$ steps.
+Take the ultraproduct along an ultrafilter containing every tail for
+inclusion of finite families. Coefficient evaluation commutes with
+the field operations in the program, since the number of gates and
+degree bound $2^m$ are fixed. Each prescribed nonzero polynomial is
+avoided in the ultraproduct. This gives the claim. This device is
+used only for necessary conditions.
+
+Let $D$ be the set of degrees of nonzero polynomials in a space $V$
+containing $1$. Write $d_0=\card D$. Gaussian elimination gives a
+monic basis indexed by $D$, and $d_0=\dim V$. Record a set of $s$
+scalars sufficient to describe such a basis by rational operations.
+For a positive pivot $a$ put
+\[
+ \nu(a)=\card{\{i\in D:0<i<a\}},\qquad
+ h(a)=\card{\{i\in D:i>a\}} .
+\]
+The two monic factors of positive degrees $a,b$ can be recorded
+modulo constants at cost $\nu(a)+\nu(b)$ by expansion in the basis.
+This does not change the new space. The scalar factors and constant
+terms can be absorbed in free linear combinations. At the $i$th gate
+this costs at most $2(i-1)$. The output costs at most $m+2$ scalars.
+Algebraic independence gives $r+1\le m^2+2$.
+
+A redundant gate can be left idle. Otherwise a new pivot $z$ is
+created. It is $a+b$ if this sum is outside $D$, and is an absent
+degree below $a+b$ otherwise. A second cost bound is
+\[
+ z-\card{\{i\in D:i<z\}} .
+\]
+Indeed, normalize the new vector and clear all lower old pivots.
+At $D=\{0,1,2,4\}$, $a=b=4$, $z=8$ this bound decreases from four to
+three. The seventh coefficient of the monic product is twice the
+cubic coefficient of the old monic quartic, since both factors differ
+from that quartic by terms of degree at most two.
+
+\subsection{Two additional tests}
+For a monic factor $F$ of degree $a$ recorded modulo constants,
+let $E$ denote the pivot set of $V+FV$. This space can be computed
+from the recorded scalars by field arithmetic. It contains $V$,
+has dimension at most $2d_0-1$, and $E$ contains $D\cup(a+D)$.
+Writing
+\[
+ L(a,z)=\card{\{i\in D:i>0,\ a+i>z,\ a+i\notin D\}},
+\]
+we may charge the new space at most
+\begin{equation}\label{eq:fee}
+  \nu(a)+d_0-2-L(a,z)
+\end{equation}
+scalars. After paying for $F$, expand the monic new vector in an
+echelon basis of $V+FV$ retaining the old representatives. Discard
+its components in $V$. Of at most $d_0-1$ fresh pivots at least
+$L(a,z)$ are too high, and one coefficient is fixed at one.
+One may also use the bound with the factors exchanged.
+In particular, at the last gate the output itself costs in total at most
+\[
+ s+\nu(a)+2d_0-1-\card{\{i\in D\cup(a+D):i>r\}}
+\]
+scalars. The ordinary bound for that output is
+$s+\nu(a)+\nu(b)+d_0+1-h(r)$.
+
+We give a second test for a large gap between pivots. Suppose the
+largest two old pivots are $c>y$, a new pivot $z$ satisfies
+$1<z<c$, $y<z$, and all old pivots $i<y$ have $2i<z$. Then
+\begin{equation}\label{eq:gap}
+                      z-y\in D .
+\end{equation}
+To prove this, fix an old monic $Y$ of degree $y$. Every old
+polynomial of degree below $c$ can be written as a multiple of $Y$
+by a scalar plus a remainder of degree less than $z/2$. Every product
+of two such old polynomials belongs to
+$YV+K[X]_{<z}$. All active products in the old program and the
+new product have degree at most $c$, because their spaces are
+nested and the enlarged space has maximum $c$. Their factors
+have degree strictly below $c$. An inactive gate contributes nothing
+new. Since $1,X$ also lie in $K[X]_{<z}$, the enlarged space lies
+in $YV+K[X]_{<z}$. Its vector of degree $z$ must therefore have
+the asserted form in leading degree.
+
+\subsection{Finite enumeration}
+Start with $D=\{0,1\}$ and $s=0$. Branch on the idle move or every
+unordered pair of positive pivots. For each allowed new pivot branch
+add the minimum of the applicable cost bounds to $s$. Discard a
+branch with $n$ products left if either
+\[
+ 2^n\max D<R,\qquad
+ s+d_0+n(2d_0+n-4)\le R,
+\]
+where $R$ is the minimum target degree. The second expression sums
+the remaining raw costs and all possible output coefficients.
+At termination require $r\in D$ and
+$r+1+h(r)\le s+d_0$. These tests are necessary by the preceding
+arguments, so failure throughout the tree proves an equation for each
+excluded degree. The chronology need only be retained when a test
+uses it. Sorting the set for memoization is valid when tests depend
+only on the set. The following are integer computations.
+\[
+\begin{array}{c|rrrrrrr}
+ m &4&5&6&7&8&9&10\\ \hline
+ \text{upper bound checked in Lean} &12&20&32&44&58&\text{--}&\text{--}\\
+ \text{additional upper bound in Python} & & & & &57&73&92
+\end{array}
+\]
+The Lean test \texttt{Screen.scan} uses the two last-gate counts.
+Its separate fixed-degree test \texttt{exactScan} uses
+\eqref{eq:gap} and excludes $r=31$ at six gates and $r=43$ at
+seven. The sharper Python search \texttt{bounds.py} uses
+\eqref{eq:fee} at every gate and \eqref{eq:gap}. Neither an
+unsuccessful real solver nor a modular rank deficiency enters these
+exclusions. For the seven-gate exclusions the independent vector
+\[
+ \left(\exp\bigl((2^{1/(r+1)})^j\bigr)\right)_{j=0}^{r}
+\]
+is outside the Euclidean closure. Its algebraic independence follows
+from Eisenstein and Lindemann--Weierstrass, checked in the companion
+Lean development. Closedness gives positive distance.
+
+The companion growth count \cite{companion} also gives a simple
+all-budget inequality after a refinement of its final high-factor
+case. In its notation, for a prefix of $k$ products and $r\ge1$
+one has $d_0\le k+2$ and
+\[
+ s+2d_0\le k(k-1)+4+c+2h(r),\qquad 2^c\le r^2 ,
+\]
+with at least one positive pivot at most $r$. For a last factor
+$a>r$, $D\cup(a+D)$ contains the disjoint high sets
+$D\cap(r,a]$ and $a+(D\setminus\{0\})$. Hence the last-gate count
+is at most $s+2d_0-2-h(r)$, at most $k^2+2+c$ since $h(r)\le k$.
+Together with the companion low-factor case and the raw count on
+an idle last gate, this proves for $m\ge1$
+\[
+ d(m)\le (m-1)^2+1+\left\lfloor\log_2((m^2+1)^2)\right\rfloor.
+\]
+
+\subsection{Which seven-product family matters?}\label{sec:which}
+
+For clarity, \texttt{screen43.py} uses a deliberately weaker count
+without the translated costs. It records the two operand degrees and
+new pivot at each gate. The numbers of histories for $43,44,45$
+are respectively $13,10,1$, with none above $45$. The gap test
+at adjacent repeated pairs leaves just three histories, all for
+degree $44$, with new pivots in time order
+\[
+ (2,4,8,12,24,20,44),\quad(2,4,8,16,12,28,44),\quad
+ (2,4,8,16,12,32,44).
+\]
+For the latter two, the two products led by the octic give a further
+saving. Let $V_4$ be a monic quartic pivot, $C$ the monic octic,
+$W=\Span\{X,X^2,V_4\}$ and $V_*=\Span\{1,C\}+W$.
+The two products are $C^2+u,C^2+v$ modulo $V_*$, where $u,v$ lie
+in the image $S$ of $CW+W^2$ modulo $V_*$. This space has dimension
+at most six. Indeed the image of $W^2$ is spanned by $X^3,XV_4,X^2V_4$.
+Reduce $X^4$ using $V_4$, and $V_4^2$ using the product which made $C$.
+The pair of products depends for its span only on the affine line
+through $u,v$. They are distinct since the second product adds a pivot.
+Normalize one nonzero coordinate of $u-v$ and shift $u$ along this
+direction to clear that coordinate. This costs at most ten scalars
+instead of twelve. Both histories had zero surplus, so both now
+give equations.
+
+Thus, up to a subset of a proper algebraic hypersurface, all
+degree-$44$ outputs arise from the first history. This assertion
+uses a finite product of equations for the other histories. The
+generic-output argument applies separately to each history, since
+the pivots are specified by a finite number of nonvanishing and
+vanishing minors. Adding a finite union of such exceptional sets
+cannot make a nondense set dense, as any missed open set still has
+a nonempty open subset off their union.

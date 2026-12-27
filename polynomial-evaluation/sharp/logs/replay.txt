@@ -1,0 +1,246 @@
+403 Counter({'MatrixCertificates': 89, 'TaperedConstruction': 43, 'KhanSieve': 35, 'Packing': 34, 'Pools': 32, 'Variations': 31, 'ReverseBounds': 29, 'BudgetAsymptotics': 24, 'Specialization': 22, 'CutRanks': 20, 'KhanBounds': 16, 'SharpLimits': 14, 'Connections': 14})
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+Python 3.15.2
+ℹ [6630/6850] Replayed MatrixCertificates.MultiplicationDegree
+info: upstream/MatrixCertificates/MultiplicationDegree.lean:233:0: 'MultiplicationBudget.degree_allowed_at_most_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6632/6850] Replayed MatrixCertificates.MultiplicationScaling
+info: upstream/MatrixCertificates/MultiplicationScaling.lean:110:0: 'MultiplicationBudget.exact_coverage_of_local_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6700/6850] Replayed MatrixCertificates.MultiplicationRank32Open
+info: upstream/MatrixCertificates/MultiplicationRank32Open.lean:27:0: 'MultiplicationBudget.Rank32.all_coefficient_images_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6716/6850] Replayed MatrixCertificates.Degree30Membership
+info: upstream/MatrixCertificates/Degree30Membership.lean:146:0: 'MultiplicationBudget.Degree30.chart_computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6802/6850] Replayed MatrixCertificates.MultiplicationThirtyCertified
+info: upstream/MatrixCertificates/MultiplicationThirtyCertified.lean:18:0: 'MultiplicationBudget.Degree30.all_near_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6804/6850] Replayed MatrixCertificates.MultiplicationLower
+info: upstream/MatrixCertificates/MultiplicationLower.lean:43:0: 'MultiplicationBudget.six_le_gates_of_degree_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6806/6850] Replayed MatrixCertificates.Degree30Result
+info: upstream/MatrixCertificates/Degree30Result.lean:25:0: 'MultiplicationBudget.six_products_cover_degree_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: upstream/MatrixCertificates/Degree30Result.lean:26:0: 'MultiplicationBudget.minimal_cost_degree_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6808/6850] Replayed MatrixCertificates.MultiplicationDichotomy
+info: upstream/MatrixCertificates/MultiplicationDichotomy.lean:80:0: 'MultiplicationBudget.Upper.fails_same_degree_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: upstream/MatrixCertificates/MultiplicationDichotomy.lean:81:0: 'MultiplicationBudget.dSix_eq_thirty_or_thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6812/6850] Replayed Transfer.LowerBridge
+info: Transfer/LowerBridge.lean:97:0: 'MF25.Transfer.can_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/LowerBridge.lean:98:0: 'MF25.chart_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/LowerBridge.lean:99:0: 'MF25.covered_iff_denseAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/LowerBridge.lean:100:0: 'MF25.d_eq_XuWang' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/LowerBridge.lean:101:0: 'MF25.obstruction_iff_not_noIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7600/8036] Replayed MatrixCertificates.MultiplicationDualEight
+info: upstream/MatrixCertificates/MultiplicationDualEight.lean:152:0: 'MultiplicationBudget.DualEight.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7622/8036] Replayed MatrixCertificates.MultiplicationClassifyResult
+info: upstream/MatrixCertificates/MultiplicationClassifyResult.lean:85:0: 'MultiplicationBudget.Classify32.six_dense_iff_three_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8360/8786] Replayed Transfer.LowerDeficit
+info: Transfer/LowerDeficit.lean:62:0: 'MF25.construction_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/LowerDeficit.lean:63:0: 'MF25.construction_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/LowerDeficit.lean:64:0: 'MF25.deficit_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8362/8786] Replayed Transfer.LowerRefined
+info: Transfer/LowerRefined.lean:319:0: 'MF25.Retune.floor_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/LowerRefined.lean:320:0: 'MF25.Retune.refined_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/LowerRefined.lean:321:0: 'MF25.Retune.deficit_le_leading_add_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8376/8786] Replayed Transfer.Program
+info: Transfer/Program.lean:169:0: 'MF25.QE.eval_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8532/8786] Replayed Transfer.Line
+info: Transfer/Line.lean:108:0: 'MF25.QE.eval_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8562/8786] Replayed Transfer.Sturm
+info: Transfer/Sturm.lean:127:0: 'MF25.QE.eval_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8751/9003] Replayed Transfer.JacBridge
+info: Transfer/JacBridge.lean:150:0: 'MF25.sharp_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:151:0: 'MF25.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:152:0: 'MF25.sharp_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:153:0: 'MF25.algebraic_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:154:0: 'MF25.algebraic_gap_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:155:0: 'MF25.equation_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:156:0: 'MF25.upper_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:157:0: 'MF25.algebraic_upper_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:158:0: 'MF25.ten_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:159:0: 'MF25.sharp_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:160:0: 'MF25.first_six_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:161:0: 'MF25.six_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/JacBridge.lean:162:0: 'MF25.six_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8753/9003] Replayed Transfer.Theta
+info: Transfer/Theta.lean:50:0: 'MF25.deficit_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Theta.lean:51:0: 'MF25.deficit_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Theta.lean:52:0: 'MF25.deficit_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Theta.lean:53:0: 'MF25.deficit_nat_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8963/9003] Replayed MF25.GenericExact
+info: ../lean/MF25/GenericExact.lean:273:0: 'MF25.sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../lean/MF25/GenericExact.lean:274:0: 'MF25.finite_sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../lean/MF25/GenericExact.lean:275:0: 'MF25.Universal.all_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../lean/MF25/GenericExact.lean:276:0: 'MF25.outputs_semialgebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../lean/MF25/GenericExact.lean:277:0: 'MF25.covered_iff_genericExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../lean/MF25/GenericExact.lean:278:0: 'MF25.greatest_genericExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8965/9003] Replayed Transfer.Formula
+info: Transfer/Formula.lean:150:0: 'MF25.QE.eval_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Formula.lean:151:0: 'MF25.QE.anyPoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Formula.lean:152:0: 'MF25.QE.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Formula.lean:153:0: 'MF25.QE.formula_eq_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8975/9003] Replayed Transfer.Small
+info: Transfer/Small.lean:92:0: 'MF25.equation_eight_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Small.lean:93:0: 'MF25.algebraic_upper_eight_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Small.lean:94:0: 'MF25.upper_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Small.lean:95:0: 'MF25.upper_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Small.lean:96:0: 'MF25.equation_from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Small.lean:97:0: 'MF25.upper_from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Small.lean:98:0: 'MF25.separation_from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8979/9003] Replayed Transfer.Superadditive
+info: Transfer/Superadditive.lean:98:0: 'MF25.Covered.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Superadditive.lean:99:0: 'MF25.superadditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8981/9003] Replayed Transfer.Three
+info: Transfer/Three.lean:85:0: 'MF25.QE.Three.bit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Three.lean:86:0: 'MF25.QE.Three.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8983/9003] Replayed Transfer.Compact
+info: Transfer/Compact.lean:145:0: 'MF25.QE.Compact.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Compact.lean:146:0: 'MF25.QE.Compact.compute_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8985/9003] Replayed MF25.Sharper
+info: ../lean/MF25/Sharper.lean:170:0: 'MF25.upper_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8989/9003] Replayed MF25.Early
+info: ../lean/MF25/Early.lean:152:0: 'MF25.Frame.slot_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../lean/MF25/Early.lean:153:0: 'MF25.Frame.eight_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8993/9003] Replayed MF25.Budgets
+info: ../lean/MF25/Budgets.lean:25:0: 'MF25.seven_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../lean/MF25/Budgets.lean:26:0: 'MF25.seven_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../lean/MF25/Budgets.lean:27:0: 'MF25.eight_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8995/9003] Replayed MF25.Gap
+info: ../lean/MF25/Gap.lean:219:0: 'MF25.six_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../lean/MF25/Gap.lean:220:0: 'MF25.seven_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8997/9003] Replayed Transfer.Sum
+info: Transfer/Sum.lean:46:0: 'MF25.QE.sumFormula_eq_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8999/9003] Built Transfer.Recursion (5.5s)
+info: Transfer/Recursion.lean:93:0: 'MF25.strict_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Recursion.lean:94:0: 'MF25.QE.sixth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer/Recursion.lean:95:0: 'MF25.QE.recurrence_eq_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9001/9003] Built Transfer (899ms)
+Build completed successfully (9003 jobs).
+def MF25.Covered : ℕ → ℕ → Prop :=
+fun m r => ∀ (y : MF25.Vec r), y (Fin.last r) ≠ 0 → y ∈ closure (MF25.outputs m r)
+def MF25.d : ℕ → ℕ :=
+fun m => sSup {r | MF25.Covered m r}
+MF25.chart_eq (m r : ℕ) : MF25.outputs m r = MultiplicationBudget.AlgebraicBoundary.exactOutputs m r
+MF25.d_eq_XuWang : MF25.d = MultiplicationBudget.AlgebraicBoundary.d
+MF25.deficit_theta : (fun m => ↑m ^ 2 - ↑(MF25.d m)) =Θ[Filter.atTop] fun m => ↑m ^ 2 / Real.log ↑m
+MF25.deficit_nat_theta : (fun m => ↑(m ^ 2 - MF25.d m)) =Θ[Filter.atTop] fun m => ↑m ^ 2 / Real.log ↑m
+MF25.deficit_equivalent :
+  Asymptotics.IsEquivalent Filter.atTop (fun m => ↑m ^ 2 - ↑(MF25.d m)) fun m => Real.log 2 * (↑m ^ 2 / Real.log ↑m)
+MF25.deficit_sandwich :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    1 / 2 * ↑m ^ 2 / Real.logb 2 ↑m < ↑m ^ 2 - ↑(MF25.d m) ∧ ↑m ^ 2 - ↑(MF25.d m) ≤ ↑m ^ 2 / Real.logb 2 ↑m
+MF25.Retune.floor_construction :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    ∃ r,
+      ↑m ^ 2 - ↑m ^ 2 / ↑(⌊Real.logb 2 ↑m + Real.logb 2 (Real.logb 2 ↑m)⌋₊ - 9) ≤ ↑r ∧
+        r ≤ MF25.d m ∧ ∀ (p : Polynomial ℝ), p.natDegree ≤ r → MF25.Can m p
+MF25.Retune.refined_deficit :
+  ∀ᶠ (m : ℕ) in Filter.atTop, ↑m ^ 2 - ↑(MF25.d m) ≤ ↑m ^ 2 / (Real.logb 2 ↑m + Real.logb 2 (Real.logb 2 ↑m) - 10)
+MF25.Retune.deficit_le_leading_add_ten :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    ↑m ^ 2 - ↑(MF25.d m) ≤ MultiplicationBudget.SecondTerm.leading m + 10 * MultiplicationBudget.SecondTerm.scale m
+MF25.sharp_separation {c : ℝ} (hc : c < 1) :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    ∀ (r : ℕ),
+      ↑m ^ 2 - c * ↑m ^ 2 / Real.logb 2 ↑m ≤ ↑r →
+        MF25.witness r (Fin.last r) ≠ 0 ∧
+          ∃ ε,
+            0 < ε ∧
+              ∀ y ∈ MF25.outputs m r, ε ≤ dist ((MF25.euclidean r).symm (MF25.witness r)) ((MF25.euclidean r).symm y)
+MF25.upper_ten {m : ℕ} (hm : 10 ≤ m) : MF25.d m < m * (m - 1)
+MF25.first_six_values : MF25.d 0 = 1 ∧ MF25.d 1 = 2 ∧ MF25.d 2 = 4 ∧ MF25.d 3 = 8 ∧ MF25.d 4 = 12 ∧ MF25.d 5 = 20
+MF25.six_values : (MF25.d 6 = 30 ∨ MF25.d 6 = 32) ∧ MF25.algebraicD 6 = 32
+MF25.QE.eval_program (m : ℕ) (p : Polynomial ℝ) : MF25.Can m p ↔ ∃ v, MF25.QE.U.eval v (MF25.QE.program m) = p
+MF25.QE.eval_attained (m r : ℕ) (y : MF25.Vec r) :
+  MF25.QE.Tree.eval y (MF25.QE.attained m r) = true ↔ y ∈ MF25.outputs m r
+MF25.QE.covers_iff (m r : ℕ) : MF25.QE.covers m r = true ↔ MF25.Covered m r
+MF25.QE.formula_eq_d (m : ℕ) : MF25.QE.formula m = MF25.d m
+MF25.QE.sumFormula_eq_d (m : ℕ) : MF25.QE.sumFormula m = MF25.d m
+MF25.QE.Compact.saved (n : ℕ) : MF25.QE.Compact.count n + 8 = MF25.QE.slots (n + 2)
+MF25.QE.Compact.universal (n : ℕ) (p : Polynomial ℝ) :
+  MF25.Can (n + 2) p ↔ ∃ v, MF25.QE.U.eval v (MF25.QE.Compact.circuit n) = p
+MF25.QE.Compact.compute_eq (m : ℕ) : MF25.QE.Compact.compute m = MF25.d m
+MF25.QE.Three.bit_iff : MF25.QE.Three.bit = true ↔ MF25.d 6 = 32
+MF25.QE.Three.value : MF25.d 6 = 30 + 2 * MF25.QE.Three.bit.toNat
+MF25.upper_eight : MF25.d 8 ≤ 56
+MF25.upper_nine : MF25.d 9 ≤ 72
+MF25.upper_from_eight {m : ℕ} (hm : 8 ≤ m) : MF25.d m ≤ m * (m - 1)
+MF25.separation_from_eight {m r : ℕ} (hm : 8 ≤ m) (hr : m * (m - 1) < r) :
+  MF25.witness r (Fin.last r) ≠ 0 ∧
+    ∃ ε, 0 < ε ∧ ∀ y ∈ MF25.outputs m r, ε ≤ dist ((MF25.euclidean r).symm (MF25.witness r)) ((MF25.euclidean r).symm y)
+MF25.Covered.add {m n r s : ℕ} (hm : 0 < m) (hn : 0 < n) (a : MF25.Covered m r) (b : MF25.Covered n s) :
+  MF25.Covered (m + n) (r + s)
+MF25.superadditive {m n : ℕ} (hm : 0 < m) (hn : 0 < n) : MF25.d m + MF25.d n ≤ MF25.d (m + n)
+MF25.step_lower {m : ℕ} (h : 0 < m) : MF25.d m + 2 ≤ MF25.d (m + 1)
+MF25.strict_d : StrictMono MF25.d
+MF25.QE.sixth_eq : MF25.QE.sixth = MF25.d 6
+MF25.QE.recurrence_eq_d (m : ℕ) : MF25.QE.recurrence m = MF25.d m
+'MF25.d_eq_XuWang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.deficit_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.deficit_nat_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.deficit_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.deficit_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Retune.floor_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Retune.refined_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Retune.deficit_le_leading_add_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.sharp_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.upper_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.first_six_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.six_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.eval_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.eval_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.formula_eq_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.sumFormula_eq_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.Compact.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.Compact.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.Compact.compute_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.Three.bit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.Three.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.upper_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.upper_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.upper_from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.separation_from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Covered.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.superadditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.step_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.strict_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.sixth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.QE.recurrence_eq_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 9425 declarations in 448 project and monograph modules.
+Testing LineExamples.lean
+Testing Examples.lean
+[1, 2, 4]
+Testing Sequence.lean
+[1, 2, 4, 8, 12, 20]
+[44, 56, 72, 89, 109, 131, 155, 181, 209]
+Integer sieve matched
+replaying Transfer.SmallSweep
+replaying Transfer.LowerRefined
+replaying Transfer.LineAffine
+replaying Transfer.SmallGap
+replaying Transfer.LineBasic
+replaying Transfer.LineEquality
+replaying Transfer.SmallPair
+replaying Transfer.Interior
+replaying Transfer.Theta
+replaying Transfer.LowerDeficit
+replaying Transfer.SturmAlgebra
+replaying Transfer.Recursion
+replaying Transfer.Formula
+replaying Transfer.SmallWindow
+replaying Transfer.Small
+replaying Transfer.Line
+replaying Transfer.Coeff
+replaying Transfer.LineCore
+replaying Transfer.Program
+replaying Transfer.LineQuadratic
+replaying Transfer.Superadditive
+replaying Transfer.LowerBridge
+replaying Transfer.Sum
+replaying Transfer.Syntax
+replaying Transfer.JacBridge
+replaying Transfer.Compact
+replaying Transfer.Sturm
+replaying Transfer.Merge
+replaying Transfer.Prune
+replaying Transfer.Eliminate
+replaying Transfer.Three
+replaying Transfer
+Local kernel replay passed

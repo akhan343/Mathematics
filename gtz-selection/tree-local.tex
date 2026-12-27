@@ -1,0 +1,388 @@
+\section{Persistence of the tree equalities}
+\label{sec:tree-local}
+
+Here we extend Theorem~\ref{th:local} to all the equality
+configurations in Theorem~\ref{th:cuts}, including positive
+mass on the internal edges. We give two ingredients in detail.
+One constructs a strictly positive averaging rule on all bases.
+The other bounds the error in the averaging rule to first order
+without requiring that every mass stay bounded away from zero.
+
+\subsection{An averaging rule}
+Merge repetitions in Theorem~\ref{th:cuts} by adding their weights,
+using one row for each edge $i$ of the tree. Indeed, the unit
+norms ensure equality up to sign. Write $m_i$ for these masses,
+$L$ for the leaves and $J$ for the internal edges. Keep the
+coordinates in which
+\begin{equation}\label{eq:treemetric}
+ I=\sum_{i\in L} c_i c_i^\T-\sum_i m_i c_i c_i^\T .
+\end{equation}
+We identify a leaf with its incident edge. For a basis $T$ write
+\[
+ F_T(c)=I-\sum_{i\in L\setminus T} c_i c_i^\T
+                 +\sum_{j\in J\cap T} c_j c_j^\T.
+\]
+A basis is specified by removing $r$ edges so as to leave one
+leaf per component. Necessity was shown in Section~\ref{sec:cuts}.
+For sufficiency, a vector annihilated by the selected rows has
+evaluations on $v_i$ summing to zero on each component. Indeed,
+the sums on either side of each removed edge are zero, and the
+total sum is zero. Thus each evaluation vanishes.
+
+\begin{lemma}\label{lem:treestress}
+At each basis choose any nonzero $x_T\in\ker F_T(c)$.
+All evaluations $c_i^\T x_T$ are nonzero. There exist
+$\alpha_T>0$ such that
+\begin{equation}\label{eq:treeavg}
+ \sum_T\alpha_T x_T x_T^\T=I,\qquad
+ \sum_{T\ni i}\alpha_T x_T x_T^\T c_i=m_i c_i
+ \quad\text{for every }i.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The normalization of a probe can be changed by adjusting its
+coefficient by the inverse square. Without internal edges take
+$x_{L\setminus\{i\}}=c_i$ and $\alpha_{L\setminus\{i\}}=1-m_i$.
+Both identities follow from \eqref{eq:treemetric}.
+
+Split the tree at an internal edge with unit row $y$, mass $m$.
+Call the two sides $A,B$, of masses $a,b$ respectively, excluding
+this edge, so $a+b+m=1$. The spaces of the two sides are
+$U\oplus\R y$ and $V\oplus\R y$ with $U,V,\R y$ mutually
+orthogonal. In fact each side is spanned by its leaf rows,
+contains $y$ by the split formula and contains its other edges
+by compatibility. Equation~\eqref{eq:cut-prod} proves orthogonality
+after projection perpendicular to $y$. Call the spaces $W_A,W_B$.
+
+Turn the edge into a new leaf of each side, with masses $1-a,1-b$
+respectively. Each side satisfies \eqref{eq:treemetric} in its
+space. Indeed the contribution of $A$, excluding $y$, agrees
+with the identity on $U$ by \eqref{eq:treemetric} and vanishes
+on $V$. Its trace is $\dim W_A-a$, so its entry on $y$ is
+$1-a$. The new leaf supplies the remaining $a$. The split
+conditions persist on each side. To see this, replace the
+opposite leaves by the sum of their $v_i$, which is a nonzero
+multiple of $y$. This gives the new positive dependence after
+orientation, the new leaf has negative products with all others,
+and every required factorization with it follows by addition.
+Thus the converse proof of Theorem~\ref{th:cuts} applies on
+each side.
+
+A global basis corresponds to two local bases for which the new
+leaf is selected at least once. It is selected globally if
+selected twice locally. This follows at once from the component
+description. When the edge is retained in the forest, exactly
+one of the two adjacent pieces contains a leaf. The other piece
+needs the new leaf upon cutting the tree. Under this correspondence
+the two local forms $F$ add to the global form on the two
+orthogonal projections of an input onto $W_A,W_B$.
+The common coordinate on $y$ was counted twice in the identities
+and is subtracted once if just one side selects the new leaf.
+Normalize the local probes by $y^\T x_A=y^\T x_B=1$, possible
+by induction. Then $x=x_A+x_B-y$ is a global probe, and all
+its evaluations are nonzero, proving the first assertion.
+
+The local coefficients now sum to one by the first identity
+of \eqref{eq:treeavg} on $y$. Regard them as probabilities.
+The probability of omitting the new leaf on $A$ is $a$ by
+the second identity. Moreover $\mathbb E x_A=y$ both conditionally
+on omission and conditionally on inclusion, by the two identities.
+Likewise for $B$. Couple the omission indicators with probabilities
+$a,b,m$ for only $A$ omitting, only $B$ omitting, and neither
+omitting. Given these indicators draw the two bases independently
+from the local conditional laws. Every global basis receives
+positive probability. In $x=y+(x_A-y)+(x_B-y)$ the two increments
+have conditional mean zero, so $\mathbb E xx^\T=I$. For a row on
+$A$, both its membership and its evaluation depend only on the
+first draw. The other increment thus has zero contribution to
+the second identity of \eqref{eq:treeavg}. The same holds on $B$.
+For the common edge the second identity follows from the conditional
+mean $y$ and the probability $m$. This proves the lemma.
+\end{proof}
+
+\subsection{Controlling the averaging error}
+Fix the template $c^0$ of the preceding lemma, with masses $m_i^0$.
+Consider arbitrary nearby row vectors $c_i$ in the same coordinates.
+Here $F_T(c)$ always uses the identity, with no relation assumed
+between $c$ and the original masses. Keep the list of bases of
+the template. Write
+\[
+ f_T=\lambda_{\min}(F_T(c)),\qquad
+ D=\max_T |f_T|,\qquad \eta_i=\norm{c_i}^2-1 .
+\]
+
+\begin{lemma}\label{lem:treeerror}
+Uniformly as $c\to c^0$, we have $\max_i|\eta_i|=O(D)$ and,
+with the coefficients and probes at the template,
+\begin{equation}\label{eq:treeerror}
+ \sum_T\alpha_T\norm{x_T}^2 f_T
+   =-\sum_{i\in L}(1-m_i^0)\eta_i
+                 +\sum_{j\in J}m_j^0\eta_j+o(D).
+\end{equation}
+The error vanishes if $D=0$.
+\end{lemma}
+\begin{proof}
+For a leaf, $-\eta_i$ is a deletion value. For an internal row
+$z$ with split $A\mid B$, put $t=\norm z^2$ and $y=z/\sqrt t$.
+For each opposing pair $i,j$ the basis inserting $z$ and omitting
+$i,j$ has determinant of its difference of order $O(D)$ since
+all other eigenvalues stay bounded. Put
+$g=c_i^\T c_j,\ q_i=c_i^\T y,\ h_{ij}=g-q_i q_j$.
+Taking the two-by-two determinant as in
+Theorem~\ref{th:nocomplete} gives
+\[
+ 2t g q_i q_j-(1+t)g^2=(t-1)g^2-2tg h_{ij}=O(D)
+\]
+since the diagonal corrections $\eta_i,\eta_j$ are $O(D)$.
+All $g$ are bounded away from zero. Within either part the
+inner products after projecting perpendicular to $y$ are
+strictly negative. The cross products $h_{ij}$ cannot be all
+strictly negative, or all strictly positive, since in the latter
+case one could reverse one part. In either case there would be
+$r+1$ vectors with strictly negative mutual inner products in
+dimension $r-1$. As $g<0$, the two weak signs imply
+$t-1=O(D)$ and then $h_{ij}=O(D)$ for every opposing pair.
+
+We detail why there is an exact nearby family $\widehat c$ with
+\begin{equation}\label{eq:treecorrection}
+ \norm{\widehat c_i-c_i}=O(D),\qquad
+ \norm{\widehat c_i}=1,\qquad f_T(\widehat c)=0\quad\text{for all }T.
+\end{equation}
+First normalize each row, at cost $O(D)$. It suffices to have
+unit rows close to the template and cross products after projection
+of order $O(D)$ at each split. No mass identity is needed.
+Induct on the number of internal edges. For a star all deletions
+already give the claim. Otherwise choose an internal edge $y$
+as above. The projected leaves of $A$ at the template span
+dimension $|A|-1$ (here $|A|$ counts leaves), and any $|A|-1$
+of them are independent by the unique positive relation on this
+part after projection. The analogous statement holds on $B$.
+
+Take $U$ to be the span of the corresponding nearby $|A|-1$
+projected leaves and $V=U^\perp\cap y^\perp$. All projected
+leaves of $B$ are within $O(D)$ of $V$ by the cross estimates
+and uniform conditioning of the chosen basis. The projections
+onto $V$ of $|B|-1$ such leaves form a uniformly conditioned
+basis there. Thus the projected leaves of $A$ are within $O(D)$
+of $U$ as well. In particular $y$ is within $O(D)$ of each
+unprojected leaf span, since the $|A|$ leaves are a uniformly
+conditioned basis up to this error of $U\oplus\R y$, and
+similarly on $B$. This last conclusion applies at every split
+separately. Hence any other internal row on $A$ is also within
+$O(D)$ of $U\oplus\R y$, by taking its part contained in $A$,
+and likewise on $B$.
+
+Project onto the two respective spaces and normalize, at cost
+$O(D)$. The local cross estimates persist including those involving
+the new leaf $y$, since before this change $y$ was within $O(D)$
+of a bounded combination of the opposite leaves. Apply induction
+on the two sides, identifying the nearby spaces with the template
+spaces by isometries converging to the identity (for example by
+orthonormalizing the chosen bases). Rotate each corrected side by
+$O(D)$ to restore its new leaf to $y$. Local forms are positive
+semidefinite and singular with simple zero eigenvalues by proximity
+to the template. Their kernels have nonzero evaluation on the new
+leaf, also by proximity. Gluing their probes exactly as in
+Lemma~\ref{lem:treestress} proves \eqref{eq:treecorrection}.
+
+Each $f_T$ is smooth near $c^0$ since the zero eigenvalue is
+simple there. Its differential times $\norm{x_T}^2$ at $c^0$
+is $x_T^\T(dF_T)x_T$. By \eqref{eq:treeavg}, the two sides of
+\eqref{eq:treeerror} without the error have the same differential
+at $c^0$. They also both vanish on $\widehat c$. Integrating
+the difference of differentials along $[\widehat c,c]$ gives
+$o(D)$ by continuity and \eqref{eq:treecorrection}.
+\end{proof}
+
+\begin{theorem}\label{th:treelocal}
+In Theorem~\ref{th:local} one may take as template the distinct
+rows of any equality configuration in Theorem~\ref{th:cuts},
+up to signs and merging repetitions. Take one cluster for every
+edge, with the same mass, proximity and target conditions as
+before. In the absence of a strict selection, $s=1$, all the
+positive-mass rows within each cluster agree up to signs, and
+every row basis of the positive-mass family dominates $H$ with
+nullity one in the difference.
+\end{theorem}
+\begin{proof}
+Take one representative per cluster but use only the leaves to
+compute $C$ as in Theorem~\ref{th:local}. Use $C^{-1/2}$ on all
+representatives, obtaining the $c_i$ of Lemma~\ref{lem:treeerror}.
+All the estimates are uniform by shrinking the cluster and target
+tolerances to zero. With no strict selection, $f_T\le0$ for every
+listed basis. By strict positivity of all averaging coefficients,
+\eqref{eq:treeerror} gives for some $\delta>0$
+\[
+   \sum_{i\in L}(1-m_i)\eta_i-\sum_{j\in J}m_j\eta_j\ge\delta D,
+\]
+where changing the masses costs $o(D)$ by the lemma.
+Draw the representatives independently as in Theorem~\ref{th:local}.
+Take the trace identity there, including the internal clusters in
+the remainder initially. In expectation each of these clusters
+contributes exactly $m_j\mathbb E\eta_j$ because $C$ uses only
+the leaf draws. For all other remainder labels use \eqref{eq:extra},
+and for the leaf resampling terms use \eqref{eq:clusterdiff}.
+These estimates apply unchanged as their proofs use just the
+limiting leaf geometry. Since $E=\sum_{i\in L}\eta_i\le(r+1)D$
+and the remaining mass tends to zero, this gives
+\[
+                 1-s+\delta\mathbb E D\le o(1)\,\mathbb E D .
+\]
+Thus $s=1$ and $D=0$ on every positive-probability tuple.
+All leaf deletions succeed. Apply Theorem~\ref{th:cuts} to the
+entire positive-mass family. Its bound on lines alone need not
+exclude additional directions. However, after the leaf draws are
+fixed, every normalized direction is a unit vector on one of the
+finitely many split lines. At the template these lines are all
+distinct, by uniqueness of the relation on its leaves, and they
+vary continuously by that same uniqueness. Small enough clusters
+therefore contain just one line each, proving the remaining claim.
+\end{proof}
+
+
+\subsection{A rank-three neighborhood of the quadratic surfaces}
+
+Write $\mathcal Q$ for the pairs $(Z,d)$ with $Z$ real symmetric
+$3\times3$, $\norm Z_F=1$, $Z$ not positive definite and $d\ge0$.
+Here $\norm{\cdot}_F$ denotes the Frobenius norm.
+We need the distinction between merely finding a successful basis
+on a surface and controlling equality on that surface.
+
+\begin{proposition}\label{prop:five}
+Let $w_i>0$, $s=\sum w_i\le1$, $H=\sum w_i a_i a_i^\T\succ0$
+in dimension three. Suppose either
+\begin{enumerate}
+\item $H$ is dominated by a combination of at most five of the
+$a_i a_i^\T$ with nonnegative coefficients of sum at most one, or
+\item $a_i^\T Z a_i=d$ for all $i$ and some $(Z,d)\in\mathcal Q$.
+\end{enumerate}
+If there is no strict selection then $s=1$ and the hypothesis on
+the four distinguished rows of Theorem~\ref{th:cuts} holds.
+In particular there are at most five distinct lines, and every
+row basis attains equality.
+\end{proposition}
+
+\begin{proof}
+First we record two elementary facts about the absence of a strict
+selection. Under weighted complementation with positive weights
+less than one, both weak and strict success correspond on
+complementary sets, by the argument of
+Proposition~\ref{prop:contact-dual} with dimensions $r$ and $N-r$.
+Second, for $r+1$ rows of rank $r$ with positive masses of sum
+at most one and $r\ge2$, absence of a strict selection implies that
+every deletion succeeds. Indeed on the complementary line each
+squared observation is at most the weighted sum of the squared
+observations. Since at least one is positive they must all be
+equal and the mass must be one. On exactly $r$ independent rows
+every weight is strictly less than one, giving strict success.
+
+In rank two reduce the representation of the positive definite
+target to at most three rows of positive mass by linear elimination
+without increasing total mass. Thus in the absence of a strict
+selection we have a triple all of whose deletions succeed. The
+trace argument and Theorem~\ref{th:cuts} applied to the original
+family give exactly three lines and every basis succeeds. This
+argument also proves the weighted planar equality statement,
+consistent with \cite{nest3,sun}.
+
+Under the first hypothesis use the at most five positive terms
+of the dominating combination as a new instance. It still has
+no strict selection. For at most four terms the preceding facts
+apply. For five terms pass to its complementary two-plane. Among
+five labels on three different lines at least one line is a
+singleton. Every pair containing this label succeeds, so all
+deletions from the four remaining labels succeed in the original
+space. They also dominate the original $H$. Theorems
+\ref{th:nocomplete} and \ref{th:cuts} finish this case.
+
+For the second hypothesis compress to at most six positive
+terms. If six are needed and the first hypothesis fails, the
+six rows satisfy \eqref{eq:rigid}, since otherwise moving to
+the first zero coefficient gives the first hypothesis. In
+particular the six products are independent and a positive
+definite quadratic form takes the value one on the rows by the
+separation proof of Theorem~\ref{th:bounded}. Thus the only
+possible $Z$ is $d$ times this form. This contradicts either
+its norm or its failure of positive definiteness.
+\end{proof}
+
+\begin{theorem}\label{th:nearcone}
+For each finite $K>0$ there exists $\epsilon_K>0$ with the
+following property, independent of the row count. Suppose that
+\[
+ \sum_i w_i a_i a_i^\T=I_3,\qquad
+ w_i>0,\qquad \sum_i w_i\le1,\qquad \max_i\norm{a_i}\le K .
+\]
+A triple dominates $I_3$ if either of the following holds.
+\begin{enumerate}
+\item For some $(Z,d)\in\mathcal Q$,
+$\max_i\abs{a_i^\T Z a_i-d}\le\epsilon_K$.
+\item Some combination of at most five outer products with
+nonnegative coefficients of sum at most one dominates
+$(1-\epsilon_K) I_3$.
+\end{enumerate}
+If no triple strictly dominates $I_3$ then the conclusions of
+Proposition~\ref{prop:five} hold.
+\end{theorem}
+
+\begin{proof}
+Suppose counterexamples with no strict selection and without the
+four successful deletions exist with tolerances tending to zero.
+Compress the target to at most six positive terms. In the second
+case keep also the at most five rows of the approximate dominating
+combination, assigning any additional labels zero weight.
+Pass to a subsequence with fixed labels and convergent rows and
+coefficients. In the first case take limits of the quadratic
+data too, since $0\le d\le K^2+o(1)$. The limiting instance
+still has target $I_3$ and has no strict selection among the
+retained rows by openness.
+
+In the first case apply Proposition~\ref{prop:five} to the
+positive-mass rows of the limit. In the second case apply its
+first part to the dominating subfamily with its own positive
+coefficients. This gives four rows whose deletions dominate
+$I_3$, possibly including zero-mass labels for the limiting
+representation of $I_3$. In that event these four rows still
+give the identity gap $C$ for the full limiting list. The proof
+of Theorem~\ref{th:cuts} up to the trace conclusion gives mass
+one and unit length in gap coordinates for every positive-mass
+row. To justify the use of stability we must have a distinguished
+family \emph{among the positive-mass rows}. If there are at most
+five, use Proposition~\ref{prop:five} directly. Otherwise their
+number is six. If their outer products are dependent, eliminate
+one term and apply the same proposition. If independent, the
+four-row argument alone does not require them to be leaves.
+However, each of their directions is one of the seven possible
+splits of the four labels, by Section~\ref{sec:cuts}. Two
+crossing internal splits of positive mass force all three by the
+quartet identity and give a strict selection using the retained
+labels. Thus there are at most five directions of positive mass,
+contradicting independence.
+
+In both cases we now have the hypotheses of Theorem~\ref{th:cuts}
+on the positive part of the limit. Group its labels by lines.
+The corresponding rows of the sequence satisfy the hypotheses
+of Theorem~\ref{th:treelocal}, including the convergence of
+the target. Put all other retained labels in the remainder.
+We obtain four successful deletions for the compressed target
+on each sufficiently late member, contrary to assumption.
+The conclusion for the full original family follows by
+Theorems~\ref{th:nocomplete} and \ref{th:cuts}.
+\end{proof}
+
+For an isometry take $a_i=\sqrt n\,U_{i,:}^\T$ and $w_i=1/n$.
+The second test applies, for example, near a weighted representation
+on five rows without requiring that all other rows be individually
+near those five. The theorem gives no numerical value of
+$\epsilon_K$ and does not claim a uniform tolerance as $K\to\infty$.
+
+The fixed-support and exact-surface assertions are checked in
+Lean. Theorems \lean{RA18.Equality.feasible_complement},
+\lean{simplex}, \lean{plane} and \lean{five} implement the
+complementary reductions. Theorems \lean{dominated} and
+\lean{quadric} yield the required four labels. The latter uses
+the six quadratic monomials as coordinates, with a nonzero
+coefficient vector in place of the Frobenius normalization.
+Theorem~\ref{th:treelocal} and the passage to a neighborhood in
+Theorem~\ref{th:nearcone} are conventional arguments.
+

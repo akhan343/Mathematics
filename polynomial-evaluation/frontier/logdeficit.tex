@@ -1,0 +1,274 @@
+\section{The order of the deficit}
+\label{sec:logdeficit}
+
+The previous argument used a single set of pivot degrees. We now
+vary that set while retaining a bound on the rank of the products
+above the target degree. A short sequence of such variations gives
+a set with distinct nonzero differences.
+
+\begin{theorem}\label{thm:logdeficit}
+For all sufficiently large integers $m$,
+\[
+ d(m)\le m^2+1-2^{-50}\frac{m^2}{\log_2 m}.
+\]
+More precisely, above this bound the exact-degree outputs satisfy a
+common nonzero rational polynomial equation.
+\end{theorem}
+
+\subsection{Specializing a flag of spaces}
+Retain the generic program and notation of Section~\ref{sec:dyadic}.
+Fix a cut $k<n$. Write $\Delta=m^2+1-r$ and let
+$\pi$ discard coefficients of degrees at most $r$. Write $VW$ for
+the linear span of all products $vw$ with $v\in V,w\in W$.
+The Jacobian argument there gives
+\begin{equation}\label{eq:projrank}
+ \dim \pi(V_k W)\le\Delta.
+\end{equation}
+Indeed $V_kW$ lies in the column span, which has dimension at most
+$n^2+2$ and contains the polynomials of degree at most $r$.
+
+Fix an algebraically closed extension $\Omega$ of $K$. Take the
+Zariski locus of each original point over $\overline{\Q}$ inside
+$\Omega$, then extend the locus to $\Omega$. These loci are
+irreducible since the base is algebraically closed. All specializations
+and fibres in the argument can thus be taken at closed
+$\Omega$-points. The original point satisfies precisely its original
+relations over $\overline{\Q}$. We use the standard
+projective dimension theorem, closedness of projective projections,
+and upper semicontinuity of fibre dimension for proper morphisms
+\cite{mfproj,mffibre}. Thus a dominant projection of irreducible
+projective varieties is surjective, and every fibre has dimension at
+least the difference of the two dimensions. The dimensions of the
+closures below are the transcendence degrees of the recorded points
+over $\overline{\Q}$.
+
+For $i=1,\ldots,n$, subtract constants from the two factors and record
+the resulting lines $[F_i],[G_i]$. Both are defined since each factor
+is nonconstant. This leaves the successive spaces unchanged since
+the product changes by an old vector. Let $X_i$ be the closure of
+the recorded point consisting of $V_0$, these pairs of lines through
+gate $i$, and the spaces $V_1,\ldots,V_i$. Use projective spaces
+for lines and Grassmannians for spaces, with ambient polynomials
+of degree at most $2^n$. Let $Y_i$ record the same data except $V_i$,
+again taking the closure. In particular $X_0$ is a point. The maps
+\[
+ X_i\longrightarrow Y_i\longrightarrow X_{i-1}
+\]
+are surjective by projectivity. The first has generic fibre dimension
+zero since at the original point
+$V_i=V_{i-1}+\Span\{F_iG_i\}$ has dimension $i+2$. At every point
+one still has
+\[
+ V_{i-1}\subset V_i,\qquad F_i,G_i\in V_{i-1},\qquad
+ F_i(0)=G_i(0)=0,\qquad F_iG_i\in V_i .
+\]
+These are closed incidence conditions, with the product tested in
+the ambient space through degree $2^{n+1}$.
+
+Let $e_i=2(i-1)-(\dim X_i-\dim X_{i-1})$. The factor lines are in
+the projectivization of the $i$-dimensional space of old polynomials
+vanishing at zero, so $e_i\ge0$. Since $n+2$ further scalars describe
+the output over the field of the recorded data,
+\begin{equation}\label{eq:codims}
+ \sum_{i=1}^n e_i=n(n-1)-\dim X_n
+ \le n^2+1-r\le\Delta .
+\end{equation}
+Finally record $W$ along with the flag, using the Grassmannian of its
+original dimension in a sufficiently large fixed polynomial space,
+and take the closure of this joint point. Every special flag in $X_k$
+lifts to a point of the joint closure. The corresponding space $W'$
+has the original dimension and satisfies
+$\dim\pi(V'_kW')\le\Delta$, where primes denote the special spaces.
+Indeed this inequality is closed by the minors of the multiplication
+map followed by $\pi$ in local bases. We never need the special spaces
+to be produced by a new program.
+
+\begin{lemma}\label{lem:specialchoices}
+At any point of $X_{i-1}$, choose $M>e_i$ distinct positive pivot
+degrees of the old space. For at least $M-e_i$ choices of the first
+degree among them, at least $M-e_i$ choices of the second degree
+give a pair that occurs as the two factor degrees at a lift to $X_i$.
+The sum of the chosen degrees is a pivot of the new space.
+\end{lemma}
+\begin{proof}
+Choose one representative of each selected degree and subtract its
+constant. Their span $L$ has dimension $M$ and precisely the selected
+degrees as nonzero polynomial degrees. Put $a=i-1$. The fibre of
+$Y_i\to X_{i-1}$ has a component of dimension at least $2a-e_i$
+in $\mathbb P^a\times\mathbb P^a$. Its first projection is closed of
+dimension at least $a-e_i$, and every fibre of this component over
+its image has dimension at least $a-e_i$ as well. Each of these
+projective sets meets $\mathbb P(L)$ in dimension at least $M-1-e_i$
+by the projective dimension theorem. A closed subset of $\mathbb P(L)$
+of dimension $b$ exhibits at least $b+1$ distinct leading degrees.
+Indeed, intersect the closed set successively with the coordinate hyperplanes that remove
+the largest remaining pivot in descending order. Each intersection
+lowers its dimension by at most one, and a strict drop requires a
+point with precisely that leading degree. The final dimension is
+$-1$ for the empty set. This proves the choice counts. Surjectivity
+of $X_i\to Y_i$ gives a lift. The product belongs to $V'_i$ and has
+the sum degree, even if it lies in $V'_{i-1}$.
+\end{proof}
+
+\subsection{Producing many distinct sums}
+Suppose a pool of $M$ such degrees is fixed, with $M\ge N$ and
+$e_i\le N/16$ at each of $N$ designated gates. At these gates choose
+a pair from this same pool and record its sum. At other gates take
+an arbitrary lift. We require that all $N$ recorded sums be distinct.
+There is a random choice procedure with the following property.
+Conditionally on the previous choices, the probability of each
+ordered pair is at most $16/M^2$.
+
+Indeed, write the pool in increasing order and form the $M$ by $M$
+array of pair sums. At most $2e_iM$ pairs are unavailable by
+Lemma~\ref{lem:specialchoices}. To exclude previously recorded sums,
+partition the array into $M$ chains of lengths $2M-1,2M-3,\ldots,1$.
+Take the top row followed by the remaining right column, then repeat
+in the remaining square. Sums strictly increase on each chain.
+Even after excluding $M$ possible values, at least
+$\sum_{j=1}^M\max(2j-1-M,0)=\lfloor M^2/4\rfloor$ entries remain.
+For $M\ge4$ at least $M^2/16$ choices therefore remain after both
+exclusions. Choose uniformly among them and fix any realizing lift.
+All recorded degrees are pivots of every subsequent space.
+
+The choice process uses only finite sets. At every stage fix one
+realizing lift for each admissible pair before performing the random
+choice. No measurable selection on a variety is involved.
+
+Starting from a pool $D_0$ of $M\ge N$ positive pivots, repeat the
+procedure for $s$ successive groups of $N$ designated gates, using as
+pool at group $t$ the $N$ recorded sums $D_{t-1}$ of the previous
+group when $t>1$. The designated gates in a group are fixed in advance.
+Use the chronological generation order to index the resulting pool.
+Each $D_t$ has $N$ elements for $1\le t\le s$.
+Conditional on the past before a group, any $h$ distinct specified
+positions in that group have joint law bounded above by $16^h$
+times the law of $h$ independent sums of two independent uniform
+draws from its input pool. This follows by applying the conditional
+bound in chronological order and summing over the intervening choices.
+It does not require independence of the lifts.
+
+\begin{lemma}\label{lem:positiveatom}
+Suppose independent positive random variables $Z_1,\ldots,Z_j$ each
+give mass at most $p$ to every dyadic bin. For positive constants
+$c_1,\ldots,c_j$, the probability that $\sum c_iZ_i$ takes any fixed
+value is at most $(8jp)^j$.
+\end{lemma}
+\begin{proof}
+Fix an order in which the terms $x_i=c_iZ_i$ are nonincreasing,
+relabelling for this order. For a solution of the prescribed sum
+write $R_i=x_i+\cdots+x_j$ and
+$h_i=\lfloor\log_2(R_i/x_i)\rfloor$. We have $h_j=0$ and
+$h_{i+1}\ge h_i-1$, since when $h_i\ge1$ one has $R_{i+1}\ge R_i/2$
+and $x_{i+1}\le x_i$. There are at most $4^j$ such sequences. Indeed
+$h_1,h_2-h_1+1,\ldots,h_j-h_{j-1}+1$ are nonnegative integers
+summing to $j-1$. For fixed order and sequence, after revealing the
+previous terms, $R_i$ is prescribed. The possible $Z_i$ then lie in an
+interval $(b,2b]$, meeting at most two dyadic bins. Thus the event
+has probability at most $(2p)^j$. Sum over the sequences and at most
+$j!$ orders.
+\end{proof}
+
+\subsection{Controlling collisions}
+Write $L=\log_2 m$, $s=\lceil\log_2 L\rceil$, $R=2^s$ and
+$N=\lfloor m/(8s)\rfloor$. We consider sufficiently large $m$.
+Suppose that each dyadic bin contains at most a proportion
+$p=2^{-39}/L$ of $D_0$. For $0\le t\le s$, let $P_t(j)$ be the
+supremum over all nonzero integer weights $b_1,\ldots,b_j$ of
+\[
+ \mathbb E\left[
+ \Pr\left\{\sum_{\nu=1}^j b_\nu Z_\nu=0\,\middle|\,D_t\right\}
+ \right],
+\]
+where the $Z_\nu$ are uniform independent draws with replacement
+from $D_t$ conditionally on $D_t$. Set $P_t(0)=1$.
+
+We claim, for $0\le j\le j_t=4\cdot2^{s-t}$, that
+\[
+ P_t(j)\le\alpha_t^{j/2},\qquad
+ \alpha_0=2^{-20},\qquad
+ \alpha_t=\max\{1024\alpha_{t-1}^2,\,4j_t^2/N\}\quad(t\ge1).
+\]
+For $t=0$ condition on the terms on the minority side of the signed
+equation and use Lemma~\ref{lem:positiveatom} for the other side.
+It has at least $j/2$ terms and $8j_0p\le2^{-20}$.
+Throughout the induction $16\alpha_t<1$, since for
+$\beta_t=1024\alpha_t$ the recurrence gives
+\begin{equation}\label{eq:betaest}
+ \beta_t\le\max\{2^{-10\cdot2^t},\,2^{18}L^2/N\}
+\end{equation}
+for all large $m$, using $j_0\le8L$.
+
+To prove the induction step for $j\ge1$, partition the $j$ sample
+positions according to equality of their indices among the $N$
+recorded values. A partition into $j-u$ blocks occurs with probability
+at most $N^{-u}$, and there are at most $j^{2u}$ such partitions,
+by carrying out $u$ pairwise identifications. Merge weights in each
+block and discard zero totals. The number $h$ of nonzero totals
+is at least $\max(j-2u,0)$ because at most $u$ blocks are nonsingletons.
+For fixed distinct indices of these $h$ totals, the conditional law
+bound for one group gives an unconditional probability of at most
+$16^h P_{t-1}(2h)$ for the resulting equation. Each weight occurs
+twice in the comparison with independent draws. The sample indices
+are independent of the generation of the pool. Hence
+\[
+ P_t(j)\le \sum_{u=0}^{j-1}(j^2/N)^u
+ (16\alpha_{t-1})^{\max(j-2u,0)}\le \alpha_t^{j/2}.
+\]
+For the last inequality each term is at most
+$\max\{j_t/\sqrt N,16\alpha_{t-1}\}^j$, and $j\le2^j$.
+
+By \eqref{eq:betaest}, $\alpha_{s-1}=O(L^2/N)$ since $R\ge L$.
+Among the $N$ distinct elements of $D_s$, a nontrivial equality
+$x_1+x_2=x_3+x_4$ up to permutations has either four distinct
+positions or three with one repeated on the same side. For any
+specified $h=4$ or $h=3$ distinct positions and such a pattern,
+its probability is at most $16^hP_{s-1}(2h)$ by the group bound.
+The expected total number of such equalities is therefore
+\[
+ O\left(\sum_{h=3}^4 N^h(16\alpha_{s-1})^h\right)
+ =O(L^8)=o(N).
+\]
+Choose a realization with fewer than $N/2$ equalities and delete one
+element of each. The remaining set $D$ has at least $N/2$ elements
+and all its ordered nonzero differences are distinct.
+
+\subsection{Completing the estimate}
+\begin{proof}[Proof of Theorem~\ref{thm:logdeficit}]
+Put $c=2^{-50}$ and suppose $\Delta<c m^2/L$. We have $n\ge7m/8$
+by $r\le n^2+1$. Cut at $k=\lfloor m/2\rfloor$. As in
+Section~\ref{sec:dyadic}, $\dim W\ge m/2$, since otherwise the
+early-to-late columns alone lose at least
+$(k+2)(2(n-k)-m/2)\ge m^2/8$ ranks out of $n^2+4n+2$.
+
+Keep the first $\lfloor m/4\rfloor$ gates at their original point.
+By Lemma~\ref{lem:bin-parameters} the counts $N_j$ of new pivots
+over the whole program satisfy $\sum_j N_j^2\le 2\Delta+n$.
+Bins with $N_j>2^8 c m/L$ therefore contain at most $3m/256$ new
+pivots altogether for sufficiently large $m$. Among the remaining
+bins, at most $3L$ contain positive degrees at most $r$, accounting
+for at most $3\cdot 2^8 c m$ pivots. Keeping only early pivots above
+$r$ outside these discarded bins gives a pool $D_0$ with
+$M\ge m/8$ and bin proportions at most $2^{11}c/L=2^{-39}/L$.
+
+Between these first gates and the cut, designate $sN$ gates with
+$e_i\le N/16$. This is possible because $sN\le m/8$ and at most
+$16\Delta/N=o(m)$ gates violate this bound by \eqref{eq:codims}.
+Apply the specialization procedure and the collision estimate to obtain
+$D$ as above. All its degrees are above $r$ and are pivots of the
+special early space $V'_k$. Lift that point to the joint closure and
+write $A$ for the pivot set of $W'$, with $\card A\ge m/2$.
+
+The number of solutions to $a+d=a'+d'$ in $A\times D$ is at most
+$\card A\card D+\card A^2$, since each ordered pair $a\ne a'$
+allows at most one ordered pair from $D$. Cauchy--Schwarz yields
+\[
+ \card{A+D}\ge
+ \frac{\card A^2\card D^2}{\card A\card D+\card A^2}
+ \ge\frac{\card D^2}{2}\ge N^2/8 .
+\]
+Every sum is a distinct available leading degree above $r$ in
+$V'_kW'$. By the preserved rank bound \eqref{eq:projrank},
+$\Delta\ge N^2/8$, contradicting $\Delta<c m^2/L$ because
+$s^2=o(L)$. This proves the theorem.
+\end{proof}

@@ -1,0 +1,4 @@
+Passed all six interpolated budget vertices and the large-coordinate case.
+Checked the sign cases in all 720 weight orderings.
+Distinct exact sharp allocations reconstructed 30
+All 20 shifted triples checked. Singular PSD triples [(0, 1, 5), (0, 3, 5), (1, 2, 3), (1, 3, 4), (1, 3, 5)]

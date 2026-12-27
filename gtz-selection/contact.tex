@@ -1,0 +1,122 @@
+\subsection{A restriction on simultaneous equalities}\label{sec:contact}
+Here is another reduction in which the unknowns include a family
+of vectors certifying equality. It detects every variation in a mass
+vector, including signed variations.
+
+For a real $m$-row matrix $A$ with $r$ columns, let
+$H_w=\sum_i w_i a_i a_i^\T$, $G_S=\sum_{i\in S}a_i a_i^\T$.
+Call $S$ a contact at $w$ if $|S|=r$ and $G_S-H_w\succeq0$.
+We write $\mathcal C$ for the family of contacts.
+
+\begin{theorem}\label{th:contact}
+The assertion $\mathcal B_R$ fails if and only if there are
+$3\le r\le R$, $2r\le m\le\binom{r+1}2$, a full column rank
+$A\in\R^{m\times r}$ and positive masses $w_i$ with the following
+properties.
+\begin{enumerate}
+\item The outer products $a_i a_i^\T$ are independent. A positive
+definite quadratic form takes value one at every $a_i$.
+\item $21/(8r)<\sum w_i<1$. No $G_S-H_w$ is positive definite
+for $|S|=r$. There are at least $m$ contacts.
+\item Choose any nonzero $z_S\in\ker(G_S-H_w)$ at each contact.
+The $|\mathcal C|\times m$ matrix
+\[
+ L_{Si}=(a_i^\T z_S)^2
+\]
+has full column rank. For every $d\in\R^m$, $Ld\ge0$ componentwise
+implies $\sum_i d_i\ge0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the proof of Theorem~\ref{th:bounded}, take the smaller side $A$
+of a pair at the minimal number $m$ of rows. Use the associated
+positive masses $u$ summing to one. The rows remaining after
+deleting any one row span $\R^r$. Indeed the complementary kernel
+frame has no zero rows by independence after rescaling. A nonzero
+$Ax$ supported on one coordinate would contradict orthogonality
+to that frame.
+
+Keep $A$ fixed. Among $w_i\ge0$ of sum at most one impose the
+condition that for each $r$-set $S$ some nonzero $x$ has
+$x^\T(G_S-H_w)x\le0$. This condition is closed by restricting
+$x$ to a compact unit sphere. It holds even after a sufficiently
+small common decrease in $u$ since there are finitely many strict
+tests at $u$. Minimize the sum of masses and among the minimizers
+maximize $\sum_i w_i^2$. The sum is less than one. If $w_i=0$,
+delete row $i$ and add small positive masses to all other rows,
+keeping the sum below one. Minimality of $m$ gives a selection on
+these rows. Padding it to size $r$ gives a positive definite
+difference for the original $w$, since the retained rows span.
+Thus $w_i>0$. The lower bound on the sum follows from
+Theorem~\ref{th:budget} below.
+
+At each contact take any of the indicated probes $z_S$. They
+exist since the positive semidefinite differences are singular.
+If $Ld\ge0$, each probe continues to certify a nonpositive value
+at $w+td$ for small $t>0$. Every noncontact has a strictly
+negative test which persists by continuity. Thus minimality
+gives $\sum_i d_i\ge0$. For $Ld=0$ this works in both directions
+and $\sum_i d_i=0$. Since
+\[
+ \norm{w+td}^2+\norm{w-td}^2=2\norm w^2+2t^2\norm d^2,
+\]
+the tie-breaking maximum gives $d=0$. This proves full column
+rank and the count.
+
+Conversely, increase all masses by the same positive amount to
+make their sum one. Full rank makes the increase in the target
+positive definite, so every $r$-set now fails even the weak
+comparison. Integral replication as in Theorem~\ref{th:bounded}
+proves failure of $\mathcal B_R$.
+\end{proof}
+
+The Lean theorems \lean{RA18.Contact.rigidity},
+\lean{RA18.Contact.counting}, \lean{RA18.Contact.band_iff} and
+\lean{RA18.Contact.three} verify the restriction and its use in
+both directions. For $R=3$ it leaves only $m=6$, $r=3$,
+$7/8<\sum w_i<1$. In that case the six row outer products form
+a basis of the symmetric matrices. Thus the probe outer products
+must span that same space. For larger $R$ the lower bound on
+mass in this test can also be tightened using
+Theorems~\ref{th:refined} and \ref{th:long}.
+
+\subsection{Strict positivity when the outer products form a basis}
+
+Suppose $m=\binom{r+1}2$ in the minimizing construction of
+Theorem~\ref{th:contact}. Then for every choice of probes,
+\begin{equation}\label{eq:strict-cone}
+ Ld\ge0,\quad \sum_i d_i\le0 \quad\Longrightarrow\quad d=0.
+\end{equation}
+There are coefficients $\alpha_S>0$ for \emph{all} contacts with
+$L^\T\alpha=\one$. Thus, if the ellipsoid has matrix $Q$,
+\[
+ Q=\sum_{S\in\mathcal C}\alpha_S z_S z_S^\T.
+\]
+This applies to any positive minimizer of mass less than one for
+the same design, without the tie-breaking rule.
+
+To prove this, first the probes span $\R^r$. Otherwise take a
+nonzero $y$ perpendicular to all of them. Write
+$yy^\T=\sum e_i a_i a_i^\T$. Its interpolation gives
+$\sum e_i=y^\T Q y>0$, but $L(-e)=0$, contradicting the
+first-order mass inequality, which uses only minimality.
+
+If \eqref{eq:strict-cone} has the indicated premises, the
+first-order inequality gives $\sum d_i=0$. Move to $w+td$
+for sufficiently small $t>0$. This is still a positive minimizer
+and no new contact appears. At every surviving contact, the
+original $z_S$ still has quadratic value zero since it has
+nonpositive value and the difference is positive semidefinite.
+It is in both kernels. Hence $H_d z_S=0$ there. These surviving
+vectors span by the previous argument at the new minimizer.
+Thus $H_d=0$ and independence gives $d=0$.
+
+Finally the image of $d\mapsto(Ld,-\sum_i d_i)$ is disjoint
+from the closed probability simplex. Strict separation gives a
+functional vanishing on this image and strictly positive at each
+coordinate vector. Normalize its last coefficient to one.
+The others give the desired $\alpha$. Testing the displayed
+formula for $Q$ on the outer-product basis proves it. The formal
+results are \lean{RA18.Contact.strict}, \lean{RA18.Contact.strength}
+and the equivalence \lean{RA18.Contact.six_iff} for $\mathcal B_3$.

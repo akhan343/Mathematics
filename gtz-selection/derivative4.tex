@@ -1,0 +1,43 @@
+\begin{lemma}\label{lem:derivative4}
+Let $p(x)=\sum_{j=0}^4(-x)^{4-j}M_j$ have real coefficients,
+only real roots and positive values on $(-\infty,0]$.
+Write $g(x)=4p(x)-xp'(x)$. Suppose $b>0$ and
+\[
+  g(x)>0\quad (0\le x\le 7/(8b)),\qquad
+  g(x)+\tfrac34 x^3 M_1>0\quad (0\le x\le 11/(12b)).
+\]
+Then $p(x)>0$ for $x\le 11/(16b)$.
+\end{lemma}
+\begin{proof}
+Replacing $p(x)$ by $p(x/b)$ replaces $M_1$ by $M_1/b^3$ and
+reduces to $b=1$. Set $s=7/8$. As in Lemma~\ref{lem:derivative},
+any failure gives a simple root $0<d\le11/16$ with every other
+root strictly larger than $s$. Factoring at $s$ gives
+\[
+ p(x)=z(d-x)\bigl(1+B(s-x)+D(s-x)^2+E(s-x)^3\bigr),
+ \qquad z>0 .
+\]
+Here $B,D,E$ are the elementary symmetric functions of the
+numbers $1/(\beta-s)$ for the remaining roots $\beta$, padded
+with zeros to length three. In particular
+$D\le B^2/3$ and $E\le B^3/27$. Evaluation at $s$ gives
+\[
+ 0<g(s)/z=4d-3s-s(s-d)B ,
+\]
+so $B<16/21<4/5$. Thus $D\le 4B/15$ and $E\le 16B/675$.
+
+Now put $x=4d/3\le11/12$. The constant term of the cubic factor
+cancels in $g(x)$. Collecting the other terms gives
+\begin{align*}
+ \frac{4}{zx^2}\bigl(g(x)+\tfrac34 x^3M_1\bigr)
+ &=-B+(5x-2s)D+(15xs-3s^2-dx)E\\
+ &\le -B+\tfrac{17}{6}\cdot\tfrac4{15}B+
+              \tfrac{623}{64}\cdot\tfrac{16}{675}B
+ \le 0 ,
+\end{align*}
+contradicting the second hypothesis.
+\end{proof}
+
+The Lean proof \lean{RA18.Volume.four_transfer} verifies this
+implication for arbitrary real $M_j$, including polynomials of
+degree below four.

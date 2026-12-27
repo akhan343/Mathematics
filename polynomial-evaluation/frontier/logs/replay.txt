@@ -1,0 +1,320 @@
+ℹ [6628/6938] Replayed MF25.Sharper
+info: lean/MF25/Sharper.lean:170:0: 'MF25.upper_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6632/6938] Replayed MF25.Early
+info: lean/MF25/Early.lean:152:0: 'MF25.Frame.slot_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/Early.lean:153:0: 'MF25.Frame.eight_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6636/6938] Replayed MF25.Budgets
+info: lean/MF25/Budgets.lean:25:0: 'MF25.seven_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/Budgets.lean:26:0: 'MF25.seven_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/Budgets.lean:27:0: 'MF25.eight_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6638/6938] Replayed MF25.Gap
+info: lean/MF25/Gap.lean:219:0: 'MF25.six_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/Gap.lean:220:0: 'MF25.seven_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7412/7608] Replayed MF25.Frontier
+info: lean/MF25/Frontier.lean:110:0: 'MF25.seven_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/Frontier.lean:111:0: 'MF25.MonicBox.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/Frontier.lean:112:0: 'MF25.seven_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7414/7608] Replayed MF25.Attainment
+info: lean/MF25/Attainment.lean:56:0: 'MF25.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7953/7959] Replayed MF25.GenericExact
+info: lean/MF25/GenericExact.lean:273:0: 'MF25.sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/GenericExact.lean:274:0: 'MF25.finite_sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/GenericExact.lean:275:0: 'MF25.Universal.all_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/GenericExact.lean:276:0: 'MF25.outputs_semialgebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/GenericExact.lean:277:0: 'MF25.covered_iff_genericExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25/GenericExact.lean:278:0: 'MF25.greatest_genericExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7957/7959] Replayed MF25
+info: lean/MF25.lean:6:0: 'MF25.generic_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:7:0: 'MF25.Frame.overshoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:8:0: 'MF25.Reach.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:9:0: 'MF25.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:10:0: 'MF25.noncoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:11:0: 'MF25.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:12:0: 'MF25.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:13:0: 'MF25.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:14:0: 'MF25.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:15:0: 'MF25.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:16:0: 'MF25.explicit_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:17:0: 'MF25.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:18:0: 'MF25.History.count' depends on axioms: [propext, Quot.sound]
+info: lean/MF25.lean:19:0: 'MF25.History.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:20:0: 'MF25.History.in_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:21:0: 'MF25.upper_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:22:0: 'MF25.Screen.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:23:0: 'MF25.six_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:24:0: 'MF25.seven_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:25:0: 'MF25.seven_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:26:0: 'MF25.eight_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:27:0: 'MF25.MonicBox.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:28:0: 'MF25.seven_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:29:0: 'MF25.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:30:0: 'MF25.Universal.all_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:31:0: 'MF25.outputs_semialgebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:32:0: 'MF25.covered_iff_genericExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:33:0: 'MF25.greatest_genericExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:34:0: 'MF25.sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF25.lean:35:0: 'MF25.finite_sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7959 jobs).
+Checked 579 declarations in 17 project modules.
+'MF25.generic_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Frame.overshoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Reach.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.noncoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.explicit_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.History.count' depends on axioms: [propext, Quot.sound]
+'MF25.History.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.History.in_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.upper_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Screen.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.six_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.seven_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.seven_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.eight_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.MonicBox.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.seven_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.Universal.all_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.outputs_semialgebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.covered_iff_genericExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.greatest_genericExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF25.finite_sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MF25.Covered : ℕ → ℕ → Prop :=
+fun m r => ∀ (y : MF25.Vec r), y (Fin.last r) ≠ 0 → y ∈ closure (MF25.outputs m r)
+def MF25.d : ℕ → ℕ :=
+fun m => sSup {r | MF25.Covered m r}
+def MF25.MonicBox : ℕ → ℕ → Prop :=
+fun m r =>
+  ∃ ρ, 0 < ρ ∧ ∀ (y : MF25.Vec r), y (Fin.last r) = 1 → (∀ (i : Fin (r + 1)), ↑i < r → |y i| ≤ ρ) → y ∈ MF25.outputs m r
+MF25.Screen.necessary {r R m : ℕ} (h : ¬MF25.Obstruction m r) (ge : R ≤ r) : MF25.Screen.possible m R = true
+MF25.Screen.exact_necessary {r m : ℕ} (h : ¬MF25.Obstruction m r) : MF25.Screen.exactScan r m 0 [1, 0] = true
+MF25.upper_log (m : ℕ) : MF25.d m ≤ (m - 1) ^ 2 + 1 + Nat.log 2 ((m ^ 2 + 1) ^ 2)
+MF25.four_upper : MF25.d 4 ≤ 12
+MF25.five_upper : MF25.d 5 ≤ 20
+MF25.six_upper : MF25.d 6 ≤ 32
+MF25.six_gap : MF25.Obstruction 6 31
+MF25.seven_upper : MF25.d 7 ≤ 44
+MF25.seven_forbidden {r : ℕ} (h : r = 43 ∨ 45 ≤ r) :
+  MF25.witness r (Fin.last r) ≠ 0 ∧ MF25.witness r ∉ closure (MF25.outputs 7 r)
+MF25.eight_upper : MF25.d 8 ≤ 58
+MF25.MonicBox.exact {m r : ℕ} (h : MF25.MonicBox m r) (y : MF25.Vec r) (hy : y (Fin.last r) ≠ 0) : y ∈ MF25.outputs m r
+MF25.seven_alternatives (h : MF25.MonicBox 7 42) : MF25.d 7 = 42 ∨ MF25.d 7 = 44
+MF25.attainment {X : Type} [TopologicalSpace X] {F G : X → ℝ} (cf : Continuous F) (cg : Continuous G)
+  (pf : ∀ (x : X), 0 ≤ F x) (pg : ∀ (x : X), 0 ≤ G x) (compact : ∀ (b : ℝ), IsCompact {x | G x ≤ b}) :
+  (∃ x, F x = 0) ↔
+    ∀ᶠ (u : ℝ) (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      ∃ x, u * (F x + t * G x) < t ∧ ∀ (y : X), F x + t * G x ≤ F y + t * G y
+MF25.Universal.all_spaces (m : ℕ) :
+  ∃ σ ι, Finite σ ∧ Finite ι ∧ ∃ p, ∀ (V : MF25.Space ℝ), MF25.Reach m V ↔ ∃ v, MF25.Universal.span p v = V
+MF25.Universal.all_outputs (m : ℕ) :
+  ∃ σ, Finite σ ∧ ∃ p, ∀ (f : Polynomial ℝ), MF25.Can m f ↔ ∃ v, MF25.Universal.run v p = f
+MF25.outputs_semialgebraic (m r : ℕ) : TauCeti.IsSemialgebraic (MF25.outputs m r)
+def MF25.GenericExact : ℕ → ℕ → Prop :=
+fun m r => ∃ p, p ≠ 0 ∧ ∀ (x : MF25.Vec r), (MvPolynomial.eval x) p ≠ 0 → x ∈ MF25.outputs m r
+MF25.covered_iff_genericExact (m r : ℕ) : MF25.Covered m r ↔ MF25.GenericExact m r
+MF25.greatest_genericExact (m : ℕ) : IsGreatest {r | MF25.GenericExact m r} (MF25.d m)
+def MF25.signs : {r n : ℕ} → (Fin n → MF25.Relation r) → MF25.Vec r → Fin n → SignType :=
+fun {r n} p x i => SignType.sign ((MvPolynomial.eval x) (p i))
+def MF25.regular : {r n : ℕ} → (Fin n → MF25.Relation r) → (Fin n → SignType) → Prop :=
+fun {r n} p s => ∀ (i : Fin n), p i ≠ 0 → s i ≠ 0
+MF25.sign_test {m r n : ℕ} {p : Fin n → MF25.Relation r} {q : MF25.Relation r} {g : (Fin n → SignType) → Prop}
+  {T : Set (MF25.Vec r)} (hq : q ≠ 0)
+  (desc :
+    ∀ (x : Fin (r + 1) → ℝ),
+      (MvPolynomial.eval x) q ≠ 0 → MF25.regular p (MF25.signs p x) → (x ∈ MF25.outputs m r ↔ g (MF25.signs p x)))
+  (samples : ∀ (x : MF25.Vec r), MF25.regular p (MF25.signs p x) → ∃ y ∈ T, MF25.signs p y = MF25.signs p x) :
+  MF25.Covered m r ↔ ∀ y ∈ T, MF25.regular p (MF25.signs p y) → g (MF25.signs p y)
+MF25.finite_sign_test (m r : ℕ) :
+  ∃ n p g T,
+    T.Finite ∧
+      MF25.signs p '' T = Set.range (MF25.signs p) ∧
+        (∀ (x : MF25.Vec r), x ∈ MF25.outputs m r ↔ g (MF25.signs p x)) ∧
+          (MF25.Covered m r ↔ ∀ y ∈ T, MF25.regular p (MF25.signs p y) → g (MF25.signs p y))
+before adjacent cancellations Counter({43: 13, 44: 10, 45: 1})
+after adjacent cancellations Counter({44: 3})
+43 (0, 1, 2, 3, 6, 12, 24, 19, 43) ((1, 1, 2), (1, 2, 3), (3, 3, 6), (6, 6, 12), (12, 12, 24), (12, 12, 19), (19, 24, 43)) 0 impossible
+43 (0, 1, 2, 3, 6, 12, 24, 48, 43) ((1, 1, 2), (1, 2, 3), (3, 3, 6), (6, 6, 12), (12, 12, 24), (24, 24, 48), (24, 24, 43)) 0 impossible
+43 (0, 1, 2, 4, 6, 12, 24, 19, 43) ((1, 1, 2), (2, 2, 4), (2, 4, 6), (6, 6, 12), (12, 12, 24), (12, 12, 19), (19, 24, 43)) 1 impossible
+44 (0, 1, 2, 4, 6, 12, 24, 20, 44) ((1, 1, 2), (2, 2, 4), (2, 4, 6), (6, 6, 12), (12, 12, 24), (12, 12, 20), (20, 24, 44)) 0 impossible
+43 (0, 1, 2, 4, 6, 12, 24, 48, 43) ((1, 1, 2), (2, 2, 4), (2, 4, 6), (6, 6, 12), (12, 12, 24), (24, 24, 48), (24, 24, 43)) 1 impossible
+44 (0, 1, 2, 4, 6, 12, 24, 48, 44) ((1, 1, 2), (2, 2, 4), (2, 4, 6), (6, 6, 12), (12, 12, 24), (24, 24, 48), (24, 24, 44)) 0 impossible
+43 (0, 1, 2, 4, 8, 12, 24, 19, 43) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (4, 8, 12), (12, 12, 24), (12, 12, 19), (19, 24, 43)) 1 impossible
+44 (0, 1, 2, 4, 8, 12, 24, 20, 44) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (4, 8, 12), (12, 12, 24), (12, 12, 20), (20, 24, 44)) 0 dominant candidate
+43 (0, 1, 2, 4, 8, 12, 24, 48, 43) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (4, 8, 12), (12, 12, 24), (24, 24, 48), (24, 24, 43)) 1 impossible
+44 (0, 1, 2, 4, 8, 12, 24, 48, 44) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (4, 8, 12), (12, 12, 24), (24, 24, 48), (24, 24, 44)) 0 impossible
+44 (0, 1, 2, 4, 8, 16, 11, 22, 44) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 8, 11), (11, 11, 22), (22, 22, 44)) 0 impossible
+43 (0, 1, 2, 4, 8, 16, 11, 27, 43) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 8, 11), (11, 16, 27), (16, 27, 43)) 1 impossible
+43 (0, 1, 2, 4, 8, 16, 11, 32, 43) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 8, 11), (16, 16, 32), (11, 32, 43)) 1 impossible
+44 (0, 1, 2, 4, 8, 16, 12, 28, 44) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 8, 12), (12, 16, 28), (16, 28, 44)) 0 rank loss
+44 (0, 1, 2, 4, 8, 16, 12, 32, 44) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 8, 12), (16, 16, 32), (12, 32, 44)) 0 rank loss
+43 (0, 1, 2, 4, 8, 16, 24, 19, 43) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 16, 24), (8, 16, 19), (19, 24, 43)) 0 impossible
+43 (0, 1, 2, 4, 8, 16, 24, 48, 43) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 16, 24), (24, 24, 48), (24, 24, 43)) 1 impossible
+44 (0, 1, 2, 4, 8, 16, 24, 48, 44) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 16, 24), (24, 24, 48), (24, 24, 44)) 0 impossible
+44 (0, 1, 2, 4, 8, 16, 32, 22, 44) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (16, 16, 32), (16, 16, 22), (22, 22, 44)) 0 impossible
+43 (0, 1, 2, 4, 8, 16, 32, 27, 43) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (16, 16, 32), (16, 16, 27), (16, 27, 43)) 0 impossible
+43 (0, 1, 2, 4, 8, 16, 32, 48, 43) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (16, 16, 32), (16, 32, 48), (16, 32, 43)) 0 impossible
+43 (0, 1, 2, 4, 8, 16, 32, 64, 43) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (16, 16, 32), (32, 32, 64), (32, 32, 43)) 2 impossible
+44 (0, 1, 2, 4, 8, 16, 32, 64, 44) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (16, 16, 32), (32, 32, 64), (32, 32, 44)) 1 impossible
+45 (0, 1, 2, 4, 8, 16, 32, 64, 45) ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (16, 16, 32), (32, 32, 64), (32, 32, 45)) 0 impossible
+Sole remaining history (44, (0, 1, 2, 4, 8, 12, 24, 20, 44))
+4 13 base False 12
+4 12 base True 8
+5 21 base False 34
+5 20 base True 10
+6 33 base False 67
+6 32 base True 12
+7 45 base False 293
+7 44 base True 14
+8 59 base False 2003
+8 58 base True 100
+9 75 base False 16421
+9 74 base True 3541
+additional upper test 8 57
+8 58 refined False 4515
+8 57 refined True 97
+additional upper test 9 73
+9 74 refined False 32067
+9 73 refined True 17017
+additional upper test 10 92
+10 93 refined False 99162
+10 92 refined True 100642
+degree 42 log2 bounds -224 7 -210 22
+PASS
+Log2 upper bounds for displacement, norm, defect, majorant: -224 8 -207 35
+m=7 degree=40 PASS
+Log2 upper bounds for displacement, norm, defect, majorant: -224 8 -207 37
+m=8 degree=52 PASS
+Log2 upper bounds for displacement, norm, defect, majorant: -224 13 -202 54
+m=9 degree=66 PASS
+degree 44  k= 3  sign= 1  log2 bounds -224 5 -211 18
+PASS
+degree 44  k= 5  sign= 1  log2 bounds -224 15 -201 18
+PASS
+degree 44  k= 6  sign= 1  log2 bounds -224 13 -202 23
+PASS
+degree 44  k= 6  sign=-1  log2 bounds -224 6 -209 18
+PASS
+degree 44  k= 7  sign= 1  log2 bounds -224 13 -202 16
+PASS
+degree 44  k= 8  sign= 1  log2 bounds -224 8 -209 19
+PASS
+degree 44  k= 8  sign=-1  log2 bounds -224 12 -207 16
+PASS
+degree 44  k= 9  sign= 1  log2 bounds -224 10 -206 17
+PASS
+degree 44  k=10  sign= 1  log2 bounds -224 7 -209 18
+PASS
+degree 44  k=10  sign=-1  log2 bounds -224 8 -207 18
+PASS
+degree 44  k=11  sign= 1  log2 bounds -224 6 -208 22
+PASS
+degree 44  k=12  sign= 1  log2 bounds -224 7 -209 17
+PASS
+degree 44  k=12  sign=-1  log2 bounds -224 8 -207 18
+PASS
+degree 44  k=13  sign= 1  log2 bounds -224 8 -209 18
+PASS
+degree 44  k=14  sign= 1  log2 bounds -224 8 -209 19
+PASS
+degree 44  k=14  sign=-1  log2 bounds -224 10 -206 18
+PASS
+degree 44  k=15  sign= 1  log2 bounds -224 7 -210 19
+PASS
+degree 44  k=16  sign= 1  log2 bounds -224 8 -208 18
+PASS
+degree 44  k=16  sign=-1  log2 bounds -224 11 -204 20
+PASS
+degree 44  k=17  sign= 1  log2 bounds -224 9 -207 18
+PASS
+degree 44  k=18  sign= 1  log2 bounds -224 14 -203 17
+PASS
+degree 44  k=18  sign=-1  log2 bounds -224 8 -209 19
+PASS
+degree 44  k=19  sign= 1  log2 bounds -224 7 -209 18
+PASS
+degree 44  k=20  sign= 1  log2 bounds -224 6 -210 20
+PASS
+degree 44  k=20  sign=-1  log2 bounds -224 8 -210 19
+PASS
+degree 44  k=21  sign= 1  log2 bounds -224 10 -208 19
+PASS
+degree 44  k=22  sign= 1  log2 bounds -224 10 -208 18
+PASS
+degree 44  k=22  sign=-1  log2 bounds -224 10 -207 20
+PASS
+degree 44  k=23  sign= 1  log2 bounds -224 9 -207 19
+PASS
+degree 44  k=24  sign= 1  log2 bounds -224 9 -206 18
+PASS
+degree 44  k=24  sign=-1  log2 bounds -224 12 -205 17
+PASS
+degree 44  k=25  sign= 1  log2 bounds -224 10 -207 17
+PASS
+degree 44  k=26  sign= 1  log2 bounds -224 14 -203 19
+PASS
+degree 44  k=26  sign=-1  log2 bounds -224 13 -203 18
+PASS
+degree 44  k=27  sign= 1  log2 bounds -224 7 -208 17
+PASS
+degree 44  k=28  sign= 1  log2 bounds -224 11 -205 17
+PASS
+degree 44  k=28  sign=-1  log2 bounds -224 11 -205 18
+PASS
+degree 44  k=29  sign= 1  log2 bounds -224 9 -206 17
+PASS
+degree 44  k=30  sign= 1  log2 bounds -224 13 -204 17
+PASS
+degree 44  k=30  sign=-1  log2 bounds -224 8 -207 17
+PASS
+degree 44  k=31  sign= 1  log2 bounds -224 10 -205 18
+PASS
+degree 44  k=32  sign= 1  log2 bounds -224 12 -207 18
+PASS
+degree 44  k=32  sign=-1  log2 bounds -224 13 -205 16
+PASS
+degree 44  k=33  sign= 1  log2 bounds -224 11 -204 17
+PASS
+degree 44  k=34  sign= 1  log2 bounds -224 10 -207 17
+PASS
+degree 44  k=34  sign=-1  log2 bounds -224 9 -207 18
+PASS
+degree 44  k=35  sign= 1  log2 bounds -224 10 -204 18
+PASS
+degree 44  k=36  sign= 1  log2 bounds -224 11 -207 17
+PASS
+degree 44  k=36  sign=-1  log2 bounds -224 13 -204 19
+PASS
+degree 44  k=37  sign= 1  log2 bounds -224 13 -202 17
+PASS
+degree 44  k=38  sign= 1  log2 bounds -224 12 -205 18
+PASS
+degree 44  k=38  sign=-1  log2 bounds -224 12 -203 17
+PASS
+degree 44  k=39  sign= 1  log2 bounds -224 13 -204 17
+PASS
+degree 44  k=40  sign= 1  log2 bounds -224 13 -202 16
+PASS
+degree 44  k=40  sign=-1  log2 bounds -224 11 -206 17
+PASS
+degree 44  k=41  sign= 1  log2 bounds -224 13 -202 17
+PASS
+degree 44  k=42  sign= 1  log2 bounds -224 14 -203 16
+PASS
+degree 44  k=42  sign=-1  log2 bounds -224 14 -203 17
+PASS
+degree 44  k=43  sign= 1  log2 bounds -224 13 -204 18
+PASS
+Verified 59 regular neighborhoods for degree 44.
+verified 40
+verified 52
+verified 66
+verified 42
+verified 44 at 59 centers
+All program values and all active Jacobian entries match modulo 1000000007

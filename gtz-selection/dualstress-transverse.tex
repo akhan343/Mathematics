@@ -1,0 +1,96 @@
+\subsection{Transversality of a dependent triple}
+\label{sec:transverse}
+
+The rank-one relation \eqref{eq:flat-moment} also controls
+vanishing minors without any unused-pair hypothesis.
+
+\begin{proposition}\label{prop:transverse}
+At every mass minimizer below one with at most nine contacts,
+let $H$ be any triple with $\det A_H=0$. In the unrestricted
+variables $(A,w)$ the differential of $\det A_H$ does not
+belong to the span of the contact test differentials.
+Consequently, when the paired probe lines are distinct,
+arbitrarily small perturbations preserve the exact contact family
+with mass below one and make all twenty maximal minors nonzero.
+In particular the latter conclusion holds at every eight-contact
+minimum.
+\end{proposition}
+
+\begin{proof}
+All contact kernels are lines by Theorem~\ref{th:all-ranks}.
+If the differential were in the indicated span, we would obtain
+\eqref{eq:flat-moment} exactly as before. Keep one representative
+of each paired line and combine the coefficients, accounting
+for the squares of the rescaling factors. Denote the number of
+representatives by $N$ and the support of the resulting relation
+by $\mathcal D$ of size $n$. The $6\times n$ matrix $Q$ of paired
+probes on the support has rank $r_0\ge6-(N-n)$ by
+\eqref{eq:contact-parseval}. But $Q\diag(b_T)Q^\T$ has rank two
+by \eqref{eq:flat-moment}. Since the diagonal is invertible this
+gives $2r_0-n\le2$, hence
+\[
+                     N\ge\left\lceil(10+n)/2\right\rceil .
+\]
+Thus $5\le n\le8$. For the upper bound use $N\le9$,
+and for the lower bound observe that the nine pairs crossing
+$H,H^c$ must each lie in some member of $\mathcal D$ by
+\eqref{eq:flat-moment}, while a triple contains at most two
+such pairs.
+
+Relabel $H=012$. This triple is a noncontact, since the test
+is strictly negative on any nonzero vector in $\ker A_H$.
+Enumerate subsets $\mathcal D$ of the nineteen
+triples other than $H$. Require all four membership cells for
+each crossing pair as in Theorem~\ref{th:flat-edge}. Mark both
+evaluations in every such singleton cell. At each pair of adjacent
+members of $\mathcal D$ mark both exchanged evaluations on both
+triples, since their extended null lines are distinct by the
+kernel correspondence and \eqref{eq:contactsign}. Discard the
+subset if a noncrossing singleton cell has both evaluations
+marked. The counts are
+\[
+  \begin{array}{c|rrr}
+     n&6&7&8\\\hline
+     \text{crossing coverage}&297&2850&12222\\
+     \text{after marking}&12&12&90\\
+     \text{minimum forced repetitions}&6&3&1
+  \end{array}
+\]
+No subset of size five satisfies coverage.
+
+Here is the last test. At each member $T$ its zero labels must
+be unmarked and meet every noncrossing pair for which $T$ forms
+a singleton cell. There can be at most one zero inside and one
+outside $T$. If one label does not suffice, consider every
+eligible pair of zeros $i\in T$, $j\notin T$.
+The triple $R=T-i+j$ shares the kernel probe of $T$, since
+the exchanged evaluations vanish. If $R$ has another neighbor
+in $\mathcal D$, then $R$ must be a contact. Indeed a singular
+noncontact cannot have two contact neighbors by the
+common-kernel argument in Theorem~\ref{th:strictdet}.
+The probe pair at $R$ would then be proportional to that
+at $T$ by \eqref{eq:probe-dual}. So when every eligible pair
+has this additional neighbor, count one forced repetition.
+An empty list of eligible pairs is already impossible and may
+also be counted in this lower bound.
+Repetitions forced by distinct members concern distinct lines.
+The integer check \lean{experiments/dualstress_transverse.py}
+gives the last table row by this rule. Adding these counts to
+the bound for $N$ contradicts $m\le9$ in all cases.
+
+Finally, with distinct lines, the contact differentials are
+independent by Proposition~\ref{prop:saddle-distinct}.
+The same holds for the differentials of the contact determinants
+by their rank-two adjugates. Their common zero set is therefore
+locally smooth. Its tangent space contains a direction avoiding
+the finitely many proper hyperplanes from the vanishing maximal
+minors, by the first assertion. A curve with this velocity
+makes all those minors nonzero for sufficiently small nonzero
+parameter. Each contact retains its two strictly positive
+eigenvalues, and all strict negative tests persist. The mass
+stays below one by continuity, without any claim that it stays
+minimal. For eight contacts use Theorem~\ref{th:eight-distinct}.
+\end{proof}
+
+The sign-free incidence count in this proposition is external to
+Lean.

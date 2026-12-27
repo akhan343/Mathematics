@@ -1,0 +1,57 @@
+\section{Fourth-moment Lewis position}\label{sec:lewis}
+
+The fourth moments and the covariance play different roles in the
+selection argument. We first normalize the fourth moments using the
+finite-dimensional $p=4$ case of Lewis position \cite{lewis}. We give
+the variational proof to fix the scaling.
+
+\begin{lemma}\label{lem:lewis}
+Let $A$ have $r\ge1$ independent columns and real rows $a_i^\T$.
+For any $d_i>0$ there is an invertible $r\times r$ matrix $B$ such
+that the rows $b_i^\T=a_i^\T B$ satisfy
+\[
+  \sum_i d_i\norm{b_i}^2 b_i b_i^\T=rI_r .
+\]
+\end{lemma}
+\begin{proof}
+For $C\ne0$ put
+\[
+ F(C)=\sum_i d_i\norm{C^\T a_i}^4,\qquad
+ L(C)=\frac{\det(C)^4}{F(C)^r}.
+\]
+Since $A$ has full column rank, $F(C)>0$. The continuous function $L$
+attains its maximum on a unit sphere in matrix space. This is a global
+maximum by homogeneity. The maximum is positive by testing $I_r$, so
+a maximizer is invertible. Rescale a maximizer $B$ to have $F(B)=r^2$.
+
+For any $j,k$, replace $B$ by $B(I_r+t e_j e_k^\T)$. The determinant
+is multiplied by $1+t\delta_{jk}$. Each row vector becomes
+$b_i^\T+t b_{ij} e_k^\T$, so the derivative of $F$ at $t=0$ is
+$4\sum_i d_i\norm{b_i}^2 b_{ij}b_{ik}$. Setting the derivative of
+$L$ equal to zero gives
+\[
+ F(B)\delta_{jk}=r\sum_i d_i\norm{b_i}^2 b_{ij}b_{ik},
+\]
+as required.
+\end{proof}
+
+In these coordinates put
+\[
+ R=\sum_i d_i b_i b_i^\T,\qquad G_S=\sum_{i\in S}b_i b_i^\T.
+\]
+The matrix $R$ is positive definite by full rank and positivity of
+the masses. For $C=R^{-1/2}$ the rows of $ABC$ have covariance $I_r$
+and selected Gram matrix $C^\T G_S C$. Thus
+\[
+ C^\T G_S C-t I_r=C^\T(G_S-tR)C.
+\]
+If the left side is positive definite for a set of $r$ indices, the
+same set proves \eqref{eq:weighted} for $A$ with weights $t d_i$
+when $t\ge0$. Indeed the two invertible changes of coordinates preserve
+the ordering of quadratic forms.
+
+Theorem \lean{RA18.Fourth.lewisPosition} verifies
+Lemma~\ref{lem:lewis} in every positive rank. In rank three,
+\lean{RA18.Fourth.whiten_R}, \lean{RA18.Fourth.unwhiten} and
+\lean{RA18.Fourth.weighted_of_posDef} verify the covariance
+normalization and transfer back to the original weights.

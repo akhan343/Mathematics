@@ -1,0 +1,217 @@
+\subsection{Finite moment inequalities after contraction}\label{sec:flags}
+
+We now obtain a smaller leading constant by comparing the first six
+terms of the polynomial with the corrected cubic of Lemma~\ref{lem:spinflags}. The extra constraint
+comes from averaging a squared determinant over some of its arguments.
+The resulting inner products depend only on how many arguments have
+been averaged in at least one of the two factors.
+
+\begin{theorem}\label{th:flags}
+For any row of the following table and any $r\ge R$, the conclusion of
+Theorem~\ref{th:budget} holds for full column rank matrices and positive
+weights under the hypothesis
+\begin{equation}\label{eq:flag-budget}
+ \sum_{i\notin J} w_i\le z/r
+ \qquad\bigl(\abs J=r-h\bigr).
+\end{equation}
+In particular, if $k=\min(r,n-r)\ge R$ then
+\[
+               t(r,n)^2\le k(n-k+h)/z.
+\]
+The last column gives the internal subdivision point for an arithmetic
+check in the proof.
+\begin{center}
+\begin{tabular}{rrcc}
+\toprule
+$h$ & $R$ & $z$ & subdivision point \\
+\midrule
+5 & 34 & $3$ & $4/3$ \\
+6 & 40 & $61/20$ & $11/6$ \\
+8 & 80 & $31/10$ & $8/3$ \\
+16 & 180 & $79/25$ & $13/2$ \\
+32 & 420 & $51/16$ & $27/2$ \\
+128 & 600 & $16/5$ & $57$ \\
+256 & 700 & $93/29$ & $115$ \\
+2048 & 5000 & $106/33$ & $921$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+One can minimize over the applicable estimates. For example the
+first line gives $k(n-k+5)/3$, while the last gives
+\[
+  \limsup_{\min(r,n-r)\to\infty}
+          \frac{t(r,n)^2}{r(n-r)}\le\frac{33}{106}.
+\]
+This improves the coefficient $19/54$. It leaves the order of growth
+of the upper bound unchanged.
+
+\subsubsection*{A finite moment representation}
+For a frame of rank $h$ in isotropic coordinates, write $d_i$ for
+its positive masses, $b_J=\det(A_J A_J^\T)$ and $M_j$ for the
+coefficients in~\eqref{eq:volume}. Fix $\rho>0$ such that
+$\rho\sum_{a_i\ne 0}d_i\le1$. Use $(u)_i=\prod_{j=0}^{i-1}(u-j)$
+for the falling factorial, with $(u)_0=1$.
+\begin{lemma}\label{lem:flags}
+There is a random variable $L$ with values in $\{0,\ldots,h\}$ such
+that for every $0\le i\le h$,
+\begin{equation}\label{eq:flags}
+  \frac{(i!)^2\rho^i M_{h-i}}{(h)_i M_h}
+         =\mathbb E\,\frac{(L)_i}{(h)_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sample $h$ labels independently, using probabilities $\rho d_i$ on
+nonzero rows and assigning unused probability to a zero row, adjoined
+if needed. For $S\subseteq [h]$ let $f_S$ be the Gram determinant
+of the rows in positions $S$, taking zero for a repeated label.
+Put $f=f_{[h]}$. Then
+\[
+  \mathbb E f_S^2=\abs S!\,\rho^{\abs S} M_{\abs S}.
+\]
+Indeed each set of distinct labels occurs in $\abs S!$ orders.
+The inclusion probabilities preceding~\eqref{eq:volume} give
+\begin{equation}\label{eq:flag-ext}
+             \sum_{j\notin J}d_j b_{J\cup\{j\}}
+                      =(h-\abs J)b_J \qquad (\abs J\le h).
+\end{equation}
+To see this, sum the probabilities of inclusion of $J\cup\{j\}$
+over $j\notin J$ and divide by $d_J$. Thus averaging out one position
+of $f_S$ produces $\rho(h-\abs S+1)$ times the determinant on the
+remaining positions. This also holds if the remaining rows include
+a zero row or a repeated label.
+
+Let $P_j$ average over position $j$. These are commuting orthogonal
+projections in the finite probability space. For $I\subseteq [h]$,
+put $P_I=\prod_{j\in I}P_j$. Repeated averaging gives
+\[
+ P_I f=\rho^i i! f_{I^c},\qquad
+ \norm{P_I f}_{L^2}^2=(i!)^2(h-i)!\,\rho^{h+i} M_{h-i}
+ \qquad(i=\abs I).
+\]
+In particular $\norm f_{L^2}^2=h!\rho^h M_h>0$.
+The operators $Q_B=P_B\prod_{j\notin B}(1-P_j)$ for $B\subseteq[h]$
+are mutually orthogonal projections summing to the identity.
+Choose $B$ at random with probability
+$\norm{Q_B f}_{L^2}^2/\norm f_{L^2}^2$ and let $L=\abs B$.
+The probability that $I\subseteq B$ is
+$\norm{P_I f}_{L^2}^2/\norm f_{L^2}^2$. Averaging this probability over
+all $i$-sets $I$ gives~\eqref{eq:flags}.
+\end{proof}
+
+\subsubsection*{The scalar test}
+Fix a row of the table and $r\ge R$. The needed numerical inequality
+is
+\begin{equation}\label{eq:flag-scalar}
+ \sum_{i=0}^5 (A_i-C_i)\frac{(l)_i}{(h)_i}\ge0
+                \qquad(0\le l\le h,\ l\text{ integral}),
+\end{equation}
+where
+\[
+  A_i=\binom ri\frac{(-z/r)^i}{i!},\qquad
+  C_i=\left(\frac{29}{34}+\frac1{4h}\right)
+       \binom3i\frac{(-31/33)^i}{i!}\mathbf{1}_{i\ne 3}.
+\]
+For a finite calculation replace $A_i$ by
+\[
+   D_i=\frac{(-z)^i}{(i!)^2}
+           -\mathbf{1}_{i=2}\frac{z^2}{4R}.
+\]
+This gives a lower bound on the sum in~\eqref{eq:flag-scalar}.
+Indeed $A_i=D_i$ for $i=0,1$, $A_2\ge D_2$ and $A_5\ge D_5$.
+Also
+\[
+  A_3-D_3=\frac{z^3}{36r}(3-2/r)\ge\frac{z^3}{18r},\qquad
+  D_4-A_4\le\frac{z^4}{96r}\le\frac{z^3}{18r}.
+\]
+Use $(l)_4/(h)_4\le(l)_3/(h)_3$.
+
+For reproducibility, let $p(x)=\sum_i(D_i-C_i)(x)_i/(h)_i$
+with $0\le i\le5$. For each of the two intervals $[a,b]$
+obtained by splitting $[0,h]$ at the tabulated point, all six
+coefficients of
+\[
+                  (1+t)^5 p\bigl((a+bt)/(1+t)\bigr)
+\]
+are positive. The following exact arithmetic pseudocode gives the
+full check. Here $[t^j]$ means coefficient extraction.
+\begin{quote}
+For each row, and for each of its two intervals $[a,b]$, form
+\[
+   V(t)=\sum_{i=0}^5\frac{D_i-C_i}{(h)_i}
+         (1+t)^{5-i}\prod_{s=0}^{i-1}\big((a-s)+(b-s)t\big).
+\]
+Check $[t^j]V(t)>0$ for every $0\le j\le5$.
+\end{quote}
+There are $96$ rational signs. The file
+\lean{experiments/flag_table.py} reconstructs the corresponding
+interval identities from the monomial coefficients and independently
+evaluates every integer grid point with binomial coefficients.
+The Lean proofs check the identities and signs for all $16$ intervals.
+
+\subsubsection*{Transfer and the omitted terms}
+\begin{proof}[Proof of Theorem~\ref{th:flags}]
+Normalize to isotropic coordinates with masses $d_i$. Suppose the
+mass after each deletion of $r-h$ labels is at most $b>0$.
+Fix $0<\rho\le1/b$. For a rank $s\ge h$ and coefficients $M_j$
+define the functional
+\[
+  T_s(c)=\sum_{i=0}^5 c_i i!\rho^i\frac{M_{s-i}}{\binom si}.
+\]
+The same expression restricted to $0\le i\le3$ applies down to
+$s=3$ if $c_i=0$ for $i>3$. By~\eqref{eq:diff},
+$T_s(c)$ is a nonnegative combination of the corresponding
+functionals on one-row contractions. Indeed the coefficient
+identity with $j=s-i$ uses
+$(s-i)\binom si=s\binom{s-1}i$. At least one multiplier is positive.
+
+Contract first from rank $r$ to $h$. Each resulting frame has
+nonzero support of mass at most $b$, since contracted rows vanish.
+For any such frame, Lemma~\ref{lem:flags} and
+\eqref{eq:flag-scalar} give $T_h(A)\ge T_h(C)$.
+For $C$ contract further to dimension three. Its functional there is
+\[
+       T_3(C)=\left(\frac{29}{34}+\frac1{4h}\right)
+         \left(p_3(31\rho/33)+(31\rho/33)^3\right)>0
+\]
+by Lemma~\ref{lem:spinflags}. Consequently
+\[
+   0<T_r(A)=\sum_{i=0}^5(-x)^i M_{r-i},\qquad
+                  x=z\rho/r .
+\]
+
+For the rest of the series take any $j<r$ and $J$ with $\abs J=j$.
+The mass outside $J$ is at most $(r-j)b$. If $j\ge r-h$, this
+follows by using an $(r-h)$-subset of $J$. Otherwise enlarge $J$
+to size $r-h$. Each added mass is at most $b$ by choosing a
+deletion that excludes that label. Apply~\eqref{eq:flag-ext}
+in dimension $r$ and use Cauchy--Schwarz to obtain
+\[
+   (r-j)b_J^2\le b\sum_{u\notin J} d_u b_{J\cup\{u\}}^2.
+\]
+Multiplying by $d_J$ and summing gives
+$(r-j)M_j\le b(j+1)M_{j+1}$. Hence $x M_{r-i}\le M_{r-i+1}$
+for $6\le i\le r$, since $xrb\le z\le4$. The tail starting at
+degree six is nonnegative by grouping consecutive pairs starting
+with even powers. Thus $p_r(x)>0$ throughout $[0,z/(rb)]$.
+
+Set $b=z/r$ and use the deletion theorem and the original change
+of coordinates as in Theorem~\ref{th:budget}. Equal weights
+$z/(k(n-k+h))$ give the stated inverse estimate, using
+complementary subspaces when needed.
+\end{proof}
+
+The Lean proof uses the positivity consequence of~\eqref{eq:flags}
+directly. The vectors $P_I f$ have inner products depending only
+on $\abs{I\cup J}$. Theorem \lean{RA18.Volume.Flags.nonneg} splits
+these vectors recursively according to whether the next position
+is averaged. Theorems \lean{flag_gram} and \lean{frame_score} in
+the same namespace compute the inner products and apply that
+splitting. In the formal base case $r>h$ ensures that a zero row
+is available for the unused probability. Theorems
+\lean{Valid.strict}, \lean{Valid.inverse} and \lean{Valid.bound}
+combine the calculation with selection. Each tabulated line has
+a proof \lean{rowR} with the corresponding numerical value of $R$,
+for example \lean{row700}. Theorems \lean{RA18.t_flags} and
+\lean{RA18.t_flags_large} specialize the first and last lines.

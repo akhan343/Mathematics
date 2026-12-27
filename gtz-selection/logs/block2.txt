@@ -1,0 +1,44 @@
+m=(4, 4) q=(1, 1) p=2 identical=True weighted=False sets=37 starts=25 success=25 min=1 median=1.1185834 near_one=9
+m=(4, 4) q=(1, 1) p=2 identical=True weighted=True sets=37 starts=25 success=14 min=1 median=1.0000008 near_one=13
+m=(4, 4, 4) q=(1, 1, 1) p=2 identical=True weighted=False sets=124 starts=25 success=25 min=1 median=1.2516951 near_one=3
+m=(4, 4, 4) q=(1, 1, 1) p=2 identical=True weighted=True sets=124 starts=25 success=13 min=1 median=1.0000278 near_one=8
+m=(4, 4, 4, 4) q=(1, 1, 1, 1) p=2 identical=True weighted=False sets=290 starts=25 success=25 min=1 median=1.1985666 near_one=3
+m=(4, 4, 4, 4) q=(1, 1, 1, 1) p=2 identical=True weighted=True sets=290 starts=25 success=8 min=1 median=1.0000389 near_one=6
+m=(5, 5) q=(1, 1) p=2 identical=True weighted=False sets=105 starts=25 success=25 min=1 median=1.1084345 near_one=6
+m=(5, 5) q=(1, 1) p=2 identical=True weighted=True sets=105 starts=25 success=11 min=1 median=1.0000194 near_one=9
+m=(5, 5) q=(2, 2) p=2 identical=True weighted=False sets=105 starts=25 success=25 min=1 median=1.0918972 near_one=8
+m=(5, 5) q=(2, 2) p=2 identical=True weighted=True sets=105 starts=25 success=8 min=1 median=1.0000123 near_one=7
+m=(6, 6) q=(2, 2) p=2 identical=True weighted=False sets=435 starts=25 success=24 min=1 median=1.1408171 near_one=4
+m=(6, 6) q=(2, 2) p=2 identical=True weighted=True sets=435 starts=25 success=2 min=1 median=1.0000532 near_one=1
+m=(4, 4) q=(1, 1) p=3 identical=True weighted=False sets=28 starts=25 success=25 min=1 median=1 near_one=25
+m=(4, 4) q=(1, 1) p=3 identical=True weighted=True sets=28 starts=25 success=22 min=1 median=1 near_one=22
+m=(4, 4, 4) q=(1, 1, 1) p=3 identical=True weighted=False sets=162 starts=25 success=25 min=1.39444872454 median=1.3944487 near_one=0
+m=(4, 4, 4) q=(1, 1, 1) p=3 identical=True weighted=True sets=162 starts=25 success=9 min=1.00003404917 median=1.0000632 near_one=0
+m=(5, 5) q=(2, 2) p=3 identical=True weighted=False sets=60 starts=25 success=25 min=1 median=1 near_one=25
+m=(5, 5) q=(2, 2) p=3 identical=True weighted=True sets=60 starts=25 success=17 min=1 median=1 near_one=17
+m=(6, 6) q=(3, 3) p=2 identical=True weighted=False sets=240 starts=25 success=25 min=1 median=1.0744116 near_one=5
+m=(6, 6) q=(3, 3) p=2 identical=True weighted=True sets=240 starts=25 success=3 min=1 median=1.0000399 near_one=3
+m=(6, 6) q=(2, 2) p=3 identical=True weighted=False sets=390 starts=25 success=25 min=1 median=1.1213634 near_one=1
+m=(6, 6) q=(2, 2) p=3 identical=True weighted=True sets=390 starts=25 success=1 min=1.00000291933 median=1.0000626 near_one=0
+m=(3, 3, 3) q=(1, 1, 1) p=2 identical=False weighted=False sets=108 starts=18 success=18 min=1 median=1.0254534 near_one=8
+m=(3, 3, 3) q=(1, 1, 1) p=2 identical=False weighted=True sets=108 starts=18 success=10 min=1 median=1.0000056 near_one=7
+m=(4, 3, 3) q=(1, 1, 1) p=2 identical=False weighted=False sets=204 starts=18 success=16 min=1 median=1.0389259 near_one=3
+m=(4, 3, 3) q=(1, 1, 1) p=2 identical=False weighted=True sets=204 starts=18 success=7 min=1 median=1.0000311 near_one=3
+m=(4, 4, 3) q=(1, 1, 1) p=2 identical=False weighted=False sets=364 starts=18 success=18 min=1 median=1.0379476 near_one=5
+m=(4, 4, 3) q=(1, 1, 1) p=2 identical=False weighted=True sets=364 starts=18 success=4 min=1 median=1.0000679 near_one=2
+m=(3, 3, 3, 3) q=(1, 1, 1, 1) p=2 identical=False weighted=False sets=594 starts=18 success=15 min=1 median=1.0371556 near_one=5
+m=(3, 3, 3, 3) q=(1, 1, 1, 1) p=2 identical=False weighted=True sets=594 starts=18 success=8 min=1 median=1.000022 near_one=5
+m=(4, 4, 4) q=(1, 1, 1) p=2 identical=False weighted=False sets=624 starts=18 success=11 min=1 median=1.0382047 near_one=1
+m=(4, 4, 4) q=(1, 1, 1) p=2 identical=False weighted=True sets=624 starts=18 success=5 min=1 median=1.0000467 near_one=4
+m=(4, 4, 4) q=(1, 1, 1) p=3 identical=False weighted=False sets=840 starts=18 success=13 min=1 median=1.0726368 near_one=1
+m=(4, 4, 4) q=(1, 1, 1) p=3 identical=False weighted=True sets=840 starts=18 success=3 min=1.00000258637 median=1.0002097 near_one=0
+m=(5, 5) q=(2, 1) p=2 identical=False weighted=False sets=225 starts=18 success=17 min=1 median=1.0543696 near_one=2
+m=(5, 5) q=(2, 1) p=2 identical=False weighted=True sets=225 starts=18 success=2 min=1 median=1.0000614 near_one=2
+m=(5, 6) q=(2, 2) p=2 identical=False weighted=False sets=425 starts=18 success=15 min=1.00873425789 median=1.0477424 near_one=0
+m=(5, 6) q=(2, 2) p=2 identical=False weighted=True sets=425 starts=18 success=4 min=1.00000399694 median=1.0002375 near_one=0
+m=(5, 6) q=(1, 1) p=3 identical=False weighted=False sets=455 starts=18 success=14 min=1.02032669886 median=1.0675099 near_one=0
+m=(5, 6) q=(1, 1) p=3 identical=False weighted=True sets=455 starts=18 success=1 min=1.00006447058 median=1.0001855 near_one=0
+m=(6, 6) q=(2, 2) p=2 identical=False weighted=False sets=850 starts=18 success=14 min=1.01324719639 median=1.056783 near_one=0
+m=(6, 6) q=(2, 2) p=2 identical=False weighted=True sets=850 starts=18 success=1 min=1.00001395288 median=1.0002145 near_one=0
+m=(6, 6) q=(2, 1) p=3 identical=False weighted=False sets=886 starts=18 success=4 min=1.03883386147 median=1.0960646 near_one=0
+m=(6, 6) q=(2, 1) p=3 identical=False weighted=True sets=886 starts=18 success=0 min=1.00009133471 median=1.0002235 near_one=0

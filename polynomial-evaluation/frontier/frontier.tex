@@ -1,0 +1,222 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{16,65,102}
+\usepackage[colorlinks=true,allcolors=linkblue,pdftitle={The second-order deficit in polynomial evaluation}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\title[The second-order deficit in polynomial evaluation]{The second-order deficit in polynomial evaluation\\ with a fixed multiplication budget}
+\date{December 21, 2026}
+\subjclass[2020]{Primary 68W30, 65F60. Secondary 68Q17, 12F20, 14P10}
+\keywords{Polynomial evaluation, nonscalar multiplication, algebraic independence, real algebraic geometry}
+\begin{document}
+\begin{abstract}
+For a budget of $m$ nonscalar products, let $d(m)$ be the largest
+degree at which real polynomial evaluation is dense among targets
+of that same degree. We give an argument for
+$m^2-d(m)=\Theta(m^2/\log m)$. The upper bound uses the high-degree
+part of a circuit Jacobian, specialization of flags of polynomial
+spaces and an estimate for additive collisions. The lower bound
+uses Hernandez's construction. We also give a finite expression for
+$d(m)$ by two critical-point calculations over rational polynomial
+rings. The expression is computationally expensive. At seven
+products we obtain $d(7)\in\{42,44\}$ and reduce the remaining
+density problem to a single real polynomial map. Some finite
+upper bounds are verified in Lean. Lower bounds at degrees
+$42,52,66$ use separate exact integer certificates.
+\end{abstract}
+\maketitle
+
+\section{Setting and results}\label{sec:setup}
+
+Starting with $V_0=\Span_\R\{1,X\}$, take at most $m$ steps
+\[
+ V_i=V_{i-1}+\Span_\R\{f_ig_i\},\qquad f_i,g_i\in V_{i-1}.
+\]
+Any member of the final space is an output. These rules model the
+evaluation of a matrix polynomial when additions and scalar multiples
+are free \cite{ps,jl}. Let $\mathcal C_{m,r}\subset\R^{r+1}$
+be the coefficient vectors of outputs of degree exactly $r$.
+In the notation of MF-25 \cite{mf}, with closure in the real
+Euclidean coefficient topology, define
+\[
+ C(m,r)\ \Longleftrightarrow\
+ \{y:y_r\ne0\}\subseteq\overline{\mathcal C_{m,r}},
+ \qquad d(m)=\max\{r:C(m,r)\}.
+\]
+The distinction between this question and unrestricted closure
+matters even at six products \cite{xu}. The conjecture $d(m)=m^2-m$
+for all $m\ge4$ is excluded for $m\ge19$ in the companion
+development \cite{companion}. Hernandez \cite{hernandez} proved
+$d(m)/m^2\to1$. Our main question is how large the error term must be.
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large $m$, writing $L=\log_2 m$,
+\[
+ m^2-(3+o(1))\frac{m^2}{L}
+ \ \le\ d(m)\ \le\
+ m^2+1-2^{-50}\frac{m^2}{L}.
+\]
+In particular $m^2-d(m)=\Theta(m^2/\log m)$.
+\end{theorem}
+
+The proof of the upper estimate is in Section~\ref{sec:logdeficit}.
+Here is its strategy. If the deficit were smaller, most gates would
+have few algebraic constraints on their input coefficients.
+Many comparable leading degrees would already waste too many
+parameters. The alternative gives a supply of widely distributed
+large degrees. Specializing the circuit data in a projective space
+makes available many sums of these degrees with few repeated
+differences. The corresponding high-degree directions in the
+Jacobian then leave insufficient rank for the desired coefficients.
+The specializations are used only for a rank inequality. The claim
+about real density follows by an equation on all actual outputs.
+The leading constant of the deficit is undetermined. The finite
+expression of Theorem~\ref{thm:finite} gives an exact algorithm,
+with no assumption about how the covered degrees are distributed.
+It does not evaluate the unknown entries of the following table.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$m$&Value or range&Source of the bounds\\\midrule
+$0,1,2,3$&$1,2,4,8$&Degree doubling and elementary products\\
+$4,5$&$12,20$&MF-25 catalogue \cite{mf}\\
+$6$&$\{30,32\}$&Xu and the catalogue \cite{xu,mf}\\
+$7$&$\{42,44\}$&Sections~\ref{sec:small}--\ref{sec:boxes}\\
+$8$&$52\le d(8)\le57$&Sections~\ref{sec:small}--\ref{sec:boxes}\\
+$9$&$66\le d(9)\le73$&Sections~\ref{sec:small}--\ref{sec:boxes}\\
+$10$&$d(10)\le92$&Section~\ref{sec:small}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\input{bounds}
+\input{constructions}
+\input{dyadic}
+\input{height}
+\input{logdeficit}
+
+\subsection{The lower estimate}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Use the two-parameter construction in \cite{hernandez}. For positive
+integers $j,q$ it gives $d(m)\ge(j^2+j+1)q^4$ whenever
+\[
+ (j+2)q^2+(j+2)(3q+3)+2N_j+D_j\le m,
+ \quad N_j=3j(j+1)+4j+1,\quad D_j=7\cdot2^j-3j-6 .
+\]
+The actual covered degree has a further nonnegative summand $q^2D_j$.
+The stated lower bound on the maximum needs no interpolation in degree.
+Choose $j=\lfloor L-3\log_2 L\rfloor$ and take $q$ maximal under
+the displayed cost. For all sufficiently large $m$ such $q$ exists.
+Then $q=O(\sqrt{m/L})$. Applying the failed cost inequality at
+$q+1$ and using $2^j\le m/L^3$ gives
+\[
+ (j+2)q^2=m-O\big(\sqrt{mL}+L^2+m/L^3\big)=m-o(m/L).
+\]
+Now $(j^2+j+1)/(j+2)^2=1-3/(j+2)+3/(j+2)^2$
+and $j/L\to1$, proving the claim. The other inequality is
+Theorem~\ref{thm:logdeficit}.
+\end{proof}
+
+\input{arithmetic}
+
+\section{Verification scope and open questions}
+
+The Lean files use real polynomials, submodule spans and the topology
+on $\mathrm{Fin}(r+1)\to\R$, homeomorphic to Euclidean space.
+The new checked results include \texttt{upper\_log}, the two general
+screen implications, upper bounds at budgets four through eight,
+equations at $(6,31)$ and $(7,43)$, the explicit excluded vectors
+at seven products, and the global consequence of a monic box.
+The premise \texttt{MonicBox 7 42} of
+\texttt{seven\_alternatives} is proved here using integer arithmetic
+outside Lean. The compactness argument used in the first critical
+calculation is formalized as \texttt{attainment}.
+The file \texttt{GenericExact.lean} uses the Tau Ceti formalization
+of real projection \cite{tauceti} to prove Proposition~\ref{prop:generic},
+including the universal program parameterization. It also proves
+the criterion for any sign presentation valid off a hypersurface
+and the existence of a finite sign test. These are logical statements.
+They do not extract a sign presentation or compute samples.
+
+The stronger Python enumeration, the neighborhood certificates, the
+analytic and projective arguments in Sections~\ref{sec:dyadic}
+and~\ref{sec:logdeficit}, and the full determinant formula have
+conventional proofs here. They have not been verified end to end
+in Lean. The integer checks do not certify the asymptotic theorem.
+The source distribution includes reproducible checks and records
+which results rely on each of them.
+
+Neither the remaining seven-product density test~\eqref{eq:d7test}
+nor its six-product counterpart has been decided here. An explicit
+simple formula for all budgets, a practical evaluation of
+Theorem~\ref{thm:finite}, and determination of the leading constant
+in Theorem~\ref{thm:main} remain open.
+
+\section*{Declaration of AI assistance}
+GPT-6, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments. Two additional
+Codex agents contributed arguments and code for the upper bounds
+and the constructions. This draft records no independent human
+verification. In particular the proof of Theorem~\ref{thm:main}
+requires mathematical review.
+
+\begin{thebibliography}{99}
+\bibitem{hermite}
+T. Ayyildiz Akoglu and A. Szanto,
+\href{https://arxiv.org/abs/2110.10313}{\emph{Certified Hermite matrices from approximate roots}},
+arXiv:2110.10313.
+\bibitem{bpr}
+S. Basu, R. Pollack and M.-F. Roy,
+\href{https://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted3.pdf}{\emph{Algorithms in Real Algebraic Geometry}},
+2nd ed., Springer, 2006.
+\bibitem{companion}
+\emph{A degree obstruction for polynomial evaluation with a fixed product budget},
+companion manuscript and Lean sources in this repository,
+December 20, 2026.
+\bibitem{hernandez}
+D. Hernandez,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mf25-2026-12-01/SOLUTION.md}{\emph{MF-25, Conjecture 2}},
+OpenProblemsInNLA, 2026, sections on cost and the rate.
+\bibitem{jl}
+E. Jarlebring and G. Lorentzon,
+\href{https://doi.org/10.1137/25M1779036}{\emph{The polynomial set associated with a fixed number of matrix-matrix multiplications}},
+SIAM J. Appl. Algebra Geom. \textbf{10} (2026), 549--581.
+\bibitem{mfproj}
+B. Moonen,
+\href{https://www.math.ru.nl/personal/bmoonen/Lecturenotes/alggeom.pdf}{\emph{Introduction to Algebraic Geometry}},
+lecture notes, 2015, projective dimension theorem.
+\bibitem{mf}
+OpenProblemsInNLA,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md}{\emph{MF-25, Maximum degree of real polynomials with a multiplication budget}},
+problem proposed by E. Jarlebring.
+\bibitem{ps}
+M. S. Paterson and L. J. Stockmeyer,
+\href{https://doi.org/10.1137/0202007}{\emph{On the number of nonscalar multiplications necessary to evaluate polynomials}},
+SIAM J. Comput. \textbf{2} (1973), 60--66.
+\bibitem{mffibre}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/01W0}{Tag 01W0} and
+\href{https://stacks.math.columbia.edu/tag/0D4I}{Tag 0D4I}.
+\bibitem{tauceti}
+The Tau Ceti contributors,
+\href{https://github.com/TauCetiProject/TauCeti/tree/e0e414ce57522ba17560057ad0d7f2edab91bf0c/TauCeti/Geometry/RealAlgebraic}{\emph{Real algebraic geometry in Lean}},
+Tau Ceti, revision \texttt{e0e414c}, 2026.
+\bibitem{xu}
+M. Xu, \href{https://doi.org/10.5281/zenodo.24690891}{\emph{Real polynomial evaluation with six products}},
+version 2, 2026, with
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/f9a29f6b804ae5a03f105dfb6c8f448d879fd647/MultiplicationBudget}{Lean sources}.
+\end{thebibliography}
+\end{document}

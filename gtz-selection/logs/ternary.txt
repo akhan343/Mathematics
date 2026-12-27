@@ -1,0 +1,3 @@
+all 1716 supports covered, dependent 414 without positive interpolant 1233 positive 69
+verified 49680 maximal chains and 298080 prefix incidences
+chain limitation, design determinant 20736 passing triples 10 6 common triples 0

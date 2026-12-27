@@ -1,0 +1,111 @@
+\section{A reduction to exactly equal row lengths}
+\label{sec:equal-transfer}
+
+There is a further reduction that changes the rank as well as the
+number of rows. Write $\mathcal E_{r,n}$ for the set of real
+isometries with $n$ rows and $r$ columns such that every squared
+row length is $r/n$. For any isometry put
+$b(U)=\min_{\det U_S\ne0}\norm{U_S^{-1}}_2^2$.
+The complement of a nearly flat isometry has nearly equal row
+lengths. Integer replication converts a suitable complementary
+frame into one with \emph{exactly} equal row lengths, with
+arbitrarily little loss in the normalized selection bound.
+
+\begin{theorem}\label{th:equal-transfer}
+Let $C\ge1$. The following assertions are equivalent.
+\begin{enumerate}
+\item $t(r,n)^2\le Cn$ at every $1\le r<n$.
+\item For every $1\le r<n$ and every $U\in\mathcal E_{r,n}$,
+one has $b(U)\le Cn$.
+\item For every fixed positive integer $j$ and every $\epsilon>0$,
+all sufficiently large integers $m>j$ satisfy
+\[
+       b(W)\le(C+\epsilon)\,2m
+       \qquad\text{for every } W\in\mathcal E_{m-j,2m}.
+\]
+\end{enumerate}
+Thus the global supremum of the normalized squared inverse bound
+is unchanged by requiring equal row lengths. In the last assertion
+one may further restrict to matrices consisting of pairs of
+identical rows.
+\end{theorem}
+\begin{proof}
+The implications from the first to the second and from the second
+to the third follow by restriction. To obtain the second assertion
+from the third, take $U\in\mathcal E_{j,n}$. Repeat each row $d$
+times with scale $1/\sqrt d$, where $d$ can be any positive integer.
+The result $U'$ has $m=dn$ rows and $b(U')=d\,b(U)$ because
+a basis uses distinct labels. Take a complementary isometry $V$
+of rank $m-j$. Then $VV^\T=I-U'U'^\T$, so $V$ has equal row
+lengths, and $b(V)=b(U')$ by complementary selection. Duplicate
+each of its rows at scale $1/\sqrt2$. This gives a matrix $W$
+in the required class with $b(W)=2d\,b(U)$. Hence for any
+$\epsilon>0$ the third assertion gives $b(U)\le(C+\epsilon)n$
+by taking $d$ sufficiently large. Let $\epsilon$ decrease to zero.
+
+For the remaining implication it suffices first to consider
+isometries of the form $U=A(A^\T A)^{-1/2}$ for full-rank
+rational $A$. Indeed a strict failure at $Cn$ persists on an
+open neighborhood in the unnormalized coordinates. There are
+only finitely many sets, each admitting a strictly negative
+direction for $Cn A_S^\T A_S-A^\T A$. The projection
+$UU^\T=A(A^\T A)^{-1}A^\T$ is rational, whether or not $U$
+is rational. Write $p_i=(UU^\T)_{ii}$, so $0\le p_i\le1$.
+
+Repeat each row of $U$ as above $d\ge2$ times at scale
+$1/\sqrt d$. Take a complementary isometry $V$ of rank
+$k=dn-r$. A row $v_a^\T$ of $V$ over the old label $i$ satisfies
+\[
+       q_a=\norm{v_a}^2=1-p_i/d\ge1-1/d>0 .
+\]
+
+Choose an integer $L\ge2$ clearing all denominators of the
+$q_a$. Replace each $v_a^\T$ by $Lq_a$ copies of
+$v_a^\T/\sqrt{Lq_a}$. The resulting matrix $Y$ is still an
+isometry, with $Lk$ rows since $\sum_a q_a=k$. Every row has
+squared norm $1/L$. A basis of $Y$ still uses distinct labels
+of $V$. For its label set $S$, its column Gram matrix is
+\[
+  \sum_{a\in S}\frac{v_av_a^\T}{Lq_a}
+      \preceq\frac{1}{L(1-1/d)}V_S^\T V_S .
+\]
+Consequently the second assertion implies
+\[
+ C L k \ \ge\ b(Y)\ \ge\ L(1-1/d)b(V)
+                  =L(1-1/d)d\,b(U).
+\]
+Divide and let $d\to\infty$ to obtain $b(U)\le Cn$.
+Neither a uniform bound on $L$ nor a rational orthogonal
+completion is needed.
+\end{proof}
+
+The equivalences without the additional pair restriction are
+\lean{RA18.Uniform.uniform_iff} and \lean{RA18.Uniform.half_iff}
+in Lean. The paired version follows from the explicit form of
+the construction in the proof. Theorem~\ref{th:equal-transfer}
+does not assert such an equivalence separately at each rank.
+For $C=1$ it identifies an equal-length formulation of the full
+conjecture, even though equal lengths at any single small rank
+can be a substantial simplification.
+
+\begin{corollary}\label{cor:isotropic}
+The real conjecture is equivalent to the following assertion
+in every dimension $r\ge1$. If unit vectors $u_i\in\R^r$ and
+positive numbers $\lambda_i$ on a finite index set satisfy
+$\sum_i\lambda_i u_i u_i^\T=I_r$, there are $r$ distinct indices
+forming a set $S$ with $\sum_{i\in S}u_i u_i^\T\succeq I_r/r$.
+\end{corollary}
+\begin{proof}
+Taking traces gives $\sum_i\lambda_i=r$. Under the conjecture
+apply the optimal mass theorem with weights $\lambda_i/r$.
+The positive definite target forces $r$ indices. Conversely,
+rescale the rows of $U\in\mathcal E_{r,n}$ to length one and
+take $\lambda_i=r/n$. Rescaling the conclusion back gives
+$U_S^\T U_S\succeq I_r/n$, so Theorem~\ref{th:equal-transfer}
+applies.
+\end{proof}
+By compressing the positive sum of outer products in the space
+of symmetric matrices, one may require at most $D_r$ labels.
+Indeed any linear dependence allows the coefficients to move
+until one vanishes, with all others still nonnegative and the
+sum unchanged. See \lean{RA18.Uniform.isotropic_sparse_iff}.

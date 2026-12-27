@@ -1,0 +1,1357 @@
+\subsection{A harmonic estimate at mass nine tenths}
+
+The fourth moment in three dimensions is constrained beyond the
+trace identities of Lemma~\ref{lem:fourthsquare}. Its traceless part
+satisfies a quartic identity that controls the cubic trace and the
+mixed term $\tr(K^2J_G)$ together. We use this identity when
+$\tr(K^2)$ is small. For larger values we make a scalar adjustment
+to the operator square.
+
+\begin{theorem}\label{th:spin}
+Under the hypotheses of Theorem~\ref{th:fourth},
+$\Phi(T,R,s)>0$ for $0\le s\le9/10$.
+In rank or corank three the weighted comparison holds for all
+nonnegative weights of mass at most $9/10$. In particular,
+\[
+ C_3=\sup_{n>3}\frac{t(3,n)^2}{n}<\frac{10}{9}.
+\]
+\end{theorem}
+
+Set $s=9/10$, $C=tR$ with $0\le t\le1$, and keep the notation of
+Section~\ref{sec:fourth}. Use zero quotients as before. Define
+\[
+ V=\tr(K^2)-36/5,\qquad M=13/4,\qquad
+ \rho=a\ip U B/u,\qquad
+ \Delta=y\big(\tfrac83 x^2-18xy-5y^2\big).
+\]
+We first record three useful restrictions.
+\begin{lemma}\label{lem:spin-range}
+The normalized moments satisfy
+\begin{align*}
+ N-L^2&\le(6-L)(L-m),\\
+ \abs{\rho}&\le (x/6+6y)/2,\\
+ (x-y)^3-(\det C)^2&\ge\max(0,\Delta).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The claims hold directly if $u=0$. Otherwise put $e=B/\sqrt u$.
+The proof of Lemma~\ref{lem:fourthbounds} gives
+$Q=K-me^{\otimes2}\succeq0$ and $\tr Q=6-m$.
+Hence
+\[
+ N-2mL+m^2=\norm{Qe}_F^2\le(6-m)\ip e{Qe}=(6-m)(L-m),
+\]
+proving the first inequality. Write $\tau=\ip U B$.
+Since $\norm U_F^2=u^2/6$, Cauchy--Schwarz gives
+$\tau^2\le u^3/6$. Thus $\rho^2\le xy$, giving the second bound.
+The determinant formula
+$\det C=a^3-au/2+\tau/3$ yields
+\[
+ (x-y)^3-(\det C)^2
+   =3x^2y-6xy^2-y^3-4y(x-3y)\rho-\tau^2/9.
+\]
+The left side is nonnegative by Lemma~\ref{lem:fourthbounds}.
+If $x<3y$ then $\Delta\le0$. For $x\ge3y$ bound
+$(x-3y)\rho\le x(x/12+3y)$ and $\tau^2/9\le4y^3$.
+\end{proof}
+
+\paragraph{The harmonic identity.}
+Let $\mathcal S_0$ be the five-dimensional space of traceless
+symmetric $3\times3$ matrices with the Frobenius inner product.
+The image of $K$ lies in $\mathcal S_0$. On this space define
+\[
+ A=K|_{\mathcal S_0}-\tfrac65 I_{\mathcal S_0}.
+\]
+We use the trace inner product on self-adjoint operators on
+$\mathcal S_0$. In particular $V=\norm A_F^2\ge0$.
+For $D\in\mathcal S_0$, use $J_D$ restricted to $\mathcal S_0$.
+Directly from the definition,
+\[
+ \tr J_D=0,\qquad \norm{J_D}_F^2=\tfrac7{12}\norm D_F^2.
+\]
+For example, in a diagonal basis for $D$, with eigenvalues $d_i$,
+the off-diagonal directions give $\sum_{i<j}(d_i+d_j)^2/4$.
+The traceless diagonal block has squared norm
+$\sum_i d_i^2/3$. Write $\pi_2$ for orthogonal projection onto
+the space of these $J_D$ and $\pi_4$ for projection onto the
+orthogonal complement of this space and the scalar operators.
+Then $A=\pi_4(A)$ by $\tr(KJ_D)=0$.
+
+\begin{lemma}\label{lem:spin-identity}
+One has
+\[
+ \norm{\pi_4(A^2)}_F^2+\tfrac1{15}\norm{\pi_2(A^2)}_F^2
+       =\frac{V^2}{30}.
+\]
+\end{lemma}
+\begin{proof}
+Extend $A$ by zero on $\mathcal S_0^\perp$. In ordered-pair
+coordinates set
+\[
+ D_{ij}=\sum_{k,m,n} A_{ik,mn}A_{jk,mn}-\tfrac13 V\delta_{ij}.
+\]
+Then $D\in\mathcal S_0$ and $\tr(A^2J_F)=\ip D F$
+for $F\in\mathcal S_0$. Thus $\pi_2(A^2)=12J_D/7$.
+Removing the squared norm $V^2/5$ of the scalar component, the
+claimed identity reduces to the polynomial equality
+\[
+ 30\tr(A^4)-48\tr(D^2)-7V^2=0.
+\]
+Here is a finite expansion check. Subtract from the array in the
+proof of Lemma~\ref{lem:fourthsquare} its value at
+$p=q=r=3/5$ and $d=e=f=g=h=i=0$ to obtain the entries of $A$.
+For $j=1,\ldots,9$ let $F_j$ be the coefficient of the $j$th
+variable of that array, using $p-3/5,q-3/5,r-3/5$ as the first
+three variables. Define
+\[
+ D_{jk}'[a,b]=\sum_{c,m,n}(F_j)_{ac,mn}(F_k)_{bc,mn}
+       -\tfrac13\tr(F_jF_k)\delta_{ab}.
+\]
+For each nondecreasing four-tuple of indices in
+$\{1,\ldots,9\}$, sum
+\[
+ 30\tr(F_jF_kF_lF_h)-48\tr(D_{jk}'D_{lh}')
+             -7\tr(F_jF_k)\tr(F_lF_h)
+\]
+over the distinct arrangements $(j,k,l,h)$ of the tuple.
+All $\binom{12}{4}=495$ integer sums vanish after clearing
+denominators, as checked by \lean{experiments/spin_quartic.py}.
+The equivalent projected identity is checked in
+rational coordinates by \lean{experiments/spin_coordinates.py}
+and in Lean by \lean{RA18.Fourth.Spin.lhs_sq}.
+\end{proof}
+
+\paragraph{The case $V\le M$.}
+We estimate the cubic before completing the square. The parameter
+$k$ below moves a multiple of $B^{\otimes2}$ into the
+Cauchy--Schwarz pairing. Set $k=19/4$, $z=2-4k/7$ and
+$P=B^{\otimes2}$. Since $\ip{J_D}P=\ip D U$,
+\[
+ \pi_2(P)=\tfrac{12}7 J_U,\qquad
+ \norm{\pi_4(P)}_F^2=u^2-\tfrac15 u^2-\tfrac{12}7\norm U_F^2
+      =\tfrac{18}{35}u^2.
+\]
+In the direct sum of the two projection spaces, pair
+\[
+ \left(\pi_4(A^2),\tfrac1{\sqrt{15}}\pi_2(A^2)\right),\qquad
+ \left(A-ks\pi_4(P),\sqrt{15}\big(3sJ_G-ks\pi_2(P)\big)\right).
+\]
+Call their inner product $d$. The second component of the right
+vector is $3s\sqrt{15}J_{aB+zU}$. Thus Lemma~\ref{lem:spin-identity}
+and Cauchy--Schwarz give
+\begin{align*}
+ d^2&\le\tfrac{V^2}{30}(V+D_*),\\
+ D_*&=-2ksu(L-\tfrac65)+\tfrac{18}{35}(ksu)^2+
+          \tfrac{315}4 s^2u(x+z^2y+2z\rho).
+\end{align*}
+Using $A=K-\tfrac65 I$ on $\mathcal S_0$ gives
+\begin{align*}
+ d={}&\tr(K^3)-\tfrac{216}{25}-\tfrac{18}5 V
+       +3s\tr(K^2J_G)\\
+    &-ksu\big(N-\tfrac{12}5 L+\tfrac{36}{25}-V/5\big).
+\end{align*}
+In this computation $\ip{A^2}{P}=\norm{AB}_F^2$ and subtracting
+the scalar component of $P$ removes $uV/5$.
+
+Define the following scalars, allowing $N'$ as a free argument.
+\begin{align*}
+ A_*(N')={}&18-18sx-6su+9s^2(x-y)^2
+    -s^3\big((x-y)^3-\Delta\big)-4c^2\\
+   &+4(c-\tfrac65)^2+su(3L-2N')
+       +s^2mu(x-2\rho)\\
+   &+\tfrac23 ksu(N'-\tfrac{12}5 L+\tfrac{36}{25}),\\
+ b_*={}&\tfrac23(\tfrac{18}5-2c-ksu/5),\qquad
+ H_* = A_*(L^2)+M b_*,\\
+ q_*={}&\tfrac49 M^2(M+D_*)/30 .
+\end{align*}
+We have
+\[
+ \Phi(T,C,s)\ge A_*(N)+b_* V+\tfrac23d
+                \ge A_*(L^2)+b_* V+\tfrac23d.
+\]
+For the first inequality, substitute the three polarized determinant
+expansions of Lemma~\ref{lem:fourthsquare}, use
+Lemma~\ref{lem:spin-range}, and apply
+$\ip{aB-U}{K(aB-U)}\ge mu(x-2\rho)$.
+The last bound follows for $u>0$ by testing
+$K\succeq mP/u$ and dropping a square. Both sides vanish at $u=0$.
+For the second inequality the coefficient $su(2k/3-2)$ is
+nonnegative. Consequently it suffices to check
+\begin{equation}\label{eq:spin-low}
+ A_*(L^2)>0,\qquad H_*>0,\qquad H_*^2-q_*>0.
+\end{equation}
+Indeed $V=0$ implies $d=0$. For $0<V\le M$,
+$(2Md/3)^2\le V^2 q_*<V^2 H_*^2$, so
+\[
+ M\Phi(T,C,s)\ge(M-V)A_*(L^2)+VH_*+2Md/3>0.
+\]
+
+\paragraph{A scalar shift.}
+We give a second test valid for $\eta(V-M)\ge0$ and
+$\delta\le (x-y)^3-(\det C)^2$. With $h_*$ from the proof of
+Theorem~\ref{th:shifted} and $Y_1,Z_1$ from Lemma~\ref{lem:relaxed},
+all evaluated at the current $s$, set
+\begin{align*}
+ Z_\eta&=Z_1-2\eta ms,\\
+ H_{\eta,\delta}&=h_*+s^3\delta+\tfrac23\eta\big(
+       2(\tfrac{36}5+M-6c-suL-m(L-c-su/2))-\eta(6-m)\big),\\
+ q_\eta&=xy(Y_1^2N+2Y_1Z_\eta L+Z_\eta^2).
+\end{align*}
+Replace $\widetilde Y$ by $\widetilde Y-\eta I$ in the
+positive remainder of Theorem~\ref{th:shifted}. Since
+\begin{align*}
+ \tr(K\widetilde Y)&=\tfrac{36}5+V-6c-suL,\\
+ \ip B{\widetilde Y B}&=u(L-c-su/2+\tfrac32s\rho),
+\end{align*}
+the resulting equality is
+\begin{align*}
+ &u(\Phi-H_{\eta,\delta})-a\ip U{Y_1 H+Z_\eta B}\\
+ &\qquad=s^3u\big((x-y)^3-(\det C)^2-\delta\big)
+              +\tfrac43u\eta(V-M)\\
+ &\qquad\quad+\tfrac23\big(u\tr(K(\widetilde Y-\eta I)^2)
+               -m\norm{(\widetilde Y-\eta I)B}_F^2\big)\ge0.
+\end{align*}
+As before $\Phi\ge H_{\eta,\delta}-\sqrt{q_\eta}$ if $u>0$.
+When $u=0$, $B=G=0$ and the same estimate follows by
+expanding $\tr(K(Y-\eta I)^2)\ge0$ directly in
+Lemma~\ref{lem:fourthsquare}. In either case the sufficient test is
+\begin{equation}\label{eq:spin-high}
+ H_{\eta,\delta}>0,\qquad H_{\eta,\delta}^2-q_\eta>0.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:spin}]
+Apply the following substitutions for $x,p,l,n,v\in[0,1]$.
+\begin{gather*}
+ L=3l,\qquad m=Lp,\qquad y=m(1-x)/6,\\
+ N=L^2+(6-L)(L-m)n,\qquad
+ \rho=(2v-1)(x/6+6y)/2 .
+\end{gather*}
+They cover all possible moments by Lemmas~\ref{lem:fourthbounds}
+and~\ref{lem:spin-range}, also when a coefficient of $n$ or $v$
+is zero. On the cube in $x,p,l$ we verify two alternatives.
+The entries in the table give the test that succeeds, with the
+number of boxes in parentheses. Write $E_{\eta,\delta}$ for
+\eqref{eq:spin-high} and $F$ for \eqref{eq:spin-low}.
+\begin{center}
+\begin{tabular}{lllr}
+\toprule
+Range & First test & Second test & Positive coefficients\\
+\midrule
+$V\ge M$ & $E_{0,0}$ (3) & $E_{1/5,0}$ (3) & $12\,348$\\
+$V\le M$ & $E_{0,\Delta}$ (18) & $F$ (11) & $71\,001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are the exact subdivision instructions.
+Each polynomial in an $E$ test has degree at most two in $n$
+and is independent of $v$. Those in $F$ have degree at most
+two in $v$ and are independent of $n$. For each polynomial $f$
+use all three coefficients
+\[
+ f(0),\quad 4f(1/2)-f(0)-f(1),\quad f(1)
+\]
+in the relevant variable. The middle coefficient for an affine
+polynomial is the sum of the other two. Clear denominators by
+positive factors and pass to the degree-six bases in $x,p,l$
+as in Lemma~\ref{lem:fourthbern}. For one row of the table,
+on each box take the smaller of the two counts of nonpositive
+coefficients in the corresponding tests. If this number is zero
+the box is done, choosing the first test in a tie. Otherwise
+bisect the axis minimizing the sum of this number on both children,
+breaking ties in order $x,p,l$. The table counts all coefficients
+of each successful test, including the redundant middle ones.
+The file \lean{experiments/spin.py} generates and replays the
+subdivision. The proof of \lean{RA18.Fourth.Spin.cube} checks
+the changes of variables and all required signs directly on the
+terminal boxes in the Lean kernel.
+
+Both rows therefore give $\Phi(T,tR,9/10)>0$ on the asserted
+ranges, which cover every $V$. Scaling yields the first claim.
+The comparison and strict uniform bound follow as in
+Theorem~\ref{th:shifted}. The formal proofs are
+\lean{RA18.Fourth.Spin.positive}, \lean{RA18.spin_three},
+\lean{RA18.Contact.strict_spin} and \lean{RA18.t_spin}.
+\end{proof}
+
+
+\subsection{Removing the cubic term for contraction estimates}
+
+The variance inequality in Lemma~\ref{lem:spin-range} also improves
+the interval for a correction needed in higher ranks.
+\begin{lemma}\label{lem:spinflags}
+Under the hypotheses of Corollary~\ref{cor:relaxed},
+\[
+                 p_3(z)+z^3>0\qquad(0\le bz\le31/33).
+\]
+\end{lemma}
+\begin{proof}
+Use $s=31/33$ and $C=tR$ with $0\le t\le1$.
+We prove positivity for $\Phi(T,C,s)+s^3(\det C)^2$.
+By the shifted-square identity of Theorem~\ref{th:shifted},
+adding this term allows us to replace $h_*$ by
+\[
+     h_{\rm q}=h_*+s^3(x-y)^3
+\]
+while deleting the determinant remainder. The same
+Cauchy--Schwarz bound gives
+$\Phi(T,C,s)+s^3(\det C)^2\ge h_{\rm q}-\sqrt{\widetilde q}$,
+including $u=0$ as before. Apply the coefficient check of
+Theorem~\ref{th:spin}, with $N=L^2+(6-L)(L-m)n$, to the single
+test
+\[
+ h_{\rm q}>0,\qquad h_{\rm q}^2-\widetilde q>0 .
+\]
+It succeeds on $47$ boxes with $47\cdot 6\cdot 7^3=96\,726$
+positive coefficients, counting the redundant middle coefficient
+of $h_{\rm q}$ in $n$.
+The program \lean{experiments/spin_flags.py} reproduces this
+calculation. Scaling and changing columns as in the proof of
+Corollary~\ref{cor:relaxed} give the result.
+The Lean proof is \lean{RA18.Volume.spin_base}.
+\end{proof}
+
+
+\subsection{A joint estimate through ten elevenths}
+
+We can keep the mixed cubic $\rho$ until the final use of
+Cauchy--Schwarz. The harmonic calculation supplies a lower bound
+affine in $\rho$. We add a multiple of it to the shifted operator
+bound, varying the multiplier across the scalar domain. This
+reduces the contribution of the mixed term in the region where
+the two separate estimates are weakest.
+
+\begin{theorem}\label{th:blend}
+Under the hypotheses of Theorem~\ref{th:fourth},
+\[
+       \Phi(T,R,s)>0\qquad(0\le s\le10/11).
+\]
+For rank or corank three the weighted comparison holds for all
+nonnegative weights of total mass at most $10/11$, and
+\[
+       C_3=\sup_{n>3}\frac{t(3,n)^2}{n}<\frac{11}{10}.
+\]
+\end{theorem}
+
+\begin{proof}
+In this proof use $s=10/11$ and replace the variance threshold by
+$M=13/4-4y$. The shifted test \eqref{eq:spin-high} applies verbatim
+with this threshold, since only the sign of $\eta(V-M)$ is used.
+For $V\ge M$ we will check that at least one of $E_{0,0}$ and
+$E_{11/50,0}$ holds.
+
+For $V\le M$, take $k=7/2$ in the harmonic calculation, so $z=0$
+and $D_*$ is independent of $\rho$. Define
+\[
+   \delta=y(3x^2-6xy-5y^2),\qquad
+   \theta=4s^3y(x-3y),\qquad
+   \alpha=\theta+2s^2mu.
+\]
+The exact determinant expansion of Lemma~\ref{lem:spin-range} gives
+\[
+ s^3\big((x-y)^3-(\det C)^2\big)\ge s^3\delta-\theta\rho.
+\]
+Write $A$ for $A_*(N)$ evaluated with $\Delta$ replaced by $\delta$
+and $\rho$ set to zero. Keep $b_*$ as above with $k=7/2$.
+The harmonic calculation with the improved determinant bound gives
+\[
+   \Phi\ge A-\alpha\rho + b_* V +\tfrac23d .
+\]
+For any $v>0$, the estimate $d^2\le V^2(M+D_*)/30$ yields
+\[
+ \Phi\ge A-\alpha\rho+\gamma V,\qquad
+ \gamma=b_*-\tfrac13\left(v+\frac{M+D_*}{30v}\right)
+\]
+by $(d+vV)^2\ge0$, with the case $V=0$ immediate.
+
+Assume first $u>0$. The spectral theorem, or Frobenius
+Cauchy--Schwarz, gives
+\[
+  (L-\tfrac65)^2\le\norm{K|_{\mathcal S_0}-\tfrac65 I_{\mathcal S_0}}_F^2=V.
+\]
+For any $\xi\ge0$ we may therefore replace $\gamma V$ by
+$\xi(L-6/5)^2+(\gamma-\xi)V$. Separately, the shifted identity
+with $\eta=0$ gives
+\[
+   \Phi\ge h_*+s^3\delta-\theta\rho+
+          \frac au\ip U{Y_1H+Z_1B}.
+\]
+Add $w\ge0$ times the harmonic estimate to this last inequality.
+Using $\rho=a\ip U B/u$ yields
+\begin{align*}
+ (1+w)\Phi&\ge J(V)+\frac au\ip U{Y_1H+Z'B},\\
+ J(t)&=h_*+s^3\delta+
+       w\left(A+\xi(L-\tfrac65)^2+t(\gamma-\xi)\right),\\
+ Z'&=Z_1-\theta-w\alpha.
+\end{align*}
+The square of the final mixed term is at most
+$Q=xy(Y_1^2N+2Y_1Z'L+(Z')^2)$. By affinity of $J$ and
+$0\le V\le M$, it suffices to have
+\begin{equation}\label{eq:blendpair}
+ J(t)>0,\qquad J(t)^2-Q>0\qquad(t=0,M).
+\end{equation}
+For $u=0$ the quotient $L$ is defined to be zero, so we use
+the original harmonic calculation directly, taking $\rho=y=0$.
+Here $M=13/4$. The expression $A_*(L^2)$ simplifies to
+\[
+ 18-18sx+9s^2x^2-s^3x^3-4c^2+4(c-\tfrac65)^2 .
+\]
+It decreases on $[0,1]$ and is positive at $x=1$.
+Also $b_*\ge2/5$, giving $H_*>1$ and $q_*<1$ in
+\eqref{eq:spin-low}.
+
+It remains to verify the scalar alternatives. Use the same cube
+in $x,p,l,n$ as in Theorem~\ref{th:spin}. In the range $V\ge M$,
+the tests $E_{0,0}$ and $E_{11/50,0}$ cover $6$ and $20$ boxes,
+respectively. For $V\le M$ we use $E_{0,0}$ on six boxes.
+The rest are covered by \eqref{eq:blendpair} with parameters
+in the following table.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$w$ & $\xi$ & $v$ & Boxes \\
+\midrule
+$0$ & $0$ & $1/2$ & 11\\
+$2/5$ & $0$ & $3/4$ & 21\\
+$13/20$ & $0$ & $7/10$ & 11\\
+$1$ & $0$ & $13/20$ & 16\\
+$3/2$ & $3/200$ & $63/100$ & 13\\
+$2$ & $7/200$ & $3/5$ & 7\\
+$3$ & $1/20$ & $14/25$ & 5\\
+$6$ & $9/100$ & $1/2$ & 3\\
+$36$ & $1/10$ & $9/20$ & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+For exact reproduction, in each range use the rule of
+Theorem~\ref{th:spin} with the listed tests in order. In the lower
+range take the smaller count across all ten tests. For
+\eqref{eq:blendpair} count coefficients for both endpoints,
+including both when $w=0$. When comparing the scores for different
+axes multiply the sum of the two child counts by $(103/100)^j$,
+where $j$ is the number of previous bisections of that axis along
+the current path. This final choice affects only the search order.
+The resulting coefficient counts are $53\,508$ and $391\,020$.
+The command \lean{experiments/spin_blend.py} checks both stored
+covers and the generated Lean files. Adding \lean{--search}
+recomputes the paths. An independent rational interpolation and
+de Casteljau check in \lean{experiments/spin_audit.py} recovers
+the same $444\,528$ strict inequalities. It also checks the two
+polynomial signs of Lemma~\ref{lem:spinflags} on independently
+subdivided covers of $7$ and $65$ boxes. The formal proof
+\lean{RA18.Fourth.Spin.Blend.cube} checks the closed boxes,
+their covering property and all needed signs.
+Scaling and applying Theorem~\ref{th:attained} as in the
+proof of Theorem~\ref{th:shifted} complete the proof.
+The final statements are \lean{RA18.Fourth.Spin.Blend.positive},
+\lean{RA18.blend_three}, \lean{RA18.Contact.strict_blend}
+and \lean{RA18.t_blend}.
+\end{proof}
+
+
+\subsection{A six-line limit on uniform positivity}
+
+The estimate $10/11$ is within $0.001343$ of the largest mass
+accessible by requiring positivity of this particular volume
+average for all normalized data.
+
+\begin{proposition}\label{prop:spinbarrier}
+There is a six-row example satisfying the hypotheses of
+Theorem~\ref{th:fourth} with
+\[
+     \Phi(T,R,s)= f(s):=324/25-108s/5+9s^2-s^3 .
+\]
+The polynomial has one root in $[0,1]$, between $0.910432$ and
+$0.910433$. The example itself has a successful selection at mass
+one.
+\end{proposition}
+\begin{proof}
+Take $d_i=1/6$, $a,b>0$, $a^2=(15+3\sqrt5)/10$ and
+$b^2=(15-3\sqrt5)/10$. Use the six lines through opposite
+vertices of an icosahedron with row representatives
+\[
+          (a,\pm b,0),\qquad (0,a,\pm b),\qquad(\pm b,0,a).
+\]
+The rows have squared norm three and $R=I$. Each mixed moment
+$T_{ii,jj}$ for $i\ne j$ equals $a^2b^2/3=3/5$, each
+$T_{ii,ii}$ equals $9/5$, and any moment containing a coordinate
+an odd number of times vanishes. Consequently $K$ acts as
+$(6/5)I$ on $\mathcal S_0$. Substitution in
+Lemma~\ref{lem:fourthsquare} gives $f$. The derivative is
+negative on $[0,1]$, and the values at the stated endpoints
+have opposite signs. For the three plus signs the Gram matrix
+is $(3-ab)I+ab\,\mathbf1\mathbf1^\T\succeq(3/2)I$.
+Thus the limitation is specific to the volume criterion.
+\lean{RA18.Fourth.Spin.Icosa.value} verifies the identity and
+\lean{RA18.Fourth.Spin.Icosa.obstruction} checks the hypotheses,
+negativity on $[0.910433,1]$ and selection.
+\end{proof}
+
+
+\subsection{The exact threshold for the volume polynomial}
+
+Let $\alpha$ be the root in Proposition~\ref{prop:spinbarrier}
+and write $T_0$ for the fourth moment there. In the notation
+of this section $V=\norm{T-T_0}_F^2$. Indeed $T-T_0$ acts by
+$A$ on $\mathcal S_0$ and vanishes on the scalar and skew parts.
+
+\begin{theorem}\label{th:sharpvolume}
+For $0\le s\le1$, the strict inequality $\Phi(T,R,s)>0$
+holds for all data in Theorem~\ref{th:fourth} if and only if
+$s<\alpha$. At $s=\alpha$ the inequality $\Phi(T,R,s)\ge0$
+holds universally, with equality exactly when
+\[
+                    R=I,\qquad T=T_0 .
+\]
+\end{theorem}
+
+We use the harmonic calculation twice. Away from the isotropic
+case we certify positivity at a rational mass slightly \emph{above}
+$\alpha$. In the remaining region we compare directly with $f$.
+The additional freedom comes from retaining a cross term in the
+positive semidefinite inequality used for $aB-U$.
+
+\paragraph{An estimate on a variance interval.}
+Use $s\ge0$, $C=tR$, $0\le t\le1$, and the notation $\delta,\theta$
+from Theorem~\ref{th:blend}. Write $A_k$ for $A_*(N)$ with
+$\Delta$ replaced by $\delta$ and $\rho$ set to zero, using the
+indicated $k$. Write $D_k$ for $D_*$ with $\rho=0$. Put
+$z=2-4k/7$, and let $M$ be an upper bound for $V$. Define
+\begin{align*}
+ g&=b_*-\tfrac14-\tfrac{2}{135}(M+D_k),&
+ g_1&=\tfrac73 z s^2u,\\
+ J_b^0(v)&=A_k+(2b-b^2)s^2xu(L-m)+vg,&
+ d_b(v)&=\theta+2(1-b)s^2mu+vg_1 .
+\end{align*}
+For any real $b$,
+\begin{equation}\label{eq:sharpA}
+ \Phi(T,C,s)\ge
+      J_b^0(V)-d_b(V)\rho-2bs^2 a\ip U H .
+\end{equation}
+To check this, apply the bound $uK\succeq mB^{\otimes2}$
+to $(1-b)aB-U$. After expanding, drop the nonnegative square
+$m\ip U B^2/u$ to get
+\begin{align*}
+ \ip{aB-U}{K(aB-U)}
+ \ge{}&mu(x-2\rho)+(2b-b^2)xu(L-m)\\
+      &+2bmu\rho-2ba\ip U H .
+\end{align*}
+Both sides vanish if $u=0$. In the harmonic calculation use
+$d^2\le V^2(M+D_*)/30$ and $(d+3V/4)^2\ge0$, giving
+\[
+ \tfrac23 d\ge -V\left(\tfrac14+\tfrac{2}{135}(M+D_*)\right).
+\]
+The change from $D_k$ to $D_*$ contributes $-Vg_1\rho$.
+Substitution gives \eqref{eq:sharpA}.
+
+For the scalar shift, write $H_{\eta,\delta}(v)$ for the expression
+in \eqref{eq:spin-high} with the threshold replaced by $v$.
+Use the improved determinant bound
+$s^3\delta-\theta\rho$ in its proof. At $v=V$ there is no
+sign restriction on $\eta$. Add $w\ge0$ times \eqref{eq:sharpA}
+and set
+\begin{align*}
+ J(v)&=H_{\eta,\delta}(v)+wJ_b^0(v),\\
+ Y'&=Y_1-2wbs^2u,\qquad Z'(v)=Z_\eta-\theta-wd_b(v),\\
+ Q(v)&=xy\left((Y')^2 N+2Y'Z'(v)L+Z'(v)^2\right).
+\end{align*}
+The result is
+\[
+ (1+w)\Phi(T,C,s)\ \ge\
+ J(V)+\frac au\ip U{Y'H+Z'(V)B}.
+\]
+The quotient is read as zero for $u=0$, as follows from the
+zero-deviation shift identity. The right side is affine in $V$
+with the remaining scalar and vector data held fixed. Thus for
+$V\in[v_0,M]$ it suffices to check
+\begin{equation}\label{eq:sharpTest}
+   J(v)>0,\qquad J(v)^2-Q(v)>0\qquad(v=v_0,M).
+\end{equation}
+For $w=0$ and $\eta\ge0$ a single check at $v=v_0$ works for
+all $V\ge v_0$ by the sign of the shift remainder.
+
+\paragraph{The rational test.}
+Take $s_*=61/67$ and $M_*=13/4-7y$. We claim
+\begin{equation}\label{eq:sharpaway}
+ \Phi(T,C,s_*)>0\quad\text{unless}\quad
+        V\le2\ \text{and}\ x\ge99/100 .
+\end{equation}
+The following table is a certificate for \eqref{eq:sharpTest}.
+In each range the rows are used in the order given. For the low
+range restrict $x$ to $[0,99/100]$ by substituting $99x/100$
+in the cube of Theorem~\ref{th:spin}. The other two ranges use
+the whole cube.
+\begin{center}
+\begin{tabular}{clrrrrr}
+\toprule
+Range of $V$ & Test & $k$ & $w$ & $b$ & $\eta$ & Boxes \\
+\midrule
+$[M_*,\infty)$ & at $0$ & 0&0&0&0&10\\
+ & at $M_*$ & 0&0&0&$11/50$&17\\
+\midrule
+$[0,2]$ & at $0$ & 0&0&0&0&6\\
+ & both & $9/2$&1&1&0&3\\
+ & both & $9/2$&3&0&0&3\\
+ & both & $19/4$&8&0&0&4\\
+ & both & $19/4$&60&0&0&5\\
+\midrule
+$[2,M_*]$ & at $0$ & 0&0&0&0&8\\
+ & both & 3&$2/5$&0&0&1\\
+ & both & 4&$1/2$&2&$1/50$&5\\
+ & both & 4&1&2&$1/25$&5\\
+ & both & 4&1&3&$1/25$&3\\
+ & both & $19/4$&1&2&$1/25$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+A test at zero with $w=\eta=0$ is independent of $V$.
+Only the rows marked \emph{both} require the harmonic estimate,
+using the displayed range as $[v_0,M]$. For each endpoint the
+degrees in the cube coordinates $x,p,l,n$ are at most $6,6,6,2$.
+Apply the coefficient tests and bisection rule of
+Theorem~\ref{th:blend}. The three covers give $55\,566$, $74\,088$
+and $78\,204$ positive coefficients respectively. These counts
+include the middle coefficient in $n$ also for affine polynomials,
+where its sign follows by addition.
+The generator \lean{experiments/spin_sharp.py} checks the stored
+paths and all generated proof files. The option \lean{--search}
+recovers the subdivisions. A separate interpolation and subdivision
+program \lean{experiments/spin_sharp_audit.py} checks the three
+covers. The Lean proofs are
+\lean{RA18.Fourth.Spin.Sharp.highTest_cover},
+\lean{lowTest_cover} and \lean{mediumTest_cover} in the same
+namespace.
+
+\paragraph{Comparison near the isotropic case.}
+For $9/10\le s\le911/1000$, $99/100\le x\le1$ and $V\le2$ we have
+\begin{equation}\label{eq:sharpnear}
+       \Phi(T,C,s)\ge f(s)+s(1-x)+V/200 .
+\end{equation}
+Put $q=1-x$, $r=L-6/5$ and take $k=7/2$, $b=0$, $M=2$ in
+\eqref{eq:sharpA}. Then $z=0$, $u=mq\le3/100$,
+$\abs{\rho}\le\sqrt{xy}<3/40$ and $\theta\ge0$.
+Substitution of these ranges gives $D_k\le3$ and $g\ge1/10$.
+For instance $D_k\le 7su(6/5)+(18/35)(7su/2)^2+
+(315/4)s^2u$. Replace $N$ by $L^2$, since its coefficient in
+$A_k$ is $su/3$. After applying the bound on $\rho$ and the
+lower bound on $g$, expansion gives
+\[
+ \Phi(T,C,s)\ge f(s)+sq\,(D+qE+q^2 F)+V/10
+\]
+with
+\begin{align*}
+ D&=mr^2/3-9rm/5+17m^2s/20+19ms^2/20-3ms\\
+   &\hspace{2em}-72m/25+3s^2-18s+108/5,\\
+ E&=s\big(9-3s+(3-39s/20)m-(9s/40+3/4)m^2\big),\\
+ F&=s^2(1+m+m^2/4-m^3/54).
+\end{align*}
+Both $E,F$ are nonnegative by $0\le m\le3$ and the bounds on $s$.
+For $D$ use
+\[
+ D\ge15/2-49m/10+3m^2/4-9rm/5 .
+\]
+This lower bound is decreasing in $m\in[0,L]$. At $m=L$, adding
+$10r^2$ gives
+\[
+   (179/20)L^2-(1337/50)L+219/10>3/2
+\]
+by completing a square. If $u>0$ then $V\ge r^2$ as in
+Theorem~\ref{th:blend}, and $10sq\le19/200$, proving
+\eqref{eq:sharpnear}. If $u=0$, then $m=0$ and $D>1$ directly.
+
+\begin{proof}[Proof of Theorem~\ref{th:sharpvolume}]
+For $0\le s\le\alpha$ use the rational test on
+$C=\sqrt{s/s_*}\,R$, so $\Phi(T,C,s_*)=\Phi(T,R,s)$.
+Write $x_R=(\tr R/3)^2$. If positivity does not follow from
+\eqref{eq:sharpaway}, then $V\le2$ and
+$99/100\le(s/s_*)x_R$. Since $x_R\le1$, this forces
+$s\ge9/10$ and $x_R\ge99/100$. Apply \eqref{eq:sharpnear}
+at the original $s$ with $C=R$. This proves strict positivity
+below $\alpha$, and nonnegativity at $\alpha$. Equality forces
+$V=0$, $x_R=1$, hence $T=T_0$ and $R=I$ by
+Lemma~\ref{lem:fourthbounds} and positivity of $R$.
+The converse and the failure of strict positivity above $\alpha$
+follow from Proposition~\ref{prop:spinbarrier}.
+The Lean statements are \lean{RA18.Fourth.Spin.Sharp.universal_iff}
+and \lean{RA18.Fourth.Spin.Sharp.endpoint}.
+\end{proof}
+
+\begin{corollary}\label{cor:sharpvolume}
+In rank or corank three the weighted comparison holds for
+all nonnegative weights of total mass at most $\alpha$. Moreover
+\[
+        C_3 < \alpha^{-1} \qquad
+        (\alpha^{-1}\simeq1.09837937).
+\]
+\end{corollary}
+\begin{proof}
+Suppose $1/C_3\le\alpha$. Take a minimizing six-row instance with
+all weights positive from Theorem~\ref{th:attained}. Pass to
+Lewis coordinates as in Corollary~\ref{cor:fourth}. If the
+volume polynomial were strictly positive throughout $[0,1/C_3]$,
+Theorem~\ref{th:delete} would give a strictly successful selection.
+Thus $1/C_3=\alpha$, $R=I$ and $T=T_0$.
+
+Normalization and $\tr R=3$ give
+$\sum_i d_i(\norm{b_i}^2-3)^2=0$. For every $i$, contract the
+second and fourth moments against $b_i$ to obtain
+\[
+ \sum_j d_j\ip{b_i}{b_j}^2=3,\qquad
+ \sum_j d_j\ip{b_i}{b_j}^4=81/5 .
+\]
+Consequently
+\[
+ \frac{216}{25}=\sum_j d_j\left(\ip{b_i}{b_j}^2-9/5\right)^2
+       \ge \frac{1296}{25}d_i .
+\]
+All six masses must equal $1/6$ and all off-diagonal squared
+inner products must equal $9/5$.
+
+The weighted characterization of $C_3$ supplies a weak selection
+at mass $1/C_3$, which can be padded to three rows. Its Gram
+matrix must have eigenvalue $\alpha$, since no selection is
+strict. The row Gram has diagonal three and off-diagonal entries
+$p,q,r$ with squares $9/5$. Writing $a=3-\alpha$, a vanishing
+shifted determinant gives
+\[
+    a^3-(27/5)a+2pqr=0,\qquad
+    (a^2-9/5)^2(a^2-36/5)=0 ,
+\]
+where the second equality follows by squaring. This is impossible
+for $2<a<21/10$. The strict inequality for $C_3$ follows.
+The weighted characterization and complementary selection give
+the remaining statements. Lean verifies
+\lean{RA18.Contact.strict_sharp}, \lean{RA18.sharp_three}
+and \lean{RA18.t_sharp}.
+\end{proof}
+
+
+\subsection{An explicit mass above the determinant threshold}
+
+\begin{corollary}\label{cor:spinbeyond}
+In rank or corank three the weighted comparison holds for all
+nonnegative weights of total mass at most $61/67$. In particular
+\[
+ C_3<\frac{67}{61}<\alpha^{-1},\qquad
+ t(3,n)=t(n-3,n)<\sqrt{67n/61}\quad(n>3).
+\]
+\end{corollary}
+\begin{proof}
+Suppose $1/C_3\le s_*=61/67$. Take the minimizing six-row problem
+in Lewis coordinates as in Corollary~\ref{cor:sharpvolume}. For
+some $0\le s\le1/C_3$ we have $\Phi(T,R,s)\le0$. As before
+$V\le2$, $x_R\ge99/100$, $s\ge9/10$. Retaining the coefficient
+of $V$ in the proof of \eqref{eq:sharpnear}, we get, with $q=1-x_R$,
+\[
+ 0\ge f(s)+sq+(1/10-10sq)V.
+\]
+Since $f(s)\ge f(s_*)>-12/10^5$ and the coefficient of $V$ is
+nonnegative, $sq\le12/10^5$. Substitution now gives
+\[
+       q\le1/7000,\qquad V\le1/800.
+\]
+
+Put $p_{ij}=\ip{b_i}{b_j}$ and $g_i=p_{ii}$. The key six-row
+identity is
+\begin{equation}\label{eq:spinerror}
+ V=\sum_i\left(\frac45 d_i g_i^2-\frac65\right)^2
+     +\sum_{i\ne j}d_i d_j
+        \left(p_{ij}^2-\frac15g_i g_j\right)^2 .
+\end{equation}
+Indeed $\sum_i d_i g_i^2=9$, $\sum_j d_j g_j p_{ij}^2=3g_i$ and
+$\sum_{ij}d_i d_j p_{ij}^4=\tr(T^2)=V+81/5$ by normalization.
+The second sum including its diagonal is thus $V+216/25$.
+Replacing its diagonal terms by the indicated squares subtracts
+$216/25$ since there are six rows.
+
+Also $\sum_i d_i(g_i-3)^2=18(1-\sqrt{x_R})\le18/7000$.
+Each term on the right of \eqref{eq:spinerror} is at most $1/800$.
+In particular $d_i g_i^2\ge7/5$, whence
+$(7/5)(g_i-3)^2\le(18/7000)g_i^2$. Thus
+\[
+ 57/20\le g_i\le63/20,\qquad d_i\ge7/50 .
+\]
+The off-diagonal terms now give
+$\abs{p_{ij}^2-g_i g_j/5}\le13/50$, hence
+$11/10\le\abs{p_{ij}}\le8/5$ for $i\ne j$.
+
+Choose $i\ne j$ with $d_i g_i^2+d_j g_j^2\le3$ by averaging.
+The normalization implies
+\[
+ \sum_{k\notin\{i,j\}}d_k g_k p_{ij}p_{ik}p_{jk}
+       =(3-d_i g_i^2-d_j g_j^2)p_{ij}^2\ge0 .
+\]
+No summand vanishes, so choose $k$ with $p_{ij}p_{ik}p_{jk}>0$.
+Switching row signs makes all three inner products positive.
+Their deviations from $27/20$ have magnitudes at most $1/4$.
+For the resulting three-row matrix $B$, bounding the cross terms
+by $2\abs{y_a y_b}\le y_a^2+y_b^2$ yields
+\[
+ y^\top BB^\top y
+ \ge (57/20-27/20-1/2)\norm{y}^2
+      +\frac{27}{20}\left(\sum_a y_a\right)^2
+ \ge \norm{y}^2.
+\]
+Thus $B^\top B\succeq I$, unchanged by the signs. But
+$(57/20)R\preceq\sum_i d_i g_i b_i b_i^\top=3I$, so
+$C_3^{-1}R\preceq(61/67)(60/57)I\prec I$.
+This strictly successful selection contradicts minimality.
+The Lean theorems are \lean{RA18.Fourth.Spin.Sharp.gram_error},
+\lean{RA18.Fourth.Spin.Sharp.well_conditioned},
+\lean{RA18.Contact.strict_beyond}, \lean{RA18.beyond_three}
+and \lean{RA18.t_beyond}.
+\end{proof}
+
+\subsection{Two Jordan directions and a sum over triangles}
+\label{sec:wave}
+
+\begin{theorem}\label{th:wave}
+In rank or corank three the weighted comparison holds at every
+mass up to $183/200$. In particular
+\[
+ C_3<\frac{200}{183},\qquad
+ t(3,n)=t(n-3,n)<\sqrt{200n/183}\quad(n>3).
+\]
+\end{theorem}
+
+The proof has two parts. First we use two different Jordan
+directions in the operator square and the harmonic pairing,
+arranged so their extra trace terms cancel. This confines a
+potential counterexample to
+\begin{equation}\label{eq:wave-region}
+ V+6(1-x_R)<3/25.
+\end{equation}
+Then we exploit the correlations among all twenty triangles of
+the six normalized rows. A weighted sum of local tests has a
+strictly positive lower bound throughout \eqref{eq:wave-region}.
+
+\paragraph{Splitting the Jordan direction.}
+Use the notation of \eqref{eq:sharpA}--\eqref{eq:sharpTest}, with
+$k=7/2$, $s=183/200$. Let $g$ be real, $w\ge0$ and $h=w(1-g)$.
+Define
+\[
+ F_g=g aB+2U,\quad
+ \omega=a\ip U H/u,\quad
+ \mathcal C=2sa\tr(K^2J_B).
+\]
+Write $\rho=\omega=0$ when $u=0$. In the harmonic pairing replace
+$J_G$ by $J_{F_g}$. The inner product $d$ increases by
+$\tfrac32(g-1)\mathcal C$, and the new remainder is
+\[
+ D_g=-2ksu(L-\tfrac65)+\tfrac{18}{35}(ksu)^2+
+             \tfrac{315}{4}s^2u g^2 x.
+\]
+For $\epsilon>0$ apply the square bound with $(d_{\rm new}+\epsilon V)^2$
+as in Theorem~\ref{th:blend}. With $V\le M$ this gives
+\begin{align*}
+ \Phi+(g-1)\mathcal C&\ge
+  J_g(V)-(\theta+2(1-b)s^2mu)\rho-2bs^2u\omega,\\
+ J_g(v)&=A_k+(2b-b^2)s^2xu(L-m)\\
+ &\qquad +v\left(b_*-\frac{\epsilon}3-\frac{M+D_g}{90\epsilon}\right).
+\end{align*}
+
+In the shifted estimate put $\gamma=c+\eta$, and use
+\[
+ Y_f=K+\tfrac32sJ_{F_f}-\gamma I-s B^{\otimes2},
+       \qquad f=1+h.
+\]
+Here the subscript on $Y_f$ indexes operators only in this
+paragraph. Let $\mathcal R_f=\tr(KY_f^2)-m\norm{Y_f B}_F^2/u$,
+where the quotient is zero at $u=0$. The inequality
+$\mathcal R_f\ge0$ is the same positive remainder used in
+\eqref{eq:spin-high}. Direct expansion gives
+\begin{align*}
+ \tfrac23(\mathcal R_f-\mathcal R_1)
+    &=h\mathcal C-\Delta_H-\Delta_Y\omega-\Delta_Z\rho,\\
+ \Delta_H&=\tfrac23 h\left(\tfrac94s^2y(2+h)x(m-3-L)\right),\\
+ \Delta_Y&=\tfrac23 h\left(-9s^2y+3s(m+su)\right),\\
+ \Delta_Z&=\tfrac23 h\left(9s^2y(m-3)-3sm(\gamma+su)\right).
+\end{align*}
+Indeed $J_{F_f}B=faU+uB/3$, $\tr(KJ_{F_f})=0$ and
+$\tr(KJ_{F_f}^2)=\norm{F_f}_F^2/2+\ip{F_f}{KF_f}/6$.
+In the last identity the changes from $f=1$ in the two numerators
+are $u((f^2-1)x+4h\rho)$ and $u((f^2-1)xL+4h\omega)$.
+
+Now add $w$ times the harmonic estimate to the shifted estimate
+using $\mathcal R_f$. Returning to the scalar notation $Y_1$,
+set
+\begin{align*}
+ J(v)&=H_{\eta,\delta}(v)+\Delta_H+wJ_g(v),\\
+ Y'&=Y_1+\Delta_Y-2wbs^2u,\\
+ Z'&=Z_\eta+\Delta_Z-\theta-w(\theta+2(1-b)s^2mu).
+\end{align*}
+Since $h+w(g-1)=0$ we obtain
+$(1+w)\Phi\ge J(V)+Y'\omega+Z'\rho$. This proves positivity
+if \eqref{eq:sharpTest} holds at the endpoints, with these revised
+values of $J,Y',Z'$.
+
+\paragraph{The six intervals.}
+The certificate below uses the cube in $x,p,l,n$ from
+Theorem~\ref{th:spin}. In the two restricted rows substitute,
+respectively, $49x/50$ and $1-x/50$ for the physical $x$.
+The lower endpoint in the latter row is evaluated at the physical
+$x$. As before, on the unbounded interval $w=0$ and $\eta\ge0$.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Range of $V$ & Range of $x$ & Boxes & Positive coefficients\\
+\midrule
+$[7/2,\infty)$ & $[0,1]$ & 8 & $16\,464$\\
+$[5/2,7/2]$ & $[0,1]$ & 13 & $41\,160$\\
+$[0,2/5]$ & $[0,49/50]$ & 14 & $49\,392$\\
+$[3/25-6(1-x),2/5]$ & $[49/50,1]$ & 13 & $53\,508$\\
+$[2/5,3/2]$ & $[0,1]$ & 28 & $102\,900$\\
+$[3/2,5/2]$ & $[0,1]$ & 40 & $131\,712$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lists \lean{par} and \lean{paths} in
+\lean{experiments/spin_wave.py} give the rational tuples
+$(w,\eta,g,b,\epsilon)$ and the binary subdivision trees.
+Each $X,Y,Z$ splits $x,p,l$ respectively, and lowercase letters
+index the parameter list for that interval, starting at \texttt{a}.
+The two endpoint tests have degrees bounded by $(6,6,6,2)$.
+Lean verifies the identities and positivity as in
+Theorem~\ref{th:sharpvolume}. The independent interpolation in
+\lean{experiments/spin_wave_audit.py} starts from the uncollected
+operator remainders. In particular
+$\Phi(T,C,183/200)>0$ unless $V+6(1-x)<3/25$.
+If $\Phi(T,R,s')\le0$ for $0\le s'\le183/200$, take
+$C=\sqrt{200s'/183}\,R$. The stated region
+\eqref{eq:wave-region} follows since $x\le x_R$.
+
+\paragraph{A local test.}
+Let $p,q,r\in[-1,1]$, $X,Y,Z\in[-1/2,1/2]$. Write
+$e_p=p^2-1/5$, $d_X=13/20-7X/20$ and use cyclic subscripts.
+Define
+\[
+ \ell=pqr+\tfrac9{125}
+ -\tfrac1{20}\sum e_p -11\sum e_p^2
+ -\tfrac45\sum X^2-\tfrac1{10}\sum X .
+\]
+All sums in this paragraph are cyclic. We claim
+\begin{equation}\label{eq:wave-test}
+ \ell>0\quad\Longrightarrow\quad
+ \begin{pmatrix} d_X&r&q\\r&d_Y&p\\q&p&d_Z\end{pmatrix}
+ \succ0 .
+\end{equation}
+Let $D$ be this determinant and $S=p^2+q^2+r^2$.
+The following bounds reduce the proof to symmetric quartics.
+\[
+ \lambda D-\ell\ \ge\
+ A+B S+C\sum p^4+E\abs{pqr}.
+\]
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+Case & $\lambda$ & $A$ & $B$ & $C$ & $E$ & $u_0$\\
+\midrule
+$pqr\le0$ & 0 & $\frac{9669}{8000}$ & $-\frac{87}{20}$ & 11 & 1 & $\frac{43}{100}$\\[3pt]
+$pqr>0$ & 4 & $\frac{11874287}{5876800}$ & $-\frac{469261}{73460}$ &
+$\frac{37463}{3673}$ & 7 & $\frac{12}{25}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row the difference is
+$\frac5{16}\sum(8X/5+1/10)^2$. For the second row use
+$\sum XY\ge-\frac12\sum X^2$ and $XYZ\le\frac16\sum X^2$.
+The latter follows by adding the three inequalities
+$2XYZ\le(Y^2+Z^2)/2$. The remaining difference is bounded
+below by
+\[
+   \frac{1500}{3673}
+   \sum\left(\frac{3673}{3000}X+\frac75p^2-\frac{983}{2000}\right)^2.
+\]
+
+To see that both quartics are positive, take $p,q,r$ nonnegative
+by absolute values, and let $t=\sqrt{S/3}$. Then
+$pqr\le t^3$ and $2\sum p^4-S^2\ge-3t pqr$. Indeed
+\[
+ 2\sum p^4-S^2+(p+q+r)pqr
+   =(p+q+r)\sum p(p-q)(p-r)\ge0 .
+\]
+For $r$ the smallest variable, the sum on the right equals
+$(p-q)^2(p+q-r)+r(p-r)(q-r)$. Use $p+q+r\le3t$.
+The quartic is therefore at least
+$A+BS+CS^2/2+(E-3Ct/2)pqr$. If $E\ge3Ct/2$, drop the
+product and use $B^2<2CA$. Otherwise substitute $pqr\le t^3$
+to get $A+3Bt^2+3Ct^4+Et^3$. Since
+$2t^3\ge3u_0t^2-u_0^3$, positivity follows from
+\[
+   (3B+3Eu_0/2)^2<12C(A-Eu_0^3/2).
+\]
+Both rational checks hold for both rows.
+
+Consequently $\ell>0$ implies $pqr>0$ and $D>0$. If all three
+two-by-two principal determinants were nonpositive, then
+$\sum e_p+(91/200)\sum X\ge31/50$ by summing
+$p^2\ge d_Yd_Z$ and using $\sum X^2\le3/4$.
+Also $3pqr\le S$. Substitution bounds $\ell$ above by
+\[
+  \tfrac15+\tfrac9{125}-\tfrac{31}{50}
+  +\sum\left(\tfrac{77}{60}e_p-11e_p^2+
+             \tfrac{71}{200}X-\tfrac45 X^2\right)<0
+\]
+by completing squares. This proves \eqref{eq:wave-test} by
+Sylvester's criterion.
+
+\paragraph{Summing the local tests.}
+Use six rows in \eqref{eq:wave-region} and put
+\[
+ g_i=\norm{b_i}^2,\quad h_i=d_i g_i^2,\quad
+ v_i=h_i-\tfrac32,\quad z_i=3/g_i-1,\quad
+ p_{ij}=\ip{b_i}{b_j}/\sqrt{g_i g_j},\quad e_{ij}=p_{ij}^2-\tfrac15.
+\]
+In fact $1\le h_i\le2$ by \eqref{eq:spinerror}, so the divisions
+are legitimate. Write $q_0=1-x_R$, $D_2=\sum_i v_i^2$,
+$D_3=\sum_i v_i^3$. Then
+\begin{align*}
+ V &= \tfrac{16}{25} D_2+\sum_{i\ne j}h_i h_j e_{ij}^2,
+ & \abs{D_3}&\le D_2/2,\\
+ \sum_i h_i z_i &=9(\sqrt{x_R}-1)\le0,
+ & \sum_i h_i z_i^2 &=18(1-\sqrt{x_R})\le10q_0.
+\end{align*}
+The last inequality uses $q_0\le1/50$, so $\abs{z_i}\le1/2$.
+For a function $F$ of ordered distinct triples write
+$\mathcal T(F)=\sum_{i,j,k\ {\rm distinct}}h_i h_j h_k F(i,j,k)$.
+We have
+\begin{align*}
+ \mathcal T(1)&=405-18D_2+2D_3,\\
+ \mathcal T(p_{jk}p_{ki}p_{ij})&=2D_3,\\
+ \mathcal T(e_{ij})&=-12D_2/5+8D_3/5,\\
+ \mathcal T(e_{ij}^2)&\le7(V-16D_2/25).
+\end{align*}
+For the product use $\sum_k h_k p_{ik}p_{jk}=3p_{ij}$, giving
+$\sum_{i\ne j} h_i h_j(3-h_i-h_j)p_{ij}^2$ after excluding
+$k=i,j$. Sum the two terms containing $h_i,h_j$ by symmetry
+and use $\sum_{j\ne i}h_j p_{ij}^2=3-h_i$.
+For the other pair sums, summing over $k$ gives the factor
+$9-h_i-h_j\le7$. Use $\sum_{j\ne i}h_j e_{ij}=-4v_i/5$.
+For any function $F_i$ of one index,
+\[
+ \mathcal T(F_i)=\sum_i h_i F_i (45-D_2-12v_i+2v_i^2)
+\]
+by expanding $(9-h_i)^2-\sum_{j\ne i}h_j^2$.
+This yields the formula for $\mathcal T(1)$, and gives
+\[
+ \mathcal T(z_i^2)\le520 q_0,\qquad
+ \mathcal T(z_i)\le32D_2+30q_0
+\]
+since $13\abs{v_i z_i}\le16v_i^2+3z_i^2$.
+
+Take $(p,q,r)=(p_{jk},p_{ki},p_{ij})$ and
+$(X,Y,Z)=(z_i,z_j,z_k)$. Cyclic symmetry gives
+\begin{align*}
+ \mathcal T(\ell)
+  &= 2D_3+\tfrac9{125}\mathcal T(1)
+       -\tfrac3{20}\mathcal T(e_{ij})-33\mathcal T(e_{ij}^2)\\
+  &\qquad-\tfrac{12}5\mathcal T(z_i^2)-\tfrac3{10}\mathcal T(z_i)
+  \ \ge\ \tfrac{729}{25}-231V-1257q_0>0 .
+\end{align*}
+For a positive triple, apply \eqref{eq:wave-test} and multiply
+on both sides by the diagonal matrix of row lengths. The
+three-row matrix $B_0$ satisfies $B_0B_0^\top\succeq(21/20)I$
+because $g_i(1-d_{z_i})=21/20$. Hence
+$B_0^\top B_0\succeq(21/20)I$.
+
+\begin{proof}[Proof of Theorem~\ref{th:wave}]
+If $1/C_3\le183/200$, take six rows at the attained mass as
+in Corollary~\ref{cor:spinbeyond}. The preceding variance
+certificates give \eqref{eq:wave-region}. At $C=R$ we have
+$u\le31/1000$. Indeed if $u>0$ then
+$m\le L\le6/5+\sqrt V\le31/20$ and $u=mq_0$.
+The traceless part $B$ satisfies
+\[
+ |\ip v{Bv}|^2
+ =\left|\ip B{vv^\top-\tfrac13\norm v^2I}\right|^2
+ \le \tfrac23 u\norm v^4
+\]
+by Cauchy--Schwarz. Thus $R\preceq(229/200)I$.
+As $(183/200)(229/200)<21/20$, the selected triple strictly
+dominates the target, a contradiction. The rank and corank
+statements follow as in Corollary~\ref{cor:spinbeyond}.
+The principal Lean declarations are
+\lean{RA18.Fourth.Spin.Wave.well_conditioned},
+\lean{RA18.Contact.strict_wave}, \lean{RA18.wave_three}
+and \lean{RA18.t_wave}.
+\end{proof}
+
+
+\subsection{Full mass for weighted real projective two-designs}
+
+The exceptional tensors in Theorem~\ref{th:sharpvolume} suggest
+a separate selection rule. We give a direct argument for this
+special case of Theorem~\ref{th:sphere} at total mass one.
+It uses no subdivision and prescribes the first two directions. Throughout this subsection
+$\mathbb E$ denotes expectation under a finite list of probabilities
+$d_i\ge0$, $\sum_i d_i=1$.
+
+\begin{theorem}\label{th:spindesign}
+Let the unit vectors $u_i\in\mathbb R^3$ form a weighted real
+projective two-design in the sense that for every $z\in\mathbb R^3$
+\[
+  \mathbb E\ip{u_i}z^2=\frac{\norm z^2}{3},
+  \qquad
+  \mathbb E\ip{u_i}z^4=\frac{\norm z^4}{5}.
+\]
+A pair minimizing $\abs{\ip{u_i}{u_j}}$ can be extended to a
+three-element set $S$ satisfying
+\[
+    \sum_{i\in S}u_i u_i^\top\succeq I/3
+          =\sum_i d_i u_i u_i^\top .
+\]
+For $d_i=1/n$ the matrix with rows $\sqrt{3/n}\,u_i^\top$ satisfies
+the original GTZ estimate. The selection takes $O(n^2)$ arithmetic
+operations.
+\end{theorem}
+\begin{proof}
+Fix a minimizing pair, with signs chosen so that its vectors $u,v$
+satisfy $p=\ip uv\ge0$. Write $w$ for a random row direction.
+Since $\ip wu^2\ge p^2$, the second and fourth moments give
+\[
+  \tfrac23 p^2\le
+  \mathbb E\big((1-\ip wu^2)\ip wu^2\big)=2/15 .
+\]
+Hence $0\le p\le 1/\sqrt5<9/20$. Set $q=\ip wu$, $r=\ip wv$ and
+\[
+   a=\frac{(q+r)^2}{2(1+p)},\qquad
+   b=\frac{(q-r)^2}{2(1-p)},\qquad D=1-a-b.
+\]
+These are squared coordinates of $w$ on an orthonormal basis with
+first two directions parallel to $u+v$ and $u-v$. In particular
+$D\ge0$, $\mathbb E D=1/3$ and
+$\mathbb E Da=\mathbb E Db=1/15$ by polarization of the fourth
+moment identity. Reweight by $3D$, so that the means of $a,b$
+both become $1/5$. The support now excludes the two chosen indices.
+
+Put $A=(1+p)(1-3p/2)$ and $B=(1-p)(1+3p/2)$. We seek
+\begin{equation}\label{eq:spindesign}
+    Aa+Bb=q^2+r^2-3pqr\le4/9-p^2.
+\end{equation}
+Indeed the determinant of three times the row Gram matrix of
+$u,v,w$ minus the identity is
+$18(4/9-p^2-q^2-r^2+3pqr)$. Its leading two-dimensional block
+is positive definite. The Schur complement proves the required
+lower bound on the row Gram, hence also on the column Gram.
+
+If $p\le1/3$, the reweighted mean of $Aa+Bb$ is
+$(2-3p^2)/5\le4/9-p^2$, as needed. Suppose now $p\ge1/3$.
+Put $c=10p^2+p-1\ge4p^2>0$. There is an index with $a>0$ and
+\[
+                 ca+(1-p)b\le2p^2.
+\]
+In fact the right side is the reweighted mean, and $a=0$ forces
+$q=-r$ and $(1-p)b=2q^2\ge2p^2$. For this choice $a\le1/2$
+and $(q-r)^2<4p^2$. As $\abs q,\abs r\ge p$, these two inner
+products have the same sign. Consequently
+\[
+  \abs{q-r}+2p\le\abs{q+r}\le\sqrt{1+p},\qquad
+  2(1-p)b\le1-3p+11p^2/5,
+\]
+where the second bound uses $\sqrt{1+p}\ge1+9p/20$.
+To finish, use $A\ge0$ and
+$cB-(1-p)A=(1-p)(3p-1)(5p^2+6p+2)\ge0$ to obtain
+\begin{align*}
+ c(4/9-p^2-Aa-Bb)
+ &\ge c(4/9-p^2)-2p^2 A-(cB-(1-p)A)b\\
+ &\ge \frac{3p-1}{90}
+ \big[1+(3p-1)(51+73p-98p^2-165p^3)\big]\ge0.
+\end{align*}
+The final sign follows from $p\le9/20$. This proves
+\eqref{eq:spindesign}. All that is needed after minimizing the pair
+is a linear scan for a third row passing that test.
+The Lean proofs are \lean{RA18.Spin.Design.triple},
+\lean{RA18.Spin.Design.select}, \lean{RA18.Spin.Design.weighted}
+and \lean{RA18.Spin.Design.uniform}.
+\end{proof}
+
+Every finite mixture of rotated copies of the six lines from
+Proposition~\ref{prop:spinbarrier}, scaled to unit length, gives
+examples by linearity. More generally, at equality in the volume
+test at $\alpha$, the Lewis rows satisfy
+$\sum_i d_i(\norm{b_i}^2-3)^2=0$, so all positive-mass rows have
+length $\sqrt3$. The identity $T=T_0$ gives exactly the required
+fourth moments for the corresponding unit directions, and $R=I$
+gives the second moments. Thus the full-mass selection works at
+every equality configuration of that test.
+
+
+\subsection{Arbitrary weights near six equiangular lines}
+
+Here the weights are independent of any moment condition. We work
+with the row Gram matrix of a $6\times3$ matrix $U$ and allow
+perturbations of every entry.
+
+\begin{theorem}\label{th:spinsix}
+Suppose $P=UU^\top$ satisfies
+\[
+ 0.49\le P_{ii}\le0.60,\qquad
+ 0.22\le\abs{P_{ij}}\le0.23\quad(i\ne j).
+\]
+For arbitrary nonnegative $w_i$ with $\sum_i w_i\le1$, there is
+a triple $I$ with $U_I$ invertible and
+\[
+   \norm{U_I^{-1}\operatorname{diag}(\sqrt{w_i}:i\in I)}_2\le1 .
+\]
+If $P_{ii}=1/2$ and $P_{ij}^2=1/20$ for $i\ne j$, one may allow
+$\sum_i w_i\le27/25$.
+\end{theorem}
+\begin{proof}
+Let $t$ be the allowed total. We prove both assertions using
+parameters $a,c,\delta$ such that
+\begin{align*}
+ &a+2\delta\le P_{ii}<3(c-\delta),\qquad
+       c-\delta\le\abs{P_{ij}}\le c+\delta \quad(i\ne j),\\
+ &0\le\delta<c,\qquad a>2c,\qquad
+ t/4\le a-c,\qquad 2c^2\le(a-t/3)(a+c).
+\end{align*}
+Take $(a,c,\delta)=(0.48,0.225,0.005)$ in the first case and
+$(0.4998,0.2236,0.0001)$ in the second. Every three-row Gram matrix
+is positive definite by strict diagonal dominance.
+
+Remove two labels of largest weight. In the remaining four choose
+a label of largest weight and switch signs so that its three
+inner products are positive. At least one inner product among the
+other three is also positive. Otherwise the squared length of the
+first vector minus the other three is strictly below
+$12(c-\delta)-12(c-\delta)=0$. Select the resulting positive triangle,
+listing its first label first. Denote the three weights by $w,u,v$,
+so $u,v\le w$ and $3w+u+v\le t$.
+
+In the switched coordinates the row Gram of the triple dominates
+\[
+                H=(a-c)I+c\one\one^\top
+\]
+by the entry bounds and $2\abs{xy}\le x^2+y^2$. The parameter
+conditions give $H\succeq (t/4)I$ and
+$H\succeq\operatorname{diag}(t/3,0,0)$, the latter by the Schur
+complement. These two comparisons imply
+$H\succeq\operatorname{diag}(w,u,v)$. Indeed $w\le t/4$ is immediate.
+For $w\ge t/4$, the point $(w,t-3w,t-3w)$ lies on the segment
+joining the two endpoint diagonals and dominates $(w,u,v)$.
+Undo the sign changes and conjugate the row Gram comparison by
+$U_I^{-1}$ to obtain the claim. Lean verifies
+\lean{RA18.Spin.Six.neighborhood} and
+\lean{RA18.Spin.Six.icosahedral}.
+\end{proof}
+
+\begin{proposition}\label{prop:spinexact}
+For the six icosahedral directions normalized to
+$P_{ii}=1/2$ and $P_{ij}^2=1/20$ for $i\ne j$, the largest
+total weight for which the conclusion of Theorem~\ref{th:spinsix}
+always holds is
+\[
+            \tau=\frac{13\sqrt5-5}{20}.
+\]
+\end{proposition}
+\begin{proof}
+Write $s=\sqrt5$, $c=s/10$, $d=1/2-c$,
+$\lambda=1/2+c$ and $\nu=s-2$. The matrix $P$ is a projection:
+its first two power traces are three, and it is positive
+semidefinite of rank at most three, forcing its three nonzero
+eigenvalues to equal one. A triangle is positive or negative
+according to the sign of the product of its three off-diagonal
+entries. Every pair has exactly two positive completions, since
+\[
+       \sum_{k\ne i,j}P_{ik}P_{jk}
+             =(P^2)_{ij}-(P_{ii}+P_{jj})P_{ij}=0.
+\]
+All such sign patterns agree up to switches and permutations.
+Indeed, make one row of off-diagonal entries positive by switching.
+On the remaining five labels the positive edges form a two-regular
+graph by the completion count, hence a five-cycle.
+After switching signs, a positive triangle has Gram matrix
+$dI+c\one\one^\top$ and a negative triangle has Gram matrix
+$\lambda I-c\one\one^\top$. Both are positive definite.
+By the inverse norm characterization we need a triangle whose
+Gram dominates its diagonal weight matrix.
+
+Let $x\ge y\ge z$ be the three smallest weights. If $x\ge d$ then
+$y+z\le\tau-4d<1/10$. The pair carrying $y,z$ has two positive
+completions. In a positive triangle the diagonal triple
+$(h,1/10,1/10)$ is feasible for $h=7/11-s/110-d$, as one checks
+by the Schur complement. If both completions failed, the sum
+would exceed $2h+2d>\tau$.
+
+Now assume $x\le d$. If this bottom triangle is positive, we are
+done. Otherwise it is feasible whenever
+\[
+        x+y+z\le \nu(\lambda-x).
+\]
+Indeed $c\sum_{v=x,y,z}1/(\lambda-v)\le1$ follows from
+$\sum_{v=x,y,z}v/(\lambda-v)\le\nu=\lambda/c-3$.
+This gives the Gram comparison by a rank-one update.
+We may therefore restrict attention to the polytope
+\[
+          d\ge x\ge y\ge z\ge0,\qquad x+y+z\ge\nu(\lambda-x).
+\]
+Take the two positive completions of the pair carrying $y,z$.
+Both are among the top three labels. For the third top label,
+one may use $x,z$ as the positive pair. In fact for each top
+label the products of the three completion signs multiply to
+the negative sign of the bottom triple, so that at most two
+completions are positive. There are six positive completions
+in all, hence each top label has exactly two. This proves the
+assertion for the third label.
+
+We claim there are capacities $H,K$ with
+\[
+ \begin{split}
+   x+y+z+H+2K&\ge\tau,\\
+   dI+c\one\one^\top&\succeq\operatorname{diag}(H,x,z),\\
+   dI+c\one\one^\top&\succeq\operatorname{diag}(K,y,z).
+ \end{split}
+\]
+These are convex constraints in all five variables, so it suffices
+to give the capacities at every vertex. The uncut tetrahedron has
+vertices $0,(d,0,0),(d,d,0),(d,d,d)$. The cut replaces the origin
+by three intersections along its edges. Write
+$b=d/2$, $e=3/10-c$, $k=1/2-2c$, $f=\lambda/2$, $g=3s/5-1$.
+The following entries satisfy the three comparisons by direct
+substitution or by testing all principal minors.
+\[
+\begin{array}{c|cc}
+ (x,y,z)&H&K\\\hline
+ (b,0,0)&g&f\\
+ (e,e,0)&4/5-s/5&4/5-s/5\\
+ (k,k,k)&1/2-s/15&1/2-s/15\\
+ (d,0,0)&d&f\\
+ (d,d,0)&d&d\\
+ (d,d,d)&d&d
+\end{array}
+\]
+If every indicated triangle failed, the top weights would exceed
+their respective capacities $K,K,H$, contradicting the budget.
+
+For sharpness let $\phi=(1+s)/2$ and take in order
+\[
+  (\phi,1,0),\ (\phi,-1,0),\ (0,\phi,1),\
+  (0,\phi,-1),\ (1,0,\phi),\ (-1,0,\phi)
+\]
+divided by $\sqrt{2(1+\phi^2)}$. Assign weights $(g,0,f,0,f,b)$
+of total $\tau$. Using indices $1$ through $6$, exactly
+$126,146,234,245,246$ have positive semidefinite shifts and all
+five are singular. To check the list, for any triple let $X,Y,Z$
+be $1/2$ minus the respective weights and $\epsilon$ its sign.
+The three pair minors are $XY-c^2,XZ-c^2,YZ-c^2$, and the
+determinant is $XYZ-c^2(X+Y+Z)+2\epsilon c^3$.
+All unshifted triples are positive definite. Thus multiplying
+the weights by any factor greater than one makes every comparison
+fail, proving optimality. The script \lean{experiments/spin_six.py}
+replays the comparisons in $\mathbb Q(\sqrt5)$ and checks all
+$720$ orders of the six labels. Its output uses zero-based indices.
+\end{proof}
+
+For Proposition~\ref{prop:spinexact}, Lean checks the sorted-weight
+comparison in \lean{RA18.Spin.Six.Exact.alternatives}. Its proof of
+interpolation tests the positive Gram forms on arbitrary vectors
+whose first entry is one. A failing vector must have nonzero first
+entry since $x,y,z\le d$ in the cut polytope. For three failing
+vectors so normalized, each resulting upper limit on a top weight
+is affine in $x,y,z$. Their sum plus $x+y+z$ is at least $\tau$ at
+every vertex, hence throughout the cut polytope. The Lean theorem
+\lean{RA18.Spin.Six.Exact.witness} checks the twenty upper-bound
+comparisons for the specified sign array. The reduction to the
+ordered sign cases, the identification of the array with the
+displayed frame and the final spectral interpretation for the
+exact value of $\tau$ are conventional arguments.

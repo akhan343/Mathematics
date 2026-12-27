@@ -1,0 +1,148 @@
+\subsection{Ten contacts with two opposite labels}
+\label{sec:oppositeten}
+
+\begin{proposition}\label{prop:oppositeten}
+At a minimum with the fewest contacts suppose there are ten contacts
+and each contains exactly one of $i,j$. Then five contain each label.
+On the remaining four labels the pairs extending $i$ to a contact
+omit one edge, as do those extending $j$. The two missing edges
+are distinct and have a common endpoint. In particular the contact
+degrees are $4,5,5,5,5,6$ in some order.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:saddle-opposite} at most five contain each
+label and the two missing edges differ. Suppose they are disjoint.
+Number the remaining labels $0,1,2,3$, with $01$ missing at $i=4$
+and $23$ missing at $j=5$. Use the unit-diagonal matrix $G$ of
+Section~\ref{sec:signcontact}.
+
+\paragraph{Two forms on four labels.}
+Every pair $ik$ for $k\le3$ is positive definite. Indeed it occurs
+in at least two contacts $ikl,ikm$, with the other labels $l,m$
+chosen so $ilm$ is also a contact. A singular pair would yield the
+same kernel line on the first two triples, since they have rank
+two by Theorem~\ref{th:all-simple}. This precludes the third by the
+repeated-line argument of Theorem~\ref{th:signcontact}. The same
+holds for $jk$.
+
+Take the Schur complement of $i$ on $0,1,2,3,i$ and normalize
+its diagonal to one. Each contact gives off-diagonal entry $\pm1$,
+and the remaining entry has absolute value greater than one. The
+product of signs on each contact triangle is negative, since
+positive product would give a positive semidefinite four-set
+after adjoining $i$. By switching the four rows we thus obtain
+\[
+ \begin{pmatrix}
+ 1&b&-1&-1\\ b&1&-1&-1\\ -1&-1&1&-1\\ -1&-1&-1&1
+ \end{pmatrix},\qquad b>1.
+\]
+Indeed the sign switches are determined up to a global sign by
+a spanning tree. The two triangle equations give the remaining
+signs. On vectors constant on both pairs the displayed matrix has
+one sign of each kind. The two pair differences have eigenvalues
+$1-b,2$. Since the Schur complement has at most two positive
+eigenvalues we must have $b>1$. At $j$ the same description holds
+with missing pair $23$, after additional switches $s_k=\pm1$ on
+the four labels.
+
+\paragraph{Signs at the exclusive contacts.}
+Keep the switches for $i$. Write $g=G_{ij}$ and
+\[
+ G_{ik}=\cos A_k,\quad G_{jk}=\cos B_k,\qquad 0<A_k,B_k<\pi .
+\]
+The four omitted triples $ijk$ require $g$ to be strictly outside
+\[
+       I_k=[\cos(A_k+B_k),\,\cos(A_k-B_k)].
+\]
+For each common edge $kl$, the intervals meet. Realize the two
+planar Gram triples on the same pair $k,l$ and take the inner
+product of the resulting $i,j$. This works even for a singular
+pair. Since the common edges form a four-cycle, we may switch
+$j$ so $g>\max I_k$ for every $k$.
+
+For a positive definite pair $kl$ extending $i$, put
+\[
+       t_{kl}=G_{i,kl}G_{kl,kl}^{-1}G_{kl,j}.
+\]
+The sign of $u_{iT}u_{jT}$ for $T=ikl$ is the sign of
+$g-t_{kl}$, with zero allowed, by the Schur calculation of
+Proposition~\ref{prop:saddle-opposite}. On a common edge this
+is positive since $t_{kl}\in I_k$. At a singular common edge
+the product is zero because $u_{iT}=0$. The unique exclusive
+edge $23$ must be positive definite and have $t_{23}\ge g$.
+Indeed otherwise all nonzero $u_{iT}$ would give strictly
+positive products, contradicting \eqref{eq:opposite-zero}
+with the labels exchanged and
+$\sum_{T\ni i}\alpha_T u_{iT}^2=w_i>0$. Here a singular
+exclusive edge would again give $u_{iT}=0$.
+Likewise $01$ is positive definite with $t_{01}\ge g$.
+
+Use $k,l=2,3$ and write $D=A_k+A_l$. We have
+$G_{kl}=\cos D$ and $D\ne\pi$. Then
+\[
+ t_{kl}=\frac{\sin A_l\cos B_k+\sin A_k\cos B_l}{\sin D}.
+\]
+For $D<\pi$, comparing with $\max I_k$ gives
+$\cos B_l>\cos(D-B_k)$ and hence $B_l<|D-B_k|$.
+Interchanging the two indices gives $B_k<|D-B_l|$.
+Together these force $B_k+B_l<D$. For $D>\pi$, replacing
+both $A$ and $B$ at both indices by their supplements gives
+$B_k+B_l>D$. In particular $G_{kl}<\cos(B_k+B_l)$.
+It follows that $s_2s_3=-1$, since otherwise the missing entry
+at $j$ would give $G_{kl}>\cos(B_k-B_l)$. Exchanging the roles
+of $i,j$ in the coordinates switched for $j$ proves $s_0s_1=-1$.
+By a common switch and relabeling within $23$ take
+$(s_0,s_1,s_2,s_3)=(1,-1,1,-1)$.
+
+\paragraph{The pentad test.}
+Put $a_k=A_k-\pi/2,\ b_k=B_k-\pi/2$. For real numbers write
+$x\succ_* y$ if $x>y>0$ or $x<y<0$.
+The preceding sum comparisons in the two sets of coordinates give
+\[
+ b_2+b_3\succ_* a_2+a_3,\qquad
+ a_0-a_1\succ_* b_0-b_1 .
+\]
+For the common edges $02,13$, equality of the predicted cosines gives
+$a_k+a_l=\pm(b_k+b_l)$. For $03,12$ it gives
+$a_k+a_l\pm(b_k-b_l)=\pm\pi$, allowing either choice of each sign.
+Indeed here $-\cos(a_k+a_l)=\cos(b_k-b_l)$.
+
+The pentad omitting $j$ has the sign of
+$(a_0-a_1)(a_2-a_3)$. To verify this, scale the four rows and
+columns by $1/\sin A_k$. Each cycle then acquires the same
+positive factor. The edges to the pivot have entries $t_k=\cot A_k$
+and the others have entries $t_k t_l-1$ except for $t_0t_1+b$
+at $01$. The twelve cycle terms give
+\[
+                 (t_0-t_1)(t_2-t_3)(1+b).
+\]
+For example the polynomial is alternating on each pair.
+In each cycle with one edge term chosen from the Schur complement
+and all remaining edges taken from the rank-one part, the terms
+cancel by reversing the other two labels of the four. The full
+expansion is checked in \lean{experiments/opposite.py}.
+At the second pivot, exchanging the two pairs is even, and
+exchanging the pivot and omitted label is odd. The angles centered
+at $\pi/2$ now have signs switched by $s_k$. Thus the second
+pentad has the sign of $-(b_2+b_3)(b_0+b_1)$.
+
+These signs cannot agree and be nonzero. In fact
+\[
+       (a_0-a_1)(a_2-a_3)(b_0+b_1)(b_2+b_3)\ge0.
+\]
+For explicit verification, split the two strict order comparisons
+and the two equalities up to sign, and choose the two independent
+signs at each of $03,12$. A negative product would give two
+possible signs for $a_2-a_3$ and determine that of $b_0+b_1$.
+In these $512$ branches eliminate the four affine equalities in
+the eight angles and the half-period. Reduce every strict positive
+form, including the sixteen bounds on the angles, to primitive
+integer coefficients by positive scaling. In $64$ branches a
+positive form vanishes. In $416$ others two reduced forms are
+opposites. In the remaining $32$ the primitive sum of two is
+the negative of a third. This is checked in
+\lean{experiments/opposite.py}. The Lean theorem
+\lean{RA18.Opposite.disjoint} proves the linear angle test
+independently. The geometric reduction is conventional.
+This contradicts the common sign in Theorem~\ref{th:pentad}.
+\end{proof}

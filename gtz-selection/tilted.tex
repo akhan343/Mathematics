@@ -1,0 +1,106 @@
+\subsection{Tilting by the number of exchanges}\label{sec:tilted}
+
+The recurrence also gives a bound that controls the number of
+changes to a prescribed basis. It is useful when one knows an
+upper estimate on its singular spectrum.
+
+\begin{theorem}\label{th:tilted}
+With the notation of Theorem~\ref{th:radial}, for any $z>0$ put
+\[
+ d=\sum_i \frac{z\sigma_i(T)^2}{1+z\sigma_i(T)^2},\qquad
+ F=\frac{d^2+d}{z}+nd+rmz.
+\]
+Then $b(U)\le 1+F$. There is also a basis at distance at most
+$3d$ from $I$ with squared inverse norm at most $1+3F$.
+\end{theorem}
+\begin{proof}
+Sample $S$ with probability proportional to $w(S)z^{j(S)}$,
+where $j(S)=|S\setminus I|$. The generating identity shows
+that $j$ has the distribution of a sum of independent Bernoulli
+variables with probabilities given by the terms of $d$. In
+particular $\mathbb E j^2\le d^2+d$. For nonsingular $S$ the sum
+of weights of its neighbors divided by $w(S)$ equals
+$\norm{U_{S^c}U_S^{-1}}_F^2$. Reversing the edges as in the
+proof of Theorem~\ref{th:radial}, allowing also singular starting
+sets on the upper-bound side, gives
+\[
+ \mathbb E(\norm{U_S^{-1}}_2^2-1)
+ \le\mathbb E\left[j^2/z+j(n-2j)+z(r-j)(m-j)\right]\le F.
+\]
+This proves the first estimate. For the second, the probability
+of exceeding either of the respective tripled bounds is at most
+one third for each, by Markov's inequality. A variable of zero
+mean here vanishes almost surely.
+\end{proof}
+
+Here are two consequences. Take $r\le m$. If for some fixed
+$\alpha>1$ and $C>0$ the decreasingly ordered singular values
+satisfy $\sigma_i(T)\le C\sqrt{rm}/i^\alpha$ with indexing
+from one, then
+\[
+ b(U)=O_{\alpha,C}\big(m r^{1/(2\alpha-1)}\big)
+\]
+and this order can be reached within
+$O_{\alpha,C}(r^{1/(2\alpha-1)})$ exchanges. Indeed, with
+$u=\sqrt{zrm}\ge1$ we have
+$d\le\sum_{i\ge1}\min(1,C^2u^2/i^{2\alpha})=O_{\alpha,C}(u^{1/\alpha})$
+by splitting at $\lceil(Cu)^{1/\alpha}\rceil$ and comparing the
+tail with an integral. Use $u=r^{\alpha/(2\alpha-1)}$.
+
+We can also improve the leading constant in the necessary
+nuclear norm estimate. If $k=\min(r,m)\to\infty$ and
+$b(U)-1\ge\delta rm$ for a fixed $\delta>0$, then for any choice
+of bases in the sequence,
+\[
+  \liminf\frac{\norm T_*}{\sqrt{rm}\log k}
+       \ \ge\ \frac{2\sqrt\delta}{\pi}.
+\]
+In fact take $u$ between $\log k$ and $k/\log k$. The first
+bound gives
+$\delta\le(d/u)^2+(d/u)(1/u+nu/(rm))+u^2/(rm)$, hence
+$d/u\ge\sqrt\delta-o(1)$ uniformly. Integrate against $du/u$
+and use
+\[
+ \int_0^\infty \frac{d}{u^2}\,du=
+ \sum_i\int_0^\infty\frac{\sigma_i(T)^2}{rm+u^2\sigma_i(T)^2}\,du
+ =\frac{\pi\norm T_*}{2\sqrt{rm}}.
+\]
+At decay of order $1/i$ the power estimate gives no sublinear
+saving in $r$. The argument does not exclude that decay regime.
+
+\subsection{How far from maximum volume?}\label{sec:distance}
+
+No fixed number of changes from a maximum-volume basis suffices
+for GTZ in all ranks. Let $h\ge1$, $p=4h$, $r=hp$, $n=2r$.
+Stack an identity matrix over the block diagonal matrix of $h$
+copies of $\tfrac34\one_p\one_p^\T$, then normalize the columns.
+Here $\one_p$ is the column of ones. The top basis is the unique
+maximum by expanding in the retained identity rows. Each nonzero
+minor taking $j$ lower rows has absolute volume ratio $(3/4)^j$.
+If fewer than $h$ rows are changed then some block gets no new
+row. The constant vector on that block gives squared inverse
+norm at least $1+9p^2/16>n$ for every such basis. Replacing one
+row in every block suffices. Within one block, every omitted
+lower row repeats the new row, and the missing coordinate is
+$4/3$ times the new observation minus the other $p-1$ retained
+ones. Thus the squared inverse norm is at most
+$1+(p-1)+16/9+(p-1)\le n$ by the Frobenius bound in that block.
+The distance required is exactly $h=\sqrt r/2$. Strict failure
+at smaller distances, uniqueness of the maximum and strict
+success of the given choice persist under small perturbations.
+
+Already in dimension three take the rows of
+\[
+             \begin{pmatrix}
+               6&0&0\\0&6&0\\0&0&6\\5&5&5\\5&5&5\\1&-5&-5
+             \end{pmatrix}.
+\]
+The first three give the unique maximum absolute determinant
+$216$. For each of the ten triples at distance at most one,
+$\det(6A_T^\T A_T-A^\T A)<0$. With one-based indices the
+successful triples choose one each from $\{2,3\}$ and
+$\{4,5\}$ and include $6$. The arithmetic is checked in
+\path{experiments/series_check.py}. These are failures of
+restricted searches only. The results in this subsection and
+Section~\ref{sec:tilted} are conventional proofs.
+

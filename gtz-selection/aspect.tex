@@ -1,0 +1,174 @@
+\section{Transfer across all aspect ratios}\label{sec:aspect}
+
+It is enough to obtain an asymptotically sharp estimate along
+\emph{any} sequence with rank and corank tending to infinity.
+In particular it suffices to treat square principal blocks of
+half-rank projections. The transfer has no hypothesis on the
+rate of growth of the smaller dimension.
+
+\begin{theorem}\label{th:aspect}
+Fix $r\ge1$. For every $r\le k\le n-r$ and every power $q$ of
+two, including $1$, one has
+\begin{equation}\label{eq:aspect}
+ t(k,n)^2\ \ge\
+ C_r\left(n-\frac{n}{q+1}-q(D_r+1)\right).
+\end{equation}
+Consequently
+\[
+ \lim_{n\to\infty}\min_{r\le k\le n-r} a_{k,n}=C_r .
+\]
+For any sequence with $\min(k_j,n_j-k_j)\to\infty$ one has
+\begin{equation}\label{eq:all-aspects}
+ \lim_{j\to\infty}a_{k_j,n_j}
+     =\sup_{n>r\ge1}a_{r,n}
+\end{equation}
+in the extended reals. For $k>2r$ there is a sharper estimate
+at the central rank,
+\begin{equation}\label{eq:balanced}
+ t(k,2k)^2\ \ge\ 2t(r,k-r)^2\ \ge\ 2C_r(k-r+1-D_r).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use coordinates given by rank and corank, and put
+$F(a,b)=t(a,a+b)^2$ for $a,b>0$.
+We use three facts.
+\begin{enumerate}
+\item $F(a,b)=F(b,a)$ by complementary subspaces.
+\item $F$ is nondecreasing in each variable. To increase the
+corank pad an isometry with zero rows. Use symmetry for the rank.
+\item For any integer $s\ge1$,
+\[
+ F(a,b+(s-1)(a+b))\ge s F(a,b).
+\]
+Indeed replace each row by $s$ copies divided by $\sqrt{s}$.
+This preserves the isometry. An invertible selection must take
+rows of distinct original labels, and every such basis has its
+squared inverse norm multiplied by $s$. By symmetry the same rule
+holds with the roles of the coordinates reversed.
+\end{enumerate}
+In particular one doubling adds the current total to either
+coordinate and at least doubles $F$. Starting from $(r,m-r)$
+with $m>r$, repeated doubling gives
+\begin{equation}\label{eq:dyadic}
+ F(r+im,(q-i)m-r)\ge q\,t(r,m)^2,\qquad 0\le i<q .
+\end{equation}
+Indeed moving from $q$ to $2q$ keeps $i$ or adds $q$ to it.
+This is the binary expansion of $i$.
+
+Suppose $n\ge(q+1)m$. By symmetry take $k\le n/2$.
+There is a pair in~\eqref{eq:dyadic} bounded coordinatewise by
+$(k,n-k)$. To verify this, put
+$i=\min(q-1,\lfloor(k-r)/m\rfloor)$. The first coordinate
+fits. If $i=q-1$, the second coordinate is $m-r\le n/2$.
+Otherwise $k-r<(i+1)m$ and the second coordinate is at most
+$n-k$ by the hypothesis on $n$.
+
+Take $m=\lfloor n/(q+1)\rfloor$. If $m>r$,
+Theorem~\ref{th:limit} now gives
+\[
+ t(k,n)^2\ge q C_r(m+1-D_r)
+       \ge C_r\left(n-\frac{n}{q+1}-q D_r\right).
+\]
+For $m\le r$ the right side of~\eqref{eq:aspect} is nonpositive
+since $D_r\ge r$. This proves the stated bound in all cases.
+
+
+For example when $n\ge D_r+1$, choose the largest power of two
+$q\le\sqrt{n/(D_r+1)}$. The relative loss inside the parentheses
+in~\eqref{eq:aspect} is then at most
+$\tfrac52\sqrt{(D_r+1)/n}$, since $x+1/x\le5/2$ on $[1/2,1]$.
+This gives the lower limit for the minimum. Taking $k=r$
+gives its upper limit. For~\eqref{eq:all-aspects}, fix any $r$
+and apply the lower limit along the sequence. Taking the supremum
+over $r$ gives the claim, including when the supremum is infinite.
+
+Finally start from $(k-2r,r)$ and double in the second coordinate
+to get $(k-2r,k)$. Monotonicity gives~\eqref{eq:balanced}
+after padding the first coordinate to $k$.
+\end{proof}
+
+\begin{corollary}\label{cor:balanced}
+The following are equivalent.
+\begin{enumerate}
+\item The real conjecture~\eqref{eq:gtz} holds.
+\item $\liminf_{k\to\infty}t(k,2k)^2/(2k)=1$.
+\item There are arbitrarily large $k$ for which~\eqref{eq:gtz}
+holds at $(n,r)=(2k,k)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first assertion implies the third by restriction. The third
+implies the second by~\eqref{eq:all-aspects} and $C_1=1$.
+The same limit identity gives the remaining implication.
+\end{proof}
+
+The Lean proof uses \lean{t_repeat}, \lean{Aspect.transfer},
+\lean{Aspect.universal} and \lean{Aspect.balanced_lower}.
+The uniform and sequence limits are expressed in
+\lean{Aspect.eventually_uniform} and \lean{Aspect.any_sequence}
+using real comparison values. In particular
+\lean{Aspect.balanced_iff} uses arbitrarily large indices for
+every positive tolerance. These results apply to the original
+unweighted minimax problem.
+
+\subsection{The eventual set of failing dimensions}
+
+For a positive integer $H$ write
+\[
+ B(r,H)=2H\big(4H(D_r+1)+2\big).
+\]
+Let $H_*(r)$ denote the bound in Theorem~\ref{th:cutoff}.
+The following conditional result uses the height of a polynomial
+in one fixed rank to bound the dimensions needed in all larger ranks.
+
+\begin{theorem}\label{th:dichotomy}
+Suppose the real conjecture fails. Let $r_0$ be the least rank in
+which there is a failure at any row count. Then for every
+$n\ge B(r_0,H_*(r_0))$ and $1\le k<n$, the following statements
+are equivalent.
+\begin{enumerate}
+\item There is a real counterexample of size $n\times k$.
+\item $r_0\le k\le n-r_0$.
+\item There is an integer certificate~\eqref{eq:height-cert}
+with $N=n$, $k$ columns, full column rank and both entry bounds
+$n^4$. Here there is no restriction on the number of row types.
+\end{enumerate}
+In this range every failing dimension satisfies $t(k,n)^2>n+2$.
+\end{theorem}
+
+
+\begin{proof}
+The first implication follows from minimality and complementation.
+For the second let $r=r_0$, $H=H_*(r)$ and $C=C_r>1$.
+In fact any rank $r$ admitting a failure and any height bound
+$H\ge4$ as in Theorem~\ref{th:cutoff} work in this direction.
+Take a power of two $2H\le q\le4H$. For $n\ge B(r,H)$,
+\[
+ \frac{n}{q+1}+q(D_r+1)+2
+       <\frac{n}{2H}+\frac{n}{2H}
+       =\frac nH\le n(1-1/C).
+\]
+The last step uses polynomial separation. Substitution
+in~\eqref{eq:aspect} gives $t(k,n)^2>n+2C>n+2$.
+There is thus an isometry with squared inverse norm above $n+2$
+at every invertible selection. The rounding proof of
+Theorem~\ref{th:cutoff} applies, because singular selections
+also admit the required probes. This proves the third assertion.
+Column normalization of the integer matrix proves the first.
+\end{proof}
+
+Theorem~\ref{th:dichotomy} is checked by
+\lean{RA18.Aspect.dichotomy} and \lean{RA18.Aspect.propagate}.
+The format of its certificates is decidable by
+\lean{RA18.Grid.test_iff}. For the sparse version, the function
+\lean{RA18.Height.decision} computes the negation of
+\lean{RA18.Grid.sparseTest} at $N_*$, and
+\lean{RA18.Height.decision_iff} proves that it returns true if and
+only if the conjecture holds at every row count of the supplied
+positive rank. The test encodes the integer interval
+$[-N_*^4,N_*^4]$ by an offset, computes the determinant exactly,
+and quantifies over all injections and all bounded probes.
+No evaluation at these very large arguments is used. The theorems
+give neither a bound on $r_0$ nor an example of such a rank.
+

@@ -1,0 +1,212 @@
+\subsection{An explicit integer test at one row count in every fixed rank}
+\label{sec:height}
+
+The reductions by support size allow arbitrary real weights. Here we give
+an effective bound on the integer multiplicities and on a common grid
+for all the row entries. The bound is very large. Its purpose is to
+give a finite integer problem at any prescribed rank and to quantify
+the separation of $C_r$ from one should the conjecture fail.
+
+\begin{theorem}\label{th:height}
+Fix $r\ge1$. With $C_r$ as in Theorem~\ref{th:limit}, put
+\begin{align*}
+ m&=D_r=\tbinom{r+1}{2}, & l&=m(r+1), & d&=4r+1, & M&=d^l,\\
+ q&=2l+2r^2+1+\tbinom mr, & A&=m+1+r!(r+1)^r,
+ &K&=1+2rq A^2, & T&=1+2r(l-1),\\
+ H&=\big((m+2)K^T\big)^M, & N&=2m H .
+\end{align*}
+There is a nonzero integer polynomial of degree at most $M$ and
+coefficient absolute sum at most $H$ vanishing at $1-1/C_r$.
+In particular $C_r$ is algebraic, and $C_r>1$ implies
+$1-1/C_r\ge 1/H$.
+
+The following are equivalent.
+\begin{enumerate}
+\item A real failure occurs in rank $r$ for some row count.
+\item There is a full-column-rank integer matrix $Z$ of size
+$N\times r$ with at most $m$ distinct rows and entries bounded in
+absolute value by $N^4$ such that for every $r$-row set $I$ there
+exists an integer vector $v$ with entries bounded in absolute value
+by $N^4$ and
+\begin{equation}\label{eq:height-cert}
+             2 v^\T(NZ_I^\T Z_I-Z^\T Z)v\le -N^{15}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{A compact maximum.}
+Write $P=UU^\T$ with $U^\T U=I_r$, where $U$ has $m$ rows.
+Take nonnegative $w$ of sum at most one, write $W=\diag w$, and
+require that no principal block of order $r$ of $P-W$ be positive
+definite. Maximize $g=1-\sum_i w_i$. The set is compact and
+nonempty, using the identity padded by zero rows and unit mass
+at its first row. We claim the maximum equals $\delta=1-1/C_r$.
+
+Indeed, a larger value would allow increasing every weight strictly
+while keeping the sum at most $1/C_r$. With the increased diagonal
+$W'$ every block now has a strictly negative direction. Apply
+Theorem~\ref{th:limit} to the design $(W')^{-1/2}U$ with these
+weights. The target is the identity. Equality of the two square
+Gram spectra contradicts the negative directions, by congruence
+with the inverse square root of the selected diagonal block of $W'$.
+
+For the opposite inequality the case $C_r=1$ follows from $g\ge0$.
+Otherwise take any $1/C_r<s<1$. Choose $n$ with $t(r,n)^2>n/s$.
+Thus some isometry in rank $r$ at size $n$ has squared least
+singular value below $s/n$ on every $r$-row selection, including
+the singular ones. Compress the uniform masses $s/n$
+on its rows as in Theorem~\ref{th:limit}, preserving the target
+$I_r s/n$. There remain at most $m$ rows $a_i^\T$ of positive
+mass $w_i$, of sum at most $s$. Write $V$ for those rows
+and $U=\sqrt{n/s}\,W^{1/2}V$, an isometry. On each $r$-set $I$
+the block
+\[
+ (UU^\T-W)_{I,I}
+ =W_{I,I}^{1/2}\big((n/s) V_I V_I^\T-I_r\big) W_{I,I}^{1/2}
+\]
+has a negative direction by equality of the square Gram spectra.
+Pad by zeros, also with mass zero,
+to obtain an admissible point of value at least $1-s$.
+Let $s$ decrease to $1/C_r$.
+
+\emph{A polynomial for the maximum.}
+Use the $l$ entries of $U,w$ as real variables $z$. At one maximizer
+choose, in each $r$-row block, one nonpositive leading principal
+minor of $P-W$ by Sylvester's criterion. Impose those same weak
+inequalities, the isometry equations with both signs, the mass
+upper bound, and $-1\le U_{ij}\le1$, $0\le w_i\le1$.
+The maximum is unchanged. These are $q$ constraints
+$f_j(z)\le0$ of degree at most $2r$ with integer coefficients.
+Write $\abs{p}_1$ for the sum of absolute values of coefficients
+of a polynomial. This is submultiplicative. We have $\abs{f_j}_1\le A$,
+using the permutation expansion and the bound $r+1$ on each
+entry of $P-W$ in this norm.
+
+For $0<t\le1$ maximize on $\R^l$ the differentiable function
+\[
+            g(z)-\frac1{2t}\sum_j(f_j(z)_+)^2
+                 -\frac t{d+1}\sum_i z_i^{d+1}.
+\]
+The last term ensures existence. The maximizers $z(t)$ stay bounded as
+$t\downarrow0$. Indeed the first penalty is at least
+$(\max_i|z_i|-1)_+^2/2$, while $g$ is affine and comparison with
+a feasible maximizer bounds the displayed optimum below by
+$\delta-tl/(d+1)$. Thus
+\[
+ \sum_j (f_j(z(t))_+)^2
+ \le 2t\big(g(z(t))-\delta+tl/(d+1)\big)=O(t).
+\]
+Every accumulation point is feasible with $g\ge\delta$.
+In particular the values of $g$ tend to $\delta$.
+
+Pass to a sequence tending to zero with the set $J$ of positive
+constraints constant. At each of these maximizing points
+\[
+   t^2 z_i^d=F_i(t,z)
+       :=t\,\partial_i g-\sum_{j\in J}f_j\partial_i f_j .
+\]
+The degree in $z$ is at most $d-2$ and $\abs{F_i}_1\le K$.
+Index a list of $M$ monomials by $0\le\alpha_i<d$ for every $i$.
+Define an operation linear over $\mathbb Z[t]$ on monomials.
+When some exponent is at least $d$, replace a factor $z_i^d$ for
+the first such $i$ by $F_i$. If the monomial is on the list,
+multiply it by $t^2$. In both cases its value at a maximizing
+point on the sequence is multiplied by $t^2$ and its coefficient
+absolute sum grows by a factor at most $K$.
+
+Apply the operation $T$ times to each $g z^\alpha$. All terms are
+then on the list. Indeed the starting total degree in $z$ is at most
+$l(d-1)+1$ and each replacement before reaching the list drops
+the degree by at least two, with $l(d-1)+1-2T=d-2$.
+Put the resulting coefficients in an
+$M\times M$ matrix $B(t)$ with row index $\alpha$. Every row
+has coefficient absolute sum at most $(m+1)K^T$. At the maximizing
+points the column of monomial values is nonzero, as it includes
+one, and is an eigenvector of $B(t)$ with eigenvalue $t^{2T} g$.
+Thus
+\[
+          \Phi(t,y)=\det(B(t)-t^{2T} y I_M)
+\]
+vanishes there at $y=g$. It is nonzero by the coefficient of
+$y^M$. The determinant expansion is bounded by the product
+of row sums in coefficient absolute value, giving
+$\abs{\Phi}_1\le H$. Take the nonzero coefficient of the lowest
+power of $t$ as a polynomial in $y$. Dividing by that power
+and taking the limit along the sequence shows this polynomial
+vanishes at $\delta$. If $0<\delta\le1$, divide its equation
+by the lowest occurring power of $\delta$. The constant integer
+has absolute value at least one and the other terms together
+are bounded by $\delta H$. This proves the gap.
+
+\emph{An integer matrix and integer probes.}
+Suppose $C_r>1$. At the compact maximum choose integers $p_i$
+summing to $N$ with
+\[
+        p_i/N\ge w_i+\delta/(2m).
+\]
+Rounding these lower bounds up after multiplying by $N$ leaves
+room since $N\delta/2\ge m$. Distribute any remaining count
+arbitrarily. Each $p_i\ge1$. Repeat row $U_i/\sqrt{p_i}$ exactly
+$p_i$ times to obtain an isometry $R$. For a set of $r$ distinct
+original labels take a unit vector $a$ witnessing the nonpositive
+direction of the block of $P-W$. Write $P_0,W_0,D$ for the
+corresponding blocks of $P,W,\diag(p_i/N)$. Then
+\[
+ a^\T P_0a\le a^\T W_0a\le a^\T D a-\delta/(2m)
+ \le (1-1/N)a^\T D a ,
+\]
+since $D\preceq I$ and $\delta/(2m)\ge1/N$.
+For the corresponding selection $I$ of copies,
+$N R_I R_I^\T=D^{-1/2}P_0 D^{-1/2}$ in label order. The test
+at $D^{1/2}a$ and equality of the square Gram spectra give
+\[
+           N\lambda_{\min}(R_I^\T R_I)\le 1-1/N .
+\]
+This holds also for selections with repeated labels by singularity.
+
+Round $N^4 R$ entrywise to nearest integers, treating ties consistently,
+to get $Z$, and put $B=Z/N^4$. Then
+$\norm{B-R}_2\le\norm{B-R}_F\le 1/(2N^3)$, giving full column rank.
+Let $D_I(B)=NB_I^\T B_I-B^\T B$ and choose a unit vector $u$
+with $u^\T D_I(R)u\le-1/N$. Round $N^4u$ similarly to $v$
+and put $y=v/N^4$. Both sets of integer entries have the required
+bounds and $\norm{y-u}\le 1/(2N^3)$. With $e=1/(2N^3)$ the
+two Gram perturbations give
+$\norm{D_I(B)-D_I(R)}_2\le (N+1)(2e+e^2)$.
+Since $-I\preceq D_I(R)\preceq(N-1)I$, we obtain
+\begin{align*}
+ y^\T D_I(B)y
+ &\le -1/N+N(2e+e^2)+(1+e)^2(N+1)(2e+e^2)\\
+ &\le -1/(2N),
+\end{align*}
+where the two positive terms total at most $8Ne$ by
+$2+e\le5/2$, $(1+e)^2\le3/2$, $N+1\le4N/3$ and $N\ge8$.
+Clearing $N^{16}$ yields~\eqref{eq:height-cert}.
+Conversely the strict negative tests and full rank give a real
+failure by the normalization equivalence.
+\end{proof}
+
+For finite enumeration it suffices to store the row types and their
+multiplicities. There are at most $\binom{m+r-1}r$ multisets of row
+types of size $r$, before removing those that exceed a multiplicity.
+The bit length of $N$ is at most $r^{O(r^3)}$ as $r$ grows.
+Neither a small computational cost nor a bound on the rank of
+a first failure follows. The proof of Theorem~\ref{th:height}
+is a conventional argument.
+
+\ifdefined\gtzshort\else
+\begin{corollary}\label{cor:height-margin}
+With $M,H$ evaluated at $r=3$, one has
+\[
+       \frac1{C_3} \ \ge\ \frac{183}{200}+\frac1{217^M H}.
+\]
+\end{corollary}
+\begin{proof}
+If $Q$ is the polynomial in Theorem~\ref{th:height}, the nonzero
+integer polynomial $200^M Q(17/200-x)$ has coefficient absolute
+sum at most $217^M H$. It vanishes at $1/C_3-183/200$,
+which lies in $(0,1)$ by Theorem~\ref{th:wave}. The same argument
+using the lowest power of $x$ gives the bound.
+\end{proof}
+\fi

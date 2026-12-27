@@ -1,0 +1,7 @@
+k 3 independent row sets [123, 898, 2879, 4265] products [1, 6, 5, 1] degrees [1296, 432, 30, 1]
+k 4 independent row sets [123, 1530, 8835, 29226] products [2, 12, 20, 11] degrees [62208, 15552, 1440, 66]
+k 5 independent row sets [123, 2260, 19771, 106041] products [4, 36, 100, 65] degrees [3732480, 1119744, 129600, 4680]
+k 6 independent row sets [123, 3128, 38477, 299924] products [8, 96, 400, 594] degrees [268738560, 89579520, 12441600, 769824]
+k 7 independent row sets [123, 3927, 61220, 615372] products [18, 432, 2058, 4563] degrees [25395793920, 14511882240, 1920360960, 141927552]
+Relative squared-objective degrees [11890851840, 8918138880, 1517322240, 140175360]
+Absolute C_3 degrees [23781703680, 17836277760, 21242511360, 13176483840]

@@ -1,0 +1,69 @@
+\subsection{A sharper rank-three bound with the shifted operator}
+
+The change of operator in Lemma~\ref{lem:relaxed} also improves
+the estimate for the original cubic, without changing its coefficients.
+
+\begin{theorem}\label{th:shifted}
+For rank or corank three the weighted comparison holds for
+nonnegative weights of total mass at most $43/49$. Moreover
+\[
+    C_3=\sup_{n>3}\frac{t(3,n)^2}{n}<\frac{49}{43}.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $s=43/49$ and take $C=tR$ with $0\le t\le1$. Evaluate the
+scalars and operators of Lemma~\ref{lem:relaxed} at this $s$. Put
+\[
+ h_* = h + 8sy\big(N-mL-c(L-m)\big),\qquad
+ f_* = h_*^2-\widetilde q .
+\]
+For $u>0$ the same expansion gives
+\begin{align*}
+ u(\Phi(T,C,s)-h_*)-a\ip U{Y_1H+Z_1B}
+   ={}&s^3u\big((x-y)^3-(\det C)^2\big)\\
+      &+\tfrac23\big(u\tr(K\widetilde Y^2)
+                      -m\norm{\widetilde Y B}_F^2\big).
+\end{align*}
+Indeed, removing the cubic correction restores the factor $1$
+in place of $1/4$ on the first remainder. Both remainders are
+nonnegative. The same estimate on the inner product yields
+$\Phi(T,C,s)\ge h_*-\sqrt{\widetilde q}$.
+When $u=0$ the mixed term and the shift of $Y$ vanish, and
+Lemma~\ref{lem:fourthsquare} gives the bound directly.
+
+Use the Bernstein test of Lemma~\ref{lem:fourthbern}, with
+$D=3\,764\,768$. In the table the argument of a polynomial is
+the fourth cube variable, with the other three left free.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Polynomial in $x,p,l$ & Scale & Final boxes & Strict inequalities\\
+\midrule
+$h_*(0)$ & $D$ & 5 & 1715\\
+$h_*(1)$ & $D$ & 1 & 343\\
+$f_*(0)$ & $D^2$ & 12 & 4116\\
+$4f_*(1/2)-f_*(0)-f_*(1)$ & $D^2$ & 10 & 3430\\
+$f_*(1)$ & $D^2$ & 2 & 686\\
+\bottomrule
+\end{tabular}
+\end{center}
+The generation command is \lean{experiments/fourth.py --shifted}.
+The Lean proof \lean{RA18.Fourth.Shift.cube_pos} verifies the
+identities and signs. Thus $h_*,f_*>0$ throughout the cube.
+Rescaling $C$ gives positivity on $[0,43/49]$. The argument of
+Corollary~\ref{cor:fourth} now applies with the new endpoint,
+including strict dominance for full rank three and positive masses.
+
+If $C_3>1$, the minimum in Theorem~\ref{th:attained} has six
+rows and all weights positive. Strict dominance would violate its
+defining constraint. Hence $1/C_3>43/49$. If $C_3=1$ the result
+is immediate. The proofs are \lean{RA18.shifted_three},
+\lean{RA18.Contact.strict_shifted} and \lean{RA18.t_shifted}.
+\end{proof}
+
+The scalar relaxation has a limit of its own. With $x=1$ and
+$m=L=N=0$ its lower bound is
+$18-18s+9s^2-s^3-4(9/8+3s/8)^2$, already negative at $s=22/25$.
+Further subdivision alone cannot prove that endpoint with this
+estimate. This is a limitation of the bound on the operator square.

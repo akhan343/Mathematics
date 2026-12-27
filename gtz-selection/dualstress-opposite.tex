@@ -1,0 +1,77 @@
+\subsection{Labels on opposite sides of every contact}
+\label{sec:saddle-opposite}
+
+\begin{proposition}\label{prop:saddle-opposite}
+Use the fewest-contact minimizer of
+Proposition~\ref{prop:contact-span}. Suppose every contact
+contains exactly one of the labels $i,j$. Then
+$a_i\perp a_j$ and $c_i\perp c_j$. There must be a contact
+containing $i$ which ceases to be a contact when $i$ is replaced
+by $j$, and likewise in the reverse direction.
+\end{proposition}
+\begin{proof}
+Fix probes and multipliers as in
+Proposition~\ref{prop:contact-dual}. The matrix
+$\sum_{T\ni j}\alpha_T x_T x_T^\T$ has $a_j,a_i$ as eigenvectors
+with eigenvalues $w_j,1-w_i$ by \eqref{eq:contact-parseval} and
+\eqref{eq:contact-stationarity}. These eigenvalues are distinct,
+giving orthogonality. The complementary argument gives the
+other orthogonality, although the proof below uses only
+\begin{equation}\label{eq:opposite-zero}
+  \sum_{T\ni j}\alpha_T u_{iT}u_{jT}=w_j a_i^\T a_j=0,
+       \qquad u_{kT}=a_k^\T x_T.
+\end{equation}
+
+Suppose every contact $jkl$ gives a contact $ikl$ as well.
+Use the shifted Gram matrix
+$H=P-W$ of Section~\ref{sec:signcontact}, with positive diagonal.
+For $T=jkl$, the vector $z$ with entries
+$u_{pT}/\sqrt{w_p}$ on $T$ and zero elsewhere satisfies
+$H_{T,T}z_T=0$ and $(Hz)_i=\sqrt{w_i}u_{iT}$.
+Conversely every vector in this kernel arises this way, by
+taking $x_T=H_A^{-1}\sum_{p\in T}\sqrt{w_p}z_p a_p$.
+When $H_{\{k,l\},\{k,l\}}$ is singular, choose a null vector
+on that pair. Extended by zero it is a kernel vector for both
+triples by positivity. In particular we may choose the probe
+for $jkl$ to have $u_{jT}=u_{iT}=0$. Use these choices in
+\eqref{eq:opposite-zero}.
+
+Draw an edge $kl$ on the remaining four labels for each such
+pair of contacts with $H$ positive definite on $kl$.
+There are at least three edges by
+Proposition~\ref{prop:contact-span} at $j$. For any edge, the
+Schur complement of $kl$ in the principal block on $i,j,k,l$
+has zero diagonal because of the two contacts. Its off-diagonal
+entry $f_{kl}$ is nonzero since there is no positive semidefinite
+four-set. Also $u_{jT}\ne0$, and elimination gives
+\[
+   \sqrt{w_i}\,u_{iT}= f_{kl}\,u_{jT}/\sqrt{w_j}.
+\]
+
+We show that for all edges incident to $k$, the sign of
+$f_{kl}$ is determined by $k$ alone. Write $R$ for the Schur
+complement of $k$ in $H$. Then $R_{ii},R_{jj}\ge0$ by the
+contacts. The triple $ijk$ is not a contact, so
+$|R_{ij}|>\sqrt{R_{ii}R_{jj}}$. Here we use that no triple is
+positive definite. On the other hand $R_{ll}>0$ and
+\[
+ R_{il}^2=R_{ii}R_{ll},\qquad R_{jl}^2=R_{jj}R_{ll}.
+\]
+Thus $f_{kl}=R_{ij}-R_{il}R_{jl}/R_{ll}$ has the sign of
+$R_{ij}$. This proves the assertion.
+
+A simple graph with at least three edges on four vertices has
+all its edges in a single connected component. Consequently the
+nonzero products $u_{iT}u_{jT}$ have one sign. At least one has
+positive multiplier since
+$\sum_{T\ni j}\alpha_T u_{jT}^2=w_j>0$.
+This contradicts \eqref{eq:opposite-zero}. Exchange $i,j$
+to conclude.
+\end{proof}
+
+In particular the eight transversals of three disjoint pairs
+cannot be exactly the contacts. More generally the number of
+contacts under the hypothesis of Proposition~\ref{prop:saddle-opposite}
+is at most ten. Of the twelve triples containing just one of
+$i,j$, at least one containing $i$ and at least one containing
+$j$ must be missing.

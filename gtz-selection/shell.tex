@@ -1,0 +1,214 @@
+\subsection{Selection at an exact exchange distance}\label{sec:shell}
+
+There is a polynomial test at each prescribed distance $j$ from
+a reference basis. Its input consists only of the singular values
+of $T=U_{I^c}U_I^{-1}$, with $|I|=r$ and $m=n-r$. We first give
+the exact finite criterion. We then show that a Bessel function
+describes the limiting test on intermediate scales.
+
+\begin{theorem}\label{th:shell}
+Let $V_a$ be as in Theorem~\ref{th:radial}. Use zero for binomial
+coefficients outside the allowed range, and for $V_a$ when
+$a\notin[0,\min(r,m)]$. For $0\le j\le\min(r,m)$ put
+\begin{align*}
+ H_{j,\ell}
+   &=\sum_{d,e=0}^\ell V_a
+        \binom a d\binom{r-a}{\ell-d}
+        \binom{m-a+d}e\binom{a+\ell-d}{\ell-e},
+                   \qquad a=j+d-e,\\
+ P_j(x)&=\sum_{\ell=0}^r H_{j,\ell}(-x)^\ell .
+\end{align*}
+If $P_j$ is positive on $[0,t]$ for $t\ge0$, some $S$ with
+$|S|=r$, $|S\setminus I|=j$ satisfies $U_S^\T U_S\succ t I_r$.
+The polynomial is real-rooted with nonnegative roots, and if
+$V_j>0$ they are all positive.
+\end{theorem}
+
+\begin{proof}
+Use unit mass on all $r$-sets at distance $j$ and zero elsewhere.
+On restriction to any allowed row set the generating polynomial
+factors into two elementary symmetric polynomials, in the allowed
+rows inside and outside $I$, of degrees $r-j$ and $j$ respectively.
+Each nonzero factor is stable. For entries $y_i$ in the open upper
+half-plane all roots of $\prod_i(1+y_i z)$ have positive imaginary
+part. The same holds after differentiation by the logarithmic
+derivative formula, so each coefficient up to its degree is nonzero.
+
+The unnormalized average in Lemma~\ref{lem:rooted} is
+$\det(U_I)^2P_j$. Indeed the coefficient of $(-x)^\ell$
+for an individual $S$ is the sum of the Gram determinants $b_J$
+over its $(r-\ell)$-subsets. The inclusion identity preceding
+\eqref{eq:volume} with all masses one gives
+$b_J=\sum_{B\supseteq J,\,|B|=r}\det(U_B)^2$.
+Thus the coefficient for $S$ is
+\[
+                  \sum_{|B|=r}\det(U_B)^2
+                            \binom{|S\cap B|}{r-\ell}.
+\]
+For each $B$ at distance $a$, first remove $d$ outside and
+$\ell-d$ inside rows, then adjoin $e$ outside and $\ell-e$
+inside rows to form $S$. The removed rows are available for
+reinsertion. These are exactly the four binomial factors above.
+This proves the polynomial formula, including contributions
+from singular $S$. The claims now follow from
+Lemma~\ref{lem:rooted} and Theorem~\ref{th:delete}, since the
+constant term is $V_j$.
+\end{proof}
+
+\paragraph{Polynomial cost.}
+For rational $A$ of full column rank replace the individual
+pencil by $A_S^\T A_S-xA^\T A$. This multiplies every determinant
+by the common factor $\det(A^\T A)$ relative to the isometry.
+To evaluate the restricted sum over allowed labels $L$, extract
+the coefficient of $u^{r-j}v^j$ in
+\[
+ \prod_{i\in L}(1+y_i)
+    \det\left(-x A^\T A+
+           \sum_{i\in L}\frac{y_i}{1+y_i}a_i a_i^\T\right),
+ \qquad y_i=\begin{cases}u&i\in I,\\v&i\notin I.\end{cases}
+\]
+This follows by multilinear interpolation, since the determinant
+is affine in each individual rank-one coefficient. The two degrees
+are at most $n$. Interpolation at nonnegative integers costs
+$O(n^5)$ arithmetic operations with ordinary dense matrix arithmetic.
+Initially the interval test is equivalent to positivity of every
+coefficient after $x=t-z$, by real-rootedness and the positive
+leading coefficient in $z$. During each deletion only the value
+at $t$ is needed by the proof of Theorem~\ref{th:delete}.
+Trying all deletions at each stage gives $O(n^7)$ arithmetic
+operations overall, including the initial interpolation in $x$.
+For rational input this also has polynomial bit complexity,
+by clearing common denominators before determinant evaluation
+and using fraction-free elimination. Indeed the interpolated degrees
+are at most $n$, the grid points are at most $n$, and the
+determinants and interpolation denominators have polynomial
+bit length by the determinant expansion and the Lagrange formula.
+Each new trial uses the original rows.
+
+The Lean result \lean{RA18.Volume.Shell.exact_distance} checks
+the stable selection implication with the overlap formula, before
+grouping by $a$. The regrouping, algorithm and limits below are
+conventional. The program \path{experiments/shell.py} compares
+the regrouped expression, coefficient extraction and direct
+enumeration on $84$ shells containing $932$ sets. Of $168$
+tests it returned a checked strict basis in $85$. An inconclusive
+test need not preclude success even on the specified shell.
+For the six-row example of Section~\ref{sec:distance}, all four
+tests at $1/6$ are inconclusive despite success at distance two.
+
+\subsubsection*{The intermediate exchange scale}
+
+Let $R=\sqrt{rm}$ and $k=\min(r,m)$. For $u>0$ set $z=u^2/R^2$
+and use $d(u)$ from Theorem~\ref{th:tilted}. Define
+\[
+    p_a=\frac{V_a z^a}{\sum_i V_i z^i},\qquad
+    \sigma^2=\sum_i \frac{z\sigma_i(T)^2}{(1+z\sigma_i(T)^2)^2}.
+\]
+These are the probabilities and variance of the tilted count.
+Write $\xi$ for the first positive zero of
+\[
+                 B(x)=\sum_{\ell\ge0}\frac{(-x)^\ell}{(\ell!)^2}
+                     =J_0(2\sqrt x).
+\]
+In particular $1.4457<\xi<1.4458$. To see this, the partial sums
+ending at indices nine and ten have respectively positive and
+negative sign at the left and right endpoints, with the intervening
+alternating tails of the appropriate signs. For $0\le x\le3/2$
+one has $B'(x)\le -1+x/2<0$ by the alternating series.
+
+\begin{theorem}\label{th:shelllimit}
+Along any sequence with $u\to\infty$, $u=o(k)$,
+$d(u)/u\to c\in(0,\infty)$ and $\sigma\to\infty$, let $j$ be
+an integer with $j-d(u)=O(1)$. Then
+\[
+ \frac{P_j(x/R^2)}{V_j}\longrightarrow B(c^2x)
+\]
+uniformly for bounded real $x$. In particular some basis at
+\emph{exactly} that distance has squared inverse norm at most
+$(c^2/\xi+o(1))rm$.
+\end{theorem}
+
+\begin{proof}
+For every fixed integer $h$, $p_{j+h}/p_j\to1$. Here is a proof
+of the local estimate. For independent Bernoulli summands with
+probabilities $q_i$, the absolute value of the characteristic
+function at $t\in[-\pi,\pi]$ is at most
+$\exp(-2\sigma^2\sin^2(t/2))$, by multiplying the squared moduli
+$1-4 q_i(1-q_i)\sin^2(t/2)$. At $t=y/\sigma$ the centered
+characteristic function tends to $e^{-y^2/2}$ for fixed $y$.
+Indeed each centered summand has absolute third moment at most
+its variance, so the sum of the third-order errors is
+$O(|y|^3/\sigma)$ and the largest second-order term tends to
+zero. Fourier inversion on the integers, with the change of
+variables to $y$, now gives
+$\sigma p_{j+h}\to1/\sqrt{2\pi}$ by dominated convergence,
+using $e^{-2y^2/\pi^2}$ as majorant.
+
+For fixed $\ell$ divide the coefficient formula by $V_j R^{2\ell}$.
+Replace $V_a/V_j$ by $(1+o(1))z^{e-d}$. Each term is bounded by
+a constant depending on $\ell,c$ times
+\[
+       \frac{u^{d+\ell-e} r^{\ell-d}m^e z^{e-d}}{(rm)^\ell}
+         =(u/m)^{\ell-d}(u/r)^e .
+\]
+Only $d=\ell,e=0$ survives. Its exact binomial factor is
+$\binom{j+\ell}\ell^2$, so the limit of the normalized coefficient
+is $c^{2\ell}/(\ell!)^2$. All the normalized polynomials have
+positive roots for sufficiently large indices. Their coefficients
+in $-x$ are therefore elementary symmetric functions of positive
+reciprocal roots. The first coefficient is bounded, say by $M$,
+so the coefficient at $\ell$ is at most $M^\ell/\ell!$.
+This gives the asserted local uniform convergence.
+Use any $0<x<\xi/c^2$ in Theorem~\ref{th:shell} and then take
+the limit from below.
+\end{proof}
+
+\begin{corollary}\label{cor:shelllimit}
+Suppose $k\to\infty$ and $b(U)\ge \delta rm$ for a fixed $\delta>0$.
+For every choice of reference bases, on every sequence
+$1\ll u\ll k$ in the sense $u\to\infty$, $u/k\to0$,
+\[
+ \liminf\frac{d(u)}u\ge\sqrt{\xi\delta},\qquad
+ \liminf\frac{\norm T_*}{R\log k}\ge\frac{2\sqrt{\xi\delta}}{\pi}.
+\]
+Moreover, for all sequences $j\to\infty$, $j=o(k)$,
+\[
+ \liminf\frac{(j+1)^2 V_{j+1}}{rm V_j}\ \ge\ \xi\delta .
+\]
+\end{corollary}
+\begin{proof}
+The tilted bound already gives $\liminf d(u)/u\ge\sqrt\delta$.
+Take a subsequence with finite limit $c$ of this ratio. Choose a
+fixed $C>1$ with $C\sqrt\delta>c+1$. Term by term,
+\[
+          d(Cu)-d(u)\le(C^2-1)\sigma^2.
+\]
+The left side is at least $(1-o(1))u$, so Theorem~\ref{th:shelllimit}
+applies at the nearest integer and gives $\delta\le c^2/\xi$.
+The nuclear norm conclusion follows by the same integration as in
+Section~\ref{sec:tilted}, using uniformity on
+$[\log k,k/\log k]$ by the sequential assertion.
+
+For the ratio conclusion use Theorem~\ref{th:radial} and its
+recurrence, with $D=\delta rm-1$. They give positivity through
+$j+1$ and $(j+1)^2 V_{j+1}/(rm V_j)\ge(\delta-o(1))/2$.
+Pass to a subsequence where that ratio tends to a finite limit $a$.
+Put $u=R\sqrt{V_j/V_{j+1}}$. Then $u\sim j/\sqrt a$ and
+$p_j=p_{j+1}$ are modal probabilities. Indeed Bernoulli sums are
+log-concave with interval support. This follows by successively
+convolving with $(1-q,q)$, since for a log-concave sequence $f$
+the mixed term in the log-concavity difference is
+$f_i f_{i-1}-f_{i-2}f_{i+1}\ge0$.
+By Chebyshev's inequality and $\sigma^2\le d(u)$, the modal
+probability is at least a constant times $(1+\sqrt{d(u)})^{-1}$.
+Thus $(j-d(u))^2p_j\le d(u)$ gives $j/d(u)\to1$, since
+$d(u)\to\infty$. Apply the first conclusion at this $u$ to get
+$\sqrt a\ge\sqrt{\xi\delta}$.
+\end{proof}
+
+These conclusions constrain any sequence that would keep the
+squared inverse norm of order $rm$. They do not exclude such a
+sequence. In particular the factor $\xi$ improves a necessary
+spectral condition and does not multiply the unconditional
+constant of Theorem~\ref{th:flags}.
+

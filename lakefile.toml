@@ -1,6 +1,6 @@
 name = "Mathematics"
 version = "0.1.0"
-defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27", "PF01", "RE03", "SP03", "AC11", "MF25"]
+defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27", "PF01", "RE03", "SP03", "AC11", "MF25", "RA18"]
 
 [[require]]
 name = "TauCeti"
@@ -47,3 +47,7 @@ globs = ["MathlibExt.+"]
 [[lean_lib]]
 name = "MF25"
 srcDir = "polynomial-evaluation/lean"
+
+[[lean_lib]]
+name = "RA18"
+srcDir = "gtz-selection/lean"

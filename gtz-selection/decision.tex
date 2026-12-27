@@ -1,0 +1,291 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype,xcolor}
+\usepackage[margin=1.12in]{geometry}
+\definecolor{ink}{RGB}{19,66,88}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Finite tests and asymptotic transfer for real square-submatrix selection},
+ pdfauthor={OpenAI Codex, research draft}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathsf T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\en}[2]{\norm{#1_{#2}}^2}
+\newcommand{\lean}[1]{{\small\path{#1}}}
+\setlength{\emergencystretch}{1em}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.18em #1}}
+\newcommand{\gtz}{\mathrm{GTZ}}
+\newcommand{\lift}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gtzshort}{}
+\title[Finite tests and asymptotic transfer]{Finite tests and asymptotic transfer for real\\square-submatrix selection}
+\author{OpenAI Codex}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 15A12, 65F35. Secondary 14P10, 68V20}
+\keywords{row selection, Parseval frames, elimination, integer certificates, formal proof}
+\begin{document}
+\begin{abstract}
+Let $t(r,n)$ be the largest possible value, over real $n$-row
+isometries with $r$ columns, of the least inverse spectral norm
+of a square row basis. We prove that $t(r,n)^2/n$ converges
+at fixed rank to an algebraic constant $C_r$, with an explicit
+error bound. The assertion $t(r,n)\le\sqrt n$ for every $n>r$
+at a prescribed rank is equivalent to the absence of bounded
+integer certificates at a single, explicitly given row count.
+As both rank and corank tend to infinity, the normalized square
+converges to $\sup_r C_r$ irrespective of aspect ratio.
+The same limit holds with exactly equal row lengths. The central
+case uses two groups of auxiliary variables to transfer arbitrary
+examples to equal-length frames with twice as many rows as columns. If
+there is any real failure, then beyond an effective threshold
+depending on the least failing rank, all dimensions fail except
+for fixed ranges next to rank zero and corank zero.
+The proofs include a Lean 4 decision procedure at fixed rank.
+The search size precludes brute force in the outstanding cases.
+The unrestricted conjecture remains unresolved.
+\end{abstract}
+\maketitle
+\enlargethispage{4pt}
+\section{The row selection problem}\label{sec:rank}
+
+Consider a real matrix $U\in\R^{n\times r}$ with $U^\T U=I_r$
+and $1\le r<n$. For $S\subseteq\{1,\ldots,n\}$ of cardinality
+$r$, let $U_S$ consist of those rows. Put
+\[
+ b(U)=\min_{\det U_S\ne0}\norm{U_S^{-1}}_2^2,\qquad
+ t(r,n)^2=\max_{U^\T U=I_r}b(U).
+\]
+Here and below the inverse norm is the Euclidean operator norm.
+The maximum exists. Indeed $b(U)$ is the reciprocal of the
+maximum over all $S$ of the least eigenvalue of $U_S^\T U_S$.
+The denominator is continuous and positive on the compact space
+of isometries. In this notation the real conjecture of Goreinov,
+Tyrtyshnikov and Zamarashkin \cite{gtz,catalog} is
+\begin{equation}\label{eq:gtz}
+                  t(r,n)^2\le n.
+\end{equation}
+
+The central question here is how a failure at one pair of
+dimensions constrains other pairs. Theorem~\ref{th:aspect} shows
+that proving the correct asymptotic constant on just the sizes
+$(2k,k)$ suffices. Theorem~\ref{th:exact-half} shows that at
+these sizes one may additionally require every squared row length
+to be exactly $1/2$. Its extension to all fixed rational ratios
+is Theorem~\ref{th:rational-flat}, and
+Theorem~\ref{th:flat-all} treats arbitrary sequences with both
+rank and corank tending to infinity. Theorem~\ref{th:dichotomy} gives an eventual
+classification conditional on failure. Neither result assumes
+that any failure exists. Theorems~\ref{th:height} and
+\ref{th:cutoff} remove the unbounded number of rows at fixed
+rank by bounding the degree and coefficients of an annihilating
+polynomial and then rounding with a guaranteed margin.
+
+
+\subsection{Context and normalization}
+
+The real rank-two and weighted rank-two results are due to
+Sengupta and Pautov \cite{sp} and Sun \cite{sun}.
+Abdul-Hadi \cite{hadi} addressed the real six-row case, and
+Acevedo, Blekherman, Debus, Lee and Riener \cite{ace} treat
+six and seven rows by local positive semidefiniteness.
+See also Nesterenko \cite{nest1,nest4}, Petkov \cite{petkov}
+and Evko \cite{evko}. Holden \cite{holden} disproved the
+complex extension by a recursive construction. The complement
+operation used in that work and the compression of weighted
+instances in \cite{sun,evko} inform our approach. We work over
+the reals throughout. We do not use the small-dimensional
+calculations in the proofs.
+
+For a full-column-rank matrix $A$ with rows $a_i^\T$, put
+$U=A(A^\T A)^{-1/2}$. Then $U^\T U=I$. Congruence by
+$(A^\T A)^{1/2}$ gives, for $b>0$,
+\[
+ b U_S^\T U_S\succeq I
+ \qquad\Longleftrightarrow\qquad
+ b A_S^\T A_S\succeq A^\T A .
+\]
+For a square selection the left side is equivalent to
+invertibility and $\norm{U_S^{-1}}_2^2\le b$. Thus a strict
+counterexample at any fixed size can be certified by rational
+$A$ and rational negative probes, one for every $S$. Indeed
+in a real counterexample choose a negative direction for each
+test at $b=n$. Full column rank and these finitely many strict
+inequalities persist on an open neighborhood of the matrix
+and probes. Rational points are dense there. The quantitative
+problem is to bound the size of a certificate without first
+knowing the size or margin of a counterexample.
+
+We write $\mathcal M_r(s)$ for the following property. For every
+matrix with $r$ columns and finitely many rows and all nonnegative
+weights $w_i$ of sum at most $s$, some set $S$ of at most $r$
+rows satisfies
+\[
+ G_S=\sum_{i\in S}a_i a_i^\T\succeq H_w=\sum_i w_i a_i a_i^\T .
+\]
+This is a statement about actual rows and their covariance.
+A basic operation is to change the weights keeping $H_w$ fixed.
+When the outer products of the positively weighted rows are
+dependent, take a dependence with sum of coefficients nonpositive.
+Move along it up to the first vanishing weight, reducing the
+support without increasing the total mass. Repetition leaves
+at most $\binom{r+1}{2}$ rows.
+
+\subsection{Complementation and endpoint examples}
+
+Complete $U$ to an orthogonal matrix $[U\ V]$. For $|S|=r$,
+\[
+ \lambda_{\min}(U_S U_S^\T)=1-\norm{V_S}_2^2
+       =\lambda_{\min}(V_{S^c}^\T V_{S^c}).
+\]
+Hence $t(r,n)=t(n-r,n)$. For the classical upper bound
+choose $U_S$ of largest absolute determinant. Cramer's rule
+bounds every entry of $U_{S^c}U_S^{-1}$ by one in absolute
+value. Its operator norm squared is at most its squared
+Frobenius norm $r(n-r)$. The identity
+$\norm{U_S^{-1}x}^2=\norm{x}^2+\norm{U_{S^c}U_S^{-1}x}^2$
+then gives $t(r,n)^2\le 1+r(n-r)$.
+
+
+For completeness, a repeated simplex gives $t(r,n)\ge\sqrt n$ at
+all sizes (compare \cite{holden,nest4}). Partition $n$ into $r+1$
+positive multiplicities $m_i$ and set $d_i=\sqrt{m_i(n-m_i)}$.
+Take $m_i$ copies of $e_i^\T/d_i$ for $i\le r$ and $m_{r+1}$ copies
+of $-\one^\T/d_{r+1}$. Denote this full-rank matrix by $A$ and
+normalize it to the isometry $U=A(A^\T A)^{-1/2}$. Since this
+invertible column change preserves the image, the values $z_i$
+on the distinct row types of $U$ range over the hyperplane $\sum_i d_i z_i=0$. Every basis omits
+one type $j$. Its threshold inequality is
+\[
+ m_jz_j^2\le\sum_{i\ne j}(n-m_i)z_i^2 .
+\]
+Cauchy--Schwarz gives this with equality attainable, since
+$\sum_{i\ne j}d_i^2/(n-m_i)=n-m_j$ and we can take
+$z_i=d_i/(n-m_i)$ for $i\ne j$. Thus every nonsingular basis of
+this isometry has squared inverse norm exactly $n$.
+
+\input{asymptotic}
+\section{Effective tests at a prescribed rank}\label{sec:effective}
+\input{seven_height}
+\input{cutoff}
+\input{aspect}
+\input{aspect_refine}
+\input{equal_transfer}
+\input{surplus}
+\input{completion}
+\input{pair_threshold}
+\input{symmetric_blocks}
+\input{rational_flat}
+\input{flat_all}
+
+
+\section{Scope of the formal results}
+
+The accompanying Lean 4 development defines
+\lean{RA18.Conjecture} with universal quantification over the
+dimensions and the real isometry. Theorems
+\lean{RA18.floor_iff_inverse}, \lean{RA18.normalize_iff} and
+\lean{RA18.universal_iff} verify the inverse, normalization and
+rational statements. \lean{RA18.Simplex.exact_selection}
+checks the repeated simplex construction.
+The minimax definition uses the infimum of guaranteed squared
+inverse bounds, with the endpoint checked in
+\lean{RA18.t_sq_le_iff}. The compactness argument identifying
+this infimum with the maximum above is given on paper.
+The individual numerical height bounds in Theorem~\ref{th:height}
+are a conventional proof. The alternative bounds in
+Theorem~\ref{th:cutoff} and the resulting decision equivalence
+are formalized without an external computation hypothesis.
+Neither direction of the equivalence in
+\lean{RA18.Height.decision_all} settles the truth of its two
+sides. A proof of the unrestricted inequality or an explicit
+real counterexample is still required.
+
+\subsection*{Acknowledgments}
+The use of complementary subspaces owes much to Sidney Holden's
+work. The real small-dimensional results and the weighted
+reductions cited in Section~\ref{sec:rank} motivated the focus
+on a finite support. No endorsement is implied.
+
+\section*{Declaration of AI assistance}
+
+GPT-6, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments. No independent human
+verification has been recorded for this draft.
+
+\begin{thebibliography}{99}
+\bibitem{hadi}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/paper.pdf}{Computer-assisted proof for the real $(6,3)$ GTZ problem},
+pinned manuscript, 2026.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/452}{Catalogue review and submission}.
+
+\bibitem{ace}
+J.~Acevedo, G.~Blekherman, S.~Debus, S.~Lee and C.~Riener,
+\emph{Eigenvalues of locally positive semidefinite matrices:
+Frames, Grassmannians, Graphs, and the GTZ Conjecture},
+\arx{2612.26932}, 2026.
+
+\bibitem{bpr}
+S.~Basu, R.~Pollack and M.-F.~Roy,
+\href{https://doi.org/10.1007/3-540-33099-2}{\emph{Algorithms in Real
+Algebraic Geometry}}, 2nd ed., Springer, 2006, chapter on quantifier
+elimination.
+
+\bibitem{evko}
+G.~Evko, \href{https://github.com/GrigoryEvko/gtz}{GTZ, Lean formalization
+of reductions of the conjecture}, GitHub repository, consulted
+December 26, 2026.
+
+\bibitem{gtz}
+S.~A.~Goreinov, E.~E.~Tyrtyshnikov and N.~L.~Zamarashkin,
+\href{https://doi.org/10.1016/S0024-3795(96)00301-1}{\emph{A theory of
+pseudoskeleton approximations}}, Linear Algebra Appl. \textbf{261}
+(1997), 1--21.
+
+\bibitem{holden}
+S.~Holden, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-ra18-2026-09-13/manuscript/ra18.tex}{\emph{A recursive counterexample to the complex extension
+in RA-18}}, OpenProblemsInNLA, September 13, 2026.
+
+\bibitem{nest1}
+Y.~Nesterenko, \emph{Submatrices with the best-bounded inverses:
+revisiting the hypothesis}, \arx{2303.07492}, 2023.
+
+\bibitem{nest4}
+Y.~Nesterenko, \emph{About subspaces the most deviating from the
+coordinate ones}, \arx{2511.02387}, 2025.
+
+\bibitem{catalog}
+OpenProblemsInNLA,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/randomized-and-low-rank-approximation/RA-18/README.md}{RA-18, The Goreinov--Tyrtyshnikov--Zamarashkin conjecture on
+square-submatrix inverse norms}, consulted December 26, 2026.
+
+\bibitem{petkov}
+S.~Petkov,
+\href{https://hexagonmath.org/2612.02360v1}{\emph{Constructive square-root
+upper bounds for the real Goreinov--Tyrtyshnikov--Zamarashkin conjecture at
+ranks three through six}}, Hexagon 2612.02360v1, 2026.
+\href{https://github.com/SamPetkov/gtz-cjs-lean}{Code and proofs}.
+
+\bibitem{sp}
+R.~Sengupta and M.~Pautov, \emph{On the submatrices with the
+best-bounded inverses}, \arx{2604.05944}, 2026.
+
+\bibitem{sun}
+B.~Sun, \emph{Selecting $2\times 2$ submatrices with optimally
+bounded inverses}, \arx{2611.34506}, 2026.
+
+\end{thebibliography}
+\end{document}

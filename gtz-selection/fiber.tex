@@ -1,0 +1,190 @@
+\subsection{Six continuous parameters and roots of quartics}
+\label{sec:fiber}
+
+We can avoid a continuous search in one more coordinate, with a small
+uniform bound on the number of algebraic choices. We give two versions.
+The shorter list uses the global minimum. A longer test decides
+feasibility on an individual fiber, including all boundary cases.
+
+\begin{theorem}\label{th:fiber}
+A real rank-three failure at some row count exists if and only if the
+following test succeeds. Choose one of the $123$ signings of
+Corollary~\ref{cor:seven-short} and six real parameters, allowing the
+projective poles specified below. Test the inequalities of
+Theorem~\ref{th:seven} at the following finite list in the last parameter.
+\begin{enumerate}
+\item If $b>0$, use at most nine values, given by the roots of four
+quadratics and one affine polynomial.
+\item If $b=0$, use at most seventeen values, given by one pole and
+the roots of six quadratics and one quartic.
+\end{enumerate}
+Use only real roots of nonzero polynomials, including multiple roots.
+The degrees indicated are upper bounds. The coefficients are rational
+functions of the six inputs with rational coefficients.
+\end{theorem}
+
+\begin{proof}
+We keep the common sign convention of Theorem~\ref{th:pentad}.
+Write $S=\sum x_j$. At any passing point $L$ may be computed at
+any vertex $i$ by $R^2=L I_6$ in that theorem. The reconstructed
+total mass is
+\[
+                          s=3-\frac{S}{2\sqrt L}.
+\]
+In particular minimizing mass is equivalent to maximizing $S^2/L$.
+Each passing point gives a feasible point in Theorem~\ref{th:curvature}
+by the normalization in Lemma~\ref{lem:uncovered}. Thus if a failure
+exists, some map attains the globally least mass in that theorem,
+and no passing point of any map gives a smaller one.
+
+\emph{One affine parameter available.}
+Select the first unused pair $ij$ and write $t=G_{ij}$, keeping the
+other six parameters fixed as in Theorem~\ref{th:seven}. There are
+four possibly varying determinants, each quadratic. Each cycle sum is
+affine in $t$, and $f_i,f_j$ are constant. Set $S_*=S$ and
+\[
+ L_*=u_i^2+x_i\sum_{k\ne i}x_k G_{ik}^2.
+\]
+These have degrees at most one and two respectively. The choice
+of sign is forced by $f_i$, which cannot vanish on a passing fiber.
+
+\emph{No affine parameter available.}
+For each of the $38$ signings there is a vertex $i$ in just four
+designated triples, whose link is a tree. This means that the pairs
+obtained by deleting $i$ from its four triples form the edges of a
+tree on the other five vertices. The check is to try each vertex,
+count edges and test connectivity, as in \path{experiments/fiber.py}.
+Take the first such $i$. The other four designated triples are
+reducible since reducibility passes to subfamilies. On the ten edges
+avoiding $i$, use six free phases in edge order and solve the four
+relations in reverse order of removal. On the tree start at the first
+vertex $r$ and set $z_{ir}=z$. Solving~\eqref{eq:seventorus}
+successively away from the root gives
+\[
+ z_{ij}=c_j z^{\delta_j},\qquad |c_j|=1,\quad
+ \delta_j=\pm1,\qquad c_r=1,\quad\delta_r=1 .
+\]
+This parametrizes all the same solutions of the eight phase equations.
+Changing $z$ to $-z$ switches the sign at $i$ by diagonal congruence.
+It leaves all principal determinants and cycle products unchanged.
+Consequently put $z=(1+\mathrm i t)/\sqrt{1+t^2}$ for real $t$
+and also test the pole $z=\mathrm i$. With $Q=1+t^2$ put
+\[
+       A_j=\Re c_j-\delta_j t\Im c_j,\qquad G_{ij}=A_j/\sqrt Q .
+\]
+The six nondesignated determinants through $i$ are tested by
+quadratics
+\[
+       Q(1-G_{jk}^2)-A_j^2-A_k^2+2G_{jk} A_j A_k .
+\]
+All other determinants are fixed. The pentad $f_i$ is again
+constant. Every other pentad and every six-cycle sum, multiplied
+by $Q$, has degree at most two because each cycle through $i$
+uses two incident edges. Set
+\[
+ S_*=QS,\qquad L_*=(Qu_i)^2+
+             x_i\sum_{j\ne i}(Qx_j) A_j^2 .
+\]
+These have degrees at most two and four respectively. Here $L_*=Q^2L$
+on passing points. All tests extend to the pole by homogenizing at
+the indicated degrees.
+
+\emph{Candidate values.}
+In both cases take all real roots of the nonzero varying determinant
+polynomials and of the following polynomial if nonzero,
+\[
+                 D=2 S_*' L_*-S_* L_*'.
+\]
+The top term cancels, giving the claimed degree bounds of one
+and four. Include the pole in the second case.
+
+Suppose a global minimum occurs in this fiber. The test is complete
+if the pole is such a point. Otherwise the nonempty set of finite
+parameters attaining that minimum is compact, as we now verify.
+All reconstructed minimizers have masses and slacks $P_{jj}-w_j$
+uniformly bounded below by a positive number, by precisely the
+compactness argument in Lemma~\ref{lem:uncovered}. Thus the free
+affine entry, if used, is bounded by the normalized projection
+formula. In either case
+\[
+         2\sqrt L\ \ge\ 2\sqrt L(P_{ii}-w_i)=|f_i|>0
+\]
+with constant right side. Along a convergent sequence, allowing
+a limit at a projective pole, the inverse formulas extend, since
+the cycle sums have limits and the denominator stays away from zero.
+At the pole use the simultaneous sign switch if necessary. The
+positive lower bounds on the slacks and masses imply the strict
+sign and lower tests at the limit, and the mass remains strictly
+below one. The nonpositive determinant conditions are closed.
+A pole limit would therefore be a passing minimum. This proves
+compactness in the finite line when needed.
+
+Take the smallest real parameter attaining the global minimum.
+Unless it is a listed determinant root, the inequalities remain true
+on a neighborhood, since all scalar tests are strict and identically
+zero determinants impose no restriction. The derivative of
+$S_*^2/L_*$ is $S_* D/L_*^2$, so $D$ vanishes there at the
+chosen point. If $D$ vanished identically the quotient would be
+constant on that neighborhood by the mean value theorem, contrary
+to the choice of the smallest parameter. This proves the necessary
+direction. Sufficiency follows from Theorem~\ref{th:seven} since
+every successful test reconstructs a failure.
+\end{proof}
+
+\paragraph{A decision on any fixed fiber.}
+For this variant use the varying determinant polynomials, the six
+$x_j$, the six $y_j=x_j+u_j$, $L$, $S^2-16L$ and the six
+$L-y_j^2$, clearing the positive denominators as above. Every
+polynomial has degree at most four. For each nonzero polynomial
+test at every real root and immediately to the left and right using
+the sign of the first nonvanishing derivative and the parity of its
+order. Also test zero and any pole. Indeed on each interval between
+consecutive distinct roots of the entire list, also on the two
+exterior intervals, all signs are constant. With no roots the value
+at zero suffices. This longer list makes no assumption about
+attainment of a global minimum on the fiber.
+
+For rational inputs \path{experiments/fiber.py} implements this decision
+over fractions. It forms coefficient lists by polynomial products.
+For clarity, to evaluate the sign of $q$ at a single isolated root
+of $p$ it takes sign variations of the negative remainder sequence
+starting at $p$ and the remainder of $p'q$ modulo $p$. The left
+variation minus the right variation is the desired sign. Indeed
+common factors may first be cancelled as they do not change
+variations at the endpoints, chosen off the zeros of $p$. Internal
+zeros then have opposite neighbors by the remainder identity, and
+the last term is constant. At a root $\alpha$ of multiplicity $k$
+the ratio of the second term to the first has principal part
+$k q(\alpha)/(t-\alpha)$, so the first pair loses exactly
+$\operatorname{sgn} q(\alpha)$ variations across it, with no loss
+if the pole cancels. An identically zero remainder gives zero.
+Taking $q=1$ counts distinct roots, so splitting at rational
+nonroots inside a Cauchy bound suffices for isolation.
+
+The rational base tuple
+$(1/4,-2/5,3/7,4/3,-5/9,6/11)$ gave no passing point on any of
+the $123$ entire fibers. In the affine case place the remaining
+affine input, if any, last. The computation made $15\,168$ sign
+tests at or beside roots. This sample supplies no exclusion on
+other base tuples.
+
+\paragraph{Verification scope.}
+In \lean{RA18.Seven.Fiber}, \lean{candidate} proves the smallest
+maximizer argument given the compact maximizing level set and
+the stated differentiability, openness and positivity assumptions.
+The coefficient cancellations, derivative formulas and finite
+root count are checked separately, including
+\lean{numerator}, \lean{affine} and \lean{finite_candidates}.
+The geometric compactness argument, the specializations to the
+charts and the rational sign computations are outside Lean.
+
+\paragraph{Discovery experiment.}
+Two runs of \path{experiments/seven_search.py} used trigonometric
+coordinates on all $570$ maps and analytic derivatives in
+\path{experiments/seven_opt.cpp}. They attempted $3420$ and
+$27\,360$ constrained local optimizations. Some reported small
+positive numerical slacks. The independent rational reconstruction
+in \path{experiments/seven_recheck.py} rejected all twenty archived
+rounded record points. In particular the sign of a small numerical
+slack does not certify a real counterexample.
+

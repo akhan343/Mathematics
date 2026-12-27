@@ -1,5 +1,9 @@
 # A degree obstruction for polynomial evaluation with a fixed product budget
 
+**December 26 update.** The [verified formula and sharp deficit](sharp/README.md) project proves the Xu–Wang equivalent $m^2-d(m)\sim(\ln 2)m^2/\ln m$ in this model. It adds an executable sum and product for every budget, superadditivity for positive budgets, a refined eventual construction and upper bounds $d(8)\le56$ and $d(9)\le72$. The numerical decision at six remains open. [Paper](sharp/sharp.pdf) · [Lean](sharp/Transfer.lean) · [Axiom audit](sharp/logs/axioms.txt) · [Source archive](mf25-source.zip). The new development has its own Lake project inside `sharp`. Use its [build instructions](sharp/README.md#reproduction) for these theorems.
+
+**December 21 follow-up.** [The second-order deficit in polynomial evaluation](frontier/frontier.pdf) gives a conventional proof draft for $m^2-d(m)=\Theta(m^2/\log m)$, a finite arithmetic formula and bounds at budgets 7 through 10. [Verification scope and reproduction](frontier/README.md) explain which results are checked by Lean and which use external proofs. The exact choices at six and seven remain open. The logs in this directory concern the earlier paper. [Current audit](frontier/logs/audit.txt) · [Latest axiom log](frontier/logs/axioms.txt) · [Combined source archive](mf25-source.zip).
+
 **MF-25 Conjecture 1 is false.** For every $m\ge19$, the Lean development proves
 $$
 d(m)\le m(m-1)-1.
@@ -20,7 +24,7 @@ Use the supplied Lean toolchain via elan and the pinned Lake manifest. The stand
 ./check.sh
 ```
 
-This builds `MF25`, audits every declaration of the eight local modules, prints the principal axiom dependencies, and checks the integer and rational computations. It needs Python 3 with only the standard library. The first build needs the pinned Lean dependencies. With a fresh checkout, `lake exe cache get` at the Lake root can populate the Mathlib cache.
+This builds `MF25`, audits the local Lean declarations, prints the principal axiom dependencies, and checks the integer and rational computations. It needs Python 3 with only the standard library. The first build needs the pinned Lean dependencies. With a fresh checkout, `lake exe cache get` at the Lake root can populate the Mathlib cache.
 
 The separate Lean commands at the Lake root are
 

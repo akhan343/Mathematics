@@ -1,0 +1,34 @@
+\subsection{A neighborhood of the tetrahedron}\label{sec:near}
+
+Consider a finite isotropic family of unit directions $a_i$ in
+$\R^3$, with masses $d_i\ge0$ of sum three. Call a triple good
+if its three outer products sum to at least $I_3/3$.
+Compress to at most six directions, as in Theorem~\ref{th:recompress}.
+The unit lengths keep the total mass three. With at most five
+directions the weighted theorem in corank at most two applies to the
+weights $d_i/3$. Hence in a failure there are six directions.
+
+Choose three rows with largest squared determinant $D$, and let
+$G$ be their Gram matrix. Change row signs and order so that
+\[
+ G_{23}=-X_1,\quad G_{13}=-X_2,\quad G_{12}=-X_3,
+ \qquad X_1\ge X_2\ge |X_3|.
+\]
+For a triple of unit vectors with inner products $x,y,z$, set
+$F=x^2+y^2+z^2-3xyz$. If one pair has correlation strictly below
+$2/3$ in magnitude, the triple is good exactly when $F\le4/9$,
+by taking a Schur complement in its Gram matrix minus $I_3/3$.
+For our chosen triple some pair meets this strict bound, since
+$D\ge12/25$ and the trace is three. Indeed, if all magnitudes
+are at least $2/3$, then $D\le(1-X_1^2)(1-X_2^2)\le25/81$.
+In a failure,
+\[
+ X_1^2+X_2^2+X_3^2+3X_1X_2X_3>4/9,
+\]
+so $X_1>1/3$. Decimals below are exact rationals.
+
+\begin{proposition}\label{prop:near}
+If $X_1\le1/3+1/2000$, a good triple exists.
+\end{proposition}
+
+\input{near_axis}

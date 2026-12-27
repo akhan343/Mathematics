@@ -1,0 +1,105 @@
+\section{Three further estimates for the cubic}\label{sec:relaxed}
+
+For the passage to rank four, we will use two estimates for the
+same cubic. Theorem~\ref{th:fourth} controls the original polynomial.
+Reducing the magnitude of its cubic coefficient allows a longer
+interval. To prove this we change the operator used in the trace
+inequality of Lemma~\ref{lem:fourthbounds}. We then apply this
+change to the original cubic and to a third version with increased
+quadratic coefficient.
+
+\subsection{Reducing the magnitude of the cubic coefficient}
+
+\begin{lemma}\label{lem:relaxed}
+Under the hypotheses of Theorem~\ref{th:fourth},
+\[
+ \Phi(T,R,s)+\tfrac34s^3(\det R)^2>0
+ \qquad(0\le s\le11/12).
+\]
+\end{lemma}
+\begin{proof}
+Set $s=11/12$ and take $C=tR$ for any $0\le t\le1$. Write
+\[
+ \Psi=\Phi(T,C,s)+\tfrac34 s^3(\det C)^2.
+\]
+Use the notation of Section~\ref{sec:fourth}, evaluating $c,h,Y_0,Z_0$
+at this new value of $s$. Subtract a rank-one operator from $Y$,
+putting $\widetilde Y=Y-sB^{\otimes2}$. Then
+\begin{align*}
+ \widetilde Y B&=YB-suB,\\
+ \tr(K\widetilde Y^2)&=\tr(KY^2)-2s\ip H{YB}+s^2u\ip B H.
+\end{align*}
+This change retains part of the dependence on $H$ that would be
+lost by bounding $\tr(KY^2)$ directly. Define
+\begin{align*}
+ \widetilde h&=h+\tfrac34s^3(x-y)^3
+                +8sy\big(N-mL-c(L-m)\big),\\
+ Y_1&=Y_0+12s^2y,\qquad Z_1=Z_0-12s^2ym,\\
+ \widetilde q&=xy(Y_1^2N+2Y_1Z_1L+Z_1^2).
+\end{align*}
+For $u>0$, substituting the two operator identities and
+$YB=H+\tfrac32saU+(su/2-c)B$ into the scalar reduction in
+Section~\ref{sec:fourth} gives
+\begin{align*}
+ u(\Psi-\widetilde h)-a\ip U{Y_1H+Z_1B}
+  ={}&\tfrac14s^3u\big((x-y)^3-(\det C)^2\big)\\
+     &+\tfrac23\big(u\tr(K\widetilde Y^2)
+                       -m\norm{\widetilde YB}_F^2\big)\ge0 .
+\end{align*}
+The inequality follows from Lemma~\ref{lem:fourthbounds} since
+$\widetilde Y$ is self-adjoint. By Cauchy--Schwarz and
+$\norm U_F^2=u^2/6$, the square of the inner product term on
+the left, including the factor $a$, is at most $u^2\widetilde q$.
+Hence $\Psi\ge\widetilde h-\sqrt{\widetilde q}$. If $u=0$ then
+$B=U=H=G=0$ and $m=L=N=\widetilde q=0$. The same bound follows
+from Lemma~\ref{lem:fourthsquare} and $\tr(KY^2)\ge0$.
+
+For completeness, apply the substitutions, degree-six bases and
+bisection rule of Lemma~\ref{lem:fourthbern} to $\widetilde h$ and
+$\widetilde f=\widetilde h^2-\widetilde q$. The degrees in $n$
+are at most one and two, respectively. The exact counts are as
+follows, with $D=55\,296$.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Polynomial in $x,p,l$ & Scale & Final boxes & Strict inequalities\\
+\midrule
+$\widetilde h(0)$ & $D$ & 3 & 1029\\
+$\widetilde h(1)$ & $D$ & 1 & 343\\
+$\widetilde f(0)$ & $D^2$ & 6 & 2058\\
+$4\widetilde f(1/2)-\widetilde f(0)-\widetilde f(1)$
+  & $D^2$ & 5 & 1715\\
+$\widetilde f(1)$ & $D^2$ & 2 & 686\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check uses \lean{experiments/fourth.py --relaxed} and the
+Lean theorem \lean{RA18.Fourth.Relax.cube_pos}. Thus
+$\widetilde h>0$ and $\widetilde f>0$, proving $\Psi>0$.
+Since $\Phi(T,tR,s)=\Phi(T,R,st^2)$ and
+$s^3(\det(tR))^2=(st^2)^3(\det R)^2$, this covers the full interval.
+\end{proof}
+
+\begin{corollary}\label{cor:relaxed}
+Suppose $\sum_i d_i a_i a_i^\T=I_3$ with $d_i>0$, and let $F$
+contain all indices of nonzero rows. Put $b=\sum_{i\in F}d_i$
+and define
+\[
+ p_3(z)=\sum_{|S|=3}\Big(\prod_{i\in S}d_i\Big)
+    \det(A_S^\T A_S)\det(A_S^\T A_S-zI_3).
+\]
+Then $p_3(z)+\tfrac34z^3>0$ whenever $0\le bz\le11/12$.
+\end{corollary}
+\begin{proof}
+On $F$ apply Lemma~\ref{lem:lewis} with probabilities $d_i/b$.
+If the change of columns is $M$, the new covariance is
+$R=M^\T M/b$. By Lemma~\ref{lem:fourthavg} and congruence of
+the two determinants, we have
+\[
+ b^3\big(\Phi(T,R,bz)+\tfrac34(bz)^3(\det R)^2\big)
+   =(\det M)^4\big(p_3(z)+\tfrac34z^3\big).
+\]
+Triples meeting the complement of $F$ have zero contribution.
+The claim follows from Lemma~\ref{lem:relaxed}, since $b>0$ and
+$M$ is invertible. The Lean statement is \lean{RA18.Volume.relaxed_base}.
+\end{proof}

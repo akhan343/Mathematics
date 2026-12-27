@@ -1,0 +1,114 @@
+\subsection{Pairs unused by the contacts}\label{sec:dualunused}
+
+Let $G$ be the normalized shifted projection at a minimum in
+Theorem~\ref{th:curvature}. Use the pentads $f_i$ and the
+six-cycle sums $h_i$ of Theorem~\ref{th:pentad}. A pair is unused
+if no contact contains both its labels.
+
+\begin{lemma}\label{lem:uncovered}
+Among mass minimizers choose one with the largest number of
+contacts. If $01$ is unused, hold all entries except
+$t=G_{01}=G_{10}$ fixed. Write
+\[
+  S(t)=\sum_i f_i(t),\qquad
+  L(t)=h_0(t)^2+ f_0(t)\sum_{j\ne0} f_j(t)G_{0j}(t)^2 .
+\]
+Then $S$ is affine and $L(t)=a t^2+b t+c$ with
+$a>0$ and $4ac-b^2>0$.
+\end{lemma}
+\begin{proof}
+The cycle polynomials are affine in an individual entry.
+Here $f_0,f_1$ are constant, so $a=(h'_0)^2+f_0 f_1>0$.
+Fix the sign $\epsilon$ from Theorem~\ref{th:pentad}.
+Near the given parameter the converse construction there gives
+positive masses, and the contact blocks of $G$ are unchanged.
+Strict negative tests persist on the other triples. Hence the
+actual parameter locally maximizes
+\[
+      J(t)=\epsilon S(t)/\sqrt{L(t)},
+\]
+since the mass equals $3-J(t)/2$. At a stationary point
+$J''=-J(4ac-b^2)/(4L^2)$, so $4ac-b^2\ge0$.
+
+In case of equality, $\sqrt L$ is affine near the point,
+and stationarity makes $J$ constant there. Continue in $t$ on the
+maximal open interval containing the point on which $L>0$, all
+$\epsilon f_i$ and the reconstructed masses are positive, and
+all originally omitted triples have a negative test. The quotient
+remains constant there. Thus every reconstructed configuration is
+a mass minimizer throughout the interval.
+
+We justify compactness along this continuation. From any
+reconstructed projection $P$ and positive $W=\diag(w)$, choose an
+orthonormal basis matrix $U$ for its range, take $W^{-1/2}U$ as
+design and reorthonormalize its columns. This gives the original
+projection after weighting and is a minimizer by congruence.
+The set of all such normalized minimizers lies in the compact
+set of minimizers of Theorem~\ref{th:curvature}. Every mass is
+strictly positive there. Thus the corresponding projections
+depend continuously on the designs and masses, and
+$P_{ii}-w_i$ is bounded away from zero by the strict positivity
+in Section~\ref{sec:signcontact}. It follows that $t$ is bounded.
+Moreover $P_{00}-w_0=\epsilon f_0/(2\sqrt L)$ is at most one
+and $f_0$ is a nonzero constant, so $L$ stays away from zero.
+
+At a finite endpoint the inverse formulas therefore extend
+continuously, with positive masses and positive
+$\epsilon f_i=2\sqrt L(P_{ii}-w_i)$. The endpoint remains a
+minimizer. At least one originally omitted triple must have lost
+its negative test, becoming a new contact since its limit cannot
+be positive definite. All original contacts are still present.
+This contradicts maximality.
+\end{proof}
+
+\emph{Application to twelve contacts.}
+In the twelve-contact enumeration, consider the systems with an
+unused pair after removing identities with a zero pentad or an
+identically zero gap \eqref{eq:pentad-gap}.
+The program \lean{experiments/dualstress_uncovered.py}
+checks each remaining system by the following criteria.
+These are conventional and integer-arithmetic checks external to
+Lean. They do not require $|t|\le1$.
+
+There are nineteen systems in the enumeration supplied to this
+check. In each, the only unused pair is $01$ and its coordinate
+is free in the linear angular solution. In four, the signed
+involution exchanging $01,23,45$ simultaneously, with the last
+two labels negated, preserves $G$ identically. These contradict
+the symmetry argument of Theorem~\ref{th:anglecontact}.
+For the others, set aside the free coordinate, imposing the
+angular comparison only on omitted triples not containing $01$.
+The clipping procedure of Section~\ref{sec:thirteen} gives one
+empty region. In six systems $S$ vanishes identically, and in
+six more $4ac-b^2$ vanishes identically. These contradict
+Theorem~\ref{th:pentad} and Lemma~\ref{lem:uncovered},
+respectively.
+
+For the last two systems the remaining free angular coordinates
+lie in closed triangles. The same Fourier interpolation test as
+in Section~\ref{sec:thirteen} gives the following certificates.
+\begin{itemize}
+\item On the triangle with vertices $(-1,0),(-1,1),(1,1)$
+we obtain $b^2-4ac\ge0$. The test splits the lower sloping edge
+at $(0,1/2)$ and joins this point to $(-1,1)$.
+\item On the triangle with vertices $(-1,0),(-1,1),(0,1)$ put
+$B=S-4f_5-4h_5$. The four certified signs are
+\[
+ f_0\le0,\qquad f'_5\le0,\qquad B'\ge0,\qquad
+ f_5 B'-f'_5 B\ge0 ,
+\]
+where primes denote derivatives in $t$. All four expressions
+are independent of $t$. In a candidate we must have
+$\epsilon=-1$ by the first sign, hence $f_5<0$ and $B<0$
+by Theorem~\ref{th:pentad}. In fact $f'_5<0$ in every admissible case.
+Every boundary edge has an angular coordinate identically equal
+to $1$ or $-1$ at a pair required to be strict, as checked at the
+two endpoints. In the interior both successive chord expansions
+have strictly positive basis functions. A zero of $-f'_5$
+there would thus force every terminal coefficient to have zero
+real part, making this real function identically zero throughout
+the triangle. Its exact Fourier expansion has a nonzero coefficient
+after cyclotomic reduction, so linear independence of distinct
+exponentials on open sets excludes this. We obtain
+$f_5B'-f'_5 B<0$, a contradiction.
+\end{itemize}

@@ -1,0 +1,251 @@
+\subsection{Strictly positive multipliers at eight contacts}
+\label{sec:saddle-active}
+
+\begin{proposition}\label{prop:saddle-active}
+Suppose the minimum in Theorem~\ref{th:curvature} is below one and
+the fewest contacts among minimizers is eight. At any eight-contact
+minimizer, for any choice of the probes, there are multipliers in
+Proposition~\ref{prop:contact-dual} which are strictly positive
+simultaneously at all eight contacts.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{th:rankone-eight} all eight kernels are lines.
+Let $\mathcal A$ be the union of the supports of the nonnegative
+multipliers satisfying \eqref{eq:contact-stationarity}, and call
+the contacts in $\mathcal A$ active. Averaging finitely many
+multiplier vectors gives one with support $\mathcal A$.
+The paired probes on $\mathcal A$ span $\R^6$ by
+\eqref{eq:contact-parseval}, so we need to exclude six and
+seven active contacts.
+
+For either the primal or complementary incidence of a label, there
+are at least two active nonzero evaluations, and at least three if
+at most one inactive triple has that incidence. Indeed stationarity
+and orthogonal projection give a positive dependence among the
+nonzero active vectors in Proposition~\ref{prop:contact-span}.
+There is at least one such vector since the sum of the weighted
+squared evaluations on the incidence is $w_i>0$. No probe on an
+incident triple is parallel to its row, since $H_A\prec I$ and
+the selected sum of squares equals the $H_A$-value on the probe.
+A line together with one more vector cannot positively span a
+plane. This proves both assertions, also for the complementary
+system by \eqref{eq:contact-parseval} and \eqref{eq:probe-dual}.
+
+\emph{Uniqueness and a second-order test.}
+With six or seven active contacts the multipliers are unique.
+For six this follows at once from the relation criterion in
+Proposition~\ref{prop:seven-kkt} since the six paired probes form
+a basis. For seven the active primal outer products span the
+symmetric matrices. Otherwise, as all eight span, a nonzero
+symmetric variation of $H_A$ annihilating the seven tests could
+be signed to remove the eighth. This variation has trace zero
+by \eqref{eq:contact-parseval}. Realizing it in the row outer
+product basis preserves mass, contradicting the choice of eight
+contacts. Now the independence argument of
+Proposition~\ref{prop:seven-kkt} applies. In detail, a relation
+requires the participating primal probes to be parallel since
+the seven paired probes span six dimensions. Thus at most two
+can participate by outer-product spanning, and this would give
+two parallel paired probes. At each exchanged label both
+evaluations would then vanish by \eqref{eq:probe-dual}. But
+on one side the label has exactly three active incidences,
+all nonzero by the preceding paragraph.
+
+Seek a curve in designs and weights with affine mass and moving
+probes, all active tests having zero linear coefficient, every
+inactive test having nonpositive linear coefficient, and
+the active quadratic coefficients nonpositive with at least one
+strict. Such a curve is impossible. The mass has zero derivative
+by stationarity. If the eight quadratic coefficients are $g_U$,
+one can add a fixed order-two correction $t^2L$ in the design
+and weights so that
+\[
+ dF_U(L)+g_U<0\quad\text{for every contact},\qquad ds(L)<0 .
+\]
+Indeed otherwise separation as in Theorem~\ref{th:scale-response}
+gives nonnegative stationarity multipliers with
+$\sum_U\alpha_U g_U\ge0$, impossible by uniqueness. Here the
+multiplier of $ds$ is nonzero since increasing all weights
+strictly decreases all tests. The corrected variation decreases
+mass and passes every test for small $t>0$, a contradiction.
+
+\emph{The restricted variation.}
+Write $b_{\mathcal A}(T)=\sum_{U\in\mathcal A}|U\setminus T|$.
+Apply the linear construction of Lemma~\ref{lem:switch-line}
+only at the active contacts, with ten variables. A nontight
+reference $T$ with $b_{\mathcal A}(T)\le9$ thus gives a nonzero
+variation. If $b_{\mathcal A}(T)\le8$ one additional homogeneous
+linear equation is allowed. The active tests have the required
+signs, including at least one strictly negative quadratic
+coefficient. In fact equality throughout in \eqref{eq:motion}
+would force $V=0$ by spanning of the active probes and
+$\lambda=0$ at every active contact by $Q(b)<0$. Then
+\eqref{eq:change-y} and \eqref{eq:motion} would force
+$\zeta=0$, since every label has an active nonzero evaluation
+on each side.
+
+We will also use a contact $T$ with six other active contacts
+such that each label is switched exactly three times in their
+masks and all switched evaluations are nonzero. In this case
+$b_{\mathcal A}(T)=9$, and the test at $T$ stays zero automatically,
+whether or not $T$ itself is active. We claim strictness at some
+active quadratic coefficient, with only one possible exception
+in which the eighth triple has the same paired probe line as $T$.
+
+Indeed take $x$ in the kernel at $T$. The vector $b=Bx$
+is $q$ of Proposition~\ref{prop:saddle-contact} with the same
+probe normalization. On every nonempty mask $b$ must be nonzero
+somewhere on $Y_U$, since otherwise $x$ would be a null probe
+at $U$ vanishing at all switched labels. Equality throughout in
+\eqref{eq:motion} forces $V=0$ by active spanning. Then
+\eqref{eq:change-y} and \eqref{eq:motion} give exactly
+\eqref{eq:saddle-flat}, since on $X_U$ the entries of $h_U$
+are $u_i/\beta_i$ in the notation of Lemma~\ref{lem:switch-line},
+and on $Y_U$ they are $-u_i/w_i$.
+
+Apply the incidence table and column-relation argument of
+Proposition~\ref{prop:saddle-contact} to these six masks.
+Spanning holds since the active paired probes span, and the
+table requires only the switch counts and the absence of a
+complete four-set on either side. Up to the stage of the
+signed reciprocal formula the proof uses no strict tests at
+missing masks. Thus only rows 3, 5, 8 with full support or row
+2 with $J=1234$ can remain. Row 3 has a full mask, excluded
+by the identity $2\sum_i\beta_i=6$ at the end of
+Corollary~\ref{cor:saddle-eight}. In row 5 the differences
+$0235\setminus23$ and $0145\setminus15$ would force contacts
+at both $05$ and $04$. In row 8 the differences
+$1235\setminus23$ and $0245\setminus05$ would force contacts
+at both $15$ and $24$. There is only one extra contact.
+In row 2 the same positive-index argument as in
+Proposition~\ref{prop:saddle-contact} requires a contact at
+$05$. At these two exchanged labels the probe at $T$ vanishes,
+so the paired probe lines at $T$ and this eighth contact coincide,
+as claimed.
+
+\emph{Seven active contacts.}
+Their active degrees are three or four, with three labels of
+each kind. Take $T$ to consist of the labels of degree four.
+It cannot be the inactive triple since this would give $b(T)=9$,
+contrary to Corollary~\ref{cor:saddle-eight}. Every switched
+evaluation is nonzero. Use the nontight or contact variation
+above. The exception in the contact variation would let us
+split the positive multiplier at $T$ between two proportional
+test differentials, making the eighth contact active. So we
+have strictness, and we can choose the sign of the variation to
+make the inactive linear coefficient nonpositive. This gives
+the forbidden curve.
+
+\emph{Six active contacts.}
+The active degrees are two, three or four. Each label of
+degree two lies in both inactive triples, and each label of
+degree four lies in neither. The two extreme degrees occur
+equally often, at most twice each since the inactive triples
+are distinct. If each occurs once, take a triple containing
+the degree-four label and two middle labels. Among the six
+choices at most four are contacts. If each occurs twice, consider
+the four triples with both high labels and the two triples with
+one high label and both middle labels. Their ten incidences with
+high labels exceed the eight available. Thus in either case
+some nontight $T$ has active degree sum at least ten, giving
+$b_{\mathcal A}(T)\le8$. Use the spare equation to set the
+difference of the inactive linear coefficients to zero, then
+choose the sign of the variation to make both nonpositive.
+This yields the forbidden curve.
+
+Finally, if every active degree is three, choose either inactive
+triple as $T$. Each label is switched three times, all nonzero
+since at most one inactive triple has the switched membership.
+Use the contact variation, choosing its sign to control the
+other inactive test. In the exceptional case the two inactive
+differentials are positive multiples of each other. Instead
+choose any nontight $T$, which has $b_{\mathcal A}(T)=9$.
+Now one choice of sign controls both inactive derivatives.
+This finishes the contradiction.
+\end{proof}
+
+\subsection{First-order degeneracy through ten contacts}
+
+\begin{proposition}\label{prop:saddle-distinct}
+At a minimum as in Proposition~\ref{prop:contact-dual} with
+$m\le9$, suppose that every contact has nullity one. Keep
+one representative of each distinct paired probe line. The
+corresponding differentials $dF_U$ are linearly independent.
+The same conclusion holds for $m=10$ if the minimizer has
+the fewest contacts and every contact has nullity one.
+
+At a fewest-contact minimizer with $m=8$ there is at most one
+repeated line. It can occur only on a pair of adjacent triples
+exchanging labels of degree four. Thus the strictly positive
+multipliers of Proposition~\ref{prop:saddle-active} are unique
+up to splitting the multiplier of this pair, after the probes
+on it are chosen equal.
+\end{proposition}
+\begin{proof}
+Write $q_U=(x_U^\T,y_U^\T)^\T$. On any subspace spanned by paired
+probes, consider the two linear forms
+\[
+ (x,y)\longmapsto (e-w_i)a_i^\T x-d_i c_i^\T y,
+ \qquad e=0,1 ,
+\]
+for each $i$. Their zero sets together cover all paired probe
+lines. We claim that on a subspace $L$ of dimension at least two,
+not every label can have one of its two forms identically zero.
+Indeed otherwise choose one such $e_i$ per label and put
+$T=\{i:e_i=1\}$. On $L$ one has $D_T A x=DCy$, with the diagonal
+notation of Section~\ref{sec:contact-dual} also for sets of
+arbitrary size. Both projections of $L$ are injective by this
+identity. It implies
+\[
+        A^\T D_T A x=0,\qquad C^\T D_{T^c} C y=0
+\]
+by complementary multiplication and $A^\T DC=0$.
+Neither set can be empty, since its matrix would then be negative
+definite. Each matrix therefore has positive trace, yet has
+nullity at least two. Both are positive semidefinite, forcing
+both sets to have at least three labels by positive definiteness
+of the weighted total on either side. Hence $T$ is a contact
+of nullity at least two, a contradiction.
+
+Thus any two-dimensional subspace contains at most two distinct
+probe lines, by choosing a label with both forms nonzero there.
+Likewise any three-dimensional subspace contains at most four,
+by its covering pair of planes. A dependence on a set of
+$n$ distinct representatives gives \eqref{eq:dualzero} by the
+same differentiation, whether or not individual evaluations
+vanish. The participating probes span a space of dimension
+$r_0\le n/2$ by the sign partition there. Also $6\le r_0+m-n$
+by spanning, so $r_0\le m-6$. In dimension one, two or three,
+the respective bounds of one, two or four distinct lines
+contradict $n\ge2r_0$.
+
+For a fewest-contact minimizer with $m=10$ the only remaining
+possibility is $r_0=4$, $n=8$. On this four-plane both forms
+must be nonzero for \emph{each} label. Otherwise a label has no
+nonzero evaluation on one membership among the eight, since
+at all probes with that membership both forms would vanish.
+The two remaining contacts cannot supply the three nonzero
+evaluations required by Proposition~\ref{prop:contact-span}.
+Thus each label gives two covering three-planes, each with
+at most four of the eight lines. Each must cover exactly four
+with no overlap, so there are no zero evaluations on the eight
+contacts. The dependence between regular contacts now contradicts
+Theorem~\ref{th:dualcircuits}.
+
+Now assume $m=8$ with the fewest contacts. Whenever two paired
+lines agree, all exchanged coordinates vanish by
+\eqref{eq:probe-dual}. A probe has at most one zero among
+selected labels, since a single nonzero term in the kernel
+equation would give $a_i^\T H_A^{-1}a_i=1$ while $H_A\prec I$.
+The same holds on the complementary side. Thus only one exchange
+is possible and the group has size two. At each exchanged label
+there must still be at least three nonzero incidences on both
+sides by Proposition~\ref{prop:contact-span}, forcing degree four.
+Keeping only one representative per group preserves both positive
+spans, since the removed vectors are zero or positive multiples of
+retained vectors. Two repeated groups would leave at most six
+representatives with a zero evaluation on an exchanged label,
+although that label needs three nonzero evaluations on each side.
+The uniqueness claim follows by linear independence of the
+representative differentials.
+\end{proof}

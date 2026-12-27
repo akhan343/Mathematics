@@ -1,0 +1,49 @@
+\subsection{A necessary condition on the sum of singular values}
+
+Write $\norm{T}_*=\sum_i \sigma_i(T)$ for the nuclear norm. Unlike
+the spectral norm, this counts all singular values, including small ones.
+The preceding determinant bound forces growth on a range of scales.
+
+\begin{corollary}\label{cor:nuclear}
+Suppose every row basis has squared inverse norm at least $1+D$,
+where $D>0$. Let $L\ge1$ be an integer satisfying $3n(L-1)\le D$.
+For \emph{each} row basis $B=U_I$ let $T=U_{I^c}B^{-1}$. Then
+\[
+  2\pi\norm{T}_* \ \ge\ \sqrt{D/2}\log(2)\log L .
+\]
+\end{corollary}
+\begin{proof}
+Write $G=T^\T T$ and $a_i=2\sigma_i(T)/\sqrt{D/2}$, including
+zero singular values to length $r$. For any $1\le x\le L$ put
+$j=\lfloor x\rfloor$ and $t=2x/\sqrt{D/2}$. The determinant
+bound and $j!\le j^j\le x^j$ give
+\[
+ \prod_i (1+a_i^2 x^2)=\det(I+t^2G)
+ \ \ge\ (2x)^{2j}/(j!)^2 \ \ge\ 2^{2j}.
+\]
+Hence $\sum_i\log(1+a_i^2x^2)\ge x\log 2$ since $2j\ge x$.
+Divide by $x^2$ and integrate from $1$ to $L$. An antiderivative
+for each term on the left is
+\[
+ g_a(x)=2a\arctan(ax)-\frac{\log(1+a^2x^2)}x.
+\]
+We have $g_a(L)\le\pi a$ and $g_a(1)\ge0$ for $a\ge0$, the latter
+by differentiating with respect to $a$ to get $2\arctan(a)$.
+Thus $\pi\sum_i a_i\ge\log(2)\log L$, as asserted.
+\end{proof}
+
+For example, if $k=\min(r,n-r)$ tends to infinity and even
+one basis per matrix has $\norm T_*=o(\sqrt{r(n-r)}\log k)$,
+then $b(U)=o(r(n-r))$. Indeed, along a subsequence with
+$b(U)-1\ge\delta r(n-r)$, $\delta>0$, one can take
+$L=1+\lfloor\delta k/6\rfloor$ in the corollary since
+$r(n-r)\ge nk/2$. This argument leaves open the case where all
+bases have large nuclear norm. It does not give an absolute bound
+on $b(U)/n$.
+
+The scalar estimate \lean{RA18.Radial.nuclear} in Lean uses the
+sum of square roots of the eigenvalues of $G$. The combined theorem
+\lean{RA18.Radial.nuclear_bound} assumes the lower bound on each
+basis through a nonzero vector realizing at least that ratio.
+The finite-dimensional extremum is attained. The asymptotic
+consequence above is a written argument.

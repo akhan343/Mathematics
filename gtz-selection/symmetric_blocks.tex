@@ -1,0 +1,161 @@
+\subsection{A reflection and a block permutation symmetry}
+\label{sec:block-perm}
+
+Here is a particularly short equivalent statement, formalized in
+\lean{RA18.Half.reflection_conjecture}. For arbitrarily large
+integers $D$, every real symmetric orthogonal matrix $R$ of order
+$2D$ with zero diagonal has a principal block of order $D$ satisfying
+\[
+                  R_{S,S}\succeq -(1-1/D)I_D .
+\]
+Indeed $P=(I+R)/2$ is a symmetric projection of trace $D$ with
+constant diagonal $1/2$, and the correspondence is reversible.
+Apply Theorem~\ref{th:exact-half} to $P=WW^\T$ and use the
+equality of the two square Gram spectra on $S$.
+
+In fact one may impose a large permutation group on the
+projections. This permits a second reduction to real algebraic
+decision problems. The sizes of their matrices are independent
+of the number of repeated blocks. Unlike the integer cutoff,
+this argument uses quantifier elimination.
+
+For $d\ge2$ let $A,B$ be real $2d$-row isometries of rank $d$.
+For a real parameter $t>1$ impose the $2d$ equations
+\begin{equation}\label{eq:symdiag}
+ (1-1/t)\norm{A_i}^2+t^{-1}\norm{B_i}^2=1/2 .
+\end{equation}
+When $t$ is an integer, use $t$ blocks and let $J_t$ be the
+$t\times t$ matrix with every entry $1/t$. Then
+\begin{equation}\label{eq:symframe}
+ Z=(I_t-J_t)\otimes A+J_t\otimes B
+\end{equation}
+is an isometry with diagonal $1/2$ in its row projection.
+That projection is invariant under the full symmetric group
+permuting the $t$ blocks.
+
+\begin{lemma}\label{lem:symbad}
+If the real conjecture fails, some $\rho>1$ has the following
+property. For every sufficiently large $d$ and all sufficiently
+large integers $t$ depending on $d$, one can choose $A,B$ in
+\eqref{eq:symdiag} with $b(Z)>2dt\rho$.
+\end{lemma}
+\begin{proof}
+Start with a strict failure in Theorem~\ref{th:exact-half}.
+Fix $L$ large and take $N=kt$, so that $D=td_0$ where
+$d_0=k(nL+2)$. Use $t$ blocks each consisting of $k$ successive
+groups and the associated $P,Q$ observations. Each carries
+$2d_0$ rows. The projection acts separately on the constant
+and zero-sum spaces in the block coordinate. To see this
+explicitly, in the row coordinates take sums and differences
+within pairs, divided by $\sqrt2$. In those coordinates
+the $x$ part is the projection off the columns of the repeated
+parent on the $R$ sums. It is the identity on zero-sum block
+vectors on these sums, and removes exactly $k$ dimensions on
+constant block vectors. The $w$ part projects onto the constant
+block vectors on the $Q$ differences, adding $k$ dimensions
+there. The $y,z$ parts give identical local projections on every
+block, adding $2k$ dimensions per block in both modes. The
+four parts have mutually orthogonal ranges. Undoing the same
+pair coordinate change in each block therefore gives the projection
+\[
+       (I_t-J_t)\otimes AA^\T+J_t\otimes BB^\T
+\]
+for local bases of two rank-$d_0$ projections. This is exactly
+the row projection of \eqref{eq:symframe}, so the selection
+costs agree.
+
+The lower bound in Theorem~\ref{th:exact-half} tends, as first
+$t$ and then $L$ increase, to a number strictly larger than one.
+One may therefore fix $\rho'>\rho>1$ and obtain normalized cost
+above $\rho'$ for every large $L$ and then all large $t$.
+Given large $d$, use the largest $d_0\le d$ of this form.
+In both $A$ and $B$ append the same direct sum of $d-d_0$
+two-row rank-one equal-length frames. This pads $Z$ by independent
+pairs and multiplies the normalized lower bound by
+$d_0/d\to1$.
+\end{proof}
+
+\begin{theorem}\label{th:symtest}
+The following finite real algebraic sentence is defined for every
+$d\ge2$. The real conjecture holds if and only if it is true
+for an unbounded set of $d$. In that case it is true for every
+$d\ge2$.
+\end{theorem}
+
+\emph{The sentence.} For arbitrarily large \emph{real} $t$,
+for every pair $A,B$ satisfying the isometry equations and
+\eqref{eq:symdiag}, require the following certificate.
+Let $S$ range over all $4^d$ subsets of $[2d]$. Put
+$H=512d^3 4^d$. Choose multiplicities $m_S$ subject to
+\[
+ m_S\in\{0,1,\ldots,H\}\cup[H,\infty),\qquad
+ \sum_S m_S=t,\qquad \sum_S |S|m_S=dt .
+\]
+Require $m_S\le d$ when $|S|\ne d$. Put
+$v_S=\sqrt{m_S/t}$ and $\gamma=1/\sqrt{2dt}$.
+For every $m_S>1$ require
+$A_S^\T A_S\succeq\gamma^2 I_d$.
+On the direct sum of a copy of $\R^d$ for every $S$ with
+$m_S>0$, require
+\begin{equation}\label{eq:meanop}
+ \sum_{S:m_S>0}
+ \left\|A_S x_S+v_S(B-A)_S\sum_{T:m_T>0}v_T x_T\right\|^2
+ \ \ge\ \gamma^2\sum_{S:m_S>0}\norm{x_S}^2
+ \qquad\text{for all }(x_S)_S .
+\end{equation}
+The sentence has fixed finite length for fixed $d$. Use finite
+disjunctions for support and small counts, and the nonnegative
+square root equations. Arbitrarily large means that every real
+lower bound is exceeded by some such $t$.
+
+\begin{proof}
+For integral counts these tests describe the exact selection
+condition on $Z$. Write $m_S$ for the number of blocks using
+the row set $S$. Within each type split the inputs into a constant
+part and a part summing to zero. Their outputs are orthogonal
+because the global average depends only on the constant parts.
+On the zero-sum parts the operator is just a copy of $A_S$ for
+each orthonormal contrast. On the constant parts the input in
+each individual block of type $S$ is $x_S/\sqrt{m_S}$.
+The normalized aggregate output is precisely the expression
+inside the norm in \eqref{eq:meanop}.
+
+For any invertible selection the total deficit
+$\sum_{|S|<d}(d-|S|)m_S$ is at most $d$. Otherwise the direct
+sum of the local kernels would contain a nonzero vector whose
+global sum is zero, so $Z$ would send it to zero on the selection.
+Total excess equals total deficit. This proves the restriction
+on nonsquare counts and the forward implication.
+
+For the converse, by quantifier elimination over real closed
+fields \cite{bpr}, the admissible values of $t$ form a
+semialgebraic set, hence a finite union of intervals and points.
+If unbounded above it contains every sufficiently large integer.
+For such an integer $t$, keep all integral counts and round the
+others either up or down to preserve the total. This is possible
+since their fractional parts have integral sum. The rounded
+counts only change square types, so the cardinality test is
+unchanged. Support and the types having multiplicity above one
+are also unchanged. If $v'$ denotes the new vector, then
+\[
+ \norm{v'-v}^2\le\frac{4^d}{Ht}.
+\]
+Indeed the denominator in the difference of the square roots
+before division by $\sqrt t$ is at least $\sqrt H$.
+The map in \eqref{eq:meanop} is a row restriction of
+$I\otimes A+vv^\T\otimes(B-A)$ on the active types. Replacing
+$v$ by $v'$ changes the operator by at most
+$\norm{v'v'^\T-vv^\T}_2\norm{B-A}_2\le4\norm{v'-v}$ in operator norm. This is at most
+$\gamma/(4d)$. The contrast tests do not change. The rounded
+selection therefore has least singular value at least
+$\gamma(1-1/(4d))$.
+If the conjecture were false, Lemma~\ref{lem:symbad} would
+contradict this for every large $d$, since $(1-1/(4d))^{-2}\to1$.
+\end{proof}
+
+This argument uses the full isometry and diagonal constraints.
+It gives no sign decision for the general sentences.
+Lemma~\ref{lem:symbad} and Theorem~\ref{th:symtest} are written
+proofs outside Lean.
+
+\input{inertia}

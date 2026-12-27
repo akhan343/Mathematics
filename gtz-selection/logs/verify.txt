@@ -1,0 +1,10 @@
+binary128 n=12 r=8 sets=495 bases=192 pass_one=192 upper_ties=192 lower=1 upper=1 kind=bounds
+five105 n=10 r=5 sets=252 bases=160 pass_one=10 upper_ties=0 lower=56393/32768 upper=451153/262144 kind=bounds
+glue84 n=8 r=4 sets=70 bases=54 pass_one=4 upper_ties=0 lower=775961/131072 upper=1551929/262144 kind=bounds
+glue94 n=9 r=4 sets=126 bases=90 pass_one=6 upper_ties=0 lower=134503/32768 upper=16813/4096 kind=bounds
+graph126 n=12 r=6 sets=924 bases=432 pass_one=144 upper_ties=0 lower=45693/32768 upper=365555/262144 kind=bounds
+hyper83 n=8 r=3 sets=56 bases=56 pass_one=4 upper_ties=0 lower=586671/262144 upper=293339/131072 kind=bounds independent_sextuples=27
+hyper93 n=9 r=3 sets=84 bases=84 pass_one=6 upper_ties=0 lower=31289/8192 upper=125157/32768 kind=bounds independent_sextuples=81
+simplex83 n=8 r=3 sets=56 bases=32 pass_one=32 upper_ties=32 lower=1 upper=1 kind=bounds
+three94 n=9 r=4 sets=126 bases=81 pass_one=12 upper_ties=0 lower=43201/32768 upper=21601/16384 kind=bounds
+checked 9 certificates covering 2189 subsets

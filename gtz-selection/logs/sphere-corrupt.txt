@@ -1,0 +1,16 @@
+secondary audit failed after byte 0: index domain
+secondary audit failed after byte 1: tree ended too early
+secondary audit failed after byte 1: parameter box remains feasible
+secondary audit failed after byte 29: mass support
+secondary audit failed after byte 29: direction could not be excluded
+secondary audit failed after byte 29: mass support
+secondary audit failed after byte 7620: trailing or unread data
+secondary audit failed after byte 65: tree ended too early
+secondary audit failed after byte 3: fourth triangle remains feasible
+secondary audit failed after byte 32: tile nesting
+secondary audit failed after byte 2: redundant proposal grammar
+secondary audit failed after byte 7612: tree ended too early
+secondary audit failed after byte 2954: joint allowance
+secondary audit failed after byte 2954: threshold sign
+secondary audit failed after byte 2954: joint eigenvalue
+Two baseline trees and an alternative accepted, 15 invalid inputs rejected

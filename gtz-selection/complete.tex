@@ -1,0 +1,81 @@
+\section{Two deletions and one insertion}
+\label{sec:complete}
+
+A strict comparison in this section means positive definiteness of
+the selected sum minus the target $H$. No condition on the rank of
+a complementary space is needed.
+
+\begin{lemma}\label{lem:projectpair}
+Suppose $c_1,\ldots,c_{r+1}\in\R^r$ have negative inner products
+at every distinct pair. For every nonzero $y$ there are $i\ne j$ with
+\[
+ (c_i^\T y)(c_j^\T y)\le \norm y^2 c_i^\T c_j .
+\]
+\end{lemma}
+\begin{proof}
+Project the $c_i$ onto $y^\perp$. If the conclusion fails, all
+projected inner products at distinct indices are strictly negative.
+In dimension $r-1$ these $r+1$ points admit an affine dependence.
+Separating its positive and negative parts gives two nonempty sums
+of vectors with strictly positive coefficients, on disjoint index
+sets, equal to each other. Their inner product is strictly negative,
+contradicting equality.
+\end{proof}
+
+\begin{theorem}\label{th:nocomplete}
+Let $H=\sum_i w_i a_i a_i^\T\succ0$ with $w_i\ge0$ and
+$\sum_i w_i<1$, where $a_i\in\R^r$. Suppose some set $B$ of $r+1$
+indices has the property that every $r$-set in $B$ dominates $H$.
+Then some $r$-set strictly dominates $H$.
+\end{theorem}
+\begin{proof}
+Suppose there is no strict selection. Write
+$C=\sum_{i\in B}a_i a_i^\T-H$. Then $C\succeq a_i a_i^\T$
+for each $i\in B$. These vectors span since they dominate $H$,
+so $C\succ0$. Put $c_i=C^{-1/2}a_i$ for \emph{all} indices.
+Each $c_i$ with $i\in B$ is unit, since $I-c_i c_i^\T$ must
+be positive semidefinite and singular. Also
+$\sum_{i\in B}c_i c_i^\T\succ I$. In particular
+\[
+ \sum_i w_i\norm{c_i}^2
+ =\tr(C^{-1/2}HC^{-1/2})=r+1-r=1 .
+\]
+Some $y=c_k$, $k\notin B$, has $t=\norm y^2>1$.
+
+We may change the signs in $B$ to get strictly negative pairwise
+inner products. In fact their Gram matrix minus the identity has
+one negative eigenvalue and $r$ strictly positive eigenvalues,
+with all diagonal entries zero. Let $z$ span the nullspace of the
+Gram matrix. The difference is positive definite on $z^\perp$.
+Hence no $z_i$ can vanish, and the test $z_j e_i-z_i e_j$ shows
+$z_i z_j c_i^\T c_j<0$ for distinct indices. Switch by these signs.
+
+Choose $i,j$ by Lemma~\ref{lem:projectpair}. Put
+$q=-c_i^\T c_j>0$, $a=c_i^\T y$, $b=c_j^\T y$, so $ab\le-qt$.
+The selection taking $k$ and omitting $i,j$ from $B$ is strict if
+\[
+ I+yy^\T-c_i c_i^\T-c_j c_j^\T\succ0 .
+\]
+Taking a Schur complement and using $(I+yy^\T)^{-1}=I-yy^\T/(1+t)$,
+this is equivalent to positive definiteness of
+\[
+ \begin{pmatrix}
+ a^2/(1+t)&q+ab/(1+t)\\
+ q+ab/(1+t)&b^2/(1+t)
+ \end{pmatrix}.
+\]
+Its determinant is $-q^2-2qab/(1+t)\ge q^2(t-1)/(t+1)>0$
+and its diagonal is positive, as required.
+\end{proof}
+
+In rank three at a mass minimum below one there can therefore be
+no complete four-set of contacts. By complementary selection in
+Proposition~\ref{prop:contact-dual}, no pair belongs to all four
+of its possible triples either. The all-rank proof is formalized
+in \lean{RA18.Complete.no_complete}. The formal hypothesis
+\lean{Feasible} supplies a nonpositive test on every selection.
+The theorem negates \lean{GoodDeletions} on any set of size $r+1$
+under this hypothesis, positive target and mass below one.
+The proof of \lean{RA18.Complete.projected} uses a null vector
+and a representation of $y$ in the original rows in place of
+the affine dependence.

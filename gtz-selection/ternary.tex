@@ -1,0 +1,72 @@
+\subsection{A finite test for a continuum of masses}\label{sec:ternary}
+
+Write $G_J=\sum_{i\in J}a_i a_i^\T$. Suppose for every ordering
+of $m$ rows one can choose $I$ with $|I|\le r$ satisfying
+\begin{equation}\label{eq:prefix}
+ j G_I\succeq G_{S_j},\qquad j=1,\ldots,m,
+\end{equation}
+where $S_j$ is the set of the first $j$ indices in that ordering.
+Then \eqref{eq:weighted} holds for every admissible mass vector.
+Indeed order by decreasing mass, and denote the ordered masses by
+$t_1\ge\cdots\ge t_m\ge t_{m+1}=0$. The demand is
+$\sum_j(t_j-t_{j+1})G_{S_j}$, which is bounded by
+$\sum_j j(t_j-t_{j+1})G_I\preceq G_I$. Every chain of subsets
+is contained in a sequence of prefixes, by ordering the successive
+differences. This also handles ties.
+
+\begin{theorem}[Ternary rows, computer-assisted]\label{th:ternary}
+Let $A$ be any three-column matrix with entries in $\{-1,0,1\}$.
+Then \eqref{eq:weighted} holds for every nonnegative mass vector of
+sum at most one. If $A$ has full column rank, its column normalization
+satisfies the GTZ bound, with equality possible.
+\end{theorem}
+\begin{proof}
+A failure supplies six original rows by Theorem~\ref{th:ell}.
+Their outer products are independent, excluding zero rows and
+repeated rows up to sign. Changing a row sign has no effect.
+There are thirteen possibilities, obtained by selecting the
+lexicographically positive elements of $\{-1,0,1\}^3$.
+The following finite certificate finishes the proof.
+\begin{enumerate}
+\item Of $\binom{13}{6}=1716$ supports, $414$ have singular design.
+For each remaining support the file gives integers $(d,z)$ with
+$d>0$ and $M z=d\one$. In $1233$ cases the form $Q_z$ is not
+positive definite, leaving $69$ supports.
+\item For each remaining support the certificate gives a string
+of $720$ letters. Order permutations and triples lexicographically.
+A letter from A through T designates one of the twenty triples.
+For the corresponding permutation and this same triple $I$, all
+six tests \eqref{eq:prefix} hold.
+\item The verifier regenerates all supports by bit masks, checks
+the equations and determinants, decodes permutations by successive
+factorials and tests all principal minors of the integer differences.
+This checks $49680$ orders and $298080$ prefix incidences.
+\end{enumerate}
+The certificate is stored in \path{certificates/ternary/flags.json}.
+The independent program \path{experiments/ternary_check.py} uses the standard
+library and the integer determinant routines of \lean{verify.py}.
+Generation uses a different interpolation algorithm and explicit
+cubic inequalities. Thus each surviving support works for every
+mass vector, a contradiction. The eight-row example below attains
+equality.
+\end{proof}
+
+For fixed alphabet and dimension this gives a linear-time selection
+procedure in exact arithmetic. Process the rows in order, retaining at
+most six masses by the six-moment elimination. If a dependence or the
+nonpositive direction in Theorem~\ref{th:ell} removes a row, test the
+remaining triples. Otherwise order the six masses and use the stored
+choice. For full rank and uniform masses the selected rows span,
+so padding is unnecessary. The cost excludes a one-time certificate
+check independent of $n$.
+
+The prefix test has a specific limitation. Take $(0,0,3),(0,3,0)$
+and the four rows $(1,\pm2,\pm2)$ with independent signs. All rows
+have length three and the absolute design determinant is $20736$.
+Use an ordering beginning with $(0,0,3)$ and ending with $(0,3,0)$.
+Exactly ten triples pass the length-one test and six pass the
+length-five test, with none in common, as checked by the same verifier.
+Each demand separately has a selection. Thus the stronger request for
+one triple per ordering can fail on spherical data. No single mass
+vector violating GTZ follows from this calculation.
+

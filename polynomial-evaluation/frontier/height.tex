@@ -1,0 +1,37 @@
+
+\begin{corollary}\label{cor:height}
+For a program over a characteristic-zero field with algebraically
+independent coefficients through its exact output degree $r$, let
+$M$ denote the largest degree in any intermediate space. For $m\ge1$
+products, set $\Delta=m^2+1-r$. Then
+\[
+ \log_2 M\le 8\log_2(2m)+4+64\sqrt{\Delta}.
+\]
+In particular, if $r/m^2\to1$, then $M=2^{o(m)}$.
+\end{corollary}
+\begin{proof}
+Put $J=\lfloor\log_2 M\rfloor$ and $\ell=\log_2(2m)$. We may assume
+$J\ge8\ell+4$. Each active gate at most doubles the previous maximum
+degree. Thus every bin through $J$ occurs. Cut after the first visit
+to bin $\lfloor J/2\rfloor$ and denote the number of active gates so
+far by $k$. Both $k$ and $n-k$ are at least $(J-1)/2$. There are
+at least $\lfloor J/2\rfloor-2\ell\ge J/4$ early bins with pivots
+above $r$. Selecting every third bin as before gives $b\ge J/12$.
+
+Use the same late space $W$ and write $a=\dim W$. If $a\ge J/2$,
+Lemma~\ref{lem:sumset-paths} gives
+\[
+ \Delta\ge\min\{ab/12,\sqrt a\,b^2/24\}\ge J^2/3456.
+\]
+Otherwise the early-to-late column loss is at least
+$(k+2)(2(n-k)-a)\ge J^2/8$ since $n-k\ge J/2$.
+Only four kernel vectors per \emph{late} gate can overlap with this
+loss. All kernel vectors from early gates are independent modulo
+directions supported entirely in the late blocks. Therefore
+\[
+ \Delta\ge(k+2)(2(n-k)-a)-4(n-k).
+\]
+Here $a\le n-k$, so for $k\ge4$ the right side is at least
+$(k-2)(n-k)$. This is at least $J^2/16$ for $J\ge12$.
+The asserted bound follows from $\log_2 M<J+1$.
+\end{proof}

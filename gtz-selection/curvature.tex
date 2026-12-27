@@ -1,0 +1,204 @@
+\section{At least seven contacts in a rank-three obstruction}\label{sec:curvature}
+
+The six-row reduction permits a further restriction on a possible
+failure. We use the positive definite comparison at a minimum of the
+total mass. This distinction matters because equality is allowed in
+the original selection problem.
+
+\begin{theorem}\label{th:curvature}
+Suppose a real rank-three failure exists. Over all six-row real
+matrices with three orthonormal columns and all $w_i\ge0$ of sum
+at most one, minimize $s=\sum_i w_i$ subject to
+\begin{equation}\label{eq:curvature-fail}
+ G_T-H\ \text{is not positive definite for every triple }T,\qquad
+ G_T=\sum_{i\in T}a_i a_i^\T,\quad H=\sum_i w_i a_i a_i^\T ,
+\end{equation}
+where $a_i^\T$ are the rows.
+The minimum is attained and lies strictly between zero and one.
+At every minimizer the six weights are positive, the six outer
+products are independent, and there are at least seven triples $T$
+for which $G_T-H$ is positive semidefinite and singular.
+\end{theorem}
+
+\begin{proof}
+\emph{Existence and normalization.}
+Theorem~\ref{th:bounded} gives a weighted six-row failure in
+dimension three. Reducing the masses by a sufficiently small common
+factor preserves the strictly negative test on each of the finitely
+many triples. An invertible change of column coordinates preserves all
+comparisons by congruence and can restore orthonormal columns.
+The feasible set of \eqref{eq:curvature-fail} is closed in a compact
+set. A row basis precludes $s=0$, so the minimum satisfies $0<s<1$.
+
+No weight can vanish. Otherwise delete the corresponding row and
+restrict to the span $L$ of the remaining rows, of dimension $d$.
+Add a small positive mass at each remaining row, keeping the total
+below one. The weighted selection inequality holds for these five
+rows, by rank two and complementary selection for $d=3$.
+The added target is positive definite on $L$, so some $d$ retained
+rows strictly dominate the original target there. If necessary,
+complete their span using the deleted row. The resulting difference
+is positive definite on the entire space, a contradiction.
+
+The argument of \eqref{eq:rigid} applies also to
+\eqref{eq:curvature-fail}. Indeed the move there increases $H$
+in the semidefinite order, hence preserves every nonpositive
+test, and reaches a zero weight without increasing $s$.
+Thus the six outer products form a basis of the real symmetric
+matrices. The associated ellipsoid argument in
+Theorem~\ref{th:bounded} allows us to work with $\norm{a_i}=1$.
+In these coordinates $s=\tr H$. Locally we may vary the unit
+vectors $a_i$ and the symmetric matrix $H$ independently. The
+outer products remain a basis and the coefficients representing
+$H$ in this basis stay positive by continuity. Any such feasible
+perturbation could be returned to orthonormal columns by congruence.
+Hence the trace cannot decrease.
+
+\emph{Contact directions.}
+Call a triple with $G_T-H\succeq0$ a contact. It is singular by
+\eqref{eq:curvature-fail}. Choose any nonzero $x_T$ in its kernel
+for each contact. Then
+\begin{equation}\label{eq:curvature-cone}
+ I\in\operatorname{cone}\{x_Tx_T^\T:T\text{ a contact}\}.
+\end{equation}
+Otherwise separation from this closed finitely generated cone gives
+a symmetric $D$ with $\tr D<0$ and $x_T^\T D x_T\ge0$ on all
+contacts. Replacing $H$ by $H+\epsilon D$ for small $\epsilon>0$
+preserves \eqref{eq:curvature-fail} by the indicated probes and
+strict negativity on the other triples. This contradicts minimality.
+
+These chosen outer products span the symmetric matrices. Indeed,
+if $x_T^\T D x_T=0$ on all contacts, then $\tr D=0$ by
+\eqref{eq:curvature-cone}. At $H+\epsilon D$ we have another
+minimizer with no new contacts. At every surviving contact the
+same $x_T$ still has quadratic value zero, so positive semidefiniteness
+puts it in the new kernel and gives $Dx_T=0$. Applying
+\eqref{eq:curvature-cone} there to the surviving probes yields $D=0$.
+
+\emph{A local minimum on two families of vectors.}
+Suppose there are exactly six contacts, indexed by $t=1,\ldots,6$
+with triples $T_t$. The probe outer products are then a basis.
+All six coefficients in \eqref{eq:curvature-cone} are strictly
+positive. If one vanished, take $D$ whose evaluations on the
+six probes are one at that contact and zero elsewhere. Its trace
+is zero, and the preceding perturbation removes that contact,
+contradicting the spanning assertion at the new minimizer.
+Absorb square roots of the coefficients into the probes, giving
+a matrix $Y$ with columns $y_t$ such that $YY^\T=I$. Set
+$S_i=\{t:i\in T_t\}$ and $B_i=\sum_{t\in S_i}y_t y_t^\T$.
+
+For all nearby unit $a_i'$ and nearby $Y'$ with $Y'Y'^\T=I$,
+solve the six independent equations
+\[
+ (y_t')^\T H' y_t'=\sum_{i\in T_t}((a_i')^\T y_t')^2 .
+\]
+The solution is close to $H$, preserves a nonpositive test on every
+triple, and has trace $\sum_i\sum_{t\in S_i}((a_i')^\T y_t')^2$,
+where the sum ranges over all incidences $t\in S_i$.
+Consequently $(a,Y)$ is a local minimum of
+\[
+ \sum_i a_i^\T B_i a_i .
+\]
+Varying one unit vector at a time gives $B_i a_i=\lambda_i a_i$
+with $\lambda_i=\lambda_{\min}(B_i)$. Indeed stationarity gives
+the eigenvector equation, and rotation toward a smaller eigenvector
+would decrease the value. The kernel equations give
+\[
+ H=HYY^\T=\sum_i a_i a_i^\T B_i=\sum_i\lambda_i a_i a_i^\T .
+\]
+Thus $\lambda_i=w_i>0$. Each $S_i$ has at least three elements,
+and the total number of incidences is eighteen, so each has
+exactly three. The corresponding three columns $Y_{S_i}$ form
+an invertible square matrix.
+
+Define unit vectors $z_i\in\R^6$ by setting
+$(z_i)_t=y_t^\T a_i/\sqrt{w_i}$ for $t\in S_i$ and zero elsewhere.
+Then $Yz_i=\sqrt{w_i}a_i$. The pair $(Y,(z_i)_i)$ is a local
+minimum of
+\[
+ \sum_i\norm{Y z_i}^2,\qquad
+ YY^\T=I,\quad\norm{z_i}=1,\quad\operatorname{supp}z_i\subseteq S_i .
+\]
+To see this, for nearby $Y',z_i'$ take $a_i'$ in the direction
+of $v_i=(Y'_{S_i})^{-\T}(z_i')_{S_i}$. These normalized vectors
+are close to $a_i$, and Cauchy--Schwarz gives
+\[
+ \norm{(Y'_{S_i})^\T a_i'}^2=\frac1{\norm{v_i}^2}
+   \le\norm{Y'z_i'}^2
+\]
+since $v_i^\T Y'z_i'=1$. Equality holds at the original point.
+
+\emph{A coordinate variation.}
+Fix $t$ and put $P=Y^\T Y$, $\alpha=P_{tt}$,
+$c_i=(z_i)_t^2$. For small real $\tau$ let
+$D_\tau$ be the positive diagonal square root of
+$I+\tau e_t e_t^\T$. The admissible variation
+\[
+ Y'=(YD_\tau^{-2}Y^\T)^{-1/2}YD_\tau^{-1},
+ \qquad z_i'=D_\tau z_i/\norm{D_\tau z_i}
+\]
+satisfies
+\[
+ \norm{Y'z_i'}^2
+ = \frac{w_i+\dfrac{\tau}{1+(1-\alpha)\tau}
+                    (y_t^\T Yz_i)^2}{1+\tau c_i}.
+\]
+This follows by inverting $I-\tau y_t y_t^\T/(1+\tau)$.
+For $t\in S_i$ one has $(y_t^\T Y z_i)^2=w_i^2 c_i$.
+For $t\notin S_i$ the denominator is one, but the numerator
+can still vary. Summing uses the identity
+\[
+ \sum_i(y_t^\T Yz_i)^2=y_t^\T H y_t
+  =\sum_{i:t\in S_i}(y_t^\T a_i)^2=\sum_i w_i c_i .
+\]
+Put $F'=\sum_i\norm{Y'z_i'}^2$. Combining the fractions and using
+the preceding sum identity gives the exact difference
+\begin{equation}\label{eq:curvature-sign}
+ (1+(1-\alpha)\tau)(F'-s)
+ =\tau^2\sum_i\frac{w_i c_i\bigl(\alpha-1+(1-w_i)c_i\bigr)}
+                         {1+\tau c_i}.
+\end{equation}
+For $c_i>0$ the vector $(I-P)z_i$ has squared norm $1-w_i$
+and $t$-th entry $(1-w_i)(z_i)_t$. Cauchy--Schwarz against
+$(I-P)e_t$ therefore gives $(1-w_i)c_i\le1-\alpha$.
+
+At a local minimum the right side of \eqref{eq:curvature-sign}
+must be nonnegative for sufficiently small $\tau>0$.
+Every incidence with $c_i>0$ must therefore attain equality in Cauchy--Schwarz.
+In particular $(I-P)z_i$ is proportional to $(I-P)e_t$ whenever
+$(z_i)_t\ne0$. Any four columns of $Y$ span $\R^3$, since their
+four independent outer products could not lie in the
+three-dimensional space of symmetric forms on a plane. Hence any
+two of the vectors $(I-P)e_t$ are independent. Otherwise a nonzero
+vector supported on two coordinates would belong to the range of
+$Y^\T$, contradicting the spanning property of the other four
+columns. As $w_i<1$, every $(I-P)z_i$ is nonzero. It follows that
+each $z_i$ has just one nonzero coordinate.
+
+Every coordinate occurs because $y_t^\T H y_t>0$ in the preceding
+sum identity. Thus the six $z_i$ are the coordinate vectors up to
+signs and order. This gives
+$s=\sum_i\norm{Yz_i}^2=\tr(YY^\T)=3$, a contradiction.
+\end{proof}
+
+Theorem~\ref{th:curvature} as a whole is a conventional proof.
+The Lean theorem \lean{RA18.Curvature.Data.descent} checks the
+coordinate variation in projection coordinates. In this notation
+the varied projection is
+\[
+ (Y')^\T Y'=D_\tau^{-1}
+ \left(P+\frac{\tau}{1+(1-\alpha)\tau}Pe_t e_t^\T P\right)D_\tau^{-1}.
+\]
+The formal proof assumes an orthogonal projection $P$, unit probes
+$z_i$ covering every coordinate, $0<w_i<1$ with
+$\sum_i w_i<\tr P$, and pairwise independence of the columns of
+$I-P$ expressed by their two-by-two Gram determinants.
+It assumes $(Pz_i)_t=w_i(z_i)_t$ on the support of $z_i$ and
+$\sum_i(Pz_i)_t^2=\sum_i w_i(z_i)_t^2$ at every coordinate.
+Under these hypotheses it proves the exact identity
+\eqref{eq:curvature-sign} and a continuous perturbation preserving
+projection trace and all probe norms and supports, with strict
+decrease of the sum of projected squared norms.
+The derivation of these hypotheses from a six-contact minimum and
+the passage from that minimum to the local optimization problem
+are outside the formal statement.

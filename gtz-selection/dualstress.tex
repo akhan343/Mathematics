@@ -1,0 +1,321 @@
+\subsection{Both row scalings at an arbitrary number of contacts}
+\label{sec:dualscaling}
+
+Return to a minimum as in Proposition~\ref{prop:contact-dual},
+with any number $m$ of contacts. None of the probes in this
+subsection are rescaled by the multipliers. Choose any nonzero
+$x_t$ in each contact kernel and pair it with $y_t$ by
+\eqref{eq:probe-dual}. Write
+\[
+ u_{it}=a_i^\T x_t,\quad v_{it}=c_i^\T y_t,\quad
+ d_i=\sqrt{w_i(1-w_i)},\quad e_{it}=\one_{i\in T_t}.
+\]
+Set $s=\sum_i w_i$. Denote the Frobenius norm by $\norm{\cdot}_F$.
+
+\begin{theorem}\label{th:scale-response}
+For $b,\zeta\in\R^6$ impose
+\begin{equation}\label{eq:scaletangent}
+  \sum_i b_i d_i u_{it}v_{it}=\sum_i\zeta_i u_{it}^2
+             \qquad(1\le t\le m).
+\end{equation}
+Define
+\[
+  J(b)=\sum_i b_i d_i a_i c_i^\T,\quad
+  D_A(\zeta)=\sum_i\zeta_i a_i a_i^\T,\quad
+  D_C(\zeta)=\sum_i\zeta_i c_i c_i^\T,\quad
+  b'_i=-b_i-\frac{1-2w_i}{w_i(1-w_i)}\zeta_i.
+\]
+Then $\sum_i\zeta_i=0$ and
+\begin{align}
+ -(3-s)\, b^\T\zeta
+   &\ge \norm{J(b)}_F^2 + \norm{D_A(\zeta)}_F^2,
+ \label{eq:scaleA}\\
+ -(3-s)\,(b')^\T\zeta
+   &\ge \norm{J(b')}_F^2 + \norm{D_C(\zeta)}_F^2.
+ \label{eq:scaleC}
+\end{align}
+Both right sides are strictly positive unless $\zeta=0$ and $b$
+is constant. The space of possible $\zeta$ has dimension at least
+$11-m$.
+\end{theorem}
+
+\begin{proof}
+The two identities
+$(e_{it}-w_i)u_{it}=d_i v_{it}$ and
+$(1-e_{it}-w_i)v_{it}=-d_i u_{it}$
+hold by \eqref{eq:probe-dual}. Summing \eqref{eq:scaletangent}
+against the multipliers of \eqref{eq:contact-parseval} gives
+$\sum_i\zeta_i=0$.
+
+Use independent variables $r_i>0$ and $p_i>0$ for the squared
+scale of row $i$ and its product with the mass. The mass is now
+$\sum_i p_i/r_i$. Use the line
+\[
+ r_i=1+\tau b_i,\qquad p_i=w_i+\tau(w_i b_i+\zeta_i)
+\]
+with the original row directions. At contact $t$ the matrix
+$M_{T_t}$ becomes $M_{T_t}+\tau L_t$ with
+\[
+ L_t=\sum_i\bigl((e_{it}-w_i)b_i-\zeta_i\bigr)a_i a_i^\T,
+ \qquad L_t x_t=J(b)y_t-D_A(\zeta)x_t .
+\]
+In particular $x_t^\T L_t x_t=0$. The coefficient of $\tau^2$
+in the mass is $-b^\T\zeta$.
+
+The matrix $M_{T_t}$ is positive semidefinite of trace $3-s$.
+Use the moving probe $x_t-\tau L_t x_t/(3-s)$. The coefficient
+of $\tau^2$ in its contact test is at most
+$-g_t$, where $g_t=\norm{L_t x_t}^2/(3-s)$.
+For any nonnegative multipliers $\alpha_t$ giving
+\eqref{eq:contact-parseval} the sum
+\[
+ \sum_t\alpha_t g_t
+   =\frac{\norm{J(b)}_F^2+\norm{D_A(\zeta)}_F^2}{3-s}
+\]
+is independent of the multipliers.
+
+To justify the second-order inference even for dependent contact
+differentials, suppose $-b^\T\zeta$ is strictly less than this sum.
+Seek a fixed perturbation $V$ in the unrestricted $(A,w)$
+variables such that
+\[
+       dF_t(V)<g_t\quad\text{for all }t,\qquad
+       ds(V)<b^\T\zeta ,
+\]
+where $F_t=x_t^\T M_{T_t}x_t$ uses the original probe.
+If infeasible, separation of the image subspace from this open
+orthant gives nonnegative multipliers, not all zero, annihilating
+the differentials in combination and with weighted sum of the
+right sides nonpositive. The multiplier of $ds$ is positive
+because increasing every mass strictly decreases every $F_t$.
+Normalize it to one. These are exactly the stationarity equations
+\eqref{eq:contact-stationarity}, which imply
+\eqref{eq:contact-parseval} by the proof of
+Proposition~\ref{prop:contact-dual}. The assumed strict inequality
+now contradicts the nonpositive weighted sum. Thus $V$ exists.
+Adding $\tau^2 V$ to the curve in $(A,w)$ gives strictly negative
+tests on every contact for small nonzero $\tau$ and decreases the
+mass. All original strict tests persist, a contradiction. This
+proves \eqref{eq:scaleA}.
+
+For both memberships we have
+\[
+ v_{it}^2-u_{it}^2=\frac{1-2w_i}{d_i}u_{it}v_{it}.
+\]
+Consequently \eqref{eq:scaletangent} gives
+$-\sum_i b'_i d_i u_{it}v_{it}=\sum_i\zeta_i v_{it}^2$.
+This is the corresponding tangency equation with the complementary
+rows, for which the paired probes are $y_t,-x_t$. Applying the first
+part proves \eqref{eq:scaleC}.
+
+By outer-product independence either $D_A(\zeta)=0$ or
+$D_C(\zeta)=0$ forces $\zeta=0$. Also $J(b)=0$ exactly for
+constant $b$. Indeed, $\ker(C^\T D)=\operatorname{im} A$, so
+$\diag(b)A=A B$ for a real $3\times3$ matrix $B$. Every $a_i$
+is an eigenvector of $B^\T$ and they span $\R^3$.
+If there are two or more distinct eigenvalues, the span of the
+six outer products has dimension at most
+$2(2+1)/2+1=4$, impossible. Thus $B$ is scalar.
+The solution space of \eqref{eq:scaletangent} has dimension at
+least $12-m$. The kernel of projection to $\zeta$ consists exactly
+of the constant scales. This proves the dimension claim.
+\end{proof}
+
+\begin{corollary}\label{cor:scale-ranks}
+At any such minimum the $6\times m$ matrix $(u_{it}v_{it})$
+has rank five, with its unique row relation up to scale given by
+the $d_i$. Each of the four $6\times m$ matrices
+\[
+  (e_{it}u_{it}^2),\qquad ((1-e_{it})u_{it}^2),\qquad
+  (e_{it}v_{it}^2),\qquad ((1-e_{it})v_{it}^2)
+\]
+has rank six.
+\end{corollary}
+\begin{proof}
+Take $\zeta=0$ in the theorem for the first assertion.
+If $\sum_i b_i(1-e_{it})u_{it}^2=0$ for every $t$ then
+$\zeta_i=(1-w_i)b_i$ satisfies \eqref{eq:scaletangent}.
+By \eqref{eq:scaleA}, $\sum_i(1-w_i)b_i^2\le0$, forcing $b=0$.
+The complementary argument gives the same conclusion for
+$(e_{it}v_{it}^2)$. On either fixed membership the two squared
+evaluations differ only by positive row factors, proving the
+remaining assertions.
+\end{proof}
+
+\subsection{Preserving the contact blocks in local coordinates}
+\label{sec:dualchart}
+
+At a minimum, retain the notation $P$ for the projection onto
+$\operatorname{im}(W^{1/2}A)$, where $W=\diag(w)$, and put
+$x_i^*=P_{ii}-w_i>0$. Write
+\[
+ G_{ii}=1,\qquad
+ G_{ij}=P_{ij}/\sqrt{x_i^* x_j^*}\quad(i\ne j).
+\]
+A row subscript on $x_i^*$ is distinguished from a contact
+subscript on a probe $x_t$.
+
+\begin{lemma}\label{lem:dualchart}
+The fifteen entries $G_{ij}$ for $i<j$ form local smooth coordinates
+for $(P,w)$. In these coordinates one can impose a system of
+locally linear equations, after taking inverse sines on the
+coordinates with $|G_{ij}|<1$, which preserves every contact as
+a positive semidefinite block of constant rank. A contact with all
+its pair blocks positive definite requires one equation. A contact
+of rank two with a singular pair requires two equations, and a
+contact of rank one requires three. Let $\rho$ be the rank of this
+system. Then $\rho\ge6$.
+\end{lemma}
+\begin{proof}
+For a zero differential of $G$, writing
+$D_* =\diag(\dot x_i^*/(2x_i^*))$, we have
+$\dot P=D_* P+P D_*+E$ with $E$ diagonal. The tangent equation of
+the projection gives
+\[
+ P(2D_*+E)P=0,\qquad (I-P)E(I-P)=0 .
+\]
+The row outer products in any basis matrix for either three-plane
+are independent. This follows by rescaling the rows of $A$ and
+of $C$ in Proposition~\ref{prop:contact-dual}.
+Thus $E=0$ and $D_*=0$, proving injectivity. The domain has
+dimension $9+6=15$ and the inverse function theorem applies.
+
+For a contact the matrix $G_{T,T}$ is positive semidefinite and
+singular, by the square Gram comparison of
+Section~\ref{sec:signcontact}. If all pairs are positive definite,
+the angular equation \eqref{eq:contactangle} holds with fixed
+switching signs. Conversely that equation realizes the three
+switched unit vectors in a plane by successive angular gaps in
+$(0,\pi)$ summing to $2\pi$. The rank remains two. If $G_{ij}$
+is equal to $\sigma\in\{-1,1\}$ and the rank is two, fix that
+entry and require $G_{ik}=\sigma G_{jk}$ at the third row.
+This second equation is linear in the inverse sines. At rank one
+fix the three entries. These prescriptions preserve positivity and
+rank on every block, hence also for every corresponding $M_T$.
+
+Equivalently we can work with the six unit rows of $A$ and $H_A$
+as local variables. The map from these variables to $(P,w)$
+is a submersion. Indeed, for unrestricted full-rank $A$ and positive
+$w$ the map is a submersion by the ordinary graph chart for a plane.
+The six unit-length constraints can be met at the tangent level by
+adding $A B$ to $\dot A$ with $B$ symmetric, since the six row
+outer products are independent. This does not change $\dot P$ at
+fixed $w$. The variables $H_A$ and $w$ are interchangeable at fixed
+rows by the same independence. Thus any tangent vector satisfying
+the system lifts to a smooth curve satisfying it, by the submersion
+theorem. With all rows fixed, tangency implies $x_t^\T\dot H_A x_t=0$
+on every contact since $M_{T_t}$ remains nonnegative along a
+two-sided curve. The spanning result in Theorem~\ref{th:curvature}
+forces $\dot H_A=0$. Thus the system restricted to these six
+variables has rank six, as asserted.
+\end{proof}
+
+\subsection{An inertia restriction without independence of the contacts}
+\label{sec:dualindex}
+
+Choose any probes and multipliers in
+Proposition~\ref{prop:contact-dual}. Retain the $n_+$ positive
+multipliers, absorb their square roots into the probes, and reindex
+the retained contacts. Write $X,Y$ for the resulting $3\times n_+$
+matrices. Complete their rows by the rows of a $d\times n_+$
+matrix $K$, where $d=n_+-6$, to an orthonormal basis. Use $E_i$
+for the coordinate projection onto
+$S_i=\{t\le n_+:i\in T_t\}$ and set
+\[
+ Z_i=X^\T a_i,\quad z_i=E_i Z_i/\sqrt{w_i},\quad
+ \Pi_i=I-a_i a_i^\T.
+\]
+By stationarity $\norm{z_i}=1$, $Xz_i=\sqrt{w_i}a_i$ and $Kz_i=0$.
+For $f\in\R^{n_+}$ write $F=\diag(f)$, $R=XFX^\T$, $B=XFY^\T$
+and $b_i=z_i^\T Fz_i$. Extend \eqref{eq:stress} to
+\[
+ \mathcal N(f)=\tr(H_A BB^\T)
+      +\sum_i w_i b_i(a_i^\T R a_i-b_i).
+\]
+
+\begin{theorem}\label{th:dualindex}
+For $U\in\R^{3\times d}$ and arbitrary $p_i\in\R^3$, set
+\[
+ r_i=E_i\left((Y^\T B^\T+K^\T U^\T)a_i-X^\T p_i\right).
+\]
+The positive index of
+\begin{equation}\label{eq:dualindex}
+ \mathcal N(f)+\tr(H_A UU^\T)
+    +\sum_i w_i\norm{\Pi_i p_i}^2
+    -\sum_i\norm{(I-z_i z_i^\T)r_i}^2
+\end{equation}
+is at most $\rho-6$, where $\rho$ counts constraints at
+\emph{all} contacts as in Lemma~\ref{lem:dualchart}. The same
+bound holds for $\mathcal N$ alone, with no rank assumption on any
+$E_iX^\T$. In particular if all contact pairs are positive definite,
+both positive indices are at most $m-6$.
+\end{theorem}
+\begin{proof}
+Take $g=XFK^\T$, $h=g-U$ and
+\[
+ D_\tau=(I+\tau F)^{1/2},\qquad
+ L_\tau=(X+\tau hK)D_\tau^{-1},\qquad
+ X_\tau=(L_\tau L_\tau^\T)^{-1/2}L_\tau .
+\]
+Let $a_i(\tau)$ be the unit normalization of
+$(L_\tau L_\tau^\T)^{1/2}(a_i+\tau(p_i+R a_i))$.
+Its derivative is $\Pi_i(p_i+R a_i/2)$.
+For these row derivatives the existence of $\dot H_A$ satisfying
+the system of Lemma~\ref{lem:dualchart} costs at most $\rho-6$
+linear constraints, by the final rank assertion there.
+
+For derivatives satisfying these constraints the coefficient of
+$\tau^2$ in
+\[
+       \sum_i\norm{E_i X_\tau^\T a_i(\tau)}^2
+\]
+must be nonnegative. To see this, first take the actual curve of
+rows and targets preserving all contact blocks supplied by the
+lemma. Along this curve all strict tests persist for small $\tau$,
+so the trace of the target cannot decrease. Adding the nonnegative
+contact tests at the moving probes, that is, the columns of
+$X_\tau$, gives exactly the displayed sum because
+$X_\tau X_\tau^\T=I$. At zero the tests vanish. Replacing the row
+curve by $a_i(\tau)$ leaves the quadratic coefficient unchanged,
+since the first derivative of the sum with respect to the unit
+rows is zero by $X E_i X^\T a_i=w_i a_i$.
+
+Put $z_i(\tau)=D_\tau z_i/\norm{D_\tau z_i}$.
+The identities
+\[
+ (L_\tau L_\tau^\T)^{-1}
+     = I+\tau R-\tau^2(BB^\T+UU^\T)+O(\tau^3),\qquad
+ L_\tau z_i(\tau)=\frac{\sqrt{w_i}a_i}{\sqrt{1+\tau b_i}}
+\]
+follow by inserting $X^\T X+Y^\T Y+K^\T K=I$ in the expansion.
+Hence the coefficient in $\sum_i\norm{X_\tau z_i(\tau)}^2$ is
+$-\mathcal N(f)-\tr(H_A UU^\T)$.
+
+For the exact difference of the two sums, write
+$v=E_i X_\tau^\T a_i(\tau)$ and $z=z_i(\tau)$. Then
+\[
+ \norm v^2-\norm{X_\tau z}^2
+   =\norm{(I-zz^\T)v}^2
+    -\norm{(I-a_i(\tau)a_i(\tau)^\T)X_\tau z}^2 .
+\]
+Both projected vectors vanish at zero. Their derivatives are
+$-(I-z_i z_i^\T)r_i$ and $-\sqrt{w_i}\Pi_i p_i$,
+respectively. For the first derivative one uses
+$F X^\T=X^\T R+Y^\T B^\T+K^\T g^\T$.
+This proves that \eqref{eq:dualindex} is nonpositive on the
+indicated subspace of codimension at most $\rho-6$.
+
+Finally impose $r_i=0$ for all $i$. The total number of scalar
+equations added is $\sum_i |S_i|=3n_+$. Before the tangency
+constraints the number of variables is $n_++3d+18=4n_+$.
+The resulting subspace thus has dimension at least
+$n_+-(\rho-6)$. Projection onto $f$ is injective there. Indeed
+$f=0$ forces $U=0$ and $\Pi_i p_i=0$ by \eqref{eq:dualindex}.
+Then $E_i X^\T p_i=0$ implies $p_i=0$ because
+$\norm{E_iX^\T a_i}^2=w_i>0$. On the projected subspace
+$\mathcal N\le0$, proving the claim.
+\end{proof}
+
+The arguments in Sections~\ref{sec:dualscaling}--\ref{sec:dualindex}
+are conventional proofs. They give necessary conditions at an
+assumed minimum and do not establish that such a minimum is impossible.

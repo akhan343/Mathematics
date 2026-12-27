@@ -1,0 +1,31 @@
+
+\begin{corollary}\label{cor:ten-extra}
+Under the hypotheses and indexing of Theorem~\ref{th:rankone-ten},
+if $S$ is a rank-one contact then $\mathcal H$ has one of the
+following forms, up to the same symmetries.
+\[
+\begin{array}{c|l}
+ d&\mathcal H\setminus\{(2,2)\}\\\hline
+ 0&\{(0,0)\},\quad\{(0,2)\}\\
+ 1&\{(0,0),(1,1)\}
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+For the other two patterns all pairs are covered since every
+row and column has at least two singles. Apply the enumeration
+and tests from Theorem~\ref{th:rankone-ten}. The $199$ cells
+give $171$ representatives for $d=0$ and $14$ for $d=1$.
+The additional data are in \lean{experiments/plucker2tenextra.txt}.
+The integer verifier
+\lean{python3 -IB experiments/plucker2tenextra.py -j 2}
+checks the two families and all $185$ representatives, excluding
+both patterns. This calculation uses $79128$ terminal tests.
+\end{proof}
+
+The optional script \lean{experiments/plucker2ten_find.py}
+uses the search procedure from Section~\ref{sec:rankone-eleven}.
+It reuses the archived subdivisions, candidate directions and
+vertex orders. The flag \lean{--extra} selects the two additional
+patterns in Corollary~\ref{cor:ten-extra}.
+
