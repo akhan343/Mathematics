@@ -1,0 +1,2 @@
+Checked 12 integer matrices, entries in {-1,0,1}, and both infinitesimal generators.
+Checked the elimination identity.

@@ -1,0 +1,519 @@
+\section{Sharp measurement counts at a prescribed stability level}
+\label{sec:stability}
+
+The identity in Section~\ref{sec:four} leads to a quantitative question
+in every complex dimension.  How many measurements are needed to
+preserve a specified fraction of the squared distance between two
+rank-one lifts?  We normalize the operator on the entire real Hilbert
+space $\mathcal H_d$ of Hermitian matrices, with inner product
+$\langle X,Y\rangle=\tr(XY)$.  This fixes the scale even for operators
+whose most amplified direction lies outside the difference cone.
+
+Write $\mathcal D_d=\{xx^*-yy^*:x,y\in\C^d\}$.  For $m$ Hermitian
+matrices let $L(X)=(\tr(A_jX))_{j=1}^m$.  Call $c$ an
+\emph{attainable squared gain} if some such $L$ satisfies
+\begin{equation}\label{eq:stability-normalization}
+ \|LX\|_2^2\le \|X\|_F^2\quad(X\in\mathcal H_d),\qquad
+ \|LH\|_2^2\ge c\|H\|_F^2\quad(H\in\mathcal D_d).
+\end{equation}
+Every positive gain implies global phase retrieval.  The inverse from
+the measurements to the lifted matrix is then Lipschitz with constant
+at most $1/\sqrt c$.
+
+Conversely, a retrieving family in positive dimension has positive
+squared gain before rescaling.  The two closed inertia conditions
+proved below, with at most one eigenvalue of each strict sign, show
+that $\mathcal D_d$ is closed.  On its unit Frobenius section the
+continuous measurement energy attains a strictly positive minimum
+by the kernel criterion.  For fixed $m$, the maximum gain over
+ambient contractions is attained as well.  Each row has Frobenius
+norm at most one by testing that row, and the joint inequalities
+on the rows and $c\in[0,1]$ define a closed set containing the
+zero family with $c=0$.  A common positive rescaling makes any
+family contractive.  Thus positivity of the maximum is equivalent
+to unrestricted feasibility.  These statements are formalized in
+\texttt{FR11.GeneralComplexCompact} and
+\texttt{FR11.GeneralComplexMaximum}.
+
+\begin{theorem}\label{thm:stability-count}
+Let $d\ge3$, and let $\nu_2(d)$ denote the exponent of $2$ in $d$.
+The minimum number of complex Hermitian measurements attaining squared
+gain $1-2/d$ is
+\[
+ s(d)=
+ \begin{cases}
+ d^2-1,& d\text{ odd},\\
+ d^2-2\nu_2(d)-2,&d\text{ even}.
+ \end{cases}
+\]
+There is a realizing family orthonormal in $\mathcal H_d$.
+\end{theorem}
+
+Thus $s(4)=10$.  In dimension eight the same criterion requires
+$56$ measurements.  The lower bound on $s(d)$ uses the prescribed
+gain and does not give a lower bound on unrestricted retrieval.
+
+\subsection{Rigidity in the traceless kernel}
+
+A useful test for~\eqref{eq:stability-normalization} takes
+$X\in\ker L\cap\mathcal H_d$ and retains one or two of its eigenvalues
+on their respective eigenlines, setting the others to zero.  If two
+are retained we require their product to be nonpositive.  The resulting
+$H$ lies in $\mathcal D_d$ and $\langle X,H\rangle=\|H\|_F^2$.
+For every real $t$ we have
+\begin{align}
+ t^2 c\|H\|_F^2
+ &\le\|L(X-tH)\|_2^2
+ \le\|X\|_F^2+(t^2-2t)\|H\|_F^2 .
+ \label{eq:stability-kernel-test}
+\end{align}
+In particular, if $H\ne0$ and $\|X\|_F^2\le t\|H\|_F^2$, taking
+this $t$ in~\eqref{eq:stability-kernel-test} gives $c\le1-1/t$.
+
+\begin{lemma}\label{lem:stability-rigidity}
+If $m+1<d^2$, every attainable squared gain is at most $1-2/d$.
+Whenever~\eqref{eq:stability-normalization} holds with $c=1-2/d$,
+every nonzero traceless $X\in\ker L\cap\mathcal H_d$ satisfies
+$X^2=a^2 I$ for some $a>0$.
+\end{lemma}
+
+\begin{proof}
+If $m+1<d^2$, imposing the measurements and the trace leaves a nonzero
+$X$.  For any such $X$ let $a>0>b$ be its extreme eigenvalues.
+Retain one copy of each, so that $\|H\|_F^2=a^2+b^2$.  Writing
+$\lambda_i$ for all the eigenvalues and using $\sum_i\lambda_i=0$
+gives
+\[
+ \frac d2(a^2+b^2)-\|X\|_F^2
+ =\frac d2(a+b)^2+\sum_i(a-\lambda_i)(\lambda_i-b)\ge0.
+\]
+Apply~\eqref{eq:stability-kernel-test} with $t=d/2$.  At the target
+gain the displayed inequality must be an equality.  Each term on the
+right vanishes, hence $b=-a$ and every eigenvalue is $a$ or $-a$.
+\end{proof}
+
+Let $r$ be the dimension over $\R$ of the traceless Hermitian kernel.
+Choose a trace-orthogonal basis $G_1,\ldots,G_r$, scaled so that
+$\tr(G_i^2)=d$.  At the target gain the lemma and polarization imply
+\begin{equation}\label{eq:stability-clifford}
+ G_i^2=I,\qquad G_i G_j=-G_j G_i\quad(i\ne j).
+\end{equation}
+Indeed $G_iG_j+G_jG_i$ is scalar and has trace zero.  These are the
+usual Clifford relations.  We include the divisibility argument to
+make clear which part of the classical nonsingular matrix-space
+theory is needed.\footnote{For the broader matrix-space problem see
+J.~F. Adams, P.~D. Lax and R.~S. Phillips, \emph{On matrices whose real
+linear combinations are nonsingular}, Proc. Amer. Math. Soc.
+\textbf{16} (1965), 318--322, doi:10.1090/S0002-9939-1965-0179183-6.}
+
+If $r>0$, the idempotent $(I+G_1)/2$ has trace $d/2$, so $d$ is even.
+For $2k\le r$, form the commuting involutions
+$J_j=\mathrm iG_{2j-1}G_{2j}$, $1\le j\le k$, and define
+$P_0=I$, $P_j=(I+J_j)P_{j-1}/2$.  Each $P_j$ is idempotent.
+Conjugation by $G_{2j-1}$ fixes $P_{j-1}$ and negates $J_j$, giving
+$\tr(J_jP_{j-1})=0$.  Consequently $\tr P_k=d/2^k$ is an integer.
+This proves $r\le2\nu_2(d)+1$ in even dimension, while $r=0$ in odd
+dimension.  Since $d^2\le m+1+r$, we obtain the lower bound in
+Theorem~\ref{thm:stability-count}.
+
+\subsection{A sum of squares and a matching family}
+
+For odd $d$ take the empty family of generators.  For even $d=2^k b$
+with $b$ odd, start with $I_b$ and perform $k$ steps of the usual
+Pauli recursion.  Replace a family $(G_j)_j$ at each step by
+\[
+ \begin{pmatrix} I&0\\0&-I\end{pmatrix},\qquad
+ \begin{pmatrix} 0&I\\I&0\end{pmatrix},\qquad
+ \left(\begin{pmatrix}0&-\mathrm iG_j\\ \mathrm iG_j&0\end{pmatrix}\right)_j .
+\]
+Block multiplication verifies~\eqref{eq:stability-clifford}.  In
+particular, multiplying two blocks of the last type puts $G_jG_\ell$
+in both diagonal blocks.  The final $2k+1$ generators are traceless
+and Hermitian.  In either parity the generators together with $I$
+are trace orthogonal and have squared norm $d$.
+
+Use as measurements an orthonormal basis of their orthogonal
+complement.  Parseval gives the ambient contraction.  For
+$H=xx^*-yy^*$ put
+\[
+ K=xx^*+yy^*,\quad D=2H-\tr(H)I,\quad
+ g_j=\tr(G_jH),\quad B=\sum_j g_jG_j .
+\]
+Then $B^2=(\sum_j g_j^2)I=\tr(BH)I$ by anticommutation.  The
+rank-one identities $(xx^*)^2=\|x\|^2xx^*$ and
+$(yy^*)^2=\|y\|^2yy^*$ give
+\[
+ DK+KD=2\tr(K)H.
+\]
+Multiplying this identity by $D$ and by $B$, and using cyclicity of
+trace, yields
+\begin{align}
+ 0 &\le \|(D-B)x\|^2+\|(D-B)y\|^2 \notag\\
+   &= \tr\big((D-B)^2K\big) \notag\\
+   &= \tr(K)\left(2\|H\|_F^2-(\tr H)^2-\sum_j g_j^2\right).
+ \label{eq:stability-sos}
+\end{align}
+If $x$ and $y$ are not both zero, divide by $\tr K>0$.  The remaining
+case is immediate.  The squared energy discarded by the projection is
+therefore
+\[
+ \|H\|_F^2-\|LH\|_2^2
+ =\frac{(\tr H)^2+\sum_j g_j^2}{d}
+ \le\frac2d\|H\|_F^2 .
+\]
+This proves the upper bound in Theorem~\ref{thm:stability-count}.
+The orthonormal extension can be performed in real coordinates by the
+isometry $X\mapsto(\Re X_{ij}+\Im X_{ij})_{i,j}$, whose cross terms
+cancel in transposed pairs.
+
+\subsection{The optimal gain near full dimension}
+
+In odd dimensions a balanced inertia argument improves the upper
+bound in Lemma~\ref{lem:stability-rigidity}.  It also determines the
+optimal gain over an interval of measurement counts in both parities.
+
+\begin{theorem}\label{thm:stability-profile}
+Let $d\ge2$, $p=\lfloor d/2\rfloor$, $q=2p$ and
+$m_0=d^2-2\nu_2(q)-2$.  For every $m\ge m_0$, the largest attainable
+squared gain is
+\[
+ \begin{cases}
+  1,&m\ge d^2,\\
+  1-1/d,&m=d^2-1,\\
+  1-1/p,&m_0\le m\le d^2-2.
+ \end{cases}
+\]
+The upper bound $1-1/p$ holds for all $m\le d^2-2$.
+\end{theorem}
+
+\begin{proof}
+The first line follows by taking an orthonormal basis of $\mathcal H_d$
+and padding by zeros.  No gain can exceed one by the ambient
+contraction applied to any nonzero rank-one lift.
+
+When $m<d^2$ take a nonzero kernel element and retain an eigenvalue
+of greatest absolute value.  The test~\eqref{eq:stability-kernel-test}
+applies with $t=d$.  For attainment with $d^2-1$ rows, measure in an
+orthonormal basis of the traceless subspace.  The discarded squared
+energy is $(\tr H)^2/d$.  For $H=xx^*-yy^*$ the inequalities
+\[
+ H_{ii}H_{jj}-|H_{ij}|^2=-|x_i y_j-x_j y_i|^2\le0
+\]
+give $(\tr H)^2\le\|H\|_F^2$ upon summation.
+
+Now suppose $m\le d^2-2$.  The punctured Hermitian kernel is connected,
+since its real dimension before removing the origin is at least two.
+The sets of matrices having at most $p$ strictly positive or at most
+$p$ strictly negative eigenvalues are closed, exchanged by negation,
+and cover this kernel.  For closedness, divide the eigenvalues by
+$1+\|X\|_F^2$ to put them in $[-1,1]$.  Having at most $p$ positive
+coordinates is a finite union of closed conditions.  Match the
+rescaled roots to $X$ by the identity
+\[
+ \det(zI-X)=\prod_{i=1}^d\bigl(z-(1+\|X\|_F^2)u_i\bigr)
+ \qquad (z\in\C).
+\]
+Projecting this closed condition along the compact cube of $u$'s
+preserves closedness.  The negative case follows by negation.
+Both sets meet the punctured kernel and hence have a common nonzero
+member $X$ there.  Its extreme eigenvalues $a\ge0\ge b$ satisfy
+$\|X\|_F^2\le p(a^2+b^2)$.  Keeping those two eigenvalues gives the
+upper bound by~\eqref{eq:stability-kernel-test} with $t=p$.
+
+For attainment use the identity and generators from the preceding
+construction in dimension $q$, normalized by $1/\sqrt q$.  Pad these
+matrices by zero outside the leading $q$-dimensional block and measure
+in an orthonormal basis of their complement in $\mathcal H_d$.
+The leading block $H_q$ of a difference of lifts is itself such a
+difference and $\|H_q\|_F\le\|H\|_F$.  By~\eqref{eq:stability-sos} the
+discarded squared energy is at most
+$2\|H_q\|_F^2/q\le\|H\|_F^2/p$.  This uses $m_0$ rows.  Additional
+zero rows give every larger count in the third line.
+\end{proof}
+
+For $d=2,3$ the gain on the third line is zero.  For $d\ge4$ it is
+strictly positive.  The Lean proof of Theorem~\ref{thm:stability-count}
+is in \texttt{FR11.GeneralSharp}.  The argument for
+Theorem~\ref{thm:stability-profile} is in \texttt{FR11.GeneralTradeoff}.
+
+\subsection{The real bilinear objective and its exact threshold}
+\label{subsec:real-margin}
+
+Now work on the real symmetric matrices, of dimension $N=d(d+1)/2$,
+and keep the ambient contraction in~\eqref{eq:stability-normalization}.
+For a symmetric family $A$ define its squared bilinear margin by
+\[
+ \gamma(A)=\min_{\|u\|_2=\|v\|_2=1}\sum_j(u^\top A_jv)^2 .
+\]
+The input spheres are compact, and homogeneity extends the inequality
+to arbitrary pairs.  The outer maximum is also attained.  Indeed
+$\|A_j\|_F^4\le\|L A_j\|_2^2\le\|A_j\|_F^2$ for each $j$.
+The set of contractions with a claimed lower margin $g\in[0,1]$ is
+closed and bounded in the joint variables $(A,g)$, and contains
+$(0,0)$.  Testing $u=v$ shows that the margin is at most one.
+Any family can be made contractive by dividing each matrix by
+$1+\sum_j\|A_j\|_F^2$, by Cauchy--Schwarz.  Thus, in every positive
+dimension the maximum is positive exactly when $m$ rows suffice for
+unrestricted real retrieval.
+
+For $u=x+y$, $v=x-y$ and $H=xx^\top-yy^\top$ we have
+\begin{equation}\label{eq:real-margin}
+ \sum_j(u^\top A_jv)^2=\|L H\|_2^2,\qquad
+ \|u\|_2^2\|v\|_2^2=2\|H\|_F^2-(\tr H)^2 .
+\end{equation}
+Both identities follow by expansion.
+
+\begin{theorem}\label{thm:real-margin}
+For $d\ge3$ put $k=\nu_2(d)$ and define
+\[
+ r(d)=
+ \begin{cases}
+ 0,& k=0,\\
+ 2k+1,& k>0,\ k\equiv0\pmod4,\\
+ 2k,& k\equiv1\pmod4,\\
+ 2k-1,& k\equiv2,3\pmod4.
+ \end{cases}
+ \qquad s_{\R}(d)=N-r(d)-1.
+\]
+The least number of rows attaining
+$\gamma(A)\ge (1-2/d)/2$ is $s_{\R}(d)$.  This is also the least number
+attaining squared gain $1-2/d$ on all real differences of lifts.
+Moreover, for $m\ge s_{\R}(d)$ the maximum of $\gamma(A)$ is
+\[
+ \begin{cases}
+ (1-2/d)/2,& s_{\R}(d)\le m\le N-2,\\
+ 1/2,& m\ge N-1 .
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+For the lower bound on the count it suffices to assume the bilinear
+margin, by~\eqref{eq:real-margin}.  As before, take any nonzero
+traceless kernel element $X$ with extreme eigenvalues $a>0>b$ and
+unit eigenvectors $e,f$ for them.  This time set
+$H=ee^\top-ff^\top$, so $\tr H=0$ and $\|H\|_F^2=2$.  Testing $X-tH$
+gives
+\[
+ 4\gamma(A)t^2+2t(a-b)-2t^2
+ \le\|X\|_F^2\le\frac d4(a-b)^2.
+\]
+The last inequality follows by subtracting $\|X\|_F^2$ from the
+right side, which gives
+$d(a+b)^2/4+\sum_i(a-\lambda_i)(\lambda_i-b)$.
+At $t=d(a-b)/4$ this forces $\gamma(A)\le(1-2/d)/2$.  Equality again
+forces $X^2=a^2I$.  Thus the traceless kernel has a basis of
+real symmetric involutions satisfying~\eqref{eq:stability-clifford}.
+
+We record the real divisibility correction in detail.  If the
+traceless kernel is nonzero then $d$ is even.  Denote the number of
+generators by $r$.  The complex argument gives $r\le2k+1$.  Suppose
+$r\ge2k$.  Use the same complex projection $P=P_k$ as before and put
+$T=G_1G_3\cdots G_{2k-1}$.  The matrix $T$ is real,
+$T\overline P=PT$ and $T^2=(-1)^{k(k-1)/2}I$.  Indeed each $J_j$
+changes sign on commuting past $T$, as it does under conjugation of
+its entries.  If $k\equiv2,3\pmod4$, we have $T^2=-I$.
+If $k\equiv1\pmod4$ and $r\ge2k+1$, replacing $T$ by $G_{2k+1}T$
+likewise gives square $-I$ and preserves the intertwining relation.
+
+Both possibilities contradict the odd rank $d/2^k$ of $P$.  To see
+this, factor $P=UV$ through its range so that $VU=I$.  Then
+$M=VT\overline U$ satisfies
+\[
+ M\overline M=VT\overline P TU=-I.
+\]
+Determinants would give $|\det M|^2=-1$.  Thus $r\le r(d)$, which
+yields the claimed lower bound by rank-nullity.
+
+For a real construction use tensor words in the four letters
+\[
+ 0=I_2,\qquad 1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ 2=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ 3=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The following lists give the generators in the first four even
+power-of-two dimensions, a word denoting the tensor product of its
+letters.
+\[
+\begin{array}{c|l}
+ 2 & 1,\ 2\\
+ 4 & 01,\ 02,\ 33\\
+ 8 & 001,\ 002,\ 033,\ 313,\ 323\\
+ 16 & 0001,\ 0002,\ 0033,\ 0313,\ 1323,\ 2323,\ 3023,\ 3113,\ 3213
+\end{array}
+\]
+Each word contains an even number of letters $3$, and each pair in a
+row differs at an odd number of positions where both letters are
+nonzero.  These two checks prove symmetry, square one and
+anticommutation, since distinct nonidentity letters anticommute.
+If $F_0,\ldots,F_8$ are the size-sixteen matrices, replace any
+family $(G_j)$ by
+\[
+ (F_i\otimes I)_{1\le i\le8},\qquad (F_0\otimes G_j)_j .
+\]
+This multiplies the dimension by sixteen and adds eight generators,
+as required by the formula for $r(d)$.  Tensor with the identity in
+the odd factor of $d$.  Each generator is traceless by conjugating
+it by a different one.  In odd dimension use the empty family.
+
+Use an orthonormal basis of the complement of these generators and
+the identity.  Formula~\eqref{eq:stability-sos}, applied to real
+matrices, proves the lifted gain, which gives the bilinear margin
+by~\eqref{eq:real-margin}.  Pad with zero rows as necessary.
+For $m\le N-2$ a nonzero traceless kernel element always exists and
+the preceding upper bound on the margin applies.  For $m\ge N-1$,
+measuring in an orthonormal basis of the traceless subspace gives
+$\|LH\|_2^2=\|H\|_F^2-(\tr H)^2/d$, which attains margin $1/2$.
+The ambient contraction on $ee^\top-ff^\top$ for orthogonal unit
+vectors precludes a larger value.
+\end{proof}
+
+\subsection{The real profiles near full dimension}
+\label{subsec:real-profile}
+
+\begin{theorem}\label{thm:real-profile}
+Let $d\ge3$, $N=d(d+1)/2$, $p=\lfloor d/2\rfloor$, $q=2p$ and
+$m_0=N-r(q)-1$, where $r$ is given by Theorem~\ref{thm:real-margin}.
+For every $m\ge m_0$ the optimal squared gain on real differences of
+lifts is
+\[
+ \begin{cases}
+ 1, &m\ge N,\\
+ 1-1/d,&m=N-1,\\
+ 1-1/p,&m_0\le m\le N-2.
+ \end{cases}
+\]
+For odd $d$ the optimal squared bilinear margin on this interval is
+\[
+ \begin{cases}
+ 1/2,&m\ge N-1,\\[2pt]
+ \displaystyle\frac12-\frac{1}{d-1/(d-2)},&m=N-2,\\[5pt]
+ \displaystyle\frac12-\frac{1}{d-1},&m_0\le m\le N-3.
+ \end{cases}
+\]
+The last line of each formula is also an upper bound below $m_0$.
+\end{theorem}
+
+\begin{proof}
+For the lifted problem repeat the proof of
+Theorem~\ref{thm:stability-profile} on the real symmetric space,
+using the real generators above in dimension $q$.  All inertia
+conditions and the retained eigenlines can be taken over $\R$ by
+orthogonal diagonalization.  The punctured kernel is connected when
+$m\le N-2$ by its real dimension.  This proves the lifted formula.
+
+Suppose now that $d$ is odd.  For $m\le N-2$ choose a nonzero real
+symmetric kernel element $X$ such that
+\[
+ \tr X = a+b,\qquad a=\lambda_{\max}(X),\quad b=\lambda_{\min}(X).
+\]
+The difference between the two sides is continuous and odd on the
+connected punctured kernel, so it vanishes somewhere.  For continuity,
+the extreme eigenvalues are the extrema of $v^\top Xv$ over the
+compact unit sphere.  In particular $|\lambda_{\max}(X)-
+\lambda_{\max}(Y)|\le\|X-Y\|_F$, and similarly for the minimum.
+If $m\le N-3$ the same argument works in the traceless kernel,
+so we may also require $a+b=0$.
+
+The $n=d-2$ eigenvalues left after deleting one copy of $a,b$ sum
+to zero.  Hence $a\ge0\ge b$, with $a>b$ since $X\ne0$.  Among
+the remaining eigenvalues let $l$ be the positive count, $h=n-l$
+and $T$ their total positive mass.  The total negative mass in
+absolute value is also $T$.  Thus
+\[
+ T\le la,\qquad T\le-hb,\qquad nT\le lh(a-b).
+\]
+Their sum of squares is at most $(a-b)T$.  As $n$ is odd,
+$4lh\le n^2-1$.  If $a+b=0$ we have the further estimate
+$T\le(n-1)a/2$.  Adding back $a^2+b^2$ gives
+\[
+  4\|X\|_F^2\le W(a-b)^2+2(a+b)^2,\qquad
+  W=\begin{cases}
+      d-1/(d-2),&m=N-2,\\
+      d-1,&m\le N-3.
+    \end{cases}
+\]
+Let $H$ be supported on the two extreme eigenlines with entries
+$u=(a+b)/2+W(a-b)/4$, $v=(a+b)/2-W(a-b)/4$.
+Since $W\ge2$, $u\ge0\ge v$.  By~\eqref{eq:real-margin},
+\[
+ \gamma(A)(u-v)^2\le\|L(X-H)\|_2^2
+ \le \|X\|_F^2-2(au+bv)+u^2+v^2 .
+\]
+Substituting gives $\gamma(A)\le1/2-1/W$.
+
+For $m_0\le m\le N-3$ the lifted formula achieves this bound by
+\eqref{eq:real-margin}.  For $m\ge N-1$ use
+Theorem~\ref{thm:real-margin}.  At $m=N-2$ take
+$G=\operatorname{diag}(I_{p+1},-I_p)$ and discard the orthonormal pair
+\[
+ I/\sqrt d,\qquad (dG-I)/\sqrt{d(d^2-1)}.
+\]
+The rows are an orthonormal basis of their complement.
+For $H=xx^\top-yy^\top$ set $t=\tr H$, $v=\tr(GH)$,
+$S=2\|H\|_F^2-t^2$.  Then $v=(x+y)^\top G(x-y)$ gives $v^2\le S$
+by Cauchy--Schwarz.  Write $D=d(d-2)-1$, so $W=D/(d-2)$.
+The exact residual after discarding the two rows is
+\begin{align*}
+ \|LH\|_2^2-(1/2-1/W)S
+ &=\frac{t^2}2+\frac S W-\frac{t^2}{d}
+   -\frac{(dv-t)^2}{d(d^2-1)}\\
+ &=\frac{S-v^2}{W}+\frac{(Dt+2v)^2}{2D(d^2-1)}\ge0.
+\end{align*}
+This proves attainment also at the exceptional count.
+\end{proof}
+
+For instance the optimal squared bilinear margins in dimension seven
+at $25,26,27$ rows are respectively $1/3,6/17,1/2$.
+The Lean proofs are in \texttt{FR11.GeneralRealCompression}
+and \texttt{FR11.GeneralRealTradeoff}.
+
+\subsection{A bound for smaller measurement counts}
+
+\begin{proposition}\label{prop:real-margin-average}
+For every such real contraction and $d\ge2$,
+\[
+ \gamma(A)\le\frac{m}{(d-1)(d+2)}.
+\]
+For $d\ge3$ and $m\le N-2$ one has the stronger bound
+\[
+ \gamma(A)\le\frac{m}{(d-1)(d+2)+4/(d-2)} .
+\]
+\end{proposition}
+\begin{proof}
+Write $g=\gamma(A)$.  In any orthonormal basis, testing $(e_i,e_j)$
+and $(e_i+e_j,e_i-e_j)$ for $i\ne j$ gives
+\[
+ \sum_\ell(A_\ell)_{ij}^2\ge g,\qquad
+ E_{ij}:=\sum_\ell((A_\ell)_{ii}-(A_\ell)_{jj})^2-4g\ge0.
+\]
+Set $E_{ii}=0$.  Multiply the first inequality by $2d$, add the
+diagonal differences and sum over ordered $i\ne j$.  The result is
+\[
+  2d(d-1)(d+2)g+\sum_{i,j}E_{ij}
+  \le\sum_\ell\bigl(2d\|A_\ell\|_F^2-2(\tr A_\ell)^2\bigr)
+  \le2dm,
+\]
+proving the first bound.
+
+If $m\le N-2$, choose an eigenbasis of a unit Frobenius norm traceless
+kernel element with eigenvalues $f_i$.  For each $\ell$ set
+$b_i=(A_\ell)_{ii}$.  Since $\sum_i f_i=\sum_i f_i b_i=0$,
+expansion gives $\sum_{i,j}f_i f_j(b_i-b_j)^2=0$.  It follows that
+$\sum_{i,j} f_i f_j E_{ij}=4g$.  For $i\ne j$, Cauchy--Schwarz
+applied to $f$ and $e_i+e_j-(2/d)\mathbf 1$ gives
+\[
+ 4 f_i f_j\le(f_i+f_j)^2\le2-4/d.
+\]
+Thus $4g\le (d-2)\sum_{i,j} E_{ij}/(2d)$.  Substitution in the
+first estimate proves the improved bound.
+\end{proof}
+
+For example $s_{\R}(7)=27$ and $s_{\R}(8)=30$.
+For $(d,m)=(7,11),(7,12),(8,12)$ the respective upper bounds on
+the squared bilinear margin are $55/274$, $30/137$ and $9/53$.
+These estimates allow positive margins.  The unrestricted question
+in dimension seven remains open.
+The formal results are in \texttt{FR11.GeneralRealSharp},
+\texttt{FR11.GeneralBilinear}, \texttt{FR11.GeneralDeficit} and
+\texttt{FR11.GeneralMaximum}.

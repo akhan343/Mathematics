@@ -1,0 +1,7 @@
+Integer path
+Passed 14 cases including integer Bareiss comparisons, sparse selection and order 462
+Rejected 20 malformed or false cases
+Accelerated path
+Passed 14 cases including integer Bareiss comparisons, sparse selection and order 462
+Rejected 20 malformed or false cases
+Order 1716, 3 cases, 0.0911 seconds per case

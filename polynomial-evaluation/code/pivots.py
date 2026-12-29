@@ -1,4 +1,4 @@
-"""Degree bookkeeping with no packages. See mf25.tex, sections 3 and 5.
+"""Degree bookkeeping with no packages. See degree-obstruction.tex, sections 3 and 5.
 
 First enumerate strict schedules ending at 32 and the duplicate doublings.
 Second, overapproximate *chronological* echelon histories. Even if a degree

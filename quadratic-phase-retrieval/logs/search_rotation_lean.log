@@ -1,0 +1,49 @@
+ℹ [18321/18346] Replayed FR11.Fan
+info: lean/FR11/Fan.lean:50:0: 'FR11.Fan.SymmetricMap.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/Fan.lean:51:0: 'FR11.Fan.SymmetricMap.lower_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/Fan.lean:52:0: 'FR11.Fan.lower_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/Fan.lean:53:0: 'FR11.Fan.lower_power_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/Fan.lean:54:0: 'FR11.Fan.seven_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/Fan.lean:55:0: 'FR11.Fan.eight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18323/18346] Replayed FR11.FanExact
+info: lean/FR11/FanExact.lean:152:0: 'FR11.Fan.family_retrieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanExact.lean:153:0: 'FR11.Fan.real_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanExact.lean:154:0: 'FR11.Fan.paired_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanExact.lean:155:0: 'FR11.Fan.exact_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanExact.lean:156:0: 'FR11.Fan.exact_power_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanExact.lean:157:0: 'FR11.Fan.exact_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanExact.lean:158:0: 'FR11.Fan.exact_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18327/18346] Replayed FR11.FanRank
+info: lean/FR11/FanRank.lean:128:0: 'FR11.Fan.rectangle_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanRank.lean:129:0: 'FR11.Fan.combinations_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanRank.lean:130:0: 'FR11.Fan.common_kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18329/18346] Replayed FR11.FanRows
+info: lean/FR11/FanRows.lean:95:0: 'FR11.Fan.rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanRows.lean:96:0: 'FR11.Fan.rank_budget_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanRows.lean:97:0: 'FR11.Fan.rank_one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/FanRows.lean:98:0: 'FR11.Fan.rank_two_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18333/18346] Replayed FR11.RotationRank
+info: lean/FR11/RotationRank.lean:115:0: 'FR11.Rotation.rectangle_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/RotationRank.lean:116:0: 'FR11.Rotation.even_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18335/18346] Replayed FR11.RotationMixed
+info: lean/FR11/RotationMixed.lean:119:0: 'FR11.Rotation.low_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/RotationMixed.lean:120:0: 'FR11.Rotation.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18337/18346] Replayed FR11.RotationFour
+info: lean/FR11/RotationFour.lean:99:0: 'FR11.Rotation.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/RotationFour.lean:100:0: 'FR11.Rotation.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18339/18346] Replayed FR11.Rotation
+info: lean/FR11/Rotation.lean:98:0: 'FR11.Rotation.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/Rotation.lean:99:0: 'FR11.Rotation.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18341/18346] Replayed FR11.RotationSpace
+info: lean/FR11/RotationSpace.lean:95:0: 'FR11.Rotation.span_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/RotationSpace.lean:96:0: 'FR11.Rotation.group_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18343/18346] Replayed FR11.RotationFinite
+info: lean/FR11/RotationFinite.lean:101:0: 'FR11.Rotation.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/RotationFinite.lean:102:0: 'FR11.Rotation.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18345/18346] Built FR11.RotationExample (10s)
+info: lean/FR11/RotationExample.lean:176:0: 'FR11.Rotation.Example.retrieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/RotationExample.lean:177:0: 'FR11.Rotation.Example.hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/RotationExample.lean:220:0: 'FR11.Rotation.Example.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/RotationExample.lean:221:0: 'FR11.Rotation.Example.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/RotationExample.lean:247:0: 'FR11.Rotation.Example.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18346 jobs).

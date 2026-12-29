@@ -1,0 +1,79 @@
+\subsection{A coordinate criterion amenable to formal proof}
+Identify the tensor coordinates with words of length $d$ over
+alphabets of respective sizes $n_i$. Let the distance of two words
+be the number of modes in which they differ.
+\begin{proposition}\label{prop:packing}
+Suppose there is a word $q$ and $r-2$ other words at distance at
+least five from $q$ and at least three from one another. Then the
+full cubic test holds. In particular this applies if $d\ge5$ and
+$n_j\ge r-1$ for all $j$.
+\end{proposition}
+\begin{proof}
+At the coordinate point $q$, take velocity with entry one at each
+nonpivot coordinate in each factor. The first two confluent blocks
+are detected by words of distance at most three. In fact the constant
+word detects the common amplitude, the one-change words detect
+velocity variations, and the two-change words give all sums of
+pairs of position variations in distinct modes. Vanishing of the
+three sums for any three modes forces all three variations to
+vanish. The three-change words detect the squared separation.
+An ordinary coordinate point contributes exactly the coordinate
+vectors from its closed ball of radius one. These balls are disjoint
+and miss the detecting words, proving the test. For the special
+case take $q$ the zero word and the other words constant with values
+$1,\ldots,r-2$.
+\end{proof}
+The rank-two case uses the empty code. We use this criterion to
+test the formalization on families of unbounded rank. The examples
+with constant words are already covered by previous methods.
+
+\begin{proposition}\label{prop:rankthree}
+Every admissible rank-three format satisfies the full cubic test.
+\end{proposition}
+\begin{proof}
+We include this case, already covered by prior results, to explain
+the smaller coordinate sets used in the formal proof. For $d\ge5$
+use Proposition~\ref{prop:packing}. In order four assume there is
+a mode of size at least three and in order three assume there are
+two. Denote the first such mode by $a$, and the second by $b$ in
+order three. In order four take any $b\ne a$. Choose $e$ distinct
+from $a,b$. Number the letters starting at zero. At the all-zero
+centre use the velocity in the preceding proof, and place the
+ordinary point at the word with letter two in every mode allowing
+it and one otherwise.
+
+The zero and one-change entries are available. For each pair of
+distinct modes $i,j$ with $j\in\{a,b\}$ use the entry changing $i$
+to any nonzero letter and $j$ to one. In order four the untouched
+modes give two disagreements with the ordinary point. In order
+three the change at $j$ gives the second disagreement. First take
+the triangle on $a,b,e$ with all changes to one. This recovers
+the three corresponding position variations. Every other position
+variation is then recovered from one of the selected pairs.
+Changing $a,b,e$ simultaneously to one detects the cubic, since
+that word also differs in at least two places from the ordinary
+point.
+
+We justify the exclusions explicitly. In a binary mode write the
+three vectors as $f,g,h$. After individual rescalings they have
+the form $A,B,C=A+B$ for general data, by the two-row determinant
+identity
+\[
+ A=\det(h,g)f,\qquad B=\det(f,h)g,\qquad C=\det(f,g)h .
+\]
+Rescaling leaves the affine tangent spaces unchanged.
+If two modes in order three are binary, the identity
+\[
+ (-A_1-B_1)\otimes A_2-A_1\otimes B_2-B_1\otimes B_2
+       +C_1\otimes C_2=0
+\]
+tensored with the first term's remaining factor gives a
+nontrivial dependence in the three tangent spaces. In four
+binary modes vary respectively $A,B,C$ in every mode by
+$-A-2B,B+2A,A-B$. The three first variations sum to zero by
+expansion according to the number of $B$ factors. The first
+variation is nonzero for general data. Either dependence contradicts
+ordinary tangent independence. In Lean the determinant factors
+from the other slots are absorbed into each variation, making
+these polynomial identities valid before dividing by any minors.
+\end{proof}

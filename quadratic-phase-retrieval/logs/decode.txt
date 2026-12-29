@@ -1,0 +1,12 @@
+NumPy 2.5.5 seed 1148 samples per model 1500
+Zero plus signal scales 1, 1e-140 and 1e140. Noise tests at unit signal scale.
+four    maximum relative error up to phase 1.326e-15
+        worst identity residual 5.551e-16, smallest unit spectral gap 0.5
+        largest noisy error / squared bound 0.267371
+seven   maximum relative error up to phase 1.816e-15
+        worst identity residual 8.527e-14, smallest unit spectral gap 24.1615
+        largest noisy error / squared bound 0.158711
+eight   maximum relative error up to phase 2.067e-15
+        after positive-definite unmixing 4.151e-14
+        worst identity residual 7.105e-14, smallest unit spectral gap 24.0229
+        largest noisy error / squared bound 0.179477

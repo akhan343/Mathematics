@@ -1,0 +1,221 @@
+Tue Dec 29 16:30:57 UTC 2026
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose FR09.Basic FR09.Data FR09.Phases FR09.Product FR09.Family FR09.Limit FR09.Circulant FR09.Paley FR09.Odd
+replaying FR09.Odd
+replaying FR09.Paley
+replaying FR09.Circulant
+replaying FR09.Limit
+replaying FR09.Family
+replaying FR09.Product
+replaying FR09.Phases
+replaying FR09.Data
+replaying FR09.Basic
+leanchecker exit 0
+
+Additional toolchain compatibility probe, paths shortened, no declarations checked by this executable
+LEAN_NUM_THREADS=1 lake env lean4lean --verbose FR09
+lean4lean found a problem in FR09.Data:
+failed to read file '<project>/.lake/build/lib/lean/FR09/Data.olean', incompatible header
+lean4lean found a problem in FR09.Family:
+failed to read file '<project>/.lake/build/lib/lean/FR09/Family.olean', incompatible header
+lean4lean found a problem in FR09.Phases:
+failed to read file '<project>/.lake/build/lib/lean/FR09/Phases.olean', incompatible header
+lean4lean found a problem in FR09.Circulant:
+failed to read file '<project>/.lake/build/lib/lean/FR09/Circulant.olean', incompatible header
+lean4lean found a problem in FR09.Limit:
+failed to read file '<project>/.lake/build/lib/lean/FR09/Limit.olean', incompatible header
+lean4lean found a problem in FR09.Basic:
+failed to read file '<project>/.lake/build/lib/lean/FR09/Basic.olean', incompatible header
+lean4lean found a problem in FR09.Product:
+failed to read file '<project>/.lake/build/lib/lean/FR09/Product.olean', incompatible header
+lean4lean found a problem in FR09.Odd:
+failed to read file '<project>/.lake/build/lib/lean/FR09/Odd.olean', incompatible header
+lean4lean found a problem in FR09.Paley:
+failed to read file '<project>/.lake/build/lib/lean/FR09/Paley.olean', incompatible header
+replaying FR09.Data
+replaying FR09.Family
+replaying FR09.Phases
+replaying FR09.Circulant
+replaying FR09.Limit
+replaying FR09.Basic
+replaying FR09.Product
+replaying FR09.Odd
+replaying FR09.Paley
+lean4lean exit 1
+
+Axiom inspection of the nine modules against the pinned imports
+lake env lean --stdin <<'LEAN'
+import FR09.Odd
+import FR09.Limit
+open Lean
+run_cmd do
+  let env ← getEnv
+  let mut total : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`FR09).isPrefixOf mod then
+      for name in data.constNames do
+        total := total + 1
+        let axs ← collectAxioms name
+        unless axs.all (fun a => #[`Classical.choice, `propext, `Quot.sound].contains a) do
+          throwError "Unexpected axioms in {mod}, {name}: {axs}"
+      logInfo m!"{mod} {data.constNames.size} declarations"
+  logInfo m!"All {total} declarations passed"
+#print axioms FR09.existsETF_iff
+#print axioms FR09.unbounded_products
+#print axioms FR09.product_etf_double
+#print axioms FR09.phasePair_iff
+#print axioms FR09.complementary_iff
+#print axioms FR09.odd_prime_power
+LEAN
+FR09.Basic 56 declarations
+FR09.Data 22 declarations
+FR09.Phases 36 declarations
+FR09.Product 16 declarations
+FR09.Paley 62 declarations
+FR09.Circulant 27 declarations
+FR09.Family 39 declarations
+FR09.Odd 16 declarations
+FR09.Limit 7 declarations
+All 281 declarations passed
+'FR09.existsETF_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FR09.unbounded_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FR09.product_etf_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FR09.phasePair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FR09.complementary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FR09.odd_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0
+
+Direct matrix-square verification, Python 3.15.2
+python3 -B -u - <<'PY'
+from fractions import Fraction
+from itertools import product
+from math import lcm, prod
+import json
+for d in [44,133,135,413]:
+    data=json.load(open(f'exact/d{d}.json'))
+    roots=list(map(Fraction,data['squares']))
+    coeffs=data['alphabet']
+    rows=data['rows']
+    n=2*d
+    assert roots[-1]==-1 and min(roots[:3])>=0
+    assert len(rows)==n and all(len(row)==n for row in rows)
+    # Powers of x,y,u,i each range from 0 to 1 in the reduced basis.
+    def powers(index):
+        return tuple((int(index)>>k)&1 for k in range(4))
+    def reduce_product(a,b):
+        out=[Fraction(0)]*16
+        for i,x in a.items():
+            for j,y in b.items():
+                exponent=[t+u for t,u in zip(powers(i),powers(j))]
+                index=sum((v%2)*2**k for k,v in enumerate(exponent))
+                r=prod(s**(v//2) for s,v in zip(roots,exponent))
+                out[index]+=r*Fraction(x)*Fraction(y)
+        return out
+    # Use actual C[i,k]C[k,j], with no conjugation in this test.
+    letters=sorted(set(''.join(rows)))
+    tab=[[reduce_product(coeffs[a],coeffs[b]) for b in letters] for a in letters]
+    den=lcm(*(v.denominator for row in tab for z in row for v in z))
+    largest=max(abs(int(den*v)) for row in tab for z in row for v in z)
+    base=2*n*(largest+den)+1
+    # A reduced coordinate of any dot product minus its target has
+    # absolute value < base/2. Thus no cancellation between coordinates.
+    matrix=[[sum(int(den*v)*base**i for i,v in enumerate(z)) for z in row] for row in tab]
+    code=[[letters.index(a) for a in row] for row in rows]
+    columns=list(zip(*code))
+    for i,row in enumerate(code):
+        products=[matrix[k] for k in row]
+        for j,col in enumerate(columns):
+            value=sum(a[b] for a,b in zip(products,col))
+            if value != (n-1)*den*(i==j):
+                raise ArithmeticError((d,i,j,value))
+    print(f'd={d} all {n*n} entries of C^2 OK')
+PY
+d=44 all 7744 entries of C^2 OK
+d=133 all 70756 entries of C^2 OK
+d=135 all 72900 entries of C^2 OK
+d=413 all 682276 entries of C^2 OK
+python3 exit 0
+
+Additional check using the bundled paranoid kernel on project modules available at audit time
+LEAN_NUM_THREADS=1 lake env leanchecker-paranoid --verbose FR09
+replaying FR09.Data
+replaying FR09.Family
+replaying FR09.Phases
+replaying FR09.Circulant
+replaying FR09.Contraction
+replaying FR09.Limit
+replaying FR09.Basic
+replaying FR09.Product
+replaying FR09.Odd
+replaying FR09.Endpoint
+replaying FR09.Paley
+leanchecker-paranoid exit 0
+
+Generator, archive, verifier and rejection tests, Python 3.15.2
+python3 -B - <<'PY'
+import sys, json
+sys.path.insert(0,"exact")
+from product import generate
+from check import check
+for m,q in [(4,11),(7,19),(5,27),(7,59),(3,7),(2,7),(6,19),(14,31)]:
+    obj=generate(m,q)
+    if m*q in (44,133,135,413):
+        with open(f'exact/d{m*q}.json') as f:
+            if obj != json.load(f):
+                raise AssertionError("file changed")
+            print(m*q,'agrees with archived matrix')
+    check(obj)
+for m,q in [(7,11),(1,3),(5,13),(8,19),(3,15)]:
+    try: generate(m,q)
+    except ValueError as e: print(m,q,'generator rejected:', e)
+    else: raise AssertionError("should fail")
+for mode in ["diagonal","adjoint","norm","offdiag"]:
+    obj=generate(3,7)
+    rows=obj["rows"]
+    if mode=="diagonal": rows[0]="1"+rows[0][1:]
+    if mode=="adjoint": rows[0]=rows[0][0]+"1"+rows[0][2:]
+    if mode=="norm": obj["alphabet"][rows[0][1]]={"0":"2"}
+    if mode=="offdiag":
+        rows[0]=rows[0][0]+"1"+rows[0][2:]
+        rows[1]="1"+rows[1][1:]
+    try: check(obj)
+    except ValueError as e: print(mode,'corruption rejected:',e)
+    else: raise AssertionError("should reject")
+PY
+44 agrees with archived matrix
+d=44 order=88 symbols=11 row pairs=3828 exact OK
+133 agrees with archived matrix
+d=133 order=266 symbols=11 row pairs=35245 exact OK
+135 agrees with archived matrix
+d=135 order=270 symbols=11 row pairs=36315 exact OK
+413 agrees with archived matrix
+d=413 order=826 symbols=11 row pairs=340725 exact OK
+d=21 order=42 symbols=11 row pairs=861 exact OK
+d=14 order=28 symbols=11 row pairs=378 exact OK
+d=114 order=228 symbols=11 row pairs=25878 exact OK
+d=434 order=868 symbols=11 row pairs=376278 exact OK
+7 11 generator rejected: outside product theorem
+1 3 generator rejected: outside product theorem
+5 13 generator rejected: outside product theorem
+8 19 generator rejected: expected an odd prime power
+3 15 generator rejected: expected an odd prime power
+diagonal corruption rejected: diagonal or support
+adjoint corruption rejected: adjoint
+norm corruption rejected: non-unit phase
+offdiag corruption rejected: row product at 2,0
+python3 exit 0
+4207575eaee6e609a36865ae13eeded050fa103d6e38030ab642a74445bd6d64  FR09/Basic.lean
+6af9ebfbc99b47c0fa1b003fbb047e077054779ccdb18a38c44ee3ac5387fd12  FR09/Data.lean
+ffaa661f01f11bb94e550f18151d43e30fcfb97dfdee0d6646135f58db3d859f  FR09/Phases.lean
+e39ec935f26f583566cd7981f28423408ea1843ce9f2c0b1b1ba1fe5d64a11ca  FR09/Product.lean
+98a106a76f96df1b6566332d42f9cfa41da7a4879b5969e28ad845291153f30c  FR09/Family.lean
+b0ab31a677aeabc9491d22572b5b6ed0edcb11396150ed89dc4a982f1fe2abed  FR09/Limit.lean
+f6594ac30be570b3d8722fd5321cfa217200b1b3017055fea44b25545d94a99e  FR09/Circulant.lean
+da816b3e93ed02e6bff7306ae2ffe739fa40b94d731777ca852f6d20d6d79b8b  FR09/Paley.lean
+7c9b693ae008a5f81223908a91079826e86b3e708bcfb651c41442e464d0842e  FR09/Odd.lean
+1a9ed15ea8767e9bc797f1a4805952c5842b27020eca39b3c96a319f7e65e6b2  exact/product.py
+ee90f88cb2816175d698fdd6b5eadeb0d7743b543344eca50b609995c7d19358  exact/check.py
+74a91cca6a244ac13c51b17235f09af3f81e821f2fdd14593c51023983b100a3  exact/d44.json
+d4cd2477ba72fba24ec0ff0e56bc79e0149d7fd83848701a81fd3d222dce31fe  exact/d133.json
+47482265a6d452e147b8ffb9f5d37a2e134b786f4343fe00a066f29ba0726933  exact/d135.json
+f5194c8bebcd3cc617daa3e1c42017896fe0570c8d5bb6ce7859cdc6d8a26256  exact/d413.json

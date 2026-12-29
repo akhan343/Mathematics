@@ -1,0 +1,27 @@
+NLA.Statements.TR06 NLA.Statements.TR06.GenericComplexIdentifiable NLA.Statements.TR06.RankOneTangent NLA.Statements.TR06.SmoothIdentifiable NLA.Statements.TR06.InducedVolume NLA.Statements.TR06.Normalizer NLA.Statements.TR06.Target
+NLA.TR06.Definitions NLA.TR06.derivativeRatio NLA.TR06.inducedDerivative NLA.TR06.smoothRegularSet NLA.TR06.inputMeasure
+NLA.TR06.LinearNorm NLA.TR06.derivativeRatio_eq_operatorNorm
+NLA.TR06.SegreBoundary NLA.TR06.Segre.Parameter NLA.TR06.Segre.sum NLA.TR06.Segre.pullback
+NLA.TR06.SegreCoordinates NLA.TR06.Segre.decomposes_decoded NLA.TR06.Segre.eval_pullback NLA.TR06.Segre.represented_of_nonzero_pivots
+NLA.TR06.RankOneCharts NLA.TR06.tensorToPivotData_from NLA.TR06.contDiff_tensorFromPivotData NLA.TR06.finrank_orderedPivotData NLA.TR06.smooth_chart_is_local_addition_inverse
+NLA.TR06.Area NLA.TR06.Area.immersion_area NLA.TR06.induced_volume_chart
+NLA.TR06.WeightedArea NLA.TR06.Area.immersion_lintegral
+NLA.TR06.ProjectionLinear NLA.TR06.Area.Proposed.exists_injective_coordinate_projection
+NLA.TR06.NormDet NLA.TR06.Area.normDet_eq_sqrt
+NLA.TR06.LocusMeasurability NLA.TR06.measurableSet_smoothRegularSet
+NLA.Proofs.TR06.ModelSemantics NLA.Proofs.TR06.Model.generic_iff
+NLA.Proofs.TR06.ModelOuterDerivative NLA.Proofs.TR06.Model.fderiv_pureTensor_apply
+NLA.Proofs.TR06.ModelTangent NLA.Proofs.TR06.Model.rankOneTangent_iff_pivotRange
+NLA.Proofs.TR06.ModelRegularity NLA.Proofs.TR06.Model.regularDecomposition_decoder_iff NLA.Proofs.TR06.Model.fderiv_pivotSum_apply
+NLA.Proofs.TR06.ModelChartDerivative NLA.Proofs.TR06.Model.chart_tangent_range NLA.Proofs.TR06.Model.chart_input_derivative_sum NLA.Proofs.TR06.Model.smoothRegular_subset_intrinsic
+NLA.Proofs.TR06.UnramifiedDifferentialReal NLA.Proofs.TR06.UnramifiedDifferential.pivotParameterEquiv NLA.Proofs.TR06.UnramifiedDifferential.sum_pivotParameterEquiv NLA.Proofs.TR06.UnramifiedDifferential.exists_ambient_real_derivative_denominator
+NLA.Proofs.TR06.AlgebraicLocusPullback NLA.Proofs.TR06.AlgebraicLocus.pivot_pullback_ne_zero_of_source_pullback
+NLA.Proofs.TR06.AlgebraicLocusPolynomial NLA.Proofs.TR06.AlgebraicLocus.real_polynomial_zero_null_euclidean
+NLA.Proofs.TR06.AlgebraicLocusNull NLA.Proofs.TR06.AlgebraicLocus.eval_real_pivot_pullback NLA.Proofs.TR06.AlgebraicLocus.decomposable_bad_hausdorff_null
+NLA.Proofs.TR06.AlgebraicLocusFullMeasure NLA.Proofs.TR06.AlgebraicLocus.generic_smooth_regular_good_polynomial NLA.Proofs.TR06.AlgebraicLocus.generic_smoothRegular_full_measure
+NLA.Proofs.TR06.AlgebraicLocusPositiveVolume NLA.Proofs.TR06.AlgebraicLocus.generic_smooth_annular_volume_pos
+NLA.Proofs.TR06.ModelMeasure NLA.Proofs.TR06.Model.inducedVolume_eq_tensorVolume NLA.Proofs.TR06.Model.normalizer_eq_normalization
+NLA.Proofs.TR06.ModelMeasureRestoration NLA.Proofs.TR06.Model.inputMeasure_isProbability
+NLA.Proofs.TR06.NormalizedGraphFiniteVolume NLA.Proofs.TR06.normalizedAnnularGraph_volume_lt_top
+NLA.Proofs.TR06.ModelGaussian NLA.Proofs.TR06.Model.finiteAngularMean_of_actualAnnularBounds
+NLA.Proofs.TR06.Final NLA.Proofs.TR06.target

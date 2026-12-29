@@ -1,0 +1,551 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,booktabs,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{20,67,103}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Seg}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\DeclareMathOperator{\spanof}{span}
+\setlength{\emergencystretch}{2em}
+\title[Cancellation and tails for tensor decomposition]{Cancellation, matrix pencils and the tails of the\\ tensor decomposition condition number}
+\date{December 29, 2026}
+\subjclass[2020]{15A69, 65F35, 14N07}
+\keywords{Tensor decomposition, condition number, Segre variety, real matrix pencil, intrinsic volume}
+\begin{document}
+\begin{abstract}
+For Gaussian density relative to intrinsic volume we prove a tail
+asymptotic $C T^{-2/3}$ for the absolute condition number
+at rank two and at every identifiable rank of a real matrix pencil.
+In general the leading term has a rational power and a nonnegative
+integral power of a logarithm. The upper bound for pencils combines a truncation argument with
+a weak second-moment estimate for all recovered summands.
+Under ordinary tangent independence a hyperplane incidence
+argument proves that the cubic column always adds one dimension
+generically. We construct families proving infinite mean for
+$2k\times n\times n$ through rank $k(n-k+1)$ when $n-k+1\ge4$,
+for $p\times q\times n$ through the parameter count when
+$100\le p\le q\le n\le p\sqrt{q}/5$,
+and for a range of $2\times P\times Q\times n$ including
+$2\times N\times N\times N$ for $N\ge10^4$ through the parameter
+count. One consequence gives both identifiability and divergence
+in $(3,4t,4t,8t+2)$ at $24t^2+3t-2$ for $t\ge7875$.
+The general higher-rank assertions assume generic complex
+identifiability in the given format. We also give a test for highly
+rectangular three-way tensors, exact finite computations, and a
+Lean development of lower bounds.
+The universal conjecture remains unresolved here.
+\end{abstract}
+\maketitle
+\enlargethispage{4pt}
+
+\section{The question and the results}
+Let $d\ge3$, $n_j\ge2$, $r\ge2$, and set
+\[
+ V=\bigotimes_{j=1}^d\R^{n_j},\qquad
+ \Pi=\prod_j n_j,\qquad m=\sum_j(n_j-1),\qquad D=r(m+1).
+\]
+Write $\Seg$ for the nonzero simple tensors, with the metric induced
+by the Frobenius inner product on $V$. Let
+$\Phi:\Seg^r\to V$ add the ordered terms. We assume that a general
+complex tensor of exact rank $r$ has a unique unordered decomposition
+into $r$ nonzero simple tensors. The rank-$r$ locus must be nonempty.
+On the smooth identifiable real locus $M_r$ use
+\[
+ d\mu=Z^{-1}e^{-\|A\|^2/2}\,dV(A),\qquad
+ Z=\int_{M_r}e^{-\|A\|^2/2}\,dV(A),
+\]
+where $dV$ is intrinsic Euclidean volume. At a regular point let
+$\Psi$ be a local ordered inverse of $\Phi$ and put
+$\kappa=\|D\Psi\|_2$ with the product Frobenius norm on its output.
+The question in \cite[Conjecture 1]{BBV} and \cite{TR05} is whether
+$\E_\mu\kappa=\infty$ in every such case.
+
+Theorem~\ref{thm:chart} records the quantitative consequence of the
+full cubic rank test used in \cite{Zero}. Theorem~\ref{thm:automatic}
+shows that the apparently weaker hypothesis in \cite{Pullagurla}
+suffices for this same tail bound. Theorems~\ref{thm:even}, \ref{thm:pencil-transfer}, \ref{thm:more-modes},
+\ref{thm:three} and \ref{thm:lift} give constructions in three or more modes. In particular the first covers all admissible ranks of
+$4\times n\times n$ for $n\ge5$. Theorem~\ref{thm:sharp} gives a leading equivalent for the tail in two
+classes. It gives an integrability threshold strictly below one.
+We use no independence assumption on recovered terms.
+
+\subsection{Prior results and the smaller format}
+Beltr\'an, Breiding and Vannieuwenhoven \cite[Theorems 1 and 2]{BBV}
+proved divergence at rank two and in formats with all $n_j\ge3$
+and generic complex identifiability at rank $r-2$ in dimensions
+$n_j-2$. The corresponding references in their preprint are
+Theorems 1.5 and 1.6 and Conjecture 1.8. At rank three the reduced
+rank is one. Any dimension two prevents applying the higher-rank
+statement, regardless of identifiability in the original space.
+For larger ranks any subsequent theorem of identifiability can of
+course be applied in the reduced dimensions if its hypotheses hold.
+For example Kruskal's criterion \cite{Kruskal,SB} there uses the sum of
+$\min(n_j-2,r-2)$ and the threshold $2(r-2)+d-1$ when $r-2\ge2$.
+A dimension count alone does not certify identifiability.
+
+Here is the geometric content of the reduction in \cite[Section 4
+and Appendix B]{BBV}. Choose the two-dimensional mode spans of
+the colliding factors and their orthogonal complements. The first
+two tangent blocks use at most one complementary slot. At each
+of the remaining terms choose all factors in the complements.
+A reduced tangent block has all slots complementary. Extending it
+to the large space adds, separately in each mode $j$, two copies
+of the products with that factor omitted. Those products are
+independent across terms whenever the reduced tangent blocks are
+independent. Indeed a dependence tensored with a fixed nonzero
+complementary vector in mode $j$ gives a dependence among the
+reduced blocks. Extension groups in distinct slots are orthogonal by support,
+and use at least two complementary slots. Thus one needs just a
+single reduced configuration of independent tangents. Reduced
+identifiability gives such a configuration by generic full
+differential rank. Full independence persists on a neighborhood,
+including perturbations of the additional points. This recovers
+the transversality step without choosing tangent frames continuously
+on the entire manifold. The rank-two computation below gives an
+independent local proof of the required divergence. In this
+orthogonal construction the cubic direction also lies entirely
+in the initial two-dimensional mode spans.
+
+Breiding and Vannieuwenhoven \cite{BV} study, among other things,
+a different law using independent Gaussian factors. Individual
+normalization of recovered terms instead gives the angular
+condition number. Its mean is finite in the intrinsic model by
+\cite{BBV,TR06}. Neither result answers the present question.
+
+\subsection{Recent unpublished work}
+Two December 2026 reports are particularly relevant. We describe
+them as prior claims, independently of their review status.
+Pullagurla \cite[Theorem 1]{Pullagurla} proved a sufficient
+condition using the join of the tangential variety with $r-2$
+Segre varieties. That report treats ranks up to the largest
+mode, all binary tensors, three modes with a side at most three,
+various large formats, and additional ranges from nondefectivity
+of joins. The note \cite{Zero} treats perfect formats by a real
+transition argument, gives the stronger cubic rank test and a mode
+splitting criterion, and reports computations through rank 25
+or ambient dimension 512. In particular the divergence of the first
+moment at rank three and for pencils is prior work. Our upper bounds
+concern the exponent of the distribution. The constructions below
+use specializations of coefficient vectors in the spirit of
+\cite{Pullagurla}. The Friedland archive \cite{FriedlandArchive}
+contains related constructions for ordinary tangent spaces,
+including conormal interpolation and dimension lifting.
+We distinguish those arguments from the additional analysis at a
+colliding pair. Our source package includes a dated search
+record. A search cannot certify priority.
+
+\section{Ordered decompositions and intrinsic volume}\label{sec:area}
+Write $A_i=\lambda_i u_{i1}\otimes\cdots\otimes u_{id}$ with unit
+vectors and $\lambda_i\ne0$. In each mode take an orthonormal
+basis of $u_{ij}^\perp$. Form the column matrix $Q_i$ from the unit
+product and all products replacing one $u_{ij}$ by one of these
+basis vectors. Product inner products show orthonormality.
+Choosing a nonzero pivot entry gives a chart consisting of that
+entry and the $m$ factor ratios, reconstructed by multiplication.
+Thus $\Seg$ is smooth of dimension $m+1$ and the displayed derivatives
+give its tangent basis, after rescaling. In these bases addition has
+matrix $T=[Q_1\ \cdots\ Q_r]$. For singular values in decreasing
+order we obtain
+\begin{equation}\label{eq:gram}
+ \kappa=\sigma_D(T)^{-1},\qquad
+ J_D\Phi=\sqrt{\det(T^tT)}=\prod_{j=1}^D\sigma_j(T).
+\end{equation}
+Indeed the differential of a local inverse inverts $T$ on its range.
+The Gram determinant is the squared volume of the image of the unit
+parallelotope. In particular $\kappa J_D\Phi$ loses just the last
+singular value.
+
+For clarity, the following argument specifies the full-measure sets.
+Complexify the charts. The image closure $X_r$ is irreducible.
+Choose an exact-rank-$r$ tensor with the stated uniqueness.
+It gives an isolated fiber of addition on the
+product of the closed rank-one cones. The fiber has exactly $r!$
+points since a zero or proportional pair would reduce length.
+The fiber dimension inequality then gives $\dim X_r\ge D$,
+whereas $\dim X_{r-1}\le(r-1)(m+1)$. Hence $\dim X_r=D$ and
+$D\le\Pi$. Thus $X_{r-1}$ is a proper subvariety.
+
+By generic smoothness, constructibility of the image and the
+generic uniqueness hypothesis, we can restrict to a nonempty
+complex Zariski open subset of the smooth part of $X_r$ with
+exactly those $r!$ preimages, all unramified. For example remove
+the lower secant and the closure of the critical image, which has
+smaller dimension by generic separability and the dimension of the
+source. Use the intersection with its conjugate. The inverse
+function theorem gives real branches at the real decompositions,
+and uniqueness accounts for every ordering there. Real parameter
+charts are Zariski dense, so an open piece with a real branch exists.
+The good real set is the intersection of that complex open with
+$\Phi(\Seg^r)$, so only decompositions with all terms real are sampled.
+The excluded rank-$r$ real tensors have dimension at most $D-1$, hence zero
+$D$-volume. These standard dimension and real-locus arguments
+use \cite{Hartshorne,BCR}. We may do all integrations on this good
+set. Algebraic conditions, graphs and ranks here are semialgebraic
+by real quantifier elimination, and the local condition number is
+continuous there. Its extension by zero across discarded sets is
+measurable. Any conical exceptional sets needed below can be obtained
+by using the intrinsic properties themselves, which are invariant
+under nonzero scaling.
+
+The good set has finite $D$-volume in a unit ball. Project onto the
+$D$ ambient coordinates with largest absolute tangent minor on each
+of finitely many semialgebraic pieces, breaking ties in a fixed order. That minor is at least
+$\binom{\Pi}{D}^{-1/2}$. Fibers there are discrete semialgebraic sets
+of uniformly bounded size by cell decomposition. The area theorem
+bounds volume by a constant times the total projected ball volumes.
+Positive volume follows from the open chart. Scaling gives polynomial
+growth, so $0<Z<\infty$. Applying the manifold area theorem
+\cite[3.2.3, 3.2.5]{Federer} on countably many local charts
+(or disjoint injective Borel pieces), with nonnegative weights and
+monotone convergence, proves
+\begin{equation}\label{eq:area}
+ \E_\mu\kappa=\frac1{r! Z}\int_{\mathcal U}
+   \kappa(\Phi(a))J_D\Phi(a)e^{-\|\Phi(a)\|^2/2}\,da .
+\end{equation}
+Here $\mathcal U$ is the inverse image of the good real set and
+$da$ is product cone volume. The same formula holds with any
+nonnegative measurable input statistic in place of $\kappa$.
+Ordered terms are tensors, so no scaling or sign factor enters.
+On bounded subsets of the source the first-moment integrand is
+bounded by a constant since $\|T\|\le\sqrt r$, and cone volume is
+locally finite even at zero. Thus approaching a critical point with
+bounded components is insufficient for this divergence.
+\section{A square parameter for the collision}\label{sec:chart}
+In mode-specific affine coordinates put $X(x)=\bigotimes_j(e_0+x_j)$
+and write $X(x+tv)=\sum_{k=0}^d t^k X_k$. We may choose the bases
+independently in each mode, and other product charts $Y_j$ for the
+remaining summands. Define
+\begin{align*}
+ W&=\langle X(x),\operatorname{im}DX(x),
+           \operatorname{im}D^2X(x)[v,\cdot]\rangle
+      +\sum_{j=3}^r T_{P_j}\Seg,\\
+ W^+&=W+\langle X_3\rangle .
+\end{align*}
+The upper bounds for their dimensions are $D-1$ and $D$.
+Allowing all factor variations in the first two derivatives
+gives the same spaces. Adding a multiple of a base vector to
+a velocity changes the mixed derivatives only by tangent vectors.
+For the cubic column one must be more careful: replacing each velocity by
+$v_i+c_i u_i$ at base vector $u_i$ produces extra quadratic terms
+with weight $c-c_i-c_j$ on pair $i,j$, where $c=\sum_i c_i$. This lies in the mixed derivative
+span by using variations $(c/2-c_i)v_i$. Terms of degree at most
+one in the velocities are tangent. These observations also follow
+by changing coordinates in the two curves before taking the limit.
+
+\begin{theorem}[Full cubic test, after \cite{Zero}]\label{thm:chart}
+Suppose $\dim W^+=D$ at a single configuration. Under generic
+complex identifiability, some $c>0$ satisfies
+\[
+ \mu\{\kappa>T\}\ge cT^{-2/3}\quad\text{for all sufficiently large }T .
+\]
+In particular all moments of orders $\alpha\ge2/3$ diverge.
+\end{theorem}
+\begin{proof}
+Work at real data, using orthonormal bases for the affine charts. A nonzero complex minor also gives real data
+because these are polynomials with real coefficients on affine
+charts. Set $s=t^2$, taking $t>0$, and use the two summands
+\[
+ (t^{-1}+a)X(x+tv),\qquad(-t^{-1}+a)X(x-tv).
+\]
+The sum of all terms is the polynomial
+\begin{equation}\label{eq:poly}
+ F(s,y)=2\sum_{2j+1\le d}s^jX_{2j+1}
+     +2a\sum_{2j\le d}s^jX_{2j}
+     +\sum_{i=3}^r b_i Y_i(x^{(i)}),
+\end{equation}
+where
+$y=(x,v,a,(b_i,x^{(i)})_{i=3}^r)$ has $D-1$ coordinates.
+At $s=0$, $a=0$, $b_i=1$, the $y$ columns have span $W$
+and the $s$ column is $2X_3$. By projecting onto a nonsingular
+minor and shrinking to a box, we obtain a smooth embedding
+with Jacobian bounded above and below by positive constants.
+All sums in the box are bounded. For $s>0$ small the coefficients
+of the two terms are nonzero. Because all these outputs are
+decomposable, removing the algebraic exceptional set costs zero
+$D$-volume. For $0<\epsilon\ll1$, the image of
+$[\epsilon^2/2,\epsilon^2]$ times a fixed smaller box in $y$
+has probability comparable to $\epsilon^2$. Along the $t$ curve
+the first pivot has derivative $-t^{-2}$ and the sum has speed
+at most $Ct$. Their quotient gives $\kappa\ge c_0 t^{-3}$.
+Choosing $\epsilon=(c_0/(2T))^{1/3}$ gives the assertion.
+For any nonnegative random variable, Tonelli applied to its
+subgraph gives the layer-cake identity. Here
+$\E\kappa^\alpha=\alpha\int_0^\infty T^{\alpha-1}
+\mu\{\kappa>T\}\,dT$, proving the moment statement.
+\end{proof}
+
+\subsection{Every singular order}
+We spell out how the Jacobian loss in \eqref{eq:area} agrees
+with the chart, following \cite[Section 2]{Zero}. Replace the
+two orthonormal blocks with the value and chart derivatives at
+$x\pm tv$. This changes the singular values up to fixed factors
+by uniform boundedness of the basis changes and their inverses.
+Use sums and differences, keeping the mean value and the $m$
+mean derivatives. The $m$ derivative differences are
+$2t(D^2X(x)[v,\cdot]+O(t^2))$. Replace the value difference by
+the difference minus $t$ times the sum of the derivatives applied
+to $v$. This is $-4t^3X_3+O(t^5)$. The operations have uniformly
+bounded inverses. The rescaled frame, including the untouched
+ordinary blocks, tends to a full frame, uniformly on a smaller
+box. The min--max principle gives all orders with multiplicities:
+\[
+ 1\ (D-m-1),\qquad t\ (m),\qquad t^3\ (1).
+\]
+Thus $\kappa\asymp t^{-3}$ and $J_D\Phi\asymp t^{m+3}$.
+The two amplitude coordinates contribute $2t^{-2}$ in absolute
+Jacobian, and the direction change $(x,v)\mapsto(x+tv,x-tv)$
+contributes $(2t)^m$ at fixed $t$. Each cone volume contributes a
+factor comparable to $t^{-m}$ beyond its coordinate differential.
+Altogether the tensor measure is comparable to $t\,dt\,dy$
+and the first-moment measure to $t^{-2}\,dt\,dy$ on this chart.
+
+\begin{remark}
+The weaker test $\dim W=D-1$ in \cite{Pullagurla} already suffices
+for the first moment. In the $t,y$ variables project $F_t$ off
+the other columns, obtaining $p$. The pivot difference $2/t$ has
+zero $y$ derivatives. Thus $\kappa\|p\|\ge\sqrt2/t^2$ at regular
+points, while the full Jacobian is $\|p\|J_{D-1}D_yF$.
+The ordered parameter change for $t>0$ is invertible on its image,
+and the exceptional polynomials pull back to nonzero polynomials
+on the dense ordinary charts. Thus its exceptional locus is null. This proves divergence by
+\eqref{eq:area} without estimating the leading cubic.
+The projection alone gives no quantitative control of $p$.
+\end{remark}
+
+\input{geometry/automatic}
+\begin{corollary}\label{cor:weak}
+Under the original hypotheses, if the weak rank test holds at
+some configuration, then $\mu\{\kappa>T\}\ge cT^{-2/3}$ for all
+large $T$ and some $c>0$. Every moment of order at least $2/3$
+diverges.
+\end{corollary}
+\begin{proof}
+The weak rank test is open and generic when it holds somewhere.
+Ordinary independence follows from generic complex identifiability.
+Apply Theorems~\ref{thm:automatic} and \ref{thm:chart}.
+\end{proof}
+\input{geometry/orders}
+\input{geometry/packing}
+\input{geometry/even}
+\input{geometry/transfer}
+
+\subsection{Comparison and an identifiable range}
+In $2\times p\times p\times p$ put $p=9a+2\ge10^4$. At the
+parameter bound $R=54a^2+26a+3$ the unused dimension is $5a+1$.
+Here the binary split in \cite[Proposition 17]{Pullagurla} fails
+the count since $R$ is odd and $3(p-1)>5a+1$. A split in any other
+mode gives $R+\lceil R/p\rceil(2p-1)-2p^2=8a+1>0$.
+Shrinking any side violates the parameter count at $R$.
+The new conclusion at $R$ assumes original-format identifiability.
+
+There is also an unconditional implication for both constructions.
+A full cubic test at rank $R$ implies nondefectivity at that rank,
+by taking small nonzero $t$ in the frame calculation. Deletion gives
+nondefectivity at all smaller ranks. The Segre has nondegenerate
+Gauss map: at a coordinate point the derivative of the affine
+tangent span in any nonzero projective direction is nonzero, by
+varying a different mode in the mixed derivative. Transitivity
+gives this at every point. The complex Segre is irreducible and
+nondegenerate. Since $R(m+1)\le\Pi$,
+\cite[Theorem 1.5]{MM} yields generic complex identifiability
+through $R-1$. This argument makes no assertion about
+identifiability at $R$ itself.
+
+To relate uniqueness of secant planes in that theorem to uniqueness of
+summands, let $L$ be the vector span of $h\le R-1$ general simple points
+$P_i$. It contains no additional simple line. Indeed if it did, the
+incidence $Q=\sum c_i P_i$ with $Q$ simple and a fixed support of size
+at least two would have a component dominating the $P_i$'s. By generic
+smoothness we could vary each $P_i$ independently to first order.
+Modulo $L$, the tangent at $Q$ would then contain all images of the
+tangents at the supported $P_i$. Those images are independent of
+dimension $m$ each by the ordinary rank test. The tangent at $Q$ has
+image of dimension at most $m$ since $Q\in L$, a contradiction.
+The coefficients along the $h$ lines are unique by independence.
+
+\input{geometry/more_modes}
+\input{geometry/three}
+\input{geometry/lift}
+\input{geometry/asymptotic}
+\input{geometry/tails}
+\input{computation/census}
+
+\section{Scope and limitations}
+The uncontrolled cases include subgeneric ranks in formats where no
+available specialization certifies the required minor. Independence
+of the ordinary tangent spaces at $r$ general points is a statement
+on an open set. The limit after two points come together can lie
+entirely in its complement. Projecting away the other $r-2$ tangent
+spaces would reduce the problem to showing the expected dimension
+of the tangential variety of the projected Segre. The projection has
+base points and its image may be singular, so a dimension argument
+for smooth embedded varieties would require further justification.
+Likewise, a complex polar divisor of a rational inverse does not
+by itself supply a real region with all terms real. The perfect-format
+argument of \cite{Zero} uses ambient open sets, which have zero
+intrinsic relevance if they miss the lower-dimensional secant.
+We have neither proved the universal assertion nor obtained a
+candidate with a finite first moment.
+
+The Lean development uses the tensor, generic complex uniqueness and
+induced volume definitions of \cite{TR06}. Its analytic criterion
+uses an extra hypothesis, \texttt{PoleChart}. One assumes a $C^1$ map
+$F$ of $D$ parameters with injective differential at $(0,y_0)$ and
+differentiable real outer-product lifts of $F(t^2,y)$ locally along
+every small positive $t$ section, with one recovered entry $1/t+c$.
+The chart argument proves a strict probability tail lower bound of
+order $T^{-2/3}$ and divergence of all moments of order at least
+$2/3$ for the unnormalized summand derivative under these hypotheses. Other modules treat parts of the
+linear algebra of the constructions. The formalization also constructs the two cancelling
+products in every order, computes the even and odd parts of the
+sum by polynomial recursion, and reduces the hypotheses to smooth
+affine pivot data, nonzero ordinary terms, the parameter count and
+injectivity of the derivative of the explicit map at a single point.
+At rank two the source includes proofs of generic complex
+identifiability and the derivative test for arbitrary dimensions.
+It also treats the separated centres of Proposition~\ref{prop:packing}
+and the rank-three cases of Proposition~\ref{prop:rankthree},
+including both generic nonidentifiability exclusions.
+The identification of the general matrix $W^+$ with this derivative,
+the hyperplane incidence argument, the transfer constructions,
+the upper bounds and the finite census are outside this formal proof.
+The package includes a statement-level audit. In particular no
+machine-checked solution of TR-05 is claimed.
+
+\appendix
+\section*{Supplementary constructions}
+The next two sections give direct proofs in subranges of
+Theorem~\ref{thm:lift}. They replace the finite starting cases and
+dimension lifts with explicit specializations of the conormal spaces.
+\input{geometry/eccentric}
+\input{geometry/holes_opt}
+\input{geometry/cyclic_full}
+
+\section*{Declaration of AI assistance}
+
+GPT-6, used through OpenAI Codex, generated the manuscript, the new
+Lean formalization, and the computational experiments. It also
+adapted the existing TR-06 formalization. Matthew J. Colbrook,
+George Stepaniants, and the contributors to that formalization
+retain credit for their work.
+
+\begin{thebibliography}{99}
+\bibitem{AOP}
+H. Abo, G. Ottaviani and C. Peterson,
+Induction for secant varieties of Segre varieties,
+\emph{Trans. Amer. Math. Soc.} \textbf{361} (2009), 767--792.
+
+\bibitem{BBV}
+C. Beltr\'an, P. Breiding and N. Vannieuwenhoven,
+The average condition number of most tensor rank decomposition problems
+is infinite, \emph{Found. Comput. Math.} \textbf{23} (2023), 433--491.
+\href{https://doi.org/10.1007/s10208-022-09551-1}{Journal version},
+\href{https://arxiv.org/abs/1903.05527}{arXiv:1903.05527}.
+
+\bibitem{BCR}
+J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry},
+Springer, 1998, Chapters 2 and 3.
+
+\bibitem{BV}
+P. Breiding and N. Vannieuwenhoven,
+On the average condition number of tensor rank decompositions,
+\emph{IMA J. Numer. Anal.} \textbf{40} (2020), 1908--1936.
+\href{https://arxiv.org/abs/1801.01673}{arXiv:1801.01673}.
+
+\bibitem{CM}
+R. Cluckers and D. J. Miller,
+Stability under integration of sums of products of real globally
+subanalytic functions and their logarithms,
+\href{https://arxiv.org/abs/0911.4373}{arXiv:0911.4373}.
+
+\bibitem{COV}
+L. Chiantini, G. Ottaviani and N. Vannieuwenhoven,
+An algorithm for generic and low-rank specific identifiability of
+complex tensors, \emph{SIAM J. Matrix Anal. Appl.} \textbf{35}
+(2014), 1265--1287. \href{https://arxiv.org/abs/1403.4157}{arXiv:1403.4157}.
+
+\bibitem{Edelman}
+A. Edelman, The probability that a random real Gaussian matrix has
+$k$ real eigenvalues, related distributions, and the circular law,
+\emph{J. Multivariate Anal.} \textbf{60} (1997), 203--232.
+
+\bibitem{Federer}
+H. Federer, \emph{Geometric Measure Theory}, Springer, 1969.
+
+\bibitem{FriedlandArchive}
+miracleyacchi-lab, \emph{Open math research}, Friedland workstream,
+December 2026 research archive, revision \texttt{bc1d81d}.
+\href{https://github.com/miracleyacchi-lab/open-math-research/tree/bc1d81d8fc7d682cf829aa767a37f898dbeffad2/Friedland}{Research notes and RECT-H3 appendices}.
+
+\bibitem{GH}
+P. Griffiths and J. Harris,
+\href{https://publications.ias.edu/sites/default/files/alggeom79.pdf}{Algebraic geometry and local differential geometry},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{12} (1979), 355--452.
+
+\bibitem{Hartshorne}
+R. Hartshorne, \emph{Algebraic Geometry}, Springer, 1977,
+Chapters I and III.
+
+\bibitem{Kruskal}
+J. B. Kruskal, Three-way arrays: rank and uniqueness of trilinear
+decompositions, with application to arithmetic complexity and statistics,
+\emph{Linear Algebra Appl.} \textbf{18} (1977), 95--138.
+
+\bibitem{Landsberg}
+J. M. Landsberg,
+On degenerate secant and tangential varieties and local differential
+geometry, \href{https://arxiv.org/abs/alg-geom/9412012}{arXiv:alg-geom/9412012v2}.
+
+\bibitem{Lickteig}
+T. Lickteig, Typical tensorial rank, \emph{Linear Algebra Appl.}
+\textbf{69} (1985), 95--120.
+
+\bibitem{MM}
+A. Massarenti and M. Mella, Bronowski's conjecture and the identifiability
+of projective varieties, \href{https://doi.org/10.1215/00127094-2023-0072}{Duke Math. J.},
+\href{https://arxiv.org/abs/2210.13524v3}{arXiv:2210.13524v3}.
+
+\bibitem{TR05}
+OpenProblemsInNLA, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/1842a0db71b340c9e3087d88f78dace3378f20e6/tensor-computations/TR-05}{Problem TR-05},
+accessed 29 December 2026.
+
+\bibitem{TR06}
+OpenProblemsInNLA,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/1842a0db71b340c9e3087d88f78dace3378f20e6/tensor-computations/TR-06}{TR-06, Finite mean angular condition number for identifiable tensor decomposition},
+proof and Lean package, accessed 29 December 2026.
+
+\bibitem{Pullagurla}
+A. R. Pullagurla, Infinite average condition number of tensor rank
+decompositions: binary, three-way with a side at most three, and some
+large formats (partial results), preprint, 24 December 2026,
+\href{https://doi.org/10.5281/zenodo.25593538}{Zenodo 25593538}, v2.
+
+\bibitem{SB}
+N. D. Sidiropoulos and R. Bro, On the uniqueness of multilinear
+decomposition of $N$-way arrays, \emph{J. Chemometrics}
+\textbf{14} (2000), 229--239.
+
+\bibitem{Valette}
+G. Valette,
+\href{https://guillaume-valette.u.matinf.uj.edu.pl/images/articles/subanalytic.pdf}{On subanalytic geometry},
+lecture notes, Proposition 1.8.4.
+
+\bibitem{Zero}
+Zer0codestuff, \href{https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/3a4b8daaaa5247f9b2cfbd6fd492720f7422ce7a/results/tensor-mean-condition-number-perfect-and-bounded-rank/PROOF.md}{Divergence in perfect formats, in bounded ranks and under a mode splitting criterion},
+repository note, 27 December 2026, revision \texttt{3a4b8da}.
+\end{thebibliography}
+\end{document}

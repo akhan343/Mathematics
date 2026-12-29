@@ -1,0 +1,92 @@
+\subsection{An exponent bound even if the weak test fails}
+The same collision gives a finite list of possible local exponents
+without assuming either rank test. In this subsection $\asymp$ means
+two inequalities with fixed positive constants. Let
+$\delta=D-1-\dim W$ at general data.
+
+\begin{proposition}\label{prop:orders}
+Under the original hypotheses there are integers
+$1=b_1\le\cdots\le b_{\delta+1}$ with
+$B=\sum_i b_i$ satisfying
+\[
+ 2B\le (d-2)m-1.
+\]
+On a fixed open box in the remaining parameters, for all sufficiently
+small $t>0$, the singular values of the Terracini matrix have the
+following orders, up to uniform two-sided constants:
+\[
+  1\ (D-m-1),\qquad t\ (m-\delta),\qquad
+  t^{1+2b_i}\quad(1\le i\le\delta+1).
+\]
+The contribution of this patch to the probability tail is comparable
+to $T^{-\eta}$, where
+\[
+ \eta=\frac{2B}{1+2b_{\delta+1}}
+ \le\frac{(d-2)m-1}{3}.
+\]
+In particular every moment of order at least $\eta$ diverges.
+\end{proposition}
+
+\begin{proof}
+Take the mean and difference columns of the preceding calculation,
+including the corrected value difference. The $D-m-1$ mean and
+ordinary columns are independent at $t=0$ by ordinary independence
+at $r-1$. They are even in $t$. Use an invertible row minor of this
+block to reduce it to an identity over zero rows, and clear the
+other columns in its pivot rows. These operations and their inverses
+are uniformly bounded on a smaller compact box. The remaining block
+has the form $t L(s)$ with $s=t^2$, where $L$ is rational and regular
+at $s=0$. Its rank there is $m-\delta$. Its last column has the form
+$s$ times a vector independent, at $s=0$, of the nonvanishing column
+space of $L(0)$ by Theorem~\ref{thm:automatic}.
+
+For clarity, work first over the rational function field of the
+remaining parameters. In $L$ choose a nonzero entry with minimal
+order in $s$, permute it to the first position, normalize its unit
+factor and clear its row and column. All multipliers are regular at
+zero by minimality. Iterate on the remaining rectangle. Full rank for
+general $s$ follows from ordinary independence since for fixed $t\ne0$
+the two point coordinates $x\pm tv$ vary freely. This gives diagonal
+powers of $s$ in nondecreasing order. There are $m-\delta$ zeros
+among their exponents and the next exponent is one by the last-column
+observation. Denote the positive exponents by $b_i$. Only finitely
+many nonvanishing requirements on coefficients were used. On a
+smaller real box with compact closure all changes and their inverses
+are uniformly bounded, proving the asserted singular orders.
+
+To bound $B$, the wedge of all unscaled chart frame columns now has
+generic vanishing order
+$e=m+1+2B$ in $t$. The same order holds if the first site is fixed
+at $x$ and the second moves to $x+tv$. In fact translating the
+midpoint by $tv/2$ and replacing the velocity by $v/2$, with a
+possible column permutation, preserves the first nonzero coefficient
+as a nonzero polynomial in the parameters. In the moving frame take
+$v_j$ as one basis direction in every mode, completing by fixed
+vectors on an open set. This basis change is independent of $t$.
+Write $u_j=e_0+x_j$. Modulo the moving value column, the derivative
+column replacing $u_j+tv_j$ by $v_j$ equals $-1/t$ times the column
+replacing it by $u_j$. Thus in the wedge we save one power in each
+of the $d$ modes. The value has degree at most $d$ and the $m$
+replacement columns have degree at most $d-1$ before the savings.
+The nonzero polynomial wedge has degree at most
+$d+m(d-1)-d=m(d-1)$, proving the bound.
+
+Finally the product of singular values is comparable to $t^e$.
+The ordered cone volume in these coordinates is comparable to
+$t^{-m-2}\dd t\,\dd y$, as calculated above, and the Gaussian weight
+stays between positive constants. The parameterization is injective
+as an ordered tuple by the two pivot entries and the affine charts.
+The exceptional set is null and the multiplicity in the image lies
+between one and $r!$ almost everywhere on that image. Hence a strip
+$0<t<h$ has image probability comparable to $h^{2B}$. The least
+singular value gives $\kappa\asymp t^{-1-2b_{\delta+1}}$. Sandwiching
+the restricted tail between two such strips proves the claim.
+\end{proof}
+
+In particular the global exponent of Proposition~\ref{prop:asymptotic}
+is at most $\eta$. When $\delta=0$ the calculation gives $2/3$.
+For $\delta>0$ the expression for $\eta$ is strictly greater than
+one, since $B\ge b_{\delta+1}+1$. In this hypothetical case even the
+whole generic collision patch has finite first-moment contribution.
+A proof by another degeneration or by control of exceptional parameter
+values would then be needed.

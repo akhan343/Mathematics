@@ -1,0 +1,6 @@
+Namespace(trials=1200, starts=32, steps=27, seed=413071)
+8 to 7 8 range of observed minimum squared outputs 0.0582092736876893 0.06856469818620393 fraction of restarts below 1e-19 0.0
+basis 96 range of observed minimum squared outputs 1.0237408975897283e-65 8.232222037678644e-34 fraction of restarts below 1e-19 0.9759114583333334
+tangent 64 range of observed minimum squared outputs 0.0 1.00885627164972e-33 fraction of restarts below 1e-19 0.984375
+random 1040 range of observed minimum squared outputs 4.288203391799705e-35 1.9471828822501028e-33 fraction of restarts below 1e-19 0.9840745192307693
+Numerical diagnostic only. No nonexistence conclusion.

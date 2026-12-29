@@ -1,0 +1,260 @@
+\section{A cyclic interpolation test for three modes}\label{sec:cyclic}
+
+The indicator relations of Section~\ref{sec:eccentric} also work
+for ordinary tangent images of higher codimension. We can certify
+the required intersections by univariate interpolation.
+The Reed--Solomon construction in the December 2026 Friedland
+archive \cite{FriedlandArchive}, in particular the note
+\texttt{rs-normal}, Sections 1--5, already uses product nodes,
+deleted diagonal cells and Lagrange duality for ordinary
+conormals. We apply this reduction with two additional distinguished
+constraints and give a cyclic specialization of the resulting
+polynomial spaces.
+
+\begin{theorem}\label{thm:cyclic}
+In format $p\times q\times n$ put
+\[
+ b=p+q-2,\qquad k=pq-r,\qquad h=k-b .
+\]
+Suppose $n<r$ and there is an integer $g$ with
+\[
+ 3\le g<p<q,\qquad g<r,\qquad gh\ge k,\qquad (r-n)g\le r .
+\]
+Then $\dim W^+=r(n+b)$ at rank $r$, hence also with the
+corresponding dimension at each rank $2\le r'\le r$. In particular
+there is generic complex identifiability and infinite mean through
+$r-1$, and infinite mean at $r$ under the original identifiability
+hypothesis.
+\end{theorem}
+
+\begin{proof}
+Use the notation $S,V,W_j$ from Section~\ref{sec:eccentric}, now
+with $r$ labels. The same spanning argument gives $\dim V=k$
+and $\dim W_j=b$ for generic data. There are at least $g$ labels,
+and $r(n+b)\le npq$ since $(r-n)k\le rh$.
+We will show that for any $g$ labels with at most one distinguished
+label the annihilators of the $W_j$ span $V^*$. If a required
+type of group is absent we omit its test. As these are finitely
+many open conditions, separate witnesses suffice. We then take
+$r-n$ disjoint groups of size $g$, each with at most one
+distinguished label, and use their indicators exactly as before.
+Such a choice is possible even when $r-n=1$ since $r\ge g+1$.
+
+\smallskip
+\noindent\emph{Vandermonde coordinates.}
+For a group of ordinary labels set its centres equal to
+$e_j\otimes f_j$ for $1\le j\le g$. Choose $y,y'$ as two cells
+of a single row outside these rows and columns. We can take
+one moving mode for this test. For a group containing a
+distinguished label, set $y=e_1\otimes f_1$ and use ordinary cells
+$e_j\otimes f_j$ for $2\le j\le g$. Take $a=g+1$ and
+\[
+ y'=e_a\otimes f_1+\epsilon e_1\otimes v',\qquad
+ w=\epsilon e_a\otimes v'.
+\]
+Keep the direction $w/\epsilon$ in the distinguished tangent list
+and take $\epsilon\to0$. Thus in the two tests we use respectively
+$g+2$ or $g+1$ coordinate cells for part of the basis of $S$.
+Call these cells removed and write $c$ for their number.
+
+Choose scalars $A_i,B_j$ with all $s_{ij}=A_iB_j$ distinct and
+use the remaining $r-c$ simple centres
+\[
+ \left(\sum_{i=1}^p A_i^l e_i\right)\otimes
+ \left(\sum_{j=1}^q B_j^l f_j\right),\qquad 0\le l<r-c.
+\]
+Off the removed cells this is a Vandermonde system. Its annihilator,
+of dimension $k$, consists of the forms with entries
+\[
+ F_{ij}=\frac{P(s_{ij})}{D'(s_{ij})},\qquad
+ D(T)=\prod_{(i,j)\ \mathrm{not\ removed}}(T-s_{ij}),\qquad
+ \deg P<k
+\]
+and zeros on the removed cells. Indeed the leading coefficient in
+Lagrange interpolation of $T^lP(T)$ on these nodes vanishes for
+$0\le l<r-c$. This proves the moment equations, and evaluation
+is injective.
+
+At an ordinary cell $(j,j)$ of the group, vanishing on the
+matrix tangent space means vanishing in its row and column.
+Consequently its annihilator in $V^*$ is
+\[
+ R_j\,\mathbb R[T]_{<h},\qquad
+ R_j(T)=\prod_{\substack{1\le i\le p\\i\ne j}}(T-A_iB_j)
+        \prod_{\substack{1\le l\le q\\l\ne j}}(T-A_jB_l).
+\]
+We first prove that the $g$ polynomial spaces defined by this
+formula span all polynomials of degree $<k$ and that the last
+$g-1$ have combined codimension at most
+$d_0=\lfloor b/(g-1)\rfloor$. For this polynomial rank assertion
+alone we may specialize to repeated complex nodes. A nonzero
+minor remains a nonzero real polynomial, so the assertion holds
+also at generic distinct real nodes.
+
+\smallskip
+\noindent\emph{Separating the first $g$ and the remaining indices.}
+Set $w_0=p+q-2g$, $c_0=h-2$ and
+$e_0=\lfloor w_0/(g-1)\rfloor=d_0-2$. We have
+$(g-1)c_0\ge w_0>0$. Write
+$R_j=I_j J_j$, where $I_j$ uses the indices through $g$ in both
+products, so $\deg I_j=2g-2$ and $\deg J_j=w_0$.
+We will prove two polynomial rank assertions:
+\begin{enumerate}
+\item The $2g$ polynomials $I_j,T I_j$ are independent.
+\item The spaces $J_j\,\mathbb C[T]_{<c_0}$ span all polynomials
+of degree $<w_0+c_0$, and omitting one leaves codimension
+at most $e_0$.
+\end{enumerate}
+Separate witnesses suffice by genericity. Given both assertions,
+divide every scalar with index greater than $g$ by $\delta$ and
+rescale each column by $\delta^{w_0}$. The columns now have the form
+$T^a I_j(T)J_j(\delta T)$ for $0\le a<h$.
+Multiply those with $a\ge2$ by $\delta^{a-2}$, and multiply
+coefficient row $l\ge2g$ by $\delta^{2g-l}$. In the limit
+$\delta\to0$, the first two columns per index in rows $l<2g$ are
+$I_j,T I_j$ times $J_j(0)\ne0$. In the high rows these columns
+vanish, and the columns with $a\ge2$ give precisely the
+coefficients of $T^{a-2}J_j(T)$, because only the leading term
+of $I_j$ survives. This proves the required ranks, also with
+one index omitted since then the codimension is at most
+$2+e_0=d_0$.
+
+\smallskip
+\noindent\emph{The remaining indices.}
+Let $\zeta$ be a primitive $g$th root of unity and set
+$A_j=B_j=\zeta^j$ for $1\le j\le g$. Write
+$w_0=e_0(g-1)+L$ with $0\le L<g-1$.
+Partition all remaining scalars, of either kind, into $e_0$
+groups of $g-1$ and one possible last group of $L$.
+In each full group use the values $C\zeta^u$, $1\le u<g$,
+and use $C_*\zeta^u$, $1\le u\le L$, in the last group.
+Choose the scales to be distinct positive numbers greater than one.
+Each full group adds all the scaled roots except $C\zeta^j$.
+Define
+\[
+ \begin{aligned}
+ D_j(T)&=\prod_C(T-C\zeta^j),\\
+ G(T)&=\prod_{j=1}^g D_j(T),\\
+ H_j(T)&=\prod_{u=1}^L(T-C_*\zeta^{j+u}).
+ \end{aligned}
+\]
+Here $C$ runs over the full groups. The $D_j$ are pairwise coprime
+of degree $e_0$, and $J_j=(G/D_j)H_j$.
+We have $c_0\ge e_0$, strictly if $L>0$.
+
+Modulo $G$ each space therefore supplies all residues modulo
+its own $D_j$ and vanishes modulo the others. The Chinese
+remainder theorem gives all $ge_0$ coordinates. It remains to
+span the multiples of $G$ in degree $<w_0+c_0$. Even with one
+label omitted, these are supplied by
+\[
+ G H_j\,\mathbb C[T]_{<c_0-e_0},\qquad
+ w_0+c_0-ge_0=L+c_0-e_0 .
+\]
+Indeed the $H_j$ for any $g-1$ indices span all polynomials of
+degree $\le L$. In the coefficient of $T^{L-v}$, the factor
+$\zeta^{jv}$ multiplies the same nonzero constant for each $j$.
+Nonvanishing follows from the elementary identity
+\[
+ [X^v]\prod_{u=1}^L(1+\zeta^u X)
+ =\zeta^{v(v+1)/2}\prod_{i=0}^{v-1}
+       \frac{1-\zeta^{L-i}}{1-\zeta^{i+1}},
+\]
+obtained by induction on $L$ by multiplying in the last factor.
+The coefficient matrix has full column rank by Vandermonde.
+Multiplying by powers of $T$ through degree $c_0-e_0-1$ supplies
+all the required shifts. When $c_0=e_0$ the required kernel is zero.
+This proves assertion 2.
+
+\smallskip
+\noindent\emph{The first $g$ indices.}
+For this calculation use indices $0,\ldots,g-1$ and write
+$\Omega$ for the $g$th roots of unity. Choose
+$A_j=\zeta^j$, $B_j=\zeta^{\pi(j)}$ for a permutation $\pi$.
+Putting $d_j=A_jB_j$ we have
+\[
+ I_j(T)=\frac{G_0(T)}{(T-d_j)^2},
+ \qquad G_0(T)=(T^g-1)^2.
+\]
+When $g$ is odd take the identity permutation. The $d_j$ are
+distinct, and assertion 1 follows by reducing modulo $(T-d_j)^2$
+for each $j$.
+
+For $g=2m$ even, $m\ge2$, let $a_0=g-1$ and use
+\[
+ \pi(j)=
+ \begin{cases}
+ j&0\le j<m,\\
+ j+1&m\le j<g-1,\\
+ m&j=g-1.
+ \end{cases}
+\]
+The $d_j$ now miss $u=\zeta^{g-1}$ and repeat $v=\zeta^{m-1}$
+at $a_0$ and another index $b_0$. Multiply $A_{a_0},B_{a_0}$
+by $1+z$, writing $I_j(T,z)$ for the resulting polynomials.
+In $I_{a_0}$ each root is multiplied by $1+z$ twice in the
+multiset, meaning that both copies move. For $j\ne a_0$ let
+$\sigma_j(x)$ count the copies of $x\in\Omega$ that move,
+among the two roots $A_j B_{a_0}$ and $A_{a_0} B_j$ computed
+before perturbation. At $u$ these are affected only at indices
+$m-1$ and $0$, respectively, which are distinct and both different
+from $a_0,b_0$.
+
+Suppose there is a relation
+$\sum_j I_j(T,z) P_j(T,z)=0$ with $\deg_T P_j\le1$ over
+$\mathbb C(z)$. Clear denominators and divide by the common
+power of $z$ to obtain a nonzero relation at zero.
+Reducing there modulo $(T-d_j)^2$ shows only the two repeated
+indices can occur, with opposite coefficients.
+At $u$ only $I_{a_0}(u,z)$ is nonzero for variable $z$.
+Thus $P_{a_0}(u,z)=0$, and we may normalize
+$P_{a_0}=T-u$ without a pole at zero.
+Then $P_{b_0}=-(T-u)+O(z)$ and
+$P_j=zC_j(T)+O(z^2)$ for $j\ne a_0,b_0$.
+
+In the coefficient of $z$, reduction modulo $(T-d_j)^2$
+for such $j$ gives
+\[
+ C_j(T)=
+ \frac{(d_j-u)d_j(2-\sigma_{b_0}(d_j))}{(d_j-v)^2}
+ (T-d_j).
+\]
+Indeed the first variation of a product of linear factors is
+the product times the sum of $-x/(T-x)$ over moving roots.
+At $d_j$ only the term of that sum for $x=d_j$
+contributes modulo the square in the two repeated indices.
+Differentiate the relation in $T$ at $u$ and take the coefficient
+of $z^2$. Divide by $u\,[G_0(T)/(T-u)^2]_{T=u}$. The term
+from $a_0$ uses both moving roots at $u$ and each other nonzero
+term uses one moving root and $C_j(u)$. The result is
+\[
+ 0=\frac{u}{(u-v)^2}+
+ \sum_{j\ne a_0,b_0}
+ \frac{\sigma_j(u)(2-\sigma_{b_0}(d_j))d_j}{(d_j-v)^2}.
+\]
+But for every $x\in\Omega\setminus\{v\}$,
+$vx/(x-v)^2=-1/|x-v|^2<0$. Multiplying by $v$ gives a
+contradiction. This proves assertion 1 for even $g$ as well.
+
+\smallskip
+\noindent\emph{The distinguished normal space.}
+Return to generic real nodes. In the second test the removed
+cell $(a,1)$ changes the vanishing conditions for label one.
+Before imposing $F(e_a,v')=0$ we have the enlarged space
+\[
+ U=\frac{R_1(T)}{T-A_a B_1}\,\mathbb R[T]_{<h+1}.
+\]
+Let $L_0$ be the sum of the remaining $g-1$ annihilators.
+We have $U+L_0=V^*$ and
+$\dim(U\cap L_0)\ge h+1-d_0$.
+The subspace of $U$ vanishing on the whole row $a$ has dimension
+$\max(0,h+1-(q-1))$, by evaluation at the $q-1$ distinct nodes
+$A_aB_j$ with $j\ne1$. This is strictly smaller since
+$d_0\le\lfloor(p+q-2)/2\rfloor<q-1$.
+Hence $v'$ can be chosen so $F\mapsto F(e_a,v')$ is nonzero
+on $U\cap L_0$. Its kernel in $U$ has dimension $h$ and still
+spans $V^*$ together with $L_0$. This proves the required rank
+at the limit, hence at nonzero $\epsilon$ and for general data.
+As in Section~\ref{sec:eccentric}, the coefficient relations,
+deletion and \cite[Theorem 1.5]{MM} give the conclusions.
+\end{proof}

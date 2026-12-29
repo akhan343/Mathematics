@@ -1,0 +1,62 @@
+\section{Positive definite forms and a projective embedding}\label{sec:projective}
+
+Retain the notation of Section~\ref{sec:eight}. A distinguished output
+will serve as a pole for a stereographic projection of the weighted
+sphere.
+
+\begin{theorem}\label{thm:projective}
+Put $P_0=3I-A_2$ and $p(x)=x^\top P_0x$. The twelve matrices
+\[
+ P_0,\qquad 13P_0+A_a\quad (0\le a<12,\ a\ne2)
+\]
+are positive definite and have the retrieval property on $\R^8$.
+The map
+\[
+ \RP^7\longrightarrow\R^{11},\qquad
+ [x]\longmapsto\left(13+\frac{q_a(x)}{p(x)}\right)_{a\ne2}
+\]
+is a smooth embedding with rational coordinate functions.
+\end{theorem}
+\begin{proof}
+Expansion of the third matrix gives
+\begin{align*}
+ 6 E(x)- E(A_2x)
+ &=(x_0-x_7)^2+(x_0-x_7+x_3)^2+4x_3^2\\
+ &\quad +3(x_1-x_6)^2+3x_4^2.
+\end{align*}
+Hence $0\le E(A_2x-2x)\le10E(x)-4q_2(x)$, so
+$p(x)\ge E(x)/2$. Each $w_a\ge2$ for the measured rows, and
+\eqref{eq:sphere} gives $|q_a(x)|\le6E(x)$. This proves strict
+positivity off zero for each new form.
+
+Read $p$ from the first output and subtract $13p$ from the others.
+Since $w_2=8$, equation~\eqref{eq:sphere} gives
+\begin{equation}\label{eq:inverse}
+ \sum_{a\ne2,\ a<12} w_a q_a(x)^2
+ =8(9E(x)^2-q_2(x)^2)=8p(x)\big(p(x)+2q_2(x)\big).
+\end{equation}
+For nonzero input this determines the missing coordinate. A zero
+denominator forces the zero input. This proves retrieval.
+
+The rational functions are homogeneous of degree zero and smooth
+away from the zero vector. Equality of two outputs on lines allows
+one representative to be rescaled by the positive square root of the
+ratio of the denominators, giving equality of all twelve new forms.
+Consequently the map is injective. Compactness of real projective
+space gives a topological embedding. For the differential let $B'$
+denote the polar map of the twelve new forms. If a direction $v$
+annihilates all eleven derivatives at $x\ne0$, the quotient rule gives
+\[
+ B'(x,v)=\frac{x^\top P_0v}{p(x)} B'(x,x).
+\]
+Nonsingularity forces $v$ to be radial. Thus the induced tangent map
+is injective in every projective chart.
+\end{proof}
+
+The formal statements \lnref{RationalMap.seven_space} and
+\lnref{RationalMap.seven_tangent} use Mathlib's actual projectivization
+and the directional derivatives of the rational formula on nonzero
+vectors. The smooth-manifold conclusion uses the usual affine charts
+in the written argument. The target dimension eleven improves on the
+entry twelve for $\RP^7$ in Davis's table~\cite{Davis}. This comparison
+does not identify the minimum embedding dimension.

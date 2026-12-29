@@ -1,0 +1,40 @@
+\subsection{Nilpotent symmetries}
+
+The same infinitesimal relation also rules out a noncompact source
+of symmetry. Here the generator need not preserve the metric.
+
+\begin{proposition}\label{prop:nil}
+Let a retrieving family on $\R^7$ satisfy~\eqref{eq:rotation} for
+some nonzero nilpotent $T$ and arbitrary linear $S$. Then $m\ge12$.
+\end{proposition}
+\begin{proof}
+Choose $r\ge1$ maximal with $P=T^r\ne0$. Write $K=\ker P$,
+$p=\rank P$ and $Q=S^{2r}$. Since $P^2=0$, $p\le3$. Successive
+applications of~\eqref{eq:rotation} give
+\[
+ S^l B(x,y)=\sum_{i=0}^l\binom li B(T^ix,T^{l-i}y),\qquad
+ Q B(x,y)=\binom{2r}r B(Px,Py).
+\]
+Consequently $\rank Q\ge\mR(p)$ by restricting the polar map to
+the image of $P$. Also $\ker Q$ contains $B(\R^7,K)$. If $p=3$
+these two spaces have dimensions at least five and eight respectively,
+by the odd determinant argument of Section~\ref{sec:rotation}.
+If $p=2$ the bounds are two and ten by Theorem~\ref{thm:rectangle}.
+In both cases rank-nullity suffices.
+
+It remains to treat $p=1$. Choose $z$ with $Pz\ne0$, put
+$v=B(z,z)$, and choose a real linear functional $f$ with $fQv\ne0$.
+For $L=fS^{2r-1}$, the functionals $L,LS$ are independent since
+$LSv\ne0$ and $LS^2v=0$. The binomial formula gives
+$LB(K,K)=0$. The subspace
+\[
+ K'=\{y\in K:LB(z,y)=0\}
+\]
+has dimension at least five. Since $K+\R z=\R^7$, both $L$ and
+$LS$ annihilate $B(\R^7,K')$. The first line of
+Theorem~\ref{thm:recursive} now gives $m\ge12$.
+\end{proof}
+
+The formal theorem is \lnref{Rotation.nilpotent_lower}. Neither this
+result nor Theorem~\ref{thm:rotation} requires an orthogonal action
+on the outputs.

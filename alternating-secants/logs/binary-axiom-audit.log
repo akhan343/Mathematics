@@ -1,0 +1,38 @@
+module TR31.BinaryLeaf total 25
+module TR31.BinaryEval total 79
+module TR31.BinarySound total 22
+module TR31.BinaryProposal total 26
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.column._unsafe_rec [propext, Classical.choice, Quot.sound]
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.masks []
+TR31.Binary.Proposal.«_aux_TR31_BinaryProposal___elabRules_TR31_Binary_Proposal_termBinaryMaps%[_,,]_1» [propext,
+ Classical.choice,
+ Quot.sound]
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.column._sunfold [propext, Classical.choice, Quot.sound]
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.propose.match_3 []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.«_aux_TR31_BinaryProposal___elabRules_TR31_Binary_Proposal_termBinaryInverse%__[_,,][_,,]_1»._sparseCasesOn_1 [propext,
+ Classical.choice]
+TR31.Binary.Proposal.«_aux_TR31_BinaryProposal___elabRules_TR31_Binary_Proposal_termBinaryInverse%__[_,,][_,,]_1» [propext,
+ Classical.choice,
+ Quot.sound]
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.masks._sunfold []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.«_aux_TR31_BinaryProposal___elabRules_TR31_Binary_Proposal_termBinaryInverse%__[_,,][_,,]_1».match_1 [propext,
+ Classical.choice]
+TR31.Binary.Proposal.«termBinaryGroups%_[_,,]» []
+TR31.Binary.Proposal.«termBinaryInverse%__[_,,][_,,]» []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.branch._unsafe_rec []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.branch []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.lookup []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.unpack [propext, Classical.choice, Quot.sound]
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.listExpr []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.masks._f []
+TR31.Binary.Proposal.«termBinaryMaps%[_,,]» []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.column [propext, Classical.choice, Quot.sound]
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.column._f [propext, Classical.choice, Quot.sound]
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.masks.match_1 []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.propose [propext, Classical.choice, Quot.sound]
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.masks._unsafe_rec []
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.column.match_1 []
+TR31.Binary.Proposal.«_aux_TR31_BinaryProposal___elabRules_TR31_Binary_Proposal_termBinaryGroups%_[_,,]_1» [propext,
+ Classical.choice,
+ Quot.sound]
+_private.TR31.BinaryProposal.0.TR31.Binary.Proposal.propose.match_1 []

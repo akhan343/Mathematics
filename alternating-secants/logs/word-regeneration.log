@@ -1,0 +1,13 @@
+certificates/anchor/*.txt regenerated=9 mismatch=[]
+certificates/six-*.txt regenerated=36 mismatch=[]
+six 36 mismatch [] elapsed 7.4
+anchor 9 mismatch [] elapsed 23.1
+4 14 mismatch [] elapsed 5.9
+5 21 mismatch [] elapsed 15.3
+11 23 mismatch [] elapsed 29.1
+8 32 mismatch [] elapsed 104.7
+12 37 mismatch [] elapsed 86.7
+9 15 mismatch [] elapsed 7.1
+10 25 mismatch [] elapsed 21.0
+6 22 mismatch [] elapsed 20.3
+7 35 mismatch [] elapsed 96.1

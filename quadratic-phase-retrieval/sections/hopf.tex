@@ -1,0 +1,224 @@
+\section{A sharp count for quaternionic Hopf measurements}\label{sec:hopf}
+
+Write $\HH^2$ as a real eight-dimensional space. A \emph{Hopf block}
+is the map
+\[
+ H_{u,A}(X)=2\overline{A(X)}\,u\,A(X)\in\operatorname{Im}\HH,
+ \qquad A:\HH^2\longrightarrow\HH,\qquad u^2=-1,\quad\bar u=-u,
+\]
+where $A$ is right $\HH$-linear. Its three coordinates are real
+quadratics. The factor $2$ simplifies the entries of the matrices.
+
+\begin{theorem}\label{thm:hopf}
+Four Hopf blocks suffice on $\HH^2$, hence on every real hyperplane.
+The following rows and axes give such a family, with
+$p=(1+i+j+k)/2$.
+\[
+\begin{array}{c|cccc}
+ A(x,y)&x&y&x+y&x+py\\ \hline
+ u&i&j&k&-i
+\end{array}
+\]
+The twelve real symmetric matrices in the standard coordinates have
+entries in $\{-2,-1,0,1,2\}$. Conversely, on every real hyperplane in
+$\HH^2$, three arbitrary Hopf blocks together with any two additional
+real quadratic forms fail phase retrieval.
+\end{theorem}
+
+Thus twelve is sharp for a family containing three complete blocks
+and an arbitrary scalar supplement. The obstruction allows dependent
+and zero rows. It leaves the unrestricted eleven-measurement problem open.
+
+\subsection{A quartic certificate for four blocks}
+
+The polar map of a block acts on its two row values by
+\[
+ C_u(z,w)=\bar z u w+\bar w u z.
+\]
+The matrix entries are obtained by evaluating the coordinates of $C_u$
+on pairs of standard basis vectors after applying the row. This gives
+the stated five possible integers. In the fourth row the mixed terms
+use $2p$ and the pure $y$ terms use $\bar p i p=k$.
+For $z\ne0$,
+\begin{equation}\label{eq:hopf-polar}
+ C_u(z,w)=0\quad\Longleftrightarrow\quad w\in\R uz.
+\end{equation}
+Indeed the equation says that $\bar z u w$ is real. Multiplying on
+the left by $-uz$ gives the implication, and substitution gives the
+converse.
+
+Suppose $(x,y)\ne0$ and $(s,t)$ annihilate all four polar blocks.
+First assume all four rows at $(x,y)$ are nonzero. By
+\eqref{eq:hopf-polar}, for some $a,b,c,d\in\R$,
+\[
+ s=aix,\quad t=bjy,\quad s+t=ck(x+y),\quad s+pt=-di(x+py).
+\]
+Put
+\[
+ L=ai-ck,\quad R=bj-ck,\quad M=(a+d)i,\quad N=bpj+dip.
+\]
+Then $Lx+Ry=Mx+Ny=0$, so
+$(M\bar L R-|L|^2 N)y=0$. The certificate is
+\begin{align*}
+ 6|M\bar L R-|L|^2 N|^2
+  &= |L|^2 \left(2\sum_{\nu=1}^6 z_\nu^2
+     +3\left(\sum_{\nu=1}^6 z_\nu\right)^2
+     +\sum_{\nu=1}^3 (z_\nu-z_{7-\nu})^2\right),\\
+ z&=(ab,ac,ad,bc,bd,cd).
+\end{align*}
+This is a polynomial identity by expansion, checked by the ring
+normalizer in Lean. Since $y\ne0$, all the products $z_\nu$ vanish
+if $L\ne0$. When $L=0$ we have $a=c=0$ directly.
+In either case at most one of $a,b,c$ is nonzero, so the first
+three displayed equations give $s=t=0$.
+
+At most one row vanishes at $(x,y)$. For a vanishing row, use
+\eqref{eq:hopf-polar} on the other three and cancel the common
+nonzero right factor $x$ or $y$. The scalar triple in each line of
+the table lies in the kernel of the real matrix with the listed
+quaternionic columns.
+\[
+\begin{array}{c|c|ccc|c}
+ \text{zero row} & \text{scalars} & \multicolumn{3}{c|}{\text{columns}}
+     & \text{minor} \\ \hline
+ x    &(b,c,d)&(p-1)j& k & ip         & 1/2\\
+ y    &(a,c,d)&(1-p)i& pk& i          & 1/2\\
+ x+y  &(a,b,d)&i     &-pj& i(1-p)     &-1/2\\
+ x+py &(a,b,c)&-ip   & j &-k(1-p)     & 1/2
+\end{array}
+\]
+The minor uses the coordinates $1,i,k$ in the first line and $1,i,j$
+in the other lines. Each triple is therefore zero, again giving
+$s=t=0$. This proves the upper bound.
+
+\subsection{A sign obstruction on a moving plane}
+
+We give details of the real-variable argument behind the converse.
+Let $K$ be a real space of dimension at least two. Let $A,B$ be symmetric
+bilinear forms on it, writing $A_x=A(x,x)$ and $B_x=B(x,x)$.
+Assume $(A_x,B_x)\ne(0,0)$ for every $x\ne0$.
+Call the pair \emph{split} if some $x,y$ satisfy
+$A_x=A_y=0$ and $B_x>0>B_y$.
+
+\begin{lemma}\label{lem:hopf-split}
+The pair is split if and only if the two polar forms together are
+nonsingular. In this case $\dim K=2$. It suffices for splitting that
+$(A_x,B_x)=-(A_y,B_y)$ for some $x\ne0$.
+\end{lemma}
+
+\begin{proof}
+For the last assertion, such $x,y$ are independent. Rotating the pair
+preserves the sums $A_x+A_y$ and $B_x+B_y$. Rotate until the first
+$A$-value vanishes, using the intermediate value theorem. The second
+then vanishes and the $B$-values have opposite signs.
+
+Suppose now that $x,y$ witness splitting. Necessarily $A(x,y)\ne0$,
+since otherwise their joining segment is $A$-null and contains a
+nonzero $B$-null vector. If a nonzero $z$ is $A$-orthogonal to both
+$x$ and $y$, it is independent of them and $A_z\ne0$. Indeed if
+$A_z=0$, its $B$-sign is opposite to one of theirs, giving the same
+contradiction. Put $\lambda=-A_z/(2A(x,y))$. The path
+\[
+ (1-t)^2 x + t(1-t)z+\lambda t^2 y,\qquad 0\le t\le 1,
+\]
+is nonzero and $A$-null with opposite $B$-signs at the ends, another
+contradiction. Hence $K$ is the plane spanned by $x,y$.
+At $sx+ty$ the polar rows in these coordinates have determinant
+$A(x,y)(t^2 B_y-s^2 B_x)$, nonzero away from the origin.
+
+Conversely nonsingularity makes the linear map
+$z\mapsto (A(x,z),B(x,z))$ injective for every $x\ne0$.
+Thus $K$ is a plane and this map is onto. Write $q(x)=(A_x,B_x)$.
+Choose $y$ with polar values $(-B_x,A_x)$, and write
+$q(y)=u q(x)+2v(-B_x,A_x)$. Then $z=y-vx$ is independent of $x$
+and $q(z)=(u+v^2)q(x)$. If $u+v^2=r^2$ for real $r$, the nonzero
+pair $z+rx,z-rx$ kills the polar forms. Hence $u+v^2<0$, and
+rescaling $x$ gives the last assertion's hypothesis.
+\end{proof}
+
+Consider continuous families of linear forms $c_t,d_t$ and symmetric
+bilinear forms $A_t,B_t$ on $\R^4$ for $0\le t\le1$, with
+$K_t=\ker c_t\cap\ker d_t$. Suppose
+\[
+ (c_1,d_1,A_1,B_1)=(c_0,-d_0,-A_0,-B_0)
+\]
+and the restricted pair at $0$ is split. There must be a nonzero
+simultaneous quadratic zero in some $K_t$.
+
+Indeed, otherwise splitting is closed in $t$ by normalizing witnesses
+and using compactness. In the limit the weak $B$-signs are strict
+because there is no common zero. Polar nonsingularity is open by
+applying compactness to unit counterexample pairs. The lemma then
+gives nonsingularity everywhere, so every $K_t$ is a plane, without
+any initial assumption of constant dimension. For unit $z\in K_t$,
+the determinant with rows
+\[
+ c_t,\quad d_t,\quad A_t(z,\cdot),\quad B_t(z,\cdot)
+\]
+is nonzero. Its sign is independent of $z$ by connectedness of the
+unit circle in $K_t$. Each sign defines a closed set of parameters
+by compactness, so the sign is constant in $t$. The endpoint change
+negates three rows, a contradiction.
+
+\subsection{A path of pairs annihilating three blocks}
+
+First take the rows $x,y,x+y$ with axes $u,v,w$. Write the hyperplane as
+$\ker h$, and let $E,F$ be the polar forms of the two extra quadratics,
+extended linearly in each argument to the ambient space. We construct
+continuous paths of injective real-linear maps
+$X_t,Y_t:\HH\to\HH^2$ such that each pair $X_t(z),Y_t(z)$ kills
+all three polar blocks and
+\[
+ X_1=X_0,\quad Y_1=-Y_0,\qquad
+ X_0(uz)=Y_0(z),\quad Y_0(uz)=-X_0(z).
+\]
+To apply the sign obstruction, take $c_t=hX_t,\ d_t=hY_t$ and the
+two quadratic forms $E(X_t(z),Y_t(z)),F(X_t(z),Y_t(z))$.
+At $0$ their values at $uz$ are opposite to those at $z$, and
+$K_0$ is stable under $z\mapsto uz$. Thus either there is already
+a nonzero common zero or Lemma~\ref{lem:hopf-split} gives splitting.
+In either event some $t$ and $z\ne0$ give two nonzero polar inputs
+in $\ker h$ annihilating all eleven outputs.
+
+For the construction, let
+\[
+ a=1-2t,\quad b=a+t(1-t),\quad c=a+2t(1-t).
+\]
+They start at $1$, end at $-1$, and no two vanish at once.
+If $v,w$ are independent over $\R$, put
+\[
+ r=-(bv-cw)^{-1}(au-cw),\qquad
+ X_t(z)=(z,rz),\qquad Y_t(z)=(auz,bvrz).
+\]
+The sum of the entries of $Y_t(z)$ is $cw(z+rz)$, so all polar
+blocks vanish. When $a=0$, both $b$ and $r$ are nonzero. This proves
+injectivity of $Y_t$ and the other map is visibly injective.
+At the endpoints $r$ takes the same value $r_0$. The identities
+$(v-w)v=-w(v-w)$ and $(u-w)u=-w(u-w)$ give $vr_0=r_0u$,
+as needed. If only $u,w$ are independent, exchange the first
+two rows in the construction, using $v$ in the initial rotation.
+If both pairs are dependent, $v,w\in\{u,-u\}$ and one can use
+$X_t(z)=(z,z)$, $Y_t(z)=(auz,buz)$ directly.
+
+Finally let the three rows be arbitrary. If every two are independent
+over $\HH$, the third is $\alpha A_1+\beta A_2$ with both coefficients
+nonzero. Use $x=\alpha A_1$ and $y=\beta A_2$ as coordinates.
+A row value $qz$ with $q\ne0$ gives
+$\overline{qz}\,u(qz)=|q|^2\bar z(q^{-1}uq)z$, so the change
+only conjugates the axes and rescales the first two outputs by
+nonzero factors. For general rows add a common real parameter times
+the three rows $x,y,x+y$, respectively. Each two-row real determinant
+is a polynomial with nonzero leading coefficient. Avoiding the finite
+set of exceptional parameters gives the independent case. Normalize
+both polar inputs to unit length and pass to a convergent subsequence
+as the parameter tends to zero. The limiting pair kills all polar
+forms. This proves Theorem~\ref{thm:hopf}.
+
+The Lean development uses a singularity test on the two scalar
+polar rows and compact projection for both closedness arguments.
+The principal declarations in the namespace \texttt{FR11.Hopf} are
+\texttt{three\_rows\_fail}, \texttt{Four.certificate},
+\texttt{Four.retrieves} and \texttt{Four.entries}. The matrix family is
+defined by basis evaluation. The file \texttt{code/search\_hopf.py}
+regenerates the integer matrices and checks the polynomial identities
+independently.

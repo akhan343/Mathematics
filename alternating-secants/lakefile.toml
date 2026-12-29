@@ -1,0 +1,12 @@
+name = "AlternatingSecants"
+version = "0.1.0"
+defaultTargets = ["TR31"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "TR31"
+srcDir = "lean"

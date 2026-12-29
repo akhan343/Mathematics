@@ -1,0 +1,153 @@
+\section{A weighted product on quintics}\label{sec:quintic}
+
+The cubic proof suggests separating exceptional factors before
+perturbing the measurements. For quintics, altering a single
+coefficient of the bilinear product permits a short elimination.
+For $x,y\in\C^6$ define
+\[
+ h_k=\sum_{i+j=k} x_i y_j+\boldsymbol{1}_{k=2}\,x_1y_1
+ \qquad (0\le k\le10).
+\]
+All weights are one except that of $x_1 y_1$, which is two.
+With $s\in\R$ and $c\in\C$ set
+\begin{align}
+ Q_s(x,y)&=(h_1+s h_0,h_2,h_3,h_4,h_5,h_6,h_7,
+                h_8-\bar h_0,h_9+s h_8,h_{10}),\label{eq:twist}\\
+ L_{c,s}(x)&=c(x_2+s^3 x_0+s^2 x_4+s x_5).\label{eq:quintic-L}
+\end{align}
+The map $Q_s$ is real bilinear and symmetric.
+
+\begin{theorem}\label{thm:quintic}
+One can choose $c\ne0$ and then sufficiently small $s>0$ so that
+for any two nonzero vectors,
+\[
+ Q_s(x,y)=0\quad\Longrightarrow\quad
+ \im(L_{c,s}(x)L_{c,s}(y))\ne0.
+\]
+Thus $\mR(11)\le20$ and $\mR(12)\le21$.
+\end{theorem}
+
+\begin{proof}
+Choose $c$ so that $\re(c^2)=1$ and
+$\im(c^2 z)\ne0$ for every nonzero algebraic number $z$.
+Indeed for $c^2=1+i\lambda$ the prohibited real values of $\lambda$
+form a countable set. A useful consequence is
+\begin{equation}\label{eq:avoid}
+ tW=\bar t,\quad tz\ne0,\quad z^2/W\text{ algebraic}
+ \quad\Longrightarrow\quad \im(c^2tz)\ne0 .
+\end{equation}
+This follows from $(tz/|t|)^2=z^2/W$.
+
+For a nonzero pair in the kernel put $t=x_0 y_0$. If $t=0$ all the
+$h_k$ vanish. The coefficient at the sum of the two largest nonzero
+indices is a single nonzero product with weight one or two, a
+contradiction. Since $x_5 y_5=0$, interchange inputs so that $x_5=0$.
+Write
+\[
+ x=x_0(1,a,d,e,f,0),\qquad y=y_0(1,u,v,w,j,k).
+\]
+The remaining equations are
+\begin{align}
+ 0&=a+u+s=d+2au+v=e+du+av+w,\nonumber\\
+ 0&=f+eu+dv+aw+j=fu+ev+dw+aj+k,\nonumber\\
+ 0&=fv+ew+dj+ak=fw+ej+dk,\label{eq:quintic-equations}\\
+ \bar t&=t(fj+ek),\qquad 0=fk+s(fj+ek).\nonumber
+\end{align}
+
+\smallskip\noindent\emph{The limiting equations.}
+At $s=0$ we show that $\im(c^2tdv)=0$ is possible only on
+\begin{equation}\label{eq:sparse}
+ a=d=e=u=v=w=k=0,\qquad j=-f,\qquad f\ne0 .
+\end{equation}
+First suppose $a\ne0$. Put $p=d/a^2$, $q=e/a^3$, $r=f/a^4$.
+The first five equations give $u=-a$, $v=a^2(2-p)$ and
+$(w,j,k)=(a^3Y_3,a^4Y_4,a^5Y_5)$, where
+\[
+ Y_3=2p-q-2,\qquad
+ Y_4=p^2-4p+2q-r+2,\qquad
+ Y_5=-3p^2+2pq+6p-4q+2r-2 .
+\]
+We have
+\begin{align*}
+ F&=Y_5+pY_4+qY_3+r(2-p)=0,\\
+ G&=pY_5+qY_4+rY_3=0,\qquad rY_5=0 .
+\end{align*}
+Use the branch $r=0$ or eliminate $r$ by $Y_5=0$. In the first
+branch put $H=G+2F$ and in the second put $H=G+(2p-2)F$. After
+substitution, $F=-q^2+Jq+K$ and $H=Dq+E$ with
+$J,K,D,E\in\Z[p]$. Thus
+\[
+ 0=D^2 F+(Dq-DJ-E)H=D^2K-DJE-E^2.
+\]
+The two polynomials on the right, in branch order, expand to
+\begin{align*}
+ &9p^7-22p^6-6p^5+78p^4-148p^3+168p^2-104p+24,\\
+ &-8p^8+64p^7-233p^6+502p^5-681p^4+572p^3-276p^2+64p-4 .
+\end{align*}
+Neither vanishes at $0$ or $2$. In particular $dv\ne0$,
+$p$ is algebraic, $q$ is algebraic by the quadratic $F$, and $r$
+is algebraic in both branches. Now
+\[
+ \frac{(dv)^2}{fj+ek}=\frac{p^2(2-p)^2}{rY_4+qY_5}
+\]
+is algebraic. Apply \eqref{eq:avoid} with $W=fj+ek$.
+
+If $a=0$, the equations give $u=0,v=-d,w=-e,j=d^2-f,k=2de$ and
+\[
+ d^3-2df-e^2=0,\qquad e(3d^2-2f)=0,\qquad 2def=0 .
+\]
+If $e\ne0$ then $d\ne0$ and $f=0$, an impossibility. If $d\ne0$
+then $f=d^2/2$ and $(dv)^2/(fj+ek)=4$, so \eqref{eq:avoid} applies
+again. The remaining possibility is exactly \eqref{eq:sparse}.
+
+\smallskip\noindent\emph{Controlling the exceptional factors.}
+For general $s$, elimination in \eqref{eq:quintic-equations} gives
+\[
+ \begin{pmatrix}
+ f(f-j-sw)& f(-w-sv)& f(-v-su)+sk\\
+ k-2fu&j-f&w\\
+ -fv& k-fu&j-f
+ \end{pmatrix}
+ \begin{pmatrix}a\\d\\e\end{pmatrix}=0 .
+\]
+In order, the three rows follow by combining equations
+$9-f\cdot5+f^2\cdot1-sf\cdot4$, $6-f\cdot2$, and $7-f\cdot3$,
+where the numerals stand for equations in their displayed order.
+At \eqref{eq:sparse} with $s=0$ the determinant is $8f^4\ne0$,
+and $\im(c^2tf)\ne0$ by \eqref{eq:avoid}, since $f^2/(fj+ek)=-1$.
+
+To justify uniformity, restrict to pairs of unit vectors with $x_5=0$.
+This parameter space is compact. At $s=0$ every pair satisfies at
+least one of the following open conditions in $(s,x,y)$.
+\begin{enumerate}
+ \item $Q_s(x,y)\ne0$.
+ \item $t\ne0$ and $\im(L_{c,s}(x)L_{c,s}(y))\ne0$.
+ \item $t\ne0$, the displayed determinant is nonzero and
+       $\im(c^2t(f+s))\ne0$.
+\end{enumerate}
+The normalized coefficients are continuous where $t\ne0$. The union
+therefore contains a tube about the entire compact slice at zero.
+For $s\ne0$ in the tube, a pair in the kernel satisfying the third
+condition has $a=d=e=0$, hence $v=0$, $j=-f$ and $k=sf$. This
+gives the exact identity
+\[
+ L_{c,s}(x)L_{c,s}(y)=s^5c^2t(f+s).
+\]
+The desired imaginary part is nonzero. Positive real rescaling and
+interchange of arguments now cover all nonzero pairs.
+
+Finally, on the real hyperplane $\im L_{c,s}=0$ use the ten complex
+outputs of $Q_s$ as twenty real coordinates. On the full space take
+one more real scalar, $\im(L_{c,s}(x)L_{c,s}(y))$. To obtain coefficient
+matrices take $x_0,x_1,x_3,x_4,x_5,L_{c,s}(x)$ as complex coordinates,
+delete the last imaginary part for the hyperplane, and evaluate the
+bilinear map on all pairs of real basis vectors. This change of
+coordinates is invertible since $c\ne0$. Apply Lemma~\ref{lem:tests}.
+\end{proof}
+
+The parameter proof is qualitative. The two polynomials and the
+determinant argument are verified identities, independent of any
+numerical root test. In particular they do not certify a specific
+decimal value of $s$. The file \lnref{code/quintic.py} independently
+reproduces the elimination and the linear system.
+

@@ -1,0 +1,13 @@
+Bareiss OK g-3-7-3.txt order=34 det_mod_251=63
+Bareiss OK g-4-8-3.txt order=50 det_mod_251=125
+Bareiss OK g-4-8-4.txt order=64 det_mod_251=182
+Bareiss OK g-3-9-4.txt order=74 det_mod_251=159
+Triangular OK p=3 n=13 order=256
+Triangular OK p=3 n=13 order=257
+Triangular OK p=4 n=13 order=513
+Triangular OK p=5 n=10 order=31
+Triangular OK p=7 n=14 order=25
+Three- and four-block checks and 18 malformed or false certificates OK
+Three mixed-kind checks and nine malformed certificates OK
+Two cubic rank-drop checks and four malformed certificates OK
+Five-block check and four malformed certificates OK

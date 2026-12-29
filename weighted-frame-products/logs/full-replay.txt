@@ -1,0 +1,21 @@
+Tue Dec 29 17:43:44 UTC 2026
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+d=4 algebraic check passed
+base: 2 exact checks passed
+low: 508 exact checks passed
+mid: 512 exact checks passed
+high: 512 exact checks passed
+top: 512 exact checks passed
+s1: 280 exact checks passed
+s2: 142 exact checks passed
+s3: 140 exact checks passed
+x4077: 1 exact checks passed
+x4096: 1 exact checks passed
+x8189: 1 exact checks passed
+x8192: 1 exact checks passed
+2612 rectangular Jacobian certificates verified
+Classical additions through 4096 {'doubling': 1023, 'paley': 241, 'character': 220}
+Tue Dec 29 18:07:11 UTC 2026

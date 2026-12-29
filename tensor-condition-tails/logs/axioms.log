@@ -1,0 +1,763 @@
+TR05.Upstream.Frames checked 283 declarations
+TR05.Upstream.Algebra checked 160 declarations
+TR05.Upstream.Differential checked 62 declarations
+TR05.Upstream.Charts checked 165 declarations
+TR05.Upstream.Fibers checked 250 declarations
+TR05.Upstream.Measure checked 72 declarations
+TR05.Upstream.Proper checked 64 declarations
+TR05.Upstream.Restoration checked 173 declarations
+TR05.Background checked 0 declarations
+TR05.Condition checked 12 declarations
+TR05.Pole checked 3 declarations
+TR05.Volume checked 5 declarations
+TR05.Tail checked 5 declarations
+TR05.Shift checked 34 declarations
+TR05.Rows checked 117 declarations
+TR05.Singular checked 24 declarations
+TR05.Law checked 15 declarations
+TR05.Cube checked 106 declarations
+TR05.Moments checked 8 declarations
+TR05.Cubic checked 56 declarations
+TR05.RankTwo checked 55 declarations
+TR05.RankTwoGeneric checked 90 declarations
+TR05.Results checked 14 declarations
+TR05.Ordinary checked 42 declarations
+TR05.Packing checked 25 declarations
+TR05.Families checked 9 declarations
+TR05.Triple checked 10 declarations
+TR05.SmallOrders checked 11 declarations
+TR05.Defect checked 7 declarations
+TR05.BinaryThree checked 22 declarations
+TR05.BinaryFour checked 26 declarations
+TR05.RankThree checked 10 declarations
+TR05 checked 0 declarations
+Passed. Checked 1935 declarations in 33 project modules.
+def NLA.Statements.TR06.GenericComplexIdentifiable : {d : ℕ} → (Fin d → ℕ) → ℕ → Prop :=
+fun {d} dims r =>
+  ∃ P,
+    (∃ A, NLA.Statements.TR06.ExactRank r A ∧ (MvPolynomial.eval fun ix => A.ofLp ix) P ≠ 0) ∧
+      ∀ (A : NLA.Statements.TR06.Tensor dims ℂ),
+        NLA.Statements.TR06.ExactRank r A →
+          (MvPolynomial.eval fun ix => A.ofLp ix) P ≠ 0 → NLA.Statements.TR06.UniqueSummands r A
+def NLA.Statements.TR06.UniqueSummands.{u_1} : {d : ℕ} →
+  {dims : Fin d → ℕ} → {𝕜 : Type u_1} → [inst : RCLike 𝕜] → ℕ → NLA.Statements.TR06.Tensor dims 𝕜 → Prop :=
+fun {d} {dims} {𝕜} [RCLike 𝕜] r A =>
+  ∀ (f g : Fin r → NLA.Statements.TR06.Tensor dims 𝕜),
+    NLA.Statements.TR06.Decomposition A f → NLA.Statements.TR06.Decomposition A g → ∃ σ, ∀ (i : Fin r), f i = g (σ i)
+def NLA.Statements.TR06.RegularDecomposition : {d : ℕ} →
+  {dims : Fin d → ℕ} → {r : ℕ} → (Fin r → NLA.Statements.TR06.Tensor dims ℝ) → Prop :=
+fun {d} {dims} {r} f =>
+  ∀ (v : Fin r → NLA.Statements.TR06.Tensor dims ℝ),
+    (∀ (i : Fin r), NLA.Statements.TR06.RankOneTangent (f i) (v i)) → ∑ i, v i = 0 → ∀ (i : Fin r), v i = 0
+def NLA.Statements.TR06.SmoothIdentifiable : {d : ℕ} →
+  (dims : Fin d → ℕ) → ℕ → NLA.Statements.TR06.Tensor dims ℝ → Prop :=
+fun {d} dims r A =>
+  NLA.Statements.TR06.ExactRank r A ∧
+    NLA.Statements.TR06.UniqueSummands r A ∧
+      ∃ f, NLA.Statements.TR06.Decomposition A f ∧ NLA.Statements.TR06.RegularDecomposition f
+def NLA.Statements.TR06.ManifoldDimension : {d : ℕ} → (Fin d → ℕ) → ℕ → ℕ :=
+fun {d} dims r => r * (1 + ∑ j, (dims j - 1))
+def NLA.Statements.TR06.InducedVolume : {d : ℕ} →
+  (dims : Fin d → ℕ) → ℕ → MeasureTheory.Measure (NLA.Statements.TR06.Tensor dims ℝ) :=
+fun {d} dims r =>
+  (MeasureTheory.Measure.euclideanHausdorffMeasure (NLA.Statements.TR06.ManifoldDimension dims r)).restrict
+    {A | NLA.Statements.TR06.SmoothIdentifiable dims r A}
+def NLA.Statements.TR06.GaussianWeight : {d : ℕ} → {dims : Fin d → ℕ} → NLA.Statements.TR06.Tensor dims ℝ → ENNReal :=
+fun {d} {dims} A => ENNReal.ofReal (Real.exp (-‖A‖ ^ 2 / 2))
+def NLA.Statements.TR06.Normalizer : {d : ℕ} → (Fin d → ℕ) → ℕ → ENNReal :=
+fun {d} dims r =>
+  ∫⁻ (A : NLA.Statements.TR06.Tensor dims ℝ),
+    NLA.Statements.TR06.GaussianWeight A ∂NLA.Statements.TR06.InducedVolume dims r
+def TR05.law : {d : ℕ} → (n : Fin d → ℕ) → ℕ → MeasureTheory.Measure (NLA.Statements.TR06.Tensor n ℝ) :=
+fun {d} n r =>
+  (NLA.Statements.TR06.Normalizer n r)⁻¹ •
+    (NLA.Statements.TR06.InducedVolume n r).withDensity NLA.Statements.TR06.GaussianWeight
+def TR05.condition : {d : ℕ} → {n : Fin d → ℕ} → ℕ → NLA.Statements.TR06.Tensor n ℝ → ENNReal :=
+fun {d} {n} r A =>
+  sSup
+    {z |
+      ∃ a v,
+        NLA.Statements.TR06.Decomposition A a ∧
+          (∀ (i : Fin r), NLA.Statements.TR06.RankOneTangent (a i) (v i)) ∧
+            ∑ i, v i ≠ 0 ∧ z = ENNReal.ofReal (‖TR05.pack v‖ / ‖∑ i, v i‖)}
+def TR05.InfiniteMean : {d : ℕ} → (Fin d → ℕ) → ℕ → Prop :=
+fun {d} n r =>
+  0 < NLA.Statements.TR06.Normalizer n r ∧
+    NLA.Statements.TR06.Normalizer n r < ⊤ ∧ TR05.numerator n r / NLA.Statements.TR06.Normalizer n r = ⊤
+def TR05.Target : Prop :=
+∀ (d : ℕ) (n : Fin d → ℕ) (r : ℕ),
+  3 ≤ d → (∀ (j : Fin d), 2 ≤ n j) → 2 ≤ r → NLA.Statements.TR06.GenericComplexIdentifiable n r → TR05.InfiniteMean n r
+def TR05.PoleAt.{u_1} : {d : ℕ} →
+  {n : Fin d → ℕ} → {Y : Type u_1} → (ℝ × Y → NLA.Statements.TR06.Tensor n ℝ) → ℕ → ℝ → Y → Prop :=
+fun {d} {n} {Y} F r t y =>
+  ∃ b i q c,
+    (∀ (j : Fin r), DifferentiableAt ℝ (b j) t) ∧
+      (∀ (j : Fin r), NLA.Statements.TR06.Outer (b j t) ≠ 0) ∧
+        (∀ᶠ (z : ℝ) in nhds t, ∑ j, NLA.Statements.TR06.Outer (b j z) = F (z ^ 2, y)) ∧
+          ∀ᶠ (z : ℝ) in nhds t, (NLA.Statements.TR06.Outer (b i z)).ofLp q = z⁻¹ + c
+def TR05.PoleChart.{u_1} : {d : ℕ} →
+  {n : Fin d → ℕ} →
+    {Y : Type u_1} →
+      [inst : NormedAddCommGroup Y] → [NormedSpace ℝ Y] → (ℝ × Y → NLA.Statements.TR06.Tensor n ℝ) → ℕ → Y → Prop :=
+fun {d} {n} {Y} [NormedAddCommGroup Y] [NormedSpace ℝ Y] F r y₀ =>
+  Module.finrank ℝ (ℝ × Y) = NLA.Statements.TR06.ManifoldDimension n r ∧
+    ContDiffAt ℝ 1 F (0, y₀) ∧
+      Function.Injective ⇑(fderiv ℝ F (0, y₀)) ∧ ∀ᶠ (z : ℝ × Y) in nhds (0, y₀), 0 < z.1 → TR05.PoleAt F r z.1 z.2
+def TR05.ThickTail : {d : ℕ} → (Fin d → ℕ) → ℕ → Prop :=
+fun {d} n r =>
+  ∃ a b w,
+    0 < a ∧
+      0 < b ∧
+        0 < w ∧
+          ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            ∃ S,
+              MeasurableSet S ∧
+                ENNReal.ofReal (b * t ^ 2) ≤ (NLA.Statements.TR06.InducedVolume n r) S ∧
+                  ∀ A ∈ S,
+                    ENNReal.ofReal (a / t ^ 3) ≤ TR05.condition r A ∧
+                      ENNReal.ofReal w ≤ NLA.Statements.TR06.GaussianWeight A
+def TR05.LowerBounds : {d : ℕ} → (Fin d → ℕ) → ℕ → Prop :=
+fun {d} n r =>
+  TR05.InfiniteMean n r ∧
+    MeasureTheory.IsProbabilityMeasure (TR05.law n r) ∧
+      ∫⁻ (A : NLA.Statements.TR06.Tensor n ℝ), TR05.condition r A ∂TR05.law n r = ⊤ ∧
+        (∃ c,
+            0 < c ∧
+              ∀ᶠ (T : ℝ) in Filter.atTop,
+                ENNReal.ofReal (c / T ^ (2 / 3)) ≤ (TR05.law n r) {A | ENNReal.ofReal T < TR05.condition r A}) ∧
+          ∀ (p : ℝ), 2 / 3 ≤ p → ∫⁻ (A : NLA.Statements.TR06.Tensor n ℝ), TR05.condition r A ^ p ∂TR05.law n r = ⊤
+structure TR05.Cubic.Data {d : ℕ} (n : Fin d → ℕ) (k : ℕ) (Y : Type) [NormedAddCommGroup Y] [NormedSpace ℝ Y] : Type
+number of parameters: 6
+fields:
+  TR05.Cubic.Data.anchor : Fin d
+  TR05.Cubic.Data.q : NLA.Statements.TR06.Entry n
+  TR05.Cubic.Data.x : Y → NLA.Proofs.TR06.Model.FactorSpace d n
+  TR05.Cubic.Data.v : Y → NLA.Proofs.TR06.Model.FactorSpace d n
+  TR05.Cubic.Data.a : Y → ℝ
+  TR05.Cubic.Data.other : Fin k → Y → NLA.Proofs.TR06.Model.FactorSpace d n
+  TR05.Cubic.Data.hx : ∀ (y : Y) (j : Fin d), self.x y j (self.q j) = 1
+  TR05.Cubic.Data.hv : ∀ (y : Y) (j : Fin d), self.v y j (self.q j) = 0
+  TR05.Cubic.Data.sx : ∀ (j : Fin d) (i : Fin (n j)), ContDiff ℝ 1 fun y => self.x y j i
+  TR05.Cubic.Data.sv : ∀ (j : Fin d) (i : Fin (n j)), ContDiff ℝ 1 fun y => self.v y j i
+  TR05.Cubic.Data.sa : ContDiff ℝ 1 self.a
+  TR05.Cubic.Data.so : ∀ (l : Fin k) (j : Fin d) (i : Fin (n j)), ContDiff ℝ 1 fun y => self.other l y j i
+constructor:
+  TR05.Cubic.Data.mk {d : ℕ} {n : Fin d → ℕ} {k : ℕ} {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (anchor : Fin d) (q : NLA.Statements.TR06.Entry n) (x v : Y → NLA.Proofs.TR06.Model.FactorSpace d n) (a : Y → ℝ)
+    (other : Fin k → Y → NLA.Proofs.TR06.Model.FactorSpace d n) (hx : ∀ (y : Y) (j : Fin d), x y j (q j) = 1)
+    (hv : ∀ (y : Y) (j : Fin d), v y j (q j) = 0) (sx : ∀ (j : Fin d) (i : Fin (n j)), ContDiff ℝ 1 fun y => x y j i)
+    (sv : ∀ (j : Fin d) (i : Fin (n j)), ContDiff ℝ 1 fun y => v y j i) (sa : ContDiff ℝ 1 a)
+    (so : ∀ (l : Fin k) (j : Fin d) (i : Fin (n j)), ContDiff ℝ 1 fun y => other l y j i) : TR05.Cubic.Data n k Y
+def TR05.terracini : {d : ℕ} →
+  {n : Fin d → ℕ} →
+    {r : ℕ} →
+      (c : NLA.TR06.SmoothDecompositionChart d n r) →
+        (u : EuclideanSpace ℝ (Fin (NLA.TR06.expectedDimension d n r))) →
+          u ∈ c.chart.source → ↥(↑(TR05.tupleD c u)).range →L[ℝ] NLA.TR06.Tensor ℝ d n :=
+fun {d} {n} {r} c u hu => TR05.onTangent (TR05.tupleD c u) (TR05.inputD c u) ⋯
+def TR05.Cubic.Data.chart : {d k : ℕ} →
+  {n : Fin d → ℕ} →
+    {Y : Type} →
+      [inst : NormedAddCommGroup Y] →
+        [inst_1 : NormedSpace ℝ Y] → TR05.Cubic.Data n k Y → ℝ × Y → NLA.Statements.TR06.Tensor n ℝ :=
+fun {d k} {n} {Y} [NormedAddCommGroup Y] [NormedSpace ℝ Y] p z =>
+  WithLp.toLp 2 fun q =>
+    have u := TR05.Cubic.coeff (p.x z.2) (p.v z.2) q z.1;
+    2 * u.2 + 2 * p.a z.2 * u.1 + ∑ l, ∏ j, p.other l z.2 j (q j)
+TR05.binaryFour : ∀ (n : Fin 4 → ℕ), (∀ (j : Fin 4), n j = 2) → ¬NLA.Statements.TR06.GenericComplexIdentifiable n 3
+'TR05.binaryFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.binaryThree : ∀ (n : Fin 3 → ℕ),
+  (∀ (j : Fin 3), 2 ≤ n j) →
+    ∀ (a b : Fin 3), a ≠ b → n a = 2 → n b = 2 → ¬NLA.Statements.TR06.GenericComplexIdentifiable n 3
+'TR05.binaryThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.normalizer_bounds : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ},
+  0 < d →
+    (∀ (j : Fin d), 0 < n j) →
+      2 ≤ r →
+        NLA.Statements.TR06.GenericComplexIdentifiable n r →
+          0 < NLA.Statements.TR06.Normalizer n r ∧ NLA.Statements.TR06.Normalizer n r < ⊤
+'TR05.normalizer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.pack_norm_perm : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} (v : Fin r → NLA.Statements.TR06.Tensor n ℝ)
+  (σ : Equiv.Perm (Fin r)), ‖TR05.pack (v ∘ ⇑σ)‖ = ‖TR05.pack v‖
+'TR05.pack_norm_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.condition_ge : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} {A : NLA.Statements.TR06.Tensor n ℝ}
+  {a v : Fin r → NLA.Statements.TR06.Tensor n ℝ},
+  NLA.Statements.TR06.Decomposition A a →
+    (∀ (i : Fin r), NLA.Statements.TR06.RankOneTangent (a i) (v i)) →
+      ∑ i, v i ≠ 0 → ENNReal.ofReal (‖TR05.pack v‖ / ‖∑ i, v i‖) ≤ TR05.condition r A
+'TR05.condition_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.pack_derivative : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} (c : NLA.TR06.SmoothDecompositionChart d n r),
+  ∀ u ∈ c.chart.source,
+    ∀ (w : EuclideanSpace ℝ (Fin (NLA.TR06.expectedDimension d n r))),
+      (fderiv ℝ (fun y => TR05.pack (c.summands y)) u) w = TR05.pack fun i => (fderiv ℝ (fun y => c.summands y i) u) w
+'TR05.pack_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.condition_eq_branch_norm : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} (c : NLA.TR06.SmoothDecompositionChart d n r)
+  (j₀ : Fin d) (u : EuclideanSpace ℝ (Fin (NLA.TR06.expectedDimension d n r))) (hu : u ∈ c.chart.source),
+  TR05.condition r ↑(↑c.chart u) =
+    ENNReal.ofReal
+      ‖NLA.TR06.inducedDerivative (fderiv ℝ (fun y => ↑(↑c.chart y)) u) (fderiv ℝ (fun y => TR05.pack (c.summands y)) u)
+          ⋯‖
+'TR05.condition_eq_branch_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.pivot : ∀ (y : TR05.Cube.Param) (i : Fin 2) (t : ℝ),
+  ((NLA.Statements.TR06.Outer (TR05.Cube.factors y i t)).ofLp fun x => 0) = (TR05.Cube.signed i t)⁻¹ + y.ofLp 6
+'TR05.Cube.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.sum_chart : ∀ (y : TR05.Cube.Param) {t : ℝ},
+  t ≠ 0 → ∑ i, NLA.Statements.TR06.Outer (TR05.Cube.factors y i t) = TR05.Cube.chart (t ^ 2, y)
+'TR05.Cube.sum_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.differentiable_factors : ∀ (y : TR05.Cube.Param) (i : Fin 2) {t : ℝ},
+  t ≠ 0 → DifferentiableAt ℝ (TR05.Cube.factors y i) t
+'TR05.Cube.differentiable_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.lifts : ∀ᶠ (z : ℝ × TR05.Cube.Param) in nhds (0, 0), 0 < z.1 → TR05.PoleAt TR05.Cube.chart 2 z.1 z.2
+'TR05.Cube.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.smooth : ContDiff ℝ 1 TR05.Cube.chart
+'TR05.Cube.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.deriv_entry : ∀ (p : ℝ × TR05.Cube.Param) (q : NLA.Statements.TR06.Entry TR05.Cube.dims),
+  ((fderiv ℝ TR05.Cube.chart (0, 0)) p).ofLp q = TR05.Cube.jet p q
+'TR05.Cube.deriv_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.injective : Function.Injective ⇑(fderiv ℝ TR05.Cube.chart (0, 0))
+'TR05.Cube.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.poleChart : TR05.PoleChart TR05.Cube.chart 2 0
+'TR05.Cube.poleChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cube.unique : ∀ {A : TR05.Cube.Ctensor},
+  TR05.Cube.det (TR05.Cube.slice 0 A) ≠ 0 → TR05.Cube.minor A ≠ 0 → NLA.Statements.TR06.UniqueSummands 2 A
+'TR05.Cube.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.eval_openPolynomial : ∀ (A : TR05.Cube.Ctensor),
+  (MvPolynomial.eval fun q => A.ofLp q) TR05.Cube.openPolynomial =
+    TR05.Cube.det (TR05.Cube.slice 0 A) * TR05.Cube.minor A
+'TR05.Cube.eval_openPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Cube.generic : NLA.Statements.TR06.GenericComplexIdentifiable TR05.Cube.dims 2
+'TR05.Cube.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.cube_infiniteMean : NLA.Statements.TR06.GenericComplexIdentifiable TR05.Cube.dims 2 →
+  TR05.InfiniteMean TR05.Cube.dims 2
+'TR05.cube_infiniteMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.cube_thickTail : TR05.ThickTail TR05.Cube.dims 2
+'TR05.cube_thickTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.cube_infiniteMean_unconditional : TR05.InfiniteMean TR05.Cube.dims 2
+'TR05.cube_infiniteMean_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.parity_eval : ∀ {ι : Type} (a b : ι → ℝ) (t : ℝ) (l : List ι),
+  (TR05.Cubic.parity a b (t ^ 2) l).1 + t * (TR05.Cubic.parity a b (t ^ 2) l).2 =
+    (List.map (fun i => a i + t * b i) l).prod
+'TR05.Cubic.parity_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.parity_smooth : ∀ {Y : Type} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] {ι : Type}
+  (a b : Y → ι → ℝ) (s : Y → ℝ),
+  (∀ (i : ι), ContDiff ℝ 1 fun z => a z i) →
+    (∀ (i : ι), ContDiff ℝ 1 fun z => b z i) →
+      ContDiff ℝ 1 s → ∀ (l : List ι), ContDiff ℝ 1 fun z => TR05.Cubic.parity (a z) (b z) (s z) l
+'TR05.Cubic.parity_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.coeff_eval : ∀ {d : ℕ} {n : Fin d → ℕ} (x v : NLA.Proofs.TR06.Model.FactorSpace d n)
+  (q : NLA.Statements.TR06.Entry n) (t : ℝ),
+  (TR05.Cubic.coeff x v q (t ^ 2)).1 + t * (TR05.Cubic.coeff x v q (t ^ 2)).2 = ∏ j, (x j (q j) + t * v j (q j))
+'TR05.Cubic.coeff_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.Data.smooth : ∀ {d k : ℕ} {n : Fin d → ℕ} {Y : Type} [inst : NormedAddCommGroup Y]
+  [inst_1 : NormedSpace ℝ Y] (p : TR05.Cubic.Data n k Y), ContDiff ℝ 1 p.chart
+'TR05.Cubic.Data.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.Data.moving_apply : ∀ {d k : ℕ} {n : Fin d → ℕ} {Y : Type} [inst : NormedAddCommGroup Y]
+  [inst_1 : NormedSpace ℝ Y] (p : TR05.Cubic.Data n k Y) (y : Y) (t : ℝ) (q : NLA.Statements.TR06.Entry n),
+  (NLA.Statements.TR06.Outer (p.moving y t)).ofLp q =
+    (t⁻¹ + p.a y) *
+      ((TR05.Cubic.coeff (p.x y) (p.v y) q (t ^ 2)).1 + t * (TR05.Cubic.coeff (p.x y) (p.v y) q (t ^ 2)).2)
+'TR05.Cubic.Data.moving_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.Data.pivot : ∀ {d k : ℕ} {n : Fin d → ℕ} {Y : Type} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y]
+  (p : TR05.Cubic.Data n k Y) (y : Y) (t : ℝ), (NLA.Statements.TR06.Outer (p.moving y t)).ofLp p.q = t⁻¹ + p.a y
+'TR05.Cubic.Data.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.Data.moving_diff : ∀ {d k : ℕ} {n : Fin d → ℕ} {Y : Type} [inst : NormedAddCommGroup Y]
+  [inst_1 : NormedSpace ℝ Y] (p : TR05.Cubic.Data n k Y) (y : Y) {t : ℝ}, t ≠ 0 → DifferentiableAt ℝ (p.moving y) t
+'TR05.Cubic.Data.moving_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.Data.sum_lift : ∀ {d k : ℕ} {n : Fin d → ℕ} {Y : Type} [inst : NormedAddCommGroup Y]
+  [inst_1 : NormedSpace ℝ Y] (p : TR05.Cubic.Data n k Y) (y : Y) {t : ℝ},
+  t ≠ 0 → ∑ i, NLA.Statements.TR06.Outer (p.lift y i t) = p.chart (t ^ 2, y)
+'TR05.Cubic.Data.sum_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.Data.pole : ∀ {d k : ℕ} {n : Fin d → ℕ} {Y : Type} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y]
+  (p : TR05.Cubic.Data n k Y) (y : Y) {t : ℝ},
+  0 < t →
+    t⁻¹ + p.a y ≠ 0 →
+      (-t)⁻¹ + p.a y ≠ 0 →
+        (∀ (i : Fin k), NLA.Statements.TR06.Outer (p.other i y) ≠ 0) → TR05.PoleAt p.chart (k + 2) t y
+'TR05.Cubic.Data.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.Data.poleChart : ∀ {d k : ℕ} {n : Fin d → ℕ} {Y : Type} [inst : NormedAddCommGroup Y]
+  [inst_1 : NormedSpace ℝ Y] (p : TR05.Cubic.Data n k Y) (y₀ : Y),
+  Module.finrank ℝ (ℝ × Y) = NLA.Statements.TR06.ManifoldDimension n (k + 2) →
+    Function.Injective ⇑(fderiv ℝ p.chart (0, y₀)) →
+      (∀ (i : Fin k), NLA.Statements.TR06.Outer (p.other i y₀) ≠ 0) → TR05.PoleChart p.chart (k + 2) y₀
+'TR05.Cubic.Data.poleChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.defect : ∀ {d : ℕ} {n : Fin d → ℕ},
+  0 < d →
+    (∀ (j : Fin d), 0 < n j) →
+      ∀ (v : TR05.Factors n → TR05.Factors n) (i : Fin 3) (q : NLA.Statements.TR06.Entry n) (g : TR05.Factors n),
+        (∀ (p : TR05.Factors n), ∑ l, NLA.Statements.TR06.OuterVariation (p l) (v p l) = 0) →
+          (Continuous fun p => (NLA.Statements.TR06.OuterVariation (p i) (v p i)).ofLp q) →
+            (∀ (l : Fin 3), NLA.Statements.TR06.Outer (g l) ≠ 0) →
+              (NLA.Statements.TR06.OuterVariation (g i) (v g i)).ofLp q ≠ 0 →
+                ¬NLA.Statements.TR06.GenericComplexIdentifiable n 3
+'TR05.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.packing_lowerBounds : ∀ {d k : ℕ} {n : Fin d → ℕ},
+  3 ≤ d →
+    (∀ (j : Fin d), 2 ≤ n j) →
+      NLA.Statements.TR06.GenericComplexIdentifiable n (k + 2) →
+        ∀ (q : NLA.Statements.TR06.Entry n) (c : Fin k → NLA.Statements.TR06.Entry n),
+          (∀ (i j : Fin k), i ≠ j → 3 ≤ {a | c i a ≠ c j a}.card) →
+            (∀ (i : Fin k), 5 ≤ {a | c i a ≠ q a}.card) → TR05.LowerBounds n (k + 2)
+'TR05.packing_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.diagonal_lowerBounds : ∀ {d k : ℕ} {n : Fin d → ℕ},
+  5 ≤ d →
+    (∀ (j : Fin d), 2 ≤ n j) →
+      (∀ (j : Fin d), k + 1 ≤ n j) →
+        NLA.Statements.TR06.GenericComplexIdentifiable n (k + 2) → TR05.LowerBounds n (k + 2)
+'TR05.diagonal_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.rankThree_lowerBounds : ∀ {d : ℕ} {n : Fin d → ℕ},
+  5 ≤ d → (∀ (j : Fin d), 2 ≤ n j) → NLA.Statements.TR06.GenericComplexIdentifiable n 3 → TR05.LowerBounds n 3
+'TR05.rankThree_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.condition_measurable : ∀ {d : ℕ} (n : Fin d → ℕ) (r : ℕ), Measurable (TR05.condition r)
+'TR05.condition_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.law_probability : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ},
+  0 < NLA.Statements.TR06.Normalizer n r →
+    NLA.Statements.TR06.Normalizer n r < ⊤ → MeasureTheory.IsProbabilityMeasure (TR05.law n r)
+'TR05.law_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.law_mean : ∀ {d : ℕ} (n : Fin d → ℕ) (r : ℕ),
+  ∫⁻ (A : NLA.Statements.TR06.Tensor n ℝ), TR05.condition r A ∂TR05.law n r =
+    TR05.numerator n r / NLA.Statements.TR06.Normalizer n r
+'TR05.law_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.ThickTail.probability : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ},
+  TR05.ThickTail n r →
+    0 < NLA.Statements.TR06.Normalizer n r →
+      NLA.Statements.TR06.Normalizer n r < ⊤ →
+        ∃ a c,
+          0 < a ∧
+            0 < c ∧
+              ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                ENNReal.ofReal (c * t ^ 2) ≤ (TR05.law n r) {A | ENNReal.ofReal (a / t ^ 3) < TR05.condition r A}
+'TR05.ThickTail.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.moments_of_cubic_tail : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  {f : X → ENNReal},
+  Measurable f →
+    ∀ {a c : ℝ},
+      0 < a →
+        0 < c →
+          (∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+              ENNReal.ofReal (c * t ^ 2) ≤ μ {x | ENNReal.ofReal (a / t ^ 3) < f x}) →
+            ∀ {p : ℝ}, 2 / 3 ≤ p → ∫⁻ (x : X), f x ^ p ∂μ = ⊤
+'TR05.moments_of_cubic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.ThickTail.moments : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ},
+  TR05.ThickTail n r →
+    0 < NLA.Statements.TR06.Normalizer n r →
+      NLA.Statements.TR06.Normalizer n r < ⊤ →
+        ∀ {p : ℝ}, 2 / 3 ≤ p → ∫⁻ (A : NLA.Statements.TR06.Tensor n ℝ), TR05.condition r A ^ p ∂TR05.law n r = ⊤
+'TR05.ThickTail.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.ThickTail.survival : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ},
+  TR05.ThickTail n r →
+    0 < NLA.Statements.TR06.Normalizer n r →
+      NLA.Statements.TR06.Normalizer n r < ⊤ →
+        ∃ k,
+          0 < k ∧
+            ∀ᶠ (T : ℝ) in Filter.atTop,
+              ENNReal.ofReal (k / T ^ (2 / 3)) ≤ (TR05.law n r) {A | ENNReal.ofReal T < TR05.condition r A}
+'TR05.ThickTail.survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.strict_layer_cake : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {f : X → ENNReal},
+  Measurable f → ∫⁻ (x : X), f x ∂μ = ∫⁻ (t : ℝ) in Set.Ioi 0, μ {x | ENNReal.ofReal t < f x}
+'TR05.strict_layer_cake' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.moment_finite_of_upper : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] {f : X → ENNReal},
+  Measurable f →
+    ∀ {C q p : ℝ},
+      0 < C →
+        0 < p →
+          p < q →
+            (∀ᶠ (T : ℝ) in Filter.atTop, μ {x | ENNReal.ofReal T < f x} ≤ ENNReal.ofReal (C / T ^ q)) →
+              ∫⁻ (x : X), f x ^ p ∂μ < ⊤
+'TR05.moment_finite_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.ThickTail.moment_iff_of_upper : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ},
+  TR05.ThickTail n r →
+    0 < NLA.Statements.TR06.Normalizer n r →
+      NLA.Statements.TR06.Normalizer n r < ⊤ →
+        ∀ {C : ℝ},
+          0 < C →
+            (∀ᶠ (T : ℝ) in Filter.atTop,
+                (TR05.law n r) {A | ENNReal.ofReal T < TR05.condition r A} ≤ ENNReal.ofReal (C / T ^ (2 / 3))) →
+              ∀ {p : ℝ},
+                0 < p → (∫⁻ (A : NLA.Statements.TR06.Tensor n ℝ), TR05.condition r A ^ p ∂TR05.law n r < ⊤ ↔ p < 2 / 3)
+'TR05.ThickTail.moment_iff_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.index_none : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (i : Fin k),
+  TR05.Ordinary.index c ⟨i, none⟩ = c i
+'TR05.Ordinary.index_none' does not depend on any axioms
+@TR05.Ordinary.index_some : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (i : Fin k)
+  (t : NLA.TR06.PivotIndex (c i)), TR05.Ordinary.index c ⟨i, some t⟩ = Function.update (c i) t.fst ↑t.snd
+'TR05.Ordinary.index_some' does not depend on any axioms
+@TR05.Ordinary.finrank : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n),
+  Module.finrank ℝ (TR05.Ordinary.Param c) = NLA.Statements.TR06.ManifoldDimension n k
+'TR05.Ordinary.finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.factors_smooth : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d)
+  (i : Fin k) (j : Fin d) (a : Fin (n j)), ContDiff ℝ 1 fun y => TR05.Ordinary.factors c j₀ i y j a
+'TR05.Ordinary.factors_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.outer_entry : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d)
+  (i : Fin k) (y : TR05.Ordinary.Param c) (q : NLA.Statements.TR06.Entry n),
+  (NLA.Statements.TR06.Outer (TR05.Ordinary.factors c j₀ i y)).ofLp q =
+    (1 + y.ofLp ⟨i, none⟩) * ∏ j, NLA.TR06.expandedPivotFactors (c i) (fun t => y.ofLp ⟨i, some t⟩) j (q j)
+'TR05.Ordinary.outer_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.nonzero : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d) (i : Fin k),
+  NLA.Statements.TR06.Outer (TR05.Ordinary.factors c j₀ i 0) ≠ 0
+'TR05.Ordinary.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.smooth : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d),
+  ContDiff ℝ 1 (TR05.Ordinary.ordinary c j₀)
+'TR05.Ordinary.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.deriv_entry : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d)
+  (y : TR05.Ordinary.Param c) (q : NLA.Statements.TR06.Entry n),
+  ((fderiv ℝ (TR05.Ordinary.ordinary c j₀) 0) y).ofLp q = ∑ z, if TR05.Ordinary.index c z = q then y.ofLp z else 0
+'TR05.Ordinary.deriv_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.deriv_vanish : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d)
+  (y : TR05.Ordinary.Param c),
+  ∀ q ∉ Set.range (TR05.Ordinary.index c), ((fderiv ℝ (TR05.Ordinary.ordinary c j₀) 0) y).ofLp q = 0
+'TR05.Ordinary.deriv_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.deriv_index : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d)
+  (y : TR05.Ordinary.Param c) (z : TR05.Ordinary.Coord c),
+  Function.Injective (TR05.Ordinary.index c) →
+    ((fderiv ℝ (TR05.Ordinary.ordinary c j₀) 0) y).ofLp (TR05.Ordinary.index c z) = y.ofLp z
+'TR05.Ordinary.deriv_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.injective : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d),
+  Function.Injective (TR05.Ordinary.index c) → Function.Injective ⇑(fderiv ℝ (TR05.Ordinary.ordinary c j₀) 0)
+'TR05.Ordinary.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Ordinary.separated : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n),
+  (∀ (i j : Fin k), i ≠ j → 3 ≤ {a | c i a ≠ c j a}.card) → Function.Injective (TR05.Ordinary.index c)
+'TR05.Ordinary.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Packing.outside : ∀ {d k : ℕ} {n : Fin d → ℕ} (q : NLA.Statements.TR06.Entry n)
+  (c : Fin k → NLA.Statements.TR06.Entry n),
+  (∀ (i : Fin k), 5 ≤ {a | c i a ≠ q a}.card) →
+    ∀ (u : (i : Fin d) → { j // j ≠ q i }) (l : List (Fin d)),
+      l.length ≤ 3 → TR05.RankTwo.idx q u l ∉ Set.range (TR05.Ordinary.index c)
+'TR05.Packing.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Packing.injective_of_detects : ∀ {d k : ℕ} {n : Fin d → ℕ} (q : NLA.Statements.TR06.Entry n)
+  (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d),
+  Function.Injective (TR05.Ordinary.index c) →
+    TR05.Packing.Detects q c j₀ → Function.Injective ⇑(fderiv ℝ (TR05.Packing.data q c j₀).chart (0, 0))
+'TR05.Packing.injective_of_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Packing.poleChart_of_detects : ∀ {d k : ℕ} {n : Fin d → ℕ} (q : NLA.Statements.TR06.Entry n)
+  (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d),
+  3 ≤ d →
+    (∀ (j : Fin d), 2 ≤ n j) →
+      Function.Injective (TR05.Ordinary.index c) →
+        TR05.Packing.Detects q c j₀ → TR05.PoleChart (TR05.Packing.data q c j₀).chart (k + 2) 0
+'TR05.Packing.poleChart_of_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Packing.poleChart : ∀ {d k : ℕ} {n : Fin d → ℕ} (q : NLA.Statements.TR06.Entry n)
+  (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d),
+  3 ≤ d →
+    (∀ (j : Fin d), 2 ≤ n j) →
+      Function.Injective (TR05.Ordinary.index c) →
+        (∀ (i : Fin k), 5 ≤ {a | c i a ≠ q a}.card) → TR05.PoleChart (TR05.Packing.data q c j₀).chart (k + 2) 0
+'TR05.Packing.poleChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.pole_lower : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} {Y : Type u_1} [inst : NormedAddCommGroup Y]
+  [inst_1 : NormedSpace ℝ Y] {F : ℝ × Y → NLA.Statements.TR06.Tensor n ℝ} {t C : ℝ} {y : Y},
+  0 < t →
+    TR05.PoleAt F r t y →
+      DifferentiableAt ℝ F (t ^ 2, y) →
+        (fderiv ℝ F (t ^ 2, y)) (1, 0) ≠ 0 →
+          ‖(fderiv ℝ F (t ^ 2, y)) (1, 0)‖ ≤ C →
+            (∃ a, NLA.Statements.TR06.Decomposition (F (t ^ 2, y)) a) ∧
+              ENNReal.ofReal (1 / (2 * C * t ^ 3)) ≤ TR05.condition r (F (t ^ 2, y))
+'TR05.pole_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.allRankThree_lowerBounds : ∀ {d : ℕ} {n : Fin d → ℕ},
+  3 ≤ d → (∀ (j : Fin d), 2 ≤ n j) → NLA.Statements.TR06.GenericComplexIdentifiable n 3 → TR05.LowerBounds n 3
+'TR05.allRankThree_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.rankThree_infiniteMean : ∀ {d : ℕ} {n : Fin d → ℕ},
+  3 ≤ d → (∀ (j : Fin d), 2 ≤ n j) → NLA.Statements.TR06.GenericComplexIdentifiable n 3 → TR05.InfiniteMean n 3
+'TR05.rankThree_infiniteMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.RankTwo.detector : ∀ {d : ℕ} {n : Fin d → ℕ} (q : NLA.Statements.TR06.Entry n) (j₀ : Fin d)
+  (u : (i : Fin d) → { j // j ≠ q i }) (a b e : Fin d),
+  a ≠ b →
+    a ≠ e →
+      b ≠ e →
+        ∀ (z : ℝ × TR05.RankTwo.Param q),
+          (have L := (fderiv ℝ (TR05.RankTwo.data q j₀).chart (0, 0)) z;
+            L.ofLp q = 0 ∧
+              L.ofLp (TR05.RankTwo.idx q u [a, b, e]) = 0 ∧
+                (∀ (i : Fin d) (t : { j // j ≠ q i }), L.ofLp (TR05.RankTwo.idx q (Function.update u i t) [i]) = 0) ∧
+                  ∀ (i : Fin d) (t : { j // j ≠ q i }) (j : Fin d),
+                    i ≠ j → j = a ∨ j = b → L.ofLp (TR05.RankTwo.idx q (Function.update u i t) [i, j]) = 0) →
+            z = 0
+'TR05.RankTwo.detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.RankTwo.low_zero_imp : ∀ {d : ℕ} {n : Fin d → ℕ} (q : NLA.Statements.TR06.Entry n) (j₀ : Fin d),
+  3 ≤ d →
+    (∀ (j : Fin d), 2 ≤ n j) →
+      ∀ (z : ℝ × TR05.RankTwo.Param q),
+        TR05.RankTwo.LowZero q ((fderiv ℝ (TR05.RankTwo.data q j₀).chart (0, 0)) z) → z = 0
+'TR05.RankTwo.low_zero_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.RankTwo.injective : ∀ {d : ℕ} {n : Fin d → ℕ} (q : NLA.Statements.TR06.Entry n) (j₀ : Fin d),
+  3 ≤ d → (∀ (j : Fin d), 2 ≤ n j) → Function.Injective ⇑(fderiv ℝ (TR05.RankTwo.data q j₀).chart (0, 0))
+'TR05.RankTwo.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.RankTwo.poleChart : ∀ {d : ℕ} {n : Fin d → ℕ} (q : NLA.Statements.TR06.Entry n) (j₀ : Fin d),
+  3 ≤ d → (∀ (j : Fin d), 2 ≤ n j) → TR05.PoleChart (TR05.RankTwo.data q j₀).chart 2 0
+'TR05.RankTwo.poleChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.RankTwo.Frame.eval_polynomial : ∀ {d : ℕ} {n : Fin d → ℕ} (R : TR05.RankTwo.Frame n) (A : TR05.RankTwo.CT n),
+  (MvPolynomial.eval fun q => A.ofLp q) R.polynomial = R.det (R.first A) * R.minor A
+'TR05.RankTwo.Frame.eval_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.RankTwo.Frame.unique : ∀ {d : ℕ} {n : Fin d → ℕ} {R : TR05.RankTwo.Frame n} {A : TR05.RankTwo.CT n},
+  R.det (R.first A) ≠ 0 → R.minor A ≠ 0 → NLA.Statements.TR06.UniqueSummands 2 A
+'TR05.RankTwo.Frame.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.rankTwo_generic : ∀ {d : ℕ} {n : Fin d → ℕ},
+  3 ≤ d → (∀ (j : Fin d), 2 ≤ n j) → NLA.Statements.TR06.GenericComplexIdentifiable n 2
+'TR05.rankTwo_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.ThickTail.lowerBounds : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ},
+  TR05.ThickTail n r →
+    0 < NLA.Statements.TR06.Normalizer n r → NLA.Statements.TR06.Normalizer n r < ⊤ → TR05.LowerBounds n r
+'TR05.ThickTail.lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.cube_lowerBounds : TR05.LowerBounds TR05.Cube.dims 2
+'TR05.cube_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.PoleChart.lowerBounds : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} {Y : Type} [inst : NormedAddCommGroup Y]
+  [inst_1 : InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y] [inst_3 : MeasurableSpace Y] [BorelSpace Y]
+  {F : ℝ × Y → NLA.Statements.TR06.Tensor n ℝ} {y₀ : Y},
+  TR05.PoleChart F r y₀ →
+    0 < d → (∀ (j : Fin d), 0 < n j) → 2 ≤ r → NLA.Statements.TR06.GenericComplexIdentifiable n r → TR05.LowerBounds n r
+'TR05.PoleChart.lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.rankTwo_lowerBounds : ∀ {d : ℕ} {n : Fin d → ℕ}, 3 ≤ d → (∀ (j : Fin d), 2 ≤ n j) → TR05.LowerBounds n 2
+'TR05.rankTwo_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.rankTwo_infiniteMean : ∀ {d : ℕ} {n : Fin d → ℕ}, 3 ≤ d → (∀ (j : Fin d), 2 ≤ n j) → TR05.InfiniteMean n 2
+'TR05.rankTwo_infiniteMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Cubic.Data.lowerBounds : ∀ {d : ℕ} {n : Fin d → ℕ} {k : ℕ} {Y : Type} [inst : NormedAddCommGroup Y]
+  [inst_1 : InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y] [inst_3 : MeasurableSpace Y] [BorelSpace Y]
+  (p : TR05.Cubic.Data n k Y) (y₀ : Y),
+  3 ≤ d →
+    (∀ (j : Fin d), 2 ≤ n j) →
+      NLA.Statements.TR06.GenericComplexIdentifiable n (k + 2) →
+        Module.finrank ℝ (ℝ × Y) = NLA.Statements.TR06.ManifoldDimension n (k + 2) →
+          Function.Injective ⇑(fderiv ℝ p.chart (0, y₀)) →
+            (∀ (i : Fin k), NLA.Statements.TR06.Outer (p.other i y₀) ≠ 0) → TR05.LowerBounds n (k + 2)
+'TR05.Cubic.Data.lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.Rows.line_ne_zero : ∀ (a : ℝ), TR05.Rows.line a ≠ 0
+'TR05.Rows.line_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.binary_two : ∀ {a b : ℝ},
+  a ≠ b → ∀ (U : Submodule ℝ TR05.Rows.Binary), TR05.Rows.line a ∈ U → TR05.Rows.line b ∈ U → U = ⊤
+'TR05.Rows.binary_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.occupied : ∀ {J K L H : Type} (x : TR05.Rows.Label J K → ℝ),
+  Function.Injective x → ∀ (s t : TR05.Rows.Label J K), TR05.Rows.cell x (TR05.Rows.row t) (Sum.inl s) = ⊤
+'TR05.Rows.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.paired : ∀ {J K L H : Type} (x : TR05.Rows.Label J K → ℝ),
+  Function.Injective x → ∀ (k : K) (h : H), TR05.Rows.cell x (Sum.inr (Sum.inl k)) (Sum.inr h) = ⊤
+'TR05.Rows.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.unused_row : ∀ {J K L H : Type} (x : TR05.Rows.Label J K → ℝ) (l : L) (s : TR05.Rows.Label J K),
+  TR05.Rows.cell x (Sum.inr (Sum.inr l)) (Sum.inl s) = ℝ ∙ TR05.Rows.line (x s)
+'TR05.Rows.unused_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.unused_col : ∀ {J K L H : Type} (x : TR05.Rows.Label J K → ℝ) (j : J) (h : H),
+  TR05.Rows.cell x (Sum.inl j) (Sum.inr h) = ℝ ∙ TR05.Rows.line (x (Sum.inl j))
+'TR05.Rows.unused_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.unused_both : ∀ {J K L H : Type} (x : TR05.Rows.Label J K → ℝ) (l : L) (h : H),
+  TR05.Rows.cell x (Sum.inr (Sum.inr l)) (Sum.inr h) = ⊥
+'TR05.Rows.unused_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.tangentSum_rank : ∀ {J K L H : Type} [inst : Fintype J] [inst_1 : Fintype K] [inst_2 : Fintype L]
+  [inst_3 : Fintype H] (x : TR05.Rows.Label J K → ℝ),
+  Function.Injective x →
+    Module.finrank ℝ ↥(TR05.Rows.tangentSum x) + Fintype.card (TR05.Rows.Label J K) * Fintype.card K =
+      Fintype.card (TR05.Rows.Label J K) * (Fintype.card (TR05.Rows.Row J K L) + Fintype.card (TR05.Rows.Col J K H))
+'TR05.Rows.tangentSum_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.interpolate : ∀ {a b c : ℝ},
+  a ≠ b → a ≠ c → b ≠ c → ∃ x z, x ≠ 0 ∧ z ≠ 0 ∧ TR05.Rows.line c = x • TR05.Rows.line a + z • TR05.Rows.line b
+'TR05.Rows.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.unpaired_transfer : ∀ {ι : Type} [inst : DecidableEq ι] (i j k : ι) (t x z : ℝ) (a b c : TR05.Rows.Binary),
+  c = x • a + z • b →
+    TR05.Rows.lift i j t c - x • (TR05.Rows.atSlot i) a - z • TR05.Rows.lift i k (t ^ 2) b =
+      t • ((TR05.Rows.atSlot j) c - t • z • (TR05.Rows.atSlot k) b)
+'TR05.Rows.unpaired_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.first_transfer : ∀ {ι : Type} [inst : DecidableEq ι] (i k : ι) (t x z : ℝ) (a b c : TR05.Rows.Binary),
+  c = x • a + z • b →
+    (TR05.Rows.atSlot i) c - x • (TR05.Rows.atSlot i) a - z • TR05.Rows.lift i k (t ^ 2) b =
+      t ^ 2 • -z • (TR05.Rows.atSlot k) b
+'TR05.Rows.first_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.second_transfer : ∀ {ι : Type} [inst : DecidableEq ι] (i k : ι) (t x z : ℝ) (a b c : TR05.Rows.Binary),
+  c = x • a + z • b →
+    TR05.Rows.lift i k (t ^ 2) c - x • (TR05.Rows.atSlot i) a - z • TR05.Rows.lift i k (t ^ 2) b =
+      t ^ 2 • x • (TR05.Rows.atSlot k) a
+'TR05.Rows.second_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.own_transfer : ∀ {ι : Type} [inst : DecidableEq ι] (i k : ι) (t : ℝ) (a : TR05.Rows.Binary),
+  TR05.Rows.lift i k (t ^ 2) a - (TR05.Rows.atSlot i) a = t ^ 2 • (TR05.Rows.atSlot k) a
+'TR05.Rows.own_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.constant_limit : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {V : ℝ → Submodule ℝ E} {v : E}, (∀ (t : ℝ), t ≠ 0 → v ∈ V t) → v ∈ TR05.Rows.limits V
+'TR05.Rows.constant_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.limits_rank : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  (V : ℝ → Submodule ℝ E),
+  ∀ᶠ (t : ℝ) in nhdsWithin 0 {0}ᶜ, Module.finrank ℝ ↥(TR05.Rows.limits V) ≤ Module.finrank ℝ ↥(V t)
+'TR05.Rows.limits_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.unpaired_credit : ∀ {ι : Type} [inst : DecidableEq ι] [inst_1 : Fintype ι]
+  {V : ℝ → Submodule ℝ (ι → TR05.Rows.Binary)} {i j k : ι} {a b c : ℝ},
+  a ≠ b →
+    a ≠ c →
+      b ≠ c →
+        (∀ (t : ℝ), (TR05.Rows.atSlot i) (TR05.Rows.line a) ∈ V t) →
+          (∀ (t : ℝ), TR05.Rows.lift i k (t ^ 2) (TR05.Rows.line b) ∈ V t) →
+            (∀ (t : ℝ), TR05.Rows.lift i j t (TR05.Rows.line c) ∈ V t) →
+              (TR05.Rows.atSlot j) (TR05.Rows.line c) ∈ TR05.Rows.limits V
+'TR05.Rows.unpaired_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.first_credit : ∀ {ι : Type} [inst : DecidableEq ι] [inst_1 : Fintype ι]
+  {V : ℝ → Submodule ℝ (ι → TR05.Rows.Binary)} {i k : ι} {a b c : ℝ},
+  a ≠ b →
+    a ≠ c →
+      b ≠ c →
+        (∀ (t : ℝ), (TR05.Rows.atSlot i) (TR05.Rows.line a) ∈ V t) →
+          (∀ (t : ℝ), TR05.Rows.lift i k (t ^ 2) (TR05.Rows.line b) ∈ V t) →
+            (∀ (t : ℝ), (TR05.Rows.atSlot i) (TR05.Rows.line c) ∈ V t) →
+              (TR05.Rows.atSlot k) (TR05.Rows.line b) ∈ TR05.Rows.limits V
+'TR05.Rows.first_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.second_credit : ∀ {ι : Type} [inst : DecidableEq ι] [inst_1 : Fintype ι]
+  {V : ℝ → Submodule ℝ (ι → TR05.Rows.Binary)} {i k : ι} {a b c : ℝ},
+  a ≠ b →
+    a ≠ c →
+      b ≠ c →
+        (∀ (t : ℝ), (TR05.Rows.atSlot i) (TR05.Rows.line a) ∈ V t) →
+          (∀ (t : ℝ), TR05.Rows.lift i k (t ^ 2) (TR05.Rows.line b) ∈ V t) →
+            (∀ (t : ℝ), TR05.Rows.lift i k (t ^ 2) (TR05.Rows.line c) ∈ V t) →
+              (TR05.Rows.atSlot k) (TR05.Rows.line a) ∈ TR05.Rows.limits V
+'TR05.Rows.second_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.own_credit : ∀ {ι : Type} [inst : DecidableEq ι] [inst_1 : Fintype ι]
+  {V : ℝ → Submodule ℝ (ι → TR05.Rows.Binary)} {i k : ι} {a : ℝ},
+  (∀ (t : ℝ), (TR05.Rows.atSlot i) (TR05.Rows.line a) ∈ V t) →
+    (∀ (t : ℝ), TR05.Rows.lift i k (t ^ 2) (TR05.Rows.line a) ∈ V t) →
+      (TR05.Rows.atSlot k) (TR05.Rows.line a) ∈ TR05.Rows.limits V
+'TR05.Rows.own_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.strip_entry : ∀ {J K L H ι : Type} [inst : DecidableEq ι] (x : TR05.Rows.Label J K → ℝ) (i k : ι) (ρ : J → ι)
+  {u : TR05.Rows.Row J K L} {v : TR05.Rows.Col J K H} {s : TR05.Rows.Label J K},
+  TR05.Rows.row s = u ∨ Sum.inl s = v →
+    ∀ (t : ℝ), TR05.Rows.coefficient i k ρ t s (TR05.Rows.line (x s)) ∈ TR05.Rows.liftedCell x i k ρ u v t
+'TR05.Rows.strip_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.retain : ∀ {J K L H ι : Type} [inst : DecidableEq ι] [inst_1 : Fintype ι] (x : TR05.Rows.Label J K → ℝ)
+  (i k : ι) (ρ : J → ι) (u : TR05.Rows.Row J K L) (v : TR05.Rows.Col J K H),
+  Submodule.map (TR05.Rows.atSlot i) (TR05.Rows.cell x u v) ≤ TR05.Rows.limits (TR05.Rows.liftedCell x i k ρ u v)
+'TR05.Rows.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.delivery : ∀ {J K L H ι : Type} [inst : DecidableEq ι] [inst_1 : Fintype ι] (x : TR05.Rows.Label J K → ℝ),
+  Function.Injective x →
+    ∀ (i k : ι) (ρ : J → ι),
+      i ≠ k →
+        (∀ (s : J), i ≠ ρ s) →
+          ∀ (q : K) (s : TR05.Rows.Label J K),
+            ∃ j b,
+              i ≠ j ∧
+                (TR05.Rows.atSlot j) (TR05.Rows.line b) ∈
+                    TR05.Rows.limits (TR05.Rows.liftedCell x i k ρ (Sum.inr (Sum.inl q)) (Sum.inl s)) ∧
+                  (TR05.Rows.row s = Sum.inr (Sum.inl q) → b ≠ x s)
+'TR05.Rows.delivery' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.liftedCell_bound : ∀ {J K L H ι : Type} [inst : DecidableEq ι] [inst_1 : Fintype ι] [inst_2 : DecidableEq J]
+  [inst_3 : DecidableEq K] [inst_4 : DecidableEq L] (x : TR05.Rows.Label J K → ℝ),
+  Function.Injective x →
+    ∀ (i k : ι) (ρ : J → ι),
+      i ≠ k →
+        (∀ (s : J), i ≠ ρ s) →
+          ∀ (u : TR05.Rows.Row J K L) (v : TR05.Rows.Col J K H),
+            Module.finrank ℝ ↥(TR05.Rows.cell x u v) + TR05.Rows.bonus (Fintype.card ι) u v ≤
+              Module.finrank ℝ ↥(TR05.Rows.limits (TR05.Rows.liftedCell x i k ρ u v))
+'TR05.Rows.liftedCell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Rows.donor_rank : ∀ {J K L H ι : Type} [inst : DecidableEq ι] [inst_1 : Fintype ι] [DecidableEq J] [DecidableEq K]
+  [DecidableEq L] [inst_5 : Fintype J] [inst_6 : Fintype K] [inst_7 : Fintype L] [inst_8 : Fintype H]
+  (x : TR05.Rows.Label J K → ℝ),
+  Function.Injective x →
+    ∀ (i k : ι) (ρ : J → ι),
+      i ≠ k →
+        (∀ (s : J), i ≠ ρ s) →
+          ∀ᶠ (t : ℝ) in nhdsWithin 0 {0}ᶜ,
+            Fintype.card (TR05.Rows.Label J K) *
+                (Fintype.card (TR05.Rows.Row J K L) + Fintype.card (TR05.Rows.Col J K H) + (Fintype.card ι - 1)) ≤
+              Module.finrank ℝ ↥(TR05.Rows.donor x i k ρ t)
+'TR05.Rows.donor_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.shiftIndex_ne : ∀ {l i : ℕ}, 4 ≤ l → i < l → TR05.shiftIndex l i ≠ i
+'TR05.shiftIndex_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.shiftIndex_perm : ∀ {l : ℕ} (hl : 4 ≤ l), Function.Bijective fun i => ⟨TR05.shiftIndex l ↑i, ⋯⟩
+'TR05.shiftIndex_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.shift_injective : ∀ {l : ℕ},
+  4 ≤ l →
+    ∀ {c : Bool} {x y : ℕ → ℝ × ℝ},
+      TR05.Strip l c x → TR05.Strip l c y → (∀ i < l, y (TR05.shiftIndex l i) = x i) → ∀ i < l, x i = 0
+'TR05.shift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR05.block_capacity : ∀ (k n : ℕ),
+  2 ≤ k → k ≤ n → k * (n - k + 1) * (2 * k + n + n - 2) + 2 * k * (k - 1) ^ 2 = 2 * k * n * n
+'TR05.block_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.jacobian_eq : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]
+  [inst_5 : FiniteDimensional ℝ F] (T : E →L[ℝ] F),
+  (↑T).normDet = √(ContinuousLinearMap.adjoint T ∘SL T).det ∧
+    (↑T).normDet = ∏ i ∈ Finset.range (Module.finrank ℝ E), (↑T).singularValues i
+'TR05.jacobian_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.ratio_eq_reciprocal : ∀ {E : Type u_1} {F : Type u_2} {G : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [inst_6 : NormedAddCommGroup G]
+  [inst_7 : InnerProductSpace ℝ G] [inst_8 : FiniteDimensional ℝ G] (P : E →L[ℝ] F) (A : E →L[ℝ] G)
+  (hP : Function.Injective ⇑P),
+  Function.Injective ⇑A →
+    0 < Module.finrank ℝ E →
+      ⨆ v, ENNReal.ofReal (‖P v‖ / ‖A v‖) =
+        ENNReal.ofReal (1 / (↑(TR05.onTangent P A hP)).singularValues (Module.finrank ℝ E - 1))
+'TR05.ratio_eq_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.tupleD_injective : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} (c : NLA.TR06.SmoothDecompositionChart d n r),
+  ∀ u ∈ c.chart.source, Function.Injective ⇑(TR05.tupleD c u)
+'TR05.tupleD_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.terracini_action : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} (c : NLA.TR06.SmoothDecompositionChart d n r)
+  (u : EuclideanSpace ℝ (Fin (NLA.TR06.expectedDimension d n r))) (hu : u ∈ c.chart.source) (j₀ : Fin d)
+  (v : Fin r → NLA.Statements.TR06.Tensor n ℝ),
+  (∀ (i : Fin r), NLA.Statements.TR06.RankOneTangent (c.summands u i) (v i)) ↔
+    ∃ (h : TR05.pack v ∈ (↑(TR05.tupleD c u)).range), (TR05.terracini c u hu) ⟨TR05.pack v, h⟩ = ∑ i, v i
+'TR05.terracini_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.condition_eq_reciprocal : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} (c : NLA.TR06.SmoothDecompositionChart d n r)
+  (u : EuclideanSpace ℝ (Fin (NLA.TR06.expectedDimension d n r))) (hu : u ∈ c.chart.source) (j₀ : Fin d),
+  0 < r →
+    TR05.condition r ↑(↑c.chart u) =
+      ENNReal.ofReal (1 / (↑(TR05.terracini c u hu)).singularValues (NLA.Statements.TR06.ManifoldDimension n r - 1))
+'TR05.condition_eq_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.rankThree_sparse_lowerBounds : ∀ {d : ℕ} {n : Fin d → ℕ},
+  3 ≤ d →
+    (∀ (j : Fin d), 2 ≤ n j) →
+      NLA.Statements.TR06.GenericComplexIdentifiable n 3 →
+        ∀ (a b : Fin d), a ≠ b → 3 ≤ n a → 4 ≤ d ∨ 3 ≤ n b → TR05.LowerBounds n 3
+'TR05.rankThree_sparse_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.ThickTail.diverges : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ}, TR05.ThickTail n r → TR05.numerator n r = ⊤
+'TR05.ThickTail.diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.PoleChart.thickTail : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} {Y : Type u_1} [inst : NormedAddCommGroup Y]
+  [inst_1 : InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y] [inst_3 : MeasurableSpace Y] [BorelSpace Y]
+  {F : ℝ × Y → NLA.Statements.TR06.Tensor n ℝ} {y₀ : Y},
+  TR05.PoleChart F r y₀ →
+    0 < d → (∀ (j : Fin d), 0 < n j) → 2 ≤ r → NLA.Statements.TR06.GenericComplexIdentifiable n r → TR05.ThickTail n r
+'TR05.PoleChart.thickTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.PoleChart.infiniteMean : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} {Y : Type u_1} [inst : NormedAddCommGroup Y]
+  [inst_1 : InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y] [inst_3 : MeasurableSpace Y] [BorelSpace Y]
+  {F : ℝ × Y → NLA.Statements.TR06.Tensor n ℝ} {y₀ : Y},
+  TR05.PoleChart F r y₀ →
+    0 < d →
+      (∀ (j : Fin d), 0 < n j) → 2 ≤ r → NLA.Statements.TR06.GenericComplexIdentifiable n r → TR05.InfiniteMean n r
+'TR05.PoleChart.infiniteMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Packing.misses : ∀ {d k : ℕ} {n : Fin d → ℕ} (c : Fin k → NLA.Statements.TR06.Entry n)
+  (w : NLA.Statements.TR06.Entry n),
+  (∀ (z : Fin k) (l : Fin d), ∃ m, m ≠ l ∧ w m ≠ c z m) → 0 < d → w ∉ Set.range (TR05.Ordinary.index c)
+'TR05.Packing.misses' does not depend on any axioms
+@TR05.Packing.distinctFrom : ∀ {d : ℕ} (s : Finset (Fin d)), s.card < d → ∃ m, m ∉ s
+'TR05.Packing.distinctFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.Packing.sparse : ∀ {d k : ℕ} {n : Fin d → ℕ} (q : NLA.Statements.TR06.Entry n)
+  (c : Fin k → NLA.Statements.TR06.Entry n) (j₀ : Fin d),
+  3 ≤ d →
+    ∀ (a b e : Fin d),
+      a ≠ b →
+        a ≠ e →
+          b ≠ e →
+            ∀ (u : (i : Fin d) → { j // j ≠ q i }),
+              (∀ (z : Fin k) (i : Fin d), c z i ≠ q i) →
+                (4 ≤ d ∨ ∀ (z : Fin k), c z a ≠ ↑(u a) ∧ c z b ≠ ↑(u b)) →
+                  (∀ (z : Fin k) (l : Fin d), ∃ m, m ≠ l ∧ TR05.RankTwo.idx q u [a, b, e] m ≠ c z m) →
+                    TR05.Packing.Detects q c j₀
+'TR05.Packing.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.local_volume : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ} {Y : Type u_1} [inst : NormedAddCommGroup Y]
+  [inst_1 : InnerProductSpace ℝ Y] [inst_2 : FiniteDimensional ℝ Y] [inst_3 : MeasurableSpace Y] [inst_4 : BorelSpace Y]
+  {F : ℝ × Y → NLA.Statements.TR06.Tensor n ℝ} {y₀ : Y},
+  Module.finrank ℝ (ℝ × Y) = NLA.Statements.TR06.ManifoldDimension n r →
+    ContDiffAt ℝ 1 F (0, y₀) →
+      Function.Injective ⇑(fderiv ℝ F (0, y₀)) →
+        ∃ c,
+          0 < c ∧
+            ∃ U ∈ nhds (0, y₀),
+              ∀ S ⊆ U,
+                MeasurableSet S →
+                  ENNReal.ofReal c * MeasureTheory.volume S ≤
+                    (MeasureTheory.Measure.euclideanHausdorffMeasure (NLA.Statements.TR06.ManifoldDimension n r))
+                      (F '' S)
+'TR05.local_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TR05.volume_of_sums : ∀ {d : ℕ} {n : Fin d → ℕ} {r : ℕ},
+  0 < d →
+    (∀ (j : Fin d), 0 < n j) →
+      2 ≤ r →
+        NLA.Statements.TR06.GenericComplexIdentifiable n r →
+          ∀ {S : Set (NLA.Statements.TR06.Tensor n ℝ)},
+            (∀ A ∈ S, ∃ a, NLA.Statements.TR06.Decomposition A a) →
+              (NLA.Statements.TR06.InducedVolume n r) S =
+                (MeasureTheory.Measure.euclideanHausdorffMeasure (NLA.Statements.TR06.ManifoldDimension n r)) S
+'TR05.volume_of_sums' depends on axioms: [propext, Classical.choice, Quot.sound]

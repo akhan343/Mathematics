@@ -1,0 +1,162 @@
+\section{Verification and scope}\label{sec:verification}
+
+\subsection{Finite determinants}
+For fixed integral frames, row $I$ and column $(j,l,i)$, the entry
+is zero if $i\notin I$. Otherwise, if $i$ is at position $r$ of $I$,
+the entry is $(-1)^{r+l}$ times the determinant of frame $j$ on
+$I\setminus\{i\}$ with slot $l$ removed. This also describes a sparse
+symbolic generator. Differentiate by replacing a column before specializing,
+which works even if the frame drops rank.
+
+We use Gaussian elimination over $\F_{251}$ to select a square
+submatrix. Neither the discovery process nor a pseudorandom seed is
+needed for verification. In each text record the header specifies the
+format, marked widths, order $m$ and proposed nonzero residue. Each
+frame is recorded with its tag and, for mixed records, kind.
+The final lists give ordered row and column indices. The rows are
+numbered in lexicographic order among allowed subsets. Column indices
+encode the frame, slot and replacement coordinate, with the last
+varying fastest.
+
+The independent verifier \code{code/verify.cpp} checks the restrictions
+on the frames and the variations. It counts admissible suffixes to decode
+each selected row. After reconstructing the entries by the cofactor rule,
+it computes the signed product of pivots. To check the match with the
+theorems, \code{code/inventory.py} generates the cubic and ordinary
+quartic lists independently of discovery.
+For mixed interpolation, \code{code/mixed.py} gives the prescribed
+tests. A second check \code{code/audit\_mixed.py} reconstructs the
+induction from the sizes and types in the replay transcript.
+
+For clarity, the second check uses an alternative way to continue the
+counts indefinitely. On each progression of step $16\,384$ take the
+first four values of the ordinary, auxiliary one-block and auxiliary
+two-block counts, starting in the respective strips beginning at
+$64,48,56$. Define the counts along each progression by cubic interpolation.
+The ranges overlap correctly under the two backward steps of eight.
+All dependent counts are differences or sums of these polynomials and
+the square trace counts. The orders have degree at most four. For the
+ordinary lower order this follows by multiplication by $4n-15$.
+The checker verifies the extrapolated fifth ordinary counts and the fifth
+values of the $16$ and $8$ overlapping auxiliary progressions.
+It also checks the vanishing
+of higher differences for the affine three-block data, and nonnegativity
+of all Newton coefficients of the endpoint slacks.
+These checks suffice since $\binom tj\ge0$ for all integers $t,j\ge0$.
+For each three-block system the checker first covers the initial counts
+and then separately covers one increment, charging the full deletion
+cost for each type whose supplied count is too large. Repeating the
+increment therefore pays for every subsequent step. This argument needs
+no assumption about the behavior of an optimization or rounding heuristic
+outside the finite list.
+
+For fixed exterior degree, dense elimination costs $O(m^3)$ operations
+and $O(m^2)$ memory in addition to storage of the input. The portable
+checker uses only integer arithmetic. An optional version uses unsigned
+byte dot products with $32$-bit accumulators. A further version uses
+binary32 arithmetic. Each update accumulates at most $256$ products
+before reduction. With factors
+in $[0,250]$ the maximum sum including the previous residue is
+$250+256\cdot250^2=16\,000\,250<2^{24}$. Ordinary binary32 dot products
+are exact in this range. All reported tests are equalities of residues,
+with no tolerance parameter. Small tests additionally use fraction-free
+elimination over $\Z$ \cite{Bar}. We independently replayed all
+$13\,493$ dense records with integer arithmetic. The records include
+auxiliary interpolation spaces. The verification notes give timings
+and malformed-input tests.
+
+\begin{proposition}[Finite supplement, computer-assisted]\label{prop:finite}
+For the ranges in the table the dimension is expected at every rank.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$p$ & $N$ & Largest $M$ & Final ranks & Residues\\
+\midrule
+4 & $17$--$26$ & $14950$ & $167,168$ & $150,137$\\
+5 & $10$--$20$ & $15504$ & $204$ & $168$\\
+6 & $12$--$18$ & $18564$ & $254,255$ & $149,122$\\
+7 & $14$--$17$ & $19448$ & $273,274$ & $188,93$\\
+8 & $16$--$17$ & $24310$ & $333,334$ & $105,36$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+The $62$ records specified by \code{code/finite.py} give the ordinary
+endpoint minors for each pair. Coincident endpoints use one determinant. Their replay transcript is
+\code{logs/finite-verify.log}. For example, $M=24\,310$ and $d=73$
+in the final format, so $333d=24\,309$. The recorded determinants
+for that pair have orders $24\,309$ and $24\,310$.
+The endpoint argument in \sref{sec:jac} applies.
+\end{proof}
+There is overlap with prior work, especially in small dimensions.
+These are explicit certificates for the ranges indicated. We do not
+claim that every individual case is new.
+
+\subsection{Kernel verification}
+The development uses Lean 4, Mathlib \cite{ML} and Tau Ceti \cite{TC}.
+The derivation argument in \sref{sec:jac} uses a formal smoothness
+construction following \cite{OAI}. It lifts the substitution map through
+a square-zero extension. The tangent calculation verifies the intrinsic
+tangent using a retraction on a nonvanishing minor chart.
+The formal dimension is the Krull dimension of the quotient by the
+vanishing ideal of the closed set of exterior sums in the exterior basis.
+The Jacobian comparison is over the fraction field, with no assumption
+on ranks at generic points supplied by the user.
+
+\input{word}
+
+\subsection{The closed classification theorem}
+In the namespace \code{TR31}, the proposition
+\code{FourExceptionConjecture} universally quantifies $p,N,s$ as natural
+numbers and assumes $3\le p$, $2p\le N$ and $1\le s$.
+Its right-hand side is \code{predictedDim}, which matches the four
+triples in the opening table and returns the expected dimension otherwise.
+The main declarations in \code{Resolution.lean} are
+\begin{verbatim}
+theorem verified_pieces : Pieces
+theorem four_exception : FourExceptionConjecture
+\end{verbatim}
+The first supplies every component used by the assembly lemma
+\code{Pieces.all}. The second applies that lemma without any remaining
+premise. A further theorem \code{defective\_iff} states that the strict
+dimension inequality holds precisely at the four triples, listing the
+triples explicitly. In \code{Minors.lean}, the theorem
+\code{integral\_certificate} uses the resulting rank formula in
+Proposition~\ref{prop:crt}.
+
+The finite part of this proof uses \sref{sec:graphs} and
+\sref{sec:trees}. The two thresholds in Proposition~\ref{prop:chain}
+are joined to the small cases by the intervals in \sref{sec:trees}.
+The theorem \code{Large.of\_cutoff} supplies all the large formats in
+degrees six and higher. Below the cutoff the proof uses the $2\,854$
+endpoint tests. The final implication needs no table of assumed
+ranks. The finite-field calculations on this route are checked by
+kernel reduction. The scripts that found the data can be omitted
+when compiling the proof.
+
+\subsection{Scope of the checks}
+We built the project from its sources with Lean 4.37.0-rc1 and pinned
+dependencies. The axiom audit covers $78\,548$ declarations in $997$
+project modules. A separate traversal from \code{four\_exception}
+reached $118\,964$ declarations including imports. The only axioms
+in either check were \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. The archive includes the full dependency graph and a
+separate check of the expanded statement. A second type checker,
+Nanoda \cite{Nan}, verified selected exported proofs, including the
+geometric reduction, both finite-field verification rules, the four
+exceptional dimensions, the large-format bounds and the assembly
+implication. Its scope excludes the full collection of large finite
+calculations. The closed theorem was checked by Lean.
+
+Some alternative arguments have a different verification status.
+The $115$-test cubic proof in \code{Cubic.full} is an implication
+from attainability hypotheses. Similarly, the eight-step quartic
+construction uses a list of tests and a tiling theorem. In
+\code{Mixed.Schedule.classification} one supplies the count relations,
+lower-level minors and a square trace family. The latter follows
+from $33$ trace tests. The mixed quartic and quintic calculations
+and the larger orbit inventory of \sref{sec:orbits} are checked
+separately by the external exact-arithmetic programs. These arguments
+supply further proofs of portions of Theorem~\ref{thm:main} and are
+not premises of \code{four\_exception}.

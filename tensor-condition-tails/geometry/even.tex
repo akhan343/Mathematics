@@ -1,0 +1,129 @@
+\section{Even first mode and two equal modes}\label{sec:even}
+
+We use the two-dimensional coefficient blocks of
+\cite[Section 9]{Pullagurla}. For ordinary secants compare \cite[Theorem 3.3]{Lickteig} and the induction in \cite{AOP}. The
+11 December 2026 note on scalable color allocation and complete
+two-plane rank in \cite[Sections 7--8 of that note]{FriedlandArchive}
+gives a rank formula for ordinary plane blocks including this range.
+In the range below there is a short
+construction with the same number of labels in every block. A cyclic
+shift works for the two confluent labels as well. It avoids the need for
+a large unoccupied rectangle.
+
+\begin{theorem}\label{thm:even}
+Let $k\ge2$, $l=n-k+1\ge4$, and $R=kl$. In format
+$2k\times n\times n$, the full rank test $\dim W^+=D$ holds at every
+$2\le r\le R$. Hence the tail lower bound of
+Theorem~\ref{thm:chart} holds at every such identifiable rank.
+If $n+k-1>k(k-1)^2$, this includes all admissible ranks.
+\end{theorem}
+\begin{proof}
+It suffices to work at $R$, since ordinary tangent blocks can be deleted.
+Write $\mathbb R^{2k}=U_1\oplus\cdots\oplus U_k$ with each $U_i$ a plane.
+Give each plane $l$ labels. In plane 1 two of these are the collision
+pair. Use a curve $(a+zb)\otimes(u+zu')\otimes(v+zv')$ for this pair.
+The remaining labels in all planes are ordinary, with first vector in the
+assigned plane.
+
+In a plane $U$, the required columns split into the following lists.
+\begin{enumerate}
+\item The tangent columns for its own labels in format $2\times n\times n$,
+including the confluent block with its cubic if applicable.
+\item For every outside ordinary label, $U$ tensored with its matrix
+of last two factors. An outside collision contributes $U$ tensored
+with $u\otimes v$ and with $u'\otimes v+u\otimes v'$.
+\end{enumerate}
+Indeed, differentiation in the first mode into a different plane gives
+the ordinary outside columns. For the pair, mixed differentiation gives
+the second matrix. The cubic itself lies entirely in the home plane.
+This gives $2nl+2(R-l)$ columns in each plane and hence $D$ in total.
+We prove independence in each plane separately. These are open rank
+conditions on the same irreducible space of choices of factors and
+velocities, so the specializations used in different planes need not
+agree. Equivalently, a finite product of nonzero real minor polynomials
+is nonzero. One can use all mode variations instead of choosing bases
+in writing these polynomials.
+
+Fix $U$ and write $e_i,f_i$ for bases in the last two modes. Put the
+ordinary home labels at $c_i\otimes e_i\otimes f_i$, with pairwise
+nonproportional $c_i\in U$. For an internal collision replace labels
+1 and 2 by
+\[
+ (a+zb)\otimes(e_1+ze_2)\otimes(f_1+zf_2),
+\]
+where $a,b$ form a basis of $U$ and none of the $c_i$ is proportional
+to $a$. Inside the first $l\times l$ square the home columns span
+$U$ at every cell. For two ordinary indices use $c_i,c_j$ off the
+diagonal and both coefficient variations on the diagonal. The collision
+corner is the full $2\times2\times2$ test. Its weight-zero and
+weight-one terms are the ordinary tangent, its three mixed second
+derivatives have weight-two matrix with zero diagonal and unit
+off-diagonal after reordering, and its last vector has weight three.
+For cells between an ordinary index $i$ and the corner, the ordinary
+label gives $c_i$ at each of two cells. Modulo these two copies of
+$c_i$, the two collision columns are triangular with diagonal $a$.
+
+In each external row against the first $l$ columns the home span is a
+copy of
+\[
+ H=\langle c_i\otimes e_i:\ i\text{ ordinary}\rangle+
+ \begin{cases}
+  \langle a\otimes e_1,\ b\otimes e_1+a\otimes e_2\rangle&
+                 \text{for an internal collision},\\
+  0&\text{otherwise},
+ \end{cases}
+\]
+identifying the $f$ and $e$ bases here. Each external column gives the
+same space. All these contributions have disjoint supports, and
+$2l^2+2(n-l)l=2nl$, as required.
+
+Let $\pi$ be addition by two cyclically on $1,\ldots,l$. Then
+\begin{equation}\label{eq:shift}
+ x\in H,\quad (1\otimes\pi)x\in H\quad\Longrightarrow\quad x=0 .
+\end{equation}
+For ordinary labels alone this follows from the absence of fixed points.
+For a collision, $x_2$ lies on the $a$-line and is sent to index 4,
+so it is zero. Thus $x_1$ also lies on that line, and is sent to 3,
+so it too is zero. The two ordinary entries sent to 2 and 1 vanish
+in that order by the same test. The other entries vanish by
+nonproportionality.
+
+There are exactly $(k-1)l=(n-l)l$ outside labels. For each $l<s\le n$
+use the following $l$ matrices:
+\[
+ (e_i+e_s)\otimes(f_{\pi(i)}+f_s),\qquad 1\le i\le l.
+\]
+If the collision is outside, use the matrix for $i=1$ in one group
+as its centre. Replace the matrix for $i=2$ there by the derivative
+of the centre with velocities $e_2,f_{\pi(2)}$ in the two modes.
+In the two mixed strips this has precisely the same entries as the
+replaced matrix. If a combination with coefficients $x_i\in U$
+lies in the home span, its two mixed strips at $s$ give exactly the
+two conditions in \eqref{eq:shift}. Thus each group is independent
+modulo the home span and the other groups. This proves the rank test.
+Finally
+\[
+ \frac{2kn^2}{2n+2k-2}=k(n-k+1)+\frac{k(k-1)^2}{n+k-1},
+\]
+which proves the last assertion.
+\end{proof}
+
+For $k=2$ we get all admissible ranks in $4\times n\times n$ for
+$n\ge5$. For example, for $14\le n\le61$, rank $2n-2$ is
+generically identifiable by \cite[Theorem 1.1]{COV}. It is subgeneric
+and $4n^2\le15000$. This rank exceeds 25, and the ambient dimension
+exceeds 512. The reduced matrix pencil cannot have independent tangent
+spaces at rank $2n-4$. The coefficient-slot test of
+\cite[Proposition 17]{Pullagurla} would require two independent matrix
+tangent spaces in a single slot, which is impossible. Proposition 18
+would require $3(n-2)\le2n-4$, and the large-format results do not
+apply. This comparison concerns the explicitly stated ranges of
+\cite{Pullagurla,Zero}, not all possible extensions of their methods.
+
+For a nonvacuous infinite family take $n\ge15$ and $r=2n-3$.
+The argument using \cite{MM} below gives generic identifiability.
+The only immediate shrink meeting the dimension count is then
+$4\times(n-1)\times n$ with slack 3. It admits no further shrink
+at that rank, and the same obstructions to the listed three-way
+criteria hold there. Hence inheritance from those criteria also
+leaves this family untreated.

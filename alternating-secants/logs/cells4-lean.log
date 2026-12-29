@@ -1,0 +1,84 @@
+$ lake build TR31.Residue4.CubeCells0000
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0000 (21s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0001
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0001 (8.8s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0002
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0002 (10s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0003
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0003 (13s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0004
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0004 (16s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0005
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0005 (19s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0006
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0006 (24s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0007
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0007 (12s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0008
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0008 (10s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0009
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0009 (18s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0010
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0010 (32s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0011
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0011 (22s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0012
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0012 (27s)
+Build completed successfully (7054 jobs).
+
+$ lake build TR31.Residue4.CubeCells0013
+ℹ [7045/7054] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7053/7054] Built TR31.Residue4.CubeCells0013 (31s)
+Build completed successfully (7054 jobs).
+

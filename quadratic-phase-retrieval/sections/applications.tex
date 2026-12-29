@@ -1,0 +1,46 @@
+\subsection{Consequences for embeddings and equipartitions}
+
+Take $d=4n$ or $4n-1$ with $n\ge2$. By dividing the other $8n-5$
+measurements by any one of the positive definite measurements of
+Theorem~\ref{thm:generic}, we obtain
+\[
+ \RP^{d-1}\lhook\joinrel\longrightarrow\R^{8n-5}.
+\]
+The compactness and derivative arguments are the same as in
+Theorem~\ref{thm:projective}. In particular all coordinates are
+ratios of definite quadratic forms. The theorem
+\lnref{RationalMap.multiples} formalizes the closed embedding and the
+radial kernel assertion.
+
+There is also a consequence for partitioning measures. Let
+$\Delta(j,2)$ be the least ambient dimension in which any $j$
+absolutely continuous finite positive measures admit an equipartition
+by two affine hyperplanes. Each of the four regions must have one
+quarter of each mass. We obtain
+\begin{equation}\label{eq:partition}
+ \Delta(j,2)=j+2^a\quad\text{if}\quad
+ a\ge3,\qquad 2^{a+1}-4\le j\le 2^{a+1}-1 .
+\end{equation}
+In particular $\Delta(12,2)=20$ and $\Delta(13,2)=21$.
+This application uses external results. The mass-partition statements
+themselves have not been formalized here.
+
+Apply the Gaussian reduction of Frick~\cite[Lemma 3.2]{Frick}.
+Set $d=2^a$, take $n=d/4$ in Theorem~\ref{thm:generic}, and repeat
+one positive definite matrix as needed to get a list of $j$ matrices
+$M_i$. On $\R^{j-1}\oplus\R^d$ choose Gaussian measures with centers
+$(e_i,0)$ for $1\le i<j$ and the origin for the last, with covariances
+$\diag(I_{j-1},M_i)$. A bisecting hyperplane contains the center of
+each Gaussian by strict monotonicity and symmetry of its one-dimensional
+marginal. Both normals must therefore lie in the final $d$ coordinates.
+After whitening one Gaussian, the angular measure of a planar sector is
+proportional to its angle. Thus quarters require orthogonal transformed
+normals, or $u^\top M_i v=0$ for every $i$. This contradicts
+Lemma~\ref{lem:tests}. It gives $\Delta(j,2)\ge j+d$ by monotonicity
+under projection. In the opposite direction
+\cite[Theorem 4.2 in the preprint]{MLVZ} gives
+$\Delta(2^a+r,2)\le 2^{a+1}+r$ for $0\le r<2^a$. Take $r=j-2^a$.
+For these parameters the mod-two polynomial behind that bound is
+$X^jY^j(X+Y)^j$. The monomial $X^{j+d}Y^{2j-d}$ has odd coefficient
+by $(X+Y)^j=(X^d+Y^d)(X+Y)^r$ over $\mathbb F_2$, and both
+exponents are at most $j+d$.

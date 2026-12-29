@@ -1,0 +1,302 @@
+# 2026-12-29. Public web search, one query per line. Some adjacent queries were batched.
+"TR-05" "condition number" tensor rank decomposition infinite solved OpenProblemsInNLA
+"tensor rank" "condition number" infinite conjecture Beltran Breiding 2026 proof resolution Hexagon
+"infinite" "condition number" "tensor rank decomposition" 2026 proposed proof arxiv
+"join" tangential secant variety Segre nondefectivity tangential tensors dimension collision tensor rank
+"Tangential" "nondefective" Segre secant varieties join tangential variety tensor rank dimension families
+secant variety "join" tangential variety identifiability nondefectivity Terracini Segre tensors points tangency contact locus birational
+"secant variety" "tangential variety" singular expected dimension Fulton-Hansen counterexample Landsberg tangential defect
+"tangential variety" "secant variety" "singular" Zak Fulton-Hansen dim defect "Gauss" Ciliberto Chiantini
+"tangentially defective" "secant defective" varieties second fundamental form singular point smooth dimension differential algebraic geometry
+"tangential projection" "exceptional divisor" secant identifiability Mella Ciliberto fundamental hypersurface
+"tangential projection" "second fundamental form" image dimension identifiability tensor decomposition birational weakly defective
+site:arxiv.org generic tensor identifiability "Segre" 2026 secant dimensions classification
+"Segre" "nondefectivity" 2026 tensor rank classification arXiv defective Segre varieties Abo Ottaviani Peterson conjecture 2026 after:2025-01-01
+"identifiability" generic tensor rank 2026 secant varieties Segre 2025 2026 after:2025-01-01 arxiv identifiability maximal generic rank
+"algebraic boundary" "real rank" "identifiable" secant topology tangential variety tensor joins real points
+real rank "tangential" boundary real rank r tensors algebraic boundary joins secant variety changes complex decompositions
+real loci secant varieties components typical ranks identifiable crossing real rank boundary codimension one tangential complex conjugate
+"Infinite average condition number of tensor rank decomposition for binary tensors"
+"25571838" TR-05 infinite tensor condition number
+"condition number" "rank-two" tensor condition decomposition Terracini smallest singular cubic collision Vannieuwenhoven CPD
+"condition number" "rank-2" tensors Terracini cubic "Segre" lower bound canonical polyadic 2025
+"rank two" tensor decomposition Terracini condition number explicit formula singular angles "condition number" pencil
+"Bronowski" Massarenti Mella gap identifiability proof correction 2026 Theorem nondefective
+"Massarenti" "Mella" "gap" identifiability Segre 2026 2025 nondefectivity counterexample
+"tensor rank" "generic identifiability" "identifiable" "secant" 2026 "Segre" site:zenodo.org
+"nondefectivity" "tangential variety" 2026 Segre join site:hexagonmath.org
+"Generic identifiability" three-way Segre tensor ranks 2026 subcritical site:github.com
+"Secant" "Tangential" "Segre" rank boundary joins 2026 proof new arxiv site:github.com
+"real spherical ensemble" generalized Schur decomposition Jacobian real eigenvalues matrix pencils Forrester Mays
+"generalized Schur decomposition" Jacobian real asymmetric matrices matrix pencils change of variables eigenvalue real QZ decomposition Gaussian random matrix
+"tensor" "real spherical ensemble" condition number rank decomposition matrix pencil expected tails 2 n n
+"real spherical ensemble" "generalized Schur" Jacobian product inverse Ginibre matrices Jacobian real eigenvalues Akemann
+"generalized real Schur" spherical ensemble Ginibre triangular matrices products quotients Jacobian (real) matrices generalized eigenvalues
+"product" "generalized Schur" Jacobian "inverse" real Ginibre matrices Mehta Kieburg Krishnapur
+Bergqvist Forrester rank random real tensors upper triangular Jacobian 2n n generalized Schur real eigenvalues PDF
+Edelman Kostlan eigenvalues matrix pencils real pairs QZ decomposition random n n tensor rank probability Forrester Jacobian
+"k(n-k+1)" "Segre" nondefective tensor rank 2k n n identifiability
+"2k" "n-k+1" "tensor" rank generic identifiability nondefectivity Strassen secant matrices
+"tensor" "2k" "n" "n" three tensor generic identifiability small dimension rank Strassen Ottaviani Chiantini "2k" secant varieties
+nondefectivity 2k by n by n generic identifiability tensor rank alternating matrices pencil skew flattening
+"TR-12" "generic" "perfect tensor" resolution site:airr.science OR site:zenodo.org OR site:github.com
+"TR-05" "identifiable" site:airr.science OR site:aixiv.science
+QR decomposition "Jacobian" real upper triangular Mezzadri Edelman coordinates theorem random matrices Jacobian r_ii pdf
+"Volume" "Tucker" manifold tensor multilinear rank Riemannian volume density Jacobian tensor Grassmann integral
+fixed multilinear rank tensor product Jacobian volume tensor manifold determinant Tucker core integration Subspace varieties Segre
+site:arxiv.org "volume" "multilinear rank" tensor "Jacobian" Grassmannian Riemannian Tucker manifold
+site:arxiv.org "Degree of subspace varieties" Breiding
+eigenprojector condition numbers real random matrices eigenvector "tail" Schur spherical ensembles real Ginibre joint density real eigenvalue overlaps
+site:arxiv.org real spherical ensemble overlaps eigenvectors condition number matrices determinant powers real ratio
+site:arxiv.org eigenvalue sensitivity real Gaussian matrix pencils condition number tail probability real spherical ensemble
+"uniform finiteness" "monotonicity" theorem o-minimal definable functions semialgebraic intervals Coste lecture notes
+semialgebraic functions finite variation bounded gradient integral coarea graphs finite volume o-minimal variation theorem
+"2n−2" "4" "Segre" "identifiable" generic tensor rank 4 n n
+"2n-2" "generic" 4×n×n rank decomposition generic identifiability secant P3 Pn tensors
+"4 x n x n" tensors rank generic identifiability P3 Pn tensor rank polynomial simultaneous matrix decompositions
+"k(n-k+1)" secant rank generic Segre tensors "tensor rank" 2k
+Abo Ottaviani Peterson secant varieties Segre induction P3 Pn Pn 2n rank 4*n*n tangent matrix splitting n−1 arXiv
+"Nondefectivity" "P^3" "P^n" "Segre" triples Abo Ottaviani theorem identifiability general three factors
+"Bronowski's conjecture" "Mella" journal DOI theorem non-defective identifiability 2025
+"Bronowski" "Massarenti" theorem 1.5 h-identifiability erratum corrigenda nondefective
+"infinite mean condition number" "identifiable" tensor TR-05
+"OP-00125" "infinite" solved clopen
+"TR-05" "tensor" site:zenodo.org
+"Beltrán" "infinite" tensor decomposition condition site:zenodo.org
+"tensor" "condition number" "TR-05" Hexagon mathematical AI OpenProblems
+site:arxiv.org "tensor rank" "condition number" "average" after:2023-01-01
+site:github.com "TR-05" "infinite mean" tensor condition solved
+"infinite mean" "tensor" "condition number" filetype:pdf proof 2026
+"tensor" "condition number" "Hexagon" arxiv conjecture lean geometric rank decompositions OpenProblemsInNLA
+"condition number" "tensor rank" proof MathOverflow infinite mean angular condition number
+"tensor rank decomposition" "conjecture" condition number after:2025-01-01 mean infinite
+"Pullagurla" "infinite average condition number"
+"10.5281/zenodo.25593538"
+"Pullagurla" "tangential variety" secant tensor rank decomposition
+site:decomposition.ai "condition number" infinite
+"25593538" "infinite average" tensor rank machine verified
+"Pullagurla" rank tensor condition December 2026 review proof Beltran Breiding
+site:hexagonmath.org "tensor rank" mean condition number Beltran
+site:mathoverflow.net "infinite average" tensor decomposition
+site:github.com "25593538" TR-05 Pullagurla condition number
+site:arxiv.org "tensor rank decomposition" geometric condition number tail probability finite moments singular Terracini
+"2/3" "condition number" tensor rank decomposition singular tail Terracini matrix expected mean
+site:aixiv.science "condition number" "tensor decomposition"
+site:aixiv.science tensor "TR-05"
+site:mathdb.com "tensor rank" "condition number" infinite
+site:axiommath.ai tensor rank condition number average identifiability
+site:lefttosolve.com "Terracini" "condition number" tensor
+site:zenodo.org "tensor rank" "condition" Pullagurla TR-05
+site:github.com "TR-05" "perfect" condition number tensor
+site:arxiv.org "Segre" "tangential" "boundary" secant almost all
+site:zbmath.org "The Average Condition Number of Most Tensor Rank"
+site:arxiv.org "ill-posedness" best low rank tensors De Silva Lim boundary degenerate sequences
+site:arxiv.org algebraic boundary real rank tensor decomposition rank-two geometric tangent Seigal Sturmfels
+site:arxiv.org "condition number" "tensor rank" asymptotic individual factors 2026
+"2/3" "tensor decomposition" condition number tail absolute CPD Terracini probability
+"2/3" "condition number" "matrix pencil" tensor decomposition absolute tail exponent
+"Pencil" "tensor rank decomposition" "tail" Gaussian regular condition number survival
+"tensor" "condition number" "tail exponent" decomposition finite moments
+"real rank two" "condition number" probability Terracini singular moments tails
+"Terracini" inverse smallest singular values tail probabilities CPD angular two tensor rank decomposition
+"matrix pencil" "condition number of tensor decomposition" split real Gaussian QZ Schur
+"CPD" "condition number" "tail probabilities" Gaussian rank tensor decompositions matrix pencils
+"condition number" "Breiding" "real spherical ensemble" absolute tensor CPD tail
+"3/2" "condition number" eigenprojection collision tensor decomposition exponent
+"semi-algebraic" "condition numbers" CPD rank-two expected tail pencil
+"condition numbers" "Gaussians" "matrix pencils" probability multiple eigenvalues integrability random matrix real eigenprojector
+
+# Dedicated arXiv full-text search
+ generic identifiability Segre tensors nondefective tensor rank classification of defects 2026
+ secant varieties Segre rank defects 2026
+
+# Supplement search
+"The Average Condition Number of Most Tensor Rank Decomposition Problems is Infinite" code Julia matlab "supplementary" GitHub programs algorithms
+"s10208-022-09551-1" electronic supplementary material repository code download github
+"Average condition number" "Breiding" software supplementary code 1903.05527 tensor
+
+# Related pencil approximation preprint
+"optimal divergence in tensor approximation" matrix pencils real CPD preprint 2026
+"Optimal divergence" "tensor" matrix pencil border rank approximation
+
+# Follow-up on fourth-order formats, ordinary secants, and sharp tails
+"Segre" "nondefectivity" four factors "P^1" Pp Pq tensor rank identifiable binary tensor secant 2026
+"identifiability" tensor "four factors" generic P^1 Segre 2×p×q×n nondefective
+"2xn" "tensor rank" "secant" Segre generic "tangential" nondefective repeating row CPD 2026
+"secant varieties" "unbalanced" "four factors" Segre matrix pencils identifiability binary modes rank 2026
+"A randomized algorithm" "nondefectivity" Vannieuwenhoven 10000 Segre 2 tensors 2026
+"Segre varieties" "secant" "Abo" "P^1" quadruple binary generic rank secant induction theorem
+"Secant varieties" "P^1" "P^n" "nondefectivity" Segre product with four factors
+"secant variety" "Segre" general P3xPnxPn matrix ranks defectivity four factors P1 pencil generic
+"Lickteig" "non-defectivity" cubic secant "n x n x n" floor generic rank subgeneric
+"Lickteig" "nondefective" "Segre" "equal dimensions" n n n tensors rank floor defective
+"cubic tensors" "generic identifiability" "Lickteig" subgeneric rank floor n n n unexpected defective secant varieties
+"Casarotti" "nondegenerate" correction Mella Massarenti 2026 secant nondefectivity identifiable varieties
+"4×n×n" "2n−3" Segre generic identifiability non-defective tensors
+"2n−2" "2n−3" "generic rank" "P^3" three tensors Segre even first rank n 2026
+"2n-3" "secant" Segre "P3" Segre variety product P^3 P^n P^n generic identifiable tensors
+"2n-3" "tensor rank" "4×n×n" Carlini non-defective
+"repeated rows" tensor "tangent spaces" binary factor Segre varieties secant transfers tensors generic rank four factors
+"pairing" "tensor rank" Segre "non-defectivity" "matrix pencils" condition number identifiability transfers
+"Induction for secant varieties" "P3" "Pn" "2n" Peterson 4 × n × n secant dimension theorem 2009 4 × n × n
+"4 × n × n" Abo Ottaviani Peterson rank typical dimension first side 4 non-defective
+"4, n, n" "Ottaviani" rank "Segre" theorem "generic" Friedland
+"4, n, n" "generic rank" "Abo" proof "4 × n × n" tensors
+"Gaussian identifiable" "condition number" tail tensor average canonical polyadic moment probability
+"Gaussian identifiable tensors" condition number distribution "regular" moments tensor rank decomposition tail survival
+"tail distribution" "condition number" tensor rank decomposition Dewaele Vannieuwenhoven Breiding probability
+"tail probability" "CPD" "Terracini's" condition number Beltran tensor rank
+"rank-2" tensors "condition number" "average" CP decomposition probability squared moment condition numbers 2026 after:2022-01-01
+"singular value" "condition number of the tensor rank decomposition" exponent third order behavior finite expected condition rank 2 closed form
+
+# arXiv full-text follow-up
+ "Gaussian identifiable tensors" condition number distribution rank-two tensor tails
+ "Gaussian identifiable tensor" average condition number expected value rank two tail probabilities
+ "tensor rank decomposition" "condition number" "tail" exponent matrix pencils two-thirds
+
+# Lickteig and independent accounts
+"Typical tensorial rank" "Theorem 4.4" Lickteig tangent secant defective floor non-defective p p p
+"Lickteig" theorem "4.4" tensor rank cubes nondefective secant generic rank p×p×p tangents
+"Typical tensorial rank" pdf Lickteig Segre "4.4" likely ranks 1985 tensor approximation
+
+# Tangential projections and condition number follow-up
+"Segre" "tangential join" generic rank tangential projection family tensors boundary 2026
+"tangential variety" "r-2" "Segre" decompose secant varieties coalescing tensor rank dimension differential
+"join of the tangential variety" "Segre" family nondefective preprint 2026 tensor condition number
+"join" "tangential" "Segre" dimension rank boundary real algebraic decomposition subscheme collisions defect
+"collision" "secant varieties" tangent Terracini tensors birational identifiability degeneracy determinant projection dimension
+"tangential projection" "birational" "second fundamental form" exceptional divisor secant varieties quadrics Casarotti identifiability
+"second fundamental form" "birational" tangent projection variety one apparent double point exceptional divisor dimension defect
+"exceptional divisor" "fundamental hypersurface" Bronowski OADP tangent projection contracts quadric correspondence second fundamental form space
+"Bronowski" "fundamental hypersurface" singular projective embedding OADP contracted dimension birational hypothesis normality
+"tangentially defective" "secant" projections singular one apparent double point tangentially defective X
+Griffiths Harris 1979 "5.7" "second fundamental form" Gauss tangential variety dimension error Landsberg
+"5.7" "Algebraic geometry and local differential geometry" "dimension" second fundamental form tangential map
+"fundamental hypersurface" "Griffiths" "Bronowski" "gap" singular varieties D_m ramification not contracted 2026
+"Griffiths" "5.7" "tangential variety" dimension secants singular second fundamental form image defective
+"On the tangent degree" "tangent variety" arxiv 2026 singular dimensional fibers smooth
+"Bronowski" "fundamental hypersurface" smoothness condition tangentially defective dual varieties contracted exceptional divisor example Ciliberto Russo Remark 2.5
+"OADP" "tangentially defective" case arbitrary singular projection blowup image 2n hypothesis
+"tangential projection" "Gauss map" projected nondegenerate identifiability Massarenti Secant h-defective projection
+"Tangent projection" nondegenerate Gauss map non-defective secant varieties identifiability generic projective varieties stability
+"tangential projection" "non-degenerate Gauss" secant variety maximal rank double point tangency
+"not defective" "tangential projection" "Gauss map" defectivity birationality projection base locus smooth secant
+"Towards a condition number theorem for the tensor rank decomposition" 2017","Breiding"
+"Riemannian Optimization and a Geometric Condition Number for Tensor Rank Decompositions" Beltrán
+"Perturbation theory for the tensor rank decomposition" Nick average
+"Numerical and statistical aspects of tensor decompositions" "condition number" average Breiding
+
+# Three-way transfers, Friedland and weak tail
+Friedland conjecture generic rank 3-tensors recent progress 2026 Lickteig Abo general rank Cauchy tensor generic rank p q n
+"Segre" "nondefectivity" "Friedland's conjecture" tensor generic rank n1 n2 n3 subgeneric 2026
+"On the generic rank" "tensors" "Friedland" rank conjecture solved github 2026
+"generic rank" "Friedland" tensors proof 2026 site:zenodo.org OR site:github.com OR site:hexagonmath.org
+"generic identifiability" "three-way" subgeneric tensor complex rank matrix nondefectivity 2026
+"generic uniqueness" "canonical polyadic" "Domanov" bound (I-1)(J-1) K < R identifiability fourth dimension
+"generic uniqueness" "rank-R" CPD I J K "K<R" Domanov bounds K near product (I-1) (J-1)
+"generic uniqueness" "Sidiropoulos" "De Lathauwer" r>k canonical polyadic K R-1 R-2 criteria compound matrices
+"generic identifiability" "unbalanced" "Segre" triple (m-1)(n-1) rank beyond side nondefectivity small degree
+"generic uniqueness" Tensor rank CPD unbalanced 4×R－1 common columns K=R-1 R−2 cyclic tensor
+"subanalytic functions" "integrability" asymptotics positive measure slices Cluckers Miller constructible logarithm leading term rational powers
+"subanalytic" "volume" "Lion" "Rolin" rational powers logarithms one variable asymptotic o-minimal semialgebraic volume
+"parametric volumes" "single" "asymptotic expansion" log powers semialgebraic subanalytic tail probability
+"tail" "semialgebraic" "sharp" random variable probability decay integrability powers Puiseux constructible function volume Gaussian
+"constructible function" "Puiseux" "logarithm" Cluckers Miller one variable integration subanalytic expansion logarithms theorem
+"constructible function" "Puiseux" log terms asymptotic semialgebraic volume KaisER "one variable"
+"power-log" "constructible functions" Cluckers Miller "order of vanishing" subanalytic one variable asymptotic rational log theorem
+Comte Lion Rolin volume subanalytic 2000 k dimensional volume theorem pdf French
+"Nature log-analytique du volume des sous-analytiques" pdf Comte Rolin Lion DOI
+"Globally subanalytic" "Puiseux expansion" function one variable result subanalytic van den Dries Miller proof
+"order" "Puiseux series" globally subanalytic univariate function van den Dries constructible function "analytic" inverse theorem
+"Puiseux" "constructible" function real globally subanalytic one variable asymptotic expansion powers meromorphic leading term log
+2026 arXiv "regular in codimension one" "Segre" secant variety singular "normal" concise secants
+"normal" "secant varieties of Segre" nonnormal singular locus expected codimension 2026 Oeding CM
+"tangential join" "singular locus" generic points secant variety Segre rank r tangential singular "secant variety"
+"probability" "inverse differential" κ tensor decomposition Frobenius volume "moments" expected value weak condition number absolute power
+"conditional" "tensor rank decomposition" "moments" infinite generic identifiable conjecture tail probabilities power law 2026
+"Gaussian identifiable tensors" "moment" tail "infinite mean"
+"conjecture" "tensor rank decomposition" "power law" expected condition number tail distribution Beltran
+"Gaussian identifiable" "tail" singular condition tensor decomposition Truncated expected condition powers matrix pencil
+"condition number" "tangential variety" rank one decomposition infinite expectation
+"subanalytic volume" "singular values" "condition number" tail probabilities matrix condition number asymptotics semialgebraic volume poles
+"Massarenti" "Mella" "Theorem 1.5" corrigendum identifiability gap "Bronowski" paper proof error
+"Massarenti" "Mella" "gap" nondefectivity identifiability proof correction Gauss map 2026
+"open-math-research" "Friedland" "H3" conjecture solved tensor rank generic
+
+# Singularities of hyperplanes, third fundamental forms and the near-boundary example
+"secant varieties" "curvilinear" "nonreduced" Segre Hilbert scheme expected dimension tangent tensors higher 2026
+"nonreduced" "Segre" border rank schemes curvilinear decomposition nondefective reduced secant ranks recent 2026
+"tangential" "Segre" "collision" scheme (2,3)-points secant variety posts Fat points
+"Segre" "multidegree" "curvilinear" secant defectivity projective spaces tensor rank scheme identifiability
+"collision" "double points" "secant varieties" Galuppi Segre Veronese coalescing interpolation nondefectivity tangent vector Hilbert schemes differential Horace
+"double points" collision "multigraded" Hilbert function of fat points products projective spaces tangential variety secant
+"double points" collision two "limit" Galuppi "tangent direction" projective schemes non-defectivity Segre 2026
+"Segre" "collision" "double points" secants absorption specialization independence fat points multiplicity tensor tangential limit
+"birational" "symmetric product" "secant variety" nonnormal Gauss rank nonsingular secant compactification abstract secants divisor
+"secant" "Hilbert scheme" "r-secant" smoothness boundary curvilinear length r points rational singularities equations tensor variety
+"exceptional divisor" "higher secant varieties" Segre singularity symmetric secant map unique decomposition nonnormal branch rational inverse regular conormal Hilbert
+"measure" "tail" "condition" semialgebraic maps integrability inverse condition number singular locus tubular volume poles concentration
+"Gaussian identifiable" pencil 2 x n x n real spectrum condition number decomposition average upper limit moments exact tail
+"tensor condition number" "moments" "supremum" rank-two "infinite" Vannieuwenhoven average asymptotic probability bound
+"condition number" "average" "tensor rank decompositions" "Pullagurla" "Zenodo" "Zer0codestuff"
+# Web
+"cuspidal" "tangential variety" dual cusp singular locus dual varieties Hessian kernel Segre hyperdeterminant dimension incidence generic singularity
+"cusp" "dual variety" "tangential variety" hyperdeterminant cusp node Segre products Weyman Zelevinsky Hessian
+"Hessian" "tangential variety" "dual variety" projective spaces tensor secant variety cuspidal variety dual discriminant node hyperplanes contact locus
+"dual variety" tangent dual of tangential join dual secant Segre Hessian symmetric singular points fat ideals
+# Web
+Weyman Zelevinsky Singularities of hyperdeterminants PDF HESSIAN cusp node type contact coordinates
+Frederic Holweck hyperdeterminant dual tangential variety cusp singularities dual of tangential variety Segre Hessian tangent line
+"cusp" hyperdeterminant "tangential" Segre "Hessian" duality dimensions cusp hyperplane
+# Web
+"Cusp" "tangential variety" "dual" "Holweck" tangent star singular locus varieties Sec(X)
+"second fundamental form" "dual of the tangential" cuspidal Hessian Segre tangent cone
+"cuspidal" "osculating" dual of the tangent variety "singular points" projected Segre singular locus dual tangential variety defect
+"cusp" hyperdeterminant contact hypersurface multiple singular points ordinary double points Hessian kernel multilinear derivatives third derivative
+# Web
+"Singular locus of dual varieties" Holweck cusp Hessian tangential variety arxiv "generic"
+"cusp" "tangential variety" "dual varieties" contact kernel degenerate second fundamental form hyperplane dual moment
+"dual of the tangential variety" cusp hypersurface tensor dual hypersurface singularity nondefective "Hessian"
+"cusp" "tangential variety" "Hessian" secant hypersurface contact line three derivative pluritangency algebraic
+# Web
+Hessian kernel third differential second fundamental form singularity in characteristic 3 dual variety Shimada char 0 hyperplanes Morse-Bott non reduced singularities
+"second fundamental form" "cubic" "Hessian" "dual varieties" "second fundamental" characteristic 0 irreducible projective variety tangential lines
+"tangential variety" defective "Fubini" forms third fundamental secant defective Landsberg singular variety secant third derivative
+# arXiv full text
+singular dual tangential variety Hessian kernel hyperplane singular locus contact locus cusp
+secant deficient singular projective variety second fundamental form tangential defect Hessian contact locus
+dual varieties singularities second fundamental form Fubini cubic tangential dual discriminant stratification bitangent points Hessian
+tangential projection dual hypersurface cubic second fundamental form contact locus tangentially defective dimension Segre Togliatti
+# arXiv full text
+Fubini cubic vanishing on asymptotic tangent direction implied secant defect Landsberg Griffiths Harris third fundamental form tangent dimension osculating spaces
+cubic second fundamental form triple tangent secant defect case third derivative direction osculating tangent curve contained in tangent variety projective geometry
+nondefectivity second fundamental forms "third" "secant" "Griffiths" tangent variety Gauss quotient Landsberg general curve curvature secant
+# Web
+"Landsberg" "refined third fundamental form" "10.1" "degenerate secant" proof flaw erratum gap 
+"refined third fundamental form" degeneracy secant variety Griffiths Landsberg nondegenerate singular tangent secant dimension defect III
+"refined third fundamental form" "secant variety" "Landsberg" tangent third nondegenerate proof converse 10.2
+"On degenerate secant and tangential varieties" Landsberg correction equation (10.1) singular Fulton Hansen
+# Web
+"degenerate tangential" "nondegenerate secant" singular variety Landsberg example counterexample differential
+"defective tangential" "nondefective secant" projective variety singular hypersurface Gauss map tangent projection
+"singular" "tangentially defective" "non" "secant defective" local projective varieties tangent star conjecture Zak
+"secant but" "tangential variety" singular examples degenerate tangential nondegenerate secant variety projective
+# Web
+"5 × 17 × 61" tensor rank 64 nondefectivity identifiability Secant Segre format
+"5x17x61" "tensor" rank 64 identifiability slacks
+"5,17,61" "64" Segre secant rank tensor condition number sampling
+"5185" "5184" "Segre" rank 64 tensor decomposition identifiability COV 5x17x61
+"5 17 61" "tensor" 64 CPD "Hessian" uniqueness algorithm
+# arXiv full text
+"refined third fundamental form" secant variety generic tangential defect differential Landsberg singular
+"IIIv" "dim" "refined third" tangential secant variety fundamental equation
+"Landsberg" "third fundamental form" second fundamental forms tangential dimensions secant varieties characteristic zero error correction
+# Web
+"Lefschetz" tensor "secant varieties" Togliatti Segre Terracini Hessian tangential projection
+second fundamental forms "Weak Lefschetz" projected Segre varieties tangent systems of quadrics generic Hessian nondefective
+"WLP" quadratic system "secant" projected tangent spaces variety Segre embedding Hessian weak defectivity projective
+# Web
+"tangentially defective" "Gauss map" nondegenerate second fundamental form singular nondegenerate secant counterexample Landsberg
+Tangential variety lower dimension smooth part singular non-degenerate Gauss map degeneracy less than expected dimension rational singular projective variety
+"developable" "secant variety" "tangent variety" degenerate tangential scroll exceptional counterexample singular secant nondefective rational normal curve
+"tangential varieties" "singular" "nondegenerate Gauss" secant deficient defect local foliations second fundamental form curvature

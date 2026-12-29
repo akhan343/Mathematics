@@ -1,0 +1,4 @@
+d=44 order=88 symbols=11 row pairs=3828 exact OK
+d=133 order=266 symbols=11 row pairs=35245 exact OK
+d=135 order=270 symbols=11 row pairs=36315 exact OK
+d=413 order=826 symbols=11 row pairs=340725 exact OK

@@ -1,0 +1,721 @@
+$ lake build TR31.Binary.Leaves0000
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5277/5280] Built TR31.BinaryProposal (1.5s)
+ℹ [5279/5280] Built TR31.Binary.Leaves0000 (11s)
+info: lean/TR31/Binary/Leaves0000.lean:18:0: 'TR31.Binary.Leaf0000.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0000.lean:27:0: 'TR31.Binary.Leaf0001.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0000.lean:36:0: 'TR31.Binary.Leaf0002.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0000.lean:45:0: 'TR31.Binary.Leaf0003.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0000.lean:54:0: 'TR31.Binary.Leaf0004.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0000.lean:63:0: 'TR31.Binary.Leaf0005.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0000.lean:72:0: 'TR31.Binary.Leaf0006.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0000.lean:81:0: 'TR31.Binary.Leaf0007.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0000.lean:90:0: 'TR31.Binary.Leaf0008.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0000.lean:99:0: 'TR31.Binary.Leaf0009.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0010
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0010 (15s)
+info: lean/TR31/Binary/Leaves0010.lean:18:0: 'TR31.Binary.Leaf0010.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0010.lean:27:0: 'TR31.Binary.Leaf0011.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0010.lean:36:0: 'TR31.Binary.Leaf0012.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0010.lean:45:0: 'TR31.Binary.Leaf0013.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0010.lean:54:0: 'TR31.Binary.Leaf0014.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0010.lean:63:0: 'TR31.Binary.Leaf0015.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0010.lean:72:0: 'TR31.Binary.Leaf0016.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0010.lean:81:0: 'TR31.Binary.Leaf0017.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0010.lean:90:0: 'TR31.Binary.Leaf0018.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0010.lean:99:0: 'TR31.Binary.Leaf0019.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0020
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0020 (12s)
+info: lean/TR31/Binary/Leaves0020.lean:18:0: 'TR31.Binary.Leaf0020.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0020.lean:27:0: 'TR31.Binary.Leaf0021.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0020.lean:36:0: 'TR31.Binary.Leaf0022.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0020.lean:45:0: 'TR31.Binary.Leaf0023.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0020.lean:54:0: 'TR31.Binary.Leaf0024.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0020.lean:63:0: 'TR31.Binary.Leaf0025.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0020.lean:72:0: 'TR31.Binary.Leaf0026.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0020.lean:81:0: 'TR31.Binary.Leaf0027.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0020.lean:90:0: 'TR31.Binary.Leaf0028.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0020.lean:99:0: 'TR31.Binary.Leaf0029.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0030
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0030 (14s)
+info: lean/TR31/Binary/Leaves0030.lean:18:0: 'TR31.Binary.Leaf0030.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0030.lean:27:0: 'TR31.Binary.Leaf0031.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0030.lean:36:0: 'TR31.Binary.Leaf0032.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0030.lean:45:0: 'TR31.Binary.Leaf0033.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0030.lean:54:0: 'TR31.Binary.Leaf0034.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0030.lean:63:0: 'TR31.Binary.Leaf0035.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0030.lean:72:0: 'TR31.Binary.Leaf0036.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0030.lean:81:0: 'TR31.Binary.Leaf0037.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0030.lean:90:0: 'TR31.Binary.Leaf0038.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0030.lean:99:0: 'TR31.Binary.Leaf0039.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0040
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0040 (14s)
+info: lean/TR31/Binary/Leaves0040.lean:18:0: 'TR31.Binary.Leaf0040.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0040.lean:27:0: 'TR31.Binary.Leaf0041.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0040.lean:36:0: 'TR31.Binary.Leaf0042.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0040.lean:45:0: 'TR31.Binary.Leaf0043.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0040.lean:54:0: 'TR31.Binary.Leaf0044.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0040.lean:63:0: 'TR31.Binary.Leaf0045.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0040.lean:72:0: 'TR31.Binary.Leaf0046.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0040.lean:81:0: 'TR31.Binary.Leaf0047.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0040.lean:90:0: 'TR31.Binary.Leaf0048.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0040.lean:99:0: 'TR31.Binary.Leaf0049.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0050
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0050 (16s)
+info: lean/TR31/Binary/Leaves0050.lean:18:0: 'TR31.Binary.Leaf0050.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0050.lean:27:0: 'TR31.Binary.Leaf0051.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0050.lean:36:0: 'TR31.Binary.Leaf0052.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0050.lean:45:0: 'TR31.Binary.Leaf0053.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0050.lean:54:0: 'TR31.Binary.Leaf0054.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0050.lean:63:0: 'TR31.Binary.Leaf0055.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0050.lean:72:0: 'TR31.Binary.Leaf0056.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0050.lean:81:0: 'TR31.Binary.Leaf0057.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0050.lean:90:0: 'TR31.Binary.Leaf0058.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0050.lean:99:0: 'TR31.Binary.Leaf0059.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0060
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0060 (16s)
+info: lean/TR31/Binary/Leaves0060.lean:18:0: 'TR31.Binary.Leaf0060.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0060.lean:27:0: 'TR31.Binary.Leaf0061.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0060.lean:36:0: 'TR31.Binary.Leaf0062.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0060.lean:45:0: 'TR31.Binary.Leaf0063.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0060.lean:54:0: 'TR31.Binary.Leaf0064.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0060.lean:63:0: 'TR31.Binary.Leaf0065.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0060.lean:72:0: 'TR31.Binary.Leaf0066.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0060.lean:81:0: 'TR31.Binary.Leaf0067.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0060.lean:90:0: 'TR31.Binary.Leaf0068.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0060.lean:99:0: 'TR31.Binary.Leaf0069.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0070
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0070 (19s)
+info: lean/TR31/Binary/Leaves0070.lean:18:0: 'TR31.Binary.Leaf0070.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0070.lean:27:0: 'TR31.Binary.Leaf0071.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0070.lean:36:0: 'TR31.Binary.Leaf0072.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0070.lean:45:0: 'TR31.Binary.Leaf0073.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0070.lean:54:0: 'TR31.Binary.Leaf0074.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0070.lean:63:0: 'TR31.Binary.Leaf0075.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0070.lean:72:0: 'TR31.Binary.Leaf0076.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0070.lean:81:0: 'TR31.Binary.Leaf0077.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0070.lean:90:0: 'TR31.Binary.Leaf0078.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0070.lean:99:0: 'TR31.Binary.Leaf0079.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0080
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0080 (18s)
+info: lean/TR31/Binary/Leaves0080.lean:18:0: 'TR31.Binary.Leaf0080.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0080.lean:27:0: 'TR31.Binary.Leaf0081.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0080.lean:36:0: 'TR31.Binary.Leaf0082.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0080.lean:45:0: 'TR31.Binary.Leaf0083.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0080.lean:54:0: 'TR31.Binary.Leaf0084.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0080.lean:63:0: 'TR31.Binary.Leaf0085.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0080.lean:72:0: 'TR31.Binary.Leaf0086.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0080.lean:81:0: 'TR31.Binary.Leaf0087.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0080.lean:90:0: 'TR31.Binary.Leaf0088.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0080.lean:99:0: 'TR31.Binary.Leaf0089.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0090
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0090 (23s)
+info: lean/TR31/Binary/Leaves0090.lean:18:0: 'TR31.Binary.Leaf0090.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0090.lean:27:0: 'TR31.Binary.Leaf0091.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0090.lean:36:0: 'TR31.Binary.Leaf0092.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0090.lean:45:0: 'TR31.Binary.Leaf0093.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0090.lean:54:0: 'TR31.Binary.Leaf0094.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0090.lean:63:0: 'TR31.Binary.Leaf0095.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0090.lean:72:0: 'TR31.Binary.Leaf0096.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0090.lean:81:0: 'TR31.Binary.Leaf0097.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0090.lean:90:0: 'TR31.Binary.Leaf0098.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0090.lean:99:0: 'TR31.Binary.Leaf0099.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0100
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0100 (25s)
+info: lean/TR31/Binary/Leaves0100.lean:18:0: 'TR31.Binary.Leaf0100.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0100.lean:27:0: 'TR31.Binary.Leaf0101.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0100.lean:36:0: 'TR31.Binary.Leaf0102.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0100.lean:45:0: 'TR31.Binary.Leaf0103.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0100.lean:54:0: 'TR31.Binary.Leaf0104.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0100.lean:63:0: 'TR31.Binary.Leaf0105.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0100.lean:72:0: 'TR31.Binary.Leaf0106.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0100.lean:81:0: 'TR31.Binary.Leaf0107.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0100.lean:90:0: 'TR31.Binary.Leaf0108.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0100.lean:99:0: 'TR31.Binary.Leaf0109.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0110
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0110 (25s)
+info: lean/TR31/Binary/Leaves0110.lean:18:0: 'TR31.Binary.Leaf0110.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0110.lean:27:0: 'TR31.Binary.Leaf0111.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0110.lean:36:0: 'TR31.Binary.Leaf0112.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0110.lean:45:0: 'TR31.Binary.Leaf0113.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0110.lean:54:0: 'TR31.Binary.Leaf0114.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0110.lean:63:0: 'TR31.Binary.Leaf0115.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0110.lean:72:0: 'TR31.Binary.Leaf0116.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0110.lean:81:0: 'TR31.Binary.Leaf0117.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0110.lean:90:0: 'TR31.Binary.Leaf0118.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0110.lean:99:0: 'TR31.Binary.Leaf0119.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0120
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0120 (33s)
+info: lean/TR31/Binary/Leaves0120.lean:18:0: 'TR31.Binary.Leaf0120.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0120.lean:27:0: 'TR31.Binary.Leaf0121.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0120.lean:36:0: 'TR31.Binary.Leaf0122.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0120.lean:45:0: 'TR31.Binary.Leaf0123.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0120.lean:54:0: 'TR31.Binary.Leaf0124.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0120.lean:63:0: 'TR31.Binary.Leaf0125.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0120.lean:72:0: 'TR31.Binary.Leaf0126.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0120.lean:81:0: 'TR31.Binary.Leaf0127.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0120.lean:90:0: 'TR31.Binary.Leaf0128.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0120.lean:99:0: 'TR31.Binary.Leaf0129.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0130
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0130 (30s)
+info: lean/TR31/Binary/Leaves0130.lean:18:0: 'TR31.Binary.Leaf0130.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0130.lean:27:0: 'TR31.Binary.Leaf0131.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0130.lean:36:0: 'TR31.Binary.Leaf0132.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0130.lean:45:0: 'TR31.Binary.Leaf0133.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0130.lean:54:0: 'TR31.Binary.Leaf0134.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0130.lean:63:0: 'TR31.Binary.Leaf0135.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0130.lean:72:0: 'TR31.Binary.Leaf0136.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0130.lean:81:0: 'TR31.Binary.Leaf0137.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0130.lean:90:0: 'TR31.Binary.Leaf0138.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0130.lean:99:0: 'TR31.Binary.Leaf0139.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0140
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0140 (31s)
+info: lean/TR31/Binary/Leaves0140.lean:18:0: 'TR31.Binary.Leaf0140.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0140.lean:27:0: 'TR31.Binary.Leaf0141.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0140.lean:36:0: 'TR31.Binary.Leaf0142.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0140.lean:45:0: 'TR31.Binary.Leaf0143.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0140.lean:54:0: 'TR31.Binary.Leaf0144.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0140.lean:63:0: 'TR31.Binary.Leaf0145.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0140.lean:72:0: 'TR31.Binary.Leaf0146.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0140.lean:81:0: 'TR31.Binary.Leaf0147.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0140.lean:90:0: 'TR31.Binary.Leaf0148.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0140.lean:99:0: 'TR31.Binary.Leaf0149.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0150
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0150 (39s)
+info: lean/TR31/Binary/Leaves0150.lean:18:0: 'TR31.Binary.Leaf0150.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0150.lean:27:0: 'TR31.Binary.Leaf0151.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0150.lean:36:0: 'TR31.Binary.Leaf0152.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0150.lean:45:0: 'TR31.Binary.Leaf0153.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0150.lean:54:0: 'TR31.Binary.Leaf0154.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0150.lean:63:0: 'TR31.Binary.Leaf0155.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0150.lean:72:0: 'TR31.Binary.Leaf0156.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0150.lean:81:0: 'TR31.Binary.Leaf0157.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0150.lean:90:0: 'TR31.Binary.Leaf0158.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0150.lean:99:0: 'TR31.Binary.Leaf0159.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0160
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0160 (54s)
+info: lean/TR31/Binary/Leaves0160.lean:18:0: 'TR31.Binary.Leaf0160.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0160.lean:27:0: 'TR31.Binary.Leaf0161.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0160.lean:36:0: 'TR31.Binary.Leaf0162.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0160.lean:45:0: 'TR31.Binary.Leaf0163.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0160.lean:54:0: 'TR31.Binary.Leaf0164.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0160.lean:63:0: 'TR31.Binary.Leaf0165.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0160.lean:72:0: 'TR31.Binary.Leaf0166.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0160.lean:81:0: 'TR31.Binary.Leaf0167.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0160.lean:90:0: 'TR31.Binary.Leaf0168.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0160.lean:99:0: 'TR31.Binary.Leaf0169.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0170
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0170 (80s)
+info: lean/TR31/Binary/Leaves0170.lean:18:0: 'TR31.Binary.Leaf0170.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0170.lean:27:0: 'TR31.Binary.Leaf0171.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0170.lean:36:0: 'TR31.Binary.Leaf0172.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0170.lean:45:0: 'TR31.Binary.Leaf0173.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0170.lean:54:0: 'TR31.Binary.Leaf0174.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0170.lean:63:0: 'TR31.Binary.Leaf0175.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0170.lean:72:0: 'TR31.Binary.Leaf0176.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0170.lean:81:0: 'TR31.Binary.Leaf0177.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0170.lean:90:0: 'TR31.Binary.Leaf0178.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0170.lean:99:0: 'TR31.Binary.Leaf0179.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0180
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0180 (67s)
+info: lean/TR31/Binary/Leaves0180.lean:18:0: 'TR31.Binary.Leaf0180.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0180.lean:27:0: 'TR31.Binary.Leaf0181.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0180.lean:36:0: 'TR31.Binary.Leaf0182.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0180.lean:45:0: 'TR31.Binary.Leaf0183.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0180.lean:54:0: 'TR31.Binary.Leaf0184.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0180.lean:63:0: 'TR31.Binary.Leaf0185.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0180.lean:72:0: 'TR31.Binary.Leaf0186.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0180.lean:81:0: 'TR31.Binary.Leaf0187.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0180.lean:90:0: 'TR31.Binary.Leaf0188.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0180.lean:99:0: 'TR31.Binary.Leaf0189.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0190
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0190 (28s)
+info: lean/TR31/Binary/Leaves0190.lean:18:0: 'TR31.Binary.Leaf0190.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0190.lean:27:0: 'TR31.Binary.Leaf0191.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0190.lean:36:0: 'TR31.Binary.Leaf0192.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0190.lean:45:0: 'TR31.Binary.Leaf0193.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0190.lean:54:0: 'TR31.Binary.Leaf0194.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0190.lean:63:0: 'TR31.Binary.Leaf0195.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0190.lean:72:0: 'TR31.Binary.Leaf0196.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0190.lean:81:0: 'TR31.Binary.Leaf0197.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0190.lean:90:0: 'TR31.Binary.Leaf0198.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0190.lean:99:0: 'TR31.Binary.Leaf0199.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0200
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0200 (24s)
+info: lean/TR31/Binary/Leaves0200.lean:18:0: 'TR31.Binary.Leaf0200.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0200.lean:27:0: 'TR31.Binary.Leaf0201.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0200.lean:36:0: 'TR31.Binary.Leaf0202.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0200.lean:45:0: 'TR31.Binary.Leaf0203.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0200.lean:54:0: 'TR31.Binary.Leaf0204.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0200.lean:63:0: 'TR31.Binary.Leaf0205.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0200.lean:72:0: 'TR31.Binary.Leaf0206.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0200.lean:81:0: 'TR31.Binary.Leaf0207.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0200.lean:90:0: 'TR31.Binary.Leaf0208.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0200.lean:99:0: 'TR31.Binary.Leaf0209.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0210
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0210 (31s)
+info: lean/TR31/Binary/Leaves0210.lean:18:0: 'TR31.Binary.Leaf0210.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0210.lean:27:0: 'TR31.Binary.Leaf0211.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0210.lean:36:0: 'TR31.Binary.Leaf0212.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0210.lean:45:0: 'TR31.Binary.Leaf0213.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0210.lean:54:0: 'TR31.Binary.Leaf0214.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0210.lean:63:0: 'TR31.Binary.Leaf0215.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0210.lean:72:0: 'TR31.Binary.Leaf0216.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0210.lean:81:0: 'TR31.Binary.Leaf0217.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0210.lean:90:0: 'TR31.Binary.Leaf0218.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0210.lean:99:0: 'TR31.Binary.Leaf0219.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0220
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0220 (37s)
+info: lean/TR31/Binary/Leaves0220.lean:18:0: 'TR31.Binary.Leaf0220.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0220.lean:27:0: 'TR31.Binary.Leaf0221.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0220.lean:36:0: 'TR31.Binary.Leaf0222.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0220.lean:45:0: 'TR31.Binary.Leaf0223.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0220.lean:54:0: 'TR31.Binary.Leaf0224.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0220.lean:63:0: 'TR31.Binary.Leaf0225.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0220.lean:72:0: 'TR31.Binary.Leaf0226.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0220.lean:81:0: 'TR31.Binary.Leaf0227.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0220.lean:90:0: 'TR31.Binary.Leaf0228.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0220.lean:99:0: 'TR31.Binary.Leaf0229.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0230
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0230 (30s)
+info: lean/TR31/Binary/Leaves0230.lean:18:0: 'TR31.Binary.Leaf0230.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0230.lean:27:0: 'TR31.Binary.Leaf0231.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0230.lean:36:0: 'TR31.Binary.Leaf0232.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0230.lean:45:0: 'TR31.Binary.Leaf0233.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0230.lean:54:0: 'TR31.Binary.Leaf0234.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0230.lean:63:0: 'TR31.Binary.Leaf0235.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0230.lean:72:0: 'TR31.Binary.Leaf0236.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0230.lean:81:0: 'TR31.Binary.Leaf0237.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0230.lean:90:0: 'TR31.Binary.Leaf0238.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0230.lean:99:0: 'TR31.Binary.Leaf0239.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0240
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0240 (46s)
+info: lean/TR31/Binary/Leaves0240.lean:18:0: 'TR31.Binary.Leaf0240.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0240.lean:27:0: 'TR31.Binary.Leaf0241.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0240.lean:36:0: 'TR31.Binary.Leaf0242.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0240.lean:45:0: 'TR31.Binary.Leaf0243.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0240.lean:54:0: 'TR31.Binary.Leaf0244.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0240.lean:63:0: 'TR31.Binary.Leaf0245.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0240.lean:72:0: 'TR31.Binary.Leaf0246.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0240.lean:81:0: 'TR31.Binary.Leaf0247.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0240.lean:90:0: 'TR31.Binary.Leaf0248.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0240.lean:99:0: 'TR31.Binary.Leaf0249.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0250
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0250 (70s)
+info: lean/TR31/Binary/Leaves0250.lean:18:0: 'TR31.Binary.Leaf0250.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0250.lean:27:0: 'TR31.Binary.Leaf0251.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0250.lean:36:0: 'TR31.Binary.Leaf0252.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0250.lean:45:0: 'TR31.Binary.Leaf0253.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0250.lean:54:0: 'TR31.Binary.Leaf0254.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0250.lean:63:0: 'TR31.Binary.Leaf0255.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0250.lean:72:0: 'TR31.Binary.Leaf0256.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0250.lean:81:0: 'TR31.Binary.Leaf0257.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0250.lean:90:0: 'TR31.Binary.Leaf0258.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0250.lean:99:0: 'TR31.Binary.Leaf0259.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0260
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0260 (52s)
+info: lean/TR31/Binary/Leaves0260.lean:18:0: 'TR31.Binary.Leaf0260.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0260.lean:27:0: 'TR31.Binary.Leaf0261.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0260.lean:36:0: 'TR31.Binary.Leaf0262.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0260.lean:45:0: 'TR31.Binary.Leaf0263.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0260.lean:54:0: 'TR31.Binary.Leaf0264.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0260.lean:63:0: 'TR31.Binary.Leaf0265.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0260.lean:72:0: 'TR31.Binary.Leaf0266.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0260.lean:81:0: 'TR31.Binary.Leaf0267.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0260.lean:90:0: 'TR31.Binary.Leaf0268.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0260.lean:99:0: 'TR31.Binary.Leaf0269.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0270
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0270 (62s)
+info: lean/TR31/Binary/Leaves0270.lean:18:0: 'TR31.Binary.Leaf0270.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0270.lean:27:0: 'TR31.Binary.Leaf0271.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0270.lean:36:0: 'TR31.Binary.Leaf0272.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0270.lean:45:0: 'TR31.Binary.Leaf0273.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0270.lean:54:0: 'TR31.Binary.Leaf0274.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0270.lean:63:0: 'TR31.Binary.Leaf0275.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0270.lean:72:0: 'TR31.Binary.Leaf0276.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0270.lean:81:0: 'TR31.Binary.Leaf0277.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0270.lean:90:0: 'TR31.Binary.Leaf0278.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0270.lean:99:0: 'TR31.Binary.Leaf0279.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0280
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0280 (47s)
+info: lean/TR31/Binary/Leaves0280.lean:18:0: 'TR31.Binary.Leaf0280.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0280.lean:27:0: 'TR31.Binary.Leaf0281.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0280.lean:36:0: 'TR31.Binary.Leaf0282.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0280.lean:45:0: 'TR31.Binary.Leaf0283.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0280.lean:54:0: 'TR31.Binary.Leaf0284.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0280.lean:63:0: 'TR31.Binary.Leaf0285.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0280.lean:72:0: 'TR31.Binary.Leaf0286.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0280.lean:81:0: 'TR31.Binary.Leaf0287.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0280.lean:90:0: 'TR31.Binary.Leaf0288.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0280.lean:99:0: 'TR31.Binary.Leaf0289.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0290
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0290 (74s)
+info: lean/TR31/Binary/Leaves0290.lean:18:0: 'TR31.Binary.Leaf0290.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0290.lean:27:0: 'TR31.Binary.Leaf0291.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0290.lean:36:0: 'TR31.Binary.Leaf0292.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0290.lean:45:0: 'TR31.Binary.Leaf0293.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0290.lean:54:0: 'TR31.Binary.Leaf0294.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0290.lean:63:0: 'TR31.Binary.Leaf0295.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0290.lean:72:0: 'TR31.Binary.Leaf0296.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0290.lean:81:0: 'TR31.Binary.Leaf0297.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0290.lean:90:0: 'TR31.Binary.Leaf0298.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0290.lean:99:0: 'TR31.Binary.Leaf0299.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0300
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0300 (72s)
+info: lean/TR31/Binary/Leaves0300.lean:18:0: 'TR31.Binary.Leaf0300.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0300.lean:27:0: 'TR31.Binary.Leaf0301.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0300.lean:36:0: 'TR31.Binary.Leaf0302.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0300.lean:45:0: 'TR31.Binary.Leaf0303.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0300.lean:54:0: 'TR31.Binary.Leaf0304.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0300.lean:63:0: 'TR31.Binary.Leaf0305.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0300.lean:72:0: 'TR31.Binary.Leaf0306.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0300.lean:81:0: 'TR31.Binary.Leaf0307.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0300.lean:90:0: 'TR31.Binary.Leaf0308.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0300.lean:99:0: 'TR31.Binary.Leaf0309.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0310
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0310 (82s)
+info: lean/TR31/Binary/Leaves0310.lean:18:0: 'TR31.Binary.Leaf0310.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0310.lean:27:0: 'TR31.Binary.Leaf0311.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0310.lean:36:0: 'TR31.Binary.Leaf0312.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0310.lean:45:0: 'TR31.Binary.Leaf0313.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0310.lean:54:0: 'TR31.Binary.Leaf0314.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0310.lean:63:0: 'TR31.Binary.Leaf0315.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0310.lean:72:0: 'TR31.Binary.Leaf0316.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0310.lean:81:0: 'TR31.Binary.Leaf0317.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0310.lean:90:0: 'TR31.Binary.Leaf0318.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0310.lean:99:0: 'TR31.Binary.Leaf0319.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0320
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0320 (175s)
+info: lean/TR31/Binary/Leaves0320.lean:18:0: 'TR31.Binary.Leaf0320.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0320.lean:27:0: 'TR31.Binary.Leaf0321.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0320.lean:36:0: 'TR31.Binary.Leaf0322.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0320.lean:45:0: 'TR31.Binary.Leaf0323.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0320.lean:54:0: 'TR31.Binary.Leaf0324.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0320.lean:63:0: 'TR31.Binary.Leaf0325.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0320.lean:72:0: 'TR31.Binary.Leaf0326.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0320.lean:81:0: 'TR31.Binary.Leaf0327.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0320.lean:90:0: 'TR31.Binary.Leaf0328.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0320.lean:99:0: 'TR31.Binary.Leaf0329.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0330
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0330 (146s)
+info: lean/TR31/Binary/Leaves0330.lean:18:0: 'TR31.Binary.Leaf0330.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0330.lean:27:0: 'TR31.Binary.Leaf0331.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0330.lean:36:0: 'TR31.Binary.Leaf0332.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0330.lean:45:0: 'TR31.Binary.Leaf0333.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0330.lean:54:0: 'TR31.Binary.Leaf0334.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0330.lean:63:0: 'TR31.Binary.Leaf0335.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0330.lean:72:0: 'TR31.Binary.Leaf0336.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0330.lean:81:0: 'TR31.Binary.Leaf0337.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0330.lean:90:0: 'TR31.Binary.Leaf0338.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0330.lean:99:0: 'TR31.Binary.Leaf0339.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0340
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0340 (135s)
+info: lean/TR31/Binary/Leaves0340.lean:18:0: 'TR31.Binary.Leaf0340.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0340.lean:27:0: 'TR31.Binary.Leaf0341.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0340.lean:36:0: 'TR31.Binary.Leaf0342.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0340.lean:45:0: 'TR31.Binary.Leaf0343.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0340.lean:54:0: 'TR31.Binary.Leaf0344.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0340.lean:63:0: 'TR31.Binary.Leaf0345.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0340.lean:72:0: 'TR31.Binary.Leaf0346.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0340.lean:81:0: 'TR31.Binary.Leaf0347.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0340.lean:90:0: 'TR31.Binary.Leaf0348.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0340.lean:99:0: 'TR31.Binary.Leaf0349.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0350
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0350 (111s)
+info: lean/TR31/Binary/Leaves0350.lean:18:0: 'TR31.Binary.Leaf0350.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0350.lean:27:0: 'TR31.Binary.Leaf0351.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0350.lean:36:0: 'TR31.Binary.Leaf0352.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0350.lean:45:0: 'TR31.Binary.Leaf0353.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0350.lean:54:0: 'TR31.Binary.Leaf0354.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0350.lean:63:0: 'TR31.Binary.Leaf0355.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0350.lean:72:0: 'TR31.Binary.Leaf0356.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0350.lean:81:0: 'TR31.Binary.Leaf0357.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0350.lean:90:0: 'TR31.Binary.Leaf0358.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0350.lean:99:0: 'TR31.Binary.Leaf0359.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0360
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0360 (140s)
+info: lean/TR31/Binary/Leaves0360.lean:18:0: 'TR31.Binary.Leaf0360.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0360.lean:27:0: 'TR31.Binary.Leaf0361.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0360.lean:36:0: 'TR31.Binary.Leaf0362.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0360.lean:45:0: 'TR31.Binary.Leaf0363.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0360.lean:54:0: 'TR31.Binary.Leaf0364.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0360.lean:63:0: 'TR31.Binary.Leaf0365.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0360.lean:72:0: 'TR31.Binary.Leaf0366.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0360.lean:81:0: 'TR31.Binary.Leaf0367.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0360.lean:90:0: 'TR31.Binary.Leaf0368.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0360.lean:99:0: 'TR31.Binary.Leaf0369.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0370
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0370 (144s)
+info: lean/TR31/Binary/Leaves0370.lean:18:0: 'TR31.Binary.Leaf0370.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0370.lean:27:0: 'TR31.Binary.Leaf0371.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0370.lean:36:0: 'TR31.Binary.Leaf0372.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0370.lean:45:0: 'TR31.Binary.Leaf0373.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0370.lean:54:0: 'TR31.Binary.Leaf0374.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0370.lean:63:0: 'TR31.Binary.Leaf0375.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0370.lean:72:0: 'TR31.Binary.Leaf0376.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0370.lean:81:0: 'TR31.Binary.Leaf0377.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0370.lean:90:0: 'TR31.Binary.Leaf0378.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0370.lean:99:0: 'TR31.Binary.Leaf0379.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0380
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0380 (320s)
+info: lean/TR31/Binary/Leaves0380.lean:18:0: 'TR31.Binary.Leaf0380.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0380.lean:27:0: 'TR31.Binary.Leaf0381.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0380.lean:36:0: 'TR31.Binary.Leaf0382.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0380.lean:45:0: 'TR31.Binary.Leaf0383.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0380.lean:54:0: 'TR31.Binary.Leaf0384.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0380.lean:63:0: 'TR31.Binary.Leaf0385.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0380.lean:72:0: 'TR31.Binary.Leaf0386.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0380.lean:81:0: 'TR31.Binary.Leaf0387.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0380.lean:90:0: 'TR31.Binary.Leaf0388.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0380.lean:99:0: 'TR31.Binary.Leaf0389.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+
+$ lake build TR31.Binary.Leaves0390
+ℹ [5271/5280] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5275/5280] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5279/5280] Built TR31.Binary.Leaves0390 (380s)
+info: lean/TR31/Binary/Leaves0390.lean:18:0: 'TR31.Binary.Leaf0390.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0390.lean:27:0: 'TR31.Binary.Leaf0391.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0390.lean:36:0: 'TR31.Binary.Leaf0392.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0390.lean:45:0: 'TR31.Binary.Leaf0393.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0390.lean:54:0: 'TR31.Binary.Leaf0394.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0390.lean:63:0: 'TR31.Binary.Leaf0395.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0390.lean:72:0: 'TR31.Binary.Leaf0396.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0390.lean:81:0: 'TR31.Binary.Leaf0397.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0390.lean:90:0: 'TR31.Binary.Leaf0398.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Binary/Leaves0390.lean:99:0: 'TR31.Binary.Leaf0399.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5280 jobs).
+

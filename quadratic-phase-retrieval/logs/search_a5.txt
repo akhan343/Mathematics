@@ -1,0 +1,4 @@
+All generated entries and weights match.
+SymPy 1.14.0 NumPy 2.5.5
+Weights 20 12 8 8 30 10 6 6 6 4 2 12 -54 -3 -2 -2 -2 -1 -5 -4 -3 -15 -5 -4
+Verified 4096 integer tensor identities, c = 12

@@ -1,0 +1,19 @@
+ℹ [18295/18306] Replayed FR11.HopfPath
+info: lean/FR11/HopfPath.lean:284:0: 'FR11.Hopf.System.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18297/18306] Replayed FR11.HopfBlocks
+info: lean/FR11/HopfBlocks.lean:385:0: 'FR11.Hopf.three_blocks_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfBlocks.lean:386:0: 'FR11.Hopf.three_blocks_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18299/18306] Replayed FR11.HopfFour
+info: lean/FR11/HopfFour.lean:242:0: 'FR11.Hopf.Four.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfFour.lean:243:0: 'FR11.Hopf.Four.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18301/18306] Replayed FR11.HopfTriples
+info: lean/FR11/HopfTriples.lean:263:0: 'FR11.Hopf.Perturbation.collide_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfTriples.lean:264:0: 'FR11.Hopf.three_rows_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18303/18306] Replayed FR11.HopfMatrices
+info: lean/FR11/HopfMatrices.lean:126:0: 'FR11.Hopf.Four.retrieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfMatrices.lean:127:0: 'FR11.Hopf.Four.eight_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfMatrices.lean:128:0: 'FR11.Hopf.Four.seven_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18305/18306] Built FR11.HopfEntries (8.3s)
+info: lean/FR11/HopfEntries.lean:43:0: 'FR11.Hopf.Four.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfEntries.lean:44:0: 'FR11.Hopf.Four.entries_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18306 jobs).

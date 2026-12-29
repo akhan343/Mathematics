@@ -1,0 +1,14 @@
+certificates/r1-30-lo.txt 4059x4018 rank=4018 det=184 seed=42 0.298s
+certificates/r1-30-hi.txt 4059x4099 rank=4059 det=120 seed=42 0.303s
+certificates/r1-31-lo.txt 4491x4420 rank=4420 det=12 seed=42 0.356s
+certificates/r1-31-hi.txt 4491x4501 rank=4491 det=24 seed=42 0.480s
+certificates/r1-32-lo.txt 4950x4921 rank=4921 det=240 seed=42 0.537s
+certificates/r1-32-hi.txt 4950x5002 rank=4950 det=46 seed=42 0.448s
+certificates/r1-33-lo.txt 5436x5359 rank=5359 det=242 seed=42 0.576s
+certificates/r1-33-hi.txt 5436x5440 rank=5436 det=51 seed=42 0.527s
+certificates/r1-34-lo.txt 5949x5896 rank=5896 det=134 seed=42 0.691s
+certificates/r1-34-hi.txt 5949x5977 rank=5949 det=102 seed=42 0.732s
+certificates/r1-35-lo.txt 6489x6451 rank=6451 det=174 seed=42 1.016s
+certificates/r1-35-hi.txt 6489x6532 rank=6489 det=7 seed=42 1.578s
+certificates/r1-36-lo.txt 7056x7024 rank=7024 det=95 seed=42 1.141s
+certificates/r1-36-hi.txt 7056x7105 rank=7056 det=71 seed=42 1.272s

@@ -1,0 +1,2 @@
+Bridge4 N=145..234 OK {'cubic_direct': 4596, 'cubic_extra': 17419, 'endpoints': 180, 'quartic_cuts': 22015}
+Opening4 N=235..494 OK {'cubic_direct': 126820, 'endpoints': 520, 'quartic_cuts': 126820}

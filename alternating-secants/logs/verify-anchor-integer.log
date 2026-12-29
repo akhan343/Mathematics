@@ -1,0 +1,9 @@
+OK certificates/anchor/a.txt p=3 n=5 planes=2 h=0,0,0,0 tags=2,0,0,0,0 groups=1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 rows=10 raw_cols=30 bound=10 order=10 det=65 seconds=8.15e-05
+OK certificates/anchor/b.txt p=3 n=14 planes=12 h=9,0,0,0 tags=10,2,0,0,0 groups=9,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0 rows=354 raw_cols=504 bound=354 order=354 det=152 seconds=0.004642
+OK certificates/anchor/c0a.txt p=3 n=18 planes=19 h=9,9,0,0 tags=9,3,7,0,0 groups=9,0,0,0,2,1,0,0,6,1,0,0,0,0,0,0,0,0,0,0 rows=648 raw_cols=1026 bound=648 order=648 det=22 seconds=0.0131305
+OK certificates/anchor/c0s.txt p=3 n=18 planes=19 h=9,9,0,0 tags=9,5,5,0,0 groups=9,0,0,0,4,1,0,0,4,1,0,0,0,0,0,0,0,0,0,0 rows=648 raw_cols=1026 bound=648 order=648 det=239 seconds=0.0128938
+OK certificates/anchor/c1a.txt p=3 n=19 planes=21 h=9,9,0,0 tags=9,4,8,0,0 groups=9,0,0,0,3,1,0,0,7,1,0,0,0,0,0,0,0,0,0,0 rows=729 raw_cols=1197 bound=729 order=729 det=179 seconds=0.0207531
+OK certificates/anchor/c1s.txt p=3 n=19 planes=21 h=9,9,0,0 tags=9,6,6,0,0 groups=9,0,0,0,5,1,0,0,5,1,0,0,0,0,0,0,0,0,0,0 rows=729 raw_cols=1197 bound=729 order=729 det=59 seconds=0.0203205
+OK certificates/anchor/dA.txt p=3 n=20 planes=13 h=9,9,2,0 tags=0,4,0,9,0 groups=0,0,0,0,4,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0 rows=162 raw_cols=780 bound=162 order=162 det=184 seconds=0.000476042
+OK certificates/anchor/dB.txt p=3 n=20 planes=13 h=9,9,2,0 tags=0,0,4,9,0 groups=0,0,0,0,0,0,0,0,4,0,0,0,9,0,0,0,0,0,0,0 rows=162 raw_cols=780 bound=162 order=162 det=11 seconds=0.000430042
+OK certificates/anchor/one.txt p=3 n=10 planes=8 h=9,0,0,0 tags=8,0,0,0,0 groups=4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 rows=120 raw_cols=240 bound=120 order=120 det=52 seconds=0.000238459

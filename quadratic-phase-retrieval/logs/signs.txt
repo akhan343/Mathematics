@@ -1,0 +1,2 @@
+reflection.json passed 16 integer matrices, ordered products, symmetry, parity, maximum absolute entry 1
+pair_sign.json passed 15 integer matrices, ordered products, symmetry, parity, maximum absolute entry 1

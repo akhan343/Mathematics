@@ -1,0 +1,81 @@
+\section{Integer witnesses and a finite test}\label{sec:integer}
+
+The independent parameters in Section~\ref{sec:generic} prove an
+existence theorem and give an explicit real family. It is also useful
+to know which entries one may search over on a computer.
+
+\begin{theorem}\label{thm:integral}
+For every feasible count over either field, there is a realizing family
+with integer entries over $\R$ and Gaussian integer entries over $\C$.
+Both positive definite upper bounds of Theorem~\ref{thm:generic} can be
+realized with integral matrices.
+\end{theorem}
+\begin{proof}
+Call $x,y$ balanced if $x^*y=y^*x$. For a self-adjoint family the
+criterion for retrieval is that there be no nonzero balanced pair
+satisfying
+\[
+ x^*A_jy+y^*A_jx=0\qquad(1\le j\le m).
+\]
+Indeed such a pair gives equal measurements at $x+y,x-y$. If these
+vectors are phase equivalent then equality of their norms gives
+$\re(x^*y)=0$. Balance gives $x^*y=0$, so taking the inner product
+of the phase relation with $x$ shows its multiplier is one, forcing
+$y=0$. Conversely, given a collision at two inequivalent vectors,
+multiply one by a unit scalar so their inner product is real. Their
+sum and difference now furnish a nonzero balanced pair satisfying
+the polar equations.
+
+Normalize both inputs independently to the unit sphere by positive
+real factors. The set of families failing the test is the projection
+of a closed set along two compact factors, hence closed. Strict
+positivity of a real form on the sphere is open by the same argument.
+For a large positive integer $N$ multiply every entry by $N$ and
+truncate its real and imaginary parts towards zero. Truncation
+commutes with conjugation. After dividing the new matrices by $N$
+they converge entrywise to the original ones and hence eventually
+retain the required properties. The common division is immaterial.
+\end{proof}
+
+The next criterion uses integer arithmetic alone. It is intended
+as a complete test for positive instances, with no efficiency claim.
+Let $A$ be an integral real symmetric family and put
+\[
+ S_j=\sum_{r,s}|(A_j)_{rs}|,\qquad
+ G_N=\{u\in\Z^d:\|u\|_\infty=N\}.
+\]
+
+\begin{proposition}\label{prop:grid}
+For $d\ge1$, retrieval holds if and only if some integer $N\ge1$
+passes the finite test
+\begin{equation}\label{eq:grid}
+ \forall u,v\in G_N\quad\exists j\quad |u^\top A_j v|>2N S_j .
+\end{equation}
+A pass certifies, for all real $x,y$,
+\[
+ \sum_j (x^\top A_j y)^2\ \ge\
+ \frac{\|x\|_2^2\|y\|_2^2}{d^2N^4}.
+\]
+\end{proposition}
+\begin{proof}
+Normalize nonzero $x,y$ to have sup norm $N$. Flooring each
+coordinate gives $u,v\in G_N$. The two error terms
+$u^\top A_j(v-y)$ and $(u-x)^\top A_jy$ have absolute values at
+most $NS_j$ apiece. Integrality in \eqref{eq:grid} gives at least
+one $|x^\top A_j y|\ge1$. Rescaling and the inequality
+$\|x\|_2\le\sqrt d\|x\|_\infty$ give the asserted bound.
+For the converse, compactness and nonsingularity give a positive
+squared bilinear margin $g$ on unit Euclidean inputs. Failure at
+$u,v$ would imply
+$gN^4\le\sum_j |u^\top A_jv|^2\le4N^2\sum_j S_j^2$.
+This is impossible for all sufficiently large $N$.
+\end{proof}
+
+The formal proof includes the executable Boolean test
+\lnref{Grid.verify} and the equivalence \lnref{Grid.criterion} with
+the existence of a symmetric table and a passing grid.
+Enumerating tables and grid sizes together finds a witness whenever
+one exists. The proof supplies no uniform cutoff for the search,
+and failure at a particular size cannot certify infeasibility.
+The small-dimensional examples above use the much shorter exact
+identities specific to those examples.

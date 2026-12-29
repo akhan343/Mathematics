@@ -1,0 +1,4 @@
+Testing -DTR31_ARM_DOT
+468 matrix products agree with scalar arithmetic
+Testing -DTR31_PORTABLE
+468 matrix products agree with scalar arithmetic

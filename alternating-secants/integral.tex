@@ -1,0 +1,32 @@
+\begin{proposition}[Prescribed integer specialization]\label{prop:crt}
+Let $k$ be the generic Jacobian rank. There is a uniform formula
+for integer frames attaining this rank, with an unambiguous choice
+of a nonzero integral minor of order $k$.
+\end{proposition}
+\begin{proof}
+Let $b=(N-1)(p-1)+1$ and
+$H=k!\big(p!\,b^p\big)^k$. Number all the grid points of
+Proposition~\ref{prop:grid} by their base-$b$ encodings, with the
+entry in frame $j$, row $i$, slot $l$ at digit $l+p(i+Nj)$,
+starting at zero. Give point number $u$ the prime of index $H+u$,
+where prime number zero is two. For each entry take the least
+nonnegative integer congruent to that entry at every grid point
+modulo its assigned prime. These are the prescribed frames.
+
+Each entry of the Jacobian on the grid is an integer of absolute
+value at most $p!\,b^p$, by column replacement. Hence every
+order-$k$ minor there is bounded in absolute value by $H$. A
+nonzero such minor exists at some point by the grid proposition.
+It stays nonzero modulo that point's prime, hence is nonzero
+on the prescribed frames. To fix the lists, encode a row by its
+increasing sequence of indices as digits in base $N$ with the first
+digit least significant. For row code $r$ and column index
+$c=l+p(i+Nj)$ use the digit $c+sNpr$ in base $sNpN^p$. Select
+the least code for a list of $k$ such pairs with nonzero determinant,
+again with the first digit least significant. These encodings are
+injective, proving existence and uniqueness of this choice.
+\end{proof}
+This is the construction of \code{TR31.Integral}. It specifies a
+witness even in the ranges proved by open-set arguments. Its size
+makes it unsuitable for practical elimination. The actual finite
+calculations below use much smaller integers.

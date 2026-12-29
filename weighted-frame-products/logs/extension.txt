@@ -1,0 +1,6 @@
+995 odd cases in the Lean reduction = 459 baseline + 3 full + 533 reduced
+437 remaining odd cases = 156 baseline + 1 full + 280 reduced
+4131 full certificate passed
+6425 full certificate passed
+7803 full certificate passed
+533 reduced certificates passed with matching integer bounds

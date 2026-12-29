@@ -1,0 +1,206 @@
+\section{Sharp tails in two classes}\label{sec:tails}
+
+The lower bound in Theorem~\ref{thm:chart} comes from one region.
+Here we also control the complement in two cases. We use $\asymp$
+for two-sided bounds by positive constants depending on the fixed
+format and rank.
+
+\begin{theorem}\label{thm:sharp}
+For $r=2$ in every format, and for every admissible $r$ in format
+$2\times p\times q$,
+\[
+ \mu\{\kappa>T\}\sim C T^{-2/3}\qquad(T\to\infty)
+\]
+for some $0<C<\infty$. Consequently, for $\alpha>0$, the moment of order $\alpha$ is finite
+exactly when $\alpha<2/3$.
+\end{theorem}
+
+\subsection{All formats of rank two}
+The full test holds by the weight decomposition at the product of first
+basis vectors, with velocity the second vector in each mode. Weight
+counts the modes off the first basis vector. Weights zero and one give
+the tangent. A kernel vector in the mixed block would have entries
+$z_i$ satisfying $z_i\otimes v_j+v_i\otimes z_j=0$ for every pair.
+Thus $z_i=c_i v_i$ and $c_i+c_j=0$, forcing all $c_i=0$ because $d\ge3$.
+The cubic has nonzero weight three. This proves the lower bound.
+
+For the upper bound, write the summands as $\lambda x,\rho y$, with
+$x,y$ unit simple tensors and signed real radii. Finite sign
+multiplicity changes only constants. The cone volume factor is
+$|\lambda\rho|^m$. Change the sign of $y$ if necessary and put
+$u=\min(\|x-y\|,\|x+y\|)$. The integration over both radii costs at most
+\[
+ C u^{-2m-1}.
+\]
+Indeed the quadratic form $\|\lambda x+\rho y\|^2$ has eigenvalues
+$1+|\langle x,y\rangle|$ and $u^2/2$. Rotate, dilate the small
+direction by $1/u$, and use finiteness of the resulting Gaussian
+polynomial moments. We may omit $u=0$.
+
+Let $s$ denote the least singular value of the two-block tangent matrix.
+For small $u$, at least $m+1$ singular values are $O(u)$ by subtracting
+matched frames on a finite smooth atlas of the compact unit Segre
+manifold. In addition $s\le C u^3$ uniformly. To see this, join $x$ and
+the closer sign of $y$ by the image $g$ of a straight segment in local
+coordinates on $[0,1]$. The chart and its inverse have uniform bounds
+on smaller compact patches, so $\sup\|g'''\|\le C u^3$. The trapezoid
+error
+\[
+ g(1)-g(0)-\tfrac12(g'(1)+g'(0))
+\]
+is $O(u^3)$ and is the sum of two endpoint tangent vectors with norms
+bounded below, since $g'$ is orthogonal to $g$. The cone tangent spaces
+are sign independent. The other singular values are bounded by
+$\sqrt2$. Thus $J\le C s u^m$ for the addition Jacobian. On the tail
+$s<T^{-1}$ this is at most $Cu^m\min(T^{-1},u^3)$.
+On a dyadic annulus $u\asymp h$ the volume in $y$ for fixed $x$ is
+$O(h^m)$, again by compact smooth charts. By \eqref{eq:area} the tail
+is bounded by
+\[
+ O(T^{-1})+ C\sum_{h=2^{-j},\ j\ge0}h^{-1}\min(T^{-1},h^3)
+ = O(T^{-2/3}).
+\]
+The first term controls pairs separated by a fixed distance, and the
+sum splits at $T^{-1/3}$. This proof includes highly anisotropic
+collisions in which some factors hardly move.
+
+\subsection{Truncating the decomposition}
+For general $r$ let $H(A)=\max_i\|A_i\|$ on the good real locus.
+Both $H$ and $\kappa$ are invariant under permutations. The former
+is homogeneous of degree one and the latter of degree zero.
+We use the following quantitative version of the bounded semialgebraic
+graph method in \cite{TR06}.
+
+\begin{lemma}\label{lem:truncate}
+Inside the unit ball, with unweighted intrinsic volume, one has
+\[
+ \int_{H\le L}\kappa\,dV\le C L\qquad(L>0).
+\]
+\end{lemma}
+\begin{proof}
+Order summands using a fixed generic linear form, removing its ties,
+a null set by the parameter charts. The resulting branch is smooth
+and semialgebraic by projection. Partition the manifold by the
+$D$-coordinate projection with largest absolute tangent minor, breaking
+ties in a fixed order. The minor of an orthonormal frame is at least
+$\binom{\Pi}{D}^{-1/2}$ by Cauchy--Binet. Each projection has discrete
+and hence finite fibers on its piece, of uniformly bounded cardinality
+by semialgebraicity. Semialgebraic cell decomposition gives finitely
+many graphs over open subsets of the projected ball after discarding
+lower-dimensional pieces. The graphs are smooth locally by the
+inverse function theorem. The volume element in the projected
+coordinates is bounded by $\binom{\Pi}{D}^{1/2}$.
+The inverse derivative norm of interest is bounded above by the sum
+of absolute coordinate partial derivatives of the output in those
+coordinates, since the coordinate projection is contractive.
+Along each coordinate line the retained set $H\le L$ splits into
+uniformly finitely many intervals where each particular output entry
+is monotone. Indeed the domain, truncation and derivative sign
+conditions are semialgebraic with the other coordinates and $L$ as
+parameters. Quantifier elimination bounds the number of endpoints by
+the total degrees of finitely many univariate polynomials, ignoring
+identically zero specializations. Each interval contributes variation
+at most $2L$ per entry. Integrate in the other bounded coordinates.
+\end{proof}
+
+\subsection{Real matrix pencils}
+Write $p\le q$. Admissibility forces $r\le p$. Indeed the tangent
+space at each summand includes all variations in the $q$ mode.
+The corresponding $r$ products in $\mathbb R^2\otimes\mathbb R^p$
+must be independent, and modulo these the other $p$ directions
+of one summand still have to be independent. Thus $2p-r\ge p$.
+Conversely Kruskal's inequality \cite{Kruskal} holds for $r\le p$. The full test
+can be seen first for $2\times r\times r$ using the internal square
+in the proof of Theorem~\ref{thm:even}, also valid for $r=2,3$.
+Extra rows and columns each add $r$ independent directions there.
+This proves the required lower bound.
+
+We prove
+\begin{equation}\label{eq:weak2}
+ V\{\|A\|\le1,\ H(A)>L\}\le C L^{-2}.
+\end{equation}
+It suffices to prove this for square cores of size $2\times r\times r$.
+Indeed away from a null algebraic set the two large-mode spans have
+dimension $r$. Use local orthonormal frames on the two compact
+Grassmannians and map the core to its embedding by these frames.
+Finitely many relatively compact patches suffice. On the bounded core
+ball all these maps have bounded derivatives. Their source dimension
+is $r(p-r)+r(q-r)+2r^2=D$, so the area inequality bounds image
+volume by a constant times product volume. Projection to the spans
+preserves the summands and their norms, since each of the two
+flattening ranges of dimension $r$ is contained in the corresponding
+span of $r$ factors. This also explains why rectangular pencils need
+no extra conditioning estimate here.
+
+On the square core the two slices have the form
+$B=U\operatorname{diag}(b_i)V^t$ and $C=U\operatorname{diag}(c_i)V^t$,
+with real invertible $U,V$ on the full-span locus. The determinant
+of $B$ and the discriminant of $\det(z B-C)$ are nonzero outside
+a null set, as seen by taking $B=I$ and $C$ diagonal with distinct
+entries. Thus $B^{-1}C$ is similar to $\operatorname{diag}(c_i/b_i)$
+and has simple real spectrum on this part. We have a
+simultaneous triangularization
+\[
+ B=Q R Z^t,\qquad C=Q S Z^t,
+\]
+with $Q,Z$ orthogonal and $R,S$ upper triangular. For example take
+a real Schur decomposition of $B^{-1}C$ and a QR decomposition of
+$BZ$. Put $d_i=(R_{ii},S_{ii})=\rho_i(\cos\theta_i,\sin\theta_i)$.
+Up to constant factors the ambient volume Jacobian in these coordinates
+is $\prod_{i<j}|\det(d_i,d_j)|$. Here is a direct verification.
+After removing orthogonal factors, the differential in the first
+slice is $dR+\Omega R-R\Lambda$ with two independent skew increments,
+and similarly for $S$. In the strictly lower positions $(i,j)$,
+in decreasing order of $i-j$, the new variables
+$\Omega_{ij},\Lambda_{ij}$ have columns $d_j,-d_i$.
+All other skew variables in those two entries are earlier ones.
+The triangular entries left over have identity derivative.
+This proves the formula by the area theorem with Haar volume,
+as in the ordinary Schur change of variables \cite{Edelman}.
+Only an upper bound by the parameter integral is needed, so
+multiplicity can be dropped. In the unit ball the upper entries
+are bounded and the diagonal measure is bounded by a constant times
+\[
+ \prod_i \rho_i^r\,d\rho_i\,d\theta_i
+ \prod_{i<j}|\sin(\theta_i-\theta_j)|,\qquad 0<\rho_i\le1.
+\]
+
+For a pointwise estimate only, rotate the slices orthogonally so that all first diagonal entries have
+absolute value at least $c_r\rho_i$. This is possible by avoiding $r$
+short arcs on the circle, and preserves the angular differences and
+the norms. All integration is in the original coordinates.
+In these rotated coordinates, still denoted by $B,C$, set
+$\lambda_i=S_{ii}/R_{ii}$. The first slice of the $i$th summand is
+\[
+ \operatorname*{Res}_{z=\lambda_i} B(zB-C)^{-1}B
+ =\frac{B\operatorname{adj}(\lambda_i B-C)B}
+              {\det B\prod_{j\ne i}(\lambda_i-\lambda_j)} .
+\]
+Indeed this follows by inserting the simultaneous rank-one
+decomposition with its two invertible factor matrices. The second
+slice is $\lambda_i$ times this residue. The numerator is bounded,
+as are all $\lambda_i$, while
+$|\lambda_i-\lambda_j|\ge|\sin(\theta_i-\theta_j)|$.
+Consequently
+\[
+ H\le C\max_i
+ \left(\prod_j\rho_j\prod_{j\ne i}|\sin(\theta_i-\theta_j)|\right)^{-1}.
+\]
+
+Fix $i$ and let $x_j$ be the distance of $\theta_j$ from $\theta_i$
+modulo $\pi$, in $[0,\pi/2]$. Choose the nearest other index $j_0$,
+put $x=x_{j_0}$ and $P=\prod_{j\ne i,j_0}x_j$. The angular density
+is at most $C xP^2$ by keeping the factors incident to $i$ or $j_0$
+and using the triangle inequality and $2x/\pi\le\sin x\le x$ on this interval. For $H>L$ witnessed by this $i$,
+$x\le C/(LP\prod_j\rho_j)$. Integration in $x$ costs at most
+$C/(L^2\prod_j\rho_j^2)$, uniformly in the other angles. There are
+only finitely many choices of signs and indices. The remaining radial
+integrals converge since $r-2\ge0$, proving \eqref{eq:weak2}.
+
+By Lemma~\ref{lem:truncate} and \eqref{eq:weak2}, the volume tail
+in the unit ball is at most $C(L/T+L^{-2})$. Take $L=T^{1/3}$.
+A conical event has exactly the same probability under normalized
+ball volume and normalized Gaussian volume, by dilation of
+$D$-volume and radial integration. The resulting two-sided power bounds force
+$\beta=2/3$ and $j=0$ in Proposition~\ref{prop:asymptotic}. This proves Theorem~\ref{thm:sharp},
+including the moment statement by the layer-cake formula.

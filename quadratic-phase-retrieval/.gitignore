@@ -1,0 +1,13 @@
+.lake/
+.venv/
+__pycache__/
+.DS_Store
+build/
+*.npy
+*.aux
+*.out
+*.fdb_latexmk
+*.fls
+/phase-retrieval.log
+/quadratic-phase-retrieval-source.zip
+/hexagon-source.zip

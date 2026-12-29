@@ -1,0 +1,17 @@
+ℹ [7044/7076] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7054/7076] Replayed TR31.CubeAnchor
+info: lean/TR31/CubeAnchor.lean:142:0: 'TR31.CubeAnchor.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7064/7076] Replayed TR31.CubeEndpoint
+info: lean/TR31/CubeEndpoint.lean:223:0: 'TR31.CubeAnchor.Curve.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7085/7094] Replayed TR31.CubeAnchorConcrete
+info: lean/TR31/CubeAnchorConcrete.lean:155:0: 'TR31.CubeAnchor.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/CubeAnchorConcrete.lean:156:0: 'TR31.CubeAnchor.square_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7089/7094] Replayed TR31.CubeAnchorOne
+info: lean/TR31/CubeAnchorOne.lean:154:0: 'TR31.CubeAnchor.One.transfer_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/CubeAnchorOne.lean:155:0: 'TR31.CubeAnchor.One.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7091/7094] Replayed TR31.CubeAnchorTag
+info: lean/TR31/CubeAnchorTag.lean:249:0: 'TR31.CubeAnchor.glue_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7093/7094] Built TR31.CubeEndpointOne (2.4s)
+info: lean/TR31/CubeEndpointOne.lean:197:0: 'TR31.CubeAnchor.Curve.One.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7094 jobs).

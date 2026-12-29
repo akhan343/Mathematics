@@ -1,0 +1,46 @@
+\subsection{Packed right inverses in Lean}
+For the thirteen small ordinary tests the proof checks the selected
+matrix and a proposed right inverse modulo $251$. Given a row $(a_j)$
+and a column $(b_j)$ of length $m$, take $B=2^{32}$ and form
+\[
+  \left(\sum_{j=0}^{m-1}a_j B^j\right)
+  \left(\sum_{j=0}^{m-1}b_j B^{m-1-j}\right).
+\]
+All entries fit in a byte and $m<2^{16}$, so each coefficient is at
+most $m\cdot 256^2<B$. The digit at $B^{m-1}$ is the required dot
+product. This is the middle coefficient calculation in
+\code{TR31.Small.pack\_sound}.
+
+The six-step tests and the cubic interpolation certificates use one
+integer equality per output row. Let $A$ be the selected matrix of
+residues and $V$ a proposed right inverse. The checker uses
+the integers $v_t=\sum_j V_{tj}B^j$ and
+$q_i=\sum_j Q_{ij}B^j$. Bit masks check that the words have at most
+$m$ digits, with $V_{tj}<256$ and $Q_{ij}<2^{24}$. Lean checks
+\[
+             \sum_t A_{it}v_t = B^i + 251 q_i
+             \qquad (0\le i<m).
+\]
+On the left each coefficient is bounded as before. On the right it
+is at most $1+251(2^{24}-1)<B$. Uniqueness of base-$B$ digits gives
+$AV=I$ modulo $251$. The proof in \code{TR31.Word.word\_sound}
+checks the absence of carries on both sides.
+
+To compute the left side, group the columns by the replacement
+coordinate and check the interval boundaries. A row $(a,b,c)$
+uses only the groups at $a,b,c$. For the group at $a$, a replacement
+of slot $l$ contributes the two-by-two determinant on rows $b,c$
+and slots $l+1,l+2$ taken modulo three. The other two groups use
+cyclic permutations of $(a,b,c)$. This order includes the cofactor
+sign. The proof in \code{TR31.Word.check} verifies this sparse
+formula and deduces nonvanishing of the integral determinant.
+The mixed case also checks every tag, frame index, zero constraint
+and replacement slot via \code{TR31.CubeAnchor.of\_raw}.
+For the cubic residual tests, \code{TR31.WordEncoding} expands
+the submitted byte rows into the $v_t$ and proposes the $q_i$.
+It constructs only data. The determinant proof checks the same
+integer equalities independently of this expansion. The generator
+option \code{--expanded} supplies the words directly and omits that
+elaborator. Selection of columns and discovery of inverses may use
+external algorithms. All these determinant deductions use kernel
+reduction.

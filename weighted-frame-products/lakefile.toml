@@ -1,0 +1,11 @@
+name = "RedundancyTwo"
+version = "0.1.0"
+defaultTargets = ["FR09"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "FR09"

@@ -1,0 +1,16 @@
+Degree 4 original terminal count 2788 pieces per test [(2, 2788)]
+New tests by order [(512, 1054), (1024, 234), (2048, 1)]
+Cubic work ratio 0.07135357006491028
+Sample results 4 {'positive': 47}
+Degree 5 original terminal count 6686 pieces per test [(1, 44), (2, 6642)]
+New tests by order [(500, 480), (750, 1400), (1125, 523), (1250, 17), (1875, 1)]
+Cubic work ratio 0.08147500900950849
+Sample results 5 {'positive': 47}
+Degree 4 original terminal count 2788 pieces per test [(2, 10), (3, 82), (4, 2696)]
+New tests by order [(256, 549), (512, 233), (1024, 5)]
+Cubic work ratio 0.008152563001145476
+Sample results 4 {'unresolved': 38, 'positive': 25}
+Degree 5 original terminal count 6686 pieces per test [(1, 44), (2, 6642)]
+New tests by order [(500, 480), (750, 1400), (1125, 523), (1250, 17), (1875, 1)]
+Cubic work ratio 0.08147500900950849
+Sample results 5 {'positive': 47}

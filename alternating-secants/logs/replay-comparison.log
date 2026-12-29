@@ -1,0 +1,10 @@
+six-step 36 maximum 360 summed seconds 0.08
+cubic anchors 9 maximum 729 summed seconds 0.07
+cubic cells 2857 maximum 644 summed seconds 6.45
+cubic supplement 129 maximum 24066 summed seconds 2977.44
+quartic supplement 57 maximum 8960 summed seconds 139.25
+ordinary supplement 62 maximum 24310 summed seconds 6944.1
+mixed quartics 3262 maximum 15120 summed seconds 8573.06
+quintic trace 26 maximum 9626 summed seconds 249.17
+signed quintics 7055 maximum 9626 summed seconds 6145.97
+Records agree 13493 entries for 13493 distinct files

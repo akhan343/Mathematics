@@ -1,0 +1,296 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,64,98}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\lowercasecount}{L}
+\newcommand{\dif}{\Delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\sref}[1]{\S\ref{#1}}
+\setlength{\emergencystretch}{2em}
+\title[Secant dimensions of Grassmannians]{Secant dimensions of Grassmannians\\ and the four exceptional alternating tensor formats}
+\date{December 29, 2026}
+\subjclass[2020]{14N07, 14M15, 15A75, 68V15}
+\keywords{Grassmannians, secant varieties, alternating tensors, finite fields, Lean}
+\begin{document}
+\begin{abstract}
+We present a computer-assisted proof of the four-exception conjecture
+of Baur, Draisma and de Graaf. The affine variety of complex alternating
+$p$-tensors of exterior border rank at most $s$ in dimension $N\ge2p$, $p\ge3$,
+has dimension $\min\{\binom Np,s(p(N-p)+1)\}$ except in the four known
+cases. The main step in high degree is a hyperplane specialization
+that uses the defect of three four-planes in dimension eight to move
+one tangent direction between summands. A second cut produces enough
+independent decomposable vectors to complete the interpolation.
+This proves the formula uniformly for $p\ge17$ and leaves a finite
+calculation in degrees six through sixteen. In lower degree we use
+mixed interpolation and finite differences. We provide explicit
+integer minors and independent exact verification programs.
+A Lean~4 proof verifies the classification for the Krull dimension of
+the coordinate ring of the Zariski closure of sums of exterior products.
+\end{abstract}
+\maketitle
+
+\section{Problem and results}
+Let $V=\C^N$, $p\ge3$ and $N\ge 2p$. Write $C_{p,N}$ for the set of
+products $v_1\wedge\cdots\wedge v_p$ in $\bigwedge^p V$. It is the affine
+cone over the Pl\"ucker embedding of $\Gr(p,N)$, the Grassmannian of
+$p$-dimensional vector subspaces. For $s\ge 1$ let $Y_s$ be the Zariski
+closure of the sum of $s$ copies of $C_{p,N}$ and put
+\[
+ M_p(N)=\binom Np,\qquad d_p(N)=p(N-p)+1,\qquad
+ E(p,N,s)=\min\{M_p(N),s\,d_p(N)\}.
+\]
+We abbreviate $M_p(N),d_p(N)$ to $M,d$ when the format is clear.
+The question of Baur, Draisma and de Graaf \cite[Conjecture 4.1]{BDG},
+listed as TR-31 in \cite{NLA}, asks if $\dim Y_s=E(p,N,s)$ except
+precisely for the following entries.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$(p,N,s)$ & $M$ & $d$ & $E$ & $\dim Y_s$\\
+\midrule
+$(3,7,3)$ &35&13&35&34\\
+$(4,8,3)$ &70&17&51&50\\
+$(4,8,4)$ &70&17&68&64\\
+$(3,9,4)$ &84&19&76&74\\
+\bottomrule
+\end{tabular}
+\end{center}
+Throughout, the ambient and secant dimensions are affine. With the
+projective notation $\Gr(k,n)$ of \cite{AOP}, $k=p-1$, $n=N-1$,
+the ambient space has dimension $M-1$, and the projective secant has
+dimension $\dim Y_s-1$. Duality explains the restriction $2p\le N$.
+
+\begin{theorem}[Four-exception classification]\label{thm:main}
+Let $p,N,s$ be integers with $3\le p$, $2p\le N$, $1\le s$.
+Then $\dim Y_s$ equals the value in the last column of the table
+at its four listed triples and equals $E(p,N,s)$ everywhere else.
+\end{theorem}
+The proof has three parts. We first establish the general rank
+criterion and the exceptional dimensions. In exterior degrees three
+through five we construct separate interpolation schemes. In the
+remaining degrees a uniform estimate and a finite recursion suffice.
+The final proof appears in \sref{sec:conclusion}. The distinction
+between exact external computations and Lean proofs is recorded in
+\sref{sec:verification}. This manuscript is a research preprint
+awaiting independent review.
+
+\begin{theorem}[Exterior cubes]\label{thm:cubes}
+For $p=3$ the prediction, including both exceptional dimensions, holds
+for every $N\ge6$ and $s\ge1$.
+\end{theorem}
+\begin{theorem}[A kernel-checked range]\label{thm:small}
+All four dimensions in the table hold. In degree three the dimension is
+expected outside the open interval $(T_0(N),T_1(N))$ defined in
+\sref{sec:six}. In particular for $N=6k$ with $k\ge1$ it is expected if
+\[
+ s\le 2k^2-k+1\quad\text{or}\quad s\ge2k^2.
+\]
+\end{theorem}
+\begin{theorem}[Exterior fourth powers, computer-assisted]\label{thm:quartic}
+For $N\ge9$ and $p=4$, the dimension is expected if $s\le L_0(N)$
+or $s\ge L_1(N)$, where $L_e$ is given in \sref{sec:quartic}.
+The difference $L_1(N)-L_0(N)$ is at most $\lfloor (N-1)/8\rfloor$.
+\end{theorem}
+\begin{theorem}[Exterior fourth powers, mixed interpolation]\label{thm:quartic-full}
+For $p=4$ the prediction, including the two exceptional dimensions at
+$N=8$, holds for every $N\ge8$ and $s\ge1$.
+\end{theorem}
+There are two proofs in degree three. A short argument uses
+$115$ tests with two cuts of width $27$ and one of width six.
+A longer proof replaces the large matrices by $2\,857$ tests
+and nine starting minors of orders at most $729$.
+For degree four the first estimate uses a step of eight and the
+exact answer uses mixed frames. Theorem~\ref{thm:quintic-full}
+uses a step of five and asymmetric tag counts for degree five.
+In \sref{sec:large} we give an unconditional Lean-verified bound
+covering every $p\ge17$. Theorem~\ref{thm:high} completes the
+higher degrees using finite proof trees. Sections~\ref{sec:chain}
+and~\ref{sec:trees} give a second proof in degrees four and five,
+using repeated cuts to reduce the size of the formal computation.
+The Lean route uses the second cubic construction, the repeated
+cuts and the binary certificates of \sref{sec:trees}.
+We include a separate general sufficient test for fixed $p$ and a limitation on possible
+linear flattening obstructions.
+
+\subsection{Background and attribution}
+Catalisano, Geramita and Gimigliano \cite{CGG} used the exterior
+pairing to describe the annihilator of the tangent span and proved
+independence in the range $ps\le N$. In a coordinate basis the tangent
+at a $p$-subset $I$ has support on the $p$-subsets $J$ with
+$|I\cap J|\ge p-1$. Thus minimum Hamming distance six in a constant
+weight code suffices for independence, and covering the weight slice
+by balls of Hamming radius two suffices for filling \cite{BDG}.
+For $p=3$, disjoint balls force disjoint triples. At most
+$\lfloor N/3\rfloor$ such points are available, whereas the critical
+count grows quadratically. The frames below need not be coordinate frames.
+
+Baur, Draisma and de Graaf \cite[\S4.1]{BDG} report computations through
+$N=15$. Abo, Ottaviani and Peterson \cite{AOP} classified $s\le6$
+and obtained sharp leading asymptotics in degree three by specializing
+to codimension-six subspaces. Boralevi \cite{Bor} gives the classification
+through $s=12$. The survey \cite{OV} records the general conjecture.
+Blomenhofer and Casarotti \cite[Corollary 3.5]{BC} give independence for
+$s\le M/d-d$ and filling for $s\ge M/d+d$ by irreducibility of the
+exterior representation. Here $d$ includes the radial direction. The
+Grassmannian application in version 2 of that preprint omits the $+1$
+in places. We use the general bound only for comparison.
+
+Our procedure specializes the Brambilla--Ottaviani lattice method in
+\cite[\S4]{TV}. In particular, the period $27$ and the lower count
+for cubes already occur, after setting $t=N-3$, in \cite[(6.1), Table 3]{TV}
+for cubic Chow varieties. Their single-point and ambient dimensions
+coincide with ours. Equal counts do not identify tangent spans. Already
+at $N=7$ the filling ranks differ \cite[Example 1.9]{AB}.
+Mixed steps have also appeared in the Segre--Veronese setting
+\cite[Remark 3.13]{DK}. Our contributions concern the Grassmannian
+specializations, the smaller final step, the certificates and the
+resulting dimension statements. We make no priority claim for the
+general induction strategy, the four defects, or the Jacobian criterion.
+Search details and version caveats are recorded in the accompanying notes.
+
+\section{The exact linear algebra}\label{sec:jac}
+For frames $X_j\in\C^{N\times p}$ define a polynomial map $\Phi_s$ with
+coordinates
+\[
+ f_I(X)=\sum_{j=1}^s\det X_j[I,:]\qquad (I\subseteq[N],\ |I|=p),
+\]
+always ordering the selected rows increasingly. In the exterior basis
+the coordinates of a product are its maximal minors by alternation.
+Thus the image is precisely the set of sums in the definition of $Y_s$.
+We use all entries $x$ of all the frames as independent variables.
+
+\begin{proposition}\label{prop:jac}
+For $K=\C(x)$ and $J=(\partial f_I/\partial x_a)_{I,a}$ one has
+\[
+ \dim Y_s=\trdeg_\C \C[f_I:I]=\rk_K J=\max_{z\in\C^{sNp}}\rk_\C J(z).
+\]
+\end{proposition}
+\begin{proof}
+The ideal of the closure equals the ideal of the image. A polynomial
+in the target variables vanishes there precisely when substitution of
+the $f_I$ gives the zero polynomial, since $\C$ is infinite.
+The coordinate ring is therefore isomorphic to $\C[f_I:I]$.
+This is a finitely generated domain, so Noether normalization identifies
+its Krull dimension with its transcendence degree.
+
+A subfamily of the $f_I$ is algebraically independent exactly when one
+can prescribe arbitrary values in $K$ for its derivatives under a single
+$\C$-derivation of $K$. For the forward implication, extend that family to
+a transcendence basis, give the additional elements derivative zero and
+extend from the rational function field through the separable algebraic
+extension. For the converse, a dependent member algebraic over a maximal
+independent subfamily has nonzero minimal-polynomial derivative in
+characteristic zero. Differentiating its equation prevents assigning
+derivative one to it and zero to the subfamily.
+The possible derivative vectors are precisely the image of the
+corresponding rows of $J$, by the chain rule and free choice of derivatives
+of $x$. Maximizing the number of independent rows proves the rank identity.
+The nonvanishing of any maximal nonzero minor gives a nonempty open set of
+points realizing the rank, and larger minors vanish identically.
+\end{proof}
+
+A column indexed by $(j,k,\ell)$ is the exterior product with column
+$\ell$ of $X_j$ replaced by $e_k$. By Lemma~\ref{lem:affine-tangent}
+below, for general frames the column span is the sum of the ordinary
+affine tangent spaces. This gives the dimension statement of Terracini's
+lemma in this setting. Indeed, the differential lies in the tangent
+space at the image point by the chain rule. A general image point is
+smooth since the closure is irreducible in characteristic zero, and
+Proposition~\ref{prop:jac} gives equality of dimensions there.
+
+\begin{proposition}[A finite grid]\label{prop:grid}
+It suffices in Proposition~\ref{prop:jac} to take each variable from
+$\{0,\ldots,(N-1)(p-1)\}$.
+\end{proposition}
+\begin{proof}
+Fix an entry $x_{jab}$ of a frame. A derivative column can involve it
+only if it comes from frame $j$, replaces a slot other than $b$ and
+uses a coordinate other than $a$. In the last case of equality the
+replacement either gives zero or consumes that row. Each affected
+entry is linear in the variable. A nonzero minor has no repeated
+column, so the degree in the variable is at most $(N-1)(p-1)$.
+Interpolation, one coordinate at a time, proves the assertion.
+\end{proof}
+
+\input{integral}
+
+\subsection{The two critical ranks}
+Write $r_s=\dim Y_s$ and $r_0=0$. Generic lists of frames may be
+compared over the common field of all their entries. Restricting to
+any sublist preserves generic rank, since the remaining entries
+are algebraically independent. Therefore $r_s$ is nondecreasing,
+$r_{s+t}\le r_s+r_t$, and $r_{s+2}+r_s\le 2r_{s+1}$ by considering
+two $(s+1)$-sublists with $s$ common frames. As $r_1=d$, one obtains
+$r_s\le E(p,N,s)$. If $r_a=ad$, then $r_s=sd$ for $s\le a$ by
+$r_a\le r_s+(a-s)d$. If $r_b=M$ then $r_s=M$ for $s\ge b$.
+Thus a lower minor of order $ad$ and an upper one of order $M$ suffice
+whenever $b\le a+1$. In particular one can take the floor and ceiling of
+$M/d$, including the case when they agree.
+
+\input{exceptions}
+\input{induction}
+\input{cubeanchor}
+\input{graphs}
+\input{mixed}
+\input{quintic}
+\input{quintic_signed}
+\input{large}
+\input{chain}
+\input{orbits}
+\input{trees}
+\input{tiling}
+\input{compression}
+\input{verification}
+
+\section{Conclusion}\label{sec:conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start with the exceptional formats from the initial dimension
+calculations. For $p=3$ use the nine progressions of
+\sref{sec:graphs}. For $p=4,5$ the first three rows of the table
+in \sref{sec:trees}, the ordinary small cases and the intervening
+cuts of \sref{sec:opening4} reach the starting dimensions of
+Proposition~\ref{prop:chain}. For $p\ge6$ the final partition of
+\sref{sec:trees} covers every endpoint below the cutoff, and
+Theorem~\ref{thm:large} covers the rest.
+
+Alternatively one can use the $115$-test proof for exterior cubes,
+the mixed interpolations of Theorems~\ref{thm:quartic-full}
+and~\ref{thm:quintic-full}, and Theorem~\ref{thm:high} with the
+finite calculations of \sref{sec:orbits}.
+The endpoint propagation argument of \sref{sec:jac} covers all positive
+ranks, including the case of a coincident floor and ceiling.
+All four exceptional dimensions are strictly smaller than the
+corresponding expected dimensions.
+\end{proof}
+
+\section*{Declaration of AI assistance}
+
+GPT-6, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments. The work included
+AI-assisted literature searches, code review, and proof checks.
+No independent human review is claimed.
+
+\input{references}
+\end{document}

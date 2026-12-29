@@ -1,0 +1,92 @@
+\section{Finite trees for the second proof}\label{sec:trees}
+
+We describe the finite steps connecting the repeated-cut argument and
+the uniform estimate to the small ordinary cases. This gives a route
+to Theorem~\ref{thm:main} avoiding the large mixed minors in degrees
+four and five. It takes the cubic result from \sref{sec:graphs}.
+For $p\ge6$ it uses the splitting rules of \sref{sec:orbits} with
+a different finite list and binary certificates.
+
+\subsection{Starting a prefix with known ordinary tangents}
+The following additional leaf rule is useful. Fix a threshold $k$.
+For each group larger than $k$ require its masks to fit in a tangent
+ball. This condition is preserved under taking complements, and
+includes a pair of stars whose cores differ by one coordinate.
+If the number of these groups is $l$, require
+\[
+          l\big(a(n-a)+1\big)\le \binom na
+\]
+and require independence of $l$ ordinary tangents in this format.
+Enlarge each of these $l$ groups to the tangent containing it.
+General translates of the enlarged groups are independent by the
+hypothesis and transitivity on the Grassmannian. Restrict to the
+original subspaces. Now add the remaining groups in decreasing
+order, using the prefix test with their actual preceding weight.
+This is \code{Node.promote}. The ordinary result is invoked only
+with $3\le a\le p$, $2a\le n$, $10\le n<N$. In particular the
+exceptional formats cannot enter through this rule.
+
+For initial nodes we may use only the two-plane transfer, take
+subsets of the resulting coordinate shapes and use arbitrary cuts
+on individual groups. Identical shapes can be partitioned into
+different lists of copies before choosing their splitting axes.
+A second type of reduction uses the two cuts of \sref{sec:large}
+and processes the four terminal lists in two stages. For each list
+of capacity $R$ choose a maximum size bound $D$ and a threshold
+$m$. If $W_j$ is the sum of sizes strictly exceeding $j$, check
+\[
+          W_m+(D-1)^2\le R,\qquad W_1+(m-1)(D-1)\le R .
+\]
+Here the thresholds are positive. The prefix test applies first
+above $m$ and then to groups of sizes $2,\ldots,m$. Finally add
+the lines and take the smaller of the weight and the capacity.
+At each internal node check that the sum of the two attained bounds
+suffices. This is the rule used in \code{LayerCheck}.
+
+\input{binary}
+\input{opening}
+
+\subsection{Assembly and reproducible counts}
+In the ordinary ranges
+\[
+ (4,9\text{--}26),\quad(5,10\text{--}20),\quad
+ (6,12\text{--}18),\quad(7,14\text{--}17),\quad(8,16\text{--}17)
+\]
+there are $42$ formats. For the $25$ with $M<6\,000$ use a single
+binary test per format. The remaining $17$ use $31$ trees with the
+additional prefix rule. Induct on $N$ simultaneously in these five
+degrees. Any required ordinary result of degree three is available
+from Theorem~\ref{thm:cubes}. The upper endpoints of the displayed
+intervals are nonincreasing with degree, as required for this induction.
+
+The following table records the four families of finite trees.
+The last two columns count leaf uses and separately named witnesses
+among the numerical leaves. The first three families permit the
+additional prefix rule. The fourth does not require it.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & Roots & Cuts & Ordinary starts & Numerical & Distinct\\
+\midrule
+Small ordinary &31&1\,300&306&499&325\\
+$p=4$, $27\le N\le144$ &233&18\,126&15\,931&866&65\\
+$p=5$, $21\le N\le81$  &119&2\,628&683&132&73\\
+$p\ge6$, residual &302&3\,253&0&1\,469&1\,052\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lists can be replayed with \code{code/audit\_forest.py}.
+The archived quartic trees include an alternative through $N=234$.
+The counts above use only $N\le144$ from that family, as in the Lean proof.
+The script \code{code/audit\_chain\_trees.py} checks this restriction.
+Equal
+critical counts are treated once. For degree four use increasing
+$N$ through the second row, then \sref{sec:opening4} and
+Proposition~\ref{prop:chain}. For degree five do likewise with the
+third row, using only the already established lower degrees, then
+Proposition~\ref{prop:chain}. At degree at least six the $2\,854$
+distinct endpoint tests below \eqref{eq:cutoff} consist of $24$ in
+the small ordinary ranges, $2\,528$ applications of the two-stage
+rule and the $302$ trees in the final row. The two-stage data are
+in \code{TR31.Layered}. The cutoff and critical-rank reductions now
+supply all remaining dimensions.

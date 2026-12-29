@@ -1,0 +1,45 @@
+module TR31.DirectEncoding total 24
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.column._f [propext, Classical.choice, Quot.sound]
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.«_aux_TR31_DirectEncoding___elabRules_TR31_Direct_Encoding_termDirectInverse%____[_,,]_1»._sparseCasesOn_1 [propext,
+ Classical.choice]
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.masks._sunfold []
+TR31.Direct.Encoding.«termDirectInverse%____[_,,]» []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.masks._unsafe_rec []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.«_aux_TR31_DirectEncoding___elabRules_TR31_Direct_Encoding_termDirectInverse%____[_,,]_1».match_1 [propext,
+ Classical.choice]
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.branch []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.lookup []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.unpack [propext, Classical.choice, Quot.sound]
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.masks.match_1 []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.column._unsafe_rec [propext, Classical.choice, Quot.sound]
+TR31.Direct.chooseBelow []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.column [propext, Classical.choice, Quot.sound]
+TR31.Direct.Encoding.«_aux_TR31_DirectEncoding___elabRules_TR31_Direct_Encoding_termDirectMaps%[_,,]_1» [propext,
+ Classical.choice,
+ Quot.sound]
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.column.match_1 []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.propose.match_1 []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.propose [propext, Classical.choice, Quot.sound]
+TR31.Direct.Encoding.«_aux_TR31_DirectEncoding___elabRules_TR31_Direct_Encoding_termDirectInverse%____[_,,]_1» [propext,
+ Classical.choice,
+ Quot.sound]
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.branch._unsafe_rec []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.propose.match_3 []
+TR31.Direct.Encoding.«termDirectMaps%[_,,]» []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.masks._f []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.masks []
+_private.TR31.DirectEncoding.0.TR31.Direct.Encoding.column._sunfold [propext, Classical.choice, Quot.sound]
+module TR31.BinaryGood total 8
+module TR31.BinaryDual total 26
+module TR31.NodeTangent total 32
+module TR31.BinaryBatch total 23
+module TR31.DirectProof total 18
+module TR31.NodePromoteCheck total 6
+module TR31.FourBlockCheck total 57
+module TR31.FourBlockMasks total 44
+module TR31.OrbitPromote total 4
+module TR31.NodePromoteBasic total 17
+module TR31.NodePromote total 5
+module TR31.FourBlockStop total 11
+module TR31.FourBlockStep total 42
+module TR31.FourBlockAllow total 19

@@ -1,0 +1,2721 @@
+structure FR09.ETF.{u_1} {ι : Type u_1} [Fintype ι] {d : ℕ} (V : Matrix (Fin d) ι ℂ) : Prop
+number of parameters: 4
+fields:
+  FR09.ETF.unitDiag : ∀ (i : ι), (V.conjTranspose * V) i i = 1
+  FR09.ETF.tight : V * V.conjTranspose = 2 • 1
+  FR09.ETF.angle : ∀ (i j : ι), i ≠ j → ‖(V.conjTranspose * V) i j‖ ^ 2 = 1 / (2 * ↑d - 1)
+constructor:
+  FR09.ETF.mk.{u_1} {ι : Type u_1} [Fintype ι] {d : ℕ} {V : Matrix (Fin d) ι ℂ}
+    (unitDiag : ∀ (i : ι), (V.conjTranspose * V) i i = 1) (tight : V * V.conjTranspose = 2 • 1)
+    (angle : ∀ (i j : ι), i ≠ j → ‖(V.conjTranspose * V) i j‖ ^ 2 = 1 / (2 * ↑d - 1)) : FR09.ETF V
+def FR09.ExistsETF : ℕ → Prop :=
+fun d => ∃ V, FR09.ETF V
+def FR09.Conjecture : Prop :=
+∀ (d : ℕ), 2 ≤ d → FR09.ExistsETF d
+structure FR09.Conference.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (X : Matrix ι ι ℂ) : Prop
+number of parameters: 4
+fields:
+  FR09.Conference.herm : X.conjTranspose = X
+  FR09.Conference.diag : ∀ (i : ι), X i i = 0
+  FR09.Conference.flat : ∀ (i j : ι), i ≠ j → ‖X i j‖ = 1
+  FR09.Conference.square : X * X = (↑(Fintype.card ι) - 1) • 1
+constructor:
+  FR09.Conference.mk.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {X : Matrix ι ι ℂ} (herm : X.conjTranspose = X)
+    (diag : ∀ (i : ι), X i i = 0) (flat : ∀ (i j : ι), i ≠ j → ‖X i j‖ = 1)
+    (square : X * X = (↑(Fintype.card ι) - 1) • 1) : FR09.Conference X
+structure FR09.Reverses.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (X M : Matrix ι ι ℂ) : Prop
+number of parameters: 5
+fields:
+  FR09.Reverses.herm : M.conjTranspose = M
+  FR09.Reverses.sq : M * M = 1
+  FR09.Reverses.anti : M * X = -(X * M)
+  FR09.Reverses.mono : ∀ (j : ι), ∃ i, ‖M i j‖ = 1 ∧ ∀ (k : ι), k ≠ i → M k j = 0
+constructor:
+  FR09.Reverses.mk.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {X M : Matrix ι ι ℂ} (herm : M.conjTranspose = M)
+    (sq : M * M = 1) (anti : M * X = -(X * M)) (mono : ∀ (j : ι), ∃ i, ‖M i j‖ = 1 ∧ ∀ (k : ι), k ≠ i → M k j = 0) :
+    FR09.Reverses X M
+structure FR09.PhasePair.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] (A B : Matrix κ κ ℂ) (N : ℕ) : Prop
+number of parameters: 6
+fields:
+  FR09.PhasePair.hermA : A.conjTranspose = A
+  FR09.PhasePair.hermB : B.conjTranspose = B
+  FR09.PhasePair.diagA : ∀ (i : κ), A i i = 0
+  FR09.PhasePair.diagB : ∀ (i : κ), B i i = 0
+  FR09.PhasePair.flatA : ∀ (i j : κ), i ≠ j → ‖A i j‖ = 1
+  FR09.PhasePair.flatB : ∀ (i j : κ), i ≠ j → ‖B i j‖ = 1
+  FR09.PhasePair.comm : A * B = B * A
+  FR09.PhasePair.balance : (↑N - 1) • (A * A) + B * B = (↑N * (↑(Fintype.card κ) - 1)) • 1
+constructor:
+  FR09.PhasePair.mk.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {A B : Matrix κ κ ℂ} {N : ℕ}
+    (hermA : A.conjTranspose = A) (hermB : B.conjTranspose = B) (diagA : ∀ (i : κ), A i i = 0)
+    (diagB : ∀ (i : κ), B i i = 0) (flatA : ∀ (i j : κ), i ≠ j → ‖A i j‖ = 1) (flatB : ∀ (i j : κ), i ≠ j → ‖B i j‖ = 1)
+    (comm : A * B = B * A) (balance : (↑N - 1) • (A * A) + B * B = (↑N * (↑(Fintype.card κ) - 1)) • 1) :
+    FR09.PhasePair A B N
+structure FR09.SkewCore.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (W : Matrix ι ι ℂ) : Prop
+number of parameters: 4
+fields:
+  FR09.SkewCore.herm : W.conjTranspose = W
+  FR09.SkewCore.diag : ∀ (i : ι), W i i = 0
+  FR09.SkewCore.signs : ∀ (i j : ι), i ≠ j → W i j = Complex.I ∨ W i j = -Complex.I
+  FR09.SkewCore.rows : W * FR09.allOne ι = 0
+  FR09.SkewCore.square : W * W = ↑(Fintype.card ι) • 1 - FR09.allOne ι
+constructor:
+  FR09.SkewCore.mk.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {W : Matrix ι ι ℂ} (herm : W.conjTranspose = W)
+    (diag : ∀ (i : ι), W i i = 0) (signs : ∀ (i j : ι), i ≠ j → W i j = Complex.I ∨ W i j = -Complex.I)
+    (rows : W * FR09.allOne ι = 0) (square : W * W = ↑(Fintype.card ι) • 1 - FR09.allOne ι) : FR09.SkewCore W
+structure FR09.Admissible.{u_1} {ι : Type u_1} [AddCommGroup ι] (a b : ι → ℂ) : Prop
+number of parameters: 4
+fields:
+  FR09.Admissible.zero : a 0 = 0
+  FR09.Admissible.reflection : ∀ (j : ι), a (-j) = star (a j)
+  FR09.Admissible.unitA : ∀ (j : ι), j ≠ 0 → ‖a j‖ = 1
+  FR09.Admissible.unitB : ∀ (j : ι), ‖b j‖ = 1
+constructor:
+  FR09.Admissible.mk.{u_1} {ι : Type u_1} [AddCommGroup ι] {a b : ι → ℂ} (zero : a 0 = 0)
+    (reflection : ∀ (j : ι), a (-j) = star (a j)) (unitA : ∀ (j : ι), j ≠ 0 → ‖a j‖ = 1)
+    (unitB : ∀ (j : ι), ‖b j‖ = 1) : FR09.Admissible a b
+def FR09.OutsideBasicFamilies : ℕ → Prop :=
+fun d =>
+  d % 4 = 1 ∧
+    d % 3 ≠ 0 ∧
+      ¬IsPrimePow d ∧
+        ¬IsPrimePow (2 * d - 1) ∧
+          (¬∃ x k, 2 ≤ k ∧ x ^ k = 2 * d - 1) ∧ (¬∃ x y, x ^ 2 + y ^ 2 = d) ∧ ¬∃ x y, x ^ 2 + y ^ 2 = 2 * d - 1
+structure FR09.QS.Model {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] (D : G → G → ℂ) (f h : G → ℂ) (g : ℂ)
+  (r : ℝ) : Prop
+number of parameters: 9
+fields:
+  FR09.QS.Model.pos : 0 < r
+  FR09.QS.Model.size : r ^ 2 = ↑(Fintype.card G)
+  FR09.QS.Model.unit : ‖g‖ = 1
+  FR09.QS.Model.zero : ∀ (k : G), D k 0 = 1
+  FR09.QS.Model.add : ∀ (k x y : G), D k (x + y) = D k x * D k y
+  FR09.QS.Model.row : ∀ (k : G), ∑ j, D k j = ↑r ^ 2 * FR09.QS.impulse G k
+  FR09.QS.Model.col : ∀ (j : G), ∑ k, D k j = ↑r ^ 2 * FR09.QS.impulse G j
+  FR09.QS.Model.fz : f 0 = 0
+  FR09.QS.Model.hz : h 0 = 0
+  FR09.QS.Model.ff : ∀ (j : G), j ≠ 0 → FR09.QS.fourth (f j)
+  FR09.QS.Model.hf : ∀ (j : G), j ≠ 0 → FR09.QS.fourth (h j)
+  FR09.QS.Model.odd : ∀ (j : G), f (-j) = -f j
+  FR09.QS.Model.spec : ∀ (k : G), FR09.QS.ft D f k = ↑r * g * h k
+  FR09.QS.Model.specStar : ∀ (k : G), FR09.QS.ft D (fun j => star (f j)) k = -↑r * star g * star (h k)
+  FR09.QS.Model.specSq : ∀ (k : G), FR09.QS.ft D (fun j => f j ^ 2) k = ↑r * h k ^ 2
+constructor:
+  FR09.QS.Model.mk {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {D : G → G → ℂ} {f h : G → ℂ} {g : ℂ} {r : ℝ}
+    (pos : 0 < r) (size : r ^ 2 = ↑(Fintype.card G)) (unit : ‖g‖ = 1) (zero : ∀ (k : G), D k 0 = 1)
+    (add : ∀ (k x y : G), D k (x + y) = D k x * D k y) (row : ∀ (k : G), ∑ j, D k j = ↑r ^ 2 * FR09.QS.impulse G k)
+    (col : ∀ (j : G), ∑ k, D k j = ↑r ^ 2 * FR09.QS.impulse G j) (fz : f 0 = 0) (hz : h 0 = 0)
+    (ff : ∀ (j : G), j ≠ 0 → FR09.QS.fourth (f j)) (hf : ∀ (j : G), j ≠ 0 → FR09.QS.fourth (h j))
+    (odd : ∀ (j : G), f (-j) = -f j) (spec : ∀ (k : G), FR09.QS.ft D f k = ↑r * g * h k)
+    (specStar : ∀ (k : G), FR09.QS.ft D (fun j => star (f j)) k = -↑r * star g * star (h k))
+    (specSq : ∀ (k : G), FR09.QS.ft D (fun j => f j ^ 2) k = ↑r * h k ^ 2) : FR09.QS.Model D f h g r
+def FR09.HasPair : ℕ → ℕ → Prop :=
+fun q N => ∃ G x x_1 A B, Fintype.card G = q ∧ FR09.PhasePair A B N
+def FR09.Reg.Sol : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun L h p D e δ => ∃ z s r b Z S R B, FR09.Reg.good L h p D e δ z s r b Z S R B
+def FR09.Reg.good : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun L h p D e δ z s r b Z S R B =>
+  FR09.Reg.one h p D e δ z s r b ∧
+    FR09.Reg.one h p D e δ Z S R B ∧
+      (1 - h ^ 2) * (L * s ^ 2 + S ^ 2) = L + 1 ∧
+        L * (z * r - p ^ 3 * δ ^ 2 * s * b) + (Z * R - p ^ 3 * δ ^ 2 * S * B) = 0 ∧
+          L * (z * b - p * δ ^ 2 * s * r) + (Z * B - p * δ ^ 2 * S * R) = 0 ∧
+            L * (r * b - p * δ * z * s) + (R * B - p * δ * Z * S) = 0
+def FR09.Reg.one : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun h p D e δ z s r b =>
+  z ^ 2 + h ^ 2 * s ^ 2 + δ * (r ^ 2 + p ^ 2 * b ^ 2) = 1 ∧ z * s = D * r * b + e * (r ^ 2 - p ^ 2 * b ^ 2)
+def FR09.HasSkew : ℕ → Prop :=
+fun q => ∃ G x x_1 W, Fintype.card G = q ∧ FR09.SkewCore W
+def FR09.Orbit.Ready : {d k : ℕ} →
+  [NeZero d] →
+    (FR09.Orbit.Group d → ℂ) →
+      (FR09.Orbit.Group d → ℂ) →
+        FR09.Orbit.Row d k → FR09.Orbit.Row d k → (Fin k → FR09.Orbit.Group d) → (Fin k → Bool) → Prop :=
+fun {d k} [NeZero d] a b A B s im =>
+  FR09.Admissible a b ∧
+    (∀ (j : FR09.Orbit.Group d) (l : Fin k), A (-j) l = -A j l) ∧
+      (∀ (j : FR09.Orbit.Group d) (l : Fin k), |A j l| ≤ 100) ∧
+        (∀ (j : FR09.Orbit.Group d) (l : Fin k), |B j l| ≤ 100) ∧
+          (∀ (i : Fin k), |FR09.Orbit.part (im i) (FR09.corr a b (s i))| ≤ 1 / 10 ^ 21) ∧
+            ∀ (i l : Fin k),
+              |FR09.Orbit.part (im i) (FR09.Orbit.deriv a A (s i) l + FR09.Orbit.deriv b B (s i) l) -
+                    if i = l then 1 else 0| ≤
+                1 / 10 ^ 4
+def FR09.Orbit.Covers : {d k : ℕ} →
+  [NeZero d] →
+    (FR09.Orbit.Group d → ℂ) →
+      (FR09.Orbit.Group d → ℂ) →
+        FR09.Orbit.Row d k → FR09.Orbit.Row d k → (Fin k → FR09.Orbit.Group d) → (Fin k → Bool) → Prop :=
+fun {d k} [NeZero d] a b A B s im =>
+  ∀ (x : FR09.Orbit.Point k),
+    (∀ (i : Fin k), FR09.Orbit.part (im i) (FR09.corr (FR09.Orbit.step a A x) (FR09.Orbit.step b B x) (s i)) = 0) →
+      ∀ (t : FR09.Orbit.Group d), t ≠ 0 → FR09.corr (FR09.Orbit.step a A x) (FR09.Orbit.step b B x) t = 0
+def FR09.Orbit.Input.coverOK : FR09.Orbit.Input → Bool :=
+fun v => FR09.Bits.check v.d fun t => t == 0 || v.atShift t
+def FR09.Orbit.Input.readyOK : FR09.Orbit.Input → Bool :=
+fun v =>
+  decide (0 < v.D) && decide (0 < v.E) &&
+      (FR09.Bits.check v.d v.anchorTest && FR09.Bits.check v.d fun j => FR09.Bits.check v.k (v.directionTest j)) &&
+    FR09.Bits.check v.k v.readoutTest
+def FR09.Bits.test : ℕ → Bool → (ℕ → ℕ) → Bool :=
+fun n skew w =>
+  decide (n < 511) &&
+    FR09.Bits.check n fun i =>
+      decide (w i < 2 ^ (9 * n)) && FR09.Bits.bit (w i) i == 0 && n == 2 * (w i % 511) + 1 &&
+        FR09.Bits.check n fun j =>
+          decide (FR09.Bits.bit (w i) j ≤ 1) &&
+            (i == j ||
+              (FR09.Bits.bit (w i) j != FR09.Bits.bit (w j) i) == skew &&
+                n + 2 * (FR09.Bits.bit (w i) j + FR09.Bits.bit (w j) i) == 2 * ((w i ^^^ w j) % 511) + 1)
+def FR09.Cert.squareSystem : {d : ℕ} →
+  [inst : NeZero d] →
+    (ZMod d → ℂ) → (ZMod d → ℂ) → FR09.Cert.Selection d → FR09.Cert.SupPoint d → FR09.Cert.SupPoint d :=
+fun {d} [NeZero d] a b c x i =>
+  (FR09.Cert.residual (FR09.Cert.cyclicReadout d) (FR09.Cert.cyclicLayout d) (Sum.elim a b)
+        ((FR09.Cert.restrictTo c) x)).ofLp
+    i
+@[reducible] def FR09.Cert.Selection : (d : ℕ) → [NeZero d] → Type :=
+fun d [NeZero d] => FR09.Cert.Free d → Option (FR09.Cert.Ind d)
+structure FR09.Two.Good (a b : FR09.Two.Idx → ℂ) : Prop
+number of parameters: 2
+fields:
+  FR09.Two.Good.zero : a 0 = 0
+  FR09.Two.Good.reflection : ∀ (i : FR09.Two.Idx), a (FR09.Two.opp i) = star (a i)
+  FR09.Two.Good.unitA : ∀ (i : FR09.Two.Idx), i ≠ 0 → ‖a i‖ = 1
+  FR09.Two.Good.unitB : ∀ (i : FR09.Two.Idx), ‖b i‖ = 1
+constructor:
+  FR09.Two.Good.mk {a b : FR09.Two.Idx → ℂ} (zero : a 0 = 0)
+    (reflection : ∀ (i : FR09.Two.Idx), a (FR09.Two.opp i) = star (a i))
+    (unitA : ∀ (i : FR09.Two.Idx), i ≠ 0 → ‖a i‖ = 1) (unitB : ∀ (i : FR09.Two.Idx), ‖b i‖ = 1) : FR09.Two.Good a b
+structure FR09.Two.Ready (m n : ℕ) (a b : FR09.Two.Idx → ℂ) (A B : FR09.Two.Dir) : Prop
+number of parameters: 6
+fields:
+  FR09.Two.Ready.good : FR09.Two.Good a b
+  FR09.Two.Ready.paired : ∀ (i : FR09.Two.Idx) (l : Fin 8), A (FR09.Two.opp i) l = -A i l
+  FR09.Two.Ready.boundA : ∀ (i : FR09.Two.Idx) (l : Fin 8), |A i l| ≤ 100
+  FR09.Two.Ready.boundB : ∀ (i : FR09.Two.Idx) (l : Fin 8), |B i l| ≤ 100
+  FR09.Two.Ready.res : ∀ (i : Fin 8),
+      |FR09.Orbit.part (FR09.Two.imag ↑i) (FR09.Two.total m n a b (FR09.Two.shift ↑i))| ≤ 1 / 10 ^ 21
+  FR09.Two.Ready.jac : ∀ (i l : Fin 8),
+      |FR09.Orbit.part (FR09.Two.imag ↑i)
+              (FR09.Two.deriv m n a A (FR09.Two.shift ↑i) l + FR09.Two.deriv m n b B (FR09.Two.shift ↑i) l) -
+            if i = l then 1 else 0| ≤
+        1 / 10 ^ 4
+constructor:
+  FR09.Two.Ready.mk {m n : ℕ} {a b : FR09.Two.Idx → ℂ} {A B : FR09.Two.Dir} (good : FR09.Two.Good a b)
+    (paired : ∀ (i : FR09.Two.Idx) (l : Fin 8), A (FR09.Two.opp i) l = -A i l)
+    (boundA : ∀ (i : FR09.Two.Idx) (l : Fin 8), |A i l| ≤ 100)
+    (boundB : ∀ (i : FR09.Two.Idx) (l : Fin 8), |B i l| ≤ 100)
+    (res :
+      ∀ (i : Fin 8), |FR09.Orbit.part (FR09.Two.imag ↑i) (FR09.Two.total m n a b (FR09.Two.shift ↑i))| ≤ 1 / 10 ^ 21)
+    (jac :
+      ∀ (i l : Fin 8),
+        |FR09.Orbit.part (FR09.Two.imag ↑i)
+                (FR09.Two.deriv m n a A (FR09.Two.shift ↑i) l + FR09.Two.deriv m n b B (FR09.Two.shift ↑i) l) -
+              if i = l then 1 else 0| ≤
+          1 / 10 ^ 4) :
+    FR09.Two.Ready m n a b A B
+def FR09.Two.total : ℕ → ℕ → (FR09.Two.Idx → ℂ) → (FR09.Two.Idx → ℂ) → FR09.Two.Idx → ℂ :=
+fun m n a b t => ∑ i, ∑ j, ↑(FR09.Two.weight m n t i j) * (a i * star (a j) + b i * star (b j))
+def FR09.Two.Input.readyOK : FR09.Two.Input → Bool :=
+fun v =>
+  decide (0 < v.D) && decide (0 < v.E) &&
+      (FR09.Bits.check 9 v.anchorTest && FR09.Bits.check 9 fun j => FR09.Bits.check 8 (v.directionTest j)) &&
+    FR09.Bits.check 8 v.readoutTest
+def FR09.Two.casesList : List ℕ :=
+have x :=
+  have x :=
+    have x :=
+      have x := [7849, 7981, 7997, 8129, 8173];
+      7613 :: 7661 :: 7697 :: 7729 :: x;
+    have x := 7249 :: 7313 :: 7493 :: 7513 :: 7601 :: x;
+    7117 :: 7153 :: 7169 :: 7181 :: x;
+  have x :=
+    have x := 6941 :: 7009 :: 7061 :: 7073 :: 7097 :: x;
+    6557 :: 6677 :: 6809 :: 6901 :: x;
+  have x := 6313 :: 6457 :: 6493 :: 6509 :: 6533 :: x;
+  6157 :: 6193 :: 6233 :: 6281 :: x;
+have x :=
+  have x :=
+    have x := 5773 :: 5893 :: 5969 :: 6017 :: 6077 :: x;
+    5561 :: 5609 :: 5633 :: 5753 :: x;
+  have x := 5357 :: 5401 :: 5461 :: 5489 :: 5533 :: x;
+  5129 :: 5221 :: 5269 :: 5293 :: x;
+have x :=
+  have x := 4853 :: 4873 :: 4897 :: 5029 :: 5093 :: x;
+  4741 :: 4757 :: 4829 :: 4841 :: x;
+have x := 4577 :: 4601 :: 4609 :: 4661 :: x;
+4169 :: 4213 :: 4393 :: 4429 :: x
+def FR09.Census.combined : List ℕ :=
+FR09.Census.dimensions ++ FR09.Census.additions
+structure FR09.VectorETF {d : ℕ} (v : Fin (2 * d) → FR09.Ambient d) : Prop
+number of parameters: 2
+fields:
+  FR09.VectorETF.unit : ∀ (i : Fin (2 * d)), ‖v i‖ = 1
+  FR09.VectorETF.tight : ∀ (x : FR09.Ambient d), ∑ i, inner ℂ (v i) x • v i = 2 • x
+  FR09.VectorETF.angle : ∀ (i j : Fin (2 * d)), i ≠ j → ‖inner ℂ (v i) (v j)‖ ^ 2 = 1 / (2 * ↑d - 1)
+constructor:
+  FR09.VectorETF.mk {d : ℕ} {v : Fin (2 * d) → FR09.Ambient d} (unit : ∀ (i : Fin (2 * d)), ‖v i‖ = 1)
+    (tight : ∀ (x : FR09.Ambient d), ∑ i, inner ℂ (v i) x • v i = 2 • x)
+    (angle : ∀ (i j : Fin (2 * d)), i ≠ j → ‖inner ℂ (v i) (v j)‖ ^ 2 = 1 / (2 * ↑d - 1)) : FR09.VectorETF v
+def FR09.Remaining : ℕ → ℕ → Prop :=
+fun Q d =>
+  290 < d ∧
+    Odd d ∧
+      d ∉ FR09.Census.combined ∧
+        ¬IsPrimePow d ∧
+          ¬IsPrimePow (2 * d - 1) ∧
+            ∀ (m q : ℕ),
+              d = m * q →
+                2 ≤ m →
+                  IsPrimePow (2 * m - 1) →
+                    2 * m < q → ¬FR09.HasSkew q ∧ (IsPrimePow q → q % 8 = 5 → q ≤ Q) ∧ q ≠ 2 * m + 1
+structure FR09.Cert.Reduction.{u_1, u_2, u_3} (G : Type u_1) (κ : Type u_2) (ι : Type u_3) [Fintype G] [AddCommGroup G]
+  [Fintype κ] : Type (max (max u_1 u_2) u_3)
+number of parameters: 6
+fields:
+  FR09.Cert.Reduction.expand : FR09.Cert.Vec κ →ₗ[ℝ] FR09.Cert.Vec (G ⊕ G)
+  FR09.Cert.Reduction.paired : ∀ (x : FR09.Cert.Vec κ) (j : G),
+      (self.expand x).ofLp (Sum.inl (-j)) = -(self.expand x).ofLp (Sum.inl j)
+  FR09.Cert.Reduction.energy : ∀ (x : FR09.Cert.Vec κ), ‖self.expand x‖ ≤ √(2 * ↑(Fintype.card G)) * ‖x‖
+  FR09.Cert.Reduction.shift : ι → G
+  FR09.Cert.Reduction.projection : ι → ℂ →ₗ[ℝ] ℝ
+  FR09.Cert.Reduction.bounded : ∀ (i : ι) (z : ℂ), |(self.projection i) z| ≤ ‖z‖
+constructor:
+  FR09.Cert.Reduction.mk.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G] [AddCommGroup G]
+    [Fintype κ] (expand : FR09.Cert.Vec κ →ₗ[ℝ] FR09.Cert.Vec (G ⊕ G))
+    (paired : ∀ (x : FR09.Cert.Vec κ) (j : G), (expand x).ofLp (Sum.inl (-j)) = -(expand x).ofLp (Sum.inl j))
+    (energy : ∀ (x : FR09.Cert.Vec κ), ‖expand x‖ ≤ √(2 * ↑(Fintype.card G)) * ‖x‖) (shift : ι → G)
+    (projection : ι → ℂ →ₗ[ℝ] ℝ) (bounded : ∀ (i : ι) (z : ℂ), |(projection i) z| ≤ ‖z‖) : FR09.Cert.Reduction G κ ι
+def FR09.Cert.Reduction.Separates.{u_1, u_2, u_3} : {G : Type u_1} →
+  {κ : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Fintype G] →
+        [inst_1 : AddCommGroup G] → [inst_2 : Fintype κ] → FR09.Cert.Reduction G κ ι → (G → ℂ) → (G → ℂ) → Prop :=
+fun {G} {κ} {ι} [Fintype G] [AddCommGroup G] [Fintype κ] w a b =>
+  ∀ (x : FR09.Cert.Vec κ),
+    have c := FR09.corr (FR09.Cert.phaseA a (w.expand x)) (FR09.Cert.phaseB b (w.expand x));
+    (∀ (i : ι), (w.projection i) (c (w.shift i)) = 0) → ∀ (s : G), s ≠ 0 → c s = 0
+def FR09.Cross.count : ℕ → Fin 3 → Fin 3 → Fin 3 → ℕ :=
+fun p t i j =>
+  if t = 0 then if i = j then if i = 0 then 1 else p / 2 else 0
+  else
+    if i = 0 then if j = FR09.Cross.rev p t then 1 else 0
+    else
+      if j = 0 then if i = t then 1 else 0
+      else if i = FR09.Cross.rev p t ∧ j = t then if p % 4 = 3 then p / 4 + 1 else p / 4 - 1 else p / 4
+def FR09.Cross.opp : ℕ → ℕ → FR09.Cross.Idx → FR09.Cross.Idx :=
+fun p q t => (FR09.Cross.rev p t.1, FR09.Cross.rev q t.2)
+def FR09.Cross.total : ℕ → ℕ → (FR09.Cross.Idx → ℂ) → (FR09.Cross.Idx → ℂ) → FR09.Cross.Idx → ℂ :=
+fun p q a b t => ∑ i, ∑ j, ↑(FR09.Cross.weight p q t i j) * (a i * star (a j) + b i * star (b j))
+structure FR09.Cross.Good (p q : ℕ) (a b : FR09.Cross.Idx → ℂ) : Prop
+number of parameters: 4
+fields:
+  FR09.Cross.Good.zero : a 0 = 0
+  FR09.Cross.Good.reflection : ∀ (i : FR09.Cross.Idx), a (FR09.Cross.opp p q i) = star (a i)
+  FR09.Cross.Good.unitA : ∀ (i : FR09.Cross.Idx), i ≠ 0 → ‖a i‖ = 1
+  FR09.Cross.Good.unitB : ∀ (i : FR09.Cross.Idx), ‖b i‖ = 1
+constructor:
+  FR09.Cross.Good.mk {p q : ℕ} {a b : FR09.Cross.Idx → ℂ} (zero : a 0 = 0)
+    (reflection : ∀ (i : FR09.Cross.Idx), a (FR09.Cross.opp p q i) = star (a i))
+    (unitA : ∀ (i : FR09.Cross.Idx), i ≠ 0 → ‖a i‖ = 1) (unitB : ∀ (i : FR09.Cross.Idx), ‖b i‖ = 1) :
+    FR09.Cross.Good p q a b
+structure FR09.Cross.Ready (m n : ℕ) (a b : FR09.Cross.Idx → ℂ) (A B : FR09.Cross.Dir) : Prop
+number of parameters: 6
+fields:
+  FR09.Cross.Ready.good : FR09.Cross.Good m n a b
+  FR09.Cross.Ready.paired : ∀ (i : FR09.Cross.Idx) (l : Fin 8), A (FR09.Cross.opp m n i) l = -A i l
+  FR09.Cross.Ready.boundA : ∀ (i : FR09.Cross.Idx) (l : Fin 8), |A i l| ≤ 100
+  FR09.Cross.Ready.boundB : ∀ (i : FR09.Cross.Idx) (l : Fin 8), |B i l| ≤ 100
+  FR09.Cross.Ready.res : ∀ (i : Fin 8),
+      |FR09.Orbit.part (FR09.Cross.imag m n ↑i) (FR09.Cross.total m n a b (FR09.Cross.shift m n ↑i))| ≤ 1 / 10 ^ 21
+  FR09.Cross.Ready.jac : ∀ (i l : Fin 8),
+      |FR09.Orbit.part (FR09.Cross.imag m n ↑i)
+              (FR09.Cross.deriv m n a A (FR09.Cross.shift m n ↑i) l +
+                FR09.Cross.deriv m n b B (FR09.Cross.shift m n ↑i) l) -
+            if i = l then 1 else 0| ≤
+        1 / 10 ^ 4
+constructor:
+  FR09.Cross.Ready.mk {m n : ℕ} {a b : FR09.Cross.Idx → ℂ} {A B : FR09.Cross.Dir} (good : FR09.Cross.Good m n a b)
+    (paired : ∀ (i : FR09.Cross.Idx) (l : Fin 8), A (FR09.Cross.opp m n i) l = -A i l)
+    (boundA : ∀ (i : FR09.Cross.Idx) (l : Fin 8), |A i l| ≤ 100)
+    (boundB : ∀ (i : FR09.Cross.Idx) (l : Fin 8), |B i l| ≤ 100)
+    (res :
+      ∀ (i : Fin 8),
+        |FR09.Orbit.part (FR09.Cross.imag m n ↑i) (FR09.Cross.total m n a b (FR09.Cross.shift m n ↑i))| ≤ 1 / 10 ^ 21)
+    (jac :
+      ∀ (i l : Fin 8),
+        |FR09.Orbit.part (FR09.Cross.imag m n ↑i)
+                (FR09.Cross.deriv m n a A (FR09.Cross.shift m n ↑i) l +
+                  FR09.Cross.deriv m n b B (FR09.Cross.shift m n ↑i) l) -
+              if i = l then 1 else 0| ≤
+          1 / 10 ^ 4) :
+    FR09.Cross.Ready m n a b A B
+def FR09.Cross.Input.readyOK : FR09.Cross.Input → Bool :=
+fun v =>
+  decide (0 < v.D) && decide (0 < v.E) &&
+      (FR09.Bits.check 9 v.anchorTest && FR09.Bits.check 9 fun j => FR09.Bits.check 8 (v.directionTest j)) &&
+    FR09.Bits.check 8 v.readoutTest
+def FR09.Census.catalogue : List ℕ :=
+List.filter FR09.Census.keep (List.range 8193)
+def FR09.Census.keep : ℕ → Bool :=
+fun d => decide (2 ≤ d) && !FR09.Census.holes.testBit d
+def FR09.Census.residualCases : List ℕ :=
+have x :=
+  have x :=
+    have x :=
+      have x :=
+        have x :=
+          have x := [8113, 8131, 8143, 8149, 8165, 8169, 8177];
+          8025 :: 8033 :: 8041 :: 8073 :: 8075 :: 8077 :: 8091 :: x;
+        have x := 7913 :: 7925 :: 7929 :: 7931 :: 7953 :: 7973 :: 8021 :: x;
+        7797 :: 7805 :: 7809 :: 7837 :: 7843 :: 7893 :: 7897 :: x;
+      have x :=
+        have x := 7713 :: 7719 :: 7735 :: 7755 :: 7761 :: 7769 :: 7777 :: x;
+        7611 :: 7625 :: 7633 :: 7685 :: 7693 :: 7705 :: 7709 :: x;
+      have x := 7553 :: 7565 :: 7567 :: 7579 :: 7585 :: 7599 :: 7605 :: x;
+      7473 :: 7491 :: 7501 :: 7505 :: 7521 :: 7525 :: x;
+    have x :=
+      have x :=
+        have x := 7397 :: 7413 :: 7421 :: 7453 :: 7461 :: 7463 :: 7469 :: x;
+        7301 :: 7325 :: 7337 :: 7345 :: 7347 :: 7353 :: 7361 :: x;
+      have x := 7227 :: 7241 :: 7257 :: 7259 :: 7261 :: 7285 :: 7289 :: x;
+      7123 :: 7137 :: 7157 :: 7163 :: 7173 :: 7189 :: 7221 :: x;
+    have x :=
+      have x := 7025 :: 7033 :: 7065 :: 7085 :: 7093 :: 7105 :: 7107 :: x;
+      6953 :: 6963 :: 6965 :: 6969 :: 6987 :: 6989 :: 7021 :: x;
+    have x := 6853 :: 6873 :: 6877 :: 6897 :: 6923 :: 6925 :: 6929 :: x;
+    6747 :: 6749 :: 6755 :: 6773 :: 6785 :: 6837 :: x;
+  have x :=
+    have x :=
+      have x :=
+        have x := 6641 :: 6675 :: 6685 :: 6693 :: 6697 :: 6725 :: 6745 :: x;
+        6579 :: 6597 :: 6601 :: 6603 :: 6613 :: 6617 :: 6633 :: x;
+      have x := 6441 :: 6443 :: 6461 :: 6497 :: 6513 :: 6565 :: 6567 :: x;
+      6351 :: 6369 :: 6401 :: 6409 :: 6413 :: 6425 :: 6437 :: x;
+    have x :=
+      have x := 6215 :: 6231 :: 6251 :: 6253 :: 6279 :: 6305 :: 6341 :: x;
+      6111 :: 6123 :: 6125 :: 6137 :: 6149 :: 6171 :: 6177 :: x;
+    have x := 6035 :: 6063 :: 6083 :: 6093 :: 6097 :: 6103 :: 6109 :: x;
+    5957 :: 5973 :: 5989 :: 5993 :: 6001 :: 6003 :: x;
+  have x :=
+    have x :=
+      have x := 5871 :: 5877 :: 5885 :: 5899 :: 5925 :: 5933 :: 5945 :: x;
+      5777 :: 5781 :: 5785 :: 5795 :: 5825 :: 5835 :: 5837 :: x;
+    have x := 5709 :: 5713 :: 5727 :: 5729 :: 5733 :: 5763 :: 5769 :: x;
+    5621 :: 5627 :: 5643 :: 5649 :: 5655 :: 5681 :: x;
+  have x :=
+    have x := 5537 :: 5551 :: 5553 :: 5555 :: 5577 :: 5597 :: 5617 :: x;
+    5451 :: 5467 :: 5473 :: 5495 :: 5511 :: 5513 :: 5525 :: x;
+  have x := 5341 :: 5379 :: 5389 :: 5397 :: 5405 :: 5409 :: 5421 :: x;
+  5287 :: 5289 :: 5317 :: 5321 :: 5335 :: 5337 :: x;
+have x :=
+  have x :=
+    have x :=
+      have x :=
+        have x := 5133 :: 5193 :: 5213 :: 5219 :: 5225 :: 5249 :: 5285 :: x;
+        5061 :: 5069 :: 5073 :: 5109 :: 5117 :: 5121 :: 5125 :: x;
+      have x := 4977 :: 4981 :: 4983 :: 5013 :: 5015 :: 5017 :: 5057 :: x;
+      4901 :: 4925 :: 4945 :: 4947 :: 4949 :: 4953 :: 4961 :: x;
+    have x :=
+      have x := 4653 :: 4709 :: 4745 :: 4755 :: 4773 :: 4777 :: 4899 :: x;
+      4553 :: 4565 :: 4573 :: 4589 :: 4615 :: 4625 :: 4633 :: x;
+    have x := 4329 :: 4445 :: 4469 :: 4477 :: 4505 :: 4537 :: 4539 :: x;
+    4225 :: 4233 :: 4277 :: 4301 :: 4323 :: 4325 :: x;
+  have x :=
+    have x :=
+      have x := 4097 :: 4113 :: 4121 :: 4123 :: 4141 :: 4181 :: 4209 :: x;
+      4015 :: 4017 :: 4033 :: 4053 :: 4069 :: 4071 :: 4089 :: x;
+    have x := 3893 :: 3905 :: 3925 :: 3955 :: 3965 :: 3973 :: 3977 :: x;
+    3737 :: 3757 :: 3783 :: 3809 :: 3819 :: 3855 :: x;
+  have x :=
+    have x := 3625 :: 3633 :: 3653 :: 3657 :: 3681 :: 3723 :: 3725 :: x;
+    3509 :: 3531 :: 3573 :: 3601 :: 3605 :: 3609 :: 3621 :: x;
+  have x := 3393 :: 3395 :: 3425 :: 3451 :: 3471 :: 3485 :: 3497 :: x;
+  3297 :: 3333 :: 3341 :: 3349 :: 3363 :: 3379 :: x;
+have x :=
+  have x :=
+    have x :=
+      have x := 3145 :: 3157 :: 3161 :: 3201 :: 3243 :: 3245 :: 3293 :: x;
+      3029 :: 3033 :: 3055 :: 3059 :: 3077 :: 3081 :: 3133 :: x;
+    have x := 2825 :: 2853 :: 2873 :: 2915 :: 2937 :: 3009 :: 3025 :: x;
+    2695 :: 2703 :: 2755 :: 2765 :: 2769 :: 2813 :: 2817 :: x;
+  have x :=
+    have x := 2561 :: 2581 :: 2585 :: 2601 :: 2613 :: 2669 :: 2679 :: x;
+    2451 :: 2465 :: 2509 :: 2525 :: 2529 :: 2533 :: 2553 :: x;
+  have x := 2353 :: 2355 :: 2373 :: 2387 :: 2405 :: 2421 :: 2425 :: x;
+  2139 :: 2173 :: 2193 :: 2225 :: 2249 :: 2313 :: x;
+have x :=
+  have x :=
+    have x := 2057 :: 2091 :: 2093 :: 2097 :: 2117 :: 2125 :: 2135 :: x;
+    1887 :: 1921 :: 1925 :: 1937 :: 1947 :: 2041 :: 2055 :: x;
+  have x := 1749 :: 1769 :: 1781 :: 1813 :: 1825 :: 1833 :: 1853 :: x;
+  1573 :: 1625 :: 1645 :: 1649 :: 1705 :: 1737 :: x;
+have x :=
+  have x := 1353 :: 1413 :: 1463 :: 1469 :: 1513 :: 1551 :: 1557 :: x;
+  1157 :: 1233 :: 1241 :: 1265 :: 1313 :: 1325 :: 1335 :: x;
+have x := 793 :: 873 :: 897 :: 949 :: 1017 :: 1037 :: 1089 :: x;
+533 :: 627 :: 629 :: 689 :: 697 :: 725 :: x
+structure FR09.RealPair.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (W : Matrix ι ι ℂ) : Prop
+number of parameters: 4
+fields:
+  FR09.RealPair.real : W.conjTranspose = W.transpose
+  FR09.RealPair.zero : ∀ (i : ι), W i i = 0
+  FR09.RealPair.pair : ∀ (i j : ι), i ≠ j → ‖W i j‖ ^ 2 + ‖W j i‖ ^ 2 = 2
+  FR09.RealPair.left : W * W.conjTranspose = (↑(Fintype.card ι) - 1) • 1
+  FR09.RealPair.right : W.conjTranspose * W = (↑(Fintype.card ι) - 1) • 1
+constructor:
+  FR09.RealPair.mk.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {W : Matrix ι ι ℂ}
+    (real : W.conjTranspose = W.transpose) (zero : ∀ (i : ι), W i i = 0)
+    (pair : ∀ (i j : ι), i ≠ j → ‖W i j‖ ^ 2 + ‖W j i‖ ^ 2 = 2)
+    (left : W * W.conjTranspose = (↑(Fintype.card ι) - 1) • 1)
+    (right : W.conjTranspose * W = (↑(Fintype.card ι) - 1) • 1) : FR09.RealPair W
+def FR09.RealPair.mix.{u_1} : {ι : Type u_1} → Matrix ι ι ℂ → Matrix ι ι ℂ → Matrix ι ι ℂ :=
+fun {ι} X Y => FR09.RealPair.α • X + FR09.RealPair.β • Y
+FR09.Conference.gram_herm.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {X : Matrix ι ι ℂ} (h : FR09.Conference X)
+  (d : ℕ) : (FR09.gram d X).conjTranspose = FR09.gram d X
+'FR09.Conference.gram_herm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.gram_diag.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {X : Matrix ι ι ℂ} (h : FR09.Conference X)
+  (d : ℕ) (i : ι) : FR09.gram d X i i = 1
+'FR09.Conference.gram_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.gram_angle.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {d : ℕ} {X : Matrix ι ι ℂ}
+  (h : FR09.Conference X) (hd : 1 ≤ d) (i j : ι) (hij : i ≠ j) : ‖FR09.gram d X i j‖ ^ 2 = 1 / (2 * ↑d - 1)
+'FR09.Conference.gram_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.gram_sq.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {d : ℕ} {X : Matrix ι ι ℂ}
+  (h : FR09.Conference X) (hd : 1 ≤ d) (hc : Fintype.card ι = 2 * d) : FR09.gram d X * FR09.gram d X = 2 • FR09.gram d X
+'FR09.Conference.gram_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.gram_psd.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {d : ℕ} {X : Matrix ι ι ℂ}
+  (h : FR09.Conference X) (hd : 1 ≤ d) (hc : Fintype.card ι = 2 * d) : (FR09.gram d X).PosSemidef
+'FR09.Conference.gram_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.gram_trace.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {d : ℕ} {X : Matrix ι ι ℂ}
+  (h : FR09.Conference X) (hc : Fintype.card ι = 2 * d) : (FR09.gram d X).trace = 2 * ↑d
+'FR09.Conference.gram_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.gram_rank.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {d : ℕ} {X : Matrix ι ι ℂ}
+  (h : FR09.Conference X) (hd : 1 ≤ d) (hc : Fintype.card ι = 2 * d) : (FR09.gram d X).rank = d
+'FR09.Conference.gram_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.gram_charpoly.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {d : ℕ} {X : Matrix ι ι ℂ}
+  (h : FR09.Conference X) (hd : 1 ≤ d) (hc : Fintype.card ι = 2 * d) :
+  (FR09.gram d X).charpoly = Polynomial.X ^ d * (Polynomial.X - Polynomial.C 2) ^ d
+'FR09.Conference.gram_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.factor.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {d : ℕ} {X : Matrix ι ι ℂ}
+  (h : FR09.Conference X) (hd : 1 ≤ d) (hc : Fintype.card ι = 2 * d) :
+  ∃ V, V.conjTranspose * V = FR09.gram d X ∧ FR09.ETF V
+'FR09.Conference.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.ETF.conference.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {d : ℕ} {V : Matrix (Fin d) ι ℂ} (h : FR09.ETF V)
+  (hd : 1 ≤ d) (hc : Fintype.card ι = 2 * d) : FR09.Conference (FR09.scale d • (V.conjTranspose * V - 1))
+'FR09.ETF.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.existsETF_iff {d : ℕ} (hd : 1 ≤ d) : FR09.ExistsETF d ↔ ∃ X, FR09.Conference X
+'FR09.existsETF_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.existsETF.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {d : ℕ} {X : Matrix ι ι ℂ}
+  (h : FR09.Conference X) (hd : 1 ≤ d) (hc : Fintype.card ι = 2 * d) : FR09.ExistsETF d
+'FR09.Conference.existsETF' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.block_sq_iff.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι ℂ} (hc : A * B = B * A)
+  (hd : B.conjTranspose * A = A * B.conjTranspose) (hn : B.conjTranspose * B = B * B.conjTranspose) (z : ℂ) :
+  FR09.block A B * FR09.block A B = z • 1 ↔ A * A + B * B.conjTranspose = z • 1
+'FR09.block_sq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.block_iff.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι ℂ} (ha : A.conjTranspose = A)
+  (hz : ∀ (i : ι), A i i = 0) (ha' : ∀ (i j : ι), i ≠ j → ‖A i j‖ = 1) (hb : ∀ (i j : ι), ‖B i j‖ = 1)
+  (hc : A * B = B * A) (hd : B.conjTranspose * A = A * B.conjTranspose)
+  (hn : B.conjTranspose * B = B * B.conjTranspose) :
+  FR09.Conference (FR09.block A B) ↔ A * A + B * B.conjTranspose = (2 * ↑(Fintype.card ι) - 1) • 1
+'FR09.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.double_conference.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℂ} (h : FR09.Conference A) :
+  FR09.Conference (FR09.block A (A + Complex.I • 1))
+'FR09.double_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.ExistsETF.double {d : ℕ} (hd : 1 ≤ d) (h : FR09.ExistsETF d) : FR09.ExistsETF (2 * d)
+'FR09.ExistsETF.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.ExistsETF.pow_two_mul {d : ℕ} (hd : 1 ≤ d) (h : FR09.ExistsETF d) (k : ℕ) : FR09.ExistsETF (2 ^ k * d)
+'FR09.ExistsETF.pow_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.corr_entry.{u_1} {ι : Type u_1} [Fintype ι] [AddCommGroup ι] (a b : ι → ℂ) (i j : ι) :
+  (Matrix.circulant a * (Matrix.circulant a).conjTranspose + Matrix.circulant b * (Matrix.circulant b).conjTranspose) i
+      j =
+    FR09.corr a b (j - i)
+'FR09.corr_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.complementary_iff.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [AddCommGroup ι] {a b : ι → ℂ}
+  (h : FR09.Admissible a b) :
+  FR09.Conference (FR09.block (Matrix.circulant a) (Matrix.circulant b)) ↔
+    ∀ (s : ι), FR09.corr a b s = if s = 0 then 2 * ↑(Fintype.card ι) - 1 else 0
+'FR09.complementary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.complementary_frame.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [AddCommGroup ι] {a b : ι → ℂ}
+  (h : FR09.Admissible a b) (hc : ∀ (s : ι), FR09.corr a b s = if s = 0 then 2 * ↑(Fintype.card ι) - 1 else 0) :
+  FR09.ExistsETF (Fintype.card ι)
+'FR09.complementary_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.paley_pair.{u_1} (F : Type u_1) [Field F] [Fintype F] [DecidableEq F] (h : Odd (Fintype.card F)) :
+  ∃ X M, FR09.Conference X ∧ FR09.Reverses X M
+'FR09.paley_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.paley_skew.{u_1} (F : Type u_1) [Field F] [Fintype F] [DecidableEq F] (h : Fintype.card F % 4 = 3) :
+  ∃ W, FR09.SkewCore W
+'FR09.paley_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.paley_seed {m : ℕ} (hm : 2 ≤ m) (hp : IsPrimePow (2 * m - 1)) :
+  ∃ ι x x_1 X M, Fintype.card ι = 2 * m ∧ FR09.Conference X ∧ FR09.Reverses X M
+'FR09.paley_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.paley_etf {m : ℕ} (hm : 2 ≤ m) (hp : IsPrimePow (2 * m - 1)) : FR09.ExistsETF m
+'FR09.paley_etf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.SkewCore.odd_etf.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {W : Matrix ι ι ℂ} (h : FR09.SkewCore W)
+  (hq : 3 ≤ Fintype.card ι) : FR09.ExistsETF (Fintype.card ι)
+'FR09.SkewCore.odd_etf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.graph_etf.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {W : Matrix ι ι ℂ} (hq : 1 ≤ Fintype.card ι)
+  (hh : W.conjTranspose = W) (hd : ∀ (i : ι), W i i = 0) (hs : ∀ (i j : ι), i ≠ j → W i j = 1 ∨ W i j = -1)
+  (hr : W * FR09.allOne ι = 0) (hsq : W * W = ↑(Fintype.card ι) • 1 - FR09.allOne ι) : FR09.ExistsETF (Fintype.card ι)
+'FR09.graph_etf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.odd_prime_power {q : ℕ} (h : IsPrimePow q) (ho : Odd q) : FR09.ExistsETF q
+'FR09.odd_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Reverses.disjoint.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {X M : Matrix ι ι ℂ} (r : FR09.Reverses X M)
+  (h : FR09.Conference X) (i j : ι) : FR09.third X M i j = 0 ∧ ‖M i j‖ = 1 ∨ ‖FR09.third X M i j‖ = 1 ∧ M i j = 0
+'FR09.Reverses.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.product_square.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+  {X M : Matrix ι ι ℂ} {A B : Matrix κ κ ℂ} (h : FR09.Conference X) (r : FR09.Reverses X M)
+  (p : FR09.PhasePair A B (Fintype.card ι)) :
+  FR09.product X M A B * FR09.product X M A B = (↑(Fintype.card (ι × κ)) - 1) • 1
+'FR09.product_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.product_conference.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+  {X M : Matrix ι ι ℂ} {A B : Matrix κ κ ℂ} (h : FR09.Conference X) (r : FR09.Reverses X M)
+  (p : FR09.PhasePair A B (Fintype.card ι)) : FR09.Conference (FR09.product X M A B)
+'FR09.product_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.multiply.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+  {X M : Matrix ι ι ℂ} {m : ℕ} (hm : Fintype.card ι = 2 * m) (h : FR09.Conference X) (r : FR09.Reverses X M)
+  {W : Matrix κ κ ℂ} (hw : FR09.SkewCore W) (hn : 2 < Fintype.card ι) (hq : Fintype.card ι < Fintype.card κ) :
+  FR09.ExistsETF (m * Fintype.card κ)
+'FR09.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.split_weights (L s : ℝ) (hL : 1 < L) (hs : 0 ≤ s) (hs' : s ≤ 1) :
+  ∃ t y u v, t ^ 2 + y ^ 2 = 1 ∧ u ^ 2 + v ^ 2 = 1 ∧ L * t ^ 2 + u ^ 2 = s ∧ L * (t * y) + u * v = 0
+'FR09.split_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.SkewCore.phasePair.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {W : Matrix κ κ ℂ} (h : FR09.SkewCore W)
+  {N : ℕ} (hN : 2 < N) (hq : N < Fintype.card κ) : ∃ A B, FR09.PhasePair A B N
+'FR09.SkewCore.phasePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.odd_trace_bound.{u_1} {κ : Type u_1} [Fintype κ] (x : κ → ℝ) (ho : Odd (Fintype.card κ)) (hz : ∑ i, x i = 0)
+  {R : ℝ} (hr : 0 ≤ R) (hb : ∀ (i : κ), x i ^ 2 ≤ R ^ 2) : ∑ i, x i ^ 2 ≤ (↑(Fintype.card κ) - 1) * R ^ 2
+'FR09.odd_trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.PhasePair.size_bound.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {A B : Matrix κ κ ℂ} {N : ℕ}
+  (p : FR09.PhasePair A B N) (ho : Odd (Fintype.card κ)) (hq : 1 < Fintype.card κ) (hn : 1 < N) : N ≤ Fintype.card κ
+'FR09.PhasePair.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.phasePair_iff.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {N : ℕ} {W : Matrix κ κ ℂ} (hw : FR09.SkewCore W)
+  (ho : Odd (Fintype.card κ)) (hq : 1 < Fintype.card κ) (hn : 2 < N) (he : Even N) :
+  (∃ A B, FR09.PhasePair A B N) ↔ N < Fintype.card κ
+'FR09.phasePair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Conference.endpoint_pair.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {Y : Matrix (Option κ) (Option κ) ℂ}
+  {N : ℕ} (h : FR09.Conference Y) (hq : Fintype.card κ = N + 1) : FR09.PhasePair (FR09.core Y) (FR09.border Y - 1) N
+'FR09.Conference.endpoint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.endpoint.{u_2} {ι : Type u_2} [Fintype ι] [DecidableEq ι] {X M : Matrix ι ι ℂ} {m : ℕ} (hm : 2 ≤ m)
+  (hc : Fintype.card ι = 2 * m) (hX : FR09.Conference X) (hr : FR09.Reverses X M) (hy : FR09.ExistsETF (m + 1)) :
+  FR09.ExistsETF (m * (2 * m + 1))
+'FR09.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.endpoint_etf {m : ℕ} (hm : 2 ≤ m) (hp : IsPrimePow (2 * m - 1)) (hy : FR09.ExistsETF (m + 1)) :
+  FR09.ExistsETF (m * (2 * m + 1))
+'FR09.endpoint_etf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.etf105 : FR09.ExistsETF 105
+'FR09.etf105' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.product_etf {m q : ℕ} (hm : 2 ≤ m) (hp : IsPrimePow (2 * m - 1)) (hq : IsPrimePow q) (hc : q % 4 = 3)
+  (hb : 2 * m < q) : FR09.ExistsETF (m * q)
+'FR09.product_etf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.product_etf_double {m q : ℕ} (hm : 2 ≤ m) (hp : IsPrimePow (2 * m - 1)) (hq : IsPrimePow q) (hc : q % 4 = 3)
+  (hb : 2 * m < q) (k : ℕ) : FR09.ExistsETF (2 ^ k * (m * q))
+'FR09.product_etf_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.etf133 : FR09.ExistsETF 133
+'FR09.etf133' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.etf413 : FR09.ExistsETF 413
+'FR09.etf413' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.progression {q : ℕ} (hq : Nat.Prime q) (hr : q % 252 = 59) :
+  FR09.ExistsETF (7 * q) ∧ FR09.OutsideBasicFamilies (7 * q)
+'FR09.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.unbounded_products (n : ℕ) : ∃ d > n, FR09.ExistsETF d ∧ FR09.OutsideBasicFamilies d
+'FR09.unbounded_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.Model.inversion {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {D : G → G → ℂ} {f h : G → ℂ} {g : ℂ}
+  {r : ℝ} (m : FR09.QS.Model D f h g r) (a : G → ℂ) (x : G) : ∑ k, FR09.QS.ft D a k * D k (-x) = a x * ↑r ^ 2
+'FR09.QS.Model.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.Model.ft_convolution {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {D : G → G → ℂ} {f h : G → ℂ}
+  {g : ℂ} {r : ℝ} (m : FR09.QS.Model D f h g r) (a b : G → ℂ) (k : G) :
+  FR09.QS.ft D ((Matrix.circulant a).mulVec b) k = FR09.QS.ft D a k * FR09.QS.ft D b k
+'FR09.QS.Model.ft_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.Model.pair {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {D : G → G → ℂ} {f h : G → ℂ} {g : ℂ} {r : ℝ}
+  (m : FR09.QS.Model D f h g r) {N : ℕ} {a b : G → ℂ} (ha : FR09.QS.flatHerm a) (hb : FR09.QS.flatHerm b)
+  (he : ∀ (k : G), (↑N - 1) * FR09.QS.ft D a k ^ 2 + FR09.QS.ft D b k ^ 2 = ↑N * (↑(Fintype.card G) - 1)) :
+  FR09.PhasePair (Matrix.circulant a) (Matrix.circulant b) N
+'FR09.QS.Model.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.Model.make_pair {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {K : G → G → ℂ} {f h : G → ℂ} {g : ℂ}
+  {r t : ℝ} (m : FR09.QS.Model K f h g r) (ht : r * t ^ 2 = 1) {x : FR09.Quartic.Space} {N : ℕ}
+  (hd : FR09.Quartic.regularDomain t x) (hs : FR09.Quartic.system (↑N - 1) (t, FR09.QS.coord g) x = 0) :
+  FR09.PhasePair (Matrix.circulant (FR09.QS.wave f t x.1)) (Matrix.circulant (FR09.QS.wave f t x.2)) N
+'FR09.QS.Model.make_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.Available.cube {n : ℕ} {g : ℂ} (h : FR09.QS.Available n g) : FR09.QS.Available (n ^ 3) g
+'FR09.QS.Available.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.Available.odd_power {n : ℕ} {g : ℂ} (h : FR09.QS.Available n g) (k : ℕ) : FR09.QS.Available (n ^ (2 * k + 1)) g
+'FR09.QS.Available.odd_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.available_five : ∃ g, ‖g‖ = 1 ∧ g.re * g.im ≠ 0 ∧ FR09.QS.Available 5 g
+'FR09.QS.available_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Quartic.jacobian {L r : ℝ} {g : FR09.Quartic.V} (hL : 0 < L) (hg : g.1 ^ 2 + g.2 ^ 2 = 1) (hab : g.1 * g.2 ≠ 0)
+  (hr : 0 < r) : (FR09.Quartic.jac L g r).IsInvertible
+'FR09.Quartic.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Quartic.local_solution {L : ℝ} {g : FR09.Quartic.V} (hL : 0 < L) (hg : g.1 ^ 2 + g.2 ^ 2 = 1)
+  (hab : g.1 * g.2 ≠ 0) :
+  ∃ x,
+    ContDiffAt ℝ (↑⊤) x (0, g) ∧
+      ∀ᶠ (p : FR09.Quartic.Param) in nhds (0, g),
+        FR09.Quartic.regularDomain p.1 (x p) ∧ FR09.Quartic.system L p (x p) = 0
+'FR09.Quartic.local_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Quartic.spectrum_balance {L : ℝ} {g : FR09.Quartic.V} {t : ℝ} {x : FR09.Quartic.Space} (hg : g.1 ^ 2 + g.2 ^ 2 = 1)
+  (hd : FR09.Quartic.regularDomain t x) (hs : FR09.Quartic.system L (t, g) x = 0) :
+  L * FR09.Quartic.dc t x.1 ^ 2 + FR09.Quartic.dc t x.2 ^ 2 = (L + 1) * (1 - t ^ 4) ∧
+    ∀ (e : ℝ),
+      e ^ 2 = 1 →
+        L * (FR09.Quartic.level (t, g) x.1 e).1 ^ 2 + (FR09.Quartic.level (t, g) x.2 e).1 ^ 2 = (L + 1) * (1 - t ^ 4) ∧
+          L * (FR09.Quartic.level (t, g) x.1 e).2 ^ 2 + (FR09.Quartic.level (t, g) x.2 e).2 ^ 2 = (L + 1) * (1 - t ^ 4)
+'FR09.Quartic.spectrum_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Quartic.eventually_solvable {L : ℝ} {g : FR09.Quartic.V} {q : ℕ → ℕ} (hL : 0 < L) (hg : g.1 ^ 2 + g.2 ^ 2 = 1)
+  (hab : g.1 * g.2 ≠ 0) (hq : Filter.Tendsto q Filter.atTop Filter.atTop) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∃ t x, √↑(q k) * t ^ 2 = 1 ∧ FR09.Quartic.regularDomain t x ∧ FR09.Quartic.system L (t, g) x = 0
+'FR09.Quartic.eventually_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.Available.apply_system.{u_1} {n m : ℕ} {g : ℂ} (ha : FR09.QS.Available n g) {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] {X M : Matrix ι ι ℂ} (hc : Fintype.card ι = 2 * m) (hm : 0 < m) (hX : FR09.Conference X)
+  (hr : FR09.Reverses X M) {t : ℝ} {x : FR09.Quartic.Space} (ht : √↑n * t ^ 2 = 1) (hd : FR09.Quartic.regularDomain t x)
+  (hs : FR09.Quartic.system (↑(Fintype.card ι) - 1) (t, FR09.QS.coord g) x = 0) : FR09.ExistsETF (m * n)
+'FR09.QS.Available.apply_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.quartic_multiply.{u_1} {m : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {X M : Matrix ι ι ℂ}
+  (hc : Fintype.card ι = 2 * m) (hm : 0 < m) (hX : FR09.Conference X) (hr : FR09.Reverses X M) {g : ℂ} (hu : ‖g‖ = 1)
+  (hg : g.re * g.im ≠ 0) {n : ℕ → ℕ} (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (ha : ∀ (k : ℕ), FR09.QS.Available (n k) g) : ∀ᶠ (k : ℕ) in Filter.atTop, FR09.ExistsETF (m * n k)
+'FR09.quartic_multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.powers_of_five.{u_1} {m : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {X M : Matrix ι ι ℂ}
+  (hc : Fintype.card ι = 2 * m) (hm : 0 < m) (hX : FR09.Conference X) (hr : FR09.Reverses X M) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, FR09.ExistsETF (m * 5 ^ 3 ^ k)
+'FR09.powers_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.quartic_etf {m : ℕ} (hm : 2 ≤ m) (hp : IsPrimePow (2 * m - 1)) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, FR09.ExistsETF (m * 5 ^ 3 ^ k)
+'FR09.quartic_etf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.quartic_217 :
+  ∀ᶠ (k : ℕ) in Filter.atTop, FR09.ExistsETF (217 * 5 ^ 3 ^ k) ∧ FR09.OutsideBasicFamilies (217 * 5 ^ 3 ^ k)
+'FR09.quartic_217' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.odd_powers.{u_1} {m b : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {X M : Matrix ι ι ℂ}
+  (hc : Fintype.card ι = 2 * m) (hm : 0 < m) (hX : FR09.Conference X) (hr : FR09.Reverses X M) {g : ℂ} (hu : ‖g‖ = 1)
+  (hg : g.re * g.im ≠ 0) (hb : 1 < b) (hs : FR09.QS.Available b g) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, FR09.ExistsETF (m * b ^ (2 * k + 1))
+'FR09.odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.odd_five_etf {m : ℕ} (hm : 2 ≤ m) (hp : IsPrimePow (2 * m - 1)) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, FR09.ExistsETF (m * 5 ^ (2 * k + 1))
+'FR09.odd_five_etf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.norm_q (t : ℝ) : ‖FR09.Cert.q t‖ = 1
+'FR09.Cert.norm_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.q_neg (t : ℝ) : FR09.Cert.q (-t) = star (FR09.Cert.q t)
+'FR09.Cert.q_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.q_secant (x y : ℝ) : ‖FR09.Cert.q x - FR09.Cert.q y - 2 * Complex.I * ↑(x - y)‖ ≤ 2 * |x - y| * (|x| + |y|)
+'FR09.Cert.q_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.phase_admissible.{u_1, u_2} {G : Type u_1} {κ : Type u_2} [Fintype G] [AddCommGroup G] [Fintype κ]
+  {a b : G → ℂ} (h : FR09.Admissible a b) (e : FR09.Cert.Layout G κ) (x : FR09.Cert.Vec κ) :
+  FR09.Admissible (FR09.Cert.phaseA a (e.expand x)) (FR09.Cert.phaseB b (e.expand x))
+'FR09.Cert.phase_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.phase_corr.{u_1} {G : Type u_1} [Fintype G] [AddCommGroup G] (a b : G → ℂ) (X : FR09.Cert.Vec (G ⊕ G))
+  (s : G) : FR09.corr (FR09.Cert.phaseA a X) (FR09.Cert.phaseB b X) s = FR09.Cert.R (Sum.elim a b) (FR09.Cert.perm s) X
+'FR09.Cert.phase_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.R_secant.{u_1} {ι : Type u_1} [Fintype ι] {z : ι → ℂ} (hz : ∀ (j : ι), ‖z j‖ ≤ 1) (e : Equiv.Perm ι)
+  (X Y : FR09.Cert.Vec ι) :
+  ‖FR09.Cert.R z e X - FR09.Cert.R z e Y - FR09.Cert.L z e (X - Y)‖ ≤ 8 * (‖X‖ + ‖Y‖) * ‖X - Y‖
+'FR09.Cert.R_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.system_secant.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G] [AddCommGroup G]
+  [Fintype κ] [Fintype ι] (w : FR09.Cert.Readout G ι) (e : FR09.Cert.Layout G κ) {z : G ⊕ G → ℂ}
+  (hz : ∀ (j : G ⊕ G), ‖z j‖ ≤ 1) (hc : Fintype.card ι ≤ Fintype.card G) (x y : FR09.Cert.Vec κ) :
+  ‖FR09.Cert.residual w e z x - FR09.Cert.residual w e z y - FR09.Cert.linearPart w e z (x - y)‖ ≤
+    16 * √↑(Fintype.card G) * (‖x‖ + ‖y‖) * ‖x - y‖
+'FR09.Cert.system_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.zero_of_secant.{u_1} {E : Type u_1} [NormedAddCommGroup E] [CompleteSpace E] (f : E → E) (r : ℝ) (hr : 0 ≤ r)
+  (hf : ‖f 0‖ ≤ r / 2) (hs : ∀ (x y : E), ‖x‖ ≤ r → ‖y‖ ≤ r → ‖f x - f y - (x - y)‖ ≤ 1 / 2 * ‖x - y‖) :
+  ∃ x, ‖x‖ ≤ r ∧ f x = 0
+'FR09.Cert.zero_of_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.zero_of_scaled_secant.{u_1} {E : Type u_1} [NormedAddCommGroup E] [CompleteSpace E] (f : E → E) {s : ℝ}
+  (hs : 0 < s) (hf : ‖f 0‖ ≤ s / 1024) (he : ∀ (x y : E), ‖f x - f y - (x - y)‖ ≤ 64 / s * (‖x‖ + ‖y‖) * ‖x - y‖) :
+  ∃ x, ‖x‖ ≤ s / 256 ∧ f x = 0
+'FR09.Cert.zero_of_scaled_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.zero_of_right_inverse.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [CompleteSpace E] {U : Type u_2}
+  [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedSpace ℝ E] (f : U → E) (J : U →ₗ[ℝ] E) (P : E →ₗ[ℝ] U) {s : ℝ}
+  (hs : 0 < s) (hf : ‖f 0‖ ≤ s / 1024) (hi : ∀ (x : E), J (P x) = x) (hp : ∀ (x : E), ‖P x‖ ≤ 2 / s * ‖x‖)
+  (he : ∀ (x y : U), ‖f x - f y - J (x - y)‖ ≤ 16 * s * (‖x‖ + ‖y‖) * ‖x - y‖) : ∃ x, ‖x‖ ≤ s / 256 ∧ f (P x) = 0
+'FR09.Cert.zero_of_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.frame_of_residual_zero.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G]
+  [AddCommGroup G] [Fintype κ] [DecidableEq G] {a b : G → ℂ} (h : FR09.Admissible a b) (w : FR09.Cert.Readout G ι)
+  (e : FR09.Cert.Layout G κ) {x : FR09.Cert.Vec κ} (hx : FR09.Cert.residual w e (Sum.elim a b) x = 0) :
+  FR09.ExistsETF (Fintype.card G)
+'FR09.Cert.frame_of_residual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.frame_of_right_inverse.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G]
+  [AddCommGroup G] [Fintype κ] [Fintype ι] [DecidableEq G] {a b : G → ℂ} (h : FR09.Admissible a b)
+  (w : FR09.Cert.Readout G ι) (e : FR09.Cert.Layout G κ) (hc : Fintype.card ι ≤ Fintype.card G)
+  (h0 : ∀ (i : ι), |(w.projection i) (FR09.corr a b (w.shift i))| ≤ 1 / 1024)
+  (P : FR09.Cert.Vec ι →ₗ[ℝ] FR09.Cert.Vec κ)
+  (hi : ∀ (x : FR09.Cert.Vec ι), FR09.Cert.linearPart w e (Sum.elim a b) (P x) = x)
+  (hp : ∀ (x : FR09.Cert.Vec ι), ‖P x‖ ≤ 2 / √↑(Fintype.card G) * ‖x‖) : FR09.ExistsETF (Fintype.card G)
+'FR09.Cert.frame_of_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.grid_lower.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+  {d : ℝ} (hd : 0 ≤ d) (C : Matrix ι κ ℝ) (T : Matrix ι ι ℝ)
+  (hT : ∀ (i : ι), ∑ j, |FR09.Cert.gramError d C T i j| ≤ d / 32) (x : FR09.Cert.Vec ι) :
+  33 / 64 * √d * ‖x‖ ≤ ‖(Matrix.toEuclideanLin C.transpose) x‖
+'FR09.Cert.grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.jacobian_lower.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] [DecidableEq ι]
+  [DecidableEq κ] {d : ℝ} (hd : 0 ≤ d) (J C : Matrix ι κ ℝ) (T : Matrix ι ι ℝ)
+  (hT : ∀ (i : ι), ∑ j, |FR09.Cert.gramError d C T i j| ≤ d / 32) (hCJ : ∑ i, ∑ j, (C i j - J i j) ^ 2 ≤ d / 4096)
+  (x : FR09.Cert.Vec ι) : √d / 2 * ‖x‖ ≤ ‖(LinearMap.adjoint (Matrix.toEuclideanLin J)) x‖
+'FR09.Cert.jacobian_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.right_inverse.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  (J : FR09.Cert.Vec κ →ₗ[ℝ] FR09.Cert.Vec ι) {s : ℝ} (hs : 0 < s)
+  (h : ∀ (y : FR09.Cert.Vec ι), s / 2 * ‖y‖ ≤ ‖(LinearMap.adjoint J) y‖) :
+  ∃ P,
+    (∀ (x : FR09.Cert.Vec ι), J (P x) = x) ∧
+      (∀ (x : FR09.Cert.Vec ι), ‖P x‖ ≤ 2 / s * ‖x‖) ∧
+        ∀ (x : FR09.Cert.Vec ι) (y : FR09.Cert.Vec κ), J y = 0 → inner ℝ (P x) y = 0
+'FR09.Cert.right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.frame_of_gram_certificate.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G]
+  [AddCommGroup G] [Fintype κ] [Fintype ι] [DecidableEq ι] [DecidableEq κ] [DecidableEq G] {a b : G → ℂ}
+  (h : FR09.Admissible a b) (w : FR09.Cert.Readout G ι) (e : FR09.Cert.Layout G κ)
+  (hc : Fintype.card ι ≤ Fintype.card G) (h0 : ∀ (i : ι), |(w.projection i) (FR09.corr a b (w.shift i))| ≤ 1 / 1024)
+  (C : Matrix ι κ ℝ) (T : Matrix ι ι ℝ)
+  (hT : ∀ (i : ι), ∑ j, |FR09.Cert.gramError (↑(Fintype.card G)) C T i j| ≤ ↑(Fintype.card G) / 32)
+  (hCJ : ∑ i, ∑ j, (C i j - FR09.Cert.jacobian w e (Sum.elim a b) i j) ^ 2 ≤ ↑(Fintype.card G) / 4096) :
+  FR09.ExistsETF (Fintype.card G)
+'FR09.Cert.frame_of_gram_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.frame_of_grid.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G] [AddCommGroup G]
+  [Fintype κ] [Fintype ι] [DecidableEq ι] [DecidableEq κ] [DecidableEq G] {a b : G → ℂ} (h : FR09.Admissible a b)
+  (w : FR09.Cert.Readout G ι) (e : FR09.Cert.Layout G κ) (hc : Fintype.card ι ≤ Fintype.card G)
+  (h0 : ∀ (i : ι), |(w.projection i) (FR09.corr a b (w.shift i))| ≤ 1 / 1024) (C : Matrix ι κ ℝ) (T : Matrix ι ι ℝ)
+  (hT : ∀ (i : ι), ∑ j, |FR09.Cert.gramError (↑(Fintype.card G)) C T i j| ≤ ↑(Fintype.card G) / 32) (S : ℝ) (hS : 0 < S)
+  (hn : 4096 * ↑(Fintype.card ι) * ↑(Fintype.card κ) ≤ ↑(Fintype.card G) * S ^ 2)
+  (hCJ :
+    ∀ (i : ι) (j : κ), |C i j - (FR09.Cert.linearPart w e (Sum.elim a b) (EuclideanSpace.single j 1)).ofLp i| ≤ 1 / S) :
+  FR09.ExistsETF (Fintype.card G)
+'FR09.Cert.frame_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.patch_exists.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  (f : FR09.Cert.Vec κ → FR09.Cert.Vec ι) (J : FR09.Cert.Vec κ →ₗ[ℝ] FR09.Cert.Vec ι)
+  (P : FR09.Cert.Vec ι →ₗ[ℝ] FR09.Cert.Vec κ) {s : ℝ} (hs : 0 < s) (hi : ∀ (x : FR09.Cert.Vec ι), J (P x) = x)
+  (hp : ∀ (x : FR09.Cert.Vec ι), ‖P x‖ ≤ 2 / s * ‖x‖)
+  (he : ∀ (x y : FR09.Cert.Vec κ), ‖f x - f y - J (x - y)‖ ≤ 16 * s * (‖x‖ + ‖y‖) * ‖x - y‖) (hf : ‖f 0‖ ≤ s / 1024)
+  {z : FR09.Cert.Vec κ} (hz : ‖z‖ ≤ 1 / 256) (hker : J z = 0) : ∃ x, ‖x‖ ≤ s / 512 ∧ f (z + P x) = 0
+'FR09.Cert.patch_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.patch_distortion.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  (f : FR09.Cert.Vec κ → FR09.Cert.Vec ι) (J : FR09.Cert.Vec κ →ₗ[ℝ] FR09.Cert.Vec ι)
+  (P : FR09.Cert.Vec ι →ₗ[ℝ] FR09.Cert.Vec κ) {s : ℝ} (hs : 0 < s) (hi : ∀ (x : FR09.Cert.Vec ι), J (P x) = x)
+  (hp : ∀ (x : FR09.Cert.Vec ι), ‖P x‖ ≤ 2 / s * ‖x‖)
+  (horth : ∀ (x : FR09.Cert.Vec ι) (y : FR09.Cert.Vec κ), J y = 0 → inner ℝ (P x) y = 0)
+  (he : ∀ (x y : FR09.Cert.Vec κ), ‖f x - f y - J (x - y)‖ ≤ 16 * s * (‖x‖ + ‖y‖) * ‖x - y‖) {z w : FR09.Cert.Vec κ}
+  (hz : ‖z‖ ≤ 1 / 256) (hw : ‖w‖ ≤ 1 / 256) (hzk : J z = 0) (hwk : J w = 0) {x y : FR09.Cert.Vec ι} (hx : ‖x‖ ≤ s / 512)
+  (hy : ‖y‖ ≤ s / 512) (hx' : f (z + P x) = 0) (hy' : f (w + P y) = 0) :
+  ‖x - y‖ ≤ s / 2 * ‖z - w‖ ∧ ‖z - w‖ ≤ ‖z + P x - (w + P y)‖ ∧ ‖z + P x - (w + P y)‖ ≤ √(4 / 3) * ‖z - w‖
+'FR09.Cert.patch_distortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.patch_of_gram_certificate.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G]
+  [AddCommGroup G] [Fintype κ] [Fintype ι] [DecidableEq ι] [DecidableEq κ] {a b : G → ℂ} (h : FR09.Admissible a b)
+  (w : FR09.Cert.Readout G ι) (e : FR09.Cert.Layout G κ) (hc : Fintype.card ι ≤ Fintype.card G)
+  (h0 : ∀ (i : ι), |(w.projection i) (FR09.corr a b (w.shift i))| ≤ 1 / 1024) (C : Matrix ι κ ℝ) (T : Matrix ι ι ℝ)
+  (hT : ∀ (i : ι), ∑ j, |FR09.Cert.gramError (↑(Fintype.card G)) C T i j| ≤ ↑(Fintype.card G) / 32)
+  (hCJ : ∑ i, ∑ j, (C i j - FR09.Cert.jacobian w e (Sum.elim a b) i j) ^ 2 ≤ ↑(Fintype.card G) / 4096) :
+  have J := FR09.Cert.linearization w e (Sum.elim a b);
+  have f := FR09.Cert.residual w e (Sum.elim a b);
+  have s := √↑(Fintype.card G);
+  ∃ P,
+    (∀ (x : FR09.Cert.Vec ι), J (P x) = x) ∧
+      (∀ (x : FR09.Cert.Vec ι), ‖P x‖ ≤ 2 / s * ‖x‖) ∧
+        (∀ (z : FR09.Cert.Vec κ), ‖z‖ ≤ 1 / 256 → J z = 0 → ∃ x, ‖x‖ ≤ s / 512 ∧ f (z + P x) = 0) ∧
+          ∀ (z r : FR09.Cert.Vec κ),
+            ‖z‖ ≤ 1 / 256 →
+              ‖r‖ ≤ 1 / 256 →
+                J z = 0 →
+                  J r = 0 →
+                    ∀ (x y : FR09.Cert.Vec ι),
+                      ‖x‖ ≤ s / 512 →
+                        ‖y‖ ≤ s / 512 →
+                          f (z + P x) = 0 →
+                            f (r + P y) = 0 →
+                              ‖x - y‖ ≤ s / 2 * ‖z - r‖ ∧
+                                ‖z - r‖ ≤ ‖z + P x - (r + P y)‖ ∧ ‖z + P x - (r + P y)‖ ≤ √(4 / 3) * ‖z - r‖
+'FR09.Cert.patch_of_gram_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.cyclic_grid {d : ℕ} [NeZero d] {a b : ZMod d → ℂ} (h : FR09.Admissible a b)
+  (h0 :
+    ∀ (i : FR09.Cert.Ind d),
+      |((FR09.Cert.cyclicReadout d).projection i) (FR09.corr a b ((FR09.Cert.cyclicReadout d).shift i))| ≤ 1 / 1024)
+  (C : Matrix (FR09.Cert.Ind d) (FR09.Cert.Free d) ℝ) (T : Matrix (FR09.Cert.Ind d) (FR09.Cert.Ind d) ℝ)
+  (hT : ∀ (i : FR09.Cert.Ind d), ∑ j, |FR09.Cert.gramError (↑d) C T i j| ≤ ↑d / 32) (S : ℝ) (hS : 0 < S)
+  (hn : 4096 * ↑(Fintype.card (FR09.Cert.Ind d)) * ↑(Fintype.card (FR09.Cert.Free d)) ≤ ↑d * S ^ 2)
+  (hCJ :
+    ∀ (i : FR09.Cert.Ind d) (j : FR09.Cert.Free d),
+      |C i j -
+            (FR09.Cert.linearPart (FR09.Cert.cyclicReadout d) (FR09.Cert.cyclicLayout d) (Sum.elim a b)
+                  (EuclideanSpace.single j 1)).ofLp
+              i| ≤
+        1 / S) :
+  FR09.ExistsETF d
+'FR09.Cert.cyclic_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.CheckTwo.grid_two : FR09.ExistsETF 2
+'FR09.Cert.CheckTwo.grid_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.CheckThree.grid_three : FR09.ExistsETF 3
+'FR09.Cert.CheckThree.grid_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.primeTest_sound {p : ℕ} (hp : FR09.Census.primeTest p = true) : Nat.Prime p
+'FR09.Census.primeTest_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.pp_sound {p k n : ℕ} (h : FR09.Census.pp p k n = true) : IsPrimePow n
+'FR09.Census.pp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.Route.sound (r : FR09.Census.Route) (d : ℕ) (h : r.ok d = true) : FR09.ExistsETF d
+'FR09.Census.Route.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.Batch.sound (b : FR09.Census.Batch) (lo hi : ℕ) (h : b.ok lo hi = true) :
+  b.dims.length = b.count ∧ b.dims.Nodup ∧ ∀ d ∈ b.dims, lo ≤ d ∧ d < hi ∧ FR09.ExistsETF d
+'FR09.Census.Batch.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.verified :
+  FR09.Census.dimensions.length = 6674 ∧
+    FR09.Census.dimensions.Nodup ∧ ∀ d ∈ FR09.Census.dimensions, 2 ≤ d ∧ d ≤ 8192 ∧ FR09.ExistsETF d
+'FR09.Census.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.available_quartic {n : ℕ} (hp : IsPrimePow n) (hr : n % 8 = 5) :
+  ∃ g, ‖g‖ = 1 ∧ g.re * g.im ≠ 0 ∧ FR09.QS.Available n g
+'FR09.QS.available_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.odd_quartic_etf {m b : ℕ} (hm : 2 ≤ m) (hp : IsPrimePow (2 * m - 1)) (hb : IsPrimePow b) (hr : b % 8 = 5) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, FR09.ExistsETF (m * b ^ (2 * k + 1))
+'FR09.odd_quartic_etf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.available_integral {n : ℕ} (hp : IsPrimePow n) (hr : n % 8 = 5) :
+  ∃ g, ‖g‖ = 1 ∧ g.re * g.im ≠ 0 ∧ (∃ z, (↑√↑n * g ^ 2).re = ↑z) ∧ FR09.QS.Available n g
+'FR09.QS.available_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.gap_of_integral {q : ℕ} {g : ℂ} (hu : ‖g‖ = 1) (hne : g.re * g.im ≠ 0) (hq : 0 < q) {z : ℤ}
+  (hz : (↑√↑q * g ^ 2).re = ↑z) : 1 ≤ 2 * √↑q * |g.re * g.im|
+'FR09.gap_of_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.quartic_inputs {q : ℕ} (hq : IsPrimePow q) (hr : q % 8 = 5) :
+  ∃ g p D e δ,
+    FR09.QS.Available q g ∧
+      0 < p ∧ p ≤ 1 ∧ |D| ≤ 1 ∧ e ^ 2 = 1 ∧ (√↑q)⁻¹ = p * δ ∧ δ ≤ 2 ∧ g.re * g.im = e * p ∧ D = g.re ^ 2 - g.im ^ 2
+'FR09.quartic_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Reg.regular_radius {L δ : ℝ} (hL : 3 ≤ L) (hd : 0 ≤ δ) :
+  ∃ z r Z R,
+    0 < z ∧
+      0 < Z ∧
+        0 < r ∧
+          R < 0 ∧
+            z ^ 2 + δ * r ^ 2 = 1 ∧
+              Z ^ 2 + δ * R ^ 2 = 1 ∧
+                L * z * r + Z * R = 0 ∧
+                  L * (r ^ 2 / z) ^ 2 + (R ^ 2 / Z) ^ 2 = L + 1 ∧
+                    0 < r ^ 3 * (1 + z ^ 2) * Z ^ 3 * (2 * Z ^ 2 - 1) - R ^ 3 * (1 + Z ^ 2) * z ^ 3 * (2 * z ^ 2 - 1)
+'FR09.Reg.regular_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Reg.Bounded.jacobian {L e δ z s r Z S R : ℝ} (p D : ℝ) (hL : 3 ≤ L) (hz : 0 < z) (hZ : 0 < Z) (hr : 0 < r)
+  (hR : R < 0) (he : e ^ 2 = 1) (hzr : z ^ 2 + δ * r ^ 2 = 1) (hZR : Z ^ 2 + δ * R ^ 2 = 1) (hs : z * s = e * r ^ 2)
+  (hS : Z * S = e * R ^ 2)
+  (hdet : 0 < r ^ 3 * (1 + z ^ 2) * Z ^ 3 * (2 * Z ^ 2 - 1) - R ^ 3 * (1 + Z ^ 2) * z ^ 3 * (2 * z ^ 2 - 1)) :
+  (FR09.Reg.Bounded.jac (0, FR09.Reg.Bounded.pack L p D e δ) (FR09.Reg.Bounded.vec z s r 0 Z S R 0)).IsInvertible
+'FR09.Reg.Bounded.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Reg.Bounded.local_solution (u : FR09.Reg.Bounded.Params) (ha : FR09.Reg.Bounded.admissible u) :
+  ∃ x,
+    ContDiffAt ℝ (↑⊤) x (0, u) ∧ ∀ᶠ (v : FR09.Reg.Bounded.Param) in nhds (0, u), FR09.Reg.Bounded.equations (v, x v) = 0
+'FR09.Reg.Bounded.local_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Reg.Bounded.uniform_eventual (C : ℝ) :
+  ∀ᶠ (h : ℝ) in nhds 0,
+    ∀ u ∈ Metric.closedBall 0 C ∩ {u | FR09.Reg.Bounded.admissible u}, ∃ x, FR09.Reg.Bounded.equations ((h, u), x) = 0
+'FR09.Reg.Bounded.uniform_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Reg.bounded (C : ℝ) :
+  ∃ a,
+    0 < a ∧
+      ∀ (L h p D e δ : ℝ),
+        3 ≤ L →
+          L ≤ C → 0 < h → h < a → 0 < p → p ≤ 1 → |D| ≤ 1 → e ^ 2 = 1 → h = p * δ → δ ≤ 2 → FR09.Reg.Sol L h p D e δ
+'FR09.Reg.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Rescale.jacobian {e ε D n m K l P c : ℝ} (he : e ^ 2 = 1) (hc : 0 < c) (hroot : n ^ 2 * K * c ^ 4 + m * c ^ 2 = 1)
+  (hK : 0 ≤ K) :
+  (FR09.Rescale.jac (0, FR09.Rescale.params e ε D n m K l P) (FR09.Rescale.base e ε n m K c)).IsInvertible
+'FR09.Rescale.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Rescale.local_solution (p : FR09.Rescale.Oct) (hp : FR09.Rescale.admissible (0, p)) :
+  ∃ x, ContDiffAt ℝ (↑⊤) x (0, p) ∧ ∀ᶠ (v : FR09.Rescale.Param) in nhds (0, p), FR09.Rescale.equations (v, x v) = 0
+'FR09.Rescale.local_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Rescale.uniform_small (R : ℝ) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (T e ε D n m K l P : ℝ),
+        |T| < δ →
+          ‖FR09.Rescale.params e ε D n m K l P‖ ≤ R →
+            e ^ 2 = 1 →
+              0 ≤ m →
+                0 ≤ K →
+                  n + m = 1 →
+                    l = m * P →
+                      (1 - K) * (1 - T ^ 2 * l ^ 2) = l ^ 2 * (1 + T ^ 2) →
+                        ∃ x, FR09.Rescale.system T e ε D n m K l P x = 0
+'FR09.Rescale.uniform_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Rescale.residual_identities (u v w e ε D m P : ℝ) (hu : u ≠ 0) (hv : v ≠ 0) (x : FR09.Rescale.Oct) :
+  have T := u ^ 2;
+  have n := v ^ 2;
+  have K := w ^ 2;
+  have l := m * P;
+  have L := 1 / T ^ 2;
+  have r := FR09.Rescale.original L e ε D (n * P) (T * m / n) (FR09.Rescale.recover u v w P x);
+  have s := FR09.Rescale.system T e ε D n m K l P x;
+  r.1.1.1 = s.1.1.1 ∧
+    r.1.1.2 = T ^ 3 * n * K * s.2.2.2 ∧
+      (1 - T ^ 2 * l ^ 2) * (r.1.2.1 - K * s.1.2.2) =
+          l ^ 2 * s.1.1.2 - ((1 - K) * (1 - T ^ 2 * l ^ 2) - l ^ 2 * (1 + T ^ 2)) ∧
+        r.1.2.2 = n * K / T * s.1.2.1 ∧
+          r.2.1.1 = L * s.1.1.2 ∧
+            r.2.1.2 = v ^ 3 * w / u * s.2.1.1 ∧ r.2.2.1 = u * P * w / v * s.2.2.1 ∧ r.2.2.2 = n * P * K * s.2.1.2
+'FR09.Rescale.residual_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Rescale.recover_solution {e ε D m P u v w : ℝ} {x : FR09.Rescale.Oct} (hu : u ≠ 0) (hv : v ≠ 0)
+  (hden : 1 - (u ^ 2) ^ 2 * (m * P) ^ 2 ≠ 0)
+  (hpar : (1 - w ^ 2) * (1 - (u ^ 2) ^ 2 * (m * P) ^ 2) = (m * P) ^ 2 * (1 + (u ^ 2) ^ 2))
+  (hsys : FR09.Rescale.system (u ^ 2) e ε D (v ^ 2) m (w ^ 2) (m * P) P x = 0) :
+  FR09.Rescale.original (1 / (u ^ 2) ^ 2) e ε D (v ^ 2 * P) (u ^ 2 * m / v ^ 2) (FR09.Rescale.recover u v w P x) = 0
+'FR09.Rescale.recover_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Rescale.sol_of_system {e D n m K l P T : ℝ} {x : FR09.Rescale.Oct} (ht : 0 < T) (hn : 0 < n) (hK : 0 ≤ K)
+  (hden : 1 - T ^ 2 * l ^ 2 ≠ 0) (hl : l = m * P) (hpar : (1 - K) * (1 - T ^ 2 * l ^ 2) = l ^ 2 * (1 + T ^ 2))
+  (hsys : FR09.Rescale.system T e 1 D n m K l P x = 0) :
+  FR09.Reg.Sol (1 / T ^ 2) (n * P * (T * m / n)) (n * P) D e (T * m / n)
+'FR09.Rescale.sol_of_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Reg.large :
+  ∃ C,
+    ∀ (L h p D e δ : ℝ),
+      C ≤ L → 0 < h → (L + 2) * h ^ 2 < 1 → 0 < p → p ≤ 1 → |D| ≤ 1 → e ^ 2 = 1 → h = p * δ → FR09.Reg.Sol L h p D e δ
+'FR09.Reg.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.small_h :
+  ∃ a,
+    0 < a ∧
+      ∀ (L h p D e δ : ℝ),
+        3 ≤ L →
+          0 < h →
+            h < a →
+              (L + 2) * h ^ 2 < 1 → 0 < p → p ≤ 1 → |D| ≤ 1 → e ^ 2 = 1 → h = p * δ → δ ≤ 2 → FR09.Reg.Sol L h p D e δ
+'FR09.small_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.signed_squares {g : ℂ} {t h z s p D e δ a b : ℝ} (hu : ‖g‖ = 1) (ht : t ^ 2 = δ) (hd : h = p * δ)
+  (he : g.re * g.im = e * p) (hD : D = g.re ^ 2 - g.im ^ 2) (hs : FR09.Reg.one h p D e δ z s a b) :
+  (h * s + z) ^ 2 + (t * (FR09.QS.coeffs g p a b).1) ^ 2 = 1 ∧
+    (h * s - z) ^ 2 + (t * (FR09.QS.coeffs g p a b).2) ^ 2 = 1
+'FR09.QS.signed_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.signed_balance {t h z s L p D e δ a b Z S A B : ℝ} (ht : t ^ 2 = δ) (hd : h = p * δ)
+  (hs : FR09.Reg.good L h p D e δ z s a b Z S A B) :
+  L * ((1 - h ^ 2) * s) ^ 2 + ((1 - h ^ 2) * S) ^ 2 = (L + 1) * (1 - h ^ 2) ∧
+    ∀ (j : ℝ),
+      j ^ 2 = 1 →
+        L * (z - h ^ 2 * s + j * t * (a + p * b)) ^ 2 + (Z - h ^ 2 * S + j * t * (A + p * B)) ^ 2 =
+            (L + 1) * (1 - h ^ 2) ∧
+          L * (-z - h ^ 2 * s + j * t * (a - p * b)) ^ 2 + (-Z - h ^ 2 * S + j * t * (A - p * B)) ^ 2 =
+            (L + 1) * (1 - h ^ 2)
+'FR09.QS.signed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.Model.signed_pair {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {K : G → G → ℂ} {f d : G → ℂ} {g : ℂ}
+  {r t h z s p D e δ a b Z S A B : ℝ} (m : FR09.QS.Model K f d g r) {N : ℕ} (hh : r * h = 1) (ht : t ^ 2 = δ)
+  (hd : h = p * δ) (he : g.re * g.im = e * p) (hD : D = g.re ^ 2 - g.im ^ 2)
+  (hs : FR09.Reg.good (↑N - 1) h p D e δ z s a b Z S A B) :
+  FR09.PhasePair (Matrix.circulant (FR09.QS.tone f h z s t (FR09.QS.coeffs g p a b)))
+    (Matrix.circulant (FR09.QS.tone f h Z S t (FR09.QS.coeffs g p A B))) N
+'FR09.QS.Model.signed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.QS.Available.signed {n N : ℕ} {g : ℂ} (ha : FR09.QS.Available n g) {h p D e δ : ℝ} (hh : √↑n * h = 1) (hp : 0 < p)
+  (hd : h = p * δ) (he : g.re * g.im = e * p) (hD : D = g.re ^ 2 - g.im ^ 2) (hs : FR09.Reg.Sol (↑N - 1) h p D e δ) :
+  ∃ G x x_1 A B, Fintype.card G = n ∧ FR09.PhasePair A B N
+'FR09.QS.Available.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.edge_pair {q N : ℕ} (hq : IsPrimePow q) (he : Even N) (hn : 2 < N) (hh : q = N + 1) : FR09.HasPair q N
+'FR09.edge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.HasPair.multiply.{u_1} {q m : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {X M : Matrix ι ι ℂ}
+  (hc : Fintype.card ι = 2 * m) (hm : 0 < m) (hX : FR09.Conference X) (hr : FR09.Reverses X M) (hq : 0 < q)
+  (ha : FR09.HasPair q (2 * m)) : FR09.ExistsETF (m * q)
+'FR09.HasPair.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.uniform_quartic :
+  ∃ Q, ∀ (q : ℕ), Q < q → IsPrimePow q → q % 8 = 5 → ∀ (N : ℕ), 2 < N → Even N → (FR09.HasPair q N ↔ N < q)
+'FR09.uniform_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.uniform_product :
+  ∃ Q,
+    ∀ (q : ℕ),
+      Q < q → IsPrimePow q → q % 8 = 5 → ∀ (m : ℕ), 2 ≤ m → IsPrimePow (2 * m - 1) → 2 * m < q → FR09.ExistsETF (m * q)
+'FR09.uniform_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.HasSkew.double {q : ℕ} (h : FR09.HasSkew q) : FR09.HasSkew (2 * q + 1)
+'FR09.HasSkew.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.HasSkew.odd_etf {q : ℕ} (h : FR09.HasSkew q) (hq : 3 ≤ q) : FR09.ExistsETF q
+'FR09.HasSkew.odd_etf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.HasSkew.product {m q : ℕ} (h : FR09.HasSkew q) (hm : 2 ≤ m) (hp : IsPrimePow (2 * m - 1)) (hb : 2 * m < q) :
+  FR09.ExistsETF (m * q)
+'FR09.HasSkew.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.skew_pp {q : ℕ} (hq : IsPrimePow q) (h : q % 4 = 3) : FR09.HasSkew q
+'FR09.skew_pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.SkewCore.double.{u_1} {G : Type u_1} [Fintype G] [DecidableEq G] {W : Matrix G G ℂ} (h : FR09.SkewCore W) :
+  FR09.SkewCore (FR09.SkewCore.doubled W)
+'FR09.SkewCore.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.pop_eq {n x : ℕ} (h : FR09.Bits.Valid n x) : x % 511 = ∑ j, FR09.Bits.bit x ↑j
+'FR09.Bits.pop_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.gram {n : ℕ} {skew : Bool} {w : ℕ → ℕ} (h : FR09.Bits.test n skew w = true) :
+  (FR09.Bits.H n w - 1) * (FR09.Bits.H n w - 1).conjTranspose = ↑n • 1 - FR09.allOne (Fin n)
+'FR09.Bits.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.square {n : ℕ} {skew : Bool} {w : ℕ → ℕ} (h : FR09.Bits.test n skew w = true) :
+  FR09.Bits.core n w skew * FR09.Bits.core n w skew = ↑n • 1 - FR09.allOne (Fin n)
+'FR09.Bits.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.skew_core {n : ℕ} {w : ℕ → ℕ} (h : FR09.Bits.test n true w = true) : FR09.HasSkew n
+'FR09.Bits.skew_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.graph {n : ℕ} {w : ℕ → ℕ} (h : FR09.Bits.test n false w = true) (hn : 1 ≤ n) : FR09.ExistsETF n
+'FR09.Bits.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.full {n : ℕ} {W : Matrix (Fin n) (Fin n) ℂ} (hh : W.conjTranspose = W) (hd : ∀ (i : Fin n), W i i = 0)
+  (hf : ∀ (i j : Fin n), i ≠ j → ‖W i j‖ = 1) (hr : W * FR09.allOne (Fin n) = 0)
+  (hs : W * W = ↑n • 1 - FR09.allOne (Fin n)) : FR09.Conference (FR09.Bits.bordered W)
+'FR09.Bits.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.half {n : ℕ} {w : ℕ → ℕ} {skew : Bool} {d : ℕ} (ht : FR09.Bits.test n skew w = true) (he : n + 1 = 2 * d) :
+  FR09.ExistsETF d
+'FR09.Bits.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.knownSkew_sound (n : ℕ) (hn : n ∈ FR09.Bits.knownSkew) : FR09.HasSkew n
+'FR09.Bits.knownSkew_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.knownDim_sound (n : ℕ) (hn : n ∈ FR09.Bits.knownDim) : FR09.ExistsETF n
+'FR09.Bits.knownDim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.etf245 : FR09.ExistsETF 245
+'FR09.Bits.etf245' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Bits.extendCheck {f : ℕ → Bool} {n k : ℕ} (h : FR09.Bits.check n f = true) (s : FR09.Bits.slice f n k = true) :
+  FR09.Bits.check (n + k) f = true
+'FR09.Bits.extendCheck' depends on axioms: [propext]
+FR09.Bits.checkedRows {n : ℕ} {skew : Bool} {w : ℕ → ℕ} (hn : n < 511)
+  (h : FR09.Bits.check n (FR09.Bits.signRow n skew w) = true) : FR09.Bits.test n skew w = true
+'FR09.Bits.checkedRows' depends on axioms: [propext, Classical.choice]
+FR09.Census.Skew.sound (s : FR09.Census.Skew) (q : ℕ) (h : s.ok q = true) : FR09.HasSkew q
+'FR09.Census.Skew.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.frame {d k : ℕ} [NeZero d] {a b : FR09.Orbit.Group d → ℂ} {A B : FR09.Orbit.Row d k}
+  {s : Fin k → FR09.Orbit.Group d} {im : Fin k → Bool} (hd : d ≤ 512) (hk : k ≤ 64) (hr : FR09.Orbit.Ready a b A B s im)
+  (hc : FR09.Orbit.Covers a b A B s im) : FR09.ExistsETF d
+'FR09.Orbit.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.Input.residue_eq (v : FR09.Orbit.Input) [NeZero v.d] (i : Fin v.k) :
+  FR09.Orbit.part (v.imag i) (FR09.corr v.a v.b (v.shift i)) = ↑(v.residue ↑i) / ↑(v.D * v.D)
+'FR09.Orbit.Input.residue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.Input.jacNumer_eq (v : FR09.Orbit.Input) [NeZero v.d] (i l : Fin v.k) :
+  FR09.Orbit.part (v.imag i) (FR09.Orbit.deriv v.a v.AA (v.shift i) l + FR09.Orbit.deriv v.b v.BB (v.shift i) l) =
+    ↑(v.jacNumer ↑i ↑l) / ↑(v.D * v.D * v.E)
+'FR09.Orbit.Input.jacNumer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.Input.jacError_eq (v : FR09.Orbit.Input) [NeZero v.d] (hd : 0 < v.D) (he : 0 < v.E) (i l : Fin v.k) :
+  (FR09.Orbit.part (v.imag i) (FR09.Orbit.deriv v.a v.AA (v.shift i) l + FR09.Orbit.deriv v.b v.BB (v.shift i) l) -
+      if i = l then 1 else 0) =
+    ↑(v.jacError ↑i ↑l) / ↑(v.D * v.D * v.E)
+'FR09.Orbit.Input.jacError_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.Input.ready (v : FR09.Orbit.Input) [NeZero v.d] (h : v.readyOK = true) :
+  FR09.Orbit.Ready v.a v.b v.AA v.BB v.shift v.imag
+'FR09.Orbit.Input.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.Input.covers (v : FR09.Orbit.Input) [NeZero v.d] (h : v.coverOK = true) :
+  FR09.Orbit.Covers v.a v.b v.AA v.BB v.shift v.imag
+'FR09.Orbit.Input.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.etf77 : FR09.ExistsETF 77
+'FR09.Orbit.etf77' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.etf209 : FR09.ExistsETF 209
+'FR09.Orbit.etf209' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.etf253 : FR09.ExistsETF 253
+'FR09.Orbit.etf253' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.etf259 : FR09.ExistsETF 259
+'FR09.Orbit.etf259' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.etf185 : FR09.ExistsETF 185
+'FR09.Orbit.etf185' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.etf267 : FR09.ExistsETF 267
+'FR09.Orbit.etf267' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.interval (d : ℕ) (hl : 2 ≤ d) (hu : d ≤ 290) : FR09.ExistsETF d
+'FR09.Census.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.square_zero.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [CompleteSpace E] (F : E → E) (J M : E →ₗ[ℝ] E) (D a b K r : ℝ) (hD : 0 ≤ D) (hb : 0 ≤ b) (hK : 0 ≤ K) (hr : 0 < r)
+  (ha : ‖M (F 0)‖ ≤ a) (he : ∀ (x : E), ‖x - M (J x)‖ ≤ b * ‖x‖) (hm : ∀ (x : E), ‖M x‖ ≤ K * ‖x‖)
+  (hF : ∀ (x y : E), ‖F x - F y - J (x - y)‖ ≤ 16 * D * (‖x‖ + ‖y‖) * ‖x - y‖)
+  (hself : a + b * r + 16 * D * K * r ^ 2 < r) (hcon : b + 32 * D * K * r < 1) : ∃ x, ‖x‖ ≤ r ∧ F x = 0
+'FR09.Cert.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.selected_bound {d : ℕ} [NeZero d] (c : FR09.Cert.Selection d) (x : FR09.Cert.SupPoint d) :
+  ‖(FR09.Cert.cyclicLayout d).expand ((FR09.Cert.restrictTo c) x)‖ ≤ √(2 * ↑d) * ‖x‖
+'FR09.Cert.selected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.square_secant {d : ℕ} [NeZero d] {a b : ZMod d → ℂ} (h : FR09.Admissible a b) (c : FR09.Cert.Selection d)
+  (x y : FR09.Cert.SupPoint d) :
+  ‖FR09.Cert.squareSystem a b c x - FR09.Cert.squareSystem a b c y - (FR09.Cert.squareLinear a b c) (x - y)‖ ≤
+    16 * ↑d * (‖x‖ + ‖y‖) * ‖x - y‖
+'FR09.Cert.square_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.frame_of_square {d : ℕ} [NeZero d] {a b : ZMod d → ℂ} (h : FR09.Admissible a b) (c : FR09.Cert.Selection d)
+  (M : FR09.Cert.SupPoint d →ₗ[ℝ] FR09.Cert.SupPoint d) (a₀ b₀ K r : ℝ) (hb : 0 ≤ b₀) (hK : 0 ≤ K) (hr : 0 < r)
+  (ha : ‖M (FR09.Cert.squareSystem a b c 0)‖ ≤ a₀)
+  (he : ∀ (x : FR09.Cert.SupPoint d), ‖x - M ((FR09.Cert.squareLinear a b c) x)‖ ≤ b₀ * ‖x‖)
+  (hm : ∀ (x : FR09.Cert.SupPoint d), ‖M x‖ ≤ K * ‖x‖) (hself : a₀ + b₀ * r + 16 * ↑d * K * r ^ 2 < r)
+  (hcon : b₀ + 32 * ↑d * K * r < 1) : FR09.ExistsETF d
+'FR09.Cert.frame_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.intersection {ι : Type} [Fintype ι] [DecidableEq ι] {W : Matrix ι ι ℂ} {m : ℕ} (h : FR09.SkewCore W)
+  (hc : Fintype.card ι = 4 * m + 3) (x y : ι) (f : Fin 3 → Fin 3 → ℂ) :
+  ∑ z, f (FR09.Two.rel W x z) (FR09.Two.rel W y z) = ∑ i, ∑ j, ↑(FR09.Two.count m (FR09.Two.rel W x y) i j) * f i j
+'FR09.Two.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.rel_rev {ι : Type} [Fintype ι] [DecidableEq ι] {W : Matrix ι ι ℂ} (h : FR09.SkewCore W) (x y : ι) :
+  FR09.Two.rel W y x = FR09.Two.rev (FR09.Two.rel W x y)
+'FR09.Two.rel_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.frame {m n : ℕ} (hp : FR09.HasSkew (4 * m + 3)) (hq : FR09.HasSkew (4 * n + 3)) {a b : FR09.Two.Idx → ℂ}
+  (ha : FR09.Two.Good a b) (hz : ∀ (t : FR09.Two.Idx), t ≠ 0 → FR09.Two.total m n a b t = 0) :
+  FR09.ExistsETF ((4 * m + 3) * (4 * n + 3))
+'FR09.Two.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.solve {m n : ℕ} {a b : FR09.Two.Idx → ℂ} {A B : FR09.Two.Dir} (hd : (4 * m + 3) * (4 * n + 3) ≤ 1000000)
+  (h : FR09.Two.Ready m n a b A B) :
+  ∃ u v, FR09.Two.Good u v ∧ ∀ (t : FR09.Two.Idx), t ≠ 0 → FR09.Two.total m n u v t = 0
+'FR09.Two.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.reflected (m n : ℕ) (a b : FR09.Two.Idx → ℂ) (t : FR09.Two.Idx) :
+  FR09.Two.total m n a b (FR09.Two.opp t) = star (FR09.Two.total m n a b t)
+'FR09.Two.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.Input.residue_eq (v : FR09.Two.Input) (i : Fin 8) :
+  FR09.Orbit.part (FR09.Two.imag ↑i) (FR09.Two.total v.m v.n v.a v.b (FR09.Two.shift ↑i)) =
+    ↑(v.residue ↑i) / ↑(v.D * v.D)
+'FR09.Two.Input.residue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.Input.jacNumer_eq (v : FR09.Two.Input) (i l : Fin 8) :
+  FR09.Orbit.part (FR09.Two.imag ↑i)
+      (FR09.Two.deriv v.m v.n v.a v.AA (FR09.Two.shift ↑i) l + FR09.Two.deriv v.m v.n v.b v.BB (FR09.Two.shift ↑i) l) =
+    ↑(v.jacNumer ↑i ↑l) / ↑(v.D * v.D * v.E)
+'FR09.Two.Input.jacNumer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.Input.jacError_eq (v : FR09.Two.Input) (hd : 0 < v.D) (he : 0 < v.E) (i l : Fin 8) :
+  (FR09.Orbit.part (FR09.Two.imag ↑i)
+        (FR09.Two.deriv v.m v.n v.a v.AA (FR09.Two.shift ↑i) l +
+          FR09.Two.deriv v.m v.n v.b v.BB (FR09.Two.shift ↑i) l) -
+      if i = l then 1 else 0) =
+    ↑(v.jacError ↑i ↑l) / ↑(v.D * v.D * v.E)
+'FR09.Two.Input.jacError_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.Input.ready (v : FR09.Two.Input) (h : v.readyOK = true) : FR09.Two.Ready v.m v.n v.a v.b v.AA v.BB
+'FR09.Two.Input.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.of_input (v : FR09.Two.Input) (h : v.readyOK = true) (hd : (4 * v.m + 3) * (4 * v.n + 3) ≤ 1000000)
+  (hp : FR09.HasSkew (4 * v.m + 3)) (hq : FR09.HasSkew (4 * v.n + 3)) : FR09.ExistsETF ((4 * v.m + 3) * (4 * v.n + 3))
+'FR09.Two.of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.primes (v : FR09.Two.Input) (h : v.readyOK = true) (hd : (4 * v.m + 3) * (4 * v.n + 3) ≤ 1000000)
+  (hp : FR09.Census.primeTest (4 * v.m + 3) = true) (hq : FR09.Census.primeTest (4 * v.n + 3) = true) :
+  FR09.ExistsETF ((4 * v.m + 3) * (4 * v.n + 3))
+'FR09.Two.primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.verified :
+  FR09.Two.casesList.length = 71 ∧
+    FR09.Two.casesList.Nodup ∧ ∀ d ∈ FR09.Two.casesList, 4096 < d ∧ d ≤ 8192 ∧ FR09.ExistsETF d
+'FR09.Two.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.separate : (FR09.Census.dimensions.all fun d => !FR09.Census.marked d) = true
+'FR09.Census.separate' does not depend on any axioms
+FR09.Census.extra :
+  FR09.Census.additions.Nodup ∧
+    FR09.Census.additions.all FR09.Census.marked = true ∧
+      ∀ d ∈ FR09.Census.additions, 2 ≤ d ∧ d ≤ 8192 ∧ FR09.ExistsETF d
+'FR09.Census.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.all_verified :
+  FR09.Census.combined.length = 6751 ∧
+    FR09.Census.combined.Nodup ∧ ∀ d ∈ FR09.Census.combined, 2 ≤ d ∧ d ≤ 8192 ∧ FR09.ExistsETF d
+'FR09.Census.all_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4169 : FR09.ExistsETF 4169
+'FR09.Two.etf4169' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4213 : FR09.ExistsETF 4213
+'FR09.Two.etf4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4393 : FR09.ExistsETF 4393
+'FR09.Two.etf4393' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4429 : FR09.ExistsETF 4429
+'FR09.Two.etf4429' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4577 : FR09.ExistsETF 4577
+'FR09.Two.etf4577' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4601 : FR09.ExistsETF 4601
+'FR09.Two.etf4601' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4609 : FR09.ExistsETF 4609
+'FR09.Two.etf4609' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4661 : FR09.ExistsETF 4661
+'FR09.Two.etf4661' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4741 : FR09.ExistsETF 4741
+'FR09.Two.etf4741' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4757 : FR09.ExistsETF 4757
+'FR09.Two.etf4757' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4829 : FR09.ExistsETF 4829
+'FR09.Two.etf4829' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4841 : FR09.ExistsETF 4841
+'FR09.Two.etf4841' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4853 : FR09.ExistsETF 4853
+'FR09.Two.etf4853' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4873 : FR09.ExistsETF 4873
+'FR09.Two.etf4873' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf4897 : FR09.ExistsETF 4897
+'FR09.Two.etf4897' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5029 : FR09.ExistsETF 5029
+'FR09.Two.etf5029' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5093 : FR09.ExistsETF 5093
+'FR09.Two.etf5093' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5129 : FR09.ExistsETF 5129
+'FR09.Two.etf5129' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5221 : FR09.ExistsETF 5221
+'FR09.Two.etf5221' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5269 : FR09.ExistsETF 5269
+'FR09.Two.etf5269' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5293 : FR09.ExistsETF 5293
+'FR09.Two.etf5293' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5357 : FR09.ExistsETF 5357
+'FR09.Two.etf5357' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5401 : FR09.ExistsETF 5401
+'FR09.Two.etf5401' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5461 : FR09.ExistsETF 5461
+'FR09.Two.etf5461' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5489 : FR09.ExistsETF 5489
+'FR09.Two.etf5489' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5533 : FR09.ExistsETF 5533
+'FR09.Two.etf5533' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5561 : FR09.ExistsETF 5561
+'FR09.Two.etf5561' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5609 : FR09.ExistsETF 5609
+'FR09.Two.etf5609' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5633 : FR09.ExistsETF 5633
+'FR09.Two.etf5633' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5753 : FR09.ExistsETF 5753
+'FR09.Two.etf5753' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5773 : FR09.ExistsETF 5773
+'FR09.Two.etf5773' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5893 : FR09.ExistsETF 5893
+'FR09.Two.etf5893' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf5969 : FR09.ExistsETF 5969
+'FR09.Two.etf5969' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6017 : FR09.ExistsETF 6017
+'FR09.Two.etf6017' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6077 : FR09.ExistsETF 6077
+'FR09.Two.etf6077' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6157 : FR09.ExistsETF 6157
+'FR09.Two.etf6157' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6193 : FR09.ExistsETF 6193
+'FR09.Two.etf6193' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6233 : FR09.ExistsETF 6233
+'FR09.Two.etf6233' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6281 : FR09.ExistsETF 6281
+'FR09.Two.etf6281' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6313 : FR09.ExistsETF 6313
+'FR09.Two.etf6313' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6457 : FR09.ExistsETF 6457
+'FR09.Two.etf6457' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6493 : FR09.ExistsETF 6493
+'FR09.Two.etf6493' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6509 : FR09.ExistsETF 6509
+'FR09.Two.etf6509' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6533 : FR09.ExistsETF 6533
+'FR09.Two.etf6533' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6557 : FR09.ExistsETF 6557
+'FR09.Two.etf6557' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6677 : FR09.ExistsETF 6677
+'FR09.Two.etf6677' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6809 : FR09.ExistsETF 6809
+'FR09.Two.etf6809' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6901 : FR09.ExistsETF 6901
+'FR09.Two.etf6901' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf6941 : FR09.ExistsETF 6941
+'FR09.Two.etf6941' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7009 : FR09.ExistsETF 7009
+'FR09.Two.etf7009' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7061 : FR09.ExistsETF 7061
+'FR09.Two.etf7061' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7073 : FR09.ExistsETF 7073
+'FR09.Two.etf7073' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7097 : FR09.ExistsETF 7097
+'FR09.Two.etf7097' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7117 : FR09.ExistsETF 7117
+'FR09.Two.etf7117' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7153 : FR09.ExistsETF 7153
+'FR09.Two.etf7153' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7169 : FR09.ExistsETF 7169
+'FR09.Two.etf7169' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7181 : FR09.ExistsETF 7181
+'FR09.Two.etf7181' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7249 : FR09.ExistsETF 7249
+'FR09.Two.etf7249' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7313 : FR09.ExistsETF 7313
+'FR09.Two.etf7313' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7493 : FR09.ExistsETF 7493
+'FR09.Two.etf7493' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7513 : FR09.ExistsETF 7513
+'FR09.Two.etf7513' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7601 : FR09.ExistsETF 7601
+'FR09.Two.etf7601' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7613 : FR09.ExistsETF 7613
+'FR09.Two.etf7613' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7661 : FR09.ExistsETF 7661
+'FR09.Two.etf7661' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7697 : FR09.ExistsETF 7697
+'FR09.Two.etf7697' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7729 : FR09.ExistsETF 7729
+'FR09.Two.etf7729' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7849 : FR09.ExistsETF 7849
+'FR09.Two.etf7849' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7981 : FR09.ExistsETF 7981
+'FR09.Two.etf7981' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf7997 : FR09.ExistsETF 7997
+'FR09.Two.etf7997' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf8129 : FR09.ExistsETF 8129
+'FR09.Two.etf8129' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Two.etf8173 : FR09.ExistsETF 8173
+'FR09.Two.etf8173' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.inner_column {d : ℕ} (V : Matrix (Fin d) (Fin (2 * d)) ℂ) (i j : Fin (2 * d)) :
+  inner ℂ (FR09.columns V i) (FR09.columns V j) = (V.conjTranspose * V) i j
+'FR09.inner_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.operator_column {d : ℕ} (V : Matrix (Fin d) (Fin (2 * d)) ℂ) (x : FR09.Ambient d) (k : Fin d) :
+  (∑ i, inner ℂ (FR09.columns V i) x • FR09.columns V i).ofLp k = (V * V.conjTranspose).mulVec x.ofLp k
+'FR09.operator_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.vector_iff_matrix {d : ℕ} (V : Matrix (Fin d) (Fin (2 * d)) ℂ) : FR09.VectorETF (FR09.columns V) ↔ FR09.ETF V
+'FR09.vector_iff_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.vectors_iff {d : ℕ} : (∃ v, FR09.VectorETF v) ↔ FR09.ExistsETF d
+'FR09.vectors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.vectors_iff_conference {d : ℕ} (hd : 1 ≤ d) : (∃ v, FR09.VectorETF v) ↔ ∃ C, FR09.Conference C
+'FR09.vectors_iff_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.conjecture_iff_vectors : FR09.Conjecture ↔ ∀ (d : ℕ), 2 ≤ d → ∃ v, FR09.VectorETF v
+'FR09.conjecture_iff_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.forbidden_multiplier {d p q : ℕ} [NeZero d] (hd : d = p * q) (hp : Nat.Prime p) (h3 : 3 ≤ p) (hdiv : p ∣ q)
+  {a b : ZMod d → ℂ} (hab : FR09.Admissible a b) (ha : ∀ (j : ZMod d), a ((1 + ↑q) * j) = a j)
+  (hb : ∀ (j : ZMod d), b ((1 + ↑q) * j) = b j) : ↑q ≠ 0 ∧ FR09.corr a b ↑q ≠ 0
+'FR09.forbidden_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.Reduction.jacobian_entry.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G]
+  [AddCommGroup G] [Fintype κ] (w : FR09.Cert.Reduction G κ ι) [DecidableEq κ] (z : G ⊕ G → ℂ) (i : ι) (j : κ) :
+  w.jacobian z i j = (w.linearPart z (EuclideanSpace.single j 1)).ofLp i
+'FR09.Cert.Reduction.jacobian_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.Reduction.frame_of_zero.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G]
+  [AddCommGroup G] [Fintype κ] (w : FR09.Cert.Reduction G κ ι) {a b : G → ℂ} (hab : FR09.Admissible a b)
+  (hsep : w.Separates a b) {x : FR09.Cert.Vec κ} (hx : w.residual (Sum.elim a b) x = 0) :
+  FR09.ExistsETF (Fintype.card G)
+'FR09.Cert.Reduction.frame_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.Reduction.secant.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G] [AddCommGroup G]
+  [Fintype κ] [Fintype ι] (w : FR09.Cert.Reduction G κ ι) {z : G ⊕ G → ℂ} (hz : ∀ (j : G ⊕ G), ‖z j‖ ≤ 1)
+  (x y : FR09.Cert.Vec κ) :
+  ‖w.residual z x - w.residual z y - w.linearPart z (x - y)‖ ≤
+    16 * ↑(Fintype.card G) * √↑(Fintype.card ι) * (‖x‖ + ‖y‖) * ‖x - y‖
+'FR09.Cert.Reduction.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.zero_of_reduced_gram.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G] [AddCommGroup G]
+  [Fintype κ] [Fintype ι] [DecidableEq ι] [DecidableEq κ] {a b : G → ℂ} (hab : FR09.Admissible a b)
+  (w : FR09.Cert.Reduction G κ ι) (hk : 0 < Fintype.card ι) {h : ℝ} (hh : 0 < h)
+  (h0 :
+    ∀ (i : ι), |(w.projection i) (FR09.corr a b (w.shift i))| ≤ h ^ 2 / (1024 * ↑(Fintype.card G) * ↑(Fintype.card ι)))
+  (C : Matrix ι κ ℝ) (T : Matrix ι ι ℝ) (hT : ∀ (i : ι), ∑ j, |FR09.Cert.gramError (h ^ 2) C T i j| ≤ h ^ 2 / 32)
+  (hCJ : ∑ i, ∑ j, (C i j - w.jacobian (Sum.elim a b) i j) ^ 2 ≤ h ^ 2 / 4096) :
+  ∃ x, ‖x‖ ≤ h / (128 * ↑(Fintype.card G) * √↑(Fintype.card ι)) ∧ w.residual (Sum.elim a b) x = 0
+'FR09.Cert.zero_of_reduced_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.frame_of_reduced_gram_certificate.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G]
+  [AddCommGroup G] [Fintype κ] [Fintype ι] [DecidableEq ι] [DecidableEq κ] {a b : G → ℂ} (hab : FR09.Admissible a b)
+  (w : FR09.Cert.Reduction G κ ι) (hsep : w.Separates a b) (hk : 0 < Fintype.card ι) {h : ℝ} (hh : 0 < h)
+  (h0 :
+    ∀ (i : ι), |(w.projection i) (FR09.corr a b (w.shift i))| ≤ h ^ 2 / (1024 * ↑(Fintype.card G) * ↑(Fintype.card ι)))
+  (C : Matrix ι κ ℝ) (T : Matrix ι ι ℝ) (hT : ∀ (i : ι), ∑ j, |FR09.Cert.gramError (h ^ 2) C T i j| ≤ h ^ 2 / 32)
+  (hCJ : ∑ i, ∑ j, (C i j - w.jacobian (Sum.elim a b) i j) ^ 2 ≤ h ^ 2 / 4096) : FR09.ExistsETF (Fintype.card G)
+'FR09.Cert.frame_of_reduced_gram_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cert.frame_of_reduced_grid.{u_1, u_2, u_3} {G : Type u_1} {κ : Type u_2} {ι : Type u_3} [Fintype G]
+  [AddCommGroup G] [Fintype κ] [Fintype ι] [DecidableEq ι] [DecidableEq κ] {a b : G → ℂ} (hab : FR09.Admissible a b)
+  (w : FR09.Cert.Reduction G κ ι) (hsep : w.Separates a b) (hk : 0 < Fintype.card ι) {h : ℝ} (hh : 0 < h)
+  (h0 :
+    ∀ (i : ι), |(w.projection i) (FR09.corr a b (w.shift i))| ≤ h ^ 2 / (1024 * ↑(Fintype.card G) * ↑(Fintype.card ι)))
+  (C : Matrix ι κ ℝ) (T : Matrix ι ι ℝ) (hT : ∀ (i : ι), ∑ j, |FR09.Cert.gramError (h ^ 2) C T i j| ≤ h ^ 2 / 32)
+  (S : ℝ) (hS : 0 < S) (hn : 4096 * ↑(Fintype.card ι) * ↑(Fintype.card κ) ≤ h ^ 2 * S ^ 2)
+  (hCJ : ∀ (i : ι) (j : κ), |C i j - (w.linearPart (Sum.elim a b) (EuclideanSpace.single j 1)).ofLp i| ≤ 1 / S) :
+  FR09.ExistsETF (Fintype.card G)
+'FR09.Cert.frame_of_reduced_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.mem_mask (l : List ℕ) (d a : ℕ) : (FR09.Census.mask l a).testBit d = true ↔ a.testBit d = true ∨ d ∈ l
+'FR09.Census.mem_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.complete_mask :
+  FR09.Census.testAll (FR09.Census.mask FR09.Census.combined (FR09.Census.mask FR09.Census.needed 0)) = true
+'FR09.Census.complete_mask' depends on axioms: [propext, Classical.choice]
+FR09.Census.split_range (d : ℕ) (hd : 2 ≤ d) (hu : d ≤ 8192) (ho : Odd d) :
+  d ∈ FR09.Census.combined ∨ d ∈ FR09.Census.needed
+'FR09.Census.split_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.up_to_8192_iff :
+  (∀ (d : ℕ), 2 ≤ d → d ≤ 8192 → FR09.ExistsETF d) ↔ ∀ d ∈ FR09.Census.needed, FR09.ExistsETF d
+'FR09.Census.up_to_8192_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.vector_interval (d : ℕ) (hd : 2 ≤ d) (hu : d ≤ 290) : ∃ v, FR09.VectorETF v
+'FR09.Census.vector_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.vector_list (d : ℕ) (hm : d ∈ FR09.Census.combined) : ∃ v, FR09.VectorETF v
+'FR09.Census.vector_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.remaining_cases : ∃ Q, FR09.Conjecture ↔ ∀ (d : ℕ), FR09.Remaining Q d → FR09.ExistsETF d
+'FR09.remaining_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.tag_neg {F : Type} [Field F] [Fintype F] [DecidableEq F] (x : F) :
+  FR09.Cross.tag (-x) = FR09.Cross.rev (Fintype.card F) (FR09.Cross.tag x)
+'FR09.Cross.tag_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.intersection {F : Type} [Field F] [Fintype F] [DecidableEq F] (ho : Odd (Fintype.card F)) (x y : F)
+  (f : Fin 3 → Fin 3 → ℂ) :
+  ∑ z, f (FR09.Cross.tag (x - z)) (FR09.Cross.tag (y - z)) =
+    ∑ i, ∑ j, ↑(FR09.Cross.count (Fintype.card F) (FR09.Cross.tag (x - y)) i j) * f i j
+'FR09.Cross.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.frame {p q : ℕ} (hp : IsPrimePow p) (hq : IsPrimePow q) (hop : Odd p) (hoq : Odd q)
+  {a b : FR09.Cross.Idx → ℂ} (h : FR09.Cross.Good p q a b)
+  (hz : ∀ (t : FR09.Cross.Idx), t ≠ 0 → FR09.Cross.total p q a b t = 0) : FR09.ExistsETF (p * q)
+'FR09.Cross.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.count_symm (r : ℕ) (x y z : Fin 3) : FR09.Cross.count r (FR09.Cross.rev r x) y z = FR09.Cross.count r x z y
+'FR09.Cross.count_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.weight_symm (m n : ℕ) (t i j : FR09.Cross.Idx) :
+  FR09.Cross.weight m n (FR09.Cross.opp m n t) i j = FR09.Cross.weight m n t j i
+'FR09.Cross.weight_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.reflected (m n : ℕ) (a b : FR09.Cross.Idx → ℂ) (t : FR09.Cross.Idx) :
+  FR09.Cross.total m n a b (FR09.Cross.opp m n t) = star (FR09.Cross.total m n a b t)
+'FR09.Cross.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.covers {m n : ℕ} (ho : m % 4 = 3 ∨ n % 4 ≠ 3) (s : FR09.Cross.Idx) :
+  s ≠ 0 →
+    ∃ i,
+      (s = FR09.Cross.shift m n ↑i ∨ s = FR09.Cross.opp m n (FR09.Cross.shift m n ↑i)) ∧
+        FR09.Cross.imag m n ↑i = false ∧
+          (FR09.Cross.opp m n (FR09.Cross.shift m n ↑i) = FR09.Cross.shift m n ↑i ∨
+            ∃ j, FR09.Cross.imag m n ↑j = true ∧ FR09.Cross.shift m n ↑j = FR09.Cross.shift m n ↑i)
+'FR09.Cross.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.solve {m n : ℕ} {a b : FR09.Cross.Idx → ℂ} {A B : FR09.Cross.Dir} (hd : m * n ≤ 1000000) (hm : 1 < m)
+  (hn : 1 < n) (ho : m % 4 = 3 ∨ n % 4 ≠ 3) (h : FR09.Cross.Ready m n a b A B) :
+  ∃ u v, FR09.Cross.Good m n u v ∧ ∀ (t : FR09.Cross.Idx), t ≠ 0 → FR09.Cross.total m n u v t = 0
+'FR09.Cross.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.Input.residue_eq (v : FR09.Cross.Input) (i : Fin 8) :
+  FR09.Orbit.part (FR09.Cross.imag v.m v.n ↑i) (FR09.Cross.total v.m v.n v.a v.b (FR09.Cross.shift v.m v.n ↑i)) =
+    ↑(v.residue ↑i) / ↑(v.D * v.D)
+'FR09.Cross.Input.residue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.Input.jacNumer_eq (v : FR09.Cross.Input) (i l : Fin 8) :
+  FR09.Orbit.part (FR09.Cross.imag v.m v.n ↑i)
+      (FR09.Cross.deriv v.m v.n v.a v.AA (FR09.Cross.shift v.m v.n ↑i) l +
+        FR09.Cross.deriv v.m v.n v.b v.BB (FR09.Cross.shift v.m v.n ↑i) l) =
+    ↑(v.jacNumer ↑i ↑l) / ↑(v.D * v.D * v.E)
+'FR09.Cross.Input.jacNumer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.Input.jacError_eq (v : FR09.Cross.Input) (hd : 0 < v.D) (he : 0 < v.E) (i l : Fin 8) :
+  (FR09.Orbit.part (FR09.Cross.imag v.m v.n ↑i)
+        (FR09.Cross.deriv v.m v.n v.a v.AA (FR09.Cross.shift v.m v.n ↑i) l +
+          FR09.Cross.deriv v.m v.n v.b v.BB (FR09.Cross.shift v.m v.n ↑i) l) -
+      if i = l then 1 else 0) =
+    ↑(v.jacError ↑i ↑l) / ↑(v.D * v.D * v.E)
+'FR09.Cross.Input.jacError_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.Input.ready (v : FR09.Cross.Input) (h : v.readyOK = true) : FR09.Cross.Ready v.m v.n v.a v.b v.AA v.BB
+'FR09.Cross.Input.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.of_input (v : FR09.Cross.Input) (h : v.readyOK = true) {p e q f : ℕ} (hp : FR09.Census.pp p e v.m = true)
+  (hq : FR09.Census.pp q f v.n = true)
+  (hsize : 1 < v.m ∧ 1 < v.n ∧ v.m * v.n ≤ 1000000 ∧ v.m % 2 = 1 ∧ v.n % 2 = 1 ∧ (v.m % 4 = 3 ∨ v.n % 4 ≠ 3)) :
+  FR09.ExistsETF (v.m * v.n)
+'FR09.Cross.of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.passed : FR09.Cross.Passed FR09.Cross.casesList
+'FR09.Cross.passed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.verified :
+  FR09.Cross.casesList.length = 556 ∧
+    FR09.Cross.casesList.Nodup ∧ ∀ d ∈ FR09.Cross.casesList, 2 ≤ d ∧ d ≤ 8192 ∧ FR09.ExistsETF d
+'FR09.Cross.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.etf377 : FR09.ExistsETF 377
+'FR09.Orbit.etf377' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Orbit.etf483 : FR09.ExistsETF 483
+'FR09.Orbit.etf483' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.known_frame (d : ℕ) (hd : d ∈ FR09.Census.known) : FR09.ExistsETF d
+'FR09.Census.known_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.valid_mask : FR09.Census.valid (FR09.Census.mask FR09.Census.known 0) = true
+'FR09.Census.valid_mask' depends on axioms: [propext, Classical.choice]
+FR09.Census.included (d : ℕ) (hu : d ≤ 8192) (hk : FR09.Census.keep d = true) : FR09.ExistsETF d
+'FR09.Census.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.final_list :
+  FR09.Census.catalogue.length = 7624 ∧
+    FR09.Census.catalogue.Nodup ∧ ∀ d ∈ FR09.Census.catalogue, 2 ≤ d ∧ d ≤ 8192 ∧ FR09.ExistsETF d
+'FR09.Census.final_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.extended_interval (d : ℕ) (hd : 2 ≤ d) (hu : d ≤ 532) : FR09.ExistsETF d
+'FR09.Census.extended_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.extended_vectors (d : ℕ) (hd : 2 ≤ d) (hu : d ≤ 532) : ∃ v, FR09.VectorETF v
+'FR09.Census.extended_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.catalogue_vectors (d : ℕ) (hd : d ∈ FR09.Census.catalogue) : ∃ v, FR09.VectorETF v
+'FR09.Census.catalogue_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Census.residual_count :
+  FR09.Census.residualCases.length = 437 ∧
+    FR09.Census.residualCases.Nodup ∧
+      (FR09.Census.residualCases.all fun d => decide (533 ≤ d ∧ d ≤ 8192 ∧ d % 2 = 1) && !FR09.Census.keep d) = true
+'FR09.Census.residual_count' depends on axioms: [propext, Classical.choice]
+FR09.Census.extended_iff :
+  (∀ (d : ℕ), 2 ≤ d → d ≤ 8192 → FR09.ExistsETF d) ↔ ∀ d ∈ FR09.Census.residualCases, FR09.ExistsETF d
+'FR09.Census.extended_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf291 : FR09.ExistsETF 291
+'FR09.Cross.etf291' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf299 : FR09.ExistsETF 299
+'FR09.Cross.etf299' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf305 : FR09.ExistsETF 305
+'FR09.Cross.etf305' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf323 : FR09.ExistsETF 323
+'FR09.Cross.etf323' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf325 : FR09.ExistsETF 325
+'FR09.Cross.etf325' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf341 : FR09.ExistsETF 341
+'FR09.Cross.etf341' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf363 : FR09.ExistsETF 363
+'FR09.Cross.etf363' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf371 : FR09.ExistsETF 371
+'FR09.Cross.etf371' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf425 : FR09.ExistsETF 425
+'FR09.Cross.etf425' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf437 : FR09.ExistsETF 437
+'FR09.Cross.etf437' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf445 : FR09.ExistsETF 445
+'FR09.Cross.etf445' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf451 : FR09.ExistsETF 451
+'FR09.Cross.etf451' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf473 : FR09.ExistsETF 473
+'FR09.Cross.etf473' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf485 : FR09.ExistsETF 485
+'FR09.Cross.etf485' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf493 : FR09.ExistsETF 493
+'FR09.Cross.etf493' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf519 : FR09.ExistsETF 519
+'FR09.Cross.etf519' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf539 : FR09.ExistsETF 539
+'FR09.Cross.etf539' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf545 : FR09.ExistsETF 545
+'FR09.Cross.etf545' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf551 : FR09.ExistsETF 551
+'FR09.Cross.etf551' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf579 : FR09.ExistsETF 579
+'FR09.Cross.etf579' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf583 : FR09.ExistsETF 583
+'FR09.Cross.etf583' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf589 : FR09.ExistsETF 589
+'FR09.Cross.etf589' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf605 : FR09.ExistsETF 605
+'FR09.Cross.etf605' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf667 : FR09.ExistsETF 667
+'FR09.Cross.etf667' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf679 : FR09.ExistsETF 679
+'FR09.Cross.etf679' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf699 : FR09.ExistsETF 699
+'FR09.Cross.etf699' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf707 : FR09.ExistsETF 707
+'FR09.Cross.etf707' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf713 : FR09.ExistsETF 713
+'FR09.Cross.etf713' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf723 : FR09.ExistsETF 723
+'FR09.Cross.etf723' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf731 : FR09.ExistsETF 731
+'FR09.Cross.etf731' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf737 : FR09.ExistsETF 737
+'FR09.Cross.etf737' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf763 : FR09.ExistsETF 763
+'FR09.Cross.etf763' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf771 : FR09.ExistsETF 771
+'FR09.Cross.etf771' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf779 : FR09.ExistsETF 779
+'FR09.Cross.etf779' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf781 : FR09.ExistsETF 781
+'FR09.Cross.etf781' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf785 : FR09.ExistsETF 785
+'FR09.Cross.etf785' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf791 : FR09.ExistsETF 791
+'FR09.Cross.etf791' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf803 : FR09.ExistsETF 803
+'FR09.Cross.etf803' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf843 : FR09.ExistsETF 843
+'FR09.Cross.etf843' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf845 : FR09.ExistsETF 845
+'FR09.Cross.etf845' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf851 : FR09.ExistsETF 851
+'FR09.Cross.etf851' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf865 : FR09.ExistsETF 865
+'FR09.Cross.etf865' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf869 : FR09.ExistsETF 869
+'FR09.Cross.etf869' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf899 : FR09.ExistsETF 899
+'FR09.Cross.etf899' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf905 : FR09.ExistsETF 905
+'FR09.Cross.etf905' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf913 : FR09.ExistsETF 913
+'FR09.Cross.etf913' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf943 : FR09.ExistsETF 943
+'FR09.Cross.etf943' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf965 : FR09.ExistsETF 965
+'FR09.Cross.etf965' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf979 : FR09.ExistsETF 979
+'FR09.Cross.etf979' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf985 : FR09.ExistsETF 985
+'FR09.Cross.etf985' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf989 : FR09.ExistsETF 989
+'FR09.Cross.etf989' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1003 : FR09.ExistsETF 1003
+'FR09.Cross.etf1003' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1011 : FR09.ExistsETF 1011
+'FR09.Cross.etf1011' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1025 : FR09.ExistsETF 1025
+'FR09.Cross.etf1025' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1043 : FR09.ExistsETF 1043
+'FR09.Cross.etf1043' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1059 : FR09.ExistsETF 1059
+'FR09.Cross.etf1059' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1067 : FR09.ExistsETF 1067
+'FR09.Cross.etf1067' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1073 : FR09.ExistsETF 1073
+'FR09.Cross.etf1073' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1083 : FR09.ExistsETF 1083
+'FR09.Cross.etf1083' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1133 : FR09.ExistsETF 1133
+'FR09.Cross.etf1133' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1139 : FR09.ExistsETF 1139
+'FR09.Cross.etf1139' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1145 : FR09.ExistsETF 1145
+'FR09.Cross.etf1145' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1159 : FR09.ExistsETF 1159
+'FR09.Cross.etf1159' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1161 : FR09.ExistsETF 1161
+'FR09.Cross.etf1161' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1165 : FR09.ExistsETF 1165
+'FR09.Cross.etf1165' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1177 : FR09.ExistsETF 1177
+'FR09.Cross.etf1177' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1203 : FR09.ExistsETF 1203
+'FR09.Cross.etf1203' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1205 : FR09.ExistsETF 1205
+'FR09.Cross.etf1205' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1207 : FR09.ExistsETF 1207
+'FR09.Cross.etf1207' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1211 : FR09.ExistsETF 1211
+'FR09.Cross.etf1211' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1227 : FR09.ExistsETF 1227
+'FR09.Cross.etf1227' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1243 : FR09.ExistsETF 1243
+'FR09.Cross.etf1243' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1267 : FR09.ExistsETF 1267
+'FR09.Cross.etf1267' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1271 : FR09.ExistsETF 1271
+'FR09.Cross.etf1271' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1285 : FR09.ExistsETF 1285
+'FR09.Cross.etf1285' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1299 : FR09.ExistsETF 1299
+'FR09.Cross.etf1299' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1333 : FR09.ExistsETF 1333
+'FR09.Cross.etf1333' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1351 : FR09.ExistsETF 1351
+'FR09.Cross.etf1351' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1363 : FR09.ExistsETF 1363
+'FR09.Cross.etf1363' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1379 : FR09.ExistsETF 1379
+'FR09.Cross.etf1379' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1385 : FR09.ExistsETF 1385
+'FR09.Cross.etf1385' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1387 : FR09.ExistsETF 1387
+'FR09.Cross.etf1387' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1397 : FR09.ExistsETF 1397
+'FR09.Cross.etf1397' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1403 : FR09.ExistsETF 1403
+'FR09.Cross.etf1403' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1411 : FR09.ExistsETF 1411
+'FR09.Cross.etf1411' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1441 : FR09.ExistsETF 1441
+'FR09.Cross.etf1441' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1445 : FR09.ExistsETF 1445
+'FR09.Cross.etf1445' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1457 : FR09.ExistsETF 1457
+'FR09.Cross.etf1457' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1465 : FR09.ExistsETF 1465
+'FR09.Cross.etf1465' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1507 : FR09.ExistsETF 1507
+'FR09.Cross.etf1507' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1517 : FR09.ExistsETF 1517
+'FR09.Cross.etf1517' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1527 : FR09.ExistsETF 1527
+'FR09.Cross.etf1527' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1529 : FR09.ExistsETF 1529
+'FR09.Cross.etf1529' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1537 : FR09.ExistsETF 1537
+'FR09.Cross.etf1537' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1541 : FR09.ExistsETF 1541
+'FR09.Cross.etf1541' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1565 : FR09.ExistsETF 1565
+'FR09.Cross.etf1565' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1587 : FR09.ExistsETF 1587
+'FR09.Cross.etf1587' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1603 : FR09.ExistsETF 1603
+'FR09.Cross.etf1603' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1633 : FR09.ExistsETF 1633
+'FR09.Cross.etf1633' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1639 : FR09.ExistsETF 1639
+'FR09.Cross.etf1639' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1643 : FR09.ExistsETF 1643
+'FR09.Cross.etf1643' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1661 : FR09.ExistsETF 1661
+'FR09.Cross.etf1661' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1671 : FR09.ExistsETF 1671
+'FR09.Cross.etf1671' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1685 : FR09.ExistsETF 1685
+'FR09.Cross.etf1685' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1691 : FR09.ExistsETF 1691
+'FR09.Cross.etf1691' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1711 : FR09.ExistsETF 1711
+'FR09.Cross.etf1711' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1739 : FR09.ExistsETF 1739
+'FR09.Cross.etf1739' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1745 : FR09.ExistsETF 1745
+'FR09.Cross.etf1745' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1751 : FR09.ExistsETF 1751
+'FR09.Cross.etf1751' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1763 : FR09.ExistsETF 1763
+'FR09.Cross.etf1763' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1793 : FR09.ExistsETF 1793
+'FR09.Cross.etf1793' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1799 : FR09.ExistsETF 1799
+'FR09.Cross.etf1799' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1803 : FR09.ExistsETF 1803
+'FR09.Cross.etf1803' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1817 : FR09.ExistsETF 1817
+'FR09.Cross.etf1817' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1829 : FR09.ExistsETF 1829
+'FR09.Cross.etf1829' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1843 : FR09.ExistsETF 1843
+'FR09.Cross.etf1843' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1865 : FR09.ExistsETF 1865
+'FR09.Cross.etf1865' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1883 : FR09.ExistsETF 1883
+'FR09.Cross.etf1883' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1891 : FR09.ExistsETF 1891
+'FR09.Cross.etf1891' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1903 : FR09.ExistsETF 1903
+'FR09.Cross.etf1903' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1909 : FR09.ExistsETF 1909
+'FR09.Cross.etf1909' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1923 : FR09.ExistsETF 1923
+'FR09.Cross.etf1923' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1961 : FR09.ExistsETF 1961
+'FR09.Cross.etf1961' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1969 : FR09.ExistsETF 1969
+'FR09.Cross.etf1969' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1985 : FR09.ExistsETF 1985
+'FR09.Cross.etf1985' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf1991 : FR09.ExistsETF 1991
+'FR09.Cross.etf1991' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2005 : FR09.ExistsETF 2005
+'FR09.Cross.etf2005' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2019 : FR09.ExistsETF 2019
+'FR09.Cross.etf2019' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2021 : FR09.ExistsETF 2021
+'FR09.Cross.etf2021' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2023 : FR09.ExistsETF 2023
+'FR09.Cross.etf2023' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2031 : FR09.ExistsETF 2031
+'FR09.Cross.etf2031' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2045 : FR09.ExistsETF 2045
+'FR09.Cross.etf2045' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2051 : FR09.ExistsETF 2051
+'FR09.Cross.etf2051' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2059 : FR09.ExistsETF 2059
+'FR09.Cross.etf2059' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2071 : FR09.ExistsETF 2071
+'FR09.Cross.etf2071' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2105 : FR09.ExistsETF 2105
+'FR09.Cross.etf2105' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2107 : FR09.ExistsETF 2107
+'FR09.Cross.etf2107' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2123 : FR09.ExistsETF 2123
+'FR09.Cross.etf2123' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2147 : FR09.ExistsETF 2147
+'FR09.Cross.etf2147' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2159 : FR09.ExistsETF 2159
+'FR09.Cross.etf2159' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2165 : FR09.ExistsETF 2165
+'FR09.Cross.etf2165' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2167 : FR09.ExistsETF 2167
+'FR09.Cross.etf2167' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2189 : FR09.ExistsETF 2189
+'FR09.Cross.etf2189' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2219 : FR09.ExistsETF 2219
+'FR09.Cross.etf2219' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2227 : FR09.ExistsETF 2227
+'FR09.Cross.etf2227' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2231 : FR09.ExistsETF 2231
+'FR09.Cross.etf2231' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2263 : FR09.ExistsETF 2263
+'FR09.Cross.etf2263' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2279 : FR09.ExistsETF 2279
+'FR09.Cross.etf2279' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2283 : FR09.ExistsETF 2283
+'FR09.Cross.etf2283' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2285 : FR09.ExistsETF 2285
+'FR09.Cross.etf2285' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2291 : FR09.ExistsETF 2291
+'FR09.Cross.etf2291' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2305 : FR09.ExistsETF 2305
+'FR09.Cross.etf2305' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2307 : FR09.ExistsETF 2307
+'FR09.Cross.etf2307' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2321 : FR09.ExistsETF 2321
+'FR09.Cross.etf2321' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2323 : FR09.ExistsETF 2323
+'FR09.Cross.etf2323' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2359 : FR09.ExistsETF 2359
+'FR09.Cross.etf2359' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2363 : FR09.ExistsETF 2363
+'FR09.Cross.etf2363' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2369 : FR09.ExistsETF 2369
+'FR09.Cross.etf2369' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2391 : FR09.ExistsETF 2391
+'FR09.Cross.etf2391' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2403 : FR09.ExistsETF 2403
+'FR09.Cross.etf2403' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2419 : FR09.ExistsETF 2419
+'FR09.Cross.etf2419' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2427 : FR09.ExistsETF 2427
+'FR09.Cross.etf2427' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2443 : FR09.ExistsETF 2443
+'FR09.Cross.etf2443' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2453 : FR09.ExistsETF 2453
+'FR09.Cross.etf2453' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2461 : FR09.ExistsETF 2461
+'FR09.Cross.etf2461' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2471 : FR09.ExistsETF 2471
+'FR09.Cross.etf2471' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2491 : FR09.ExistsETF 2491
+'FR09.Cross.etf2491' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2501 : FR09.ExistsETF 2501
+'FR09.Cross.etf2501' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2507 : FR09.ExistsETF 2507
+'FR09.Cross.etf2507' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2523 : FR09.ExistsETF 2523
+'FR09.Cross.etf2523' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2537 : FR09.ExistsETF 2537
+'FR09.Cross.etf2537' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2545 : FR09.ExistsETF 2545
+'FR09.Cross.etf2545' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2563 : FR09.ExistsETF 2563
+'FR09.Cross.etf2563' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2571 : FR09.ExistsETF 2571
+'FR09.Cross.etf2571' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2597 : FR09.ExistsETF 2597
+'FR09.Cross.etf2597' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2603 : FR09.ExistsETF 2603
+'FR09.Cross.etf2603' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2611 : FR09.ExistsETF 2611
+'FR09.Cross.etf2611' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2627 : FR09.ExistsETF 2627
+'FR09.Cross.etf2627' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2629 : FR09.ExistsETF 2629
+'FR09.Cross.etf2629' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2643 : FR09.ExistsETF 2643
+'FR09.Cross.etf2643' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2645 : FR09.ExistsETF 2645
+'FR09.Cross.etf2645' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2651 : FR09.ExistsETF 2651
+'FR09.Cross.etf2651' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2701 : FR09.ExistsETF 2701
+'FR09.Cross.etf2701' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2705 : FR09.ExistsETF 2705
+'FR09.Cross.etf2705' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2723 : FR09.ExistsETF 2723
+'FR09.Cross.etf2723' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2747 : FR09.ExistsETF 2747
+'FR09.Cross.etf2747' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2759 : FR09.ExistsETF 2759
+'FR09.Cross.etf2759' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2771 : FR09.ExistsETF 2771
+'FR09.Cross.etf2771' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2773 : FR09.ExistsETF 2773
+'FR09.Cross.etf2773' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2807 : FR09.ExistsETF 2807
+'FR09.Cross.etf2807' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2811 : FR09.ExistsETF 2811
+'FR09.Cross.etf2811' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2823 : FR09.ExistsETF 2823
+'FR09.Cross.etf2823' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2831 : FR09.ExistsETF 2831
+'FR09.Cross.etf2831' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2839 : FR09.ExistsETF 2839
+'FR09.Cross.etf2839' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2863 : FR09.ExistsETF 2863
+'FR09.Cross.etf2863' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2867 : FR09.ExistsETF 2867
+'FR09.Cross.etf2867' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2881 : FR09.ExistsETF 2881
+'FR09.Cross.etf2881' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2883 : FR09.ExistsETF 2883
+'FR09.Cross.etf2883' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2885 : FR09.ExistsETF 2885
+'FR09.Cross.etf2885' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2891 : FR09.ExistsETF 2891
+'FR09.Cross.etf2891' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2893 : FR09.ExistsETF 2893
+'FR09.Cross.etf2893' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2921 : FR09.ExistsETF 2921
+'FR09.Cross.etf2921' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2947 : FR09.ExistsETF 2947
+'FR09.Cross.etf2947' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2965 : FR09.ExistsETF 2965
+'FR09.Cross.etf2965' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2981 : FR09.ExistsETF 2981
+'FR09.Cross.etf2981' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2983 : FR09.ExistsETF 2983
+'FR09.Cross.etf2983' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2987 : FR09.ExistsETF 2987
+'FR09.Cross.etf2987' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2989 : FR09.ExistsETF 2989
+'FR09.Cross.etf2989' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf2993 : FR09.ExistsETF 2993
+'FR09.Cross.etf2993' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3005 : FR09.ExistsETF 3005
+'FR09.Cross.etf3005' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3013 : FR09.ExistsETF 3013
+'FR09.Cross.etf3013' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3031 : FR09.ExistsETF 3031
+'FR09.Cross.etf3031' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3043 : FR09.ExistsETF 3043
+'FR09.Cross.etf3043' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3053 : FR09.ExistsETF 3053
+'FR09.Cross.etf3053' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3065 : FR09.ExistsETF 3065
+'FR09.Cross.etf3065' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3085 : FR09.ExistsETF 3085
+'FR09.Cross.etf3085' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3091 : FR09.ExistsETF 3091
+'FR09.Cross.etf3091' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3103 : FR09.ExistsETF 3103
+'FR09.Cross.etf3103' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3113 : FR09.ExistsETF 3113
+'FR09.Cross.etf3113' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3127 : FR09.ExistsETF 3127
+'FR09.Cross.etf3127' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3131 : FR09.ExistsETF 3131
+'FR09.Cross.etf3131' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3147 : FR09.ExistsETF 3147
+'FR09.Cross.etf3147' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3149 : FR09.ExistsETF 3149
+'FR09.Cross.etf3149' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3179 : FR09.ExistsETF 3179
+'FR09.Cross.etf3179' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3183 : FR09.ExistsETF 3183
+'FR09.Cross.etf3183' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3197 : FR09.ExistsETF 3197
+'FR09.Cross.etf3197' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3205 : FR09.ExistsETF 3205
+'FR09.Cross.etf3205' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3207 : FR09.ExistsETF 3207
+'FR09.Cross.etf3207' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3223 : FR09.ExistsETF 3223
+'FR09.Cross.etf3223' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3227 : FR09.ExistsETF 3227
+'FR09.Cross.etf3227' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3233 : FR09.ExistsETF 3233
+'FR09.Cross.etf3233' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3267 : FR09.ExistsETF 3267
+'FR09.Cross.etf3267' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3279 : FR09.ExistsETF 3279
+'FR09.Cross.etf3279' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3283 : FR09.ExistsETF 3283
+'FR09.Cross.etf3283' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3287 : FR09.ExistsETF 3287
+'FR09.Cross.etf3287' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3305 : FR09.ExistsETF 3305
+'FR09.Cross.etf3305' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3365 : FR09.ExistsETF 3365
+'FR09.Cross.etf3365' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3377 : FR09.ExistsETF 3377
+'FR09.Cross.etf3377' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3383 : FR09.ExistsETF 3383
+'FR09.Cross.etf3383' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3385 : FR09.ExistsETF 3385
+'FR09.Cross.etf3385' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3387 : FR09.ExistsETF 3387
+'FR09.Cross.etf3387' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3427 : FR09.ExistsETF 3427
+'FR09.Cross.etf3427' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3431 : FR09.ExistsETF 3431
+'FR09.Cross.etf3431' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3443 : FR09.ExistsETF 3443
+'FR09.Cross.etf3443' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3473 : FR09.ExistsETF 3473
+'FR09.Cross.etf3473' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3479 : FR09.ExistsETF 3479
+'FR09.Cross.etf3479' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3483 : FR09.ExistsETF 3483
+'FR09.Cross.etf3483' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3487 : FR09.ExistsETF 3487
+'FR09.Cross.etf3487' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3503 : FR09.ExistsETF 3503
+'FR09.Cross.etf3503' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3505 : FR09.ExistsETF 3505
+'FR09.Cross.etf3505' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3543 : FR09.ExistsETF 3543
+'FR09.Cross.etf3543' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3545 : FR09.ExistsETF 3545
+'FR09.Cross.etf3545' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3563 : FR09.ExistsETF 3563
+'FR09.Cross.etf3563' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3569 : FR09.ExistsETF 3569
+'FR09.Cross.etf3569' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3579 : FR09.ExistsETF 3579
+'FR09.Cross.etf3579' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3587 : FR09.ExistsETF 3587
+'FR09.Cross.etf3587' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3599 : FR09.ExistsETF 3599
+'FR09.Cross.etf3599' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3603 : FR09.ExistsETF 3603
+'FR09.Cross.etf3603' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3611 : FR09.ExistsETF 3611
+'FR09.Cross.etf3611' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3639 : FR09.ExistsETF 3639
+'FR09.Cross.etf3639' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3641 : FR09.ExistsETF 3641
+'FR09.Cross.etf3641' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3651 : FR09.ExistsETF 3651
+'FR09.Cross.etf3651' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3665 : FR09.ExistsETF 3665
+'FR09.Cross.etf3665' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3683 : FR09.ExistsETF 3683
+'FR09.Cross.etf3683' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3687 : FR09.ExistsETF 3687
+'FR09.Cross.etf3687' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3699 : FR09.ExistsETF 3699
+'FR09.Cross.etf3699' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3703 : FR09.ExistsETF 3703
+'FR09.Cross.etf3703' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3707 : FR09.ExistsETF 3707
+'FR09.Cross.etf3707' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3713 : FR09.ExistsETF 3713
+'FR09.Cross.etf3713' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3747 : FR09.ExistsETF 3747
+'FR09.Cross.etf3747' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3749 : FR09.ExistsETF 3749
+'FR09.Cross.etf3749' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3751 : FR09.ExistsETF 3751
+'FR09.Cross.etf3751' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3763 : FR09.ExistsETF 3763
+'FR09.Cross.etf3763' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3773 : FR09.ExistsETF 3773
+'FR09.Cross.etf3773' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3785 : FR09.ExistsETF 3785
+'FR09.Cross.etf3785' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3799 : FR09.ExistsETF 3799
+'FR09.Cross.etf3799' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3805 : FR09.ExistsETF 3805
+'FR09.Cross.etf3805' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3817 : FR09.ExistsETF 3817
+'FR09.Cross.etf3817' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3827 : FR09.ExistsETF 3827
+'FR09.Cross.etf3827' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3831 : FR09.ExistsETF 3831
+'FR09.Cross.etf3831' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3845 : FR09.ExistsETF 3845
+'FR09.Cross.etf3845' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3865 : FR09.ExistsETF 3865
+'FR09.Cross.etf3865' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3867 : FR09.ExistsETF 3867
+'FR09.Cross.etf3867' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3869 : FR09.ExistsETF 3869
+'FR09.Cross.etf3869' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3883 : FR09.ExistsETF 3883
+'FR09.Cross.etf3883' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3891 : FR09.ExistsETF 3891
+'FR09.Cross.etf3891' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3899 : FR09.ExistsETF 3899
+'FR09.Cross.etf3899' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3901 : FR09.ExistsETF 3901
+'FR09.Cross.etf3901' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3949 : FR09.ExistsETF 3949
+'FR09.Cross.etf3949' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3953 : FR09.ExistsETF 3953
+'FR09.Cross.etf3953' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3963 : FR09.ExistsETF 3963
+'FR09.Cross.etf3963' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3971 : FR09.ExistsETF 3971
+'FR09.Cross.etf3971' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3979 : FR09.ExistsETF 3979
+'FR09.Cross.etf3979' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3983 : FR09.ExistsETF 3983
+'FR09.Cross.etf3983' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf3985 : FR09.ExistsETF 3985
+'FR09.Cross.etf3985' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4037 : FR09.ExistsETF 4037
+'FR09.Cross.etf4037' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4039 : FR09.ExistsETF 4039
+'FR09.Cross.etf4039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4063 : FR09.ExistsETF 4063
+'FR09.Cross.etf4063' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4067 : FR09.ExistsETF 4067
+'FR09.Cross.etf4067' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4083 : FR09.ExistsETF 4083
+'FR09.Cross.etf4083' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4087 : FR09.ExistsETF 4087
+'FR09.Cross.etf4087' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4103 : FR09.ExistsETF 4103
+'FR09.Cross.etf4103' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4131 : FR09.ExistsETF 4131
+'FR09.Cross.etf4131' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4143 : FR09.ExistsETF 4143
+'FR09.Cross.etf4143' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4145 : FR09.ExistsETF 4145
+'FR09.Cross.etf4145' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4151 : FR09.ExistsETF 4151
+'FR09.Cross.etf4151' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4163 : FR09.ExistsETF 4163
+'FR09.Cross.etf4163' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4171 : FR09.ExistsETF 4171
+'FR09.Cross.etf4171' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4183 : FR09.ExistsETF 4183
+'FR09.Cross.etf4183' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4187 : FR09.ExistsETF 4187
+'FR09.Cross.etf4187' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4205 : FR09.ExistsETF 4205
+'FR09.Cross.etf4205' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4227 : FR09.ExistsETF 4227
+'FR09.Cross.etf4227' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4239 : FR09.ExistsETF 4239
+'FR09.Cross.etf4239' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4247 : FR09.ExistsETF 4247
+'FR09.Cross.etf4247' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4265 : FR09.ExistsETF 4265
+'FR09.Cross.etf4265' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4267 : FR09.ExistsETF 4267
+'FR09.Cross.etf4267' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4279 : FR09.ExistsETF 4279
+'FR09.Cross.etf4279' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4285 : FR09.ExistsETF 4285
+'FR09.Cross.etf4285' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4307 : FR09.ExistsETF 4307
+'FR09.Cross.etf4307' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4319 : FR09.ExistsETF 4319
+'FR09.Cross.etf4319' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4331 : FR09.ExistsETF 4331
+'FR09.Cross.etf4331' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4343 : FR09.ExistsETF 4343
+'FR09.Cross.etf4343' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4379 : FR09.ExistsETF 4379
+'FR09.Cross.etf4379' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4385 : FR09.ExistsETF 4385
+'FR09.Cross.etf4385' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4399 : FR09.ExistsETF 4399
+'FR09.Cross.etf4399' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4405 : FR09.ExistsETF 4405
+'FR09.Cross.etf4405' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4427 : FR09.ExistsETF 4427
+'FR09.Cross.etf4427' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4439 : FR09.ExistsETF 4439
+'FR09.Cross.etf4439' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4443 : FR09.ExistsETF 4443
+'FR09.Cross.etf4443' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4453 : FR09.ExistsETF 4453
+'FR09.Cross.etf4453' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4499 : FR09.ExistsETF 4499
+'FR09.Cross.etf4499' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4531 : FR09.ExistsETF 4531
+'FR09.Cross.etf4531' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4559 : FR09.ExistsETF 4559
+'FR09.Cross.etf4559' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4571 : FR09.ExistsETF 4571
+'FR09.Cross.etf4571' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4619 : FR09.ExistsETF 4619
+'FR09.Cross.etf4619' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4627 : FR09.ExistsETF 4627
+'FR09.Cross.etf4627' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4631 : FR09.ExistsETF 4631
+'FR09.Cross.etf4631' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4645 : FR09.ExistsETF 4645
+'FR09.Cross.etf4645' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4659 : FR09.ExistsETF 4659
+'FR09.Cross.etf4659' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4685 : FR09.ExistsETF 4685
+'FR09.Cross.etf4685' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4727 : FR09.ExistsETF 4727
+'FR09.Cross.etf4727' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4739 : FR09.ExistsETF 4739
+'FR09.Cross.etf4739' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4747 : FR09.ExistsETF 4747
+'FR09.Cross.etf4747' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4753 : FR09.ExistsETF 4753
+'FR09.Cross.etf4753' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4763 : FR09.ExistsETF 4763
+'FR09.Cross.etf4763' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4765 : FR09.ExistsETF 4765
+'FR09.Cross.etf4765' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4779 : FR09.ExistsETF 4779
+'FR09.Cross.etf4779' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4791 : FR09.ExistsETF 4791
+'FR09.Cross.etf4791' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4803 : FR09.ExistsETF 4803
+'FR09.Cross.etf4803' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4811 : FR09.ExistsETF 4811
+'FR09.Cross.etf4811' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4819 : FR09.ExistsETF 4819
+'FR09.Cross.etf4819' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4827 : FR09.ExistsETF 4827
+'FR09.Cross.etf4827' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4843 : FR09.ExistsETF 4843
+'FR09.Cross.etf4843' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4859 : FR09.ExistsETF 4859
+'FR09.Cross.etf4859' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4883 : FR09.ExistsETF 4883
+'FR09.Cross.etf4883' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4907 : FR09.ExistsETF 4907
+'FR09.Cross.etf4907' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4911 : FR09.ExistsETF 4911
+'FR09.Cross.etf4911' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4939 : FR09.ExistsETF 4939
+'FR09.Cross.etf4939' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4963 : FR09.ExistsETF 4963
+'FR09.Cross.etf4963' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf4985 : FR09.ExistsETF 4985
+'FR09.Cross.etf4985' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5027 : FR09.ExistsETF 5027
+'FR09.Cross.etf5027' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5045 : FR09.ExistsETF 5045
+'FR09.Cross.etf5045' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5065 : FR09.ExistsETF 5065
+'FR09.Cross.etf5065' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5105 : FR09.ExistsETF 5105
+'FR09.Cross.etf5105' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5111 : FR09.ExistsETF 5111
+'FR09.Cross.etf5111' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5123 : FR09.ExistsETF 5123
+'FR09.Cross.etf5123' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5131 : FR09.ExistsETF 5131
+'FR09.Cross.etf5131' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5141 : FR09.ExistsETF 5141
+'FR09.Cross.etf5141' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5163 : FR09.ExistsETF 5163
+'FR09.Cross.etf5163' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5165 : FR09.ExistsETF 5165
+'FR09.Cross.etf5165' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5191 : FR09.ExistsETF 5191
+'FR09.Cross.etf5191' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5199 : FR09.ExistsETF 5199
+'FR09.Cross.etf5199' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5203 : FR09.ExistsETF 5203
+'FR09.Cross.etf5203' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5211 : FR09.ExistsETF 5211
+'FR09.Cross.etf5211' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5223 : FR09.ExistsETF 5223
+'FR09.Cross.etf5223' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5245 : FR09.ExistsETF 5245
+'FR09.Cross.etf5245' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5259 : FR09.ExistsETF 5259
+'FR09.Cross.etf5259' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5263 : FR09.ExistsETF 5263
+'FR09.Cross.etf5263' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5267 : FR09.ExistsETF 5267
+'FR09.Cross.etf5267' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5331 : FR09.ExistsETF 5331
+'FR09.Cross.etf5331' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5339 : FR09.ExistsETF 5339
+'FR09.Cross.etf5339' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5345 : FR09.ExistsETF 5345
+'FR09.Cross.etf5345' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5353 : FR09.ExistsETF 5353
+'FR09.Cross.etf5353' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5359 : FR09.ExistsETF 5359
+'FR09.Cross.etf5359' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5363 : FR09.ExistsETF 5363
+'FR09.Cross.etf5363' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5383 : FR09.ExistsETF 5383
+'FR09.Cross.etf5383' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5403 : FR09.ExistsETF 5403
+'FR09.Cross.etf5403' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5411 : FR09.ExistsETF 5411
+'FR09.Cross.etf5411' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5429 : FR09.ExistsETF 5429
+'FR09.Cross.etf5429' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5459 : FR09.ExistsETF 5459
+'FR09.Cross.etf5459' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5465 : FR09.ExistsETF 5465
+'FR09.Cross.etf5465' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5485 : FR09.ExistsETF 5485
+'FR09.Cross.etf5485' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5491 : FR09.ExistsETF 5491
+'FR09.Cross.etf5491' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5539 : FR09.ExistsETF 5539
+'FR09.Cross.etf5539' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5543 : FR09.ExistsETF 5543
+'FR09.Cross.etf5543' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5545 : FR09.ExistsETF 5545
+'FR09.Cross.etf5545' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5579 : FR09.ExistsETF 5579
+'FR09.Cross.etf5579' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5585 : FR09.ExistsETF 5585
+'FR09.Cross.etf5585' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5611 : FR09.ExistsETF 5611
+'FR09.Cross.etf5611' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5619 : FR09.ExistsETF 5619
+'FR09.Cross.etf5619' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5645 : FR09.ExistsETF 5645
+'FR09.Cross.etf5645' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5663 : FR09.ExistsETF 5663
+'FR09.Cross.etf5663' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5667 : FR09.ExistsETF 5667
+'FR09.Cross.etf5667' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5671 : FR09.ExistsETF 5671
+'FR09.Cross.etf5671' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5723 : FR09.ExistsETF 5723
+'FR09.Cross.etf5723' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5731 : FR09.ExistsETF 5731
+'FR09.Cross.etf5731' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5739 : FR09.ExistsETF 5739
+'FR09.Cross.etf5739' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5747 : FR09.ExistsETF 5747
+'FR09.Cross.etf5747' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5765 : FR09.ExistsETF 5765
+'FR09.Cross.etf5765' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5767 : FR09.ExistsETF 5767
+'FR09.Cross.etf5767' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5771 : FR09.ExistsETF 5771
+'FR09.Cross.etf5771' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5803 : FR09.ExistsETF 5803
+'FR09.Cross.etf5803' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5819 : FR09.ExistsETF 5819
+'FR09.Cross.etf5819' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5847 : FR09.ExistsETF 5847
+'FR09.Cross.etf5847' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5891 : FR09.ExistsETF 5891
+'FR09.Cross.etf5891' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5905 : FR09.ExistsETF 5905
+'FR09.Cross.etf5905' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5947 : FR09.ExistsETF 5947
+'FR09.Cross.etf5947' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5959 : FR09.ExistsETF 5959
+'FR09.Cross.etf5959' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5963 : FR09.ExistsETF 5963
+'FR09.Cross.etf5963' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5965 : FR09.ExistsETF 5965
+'FR09.Cross.etf5965' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5979 : FR09.ExistsETF 5979
+'FR09.Cross.etf5979' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf5983 : FR09.ExistsETF 5983
+'FR09.Cross.etf5983' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6005 : FR09.ExistsETF 6005
+'FR09.Cross.etf6005' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6059 : FR09.ExistsETF 6059
+'FR09.Cross.etf6059' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6065 : FR09.ExistsETF 6065
+'FR09.Cross.etf6065' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6085 : FR09.ExistsETF 6085
+'FR09.Cross.etf6085' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6087 : FR09.ExistsETF 6087
+'FR09.Cross.etf6087' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6107 : FR09.ExistsETF 6107
+'FR09.Cross.etf6107' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6119 : FR09.ExistsETF 6119
+'FR09.Cross.etf6119' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6161 : FR09.ExistsETF 6161
+'FR09.Cross.etf6161' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6185 : FR09.ExistsETF 6185
+'FR09.Cross.etf6185' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6243 : FR09.ExistsETF 6243
+'FR09.Cross.etf6243' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6245 : FR09.ExistsETF 6245
+'FR09.Cross.etf6245' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6267 : FR09.ExistsETF 6267
+'FR09.Cross.etf6267' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6283 : FR09.ExistsETF 6283
+'FR09.Cross.etf6283' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6291 : FR09.ExistsETF 6291
+'FR09.Cross.etf6291' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6339 : FR09.ExistsETF 6339
+'FR09.Cross.etf6339' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6347 : FR09.ExistsETF 6347
+'FR09.Cross.etf6347' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6371 : FR09.ExistsETF 6371
+'FR09.Cross.etf6371' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6387 : FR09.ExistsETF 6387
+'FR09.Cross.etf6387' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6403 : FR09.ExistsETF 6403
+'FR09.Cross.etf6403' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6423 : FR09.ExistsETF 6423
+'FR09.Cross.etf6423' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6439 : FR09.ExistsETF 6439
+'FR09.Cross.etf6439' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6463 : FR09.ExistsETF 6463
+'FR09.Cross.etf6463' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6467 : FR09.ExistsETF 6467
+'FR09.Cross.etf6467' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6483 : FR09.ExistsETF 6483
+'FR09.Cross.etf6483' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6485 : FR09.ExistsETF 6485
+'FR09.Cross.etf6485' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6499 : FR09.ExistsETF 6499
+'FR09.Cross.etf6499' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6507 : FR09.ExistsETF 6507
+'FR09.Cross.etf6507' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6523 : FR09.ExistsETF 6523
+'FR09.Cross.etf6523' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6559 : FR09.ExistsETF 6559
+'FR09.Cross.etf6559' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6583 : FR09.ExistsETF 6583
+'FR09.Cross.etf6583' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6587 : FR09.ExistsETF 6587
+'FR09.Cross.etf6587' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6605 : FR09.ExistsETF 6605
+'FR09.Cross.etf6605' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6611 : FR09.ExistsETF 6611
+'FR09.Cross.etf6611' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6627 : FR09.ExistsETF 6627
+'FR09.Cross.etf6627' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6631 : FR09.ExistsETF 6631
+'FR09.Cross.etf6631' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6667 : FR09.ExistsETF 6667
+'FR09.Cross.etf6667' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6707 : FR09.ExistsETF 6707
+'FR09.Cross.etf6707' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6723 : FR09.ExistsETF 6723
+'FR09.Cross.etf6723' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6727 : FR09.ExistsETF 6727
+'FR09.Cross.etf6727' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6731 : FR09.ExistsETF 6731
+'FR09.Cross.etf6731' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6751 : FR09.ExistsETF 6751
+'FR09.Cross.etf6751' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6767 : FR09.ExistsETF 6767
+'FR09.Cross.etf6767' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6787 : FR09.ExistsETF 6787
+'FR09.Cross.etf6787' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6805 : FR09.ExistsETF 6805
+'FR09.Cross.etf6805' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6819 : FR09.ExistsETF 6819
+'FR09.Cross.etf6819' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6839 : FR09.ExistsETF 6839
+'FR09.Cross.etf6839' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6843 : FR09.ExistsETF 6843
+'FR09.Cross.etf6843' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6845 : FR09.ExistsETF 6845
+'FR09.Cross.etf6845' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6887 : FR09.ExistsETF 6887
+'FR09.Cross.etf6887' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6893 : FR09.ExistsETF 6893
+'FR09.Cross.etf6893' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6905 : FR09.ExistsETF 6905
+'FR09.Cross.etf6905' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6931 : FR09.ExistsETF 6931
+'FR09.Cross.etf6931' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6943 : FR09.ExistsETF 6943
+'FR09.Cross.etf6943' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf6979 : FR09.ExistsETF 6979
+'FR09.Cross.etf6979' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7003 : FR09.ExistsETF 7003
+'FR09.Cross.etf7003' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7031 : FR09.ExistsETF 7031
+'FR09.Cross.etf7031' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7045 : FR09.ExistsETF 7045
+'FR09.Cross.etf7045' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7051 : FR09.ExistsETF 7051
+'FR09.Cross.etf7051' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7063 : FR09.ExistsETF 7063
+'FR09.Cross.etf7063' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7081 : FR09.ExistsETF 7081
+'FR09.Cross.etf7081' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7091 : FR09.ExistsETF 7091
+'FR09.Cross.etf7091' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7131 : FR09.ExistsETF 7131
+'FR09.Cross.etf7131' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7139 : FR09.ExistsETF 7139
+'FR09.Cross.etf7139' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7145 : FR09.ExistsETF 7145
+'FR09.Cross.etf7145' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7165 : FR09.ExistsETF 7165
+'FR09.Cross.etf7165' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7179 : FR09.ExistsETF 7179
+'FR09.Cross.etf7179' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7183 : FR09.ExistsETF 7183
+'FR09.Cross.etf7183' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7199 : FR09.ExistsETF 7199
+'FR09.Cross.etf7199' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7209 : FR09.ExistsETF 7209
+'FR09.Cross.etf7209' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7223 : FR09.ExistsETF 7223
+'FR09.Cross.etf7223' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7251 : FR09.ExistsETF 7251
+'FR09.Cross.etf7251' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7265 : FR09.ExistsETF 7265
+'FR09.Cross.etf7265' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7271 : FR09.ExistsETF 7271
+'FR09.Cross.etf7271' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7291 : FR09.ExistsETF 7291
+'FR09.Cross.etf7291' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7303 : FR09.ExistsETF 7303
+'FR09.Cross.etf7303' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7323 : FR09.ExistsETF 7323
+'FR09.Cross.etf7323' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7367 : FR09.ExistsETF 7367
+'FR09.Cross.etf7367' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7373 : FR09.ExistsETF 7373
+'FR09.Cross.etf7373' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7379 : FR09.ExistsETF 7379
+'FR09.Cross.etf7379' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7381 : FR09.ExistsETF 7381
+'FR09.Cross.etf7381' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7387 : FR09.ExistsETF 7387
+'FR09.Cross.etf7387' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7403 : FR09.ExistsETF 7403
+'FR09.Cross.etf7403' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7405 : FR09.ExistsETF 7405
+'FR09.Cross.etf7405' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7419 : FR09.ExistsETF 7419
+'FR09.Cross.etf7419' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7427 : FR09.ExistsETF 7427
+'FR09.Cross.etf7427' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7431 : FR09.ExistsETF 7431
+'FR09.Cross.etf7431' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7445 : FR09.ExistsETF 7445
+'FR09.Cross.etf7445' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7447 : FR09.ExistsETF 7447
+'FR09.Cross.etf7447' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7483 : FR09.ExistsETF 7483
+'FR09.Cross.etf7483' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7543 : FR09.ExistsETF 7543
+'FR09.Cross.etf7543' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7563 : FR09.ExistsETF 7563
+'FR09.Cross.etf7563' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7571 : FR09.ExistsETF 7571
+'FR09.Cross.etf7571' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7619 : FR09.ExistsETF 7619
+'FR09.Cross.etf7619' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7627 : FR09.ExistsETF 7627
+'FR09.Cross.etf7627' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7651 : FR09.ExistsETF 7651
+'FR09.Cross.etf7651' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7663 : FR09.ExistsETF 7663
+'FR09.Cross.etf7663' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7671 : FR09.ExistsETF 7671
+'FR09.Cross.etf7671' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7711 : FR09.ExistsETF 7711
+'FR09.Cross.etf7711' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7739 : FR09.ExistsETF 7739
+'FR09.Cross.etf7739' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7745 : FR09.ExistsETF 7745
+'FR09.Cross.etf7745' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7751 : FR09.ExistsETF 7751
+'FR09.Cross.etf7751' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7763 : FR09.ExistsETF 7763
+'FR09.Cross.etf7763' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7765 : FR09.ExistsETF 7765
+'FR09.Cross.etf7765' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7779 : FR09.ExistsETF 7779
+'FR09.Cross.etf7779' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7783 : FR09.ExistsETF 7783
+'FR09.Cross.etf7783' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7799 : FR09.ExistsETF 7799
+'FR09.Cross.etf7799' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7803 : FR09.ExistsETF 7803
+'FR09.Cross.etf7803' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7811 : FR09.ExistsETF 7811
+'FR09.Cross.etf7811' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7819 : FR09.ExistsETF 7819
+'FR09.Cross.etf7819' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7827 : FR09.ExistsETF 7827
+'FR09.Cross.etf7827' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7851 : FR09.ExistsETF 7851
+'FR09.Cross.etf7851' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7857 : FR09.ExistsETF 7857
+'FR09.Cross.etf7857' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7859 : FR09.ExistsETF 7859
+'FR09.Cross.etf7859' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7903 : FR09.ExistsETF 7903
+'FR09.Cross.etf7903' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7943 : FR09.ExistsETF 7943
+'FR09.Cross.etf7943' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7967 : FR09.ExistsETF 7967
+'FR09.Cross.etf7967' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7971 : FR09.ExistsETF 7971
+'FR09.Cross.etf7971' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7979 : FR09.ExistsETF 7979
+'FR09.Cross.etf7979' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf7985 : FR09.ExistsETF 7985
+'FR09.Cross.etf7985' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8003 : FR09.ExistsETF 8003
+'FR09.Cross.etf8003' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8005 : FR09.ExistsETF 8005
+'FR09.Cross.etf8005' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8019 : FR09.ExistsETF 8019
+'FR09.Cross.etf8019' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8023 : FR09.ExistsETF 8023
+'FR09.Cross.etf8023' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8027 : FR09.ExistsETF 8027
+'FR09.Cross.etf8027' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8045 : FR09.ExistsETF 8045
+'FR09.Cross.etf8045' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8051 : FR09.ExistsETF 8051
+'FR09.Cross.etf8051' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8067 : FR09.ExistsETF 8067
+'FR09.Cross.etf8067' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8079 : FR09.ExistsETF 8079
+'FR09.Cross.etf8079' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8083 : FR09.ExistsETF 8083
+'FR09.Cross.etf8083' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8105 : FR09.ExistsETF 8105
+'FR09.Cross.etf8105' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8107 : FR09.ExistsETF 8107
+'FR09.Cross.etf8107' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8119 : FR09.ExistsETF 8119
+'FR09.Cross.etf8119' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8139 : FR09.ExistsETF 8139
+'FR09.Cross.etf8139' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.Cross.etf8187 : FR09.ExistsETF 8187
+'FR09.Cross.etf8187' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.RealPair.transpose_mix.{u_1} {ι : Type u_1} (X : Matrix ι ι ℂ) :
+  (FR09.RealPair.mix X X.transpose).transpose = FR09.RealPair.mix X.transpose X
+'FR09.RealPair.transpose_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.RealPair.identities.{u_1} {ι : Type u_1} [Fintype ι] (X Y : Matrix ι ι ℂ) (h : X * Y = Y * X) :
+  FR09.RealPair.mix X Y * FR09.RealPair.mix Y X = FR09.RealPair.mix Y X * FR09.RealPair.mix X Y ∧
+    FR09.RealPair.mix X Y * FR09.RealPair.mix Y X = (1 / 2) • (X * X + Y * Y) ∧
+      FR09.RealPair.mix X Y * FR09.RealPair.mix X Y + FR09.RealPair.mix Y X * FR09.RealPair.mix Y X = X * Y + Y * X
+'FR09.RealPair.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.RealPair.phases.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {W : Matrix ι ι ℂ} (h : FR09.RealPair W) :
+  FR09.PhasePair (FR09.RealPair.mix W W.transpose) (FR09.RealPair.mix W W.transpose).transpose 2
+'FR09.RealPair.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.RealPair.of_phases.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {W : Matrix ι ι ℂ}
+  (h : FR09.PhasePair W W.transpose 2) : FR09.RealPair (FR09.RealPair.mix W W.transpose)
+'FR09.RealPair.of_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.RealPair.iff_transpose.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] :
+  (∃ W, FR09.RealPair W) ↔ ∃ A, FR09.PhasePair A A.transpose 2
+'FR09.RealPair.iff_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.PhasePair.equal_block.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι ℂ}
+  (h : FR09.PhasePair A B 2) : FR09.Conference (FR09.block A (B + Complex.I • 1))
+'FR09.PhasePair.equal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.RealPair.frame.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {W : Matrix ι ι ℂ} (h : FR09.RealPair W)
+  (hn : 0 < Fintype.card ι) : FR09.ExistsETF (Fintype.card ι)
+'FR09.RealPair.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.RealPair.of_signal.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [AddCommGroup ι] (r : ι → ℝ) (hz : r 0 = 0)
+  (hp : ∀ (j : ι), j ≠ 0 → r j ^ 2 + r (-j) ^ 2 = 2)
+  (hc : ∀ (s : ι), ∑ j, r j * r (j + s) = if s = 0 then ↑(Fintype.card ι) - 1 else 0) :
+  FR09.RealPair (Matrix.circulant fun j => ↑(r j))
+'FR09.RealPair.of_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FR09.RealPair.sufficient (h : ∀ (d : ℕ), 3 ≤ d → Odd d → ∃ W, FR09.RealPair W) : FR09.Conjecture
+'FR09.RealPair.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Module FR09.Basic, 56 declarations
+Module FR09.Data, 22 declarations
+Module FR09.Signal, 25 declarations
+Module FR09.Cube, 38 declarations
+Module FR09.Words, 77 declarations
+Module FR09.Five, 30 declarations
+Module FR09.Phases, 36 declarations
+Module FR09.Product, 16 declarations
+Module FR09.Paley, 62 declarations
+Module FR09.Circulant, 27 declarations
+Module FR09.Family, 39 declarations
+Module FR09.Character, 23 declarations
+Module FR09.Fourier, 10 declarations
+Module FR09.Quartic, 58 declarations
+Module FR09.Wave, 23 declarations
+Module FR09.QuarticReturn, 16 declarations
+Module FR09.QuarticFamily, 14 declarations
+Module FR09.Contraction, 244 declarations
+Module FR09.Endpoint, 17 declarations
+Module FR09.Odd, 16 declarations
+Module FR09.SkewDouble, 34 declarations
+Module FR09.Bits, 51 declarations
+Module FR09.Chunks, 4 declarations
+Module FR09.Designs, 44 declarations
+Module FR09.Further, 16 declarations
+Module FR09.Symmetric, 120 declarations
+Module FR09.Bordered, 20 declarations
+Module FR09.DesignIndex, 11 declarations
+Module FR09.Census, 221 declarations
+Module FR09.Dimensions, 768 declarations
+Module FR09.Orbit, 11 declarations
+Module FR09.OrbitData, 37 declarations
+Module FR09.OrbitCover, 17 declarations
+Module FR09.OrbitCheck, 60 declarations
+Module FR09.OrbitAnalysis, 24 declarations
+Module FR09.Witness77, 36 declarations
+Module FR09.Witness209, 51 declarations
+Module FR09.Witness253, 57 declarations
+Module FR09.Witness259, 66 declarations
+Module FR09.Witness185, 108 declarations
+Module FR09.Witness267, 126 declarations
+Module FR09.Interval, 299 declarations
+Module FR09.TwoData, 17 declarations
+Module FR09.TwoSystem, 23 declarations
+Module FR09.TwoCheck, 81 declarations
+Module FR09.TwoInputs, 213 declarations
+Module FR09.TwoCounts, 37 declarations
+Module FR09.TwoFrame, 24 declarations
+Module FR09.TwoAnalysis, 34 declarations
+Module FR09.TwoCases, 224 declarations
+Module FR09.Combined, 15 declarations
+Module FR09.Square, 2 declarations
+Module FR09.SquareCyclic, 16 declarations
+Module FR09.Regular, 3 declarations
+Module FR09.SignedWave, 18 declarations
+Module FR09.Rescale, 34 declarations
+Module FR09.Large, 22 declarations
+Module FR09.Limit, 7 declarations
+Module FR09.Uniform, 11 declarations
+Module FR09.Radius, 3 declarations
+Module FR09.Bounded, 41 declarations
+Module FR09.Threshold, 13 declarations
+Module FR09.Needed, 1 declarations
+Module FR09.Vectors, 21 declarations
+Module FR09.Scope, 31 declarations
+Module FR09.Obstruction, 7 declarations
+Module FR09.Reduced, 49 declarations
+Module FR09.Residual, 2 declarations
+Module FR09.CrossData, 17 declarations
+Module FR09.CrossSystem, 23 declarations
+Module FR09.CrossCheck, 96 declarations
+Module FR09.CrossAnalysis, 35 declarations
+Module FR09.CrossCounts, 38 declarations
+Module FR09.CrossFrame, 12 declarations
+Module FR09.CrossCertificate, 3 declarations
+Module FR09.CrossBatch0, 229 declarations
+Module FR09.CrossBatch1, 229 declarations
+Module FR09.CrossBatch2, 229 declarations
+Module FR09.CrossBatch3, 229 declarations
+Module FR09.CrossBatch4, 229 declarations
+Module FR09.CrossBatch5, 229 declarations
+Module FR09.CrossBatch6, 229 declarations
+Module FR09.CrossBatch7, 229 declarations
+Module FR09.CrossBatch8, 229 declarations
+Module FR09.CrossBatch9, 229 declarations
+Module FR09.CrossBatch10, 229 declarations
+Module FR09.CrossBatch11, 229 declarations
+Module FR09.CrossBatch12, 229 declarations
+Module FR09.CrossBatch13, 229 declarations
+Module FR09.CrossBatch14, 229 declarations
+Module FR09.CrossBatch15, 229 declarations
+Module FR09.CrossBatch16, 229 declarations
+Module FR09.CrossBatch17, 89 declarations
+Module FR09.CrossCases, 6 declarations
+Module FR09.Witness377, 132 declarations
+Module FR09.Witness483, 153 declarations
+Module FR09.Extended, 42 declarations
+Module FR09.RealPair, 49 declarations
+Module FR09, 0 declarations
+Checked 8567 declarations in 99 project modules.

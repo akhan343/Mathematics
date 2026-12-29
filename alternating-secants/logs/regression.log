@@ -1,0 +1,62 @@
+Tue Dec 29 04:27:53 EST 2026
+468 matrix products agree with scalar arithmetic
+multilinearity OK 3 7 3 980
+multilinearity OK 3 9 4 3094
+multilinearity OK 4 8 3 3430
+multilinearity OK 4 8 4 4550
+multilinearity OK 3 10 5 5520
+multilinearity OK 5 10 1 6516
+Bareiss OK g-3-7-3.txt order=34 det_mod_251=63
+Bareiss OK g-4-8-3.txt order=50 det_mod_251=125
+Bareiss OK g-4-8-4.txt order=64 det_mod_251=182
+Bareiss OK g-3-9-4.txt order=74 det_mod_251=159
+Triangular OK p=3 n=13 order=256
+Triangular OK p=3 n=13 order=257
+Triangular OK p=4 n=13 order=513
+Triangular OK p=5 n=10 order=31
+Triangular OK p=7 n=14 order=25
+Three- and four-block checks and 18 malformed or false certificates OK
+Three mixed-kind checks and nine malformed certificates OK
+Two cubic rank-drop checks and four malformed certificates OK
+Five-block check and four malformed certificates OK
+Passed 14 cases including integer Bareiss comparisons, sparse selection and order 462
+Rejected 20 malformed or false cases
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+Orbit arithmetic regression tests passed.
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+group width curves endpoints cells largest
+4 4 542 72 182 244
+5 5 598 90 264 241
+6 6 802 108 278 399
+7 7 681 126 448 490
+8 8 945 144 404 644
+9 4 508 72 253 244
+10 5 600 90 416 350
+11 6 742 108 421 440
+12 7 856 126 612 441
+verified 6274 curves, 2857 distinct cells
+Bridge4 N=145..234 OK {'cubic_direct': 4596, 'cubic_extra': 17419, 'endpoints': 180, 'quartic_cuts': 22015}
+Opening4 N=235..494 OK {'cubic_direct': 126820, 'endpoints': 520, 'quartic_cuts': 126820}
+p=4 supported=50 projected=62 kernel=13 shifted=75 OK
+p=5 supported=62 projected=77 kernel=16 shifted=93 OK
+42 small ordinary formats, 25 direct and 17 compact
+compact [(4, 22), (4, 23), (4, 24), (4, 25), (4, 26), (5, 17), (5, 18), (5, 19), (5, 20), (6, 16), (6, 17), (6, 18), (7, 15), (7, 16), (7, 17), (8, 16), (8, 17)]
+middle4 27..144 {'dual': 233, 'numeric': 866, 'promote-3': 15930, 'promote-4': 1, 'roots': 233, 'split': 18126, 'stationary': 1795} 65 distinct
+ordinary starts 15931
+2528 layered plans, 10112 bounds, smallest D 5 smallest m 6
+compact 20 roots {'numeric': 375, 'split': 951, 'promote-3': 104, 'stationary': 394, 'dual': 78, 'promote-4': 78, 'promote-5': 40} 230 distinct minors
+compact-extra 11 roots {'numeric': 124, 'split': 349, 'promote-3': 58, 'stationary': 163, 'dual': 21, 'promote-4': 17, 'promote-5': 9} 95 distinct minors
+middle5 119 roots {'numeric': 132, 'stationary': 2051, 'split': 2628, 'promote-4': 443, 'promote-3': 194, 'dual': 119, 'promote-5': 46} 73 distinct minors
+high 2854 endpoints, 2528 layered, 24 delegated to the small-format proofs
+high {'stationary': 2388, 'split': 3253, 'roots': 302, 'numeric': 1469} 1052 distinct minors
+Completed fast checks.
+Tue Dec 29 04:28:19 EST 2026
+exit code 0

@@ -1,0 +1,181 @@
+\section{Twelve integral measurements on eight real coordinates}\label{sec:eight}
+
+This construction came from a search for eleven forms in dimension
+seven. The successful certificate has an extra input coordinate and
+twelve outputs. All indices of matrices and vectors in this section
+start at zero. Write $A_a$ and $w_a$ for the matrices and weights of
+Table~\ref{tab:frame}. Use only the first twelve matrices as
+measurements. The remaining matrices occur in a proof of separation.
+For $x,y\in\R^8$ and $z\in\R^{12}$ set
+\[
+ B(x,y)=(x^\top A_a y)_{a<12},\qquad q(x)=B(x,x),\qquad
+ |z|_w^2=\sum_{a<12}w_a z_a^2,\qquad
+ D(z)=\sum_{a<12}w_a z_a A_a .
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Complete integer certificate for dimension eight. The strings
+encode consecutive upper triangular rows, including the diagonal for
+$a<18$. For $18\le a<24$ use the strict upper triangle and skew
+symmetry. Letters $\mathtt{A},\mathtt{B},\mathtt{C},\mathtt{D}$
+denote $-1,-2,-3,-4$, respectively. Only rows $0$ through $11$ are
+measured.}\label{tab:frame}
+\small
+\input{certificates/table.tex}
+\end{table}
+
+\begin{theorem}\label{thm:eight}
+The first twelve matrices in Table~\ref{tab:frame} are symmetric and satisfy
+\begin{align}
+ \sum_{a=0}^{23} w_a (x^\top A_a y)^2 &=12 E(x)E(y),\label{eq:signed}\\
+ |B(x,y)|_w^2 &\ge 12 E(x)E(y),\qquad
+ \|B(x,y)\|_2^2 \ge \tfrac25 E(x)E(y),\label{eq:realbound}\\
+ |q(x)|_w^2 &=72 E(x)^2 .\label{eq:sphere}
+\end{align}
+In particular they retrieve every signal. The leading $7\times7$
+principal submatrices satisfy the same bounds on $\R^7$.
+The weighted lower constant $12$ is sharp in both dimensions.
+\end{theorem}
+\begin{proof}
+For $n=12,24$ put
+$T^{(n)}_{ijkl}=\sum_{a<n}w_a(A_a)_{ij}(A_a)_{kl}$. The finite
+checks needed for the proof are
+\begin{align}
+ T^{(24)}_{ijkl}+T^{(24)}_{ilkj}
+  &=24\delta_{ik}\delta_{jl},\label{eq:check1}\\
+ T^{(12)}_{ijkl}+T^{(12)}_{jlki}+T^{(12)}_{likj}
+  &=72(\delta_{ij}\delta_{kl}+\delta_{jl}\delta_{ki}
+                     +\delta_{li}\delta_{kj}).\label{eq:check2}
+\end{align}
+These are integer identities. One way to reproduce the entire check
+is to run the following loops after expanding the table. The matrix
+index is the first subscript of the array $A$.
+\begin{verbatim}
+def T(i,j,k,l,n):
+    return sum(w[a]*A[a][i][j]*A[a][k][l] for a in range(n))
+
+for i,j,k,l in product(range(8), repeat=4):
+    assert T(i,j,k,l,24) + T(i,l,k,j,24) == 24*(i==k)*(j==l)
+    p = T(i,j,k,l,12) + T(j,l,k,i,12) + T(l,i,k,j,12)
+    assert p == 72*((i==j)*(k==l)+(j==l)*(k==i)+(l==i)*(k==j))
+\end{verbatim}
+Both sets of $4096$ tests are also evaluated in the Lean kernel.
+Multiply \eqref{eq:check1} by $x_i y_j x_k y_l$ and sum. Interchanging
+$j,l$ makes the two left terms identical. This gives \eqref{eq:signed}.
+Since the last twelve weights are negative, dropping their contributions
+gives the first inequality in \eqref{eq:realbound}. The largest positive
+weight is $30$, giving the second. For $x=e_2,y=e_3$ the weighted sum is
+exactly $12$. Lemma~\ref{lem:tests} proves retrieval.
+
+Multiply \eqref{eq:check2} by $x_i y_j z_l$ and sum over $i,j,l$.
+With $z$ now an input vector this gives
+\begin{equation}\label{eq:trilinear}
+ D(B(x,y))z+D(B(y,z))x+D(B(z,x))y
+ =72\big(\langle x,y\rangle z+\langle y,z\rangle x+\langle z,x\rangle y\big).
+\end{equation}
+For $x=y=z$ it gives $D(q(x))x=72 E(x)x$, and taking the inner
+product with $x$ gives \eqref{eq:sphere}. Padding the last coordinate
+by zero proves the restriction statements.
+\end{proof}
+
+The rows also satisfy $w_a\tr(A_a A_b)=240\delta_{ab}$ for $a,b<12$.
+This is another direct integer check. The Frobenius-orthonormal rows
+$\sqrt{w_a/240}\,A_a$ therefore have minimum squared bilinear gain
+$1/20$ on pairs of unit inputs and squared output norm $3/10$ on the
+unit diagonal. These constants refer to this family. No maximum over
+all systems of twelve forms is asserted.
+
+\subsection{Reconstruction with arbitrary noise}\label{sec:decoder}
+
+\begin{theorem}
+For data $z$ choose a unit eigenvector $v$ of $D(z)$ at its largest
+eigenvalue $\lambda$. Then
+\[
+ \widehat x=\sqrt{\max(0,\lambda)/72}\,v
+\]
+is a global minimizer of $|z-q(u)|_w^2$. For every $x$ it satisfies
+\begin{equation}\label{eq:realnoise}
+ 3 E(x+\widehat x)E(x-\widehat x)\le |z-q(x)|_w^2 .
+\end{equation}
+On exact nonzero data the leading eigenspace is the signal line with
+spectral gap at least $24E(x)$. On exact zero data the rule returns zero.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:sphere} the loss at $u$ equals
+$|z|_w^2+72 E(u)^2-2u^\top D(z)u$.
+The Rayleigh inequality reduces minimization to a scalar quadratic in
+$E(u)\ge0$, with equality on the selected eigenline. The same conclusion
+holds if there are tied leading eigenvalues. By polarization, the
+weighted distance between $q(x)$ and $q(\widehat x)$ is at least
+$\sqrt{12 E(x+\widehat x)E(x-\widehat x)}$. Minimality and the triangle
+inequality bound it above by $2|z-q(x)|_w$. This proves
+\eqref{eq:realnoise}. On $z=q(x)$ the eigenvalue in direction $x$ is
+$72E(x)$. Evaluate \eqref{eq:trilinear} on $x,x,y$ and pair with
+$y\perp x$. This yields
+\[
+ y^\top D(q(x)) y=72E(x)E(y)-2|B(x,y)|_w^2\le48E(x)E(y).
+\]
+This proves the gap. The same reasoning works after compression to
+the seven-coordinate subspace.
+\end{proof}
+
+\subsection{How the integers were found}\label{sec:discovery}
+
+The construction was found by varying skew matrices $H_b$ in the
+operator $T(S)=\sum_b H_b S H_b^\top$ on real symmetric matrices with
+the Frobenius inner product. This operator is self-adjoint. For
+$S=(uv^\top+vu^\top)/2$ direct expansion gives
+\[
+ \langle S,T(S)\rangle=-\tfrac12\sum_b(u^\top H_b v)^2,\qquad
+ \|S\|_F^2=\tfrac12(E(u)E(v)+\langle u,v\rangle^2).
+\]
+If the smallest eigenvalue of $T$ is $\alpha$ and the $(m+1)$-st in
+increasing order is $\beta>0$, take any orthonormal basis of the
+bottom $m$ eigendirections as measurements. Writing $P$ for the
+corresponding orthogonal projection, we obtain
+\[
+ 0\ge\langle S,T(S)\rangle
+ \ge\beta\|S\|_F^2-(\beta-\alpha)\|PS\|_F^2 .
+\]
+Here $\alpha\le0$ by taking $u=v$. Thus the squared bilinear gain
+is at least $\beta/(2(\beta-\alpha))$. This motivated a search over
+a positive semidefinite covariance on the skew basis, normalized to
+trace one. For a direct search one can instead optimize over the
+Grassmannian of $m$-planes of symmetric matrices. It is compact, and
+the minimum over the two unit spheres is continuous by uniform
+continuity of the objective. Orthogonal changes of signal coordinates
+and of the output basis preserve this minimum.
+
+The numerical search in dimension eight with target thirteen produced
+an operator with just twelve negative directions. Its scaled eigenvalues
+clustered near $-9,1,3,15$ with multiplicities $12,18,5,1$. The
+six-dimensional skew space displayed three approximate infinitesimal
+symmetries. The commutators suggested a decomposition of a ten-dimensional
+space into dimensions four and six. This motivated the following exact
+recipe, included to explain the small entries in the table.
+
+Take the action of $\operatorname{PSL}_2(\mathbb F_5)$ on the six
+points of its projective line, with infinity last. On the fifteen oriented
+edges let $C$ be the vertex-edge incidence matrix and $P$ the sum of
+the signed permutation matrices weighted by $4,0,1,-1$ at permutations
+with $6,2,0,1$ fixed points, respectively. Put
+$W=6I-C^\top C$ and $D_0=5W-2P$.
+For the ordered masks
+\[
+ (p,q)=(1,1),(2,3),(3,6),(4,7),(5,4),(6,5)
+\]
+let $G_i e_a=(-1)^{\mathrm{popcount}(a\,\&\,q)} e_{a\mathbin{\mathrm{xor}}p}$.
+The indices are three-bit integers. Make the rows of a matrix $U$
+by flattening $-G_iG_j$ for $i<j<5$ and $G_i$ for $i<j=5$.
+Set $J=G_0\cdots G_4$ and $K=(I+\sum_{i<5}G_i)G_5$.
+Use the rows of $PU$ as matrices and right multiply each by
+$J,K,JK$. The resulting span is the measurement space. The other
+three spaces are generated by the identity, the rows of $CU$
+right multiplied by $J$, and the rows of $D_0U$.
+The program \lnref{code/search_a5.py} uses integer lattice reduction
+and an orthogonality search in these four spaces. It reproduces the
+table and weights. The search, symmetry interpretation and choice of
+lattice basis are dispensable for the proof, which starts with the
+displayed integers.
+

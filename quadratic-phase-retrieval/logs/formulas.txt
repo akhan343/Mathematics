@@ -1,0 +1,3 @@
+ternary: 12 self-adjoint matrices, 336 quadratic coefficients agree over QQ
+hopf: 12 self-adjoint matrices, 432 quadratic coefficients agree over QQ
+four: 10 self-adjoint matrices, 360 quadratic coefficients agree over QQ

@@ -1,0 +1,61 @@
+⚠ [18321/18395] Replayed TR05.Pole
+warning: lean/TR05/Pole.lean:53:48: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/TR05/Pole.lean:53:48: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18323/18395] Replayed TR05.Volume
+warning: lean/TR05/Volume.lean:72:8: `MeasureTheory.measure_diff_null` has been deprecated: Use `MeasureTheory.measure_sdiff_null` instead
+
+Hint: Replace the deprecated name:
+  measure_s̲diff_null
+⚠ [18325/18395] Replayed TR05.Tail
+warning: lean/TR05/Tail.lean:48:8: automatically included section variable(s) unused in theorem `_private.TR05.Tail.0.TR05.uniform_estimates`:
+  [FiniteDimensional ℝ Y]
+  [MeasurableSpace Y]
+  [BorelSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ Y] [MeasurableSpace Y] [BorelSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18359/18395] Replayed TR05.Singular
+warning: lean/TR05/Singular.lean:30:0: automatically included section variable(s) unused in theorem `TR05.ratio_eq_reciprocal`:
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18361/18395] Replayed TR05.Law
+warning: lean/TR05/Law.lean:91:10: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: lean/TR05/Law.lean:114:13: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+⚠ [18365/18395] Replayed TR05.Moments
+warning: lean/TR05/Moments.lean:168:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18367/18395] Replayed TR05.Cubic
+warning: lean/TR05/Cubic.lean:172:4: Unused tactic linter: `change z.1 * p.a z.2 = -1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/TR05/Cubic.lean:177:4: Unused tactic linter: `change z.1 * p.a z.2 = 1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18389/18395] Built TR05.SmallOrders (77s)
+✔ [18391/18395] Built TR05.RankThree (20s)
+✔ [18393/18395] Built TR05 (5.0s)
+Build completed successfully (18395 jobs).

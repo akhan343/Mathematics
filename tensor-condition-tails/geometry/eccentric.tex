@@ -1,0 +1,179 @@
+\section{Three-way tensors with one large side}\label{sec:eccentric}
+
+Here we use the linear relations among the coefficient vectors.
+In the relevant quotient of matrix space every ordinary tangent
+image is a hyperplane. We prove that their normal lines are in
+general linear position by perturbing a rectangular array of
+simple matrices.
+
+For ordinary labels the quotient by centre lines and the grouping
+of coefficient relations appear in the global normal-line argument
+of 3 December 2026 in \cite{FriedlandArchive}. The critical
+conormal-line argument there of 15 December gives general linear
+position for all ordinary arrays with both dimensions at least four.
+Here the span to be annihilated includes a centre and its first
+derivative. We use a shear and a Cauchy matrix to impose that
+extra requirement.
+
+\begin{theorem}\label{thm:eccentric}
+Suppose $4\le p<q$. Write
+\[
+ P=p-1,\qquad Q=q-1,\qquad R=PQ,\qquad K=p+q-1.
+\]
+If $n=R-s$ for $s\ge1$ with $sK\le R$, then in format
+$p\times q\times n$ the full cubic test holds through rank $R$.
+This is the parameter bound. All ranks $2\le r\le R-1$ are
+generically complex identifiable and have infinite mean. At $R$
+the infinite mean conclusion assumes the original identifiability
+hypothesis.
+\end{theorem}
+
+\begin{proof}
+Put $B=\mathbb R^p\otimes\mathbb R^q$ and $b=K-1$.
+Indeed $npq-R(n+b)=R-sK\ge0$, and $n\le R$ implies
+$npq/(n+b)\le R(R+K)/(R+b)<R+1$. Work at rank $R$.
+Use the first limit of Section~\ref{sec:three}, writing $w$ for the
+matrix $u'(v')^\top$ denoted there by $Q$. In the matrix space let
+\[
+ S=\langle y,y',Y_3,\ldots,Y_R\rangle,\qquad V=B/S
+\]
+where $Y_j$ are the ordinary simple matrices. We seek dimension
+$R$ for $S$ and dimension $b$ for each subspace $W_j\subset V$
+defined as the image of $T_{Y_j}$ for $j\ge3$ and of
+$T_y+\langle w\rangle$ for $j=1,2$. These are generic conditions.
+For the distinguished spaces choose two nontrivial independent mode
+changes so that $T_y+\langle w\rangle$ has dimension $b+2$ and
+contains $y,y'$. Add the $R-2$ ordinary points by spanning.
+For an ordinary tangent one can first choose $y,y'$ independent
+modulo that tangent, by using a new row and two new columns,
+then add the remaining $R-3$ ordinary points by spanning.
+These tests may be imposed together by nonvanishing minors.
+Thus $\dim V=K$ and every $W_j$ has a normal line in $V^*$,
+represented by a nonzero form $F_j$.
+
+\smallskip
+\noindent\emph{Using the relations.}
+Assume for the moment that the ordinary normal lines span $V^*$
+for general data. By permutation symmetry and open minors, every
+$K$ ordinary lines then form a basis, and any $K-1$ ordinary lines
+together with one distinguished line do so too. Indeed the latter
+claim holds for some subset by extending a nonzero distinguished
+form to a basis using ordinary forms. Here $R-2\ge K$, since
+$R-K=(p-2)(q-2)-2\ge4$.
+Choose $s$ disjoint groups of $K$ labels with at most one
+distinguished label per group. When $s=1$ use only ordinary labels.
+When $s\ge2$ put the two distinguished labels in different groups.
+
+Map $\mathbb R^R$ onto $\mathbb R^n$ with kernel spanned by
+the group indicators. Write $\alpha_j$ for the images of the
+coordinate vectors. These are nonzero, and $\alpha_1,\alpha_2$
+are independent, so we can make them the two distinguished basis
+vectors. In the limiting system we already have
+$\mathbb R^n\otimes S$. In the quotient the remaining subspaces
+$\alpha_j\otimes W_j$ are independent. Indeed, if
+$\sum_j\alpha_j\otimes z_j=0$ with $z_j\in W_j$, then $z_j$ is
+constant on each group and zero outside them. Each common vector
+is killed by a basis of forms, so it vanishes. This gives dimension
+$nR+Rb$ as required.
+
+\smallskip
+\noindent\emph{The normal lines.}
+It remains to prove the generic spanning assertion. In this step
+alone we can specialize the distinguished velocity to have just
+one moving mode. The distinguished rank test is imposed separately,
+as above. Choose bases $e_0,\ldots,e_P$ and $f_0,\ldots,f_Q$.
+Use array indices $1\le i\le P$, $1\le j\le Q$, and put
+\[
+ X_{ij}=e_i+a_{ij}e_0,\qquad Z_{ij}=f_j+c_{ij}f_0 .
+\]
+Take general real scalars with $a_{11}=a_{12}$. In particular the
+$c_{ij}$ are distinct down each column and the $a_{ij}$ are distinct
+across each row except for the stated equality. For another
+parameter $t$ and scalars $d_j$ set
+\[
+ U_{ij}=X_{ij}\quad(i\ne2),\qquad
+ U_{2j}=X_{2j}+t d_j X_{3j}.
+\]
+Use $U_{ij}\otimes Z_{ij}$ for the $R$ generators of $S$.
+The entries $(1,1),(1,2)$ stand for $y,y'$ since $X_{11}=X_{12}$.
+Projection off row and column zero gives a basis of the remaining
+rectangle, by one shear in each column. Consequently the coordinates
+of a form $F\in S^\perp$ are freely specified by
+\[
+ F(e_0,f_0),\qquad r_l=F(e_l,f_0),\qquad z_k=F(e_0,f_k)
+ \quad (1\le l\le P,\ 1\le k\le Q).
+\]
+Here we write $F$ as a bilinear form. For each ordinary $(i,j)$
+impose the two tangent equations
+$F(-,Z_{ij})=F(U_{ij},-)=0$. They determine a unique normal form
+$F_{ij}$ after setting $F(e_0,f_0)=1$. Its first coordinates are
+\[
+ r_l=-a_{lj}\quad\text{for all }l,\qquad z_j=-c_{ij}.
+\]
+Indeed $F(U_{lj},Z_{lj})=F(U_{lj},Z_{ij})=0$ for $l\ne i$,
+so $F(U_{lj},f_0)=0$ for every $l$, including $i$ by tangency.
+Undoing the shear gives the claimed $r_l$. These conditions and
+$z_j$ also suffice for $F(-,Z_{ij})=0$. For $i\ne2$, subtracting
+$F(X_{ik},Z_{ik})=0$ from $F(X_{ij},Z_{ik})=0$ gives
+$z_k=-c_{ik}$ for all $k$. For $i=2$, the same subtraction gives,
+for $k\ne j$,
+\[
+ z_k+c_{2k}=
+ t\frac{(d_j-d_k)(a_{3j}-a_{3k})(c_{2k}-c_{3k})}
+          {a_{2j}-a_{2k}+t d_j(a_{3j}-a_{3k})}.
+\]
+Here $F(X_{3k},Z_{2k})=(a_{3k}-a_{3j})(c_{2k}-c_{3k})$.
+All denominators are nonzero for sufficiently small $t$. The
+equations are linear before normalization and force the zero
+form when the first coordinate vanishes.
+
+The $Q$ forms $F_{3j}$ span the first $p$ coordinates under
+projection since $Q\ge p$ and the $p$ rows of the matrix with
+columns $(1,-a_{1j},\ldots,-a_{Pj})^\top$ are generically independent.
+Indeed the first two rows can be taken independent even with
+$a_{11}=a_{12}$, and the rest are free. The differences
+$F_{2j}-F_{3j}$ vanish on these coordinates. Divide their $k$th
+remaining coordinate by $c_{3k}-c_{2k}$. The resulting $Q$-by-$Q$
+matrix has expansion
+\[
+ \mathbf1\mathbf1^\top-tH+O(t^2),\qquad
+ H_{jk}=\frac{(d_j-d_k)(a_{3j}-a_{3k})}{a_{2j}-a_{2k}}
+ \quad(j\ne k),\qquad H_{jj}=0 .
+\]
+On any odd principal submatrix of size $m=2v+1$, the determinant
+has generically nonzero coefficient of $t^{m-1}$. Indeed that
+coefficient is $\mathbf1^\top\operatorname{adj}(H_m)\mathbf1$,
+where $H_m$ is the corresponding submatrix, by multilinearity
+and the rank-one constant term. Specialize $d_j=a_{3j}$ to zero
+on $v+1$ indices and one on the other $v$. This tests a rational
+identity with denominators involving only distinct $a_{2j}$.
+The skew matrix $H_m$ then has off-diagonal blocks $C,-C^\top$,
+with $C$ a $(v+1)$-by-$v$ Cauchy matrix. The columns of $C$
+together with the constant column form a basis. Indeed a constant
+plus a sum of $v$ simple fractions at distinct poles cannot vanish
+at $v+1$ distinct nonpoles unless it vanishes identically, by
+clearing denominators. Hence $H_m$ has corank one and its null
+line has nonzero coordinate sum. Its adjugate is a nonzero multiple
+of the outer square of a null vector, proving the assertion.
+
+For odd $Q$ this supplies all $Q$ remaining dimensions. For even
+$Q$ it supplies at least $Q-1$ of them. Use also
+$F_{13}-F_{33}$, whose remaining coordinates before division are
+$c_{3k}-c_{1k}$. The $c_{1k}$ are free and do not affect the
+previous differences, so this supplies any missing dimension.
+We have proved spanning at one specialization, hence generically.
+Formally the lines above can be represented by maximal cofactors
+of the generators of $S+T_{Y_j}$ selected at the witness, so the
+rank conditions used here are polynomial open conditions.
+This completes the full test. Deletion and
+\cite[Theorem 1.5]{MM} give the remaining conclusions.
+\end{proof}
+
+For example take $p=4$, $q\ge15$ and $n=3q-5$. At rank $3q-4$
+this gives both generic complex identifiability and infinite mean,
+using $s=2$ at rank $R=3q-3$. The former rank exceeds every side
+and 40. The reduced-format count fails, since $3q-6>2(q-2)$.
+The triple test in \cite[Proposition 18]{Pullagurla} requires
+$q-3\ge3q-7$ with the largest side distinguished. Choosing either
+other side instead violates the numerical restriction on $r-n$
+in that proposition.

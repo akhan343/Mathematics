@@ -1,0 +1,200 @@
+\section{Three-way tensors by transfers between matrix spaces}
+\label{sec:three}
+
+In a two-factor base the ordinary tangent spaces already intersect in
+pairs.  Instead of preventing these intersections we use their two
+shared matrix entries to move dimensions between coefficient slots.
+The construction differs from the two-dimensional coefficient blocks
+in \cite[Section 9]{Pullagurla}.  A single slot sends almost all its
+shared entries to the next slot and a small square of entries to the
+slot after that.
+
+There is substantial prior work on this method for ordinary
+tangents. In \cite{FriedlandArchive}, the graph-tag collision
+construction of 8 December 2026 uses the same powers of a common
+parameter, crossed entries and decreasing batch sizes. The
+multiple-owner construction of 12 December uses rectangular
+capacity tests, and the rectangular H3 audit of 16 December studies
+cyclic transport. We use a distinguished collision with its cubic
+direction and handle two residual odd dimensions by a common batch.
+The ordinary filling problem at the ceiling of the dimension ratio
+is different from this rank test at the floor.
+
+\begin{theorem}\label{thm:three}
+Suppose
+\[
+ 100\le p\le q\le n\le p\sqrt q/5,\qquad
+ b=p+q-2,\qquad R=\left\lfloor\frac{npq}{n+b}\right\rfloor .
+\]
+In format $p\times q\times n$ the full test $\dim W^+=r(n+b)$ holds
+for every $2\le r\le R$.  In particular all ranks from $2$ through
+$R-1$ are generically complex identifiable and have infinite mean.
+At rank $R$ the infinite mean conclusion holds under the original
+identifiability hypothesis.
+\end{theorem}
+
+\begin{proof}
+Take $r=R$.
+Write $M=pq$, $K=M-r$, and $\lambda=nM-r(n+b)$.  Thus
+$0\le\lambda<n+b\le3n$.  Work with $n$ coefficient slots and
+$p$-by-$q$ matrices, writing $uv^\top$ for a simple matrix.  As in
+Section~\ref{sec:pencil-transfer} there are two distinguished labels
+in distinct slots $a,c$, and $r-2$ ordinary labels.
+
+\smallskip
+\noindent\emph{Separating the distinguished contributions.}
+For fixed ordinary data take the collision curve
+\[
+ (e_a+z e_c)\otimes (u+z\epsilon u')(v+z\epsilon v')^\top .
+\]
+Set $y=uv^\top$, $y'=u'v^\top+u(v')^\top$, $Q=u'(v')^\top$.
+We can test the two distinguished contributions separately in
+the limit $\epsilon\to0$.  In every slot we have $y,y'$ by
+differentiating in the coefficient mode and dividing the mixed
+columns by $\epsilon$.  Slot $a$ contains the ordinary matrix
+tangent $T_y$.  For a matrix chart direction $x$ the mixed columns
+are
+\[
+ e_c\otimes DG(0)x+\epsilon e_a\otimes D^2G(0)[w,x],
+\]
+where $G$ is a product chart at $y$ and $w$ corresponds to
+$(u',v')$. Taking $x=w$, subtracting $e_c\otimes y'$ and dividing
+by $2\epsilon$ gives $e_a\otimes Q$.  The cubic gives
+$\epsilon^2e_c\otimes Q$.  In the limit we thus have $T_y$ and
+$Q$ separately in each of $a,c$.  A full rank in this limit gives
+a full rank at small nonzero $\epsilon$.  We first work in this
+limiting system, with a second parameter $t$ for the ordinary
+coefficients.  At the end one fixes a good nonzero $t$ before choosing
+$\epsilon$.
+
+\smallskip
+\noindent\emph{The available entries.}
+Inside slot $i$ take $l_i$ labels, counting its distinguished one
+if present, with independent rows $u_j$ and independent columns $v_j$
+within the slot.  At $t=0$ the coefficient is $e_i$ for each.
+The sum of the matrix tangent spaces at these points is
+\[
+ \langle u_j\rangle\otimes\mathbb R^q+
+ \mathbb R^p\otimes\langle v_j\rangle,
+ \qquad\dim=l_i(p+q-l_i).
+\]
+Each outside ordinary point contributes its centre in the slot.
+In a slot with no distinguished label add $y,y'$.  In $a,c$ add
+$Q$, since $y,y'$ already belong to $T_y$.  The total nominal
+dimension, pending the independence check below, is
+\[
+ l_i(p+q-l_i)+r-l_i=r+b l_i-2U_i,\qquad
+ U_i=\binom{l_i}{2}.
+\]
+
+Order the labels in each slot, putting a distinguished one last.
+Give its ordinary label at position $j$ coefficient
+$e_i+t^j e_{\rho(j)}$ with a recipient $\rho(j)\ne i$.
+The distinguished coefficient stays fixed.  For $j<k$ both tangent
+spaces contain $u_jv_k^\top$ and $u_kv_j^\top$.  Subtract the two
+coefficient lifts of each matrix and divide by $t^j$.  The resulting
+polynomial vectors tend to the two entries in slot $\rho(j)$.
+Thus the $U_i$ pairs can be sent in batches of sizes
+$l_i-1,l_i-2,\ldots,1$, one batch per earlier label.  If a
+distinguished label is involved, this uses its pure slot tangent
+already established in the first limit.
+
+\input{geometry/rounding}
+
+When $i+1,i+2$ form a double block, replace the recipient coefficient
+$e_{i+1}$ in that reserved batch by $e_{i+1}+e_{i+2}$.  This changes
+only the two shared entries of the final two labels, since the
+limiting lift of any earlier pair depends only on its earlier label.
+Thus the batch can supply one dimension to each slot provided the two
+remaining quotient lines see independent combinations of its entries.
+We prove this below.
+
+\smallskip
+\noindent\emph{Independence.}
+Place the two distinguished labels in slots $1$ and $4$ in the final
+order.  In any receiving slot $i$, at most one of $i,i-1,i-2$
+contains a distinguished label.  We verify independence for each
+single slot or double block by open minor conditions, as in
+Section~\ref{sec:pencil-transfer}.
+Modulo the initial tangent sum, we work in a rectangle of size
+$(p-l_i)\times(q-l_i)$ by choosing the initial rows and columns
+to be coordinate vectors.  The rectangle accommodates a square of
+side $l_{i-1}$ and a square of side $e$ with disjoint column sets,
+and two further free rows and columns.  In fact
+\[
+ l_i+\max(l_{i-1},e)+2\le2h+6<p,\qquad
+ l_i+l_{i-1}+e+2\le2h+6+e<q .
+\]
+The row sets of the squares may overlap.
+
+In the first square use distinct diagonal cells for the centres of
+$i-1$ and in the second use such cells for the final $e$ labels of
+$i-2$.  The incoming pairs occupy distinct off-diagonal cells in
+the respective squares.  If a distinguished centre occurs in one
+square it provides the cell for $y$ there.  Take $u',v'$ in the
+free indices so $y'$ occupies the mixed strips outside these cells.
+If neither square contains a distinguished centre and $i$ has none,
+use the two free indices on both sides for $y,y'$.  When $i$ itself
+contains the distinguished centre, the squares contain only ordinary
+labels.  Use the free indices for $Q$.  In every case all remaining
+outside ordinary centres are unrestricted and can be added by
+spanning.  For a single slot the final list has dimension
+$r+b l_i-2U_i+2V_i=M-s_i$, proving the required independence.
+
+\smallskip
+\noindent\emph{The two remaining quotient lines.}
+Consider a double block in slots $j,j+1$.
+Set aside the common batch, with entries $F_1,F_2$.  In each slot
+the remaining list has length $M-1$.  Set aside also a common free
+ordinary centre $Z$, taken in a slot outside $j-2,j-1,j,j+1$.
+The list in either slot, augmented by $F_1,F_2$ alone, is now
+independent for generic data.  Indeed it has length $M$ and the square
+construction applies, since the final two labels of $j-1$ are in the
+allowed square for each recipient.  The two conditions hold
+simultaneously on a nonempty open set of parameters other than $Z$.
+
+Write $L_1,L_2$ for the quotient maps from matrix space by the two
+lists of length $M-2$, identifying both quotients with $\mathbb R^2$
+via the ordered images of $F_1,F_2$.  We claim their kernels differ
+generically.  Take an ordinary centre $Y$ in slot $j+1$.  Its whole
+matrix tangent space lies in $\ker L_2$.  It occurs only as a free
+centre in the first list.  Removing it there gives a three-dimensional
+quotient, independent of $Y$.  In this quotient the tangent space
+at a generic $Y$ has image of dimension at least two.  Indeed, otherwise
+the projective map from simple matrices to the projectivization of
+the quotient would have zero differential on a nonempty open set.
+It would be constant on a small open ball in parameters, hence
+constant wherever defined by the polynomial identities for
+proportionality.  This contradicts spanning by simple matrices.
+Adding back $Y$ therefore leaves a nonzero tangent image under $L_1$.
+
+The two coordinates of $L_1(uv^\top)$ are relatively prime as
+polynomials in $u,v$.  They are independent bilinear forms since
+simple matrices span.  A common nonconstant factor must be linear
+in one set of variables, by bihomogeneity and independence.  Then a
+nonzero coordinate would be a product of linear forms.  It vanishes
+on every ordinary centre other than $Z$.  Their row vectors and
+column vectors are in general linear position, so such a product
+can vanish on at most $p+q-2$ of them.  But $r-3>p+q-2$ by the
+lower bound for $h$.
+
+Consequently $L_1(Z),L_2(Z)$ are independent for generic simple $Z$.
+Otherwise the vanishing determinant and relative primality, by
+unique factorization, would force $L_2$ to be a constant multiple of
+$L_1$, contrary to the kernel comparison.  In the two quotients
+the common batch spans the diagonal and the two copies of $Z$
+give $(L_1(Z),0),(0,L_2(Z))$.  These four dimensions complete the
+block.
+
+All the required open conditions on the original free vectors hold
+simultaneously by irreducibility.  Taking the two limits in the
+order specified above gives rank $\sum_i(M-s_i)=r(n+b)$.
+
+The conclusions for smaller ranks follow by deletion.  As before,
+nondefectivity at $r$ and \cite[Theorem 1.5]{MM} give generic
+complex identifiability through $r-1$.
+\end{proof}
+
+For $100\le p\le q\le n\le2p$ the size condition holds automatically.
+The theorem lowers the threshold $10^6$ in the balanced range
+of \cite[Theorem 21]{Pullagurla} and allows a larger aspect ratio.

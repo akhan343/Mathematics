@@ -1,3 +1,4 @@
+import FR11
 import RA18
 import MF25
 import AC11
@@ -18,7 +19,7 @@ run_cmd do
   let mut modules : Nat := 0
   let mut declarations : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    if (`RA18).isPrefixOf mod || (`MF25).isPrefixOf mod || (`AC11).isPrefixOf mod || (`SP03).isPrefixOf mod || (`RE03).isPrefixOf mod || (`PF01).isPrefixOf mod || (`IE27).isPrefixOf mod || (`TridiscBohr).isPrefixOf mod || (`Nystrom).isPrefixOf mod || (`TR03).isPrefixOf mod then
+    if (`FR11).isPrefixOf mod || (`RA18).isPrefixOf mod || (`MF25).isPrefixOf mod || (`AC11).isPrefixOf mod || (`SP03).isPrefixOf mod || (`RE03).isPrefixOf mod || (`PF01).isPrefixOf mod || (`IE27).isPrefixOf mod || (`TridiscBohr).isPrefixOf mod || (`Nystrom).isPrefixOf mod || (`TR03).isPrefixOf mod then
       modules := modules + 1
       for name in data.constNames do
         declarations := declarations + 1

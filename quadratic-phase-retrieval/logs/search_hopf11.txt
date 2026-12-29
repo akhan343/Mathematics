@@ -1,0 +1,7 @@
+Namespace(trials=12000, starts=32, steps=28, seed=190712)
+parallel 4500 success fractions min / mean / max 0.375 0.9675416666666666 1.0 largest observed minimum and median 4.9946782990389795e-17 0.026225860162988796
+planar 3000 success fractions min / mean / max 0.46875 0.9777291666666666 1.0 largest observed minimum and median 4.466702420985365e-17 0.008631849609164254
+two_blocks 1500 success fractions min / mean / max 0.625 0.9659375 1.0 largest observed minimum and median 4.55409117351165e-17 7.700602776491963e-17
+discrete 1500 success fractions min / mean / max 0.5 0.968375 1.0 largest observed minimum and median 4.3687832030705436e-17 0.0030271677634012974
+random 1500 success fractions min / mean / max 0.34375 0.9718125 1.0 largest observed minimum and median 4.486976290639639e-17 0.00970710293836138
+Success here means a small polar residual was found.

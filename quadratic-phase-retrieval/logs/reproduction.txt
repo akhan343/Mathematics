@@ -1,0 +1,39 @@
+Reproduction record, 27 December 2026
+
+Environment
+  Lean 4.37.0-rc1, 0b77e12952ad39077d80d8bd6b66d601f225c321
+  Lake 5.0.0-src+0b77e12, arm64-apple-darwin24.6.0
+  Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  CPython 3.15.2, NumPy 2.5.5, SciPy 1.18.1, SymPy 1.14.0, mpmath 1.3.0
+  pdfTeX 3.141592653-2.6-1.40.29, TeX Live 2026, latexmk 4.89
+  pypdf 7.4.1 for a separate page-text comparison only
+
+Project checks
+  ./check.sh
+  The standalone build used the existing Mathlib package cache.
+  A fresh extraction with no project build products compiled 161 project
+  modules. The final extraction was also checked after the documentation
+  and formula checks were updated, with unchanged Lean sources.
+  The project audit covered 4,167 declarations.
+  All twelve audit and data files matched the included logs exactly.
+  Independently compiling the TeX-only ZIP with latexmk -pdf fr11.tex
+  gave the same extracted text on all 38 pages as the included paper.
+  PDF file metadata may differ between runs.
+  Relative Markdown links resolved within the repository archive.
+
+Additional workspace checks from the parent directory
+  lake build FR11
+  lake env lean Audit.lean
+  The larger workspace audit covered 102,376 declarations in 2,455 modules.
+  Only the standalone project is needed for the FR-11 proofs.
+
+Discovery
+  ./discover.sh records the sequence of discovery jobs, including exploratory
+  searches that depend on floating-point calculations. The discovery logs
+  are separate from the exact tests. Search output is never a proof premise.
+
+Integrity
+  From the project directory, before rebuilding or changing files, run
+  shasum -a 256 -c logs/checksums.txt
+  The list covers sources, certificates, dependencies specified by the
+  project and the distributed PDF. Logs and ZIP containers are excluded.

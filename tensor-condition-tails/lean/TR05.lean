@@ -1,0 +1,10 @@
+import TR05.Tail
+import TR05.Shift
+import TR05.Rows
+import TR05.Singular
+import TR05.Law
+import TR05.Cube
+import TR05.Results
+import TR05.Families
+import TR05.SmallOrders
+import TR05.RankThree

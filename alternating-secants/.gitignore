@@ -1,0 +1,10 @@
+.lake/
+build/
+__pycache__/
+*.pyc
+*.aux
+*.log
+!logs/*.log
+*.out
+*.zip
+.DS_Store

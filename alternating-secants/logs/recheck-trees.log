@@ -1,0 +1,47 @@
+Tue Dec 29 04:28:19 EST 2026
+p 4 sp [42444733525131264, 1166333204235680, 1113946440352, 404942004, 65672, 4]
+p 4 sq [4710415555149353582592, 6903043259368733280, 4215101747121824, 1372687232110, 251451939, 24566, 1]
+p 4 sg [60725882388480000, 59320406935296, 21730287168, 3537888, 216]
+p 4 side_z [9319184840102112, 9299073753048, 3478142976, 577956, 36]
+p 4 side_A [1136521789522672224, 1391377614708696, 681343019978, 166820807, 20422, 1]
+p 4 side_B [4347909015690490176, 5371707390181176, 2654300419736, 655699472, 80980, 4]
+p 4 stop [197566644, 97386, 12]
+p 4 row_R [2848565385096, 64169518114, 68222709, 24710, 3]
+p 4 row_A [16812630059097600, 28277838996480, 17526204672, 4762368, 480]
+p 5 sp [705779438469120, 21759984613440, 253969436800, 1488581630, 4697775, 7630, 5]
+p 5 sq [67878331420753920, 1872396192237504, 22132918062208, 145333992634, 572553535, 1353301, 1777, 1]
+p 5 sg [3340761187614720, 65597911948800, 515214268800, 2023249200, 3972600, 3120]
+p 5 side_z [80486133162240, 1610184183680, 12844383600, 51070700, 101220, 80]
+p 5 side_A [161008568879040, 4222064932864, 45692168874, 261658935, 837305, 1421, 1]
+p 5 side_B [1205059451388480, 29149104115600, 293087791490, 1568103055, 4708805, 7525, 5]
+p 5 stop [647648, 8928, 25]
+p 5 row_R [395414182920, 17297704166, 234230425, 1403130, 3875, 4]
+p 5 row_A [23709576879820800, 632399873688000, 6645872934000, 34457913000, 88254000, 89400]
+p 4 finite strip {'cuts': 3837830, 'endpoints': 7202, 'longest': 641, 'positive_right_slack': 0, 'smallest_terminal_b': 216}
+p 5 finite strip {'cuts': 8491, 'endpoints': 347, 'longest': 34, 'positive_right_slack': 0, 'smallest_terminal_b': 42}
+Torus ranks (50, 12, 12, 3, 4)
+2830 roots, {'split': 8332, 'numeric': 1479, 'prefix': 12513}
+1045 distinct numerical leaves
+compact 20 roots {'numeric': 375, 'split': 951, 'promote-3': 104, 'stationary': 394, 'dual': 78, 'promote-4': 78, 'promote-5': 40} 230 distinct minors
+compact 230 minors, all determinant 1 mod 2, 68349 columns, maximum order 1528
+compact completed in 1.01 seconds
+compact-extra 11 roots {'numeric': 124, 'split': 349, 'promote-3': 58, 'stationary': 163, 'dual': 21, 'promote-4': 17, 'promote-5': 9} 95 distinct minors
+compact-extra 95 minors, all determinant 1 mod 2, 26980 columns, maximum order 1076
+compact-extra completed in 0.42 seconds
+middle4 413 roots {'numeric': 994, 'split': 38501, 'promote-3': 25495, 'stationary': 12801, 'dual': 413, 'promote-4': 37} 65 distinct minors
+middle4 65 minors, all determinant 1 mod 2, 70378 columns, maximum order 2911
+middle4 completed in 10.62 seconds
+middle5 119 roots {'numeric': 132, 'stationary': 2051, 'split': 2628, 'promote-4': 443, 'promote-3': 194, 'dual': 119, 'promote-5': 46} 73 distinct minors
+middle5 73 minors, all determinant 1 mod 2, 16747 columns, maximum order 542
+middle5 completed in 0.39 seconds
+high 2854 endpoints, 2528 layered, 24 delegated to the small-format proofs
+high {'stationary': 2388, 'split': 3253, 'roots': 302, 'numeric': 1469} 1052 distinct minors
+high 1052 minors including 28 patches, all determinant 1 mod 2, 1047754 columns, maximum order 2480
+high completed in 22.21 seconds
+Torus ranks (50, 12, 12, 3, 4)
+2830 roots, {'split': 8332, 'numeric': 1479, 'prefix': 12513}
+1045 distinct numerical leaves
+Every required numerical leaf replayed
+Completed trees checks.
+Tue Dec 29 04:41:32 EST 2026
+exit code 0

@@ -1,0 +1,203 @@
+\section{A square trace for exterior cubes}\label{sec:anchor}
+
+The aim of this second cubic reduction is to use smaller determinants.
+We first interpolate exactly in dimension $9j+5$ by mixing full
+frames with pairs of vectors. Eight square minors of orders at most
+$729$ suffice for all these traces. One more minor extends the same
+construction to dimensions $9j+1$. A cut of width $k$ then reduces
+the ordinary endpoints in both families to one-block tests.
+The numbers in each such test vary in quadratic progressions.
+
+\subsection{Mixed columns and gluing}
+Use the rows and tag conventions of \sref{sec:split}. Throughout this
+section $M(n)=\binom n3$ and $d(n)=3n-8$. The following are nominal
+sizes, used to prescribe orders of minors. A tag has width $w$.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Kind & Replacements & Free & Tagged\\
+\midrule
+Full & All three slots & $d(n)$ & $3w$\\
+Partial & Third slot & $n-2$ & $w$\\
+Carrier on $A$ & First two slots, third only in $A$ &
+ $2n+|A|-6$ & $2w$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The partial columns depend only on the first two vectors. In a carrier
+those vectors must vanish on the marked block $A$. A tagged carrier
+has a tag distinct from $A$ and uses only the first two replacement
+slots. The carrier size comes from removing the $n-|A|-2$ third-slot
+directions off $A$ from the full tangent. Indeed, for an independent
+pair off $A$ those directions have that dimension and vanish on all
+retained rows. As in \sref{sec:split}, the assertion of interest is
+attainability, which allows redundant columns and arbitrary integral
+specializations.
+
+Apply Lemma~\ref{lem:split} separately to the kinds when all carrier
+blocks already occur in the trace. Each free trace frame becomes
+tagged on the inserted block in the residual. The conditions on the
+old blocks are preserved. We use two additional rules.
+\begin{enumerate}
+\item For the first cut, from dimension $m$ to $m+k$, combine
+$a$ full and $y$ partial trace frames with a residual consisting of
+$x$ free full frames, $y$ free carriers on the new block $A$ and
+$a$ full frames tagged on $A$. The parent has $a+y+x$ ordinary
+full frames. Pair each partial with one carrier. The trace determines
+the first two vectors of their common frame off $A$, and the third
+vector is unrestricted. The trace uses its third-slot variations
+off $A$, while the carrier supplies the remaining variations.
+\item For a second cut, keep block $A$ and insert block $B$.
+Among the partial frames tagged on $A$ in the trace, pair $c$ with
+$c$ carriers on $B$ tagged on $A$ in the residual. Again the first
+two vectors avoid $B$ and the third is unrestricted except for
+the tag. All three vectors vanish on $A$. The trace contributes
+the third-slot variations and the residual contributes the first
+two slots, all varied into $A$. If the trace has $a$ full and $b$
+partial frames tagged on $A$, and the residual has $a'$ full and
+$b'$ partial ones with that tag in addition to the $c$ carriers,
+the parent has $a+a'+c$ full and $b-c+b'$ partial ones.
+Here $0\le c\le b$. All free frames use the usual splitting rule,
+with no free carriers on $B$.
+\end{enumerate}
+In both rules the first two vectors of the paired frame vanish on
+the new block, so the selected trace columns vanish on the residual
+rows. The original third vector is absent from each such trace
+column. Each diagonal block therefore has the full set of its own
+allowed parameters. The determinant product argument of
+Lemma~\ref{lem:split} gives a minor of order the sum of the two orders.
+In Lean these are \code{CubeAnchor.glue\_first} and
+\code{CubeAnchor.glue\_tag}.
+
+\subsection{Eight starting tests}
+Put
+\[
+ m_j=9j+5,\qquad a_j=1+9\binom{j+1}2,\qquad y_j=j+1,
+ \qquad D(m)=M(m+9)-M(m).
+\]
+The identity $a_j d(m_j)+y_j(m_j-2)=M(m_j)$ makes the initial
+interpolation problem square. The following systems all ask for the
+full row count. Blocks have widths $9,9,2$ in that order. Each ordered
+pair in the table gives the numbers of full and partial frames. An
+empty cell indicates an unmarked block.
+\begin{center}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Test & Dimension & Free & Tag 1 & Tag 2 & Tag 3 & Order\\
+\midrule
+$A(j)$ & $m_j$ & $(a_j,y_j)$ &&&& $M(m_j)$\\
+$B(j)$ & $m_j+9$ & $(9y_j,1)$ & $(a_j,y_j)$ &&& $D(m_j)$\\
+$C_0(z)$ & $z+18$ & $(9,0)$ & $(z+4,1)$ & $(z+4,1)$ && $81(z+8)$\\
+$C_1(z)$ & $z+18$ & $(9,0)$ & $(z+2,1)$ & $(z+6,1)$ && $81(z+8)$\\
+$D_0$ & $20$ & $(0,0)$ & $(0,0)$ & $(4,0)$ & $(9,0)$ & $162$\\
+$D_1$ & $20$ & $(0,0)$ & $(4,0)$ & $(0,0)$ & $(9,0)$ & $162$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:cubicanchor}
+If $A(0),B(0),C_i(0),C_i(1),D_i$ for $i=0,1$ are attainable, then
+$A(j)$ is attainable for every $j\ge0$.
+\end{proposition}
+\begin{proof}
+Extend $D_i$ by $z$ unused coordinates. Then $C_i(z)$ and $D_i$
+give $C_{1-i}(z+2)$ by inserting a block of width two. Only one old
+tag gains four full frames in each step. This proves both two-block
+tests in every dimension. Next $B(j)$ and $C_0(m_j)$ give $B(j+1)$
+because $a_{j+1}-a_j=9y_j=m_j+4$ and
+$D(m+9)-D(m)=81(m+8)$. Finally $A(j)$ and $B(j)$ give $A(j+1)$.
+All three steps use the separate full and partial versions of
+Lemma~\ref{lem:split}.
+\end{proof}
+
+The files \code{certificates/anchor/} in order
+\code{a,b,c0s,c0a,c1s,c1a,dB,dA}, with suffix \code{.txt}, specify
+these eight minors. Their orders are
+$10,354,648,648,729,729,162,162$, respectively. In the stored
+row and column order the determinant residues modulo $251$ are
+$65,152,239,22,59,179,11,184$. Lean verifies all eight nonvanishing
+statements with the associated row and column restrictions in
+\code{CubeAnchor.verified}. The theorem \code{CubeAnchor.square\_trace}
+combines them with the induction to give $A(j)$ unconditionally.
+The kernel checks the determinants via matrix identities after
+reordering columns. It does not need the particular residues above.
+
+\subsection{The second trace family}
+Replace the initial data by
+\[
+ m_j'=9j+1,\qquad a_j'=9\binom j2+4j,\qquad y_j'=4j .
+\]
+Again $a'_j d(m'_j)+y'_j(m'_j-2)=M(m'_j)$. In $A'(j)$ use these
+primed data, and in $B'(j)$ use dimension $m'_j+9$, free pair
+$(9j+4,4)$, tagged pair $(a'_j,y'_j)$ and order $D(m'_j)$.
+The test $A'(0)$ has order zero. For $B'(0)$ the order-$120$
+minor in \code{certificates/anchor/one.txt} has residue $52$ modulo $251$.
+
+To pass from $B'(j)$ to $B'(j+1)$, take $C_0(m'_j)$ and replace
+one full frame of each tag by three partial frames of that tag.
+This preserves the attainable order. Indeed for a full triple
+$(v_1,v_2,v_3)$ use the pairs $(v_2,v_3),(v_3,v_1),(v_1,v_2)$.
+The third-slot variations reproduce the three sets of full-frame
+columns by cyclic permutation. The new tagged counts are
+$(m'_j+3,4)=(9j+4,4)$ on both sides, as required. The same two
+applications of Lemma~\ref{lem:split} now prove $B'(j)$ and $A'(j)$
+for all $j\ge0$.
+
+\subsection{The endpoint curves}
+Fix $k\ge4$. Use either trace family, suppressing primes for the second.
+Put $j_0=0$ for the first family when $k>4$, and $j_0=1$ otherwise.
+For each $j\ge j_0$ write $n=m_j+k$. At side $i=0,1$ define
+\[
+ G_0(n)=l(n)d(n),\qquad G_1(n)=M(n),\qquad
+ x_j=l(n)+i-a_j-y_j,\qquad u_j=G_i(n)-M(m_j),
+\]
+where $l$ is the count in \sref{sec:wide}. Let the one-block test
+with data $(m,x,y,a,b,u)$ mean attainability of order $u$ in
+dimension $m+k$ with $x$ free full frames, $y$ free carriers on the
+block of width $k$, and $a$ full and $b$ partial frames tagged on it.
+
+A curve is determined by initial data $(m,x,y,a,b,u)$ and first
+differences $d_a,d_u,d_x,d_y$. At integer time $t\ge0$ it prescribes
+\begin{align*}
+ m(t)&=m+81kt, &
+ x(t)&=x+d_xt, &
+ y(t)&=y+d_yt,\\
+ a(t)&=a+d_at+729k^2\binom t2, &
+ u(t)&=u+d_ut+k(81k)^2\binom t2, &
+ b(t)&=b .
+\end{align*}
+For an endpoint use initial data $(m_j,x_j,y_j,a_j,0,u_j)$ and
+$d_a=a_{j+9k}-a_j$, $d_u=u_{j+9k}-u_j$ at the same side $i$. Take
+\[
+ (d_x,d_y)=
+ \begin{cases}
+ (3k(3k-2),9k)&\text{for the first family},\\
+ (3k(3k-8),36k)&\text{for the second family}.
+ \end{cases}
+\]
+
+\begin{proposition}[Cubic endpoint criterion]\label{prop:cubicendpoint}
+For $j_0\le j<j_0+9k$ and both sides, suppose the one-block tests on
+the chosen endpoint curves are attainable at every integer time $t\ge0$.
+Then for every $j\ge j_0$ all secant dimensions at $N=m_j+k$
+are expected.
+\end{proposition}
+\begin{proof}
+A shift $j\mapsto j+3$ increases $x_j$ by $3k-2$ or $3k-8$,
+respectively, using the $27$-step identity for $l$.
+The second difference of $G_i(n)$ at
+step $27$ is $729(n+26)$ on either side by \sref{sec:wide}.
+Subtracting the corresponding difference for $M(m_j)$ gives $729k$.
+Grouping $3k$ steps multiplies this constant by $(3k)^2$. Thus the
+displayed curves are exactly the endpoint data at $j+9kt$.
+The counts are nonnegative since
+$a_j+y_j\le l(m_j+k)$ for $k\ge4$ by substitution, and
+$M(m_j)\le(a_j+y_j)d(m_j)$ for the indicated indices.
+Combining with the square trace by the first-cut rule gives order
+$G_i(n)$ at $l(n)+i$ frames. The two adjacent ranks imply the result
+at every rank. The Lean statements
+\code{CubeAnchor.Curve.endpoints} and
+\code{CubeAnchor.Curve.One.endpoints} express this implication for
+the affine algebraic dimension.
+\end{proof}

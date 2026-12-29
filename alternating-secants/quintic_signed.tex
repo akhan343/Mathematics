@@ -1,0 +1,315 @@
+\section{The remaining systems in exterior degree five}
+\label{sec:quintic-signed}
+
+We keep the notation $a,c,d,\ell,M,\nabla$ of \sref{sec:quintic}.
+The main difficulty after the square trace is to allow rounding in
+three consecutive auxiliary systems. We choose the second of them
+with a constraint from a later stage. This keeps the free counts
+nonnegative there, with room to correct the slack.
+
+\subsection{Blocks, counts and orders}
+Mark blocks of width five. For $h$ blocks let $R_h(n)=\nabla^h M(n)$
+be the number of permitted rows. In particular
+$R_4(n)=625(n-12)$. If we mark a fifth block of width $w$ instead
+of five, the number of rows becomes $625w$. Call the first block $A$.
+A carrier has its first four vectors zero on $A$ and its fifth vector
+nonzero there. It may vary these four vectors freely and its fifth
+only into $A$. The nominal size of a free carrier is
+\[
+ g(n)=d(n)-\ell(n-5)=4n-15 .
+\]
+Indeed the omitted partial space in the complement of $A$ lies in the
+kernel of restriction to rows meeting $A$. The remaining replacements
+generate the projected tangent space. This gives the asserted upper
+bound on rank, working as usual on the open set of independent frames.
+A carrier may be tagged by any block except $A$, in which case only
+the first four slots can vary, into its tag. Thus the tagged sizes
+for a width $w$ are $5w,4w$ for full frames and carriers.
+
+Write the count vector as $(x,y,a',b,b',\ldots)$. The first two
+entries count free full frames and free carriers. The third counts
+full frames tagged by $A$, and each subsequent pair gives the full
+and carrier counts for the corresponding tag. Slack means rows minus
+nominal columns as in \sref{sec:mixed}. We seek a minor of order
+the smaller of these counts. Write $\mathcal R(P_0,T)$ for the
+count vector formed by subtracting $T$ from $P_0$ componentwise
+and appending the first two entries of $T$. When $T$ is the trace in
+dimension $n-5$ and $P_0$ the parent in dimension $n$, this is the
+residual rule of Lemma~\ref{lem:split}. It applies separately to full
+frames and carriers, with the same proof as in degree four.
+In particular, a successful square trace leaves just the target slack
+for the residual. The same rule works at other widths, using
+the corresponding dimension change.
+
+\subsection{Endpoints and the first cut}
+Put
+\[
+ L=15625,\qquad H=5L,\qquad
+ P(n)=\frac{M(n)-9576/L}{d(n)} .
+\]
+The value of the polynomial $M$ at $24/5$ is $9576/L$, so $P$
+has degree four. For $15\le n<1920$ take $s_-(n),s_+(n)$ to be
+the floor and ceiling of $M(n)/d(n)$. Thereafter take
+$\floor{P(n)},\floor{P(n)}+1$. These counts bracket $M(n)/d(n)$.
+Indeed $LP(n)$ is an integer by evaluation at five consecutive
+integers and expansion in binomial coefficients, and $d(n)\ge9576$
+for $n\ge1920$. Define
+\[
+ X(n)=P(n)-a(n-5)-c(n-5),\qquad Y(n)=c(n-5).
+\]
+On each residue modulo five these are cubics satisfying
+\[
+ \nabla^3 X=1,\qquad \nabla^3 Y=30,\qquad
+ 625\nabla X,\ 25\nabla^2 X\in\mathbb Z .
+\]
+These identities follow by substitution of the table. For example,
+at $n=25,26,27,28,29$ the five values of $25\nabla^2 X$
+are $673,878,783,888,1193$.
+
+For $n\ge15$ we need the two one-block systems
+\[
+ B_\pm(n)=(s_\pm(n)-a(n-5)-Y(n),Y(n),a(n-5)).
+\]
+Theorem~\ref{thm:quintic-trace} supplies the square trace.
+Each of its partial frames shares its four vectors with a free carrier
+and uses only fifth-slot replacements outside $A$. The fifth vector
+in the carrier does not enter those columns. Each full trace frame
+supplies a full frame tagged by $A$. The determinant product argument
+of \sref{sec:mixed} now gives sufficiency of $B_\pm(n)$.
+Their slacks are $M(n)-d(n)s_\pm(n)$.
+
+\subsection{The three auxiliary systems}
+We specify square systems $B_0,C_2,D_3$ in dimensions $n\ge15$.
+For $n\ge20$ the dependent systems are
+\begin{align*}
+ C_s(n)&=\mathcal R(B_s(n),B_0(n-5)) &&(s=-,0,+),\\
+ D_s(n)&=\mathcal R(C_s(n),C_2(n-5)) &&(s=-,0,+,2),\\
+ E_s(n)&=\mathcal R(D_s(n),D_3(n-5)) &&(s=-,0,+,2,3).
+\end{align*}
+Thus initial tests of $B_-,B_0,B_+,C_2,D_3$ at $15\le n<20$,
+together with all $E_s(n)$, suffice by induction.
+
+\paragraph{One block.}
+Set $B_0(42)=(841,1290,2439)$. Otherwise consider the five values
+$y=Y(n)+\delta$ with $\delta=-10,-5,0,5,10$.
+Take the integer $x$ nearest $X(n)$ such that
+\[
+ a'=\frac{R_1(n)-d(n)x-g(n)y}{25}
+\]
+is integral. The residue exists uniquely as $d(n)\equiv1\bmod 5$.
+For $n<100$ discard triples with negative entries.
+Choose $(x,y,a')$ by minimizing lexicographically
+\[
+ \big(5|x-X(n)|+|5(x-X(n))+4\delta|,\ |\delta|,\ x,y,a'\big).
+\]
+All nearest-integer rules here have unique answers since the
+denominators and the moduli are odd.
+
+\paragraph{Provisional free counts.}
+For $i=1,2$ put $y_i=\nabla^iY(n)$.
+Let $x_i$ be the integer nearest $\nabla^i X(n)-\eta_i$
+with $x_i\equiv-g(n)y_i\bmod 5$. Use $\eta_1=0$ and
+$\eta_2=12$, except that $\eta_2=11$ for $n\equiv4\bmod 5$.
+Because $M(n)-M(n-5)\equiv1\bmod5$ by the binomial theorem,
+$5$ divides $R_2(n)$ and $R_3(n)$. These congruences therefore
+leave an integral number of groups of five tagged columns.
+
+\paragraph{Two blocks.}
+For $n\ge25$ we adjust $x_1$. Write $(b_0,c_0)$ for the free
+counts of $B_0(n)$ and $(\widetilde b_s,\widetilde c_s)$ for those
+of $B_s(n+5)$, where $s=-,0,+$. Put
+\[
+ v_s=\widetilde b_s-b_0-x_2,\qquad
+ u_s=\widetilde c_s-c_0-y_1-y_2 .
+\]
+Restrict the residue class of $x_1$ to the intersection of the intervals
+\[
+ [v_s-49+4u_s/5,\ v_s]\qquad(s=-,0,+).
+\]
+Replace $x_1$ by its nearest allowed value. At $n=37,42$ then add five.
+The finite checks below verify nonemptiness. These intervals anticipate
+the restrictions on the free counts of $E_s(n+5)$.
+
+For $n\ge20$ take $(b,c')$ to be the free counts of $B_0(n-5)$.
+For $15\le n<20$ use the nearest integer to $X(n-5)$ and
+$\max(0,Y(n-5))$. Put
+\[
+ \rho=\frac{R_2(n)-d(n)x_1-g(n)y_1-25b-20c'}5 .
+\]
+Let $j\in[-2,2]$ be congruent to $-\rho$ modulo five.
+If $c'+j<0$, increase $j$ by five. Take
+\[
+ C_2(n)=\big(x_1,y_1,(\rho-4j)/5,b,c'+j\big).
+\]
+
+\paragraph{Three blocks.}
+For $n\ge20$ take $(b,c')$ to be the free counts of $C_2(n-5)$.
+Let $\rho=(R_3(n)-d(n)x_2-g(n)y_2-50b-40c')/5$
+and let $j\in[-2,2]$ be congruent to $-\rho$ modulo five. Take
+\[
+ D_3(n)=\big(x_2,y_2,(\rho-4j)/5,b,c'+j,b,c'\big).
+\]
+For $15\le n<20$ put $W=(R_3(n)-d(n)x_2-g(n)y_2)/5$.
+Let $e$ be the least nonnegative residue of $-W$ modulo five and
+$f=(W-4e)/5$. Take
+\[
+ D_3(n)=\big(x_2,y_2,\floor{f/3},\floor{(f+1)/3},0,
+                      \floor{(f+2)/3},e\big).
+\]
+
+\subsection{Continuation of the four-block systems}
+Write $E_s(n)=(q,u,v)$ where $v$ has seven entries in tag order.
+Write $W(v)$ for five times the total full count plus four times
+the total carrier count in $v$. Thus
+\[
+ G=625(n-12)-d(n)q-g(n)u-5W(v)
+\]
+is the slack. Set
+\[
+ z=50-q-4u/5,\qquad S=(z,1,30,1,30,1,30).
+\]
+
+\begin{lemma}\label{lem:five-period}
+For $n\ge1975$ passage from $n$ to $n+H$ preserves $q,u$
+and increases $v$ by
+\[
+ LS+(\epsilon,0,0,0,0,0,0),\qquad
+ \epsilon=\begin{cases}
+ L(s_\pm(n)-P(n))&s=\pm,\\
+ 0& s=0,2,3 .
+ \end{cases}
+\]
+Here it suffices to check the nonemptiness of the two-block adjustment
+intervals on the initial strip, including the dimensions referenced
+by the backward differences.
+\end{lemma}
+\begin{proof}
+Write $[f](n)=f(n+H)-f(n)$. The cubic difference formula gives
+\[
+ [X]=L\nabla X+\binom{L+1}2\nabla^2X+\binom{L+2}3,
+\]
+a multiple of $25$. The same divisibility holds for $[Y]$ and
+$[a]$ by their integer binomial expansions, and thus also for $[P]$.
+Moreover $[R_i]$ is divisible by $25$ since the difference of $120M$
+is divisible by $H$. We use the formulas only away from all initial
+exceptions. In particular every referenced ordinary count has
+argument at least $1920$.
+
+The candidate offsets and ordering in the one-block rule therefore
+repeat. The free counts of every $B_s$ change by $[X],[Y]$.
+The provisional free counts change by $[\nabla^i X],[\nabla^i Y]$.
+For the two-block adjustment, each $u_s$ is unchanged and
+each $v_s$ translates by $[\nabla X](n)$. Indeed
+$[X](n+5)-[X](n)=[\nabla X](n)+L$ and $[\nabla^2 X]=L$.
+This proves the same translation rule for the adjusted $x_1$ and
+preserves nonemptiness. The corrections $j$ repeat since all numerators
+defining $\rho$ are unchanged modulo $25$. The correction for negative
+$c'+j$ in $C_2$ is absent here, as $Y(n-5)-10\ge2$.
+
+Consequently the free counts in all $C_s$ change by
+$[\nabla X],[\nabla Y]$ and those in all $D_s$ change by
+$[\nabla^2 X],[\nabla^2Y]$, which are $L,30L$.
+The tag pairs after $A$ in $C_s$ change by $[X],[Y]$ evaluated
+at $n-5$. Thus in $D_s$ these pairs change by
+$[\nabla X],[\nabla Y]$ evaluated at $n-5$.
+In $E_s$ the free counts are therefore unchanged and each tag pair
+after $A$ changes by $L,30L$.
+
+It remains to use the slack. The auxiliary systems are square by
+construction. In the signed cases
+$[G]=25L(P(n)-s_\pm(n))$. Since $W(S)=625-5q-4u$,
+the slack identity gives the stated change of the first tag.
+\end{proof}
+
+\subsection{Finite verification}
+For fixed $q,u$, an increase in dimension by $w$ and tag counts by
+$v'$ is achieved by a fifth block of width $w$. The corresponding
+test has no free frames, old tags $v'$, and new tag $(q,u)$.
+It suffices to test in dimension $20+w$ by extension. It is square if
+\begin{equation}\label{eq:five-packet}
+ 5W(v')+w(5q+4u)=625w .
+\end{equation}
+
+\begin{proposition}[Finite arithmetic]\label{prop:five-schedule}
+The initial count rules are defined and nonnegative where used.
+For $25\le n<1975+H$ each $E_s(n)$ has $5\mid u$ and $z\ge1$.
+Both the attainment of $E_s(n)$ and the ability to add $S$ in
+width five follow from the finite tests described below.
+\end{proposition}
+\begin{proof}
+The program \code{code/quintic\_schedule.py} uses integers throughout,
+scaling $P,X$ by $L$. It checks all five types in each dimension
+of the indicated range, including the full increment of
+Lemma~\ref{lem:five-period} for $n\ge1975$.
+Here are the checks needed to reconstruct its list of minor orders.
+
+First strengthen $E_s(n)$ by adding old tags on the independence side
+or removing them on the filling side. For the signed cases write
+$h=\floor{|G|/5}$, take $j$ to be the least nonnegative residue of
+$-h$ modulo five if $h\ge12$, and zero otherwise.
+Change the second tag's carrier count by $j$ and the first tag's
+full count by $\floor{(h-4j)/5}$ in the indicated direction.
+If a removal exceeds the available first tag, remove the remainder
+from the largest other full tag. Leave square auxiliary systems unchanged.
+Write $v_*$ for the resulting tags and $G_*$ for their slack.
+The program checks nonnegativity, the direction of each change and
+that $G_*$ lies between $0$ and $G$. Deleting a tagged frame costs at
+most its number of allowed columns. Hence the strengthened target suffices.
+
+Choose a seed in dimension $20$ with the same $q,u,G_*$.
+The function \code{seed} supplies its tags $v_0$ and checks the slack.
+Subtract $v_0$ and $t$ copies of $S$ from $v_*$, taking $t$ as large
+as possible up to $\max(0,\floor{(n-20)/5}-17)$ while leaving
+nonnegative entries. The function \code{propose} distributes the
+remaining tags into steps of widths two and three. It also distributes
+a single copy of $S$ into such steps. In both cases \code{packets}
+checks each entry, \eqref{eq:five-packet}, the componentwise sum and
+the total width, respectively $n-20-5t$ and five. Each selected step
+requires its own fifth-block test. Neither the choice of seed nor any
+property of the distribution heuristic is assumed.
+These checks give the implication by repeated application of the
+splitting rule. There are $325$ seed tests and $6686$ distinct
+fifth-block tests.
+\end{proof}
+
+The remaining initial tests comprise $B_-,B_0,B_+,C_2,D_3$ at
+$15\le n<20$, and $E_s(n)$ at $20\le n<25$ for all five types.
+After removing duplicates, the total inventory beyond
+Theorem~\ref{thm:quintic-trace} is as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Number of marked blocks & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Number of tests & 13 & 5 & 5 & 346 & 6686\\
+Maximum order & 9626 & 7750 & 6000 & 7500 & 1875\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Exterior degree five, computer-assisted]\label{thm:quintic-full}
+The dimension is expected in exterior degree five for every
+$n\ge10$ and every $s\ge1$.
+\end{theorem}
+\begin{proof}
+For all $7055$ tests the prescribed minor has nonzero determinant
+modulo $251$. The records in \code{certificates/quintic/} have prefix
+\code{q-}. We replayed them with \code{code/verify.cpp} and checked
+all orders, groups and widths with \code{code/quintic\_schedule.py}.
+See \code{logs/verify-quintic-signed.log} for the residues.
+
+Start with $E_s(n)$ for $1975\le n<1975+H$. Add $L$ copies
+of $S$ using Proposition~\ref{prop:five-schedule}. This preserves
+slack. In the lower case delete $-\epsilon$ full frames of tag $A$
+and in the upper case add $\epsilon$ such frames. This works since
+$|\epsilon|\le L$ and $z\ge1$. The lower deletion costs at most
+$25$ per frame and the upper addition preserves filling.
+Lemma~\ref{lem:five-period} now gives the required systems at $n+H$.
+Since $q,u$ repeat, so do the tests for adding $S$.
+Induction along all progressions gives every $E_s(n)$ for $n\ge20$.
+The residual identities and the initial tests give success and
+nonnegativity of the remaining systems, first $D$, then $C$, then $B$.
+The first cut proves the two required ordinary ranks for $n\ge15$.
+For $10\le n<15$ the ordinary records of Proposition~\ref{prop:finite}
+suffice. Propagation finishes the proof.
+\end{proof}

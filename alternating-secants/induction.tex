@@ -1,0 +1,306 @@
+\section{Gluing two minors}\label{sec:split}
+We use a matrix version of restriction to a sub-Grassmannian.
+All coordinates below start at zero. Mark disjoint consecutive blocks
+$A_1,\ldots,A_h$ of coordinates at the start of $[N]$.
+A row is an increasing $p$-tuple meeting every marked block.
+There are free frames and, for each $t=1,\ldots,h$, frames of tag $t$.
+The latter have all entries on $A_t$ zero. A free frame contributes
+all one-column replacements. A frame tagged $t$ contributes only
+the replacements by a coordinate of $A_t$. Restrict every column
+to the allowed rows. The resulting matrix is denoted by $J_h$,
+with $J_0=J$. With counts $a_0,\ldots,a_h$, an upper bound on its rank is
+\begin{equation}\label{eq:columns}
+ a_0 d_p(N)+\sum_{t=1}^h p\,|A_t|a_t .
+\end{equation}
+We call $u$ attainable when some integral specialization has a nonzero
+minor of order $u$. Row and column selection are part of this assertion.
+After a block is added, the earlier blocks keep their order.
+
+\begin{lemma}[Splitting]\label{lem:split}
+Let $u$ be attainable in dimension $N$ with $h$ blocks and counts $a$.
+Insert a block of width $k$ immediately after the marked coordinates.
+Let $v$ be attainable in dimension $N+k$ with $h+1$ blocks and counts
+$b$ satisfying $b_{h+1}=a_0$.
+Then $u+v$ is attainable in dimension $N+k$ with the original $h$
+blocks and counts $(a_t+b_t)_{0\le t\le h}$.
+\end{lemma}
+\begin{proof}
+Embed the old space by skipping the new block. For each tag, including
+zero, specialize the first $a_t$ frames to this embedded space.
+Use the old selected rows and variations there. These columns vanish
+on the new rows meeting the inserted block. The remaining frames supply
+the free and old-tagged frames of the second problem. Its frames of tag
+$h+1$ are the first $a_0$ free frames, now varied into the inserted block.
+These are legal variations in the parent problem. Old tagged frames
+specialized into the smaller space require no such variations.
+
+For these row and column lists the large minor is block triangular.
+The two diagonal determinants share frame entries. Each is a nonzero
+polynomial in the allowed entries of the specialized parent, since the
+projection onto its own set of parameters is surjective. Their product
+is nonzero in an integral polynomial ring and therefore has a nonzero
+value at some integral point. This proves simultaneous attainability.
+In particular, no assumption that the two numerical lists of frames
+agree is required.
+\end{proof}
+
+A witness can be extended by zero rows in the frames after the marked
+coordinates, or by adding unused frames. Two further facts make the
+tests exact. First, a nonzero minor modulo $251$ lifts to a nonzero
+integer minor because determinants commute with ring homomorphisms.
+Second, any attainable test is attained with each entry in
+$\{0,\dots,pu\}$. Indeed a minor of order $u$ has degree at most
+$pu$ in each coordinate, even using the crude bound $p$ per entry.
+Restrict to the finitely many variables indexed by tag, ordinal within
+the tag, row and slot. Interpolation now applies as in
+Proposition~\ref{prop:grid}. The Lean theorem \code{Split.finite\_iff}
+includes these finite index sets. Failing to find a minor by sampling
+would not disprove attainability.
+
+\section{Exterior cubes with two wide cuts}\label{sec:wide}
+Let $M(n)=\binom n3$ and $d(n)=3n-8$. Use the lower count
+\[
+ l(n)=\floor{\frac{9n^2-3n+10}{162}},
+ \quad l(n+27)=l(n)+3n+40 .
+\]
+The division identity is
+$162 M(n)=d(n)(9n^2-3n+10)+80$.
+For $n\ge10$, $l(n)d(n)< M(n)\le (l(n)+1)d(n)$.
+Indeed the numerator is $1\bmod 3$, so its remainder modulo $162$
+is at most $160$. This gives the upper inequality for $n\ge16$.
+For $10\le n\le15$ the lower counts are respectively $5,6,7,9,10,12$,
+which verify the remaining cases. At $n=16$ the upper count is exactly
+$M(n)/d(n)=14$. Keeping $l(16)=13$ maintains the difference identity.
+
+\subsection{The four systems}
+Use consecutive widths $27,27,6$ in that order. The following table specifies
+the counts $(\text{free},\text{tag }1,\ldots)$.
+Here $e=0$ is the independence test and $e=1$ is the filling test.
+The variable $m$ counts coordinates beyond the first one or two blocks.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+System & Ambient dimension & Counts & Starting values\\
+\midrule
+$A_e(n)$ & $n$ & $(l(n)+e)$ & $10\le n\le36$\\
+$B_e(m)$ & $m+27$ & $(3m+40,l(m)+e)$ & $3\le m\le29$\\
+$C(m)$ & $m+54$ & $(81,3m+40,3m+40)$ & $0\le m\le5$\\
+$D$ & $60$ & $(0,18,18,81)$ & once\\
+\bottomrule
+\end{tabular}
+\end{center}
+A system stands for attainability of the following order:
+\begin{align*}
+ A_0(n)&:\ l(n)d(n), & A_1(n)&:\ M(n),\\
+ B_0(m)&:\ (3m+40)(3m+73)+81l(m),&
+ B_1(m)&:\ 27\binom m2+351m+2925,\\
+ C(m)&:\ 729(m+26),&D&:\ 4374 .
+\end{align*}
+For $B_1$ the order counts all rows meeting the first block, hence is
+$M(m+27)-M(m)$. The two-block rows use either one coordinate of each
+block and a remaining one, or two in one block and one in the other.
+The three-block rows use one in each block.
+The slack of $B_0$ is half the remainder of $9m^2-3m+10$ modulo $162$.
+The filling test adds $81$ columns to this nominal count.
+Both $C$ and $D$ have row counts equal to \eqref{eq:columns}.
+
+\begin{proposition}[Finite calculations]\label{prop:wide}
+All $54+54+6+1=115$ tests in the table at the stated starting
+values are attainable.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+The files in \code{certificates/} give integral frames and the two
+index lists. The programs and transcript are described in
+\sref{sec:verification}. The relevant names are
+\code{g-3-}$n$\code{-}$s$, \code{r1-}$(m+27)$\code{-lo} or
+\code{-hi}, \code{r2-}$(m+54)$ and \code{r3}, each with extension
+\code{.txt}. In particular the six square two-block determinants
+in order of increasing $m$ reduce to
+$201,146,100,12,107,209$ in $\F_{251}$, and the three-block determinant
+reduces to $2$. All $108$ remaining residues are nonzero. The verifier
+reconstructs the minors before elimination. The separate inventory
+test compares their sizes and the frame counts to the formulas above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubes}]
+By Lemma~\ref{lem:split}, $C(m)$ and $D$ imply $C(m+6)$.
+Extend $D$ by $m$ unused coordinates, retain the $81$ free frames
+as the new tagged group, and increase each old tagged count by $18$.
+The order increases by $729\cdot6=4374$.
+Next $B_e(m)$ and $C(m)$ imply $B_e(m+27)$. The new tag has size
+$3m+40$, and both orders for $B_e$ increase by $729(m+26)$.
+Finally $A_e(n)$ and $B_e(n)$ imply $A_e(n+27)$. The order changes by
+the corresponding $B_e(n)$ order, and the free count increases by
+$3n+40$. Each statement follows along all its residue classes from
+Proposition~\ref{prop:wide}. The starting ranges of $B$ and $C$ are
+different from that of $A$. In particular the second step uses
+$B_e(3)$ through $B_e(29)$ and then the recursion begins at $B_e(30)$.
+The two adjacent ranks give the conclusion at every $n\ge10$.
+
+For $n=6$ a rank-$20$ minor at $s=2$ suffices. At $n=7$ use ranks
+$26,34,35$ at $s=2,3,4$. For $n=8$ use $48,56$ at $s=3,4$,
+and for $n=9$ use $57,74,84$ at $s=3,4,5$. These are kernel-checked
+minors. The two exceptional upper bounds in
+\sref{sec:exceptional-upper} and the propagation inequalities finish
+the proof.
+\end{proof}
+
+\section{A smaller six-step computation}\label{sec:six}
+The preceding proof has a substantial numerical component.
+A different set of tests is small enough for direct kernel reduction.
+Use blocks of width six, as in \cite[\S4]{AOP}, and define
+\[
+ a_e(m)=\floor{(6m+17)/9}+e,\qquad
+ T_e(n+6)=T_e(n)+a_e(n)\quad (n\ge 3).
+\]
+The starting counts, including three auxiliary entries, are
+\[
+\begin{array}{c|rrrrrrrrr}
+ n&3&4&5&6&7&8&9&10&11\\ \hline
+ T_0(n)&0&1&1&2&2&3&3&5&6\\
+ T_1(n)&1&1&1&2&4&4&5&6&7
+\end{array}
+\]
+The entries at $9,10,11$ also follow from those at $3,4,5$.
+Here are all the tests, with $m$ counting the coordinates beyond the blocks.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Level & Dimension & Counts & Starting values\\
+\midrule
+0 & $n$ & $(T_e(n))$ & $6\le n\le11$\\
+1 & $m+6$ & $(a_e(m),T_e(m))$ & $3\le m\le8$\\
+2 & $m+12$ & $(4,a_e(m),a_e(m))$ & $0\le m\le5$\\
+3 & $18$ & $(0,4,4,4)$ & once\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+The order at level zero is $T_0(n)d(n)$ or $M(n)$.
+At level one it is $a_0(m)(3m+10)+18T_0(m)$ or
+$3m^2+12m+20$. At level two it is $4(3m+28)+36a_0(m)$ or
+$180+36m$. At level three it is $216$.
+Each first difference with step six is exactly the next order.
+In particular $a_e(m+6)=a_e(m)+4$, and the new tag size is the old
+free count. Apply Lemma~\ref{lem:split} from level three down.
+With the shared $n=6$ test counted once, the $36$ base minors have
+orders at most $360$. They are checked by the kernel as explained
+in \sref{sec:verification}. Propagation gives the two stated ranges.
+Substituting $n=6k$ in the recurrence gives
+$T_0(6k)=2k^2-k+1$ and $T_1(6k)=2k^2$. For the fourth-power exceptional
+format, the certified ranks at $s=2,3,4,5$ are respectively
+$34,50,64,70$. The upper bounds already proved then give equality.
+\end{proof}
+
+For instance at $N=6k$ the upper threshold in
+\cite[Theorem 1.5]{AOP} has the form $2k^2+8k/9+O(1)$ after translating
+the indices. Here retaining the appropriate trace count at each
+step makes $2k^2$ suffice. The second difference tests and the
+codimension-six idea are inherited from that work.
+
+\section{An eight-step bound for fourth powers}\label{sec:quartic}
+Let $M(n)=\binom n4$, $d(n)=4n-15$ and
+\[
+ P(n)=\frac{M(n)-1155/2048}{4n-15}.
+\]
+This is a cubic polynomial. With $\Delta f(m)=f(m+8)-f(m)$,
+\[
+ \Delta P(m)=\frac{16m^2+104m+259}{64},\qquad
+ \Delta^2P(m)=4m+29,\qquad \Delta^3P=32.
+\]
+Put $a_e(m)=\lfloor\Delta P(m)\rfloor+e$.
+For $9\le n\le16$ let $L_0(n),L_1(n)$ be the floor and ceiling
+of $M(n)/d(n)$. Extend by $L_e(n+8)=L_e(n)+a_e(n)$ in both directions
+down to $n=4$ and upwards without bound. Values below $9$ are used
+only as tagged counts.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Level & Dimension & Counts & Starting values\\
+\midrule
+0 &$n$&$(L_e(n))$&$9\le n\le16$\\
+1 &$m+8$&$(a_e(m),L_e(m))$&$4\le m\le11$\\
+2 &$m+16$&$(4m+29,a_e(m),a_e(m))$&$0\le m\le7$\\
+3 &$m+24$&$(32,4m+29,4m+29,4m+29)$&$0\le m\le7$\\
+4 &$32$&$(0,32,32,32,32)$&once\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}[Proof of Theorem~\ref{thm:quartic}]
+For the lower count use order \eqref{eq:columns} at every level.
+For the upper count use the row count $\Delta^i M(m)$ at level $i$
+by inclusion-exclusion. The two orders agree at levels three and four,
+where they are $512m+5376$ and $4096$. For clarity the first and second
+upper orders are
+\[
+ 8\binom m3+28\binom m2+56m+70,\qquad
+ 64\binom m2+448m+1680.
+\]
+The first and second lower orders are $a_0(m)(4m+17)+32L_0(m)$
+and $(4m+29)(4m+49)+64a_0(m)$. Direct differencing gives the next
+order in every case. Thus the same induction applies with step eight.
+
+The $16+16+16+8+1$ test records are the files with prefix \code{q}.
+The names use the level and the displayed parameter, with \code{lo} and
+\code{hi} as needed. The last file is \code{q4.txt}. All required minors
+are nonzero modulo $251$ by exact replay. The last can also be
+constructed integrally by \sref{sec:last-cut}. At the starting dimensions
+the gap is zero or one and it grows by exactly one per step.
+Propagation proves the result.
+\end{proof}
+
+\section{A finite sufficient test in each degree}\label{sec:strip}
+We give a uniform construction, without claiming that all of the resulting
+tests succeed. In particular it is possible for a special configuration
+to have smaller rank than a generic one.
+For $p\ge4$ put
+\[
+ D=p^p p!,\qquad k=D/p,\qquad R=\prod_{j=1}^p(pj-1),
+ \qquad Q(d)=\frac{\prod_{j=1}^p(d+pj-1)-R}{d}.
+\]
+Then $Q\in\Z[d]$ has nonnegative coefficients and degree $p-1$.
+With $d=d_p(m)$ we have $D M_p(m)=dQ(d)+R$.
+Let $S(m)=\lfloor Q(d_p(m))/D\rfloor$ and let $\Delta$ now have step
+$k$. Set $S_i=\Delta^i S$ and $\widehat S_i=\Delta^i(S+1)$.
+Thus $\widehat S_i=S_i$ for $i>0$.
+Since $d_p(m+k)=d_p(m)+D$, the fractional part removed by the floor
+is periodic with step $k$. Consequently
+$S_i(m)=\Delta^i(Q(d_p(m))/D)$ for $i>0$.
+All counts are nonnegative integers, $S_p=0$, and
+$S_{p-1}=(p-1)!D^{p-2}=k^{p-1}/p^2$.
+
+\begin{theorem}\label{thm:strip}
+Fix $m_0\ge 2p$. At each $0\le i<p$, $m_0\le m<m_0+k$,
+use $i$ blocks of width $k$ in dimension $m+ik$. Require
+\begin{enumerate}
+\item a minor of order
+$d_p(m+ik)S_i(m)+ipkS_{i-1}(m)$
+with $S_i(m)$ free frames and $S_{i-1}(m)$ frames per tag,
+\item a minor of order $\Delta^i M_p(m)$ with $\widehat S_i(m)$ free
+frames and $\widehat S_{i-1}(m)$ frames per tag.
+\end{enumerate}
+Terms with index $-1$ are absent. If all $2pk$ tests are attainable,
+then $\dim Y_s=E(p,N,s)$ for every $N\ge m_0$ and every $s\ge1$.
+\end{theorem}
+\begin{proof}
+At $i=p$ both tests reduce to the same square matrix of order $k^p$.
+Section~\ref{sec:last-cut} proves this case unconditionally.
+For $i<p$, taking first differences of the counts gives the next
+counts, with the new tag receiving precisely the trace free count.
+The first difference of the lower order is
+\[
+ d_p(m+(i+1)k)S_{i+1}(m)+(i+1)pk S_i(m).
+\]
+For the upper order the assertion holds by definition.
+Apply Lemma~\ref{lem:split} and induction to obtain all levels down
+to zero. At level zero the counts are adjacent and the required orders
+are $d_p(m)S(m)$ and $M_p(m)$. Propagation proves the claim.
+\end{proof}
+
+When $d>R$, the two counts are precisely the floor and ceiling of $M/d$,
+since $0<R/(Dd)<1/D$ and the fractional part of $Q(d)/D$ is at most
+$1-1/D$. For smaller $d$ one should first check numerical feasibility.
+Each test is finite by the bounded grid argument. The width is large,
+already $1536$ for $p=4$. The theorem is a sufficient implication.
+A negative result for a structured test would leave the corresponding
+ordinary rank undecided.

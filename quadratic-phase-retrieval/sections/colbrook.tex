@@ -1,0 +1,74 @@
+\section{The cubic construction and its sharp quotient count}\label{sec:colbrook}
+
+Here we give an independent verification of
+Colbrook's construction~\cite{Colbrook}. For $P_n=\C[z]_{\le n}$ we
+always use coefficient indices starting at zero. Regard $P_n$ as a real
+space unless specified otherwise. Write
+\[
+ b=\tfrac5{12},\qquad c=9+2i,\qquad
+ L(f)=c(f_2+f_1/12+f_0/5).
+\]
+The hyperplane is $\im L=0$. Define $R:P_6\to\C^6$ by
+\[
+ R(h)=(h_0,\ h_1+b\bar h_6,\ h_2-\bar h_6,\ h_3,\ h_4,\ h_5+b h_6).
+\]
+Its real and imaginary parts, read in adjacent pairs, give twelve
+coordinates. A convenient parametrization of $P_3$ by $x\in\R^8$ is
+\begin{align*}
+ f_0&=5(x_0+ix_1),& f_1&=12(x_2+ix_3),\\
+ f_2&=(9-2i)(x_6+ix_7)-(x_0+ix_1)-(x_2+ix_3),&
+ f_3&=12(x_4+ix_5).
+\end{align*}
+It has $L(f)=85(x_6+ix_7)$. Set $x_7=0$ and use $R(f^2)$ for the
+measurements. Evaluation of $R(fg)$ on pairs of coordinate vectors
+reproduces the twelve integral matrices of~\cite{Colbrook}, entry
+for entry, with largest absolute entry $144$.
+
+\begin{proposition}\label{prop:colbrook}
+For nonzero $f,g\in P_3$ with $R(fg)=0$ let $t=(fg)_6$. Then
+\[
+ t\ne0,\qquad \abs{\im(L(f)L(g))}\ge \tfrac{385}{144}|t|.
+\]
+Consequently the twelve measurements retrieve on the hyperplane.
+On all of $P_3$ they suffice with the one extra real quadratic
+$x\mapsto 2x_6x_7$.
+\end{proposition}
+\begin{proof}
+The quotient equations give
+$fg=t z(z-b)(z^4+\bar t/t)$ for $t\ne0$, and $fg=0$ if $t=0$.
+Thus both factors are cubics. Make them monic, recording $t$ outside,
+and interchange them so that the first contains $z$. Write
+$L_0=L/c$. For the monic factors $F,G$ we bound the imaginary part of
+$c^2 t L_0(F)L_0(G)$. We use $c^2=77+36i$ and $|c^2|=85$.
+
+If $F=z(z-b)(z-u)$ then $G=z^3+uz^2+u^2z+u^3$ with
+$u^4=-\bar t/t$. Direct multiplication gives
+\[
+ L_0(F)L_0(G)=-u^2-\tfrac5{12}u-\tfrac{283}{1728}u^3
+                   -\tfrac{139}{720}u^4.
+\]
+Here $tu^2=\pm i|t|$ and $|u|=1$, so the bound after division by
+$|t|$ is at least $77-85(5/12+283/1728+139/720)=19445/1728$.
+
+Otherwise $F=z(z^2-sz+p)$ and $G=(z-b)(z^2+sz+q)$ with
+$p+q=s^2$, $s(p-q)=0$ and $pq=\bar t/t$. Then
+\[
+ L_0(F)L_0(G)=(-s+p/12)((1-b/12)s-b).
+\]
+If $s=0$ then $tp=\pm i|t|$ and the answer after division is
+$77b/12=385/144$. Otherwise $p=q$, so $tp=\pm|t|$, $s^2=2p$ and the
+product is $-(283/144)p+(5/12)s+(139/3456)s^3$.
+Using $|s|\le3/2$, $|s|^3\le3$ gives at least
+$(283/144)36-85((5/12)(3/2)+(139/3456)3)=8489/1152$.
+This exhausts the splits. On the hyperplane both $L$ values are real,
+so a nonzero pair cannot give zero. On all cubics the extra polar form
+is $\im(L(f)L(g))/85^2$. Lemma~\ref{lem:tests} gives both conclusions.
+\end{proof}
+
+This coefficient margin concerns a product in the quotient kernel.
+The global separation and quartic decoder of the September manuscript
+are separate results~\cite{Colbrook,Review}. The review documents a
+scaling correction in its numerical decoder. Our spectral decoder in
+Section~\ref{sec:decoder} uses the integral construction of
+Table~\ref{tab:frame}, with its own stability constants.
+

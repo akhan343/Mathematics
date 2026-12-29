@@ -1,0 +1,107 @@
+\section{Two tests and some small dimensions}\label{sec:model}
+
+Write $\mathcal D_d=\{xx^*-yy^*:x,y\in\F^d\}$, and let
+$E(x)=\|x\|_2^2$. We use the following standard criteria
+throughout~\cite{WX}.
+
+\begin{lemma}\label{lem:tests}
+Condition~\eqref{eq:pr} is equivalent to
+$\ker L_A\cap\mathcal D_d=\{0\}$.
+In the real case it is also equivalent to nonsingularity of the
+symmetric bilinear map
+\[
+ B_A(u,v)=(u^\top A_jv)_j .
+\]
+Here nonsingular means that $B_A(u,v)=0$ forces at least one argument to
+vanish.
+\end{lemma}
+\begin{proof}
+We have $q_A(x)=L_A(xx^*)$. Equality $xx^*=yy^*$ implies $y=0$ if
+$x=0$. Otherwise a nonzero diagonal entry gives $|x_i|=|y_i|>0$, and
+comparison of column $i$ gives a common unit multiplier. The converse
+is immediate. Subtracting proves the first assertion. Over the reals,
+\[
+ B_A(x+y,x-y)=q_A(x)-q_A(y),\qquad
+ q_A(u+v)-q_A(u-v)=4B_A(u,v).
+\]
+These identities prove the two implications since the real unit
+multipliers are precisely $1,-1$.
+\end{proof}
+
+A Hermitian matrix belongs to $\mathcal D_d$ exactly when it has at
+most one positive and at most one negative eigenvalue. Indeed its
+quadratic form for $xx^*-yy^*$ is nonpositive on $x^\perp$ and
+nonnegative on $y^\perp$. The converse follows by retaining the
+two signed eigenpairs in the spectral decomposition, allowing zero.
+Thus rank at most two is necessary for a collision matrix. It does
+not suffice. For example, the kernel of the ten measurements below
+contains $\diag(1,1,0,0)$. The distinction also explains why a complex
+dimension count on a determinantal variety cannot settle the real
+avoidance question.
+
+\begin{lemma}\label{lem:slice}
+For $d\ge1$, $\mR(d)\ge d$ and $\mC(d)\ge2d-1$.
+For odd $d>1$ we have $\mR(d)\ge d+1$.
+\end{lemma}
+\begin{proof}
+For $x\ne0$ the real-linear map $y\mapsto(\re(x^*A_jy))_j$ has
+kernel precisely the vectors $itx$, $t\in\R$, over $\C$, and zero
+kernel over $\R$. In fact equality at $x+y,x-y$ yields
+$(1-\omega)x=(1+\omega)y$ for a unit scalar $\omega$.
+The value $-1$ is impossible and $(1-\omega)/(1+\omega)$ has zero
+real part. The converse follows by self-adjointness. Rank-nullity gives
+the first assertions. In the odd real square case the determinant of
+$v\mapsto B_A(u,v)$ would be an odd continuous nonvanishing function on
+the connected unit sphere.
+\end{proof}
+
+The minimum exists. For example, measuring diagonal entries of $xx^*$
+and the real and imaginary parts of its upper triangle gives at most
+$d^2$ self-adjoint measurements. Measurement families may be padded by
+zeros. Conversely, every symmetric real bilinear map into $\R^m$ gives
+a family by setting $(A_j)_{rs}=B(e_r,e_s)_j$.
+Ordinary multiplication on $\R[z]_{<d}$ proves the upper bound $2d-1$.
+For $d=2n$, multiplication on $\C[z]_{<n}$ gives $4n-2=2d-2$ by
+taking both real coordinates of each coefficient. Both statements use
+only the absence of zero divisors.
+
+\begin{proposition}\label{prop:small}
+For dimensions one through three the respective minima are
+$1,2,5$ over $\R$ and $1,3,8$ over $\C$.
+\end{proposition}
+\begin{proof}
+The preceding bounds settle dimension one and real dimension two.
+For complex inputs write
+\begin{equation}\label{eq:pauli}
+ P(a,b)=(|a|^2-|b|^2,2\re(a\bar b),2\im(a\bar b)).
+\end{equation}
+For $H=xx^*-yy^*$ every principal minor on $i,j$ equals
+$-|x_i y_j-x_j y_i|^2$. Equal $P$ values force the corresponding
+block of $H$ to be scalar, hence zero by the minor sign.
+This proves sufficiency in dimension two. In dimension three add
+$|c|^2$ and both parts of $2a\bar c$ and $2b\bar c$. The entire lift
+is then known.
+
+For the remaining lower bounds, on $\mathcal H_3$ consider the odd
+continuous function
+\[
+ D(H)=\det H-(\tr H)\max(0,\sigma_2(H)),\qquad
+ \sigma_2(H)=\tfrac12\big((\tr H)^2-\tr(H^2)\big).
+\]
+If $\sigma_2>0$ and the eigenvalues are $a,b,c$, then
+$D=-(a+b)(b+c)(c+a)$ cannot vanish, since two eigenvalues summing
+to zero give $\sigma_2\le0$. If $\sigma_2\le0$ and $D=0$, one
+eigenvalue is zero and the other two have nonpositive product.
+Thus every zero belongs to $\mathcal D_3$. A kernel of real dimension
+at least two has a connected unit sphere and therefore a nonzero zero
+of $D$. The ambient dimensions are six and nine, giving the two lower
+bounds.
+\end{proof}
+
+In the formalization \lnref{quad} has values in the scalar field and
+\lnref{quad_selfAdjoint} proves they are fixed by conjugation.
+Self-adjointness is part of \lnref{Feasible}. The natural infimum
+\lnref{minimum} is attained, with feasibility at $m$ equivalent to
+the minimum being at most $m$. The kernel argument works directly
+with the exact differences. No converse to the rank implication is used.
+

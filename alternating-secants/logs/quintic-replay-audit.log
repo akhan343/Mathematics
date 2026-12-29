@@ -1,0 +1,13 @@
+Tue Dec 29 04:28:07 EST 2026
+Checked trace inventory 26
+Reconstructed signed inventory 7055 [(1, 13), (2, 5), (3, 5), (4, 346), (5, 6686)]
+Matched all transcript records and headers. Determinants require separate replay.
+six-step 36 0.08 identical
+cubic anchors 9 0.07 identical
+cubic cells 2857 6.45 identical
+quartic supplement 57 139.25 identical
+mixed quartics 3262 8573.06 identical
+quintic trace 26 249.17 identical
+signed quintics 7055 6145.97 identical
+Tue Dec 29 04:30:44 EST 2026
+exit code 0

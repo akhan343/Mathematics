@@ -1,0 +1,12 @@
+Tue Dec 29 04:05:09 EST 2026
+Lean export TR31.Propagation TR31.GeometryChart -- TR31.secant_eq_closure TR31.secantDim_eq_trdeg TR31.secantDim_eq_secRank TR31.secantDim_isGreatest TR31.secantDim_of_critical TR31.secRank_concave TR31.zariskiTangent_wedge TR31.zariskiTangent_wedge_finrank
+ 5146404 272691100 build/recheck/export.jsonl
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 37615 declarations with no errors
+Tue Dec 29 04:08:42 EST 2026
+status 0

@@ -1,0 +1,8 @@
+Theorem TR31.Binary.sound type 1420950 proof 1424699
+Theorem TR31.Word.word_sound type 1448415 proof 1449616
+Theorem TR31.Forest.rules type 1564489 proof 3779253
+Theorem TR31.Forest.extra type 5911144 proof 5911151
+Theorem TR31.Forest.prove type 5954904 proof 5955180
+Theorem TR31.Integral.preserved type 5994893 proof 5995808
+Theorem TR31.Integral.existsUnique_first type 6024903 proof 6025558
+Export SHA-256 e98297561a1422955cb5ab5d38669a0eba8aa883e332031e86368c65d1a27b22

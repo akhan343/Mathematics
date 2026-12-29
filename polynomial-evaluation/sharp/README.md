@@ -1,6 +1,6 @@
 # A verified formula and the asymptotic deficit for MF-25
 
-[Paper](sharp.pdf) · [LaTeX](sharp.tex) · [Theorem statements and axioms](logs/axioms.txt) · [Clean build](logs/from-source.txt) · [Local replay](logs/replay.txt) · [Proposed catalogue note](REPORT.md) · [Full project archive](../mf25-source.zip)
+[Paper](sharp.pdf) · [LaTeX](sharp.tex) · [Theorem statements and axioms](logs/axioms.txt) · [Clean build](logs/from-source.txt) · [Local replay](logs/replay.txt) · [Proposed catalogue note](REPORT.md) · [Full project archive](../polynomial-evaluation-source.zip)
 
 This project uses the original real, same-degree coefficient topology of [MF-25](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md). In the [span definition](../lean/MF25/Model.lean) a gate may multiply any two available real linear combinations. Intermediate degrees and parameters are unrestricted. The leading coefficient must be nonzero even at degree zero. The degree restriction is imposed before taking closure.
 

@@ -1,0 +1,11 @@
+tr(H)/t^2 in [14, 17]
+det(H)/t^8 in [225, 256]
+lambda_max(H)/t^2 in [13, 17]
+lambda_min(H)/t^6 in [13, 20]
+sigma_min(T)^2/t^6 in [6, 11]
+six linear singular values squared / t^2 (1 from H) in [1, 10]
+six linear singular values squared / t^2 (2 from c) in [1, 10]
+six linear singular values squared / t^2 (3 from c^2) in [1, 10]
+Gram determinant/t^18 in [1400000, 2200000]
+lower surrogate for Gaussian weight in [1/5000, 1]
+All bounds hold for 0 < t <= 1/8.

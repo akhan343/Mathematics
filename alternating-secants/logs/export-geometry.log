@@ -1,0 +1,9 @@
+Theorem TR31.secant_eq_closure type 1404323 proof 1404399
+Theorem TR31.secantDim_eq_trdeg type 3497063 proof 3497216
+Theorem TR31.secantDim_eq_secRank type 4756582 proof 4756762
+Theorem TR31.secantDim_isGreatest type 4786220 proof 4786569
+Theorem TR31.secantDim_of_critical type 4839307 proof 4839486
+Theorem TR31.secRank_concave type 4839510 proof 4839655
+Theorem TR31.zariskiTangent_wedge type 4875769 proof 4876084
+Theorem TR31.zariskiTangent_wedge_finrank type 4876123 proof 4876606
+Export SHA-256 f0dbc29bd43ed1da10989310e0026bb26a810da1cd2ea6c48969cc94422c67d0

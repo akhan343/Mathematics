@@ -1,0 +1,8 @@
+d=185 k=24 anchor_denominator_bits=6286 residual_units_1e-27=33 derivative_units_1e-12=108 integer checks passed
+d=209 k=8 anchor_denominator_bits=2111 residual_units_1e-27=29 derivative_units_1e-12=66 integer checks passed
+d=253 k=8 anchor_denominator_bits=2103 residual_units_1e-27=46 derivative_units_1e-12=50 integer checks passed
+d=259 k=14 anchor_denominator_bits=3701 residual_units_1e-27=25 derivative_units_1e-12=100 integer checks passed
+d=267 k=26 anchor_denominator_bits=6842 residual_units_1e-27=63 derivative_units_1e-12=133 integer checks passed
+d=377 k=24 anchor_denominator_bits=6318 residual_units_1e-27=121 derivative_units_1e-12=142 integer checks passed
+d=483 k=26 anchor_denominator_bits=6838 residual_units_1e-27=138 derivative_units_1e-12=297 integer checks passed
+d=77 k=8 anchor_denominator_bits=2108 residual_units_1e-27=26 derivative_units_1e-12=41 integer checks passed

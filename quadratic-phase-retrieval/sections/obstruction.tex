@@ -1,0 +1,190 @@
+\section{Obstructions for products of binary forms}\label{sec:obstruction}
+
+The twelve outputs of Proposition~\ref{prop:colbrook} come from a
+real-linear quotient of a product. We now give a lower bound for
+\emph{every} quotient of this type. We allow arbitrary complex
+coefficients in the input polynomials, subject in one version to a
+single real-linear equation. The result holds in every degree.
+
+\begin{theorem}\label{thm:split}
+Let $n\ge1$ and $P_j=\C[z]_{\le j}$. Suppose
+$R:P_{2n}\to\R^m$ is real-linear with $m<4n$.
+Let $F:P_n\times P_n\to\R$ be continuous and satisfy
+\[
+ F(f,g)=F(g,f),\qquad F(-f,g)=-F(f,g),\qquad
+ F(af,g)=F(f,ag)\quad(a\in\C).
+\]
+Then there are nonzero $f,g\in P_n$ such that
+$R(fg)=0$ and $F(f,g)=0$.
+\end{theorem}
+
+\begin{proof}
+Since $\dim_{\R}P_{2n}=4n+2$, take a three-dimensional real
+subspace $V\subseteq\ker R$ and let $S$ be its unit sphere.
+For $p\in S$ write
+\[
+ p=c\prod_{j=1}^{2n}\ell_j,\qquad
+ \ell_j=a_jz+b_j,\qquad \|(a_j,b_j)\|=1 .
+\]
+A constant factor represents a root at infinity. Equivalently one
+homogenizes to degree $2n$. Keep all orderings and all normalized
+representatives, including multiplicities. The space $D$ of these
+factorizations is compact. Indeed, represent $c$ by a unit pair
+$(u,v)$ with $up=v\prod_j\ell_j$. This describes a closed subset
+of a product of compact spaces, and $u,v$ are both nonzero, so $c=v/u$
+is continuous on it. The projection $\pi:D\to S$ is onto by
+complex factorization. As a continuous surjection from a compact
+space to a Hausdorff space, it is a quotient map.
+
+Suppose the conclusion fails. For $d\in D$ color every $n$-subset
+$A$ of the labels by
+\[
+ e_d(A)=\operatorname{sgn} F\left(c\prod_{j\in A}\ell_j,
+                                \prod_{j\notin A}\ell_j\right).
+\]
+All colors are $\pm1$ and locally constant on $D$. The scalar
+identity for $F$ makes them independent of the normalization of
+the individual factors. Unique factorization shows that changing
+$d$ over fixed $p$ just permutes the labels. Complementary subsets
+have the same color. Changing $p$ to $-p$ while negating $c$
+reverses every color.
+
+Call two labels equivalent when their transposition preserves every
+color. This is an equivalence relation by conjugating transpositions.
+Equal projective roots have equivalent labels. The classes are
+unchanged by simultaneous reversal of all colors.
+
+\smallskip
+\noindent\emph{Choosing a class continuously.}
+For a class containing $i$, encode its roots by the function
+\[
+ Q(d,i)(w)=\prod_{j\sim i}|a_j w_2-b_j w_1|,
+ \qquad w=(w_1,w_2)\in W,
+\]
+where $W$ is the unit sphere in $\C^2$. These codes take values
+in $\R^W$ with its product topology. They are continuous in $d$,
+since the equivalence relation is locally constant. They are
+independent of rescalings of the unit representatives. Two labels
+have equal codes exactly when they are equivalent, as the zero sets
+of the codes of different classes are disjoint and nonempty.
+
+Consider the compact space
+\[
+ E=\{(\pi(d),Q(d,i)):d\in D,\ 1\le i\le2n\}
+       \subset S\times\R^W .
+\]
+The projection $q:E\to S$ is open. For open $U\subseteq E$,
+the complement of $q(U)$ is the image under $\pi$ of the compact
+set of $d$ for which $(\pi(d),Q(d,i))\notin U$ for every $i$.
+Here we use that any one factorization over $p$ lists all its
+classes. Moreover the set
+\[
+ \{(x,y)\in E^2:q(x)=q(y),\ x\ne y\}
+\]
+is closed. It is a finite union over $i,j$ of compact images of
+the sets $\{d: i\not\sim j\}$, by taking the two corresponding
+points of $E$. A product neighborhood of $(x,x)$ disjoint from
+this closed set gives a neighborhood of $x$ on which $q$ is
+injective. Thus $q$ is a local homeomorphism, and compactness
+makes it a covering. This argument permits collisions of the roots.
+
+The covering has a continuous section. For instance, present the
+sphere as a cylinder with both end circles collapsed to points.
+Lift this homotopy starting at a constant lift of the first pole.
+The terminal circle also lifts to a point by connectedness, so the
+lift descends to a section. This uses the covering homotopy
+property~\cite[Section~1.3]{Hatcher}. Let $A(d)$ denote the labels
+in the selected class over $\pi(d)$. Membership of any fixed
+label is locally constant on $D$, by the closedness of the set of
+distinct pairs over the same point and the Hausdorff property.
+The cardinality descends to $S$ and is therefore constant.
+
+\smallskip
+\noindent\emph{Only one or two classes can occur.}
+Consider the incidence space
+\[
+ I=\{([p],z)\in\RP(V)\times\CP^1:p(z)=0\},
+\]
+where evaluation uses the homogeneous form. It is compact and
+connected. Indeed, over any fixed root $z$ the fiber is the real
+projectivization of a kernel in $V$ of codimension at most two.
+This is nonempty and connected. The projection is closed and
+$\CP^1$ is connected, proving the assertion.
+
+Mark a root when it belongs to the selected class at either of the
+two unit representatives $p,-p$. This is well defined even at
+a multiple root. It gives a continuous Boolean function on $I$.
+To see continuity, take the compact space $D$ with a choice of one
+of its finitely many labels. The map from this space to $I$ is
+a continuous surjection and hence a quotient map. The pulled-back
+mark is locally constant by the preceding construction.
+Some root is marked, so all are marked. Thus the two selected
+classes exhaust the labels. They coincide or are disjoint.
+
+If they coincide at any point, the constant cardinality is $2n$.
+Every transposition then preserves the coloring everywhere. The
+color of any one $n$-subset descends to a continuous odd sign on
+$S$, an impossibility. Otherwise the two classes are complementary
+and both have size $n$. The color of $A(d)$ again descends to
+$S$. At the antipode the chosen class is its complement, with
+the same color before reversal and the opposite color after
+reversal. This gives the same contradiction.
+\end{proof}
+
+\begin{remark}[A separate cubic proof]\label{rem:cubiccount}
+For $n=3$ one can avoid covering spaces entirely. The sum of the
+twenty colors descends to a continuous odd integer on $S$ and
+hence is zero. For each label set
+\[
+ V_i=\sum_{j=1}^6
+       \left(\sum_{A\supseteq\{i,j\}}e_d(A)\right)^2 .
+\]
+This is unchanged by sign reversal and depends only on the
+incident projective form and marked root. By the same quotient
+argument it is continuous on $I$ and thus constant. Yet
+\[
+ \sum_i V_i=\sum_{A,B} e_d(A)e_d(B)|A\cap B|^2=80 .
+\]
+Indeed, average the summands for $B$ and $B^c$. For $k=|A\cap B|$
+one has $k^2+(3-k)^2=5+4\mathbf1_{A=B}+4\mathbf1_{A=B^c}$.
+The constant term cancels by the zero sum, while equal and
+complementary pairs contribute $80$ in all. This contradicts
+divisibility by six.
+\end{remark}
+
+\begin{corollary}\label{cor:products}
+On any real hyperplane of $P_n$, a nonsingular bilinear map of
+the form $(f,g)\mapsto R(fg)$ needs at least $4n$ real outputs.
+On all of $P_n$, a nonsingular map of the form
+$(f,g)\mapsto(R(fg),B(f,g))$ with $B$ any real symmetric bilinear
+form needs at least $4n+1$ outputs in total. At $n=3$ the counts
+twelve and thirteen are sharp in these respective models.
+\end{corollary}
+\begin{proof}
+For a hyperplane $\ker h$, with $h$ real-linear, put
+$L(f)=h(if)+ih(f)$. This is complex-linear and $\im L=h$.
+Use $F(f,g)=\im(L(f)L(g))$ in Theorem~\ref{thm:split}.
+For the resulting pair, replace $(f,g)$ by $(uf,u^{-1}g)$.
+Choose $u=L(f)^{-1}$ if $L(f)\ne0$, $u=L(g)$ if only $L(g)$
+is nonzero, and $u=1$ otherwise. Both new $L$-values are real
+and the product has not changed. The same argument shows that
+any successful hyperplane quotient extends to all of $P_n$ by
+adding the single form $F$.
+
+For an arbitrary extra $B$, take $F(f,g)=B(f,g)-B(if,ig)$.
+The scalar identity follows by checking the scalar $i$ and using
+real bilinearity. At the resulting zero,
+$B(f,g)=B(if,ig)$. Along the segment from $i$ to $1$ the
+continuous function $B(af,\bar a g)$ has opposite endpoint values,
+and $a$ never vanishes. At a zero the product is $|a|^2fg$, so
+$R$ still vanishes. This proves the second lower bound. The
+matching examples in degree three are those of
+Proposition~\ref{prop:colbrook}.
+\end{proof}
+
+The second bound shows, in particular, that a twelve-output
+construction on eight real variables cannot have eleven
+coordinates of the prescribed cubic product form, even after
+changes of input and output bases. In dimension seven the
+obstruction excludes all eleven-output quotients on hyperplanes,
+including changes to the hyperplane in~\cite{Colbrook}.

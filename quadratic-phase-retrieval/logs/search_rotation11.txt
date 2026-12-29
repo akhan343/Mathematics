@@ -1,0 +1,4 @@
+Namespace(seed=243617, rounds=3000)
+kind 0 max of minimum residuals 3.5847763936714836e-17
+kind 1 max of minimum residuals 1.176905388443292e-12
+kind 2 max of minimum residuals 4.24918736097037e-17

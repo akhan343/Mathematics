@@ -2,7 +2,7 @@
 
 **Title** — A degree obstruction for polynomial evaluation with a fixed product budget
 
-**Manuscript** — [mf25.tex](mf25.tex) is a single AMS-LaTeX source with an embedded bibliography, no external figures, and an unnumbered disclosure immediately before the references. [mf25.pdf](mf25.pdf) is its compiled version.
+**Manuscript** — [degree-obstruction.tex](degree-obstruction.tex) is a single AMS-LaTeX source with an embedded bibliography, no external figures, and an unnumbered disclosure immediately before the references. [degree-obstruction.pdf](degree-obstruction.pdf) is its compiled version.
 
 **Abstract**
 

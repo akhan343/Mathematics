@@ -4,6 +4,7 @@ Use this repository for mathematical research, notes, computations, and formal p
 
 ## Mathematical work
 
+- Name each paper's project directory with a short, lowercase, hyphenated form of its title. Use a short title-based stem for the `.tex` and `.pdf` files. Keep catalog IDs in problem references and Lean module names.
 - Give each new problem its own subdirectory. The goal is to produce a LaTeX source file that states the problem and presents the claimed solution, and a Lean 4 proof that fully verifies that solution under the same hypotheses. Check that the proof compiles without `sorry` or unproved assumptions introduced for the problem.
 - Format papers using the AMS-LaTeX `amsart` document class.
 - State definitions, hypotheses, and conclusions precisely. Record any interpretations that affect the result.

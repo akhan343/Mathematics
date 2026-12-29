@@ -1,0 +1,143 @@
+\section{Certifying all cubic endpoint curves}\label{sec:graphs}
+
+The residual of the first cut has more than one kind of frame.
+Repeated cuts of a single width need not maintain integral counts.
+Instead we allow the second width to depend on the curve and use
+several third widths at each step. The tables specify which second
+cut to make, and how to build its residual from small minors.
+
+\subsection{The individual tests}
+Write $(k,r,h,z; f,q; a,b,c; d,e; v,w)$ for a test on three
+successive marked blocks $A,B,C$ of widths $k,r,h$, with $z$
+unmarked coordinates. Trailing blocks of width zero are omitted.
+Take the following frames, with all carrier designations as in
+\sref{sec:anchor}.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Tag & Full & Partial & Carrier on $A$ & Carrier on $B$\\
+\midrule
+Free & $f$ & 0 & $q$ & 0 \\
+$A$ & $a$ & $b$ & 0 & $c$ \\
+$B$ & $d$ & 0 & $e$ & 0 \\
+$C$ & $v$ & 0 & $w$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+With $n=k+r+h+z$, the prescribed order is the smaller of
+\[
+ (3n-8)f+(2n+k-6)q+k(3a+b+2c)+r(3d+2e)+h(3v+2w)
+\]
+and the row count. The latter is $krh$ for three blocks,
+$kr(2z+k+r-2)/2$ for two, and $M(n)-M(z)$ for one.
+We only use lower bounds from these tests.
+
+\begin{lemma}[Growing a two-block test]\label{lem:grow}
+Fix $k,r,f,q$ and a two-block test of attainable order $R$.
+Suppose that the test
+\[
+ (k,r,h,0;0,0;\alpha,0,0;\delta,\epsilon;f,q)
+\]
+attains order $krh$. Then $(z,a,d,e)$ can be increased by
+$(h,\alpha,\delta,\epsilon)$ while increasing $R$ by $krh$.
+\end{lemma}
+\begin{proof}
+Extend by $z$ unused coordinates in the three-block test. Its
+$C$-tagged frames are precisely the free trace frames with the
+required kinds. Insert $C$ and apply the separate gluing rule,
+retaining the tags $A,B$ in the parent. This uses no new carriers
+on $C$.
+\end{proof}
+Thus any list of these increments with nonnegative multiplicities
+works, with an order gain of $kr$ times the total first coordinate.
+
+\subsection{The edge criterion}
+Let $P=(m,x,y,a,b,u;d_a,d_u)$ and
+$Q=(m',x',y',a',b',u';d'_a,d'_u)$ be two curves of the same
+family and width, so that $d_x,d_y$ are common. Let a seed
+\[
+ (k,r,0,z;f,q;\alpha,\beta,c;\delta,\epsilon;0,0)
+\]
+with $r>0$ have attainable order $R$. Choose two lists as in
+Lemma~\ref{lem:grow} with total increments $(L,I,J,K)$ and
+$(H,D,F,G)$, respectively. Require
+\begin{align*}
+ m&=m'+r,& x&=x'+f,& y&=y'+q,& b&=b'-c+\beta,\qquad c\le b',\\
+ z+L&=m',& \delta+J&=x',&\epsilon+K&=y',\\
+ H&=81k,& F&=d_x,& G&=d_y.
+\end{align*}
+With $[x]_+=\max(x,0)$, the two remaining checks are
+\begin{align}
+ u+3k[a'+c+\alpha+I-a]_+&\le u'+R+krL,\label{eq:base-cost}\\
+ d_u+3k[d'_a+D-d_a]_+&\le d'_u+krH.\label{eq:diff-cost}
+\end{align}
+
+\begin{lemma}\label{lem:curveedge}
+Under these checks, attainability for $Q$ at any time $t$ implies
+attainability for $P$ at time $t$.
+\end{lemma}
+\begin{proof}
+Use the first list once and the second $t$ times. The resulting
+two-block test has unmarked dimension $m'(t)$, and its $B$-tag
+counts agree with the free counts $x'(t),y'(t)$ in $Q$.
+Apply the second-cut rule in \sref{sec:anchor}. The resulting
+test has the required counts except that the number of full
+frames tagged on $A$ is $a'(t)+c+\alpha+I+tD$.
+Add unused frames if necessary. For each excess frame discard
+its columns, at most $3k$, from the independent columns and restrict
+to a nonsingular minor on the remaining ones. The difference of the
+two quadratic counts $a'(t)-a(t)$ is affine in $t$, as is
+$u'(t)-u(t)$. Thus \eqref{eq:base-cost} plus $t$ times
+\eqref{eq:diff-cost} covers the loss, by subadditivity of positive part.
+\end{proof}
+
+\subsection{Finite tables}
+Each table row gives a curve, a predecessor index, an optional initial
+test, a seed and two lists. Without an initial test, use
+Lemma~\ref{lem:curveedge} directly with that predecessor. With one,
+check $P(0)$ by its one-block minor. Apply the lemma to the shifted
+curve $t\mapsto P(t+1)$ and the unshifted predecessor. The shifted
+initial data are $P(1)$, and the differences $d_a,d_u$ increase by
+$729k^2,k(81k)^2$, respectively. In both cases the invoked predecessor
+has strictly smaller unmarked dimension, since $r>0$. Strong induction
+on that dimension therefore proves every requested test, even when
+the graph contains cycles.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Table & $m_j$ & $k$ & Curves & Endpoints & Tests & Largest order\\
+\midrule
+4 & $9j+5$ & 4 & 542 & 72 & 182 & 244\\
+5 & $9j+5$ & 5 & 598 & 90 & 264 & 241\\
+6 & $9j+5$ & 6 & 802 & 108 & 278 & 399\\
+7 & $9j+5$ & 7 & 681 & 126 & 448 & 490\\
+8 & $9j+5$ & 8 & 945 & 144 & 404 & 644\\
+9 & $9j+1$ & 4 & 508 & 72 & 253 & 244\\
+10 & $9j+1$ & 5 & 600 & 90 & 416 & 350\\
+11 & $9j+1$ & 6 & 742 & 108 & 421 & 440\\
+12 & $9j+1$ & 7 & 856 & 126 & 612 & 441\\
+\bottomrule
+\end{tabular}
+\end{center}
+The files \code{certificates/graphs/data}$g$\code{.json} and
+\code{jobs}$g$\code{.txt} supply the rows and tests for table $g$,
+with zero-based indices. Each row stores the eight entries of $P$,
+the predecessor, the initial test index ($-1$ if absent), the seed,
+two lists of index--multiplicity pairs and an endpoint flag
+($0$ for internal, $1,2$ for the two sides). The checker
+\code{code/graph\_check.py} verifies the displayed relations and
+coverage of every required starting index and side. The lists use
+$2\,857$ distinct tests after sharing between families.
+Their minors in \code{certificates/cubic/} use the thirteen entries
+of the test in the file name. The verification procedure is described
+in \sref{sec:verification}.
+
+\begin{proof}[Second proof of Theorem~\ref{thm:cubes}]
+The finite checks and the preceding induction verify the hypotheses of
+Proposition~\ref{prop:cubicendpoint} for all nine rows of the summary.
+The first five rows give $N=18+9t$ and $N=i+9t$ for $10\le i\le13$.
+The other four give $N=i+9t$ for $14\le i\le17$, all with $t\ge0$.
+This exhausts $N\ge10$. The small cases were proved separately.
+\end{proof}

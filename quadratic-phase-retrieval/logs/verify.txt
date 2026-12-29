@@ -1,0 +1,9 @@
+8D: 12 traceless symmetric, 1 identity, 5 traceless symmetric, 6 skew
+All 576 Gram entries checked. Positive-row weighted squared norm = 240.
+Signed and cubic tensors: 4096 + 4096 exact coefficient tests passed.
+Weighted lower bound attained on coordinate pairs: [(2, 3)]
+All 12 modified matrices have strictly positive rational LDL pivots.
+Colbrook: all 588 entries agree, SHA-256 8154521268747f8f1de0a61753cd201c8e716df05782445bb37b023aabf8aa2f
+Lower margins after monic normalization: 19445/1728 8489/1152 385/144
+4D complex: ten Gaussian integer Hermitian matrices, Gram entries checked.
+All finite tests passed, including the Lean data comparison and typeset table.

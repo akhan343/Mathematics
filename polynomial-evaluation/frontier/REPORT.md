@@ -12,7 +12,7 @@ The upper bound on the deficit comes from choosing parameters in [Hernandez's co
 
 The seven-product maximum is reduced to $42$ or $44$. A program whose two consecutive products both have degree $24$ gives a degree-$42$ neighborhood and hence exact evaluation at that degree. A separate exclusion rules out $43$ and all degrees above $44$. At $44$, after removing proper algebraic exceptional sets, the question reduces to the density of one real polynomial map on a half-space in $39$ variables. For every $q$ of degree at most $44$, $X^{44}+u q$ is evaluable with seven products for sufficiently small real $|u|$, with the allowed size depending on $q$. Further bounds are $52\le d(8)\le57$, $66\le d(9)\le73$ and $d(10)\le92$.
 
-For each fixed budget the draft gives a finite formula in rational arithmetic for the maximum. The direct computation is too large to decide the remaining cases at six and seven. [Xu's six-product alternatives](https://doi.org/10.5281/zenodo.24690891) are unchanged. The earlier [general disproof](../mf25.pdf) of $d(m)=m(m-1)$ for $m\ge19$ is independent of the new asymptotic argument.
+For each fixed budget the draft gives a finite formula in rational arithmetic for the maximum. The direct computation is too large to decide the remaining cases at six and seven. [Xu's six-product alternatives](https://doi.org/10.5281/zenodo.24690891) are unchanged. The earlier [general disproof](../degree-obstruction.pdf) of $d(m)=m(m-1)$ for $m\ge19$ is independent of the new asymptotic argument.
 
 ## Audit of the arguments
 

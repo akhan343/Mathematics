@@ -1,0 +1,231 @@
+\section{An integral minor at the last cut}
+\label{sec:last-cut}
+
+At level $p$ the rows meet all $p$ blocks, so exactly one coordinate
+comes from each block. For a common width $k$ these rows form a grid
+$[k]^p$, where $[k]=\{0,\ldots,k-1\}$. Additional ambient coordinates
+do not occur. A frame tagged by $t$ avoids block $t$, and contributes
+the $pk$ columns obtained by replacing any of its $p$ vectors by a
+coordinate vector of block $t$.
+
+\medskip
+\noindent\textbf{Proposition.}
+Suppose $p\geq4$, $k=pL$ with $L>0$, and $p\mid L^2$.
+Then $w=k^{p-1}/p^2$ frames per tag suffice to give an integral
+minor of order $k^p$ with determinant $\pm1$. This includes
+$(p,k)=(4,8)$ with $w=32$.
+
+\begin{proof}
+First partition $[L]^p$ into axis-parallel lines, equally many in
+each direction. Put $b=L^2/p$. Divide $[L]$ into two sets $A,B$
+of sizes differing by at most one. Choose a set $S\subseteq A\times B$
+of $b$ ordered pairs, possible since $b\le\floor{L^2/4}$.
+For $i=0,1,2$ choose direction $i$ when
+$(x_{i+1},x_{i+2})\in S$, taking the subscripts modulo three.
+These conditions are disjoint. Each selects $bL$ triples of the
+first three coordinates, independently of the coordinate in the
+selected direction. Divide the remaining $L^3-3bL=(p-3)bL$ triples
+equally among directions $3,\ldots,p-1$. Each assignment is constant
+along its chosen axis. Thus each direction gets $L^{p-1}/p$ lines.
+
+Identify a coordinate of $[k]$ with a pair in
+$[L]\times\mathbb Z/p\mathbb Z$. Fix one line of the first grid
+with direction $t$, and label all directions by residues modulo $p$.
+For the transverse second coordinates $y=(y_i)_{i\ne t}$ put
+\[
+   \lambda_t(y)=t+\sum_{i\ne t}(i-t)y_i\pmod p .
+\]
+The translates of $\{0\}\cup\{e_i:i\ne t\}$ centered at $z$
+with $\lambda_t(z)=t$ partition the transverse second coordinates.
+Indeed, the unique center for $y$ is $y$ when $\lambda_t(y)=t$,
+and $y-e_j$ when $j=\lambda_t(y)\ne t$. This argument does not
+require $p$ to be prime. We get $p^{p-2}$ tiles per first-grid
+line, or $(L^{p-1}/p)p^{p-2}=w$ tiles per direction. A tile consists
+of $p$ parallel lines of length $k$ in the original grid.
+
+For each such tile let $b_i$ be the coordinate basis vector of block
+$i\ne t$ at its center, and $c_i$ the one with the second coordinate
+increased by one. Use the frame
+\[
+  v_i=b_i\quad(i\ne t),\qquad v_t=\sum_{i\ne t}c_i .
+\]
+Replacing $v_t$ by a basis vector of block $t$ selects the center
+line. Replacing $v_j$ for $j\ne t$ selects the line shifted in position
+$j$. In fact only the $c_j$ term can supply the missing block $j$,
+and the determinant on the selected row is that of a transposition.
+All other rows have zero determinant. The resulting matrix is a signed
+permutation matrix. 
+\end{proof}
+
+The Lean proofs in \texttt{TopPairs}, \texttt{TopTiles} and
+\texttt{TopMatrix} establish the partition.
+In particular \texttt{TR31.Split.unit\_witness\_of\_dvd\_square} gives a unit
+determinant over the integers.
+The canonical width $k=p^{p-1}p!$ has $p!\mid k/p$.
+The theorem \texttt{TR31.Split.Canonical.top\_test} removes the common
+last test at this width, and \texttt{TR31.Quartic.four} removes the
+order-$4096$ test at width eight. The lower levels still require their
+own minors.
+
+\section{Smaller optional tests in degree three}
+\label{sec:cubic-cells}
+
+The following alternative verification of the last two cubic levels
+uses conventional determinant arguments and exact integer computation.
+This reduction is separate from the Lean proof of the preceding
+proposition. Entries allowed by a frame's specified support are
+independent indeterminates. Each diagonal block of a block triangular
+minor is a polynomial matrix in those entries. We may certify its
+determinant at a specialization chosen separately for that block.
+The product of the resulting nonzero polynomials is nonzero even if
+some entries occur in multiple blocks. A common integral specialization
+therefore exists, since the integers are infinite. We make no claim of
+a common specialization modulo the test prime.
+
+\subsection*{Three cuts}
+Partition each of the two blocks $X,Y$ of width $27$ into three
+slices of width four and three of width five. Denote the last block
+of width six by $Z$. For each slice of $Y$, put four $X$-tagged frames
+in its sum with $Z$ if its width is four, and two if its width is five.
+Make the symmetric choice for $Y$-tagged frames. In a pair of slices
+of $X,Y$ of widths $a,b$ put $c_{ab}$ frames tagged by $Z$,
+with $c_{44}=0$, $c_{45}=c_{54}=2$ and $c_{55}=5$. The total tag
+counts are $18,18,81$. Grouping derivatives according to their slice
+in the replaced coordinate yields a block diagonal matrix. The
+following table gives the local checks, up to exchanging $X$ and $Y$.
+The middle column lists the applicable counts for $X,Y,Z$ in order.
+\[
+\begin{array}{c|c|r|r}
+(a,b)&\text{counts}&6ab&\det\bmod251\\\hline
+(4,4)&(4,4,0)&96&168\\
+(4,5)&(2,4,2)&120&215\\
+(5,5)&(2,2,5)&150&13
+\end{array}
+\]
+
+\subsection*{Two cuts}
+Split $X$ and $Y$ instead into three slices each of dimension nine,
+with subscripts in $\mathbb Z/3\mathbb Z$, and let $Z$ be the
+remaining $m$ coordinates. For every $i,j$ choose nine free frames
+in $X_i\oplus Y_j\oplus Z$. For either tag let $R$ denote the
+opposite block. Use the following $3m+40$ frames.
+\begin{itemize}
+\item For every $i$ use $m+4$ frames in $R_i\oplus Z$.
+\item For every unordered pair $i,i'$ use eight in $R_i\oplus R_{i'}$.
+\item For every $i$ use one frame with its first two vectors in $R_i$
+and its third in $R_{i+1}$.
+\item Use one frame with one vector in each slice of $R$.
+\end{itemize}
+
+Group rows first by pairs $X_i,Y_j$ with all three coordinates in
+$X_i\oplus Y_j\oplus Z$ and both slices represented. The other rows
+use three distinct slices, two from one block and one from the other.
+For a group of the first type take the local free derivatives and
+the derivatives into the relevant slice for the $m+4$ frames of each
+tag. Also take the replacement of the third vector in the third
+item above, for each tag and the relevant slices. These columns are
+supported on this group alone. For a local free frame use the
+$3(18+m)-8$ chart columns obtained from all replacements outside
+three fixed coordinates and the first slot replaced by the first
+fixed coordinate. The resulting square block has order
+\[
+   9(3(18+m)-8)+2\cdot9(3(m+4)+1)=81(m+8).
+\]
+Its determinant residues modulo $251$ for $m=0,1,\ldots,5$ are
+$217,187,143,52,34,222$, respectively.
+
+For a row group $X_i,X_{i+1},Y_j$ of the second type use derivatives
+of the nine free frames on either incident pair into the other
+$X$-slice, and all derivatives into $Y_j$ from the eight $Y$-tagged
+frames on $X_i\oplus X_{i+1}$. Include the first two replacements
+into $Y_j$ of the cyclic frame supported there and the one
+replacement of the last frame that leaves this pair. Thus the order
+is $9(3(9+9+8)+2+1)=729$. These columns may meet the first type of
+row but cannot meet another group of the second type. Up to renaming
+slices and changing signs there is just one check, with determinant
+$66\pmod{251}$. The groups with two slices from $Y$ have the same
+description. The triangular minor has order
+$9\cdot81(m+8)+18\cdot729=729(m+26)$.
+
+The optional script \texttt{code/tiling\_cells.py} writes these ten
+checks with the indicated row and column order. Vectors replaced in
+every selected column of a given frame can be filled arbitrarily,
+since they do not enter the determinant. Compile \texttt{code/verify.cpp}
+as \texttt{build/replay}, then run
+\begin{verbatim}
+python3 code/tiling_cells.py build/tiling-cells
+build/replay build/tiling-cells/*.txt
+\end{verbatim}
+
+\subsection*{One cut}
+
+The width of the first cut can itself be split. To do this twice,
+we allow an auxiliary pair of vectors contributing only third-slot
+derivatives. Let $W$ have dimension $w$, let $Z$ have dimension $m$,
+and take the rows in $\bigwedge^3(W\oplus Z)$ meeting $W$. Write
+$H(m,w,F,G,T)$ for the problem with $F$ free frames, $G$ such pairs
+and $T$ frames in $Z$ tagged by $W$. A pair $(u,v)$ contributes
+$u\wedge v\wedge e$ for coordinate vectors $e$. We seek an integral
+minor of order $\min(R,K)$, where
+\[
+ R=\binom{m+w}{3}-\binom{m}{3},\qquad
+ K=F(3(m+w)-8)+G(m+w-2)+3wT .
+\]
+These counts prescribe a target. They do not presume independence.
+
+Take $W=A\oplus B$ with dimensions $a,b$ and put $n=m+a+b$.
+Choose $f_A$ frames in $A\oplus Z$, $u_A$ frames with the first two
+vectors there and the third unrestricted, and $v_A$ pairs there.
+Make analogous choices for $B$. Leave $h$ frames and $q$ pairs
+unrestricted. Thus
+\[
+ F=f_A+f_B+u_A+u_B+h,\qquad G=v_A+v_B+q.
+\]
+The rows meeting $A$ alone among these blocks give the first diagonal
+problem $H(m,a,f_A,u_A+v_A,T)$. Indeed, for each of the $u_A$ frames
+use replacements of the third vector in $A\oplus Z$. The third vector
+itself does not enter these columns. The $B$-only rows give the
+symmetric problem. The two diagonal problems can share tagged frames
+because their replacement coordinates are disjoint.
+
+On rows meeting both $A,B$, use the following further columns.
+For each of the $f_A$ frames take all slots into $B$, and for each
+of the $v_A$ pairs take its one slot into $B$. For each of the
+$u_A$ frames take the third slot into $B$, and the first two slots
+into the complement of three fixed coordinate indices, two in $A$
+and one in $B$. Use the symmetric rule on the other side. On the
+$h$ frames take the free chart columns, and on the $q$ pairs take
+their replacements outside two fixed indices. Thus the crossing test
+has dimensions
+\begin{align*}
+ R_{AB}&=ab(2m+a+b-2)/2,\\
+ K_{AB}&=3bf_A+3af_B+bv_A+av_B\\
+       &\quad +(2n-6+b)u_A+(2n-6+a)u_B+(3n-8)h+(n-2)q .
+\end{align*}
+Take the smaller of these as its target order. The three row counts
+sum to $R$, and the three column counts sum to $K$. If the three
+differences of row and column counts have the same weak sign,
+the three targets sum to $\min(R,K)$. The two diagonal groups of
+columns vanish on crossing rows, so multiplying the three minor
+polynomials proves sufficiency. In particular this argument applies
+recursively to a diagonal problem. At each step, individual test
+specializations may prescribe different pivot entries in the same
+frame. Only the support constraints and the identified column indices
+are held fixed in the polynomial argument.
+
+For $3\le m<30$ and $e\in\{0,1\}$ the initial problems are
+\[
+ H\bigl(m,27,3m+40,0,\lfloor(9m^2-3m+10)/162\rfloor+e\bigr).
+\]
+The script \texttt{code/tiling\_one.py} selects a split, with at most
+one further split on the larger side, checks the counts and tests
+every resulting minor. The $54$ initial tests reduce to $240$ tests
+of order at most $6226$. The optional extraction program selects
+indices. Verification reconstructs the prescribed frames, checks
+column eligibility, and invokes the independent cofactor checker.
+From the project root, with \texttt{build/replay} as above, use
+\begin{verbatim}
+c++ -O3 -std=c++17 code/tiling_extract.cpp -o build/pick
+python3 code/tiling_one.py --extract build/pick
+python3 code/tiling_one.py --verify build/replay
+\end{verbatim}

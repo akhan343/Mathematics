@@ -1,0 +1,106 @@
+\section{Square mixed interpolation in exterior degree five}
+\label{sec:quintic}
+
+Let $n=10+5t+r$ with $0\le r<5$. Put $M(n)=\binom n5$,
+$d(n)=5n-24$ and $\ell(n)=n-4$.
+In $\bigwedge^5\mathbb C^n$ a full frame gives the affine tangent
+space and a partial frame gives only the replacements of the fifth slot.
+The latter space is $v_1\wedge\cdots\wedge v_4\wedge\mathbb C^n$.
+For general frames their individual dimensions are $d(n)$ and $\ell(n)$.
+
+Define $a(n)=\sum_{i=0}^4 a_i\binom ti$ and
+$c(n)=\sum_{i=0}^3 c_i\binom ti$ using this table.
+\begin{center}
+\begin{tabular}{@{}c|rrrrr|rrrr@{}}
+\toprule
+$r$ & $a_0$ & $a_1$ & $a_2$ & $a_3$ & $a_4$
+& $c_0$ & $c_1$ & $c_2$ & $c_3$\\
+\midrule
+0 & 6 & 38 & 82 & 75 & 25 & 16 & 53 & 68 & 30\\
+1 & 14 & 55 & 97 & 80 & 25 & 4 & 38 & 64 & 30\\
+2 & 22 & 69 & 110 & 85 & 25 & 0 & 49 & 75 & 30\\
+3 & 27 & 85 & 126 & 90 & 25 & 20 & 64 & 76 & 30\\
+4 & 42 & 111 & 145 & 95 & 25 & 7 & 44 & 67 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Computer-assisted]\label{thm:quintic-trace}
+For every $n\ge10$, the spaces from $a(n)$ general full frames
+and $c(n)$ general partial frames form a direct sum equal to
+$\bigwedge^5\mathbb C^n$.
+\end{theorem}
+\begin{proof}
+The formulas satisfy
+\[
+ d(n)a(n)+\ell(n)c(n)=M(n).
+\]
+On each residue this is a polynomial identity of degree at most five
+in $t$. Substitution at $t=0,\ldots,5$ gives zero difference.
+Use the same polynomials at negative $t$ for taking differences,
+with $\binom ti=t(t-1)\cdots(t-i+1)/i!$.
+Let $\nabla f(n)=f(n)-f(n-5)$.
+
+Mark $h$ blocks of width five as in \sref{sec:split} and restrict
+rows to those meeting every block. At level $h$ the free counts
+are $\nabla^h a(n),\nabla^h c(n)$. For $h>0$ each tag has counts
+$\nabla^{h-1}a(n-5),\nabla^{h-1}c(n-5)$. A tagged full frame
+contributes $25$ columns and a tagged partial frame contributes
+five. Thus the nominal column count is
+\[
+ d(n)\nabla^h a(n)+\ell(n)\nabla^h c(n)
+ +h\bigl(25\nabla^{h-1}a(n-5)+5\nabla^{h-1}c(n-5)\bigr)
+ =\nabla^h M(n),
+\]
+omitting the last term at level zero.
+The equality follows by differencing the initial identity, since
+$\nabla d=25$ and $\nabla\ell=5$. The right side counts the
+permitted rows by inclusion-exclusion.
+
+For the following initial tests the indicated counts are nonnegative.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Level $h$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Initial $n$ & $10$--$14$ & $15$--$19$ & $15$--$19$
+& $15$--$19$ & $20$--$24$ & $25$\\
+Maximum order & 2002 & 9626 & 7750 & 6000 & 7500 & 3125\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each of these $26$ minors has order $\nabla^h M(n)$ and nonzero
+determinant modulo $251$. We give the frames and indices in the files
+\code{tr-}$n$\code{-}$h$\code{.txt} in \code{certificates/quintic/}.
+The script
+\code{code/quintic.py} computes the table of tests and checks
+the frame counts, orders and widths against the independent
+replay of \code{code/verify.cpp}. For instance, the last determinant
+reduces to $191$. The transcript is \code{logs/verify-quintic.log}.
+
+At level five the free counts vanish, the tag counts are $(25,0)$,
+and the order is $3125$ in every dimension $n\ge25$.
+Hence the last test extends by unused coordinates.
+For $h<5$ use level $h$ in dimension $n-5$ as trace and level
+$h+1$ in dimension $n$ as residual. The count rule in
+Lemma~\ref{lem:split} applies separately to both kinds.
+Indeed, the new tag for a partial frame uses only fifth-slot
+replacements in the inserted block. These columns are disjoint
+from the trace selection, whose columns vanish on residual rows.
+The shared-parameter determinant argument is unchanged.
+The orders add by the definition of $\nabla$. The same addition
+proves nonnegativity of all subsequent counts. Induction descending
+in $h$, and within each level ascending in $n$ by five, reaches
+all $n\ge10$ at level zero. A nonzero determinant is nonzero on
+a nonempty open set of frames. The displayed identity of dimensions
+then gives the asserted direct sum.
+\end{proof}
+
+In particular, independence holds at $a(n)$ ordinary frames and
+filling at $a(n)+c(n)$, since each partial space lies in an ordinary
+tangent space. The next section handles the intervening ranks.
+For a cut from $n$ to $n+5$, the theorem supplies a square trace
+for $a(n)$ full frames and $c(n)$ frames with four vectors in the
+old space. The corresponding one-block residual still has to account
+for the remaining $d(n+5)-\ell(n)=4(n+5)-15$ dimensions of each
+of the latter frames.

@@ -1,0 +1,148 @@
+\section{A finite enlargement of the certified range}\label{sec:census}
+
+The computations below extend the bounded tests in
+\cite[Section 5]{Zero}, which gave $r\le25$ or $\Pi\le512$.
+We use the same inheritance principle, give new integer witnesses,
+and separate witness search from determinant verification.
+
+\begin{theorem}[Computer-assisted]\label{thm:census}
+Suppose that $d\ge3$, all $n_i\ge2$, $r\ge2$, and the problem's
+generic complex identifiability hypothesis holds. If
+\[
+             r\le40\qquad\text{or}\qquad \Pi\le1024,
+\]
+then $\dim W^+=D$. In particular Theorem~\ref{thm:chart} applies.
+\end{theorem}
+
+\begin{proof}
+By \cite[Section 4]{Zero} the full test holds if $r\le\max_i n_i$.
+This case also admits the divergence argument of
+\cite[Theorem 2]{Pullagurla}. Order the modes increasingly and put
+$s=m+1$. We only have to check
+\[
+ 2\le n_1\le\cdots\le n_d<r,\qquad rs\le \Pi.
+\]
+As in \cite[Section 5]{Zero}, exclude $(3,4,4;5)$ and
+$(2,2,a,a;2a-1)$, $a\ge2$, which are defective
+\cite[Theorem 1.1, table]{COV}.
+
+Use the affine chart $X(x)=\bigotimes_i(e_0+x_i)$ where the entries
+of $x_i$ range over indices $1,\ldots,n_i-1$. At the collision choose
+$x=0$ and $v_i=e_1$ for every $i$. Test the following matrix, with each
+derivative evaluated on the coordinate basis:
+\[
+ \left[X(0),DX(0),D^2X(0)[v,\cdot], [z^3]X(zv),
+              \bigl(X(x_j),DX(x_j)\bigr)_{3\le j\le r}\right].
+\]
+It has $D$ columns. Deleting ordinary blocks preserves independence.
+To enlarge one mode, pad vectors by zero. In the new coordinate slice
+the new columns are the products of the other factors at the ordinary
+points and the value and first variation in the other modes at the
+collision. They are independent. Indeed, tensoring them with $e_0$ in
+the old mode puts each ordinary column in its own tangent block, and
+the value and variation are independent in the first block. The
+variation still involves at least two of the original modes. The old
+columns vanish in the new slice. A new mode is handled by starting with
+a singleton factor. The inherited velocities in new modes may be zero.
+
+For a fixed $r\le40$ the verifying program starts with the largest
+side and successively prepends smaller or equal sides in
+$\{2,\ldots,r-1\}$. It stops each branch at the first format satisfying
+the displayed tests and avoiding the two exclusions. This terminates
+since $\Pi\ge2^d$ and $s\le1+d(r-2)$. Every eligible format contains
+such a stopping format. If decreasing one side by one, dropping a
+resulting singleton, gives another eligible format, it suffices to
+certify the smaller one. Hence the verifier needs a direct minor
+only at stopping formats with no eligible immediate decrease.
+This is induction on $\Pi$. For example, if the smaller format has
+an earlier stopping suffix, use that suffix first and then enlarge it.
+There are 2305 direct requests across ranks $2$ through $40$,
+of which 1609 have $r\ge26$.
+
+The verifier separately enumerates all sorted formats of product at most
+1024 by prepending sides and dividing the remaining budget by the side
+just used. It takes $r=\lfloor\Pi/s\rfloor$, subtracting one at an
+excluded pair. There are 1586 formats with an upper bound strictly above
+the largest side. Of these 227 require checking a top rank greater than
+40. Deleting ordinary blocks handles all lower ranks.
+
+The files \texttt{certificates.jsonl} and \texttt{residues.tsv} in
+\texttt{computation/} give 1755 distinct format witnesses after merging
+ranks and including extra examples. Each record specifies integer
+factors for every ordinary label and the tensor coordinate rows to omit.
+The independent program \texttt{replay.c} constructs the remaining
+square matrix in lexicographic row order directly from the tensor
+coordinates. Its determinant is nonzero modulo 251 in every case.
+Thus the corresponding integer determinants are nonzero. The wrapper
+\texttt{replay.py} checks the two coverage arguments. These are
+external calculations, separate from the Lean development.
+\end{proof}
+
+For example, the following records give nonzero determinants modulo 251.
+All five examples satisfy the identifiability criterion in
+\cite[Theorem 1.1]{COV}.
+\[
+\begin{array}{c|rrrr}
+ \text{Format}&r&\Pi&D&\det\bmod 251\\\hline
+ 4\times14\times14&26&784&780&159\\
+ 6\times10\times11&26&660&650&127\\
+ 4\times20\times20&38&1600&1596&147\\
+ 2\times8\times8\times8&44&1024&1012&63\\
+ 4\times25\times25&48&2500&2496&131
+\end{array}
+\]
+In the product-bounded scan the dimension bound and the two exclusions
+leave 26528 pairs above the largest side. The sufficient test of
+\cite[Theorem 1.1]{COV} confirms 26226 of them. We leave the other
+302 unclassified by this test. The table \texttt{classification.tsv}
+singles out 118 confirmed triples with all sides at least four,
+$r>25$, $512<\Pi\le1024$, and $D<\Pi$.
+For these 118, decreasing any side violates the parameter count, and
+the reduced format fails the parameter count at rank $r-2$ as well.
+Moreover $3(r-\max n_i)>r-2$ and $(2m+1)^2\ge\Pi$, excluding the
+tests of \cite[Proposition 18 and Corollary 22]{Pullagurla}.
+The mode splitting test of \cite[Proposition 17]{Pullagurla}
+requires independent matrix tangent spaces at two or more points,
+which is impossible since two matrix rank-one tangent spaces share
+a nonzero mixed product.
+
+\subsection{An exact diagnostic for the exponents}
+In $3\times3\times3$ take the summands
+$t^{-1}(e_0+te_1)^{\otimes3}$, $-t^{-1}(e_0-te_1)^{\otimes3}$
+and $e_2^{\otimes3}$. Here is an independent local check of the
+singular orders. The third tangent is orthogonal to both others by
+support. Put $c=(1-t^2)/(1+t^2)$ and $s=2t/(1+t^2)$.
+Use normalized factors and their perpendiculars in the $e_0,e_1$
+plane, and $e_2$. The cross Gram matrix of the two seven-dimensional
+frames splits into
+\[
+ B=\begin{pmatrix}
+ c^3&\sqrt3 sc^2\\
+ -\sqrt3 sc^2&c-3s^2c
+ \end{pmatrix},\qquad cI_2,\qquad c^2 I_3.
+\]
+The first block acts on the radial direction and the sum of the
+three in-plane variations, the second on the orthogonal contrasts,
+and the third on the three changes into $e_2$. For $H=I-B^\top B$,
+direct multiplication gives
+\[
+ \operatorname{tr} H=
+ \frac{16t^2(1-2t^2+10t^4-2t^6+t^8)}{(1+t^2)^6},
+ \qquad \det H=\frac{256t^8}{(1+t^2)^8}.
+\]
+Each singular value $u$ of the cross Gram contributes $1\pm u$ to
+the spectrum of $T^\top T$. It follows that
+\[
+ \det(T^\top T)=\frac{2^{21}t^{18}(1+t^4)^3}{(1+t^2)^{24}},
+ \qquad \lim_{t\downarrow0}\frac{\sigma_{\min}(T)^2}{t^6}=8 .
+\]
+Indeed the larger eigenvalue of $H$ is asymptotic to $16t^2$ and
+the smaller to $16t^6$. The latter contributes the smallest eigenvalue
+of $T^\top T$ after division by $1+\sqrt{1-\lambda_{\min}(H)}$.
+On $0<t\le1/8$ the rational interval calculation
+\texttt{interval.py} encloses the displayed singular-value ratio in
+$[6,11]$. Six other squared singular values divided by $t^2$ lie
+in $[1,10]$, and the remaining fourteen squared singular values
+are at least one. The code rationalizes the subtraction before
+interval evaluation. This example checks local asymptotics only.
+The positive-volume statement uses Theorem~\ref{thm:chart}.

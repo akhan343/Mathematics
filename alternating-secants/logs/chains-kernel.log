@@ -1,0 +1,113 @@
+✔ [5459/5462] Built TR31.ChainBatch (1.9s)
+✔ [5461/5462] Built TR31.Chains.Batch5_82 (2.8s)
+Build completed successfully (5462 jobs).
+Chains.Batch5_82 elapsed 9.39
+✔ [5461/5462] Built TR31.Chains.Batch5_162 (2.8s)
+Build completed successfully (5462 jobs).
+Chains.Batch5_162 elapsed 7.6
+✔ [5461/5462] Built TR31.Chains.Batch5_242 (2.2s)
+Build completed successfully (5462 jobs).
+Chains.Batch5_242 elapsed 7.09
+ℹ [5467/5468] Built TR31.Chains.Range5 (2.3s)
+info: lean/TR31/Chains/Range5.lean:14:0: 'TR31.Large.Quick.interval_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5468 jobs).
+Chains.Range5 elapsed 7.63
+✔ [5461/5462] Built TR31.Chains.Batch4_495 (21s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_495 elapsed 27.03
+✔ [5461/5462] Built TR31.Chains.Batch4_575 (23s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_575 elapsed 28.21
+✔ [5461/5462] Built TR31.Chains.Batch4_655 (23s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_655 elapsed 28.64
+✔ [5461/5462] Built TR31.Chains.Batch4_735 (26s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_735 elapsed 31.69
+✔ [5461/5462] Built TR31.Chains.Batch4_815 (25s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_815 elapsed 29.75
+✔ [5461/5462] Built TR31.Chains.Batch4_895 (29s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_895 elapsed 34.37
+✔ [5461/5462] Built TR31.Chains.Batch4_975 (30s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_975 elapsed 35.24
+✔ [5461/5462] Built TR31.Chains.Batch4_1055 (26s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1055 elapsed 30.41
+✔ [5461/5462] Built TR31.Chains.Batch4_1135 (32s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1135 elapsed 37.03
+✔ [5461/5462] Built TR31.Chains.Batch4_1215 (30s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1215 elapsed 35.8
+✔ [5461/5462] Built TR31.Chains.Batch4_1295 (35s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1295 elapsed 40.65
+✔ [5461/5462] Built TR31.Chains.Batch4_1375 (39s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1375 elapsed 44.0
+✔ [5461/5462] Built TR31.Chains.Batch4_1455 (35s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1455 elapsed 40.39
+✔ [5461/5462] Built TR31.Chains.Batch4_1535 (41s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1535 elapsed 46.22
+✔ [5461/5462] Built TR31.Chains.Batch4_1615 (47s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1615 elapsed 52.09
+✔ [5461/5462] Built TR31.Chains.Batch4_1695 (53s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1695 elapsed 59.41
+✔ [5461/5462] Built TR31.Chains.Batch4_1775 (68s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1775 elapsed 76.51
+✔ [5461/5462] Built TR31.Chains.Batch4_1855 (53s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1855 elapsed 60.21
+✔ [5461/5462] Built TR31.Chains.Batch4_1935 (52s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_1935 elapsed 56.71
+✔ [5461/5462] Built TR31.Chains.Batch4_2015 (47s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2015 elapsed 54.24
+✔ [5461/5462] Built TR31.Chains.Batch4_2095 (57s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2095 elapsed 61.93
+✔ [5461/5462] Built TR31.Chains.Batch4_2175 (54s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2175 elapsed 59.23
+✔ [5461/5462] Built TR31.Chains.Batch4_2255 (52s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2255 elapsed 58.97
+✔ [5461/5462] Built TR31.Chains.Batch4_2335 (58s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2335 elapsed 62.96
+✔ [5461/5462] Built TR31.Chains.Batch4_2415 (76s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2415 elapsed 80.9
+✔ [5461/5462] Built TR31.Chains.Batch4_2495 (62s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2495 elapsed 69.36
+✔ [5461/5462] Built TR31.Chains.Batch4_2575 (76s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2575 elapsed 83.68
+✔ [5461/5462] Built TR31.Chains.Batch4_2655 (77s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2655 elapsed 85.64
+✔ [5461/5462] Built TR31.Chains.Batch4_2735 (104s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2735 elapsed 109.24
+✔ [5461/5462] Built TR31.Chains.Batch4_2815 (165s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2815 elapsed 181.77
+✔ [5461/5462] Built TR31.Chains.Batch4_2895 (153s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2895 elapsed 179.64
+✔ [5461/5462] Built TR31.Chains.Batch4_2975 (109s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_2975 elapsed 120.31
+✔ [5461/5462] Built TR31.Chains.Batch4_3055 (162s)
+Build completed successfully (5462 jobs).
+Chains.Batch4_3055 elapsed 193.61

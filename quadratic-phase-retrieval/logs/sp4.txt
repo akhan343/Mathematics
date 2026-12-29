@@ -1,0 +1,14 @@
+Namespace(seed=1729, count=6, steps=1200, dim=12, direct=False)
+1729 purity 12 sample objective 0.5076986691 minimum squared tail -1.554e-15
+1730 purity 12 sample objective 0.5119053259 minimum squared tail -1.11e-15
+1731 purity 12 sample objective 0.5238169683 minimum squared tail -1.332e-15
+1732 purity 12 sample objective 0.502779175 minimum squared tail -1.776e-15
+1733 purity 12 sample objective 0.5161845351 minimum squared tail -1.554e-15
+1734 purity 12 sample objective 0.5036764284 minimum squared tail -1.554e-15
+Namespace(seed=1729, count=6, steps=1200, dim=12, direct=True)
+1729 rank 12 sample objective 1 minimum squared tail -1.11e-15
+1730 rank 12 sample objective 0.9999999999 minimum squared tail -1.332e-15
+1731 rank 12 sample objective 1 minimum squared tail -1.776e-15
+1732 rank 12 sample objective 1 minimum squared tail -1.554e-15
+1733 rank 12 sample objective 1 minimum squared tail -1.332e-15
+1734 rank 12 sample objective 1 minimum squared tail -1.554e-15

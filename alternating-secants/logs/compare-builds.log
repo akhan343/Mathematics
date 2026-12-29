@@ -1,0 +1,5 @@
+Identical Lean sources, audit drivers and package pins
+Lake dependency and output records agree for 997 project modules
+Identical logs/declarations.tsv SHA-256 5182ee85a66a1a9d627c359ea3b4775c7fddf156a6d589c63b6720911cec5789
+Identical logs/reachable.tsv SHA-256 b269efddb1a8ebfbd906f353a83e2523ee2a4fc882828af5e198db1aa2fc8961
+Identical logs/adjacency.tsv SHA-256 1537993e907ccd39fb093e1fb8aa4ef775404bd90384772906edd5133453a014

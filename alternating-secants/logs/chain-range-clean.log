@@ -1,0 +1,153 @@
+Tue Dec 29 03:41:06 EST 2026
+ℹ [6606/6624] Built TR31.Stationary (4.6s)
+info: lean/TR31/Stationary.lean:370:0: 'TR31.Stationary.General.prefix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Stationary.lean:371:0: 'TR31.Stationary.General.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Stationary.lean:372:0: 'TR31.Stationary.General.independent_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Stationary.lean:373:0: 'TR31.Stationary.General.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6622/6702] Built TR31.StationaryPolynomial (5.7s)
+info: lean/TR31/StationaryPolynomial.lean:346:0: 'TR31.Stationary.Polynomial.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryPolynomial.lean:347:0: 'TR31.Stationary.Polynomial.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryPolynomial.lean:348:0: 'TR31.Stationary.Polynomial.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6923/7008] Built TR31.StationaryExterior (5.8s)
+info: lean/TR31/StationaryExterior.lean:328:0: 'TR31.Stationary.Exterior.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:329:0: 'TR31.Stationary.Exterior.orbit_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:330:0: 'TR31.Stationary.Exterior.maximal_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:331:0: 'TR31.Stationary.Exterior.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:332:0: 'TR31.Stationary.Exterior.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7047/7110] Built TR31.LargePlan (2.3s)
+✔ [7054/7124] Built TR31.ChainPlan (2.1s)
+✔ [7056/7124] Built TR31.LargeSecond (15s)
+✔ [7058/7130] Built TR31.TransferSeed (3.6s)
+✔ [7060/7130] Built TR31.LargeFirst (9.1s)
+✔ [7061/7130] Built TR31.ChainStep (10s)
+✔ [7064/7130] Built TR31.TransferTest (2.9s)
+✔ [7066/7130] Built TR31.ChainNumbers (10s)
+✔ [7068/7130] Built TR31.TransferData (229s)
+✔ [7070/7138] Built TR31.ChainEnvelope (6.6s)
+ℹ [7072/7140] Built TR31.TransferLinear (6.1s)
+info: lean/TR31/TransferLinear.lean:158:0: 'TR31.Transfer.base_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7074/7140] Built TR31.ChainRows (3.4s)
+✔ [7076/7142] Built TR31.LayerCheck (2.1s)
+✔ [7078/7142] Built TR31.TransferStep (4.8s)
+ℹ [7079/7144] Built TR31.Orbit (4.0s)
+info: lean/TR31/Orbit.lean:153:0: 'TR31.Orbit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7082/7144] Built TR31.ChainBounds (5.2s)
+✔ [7084/7146] Built TR31.ChainQuick (3.2s)
+ℹ [7086/7148] Built TR31.TransferRank (3.7s)
+info: lean/TR31/TransferRank.lean:113:0: 'TR31.Transfer.Good.augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferRank.lean:114:0: 'TR31.Transfer.exists_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7087/7150] Built TR31.OrbitEnough (3.5s)
+info: lean/TR31/OrbitEnough.lean:42:0: 'TR31.Stationary.General.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/OrbitEnough.lean:71:0: 'TR31.Orbit.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7090/7152] Built TR31.ChainBatch (2.5s)
+ℹ [7092/7152] Built TR31.TransferShift (5.9s)
+info: lean/TR31/TransferShift.lean:141:0: 'TR31.Transfer.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferShift.lean:142:0: 'TR31.Transfer.Shared.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7093/7152] Built TR31.OrbitLayers (4.5s)
+info: lean/TR31/OrbitLayers.lean:102:0: 'TR31.Orbit.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7094/7154] Built TR31.OrbitGroups (6.8s)
+✔ [7098/7154] Built TR31.Chains.Batch4_975 (87s)
+✔ [7099/7154] Built TR31.Chains.Batch4_895 (79s)
+✔ [7100/7154] Built TR31.Chains.Batch4_815 (59s)
+✔ [7101/7154] Built TR31.Chains.Batch4_735 (44s)
+✔ [7102/7154] Built TR31.Chains.Batch4_655 (48s)
+✔ [7103/7154] Built TR31.Chains.Batch4_575 (50s)
+✔ [7104/7154] Built TR31.Chains.Batch4_495 (40s)
+ℹ [7105/7156] Replayed TR31.Transfer
+info: lean/TR31/Transfer.lean:130:0: 'TR31.Transfer.Good.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Transfer.lean:131:0: 'TR31.Transfer.Good.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Transfer.lean:132:0: 'TR31.Transfer.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7113/7156] Built TR31.Chains.Batch4_1055 (53s)
+✔ [7115/7156] Built TR31.Chains.Batch4_1135 (106s)
+ℹ [7117/7158] Built TR31.OrbitFund (10s)
+info: lean/TR31/OrbitFund.lean:76:0: 'TR31.Orbit.fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7120/7160] Replayed TR31.TransferJoin
+info: lean/TR31/TransferJoin.lean:57:0: 'TR31.Transfer.projection_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferJoin.lean:58:0: 'TR31.Transfer.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7121/7160] Built TR31.Chains.Batch4_1215 (58s)
+✔ [7124/7162] Built TR31.Chains.Batch4_1295 (59s)
+ℹ [7126/7164] Replayed TR31.OrbitCut
+info: lean/TR31/OrbitCut.lean:146:0: 'TR31.Orbit.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/OrbitCut.lean:147:0: 'TR31.Orbit.reverse_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7127/7164] Built TR31.Chains.Batch4_1375 (49s)
+ℹ [7129/7164] Replayed TR31.TransferBasic
+info: lean/TR31/TransferBasic.lean:146:0: 'TR31.Transfer.star_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferBasic.lean:147:0: 'TR31.Transfer.faces_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7130/7164] Built TR31.FourChainSeed (4.4s)
+info: lean/TR31/FourChainSeed.lean:179:0: 'TR31.Transfer.Four.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/FourChainSeed.lean:180:0: 'TR31.Transfer.Four.kernel_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7134/7166] Built TR31.Chains.Batch4_1455 (77s)
+ℹ [7136/7168] Replayed TR31.OrbitSecond
+info: lean/TR31/OrbitSecond.lean:72:0: 'TR31.Orbit.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/OrbitSecond.lean:73:0: 'TR31.Orbit.co_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7137/7168] Built TR31.Chains.Batch4_1535 (84s)
+✔ [7142/7170] Built TR31.Chains.Batch4_1615 (71s)
+✔ [7144/7172] Built TR31.Chains.Batch4_1695 (134s)
+ℹ [7146/7174] Replayed TR31.OrbitFirst
+info: lean/TR31/OrbitFirst.lean:81:0: 'TR31.Orbit.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7148/7174] Replayed TR31.TransferStar
+info: lean/TR31/TransferStar.lean:121:0: 'TR31.Transfer.star_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7150/7174] Built TR31.Chains.Batch4_1775 (116s)
+✔ [7152/7174] Built TR31.Chains.Batch4_1855 (66s)
+✔ [7154/7176] Built TR31.Chains.Batch4_1935 (58s)
+✔ [7155/7178] Built TR31.OrbitNested (2.9s)
+ℹ [7157/7178] Replayed TR31.TransferStandard
+info: lean/TR31/TransferStandard.lean:117:0: 'TR31.Transfer.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferStandard.lean:118:0: 'TR31.Transfer.costandard' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7160/7180] Built TR31.Chains.Batch4_2015 (65s)
+✔ [7162/7182] Built TR31.Chains.Batch4_2095 (67s)
+ℹ [7163/7182] Built TR31.FourChain (5.0s)
+info: lean/TR31/FourChain.lean:134:0: 'TR31.Transfer.four_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7164/7182] Built TR31.OrbitCoPlan (4.1s)
+info: lean/TR31/OrbitCoPlan.lean:112:0: 'TR31.Orbit.co_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7166/7182] Built TR31.TransferPure (4.5s)
+info: lean/TR31/TransferPure.lean:104:0: 'TR31.Transfer.Good.pure_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferPure.lean:105:0: 'TR31.Transfer.Good.pure_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7170/7184] Built TR31.Chains.Batch4_2175 (132s)
+✔ [7172/7186] Built TR31.Chains.Batch4_2255 (140s)
+✔ [7174/7188] Built TR31.Chains.Batch4_2335 (173s)
+✔ [7175/7188] Built TR31.OrbitChainBound (5.1s)
+✔ [7178/7190] Built TR31.Chains.Batch4_2415 (82s)
+✔ [7180/7192] Built TR31.Chains.Batch4_2495 (108s)
+ℹ [7182/7192] Built TR31.OrbitChain (30s)
+info: lean/TR31/OrbitChain.lean:84:0: 'TR31.Orbit.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7184/7194] Built TR31.Chains.Batch4_2575 (111s)
+✔ [7186/7196] Built TR31.Chains.Batch4_2655 (86s)
+ℹ [7188/7196] Built TR31.ChainGeometry (4.4s)
+info: lean/TR31/ChainGeometry.lean:46:0: 'TR31.Transfer.five_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/ChainGeometry.lean:79:0: 'TR31.Large.secRank_of_chain_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/ChainGeometry.lean:80:0: 'TR31.Large.secRank_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/ChainGeometry.lean:81:0: 'TR31.Large.secRank_four_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7190/7198] Built TR31.Chains.Batch4_2735 (84s)
+✔ [7192/7200] Built TR31.Chains.Batch4_2815 (163s)
+ℹ [7194/7200] Built TR31.ChainLarge (14s)
+info: lean/TR31/ChainLarge.lean:61:0: 'TR31.Large.plan_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/ChainLarge.lean:62:0: 'TR31.Large.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/ChainLarge.lean:63:0: 'TR31.Large.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7196/7202] Built TR31.Chains.Batch4_2895 (92s)
+✔ [7198/7202] Built TR31.Chains.Batch4_2975 (125s)
+✔ [7200/7206] Built TR31.Chains.Batch4_3055 (110s)
+✔ [7202/7208] Built TR31.Chains.Batch4_3135 (91s)
+✔ [7204/7210] Built TR31.Chains.Batch4_3215 (91s)
+✔ [7206/7212] Built TR31.Chains.Batch4_3295 (68s)
+✔ [7208/7214] Built TR31.Chains.Batch4_3375 (62s)
+✔ [7210/7216] Built TR31.Chains.Batch4_3455 (59s)
+✔ [7212/7218] Built TR31.Chains.Batch4_3535 (46s)
+✔ [7214/7220] Built TR31.Chains.Batch4_3615 (88s)
+✔ [7216/7222] Built TR31.Chains.Batch4_3695 (71s)
+✔ [7218/7222] Built TR31.Chains.Batch4_3775 (100s)
+✔ [7220/7226] Built TR31.Chains.Batch4_3855 (91s)
+✔ [7222/7226] Built TR31.Chains.Batch4_3935 (97s)
+✔ [7224/7230] Built TR31.Chains.Batch4_4015 (108s)
+✔ [7226/7234] Built TR31.Chains.Batch4_4095 (18s)
+✔ [7229/7240] Built TR31.Chains.Batch5_82 (11s)
+ℹ [7231/7240] Built TR31.Chains.Range4 (8.6s)
+info: lean/TR31/Chains/Range4.lean:57:0: 'TR31.Large.Quick.interval_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7233/7240] Built TR31.Chains.Batch5_162 (3.9s)
+✔ [7235/7240] Built TR31.Chains.Batch5_242 (2.2s)
+ℹ [7237/7240] Built TR31.Chains.Range5 (1.6s)
+info: lean/TR31/Chains/Range5.lean:14:0: 'TR31.Large.Quick.interval_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7239/7240] Built TR31.ChainRange (2.6s)
+info: lean/TR31/ChainRange.lean:44:0: 'TR31.Large.four_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/ChainRange.lean:45:0: 'TR31.Large.five_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7240 jobs).

@@ -1,0 +1,88 @@
+✔ [18287/18322] Built TR05.Rows (72s)
+✔ [18294/18324] Built TR05.Shift (207s)
+✔ [18295/18326] Built TR05.Upstream.Frames (149s)
+✔ [18301/18334] Built TR05.Upstream.Algebra (66s)
+✔ [18305/18336] Built TR05.Upstream.Differential (14s)
+✔ [18310/18336] Built TR05.Upstream.Charts (36s)
+✔ [18316/18344] Built TR05.Upstream.Fibers (87s)
+✔ [18322/18348] Built TR05.Upstream.Measure (42s)
+✔ [18326/18350] Built TR05.Upstream.Proper (13s)
+✔ [18334/18354] Built TR05.Upstream.Restoration (28s)
+✔ [18344/18395] Built TR05.Ordinary (184s)
+✔ [18345/18395] Built TR05.Background (31s)
+✔ [18351/18395] Built TR05.Condition (40s)
+✔ [18355/18395] Built TR05.Defect (31s)
+⚠ [18356/18395] Built TR05.Pole (30s)
+warning: lean/TR05/Pole.lean:53:48: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/TR05/Pole.lean:53:48: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18359/18395] Built TR05.Singular (49s)
+warning: lean/TR05/Singular.lean:30:0: automatically included section variable(s) unused in theorem `TR05.ratio_eq_reciprocal`:
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [18361/18395] Built TR05.BinaryFour (14s)
+✔ [18362/18395] Built TR05.BinaryThree (5.7s)
+⚠ [18363/18395] Built TR05.Volume (9.6s)
+warning: lean/TR05/Volume.lean:72:8: `MeasureTheory.measure_diff_null` has been deprecated: Use `MeasureTheory.measure_sdiff_null` instead
+
+Hint: Replace the deprecated name:
+  measure_s̲diff_null
+⚠ [18367/18395] Built TR05.Tail (6.4s)
+warning: lean/TR05/Tail.lean:48:8: automatically included section variable(s) unused in theorem `_private.TR05.Tail.0.TR05.uniform_estimates`:
+  [FiniteDimensional ℝ Y]
+  [MeasurableSpace Y]
+  [BorelSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ Y] [MeasurableSpace Y] [BorelSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18369/18395] Built TR05.Cubic (10s)
+warning: lean/TR05/Cubic.lean:172:4: Unused tactic linter: `change z.1 * p.a z.2 = -1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/TR05/Cubic.lean:177:4: Unused tactic linter: `change z.1 * p.a z.2 = 1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18370/18395] Built TR05.Cube (68s)
+⚠ [18371/18395] Built TR05.Law (11s)
+warning: lean/TR05/Law.lean:91:10: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: lean/TR05/Law.lean:114:13: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+✔ [18375/18395] Built TR05.RankTwo (8.5s)
+✔ [18376/18395] Built TR05.RankTwoGeneric (6.6s)
+⚠ [18377/18395] Built TR05.Moments (4.1s)
+warning: lean/TR05/Moments.lean:168:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [18381/18395] Built TR05.Packing (6.0s)
+✔ [18382/18395] Built TR05.Results (4.7s)
+✔ [18385/18395] Built TR05.Triple (22s)
+✔ [18386/18395] Built TR05.Families (4.6s)
+✖ [18389/18395] Building TR05.SmallOrders (4.8s)
+trace: .> LEAN_PATH=<home>/Downloads/Mathematics/.lake/packages/Cli/.lake/build/lib/lean:<home>/Downloads/Mathematics/.lake/packages/batteries/.lake/build/lib/lean:<home>/Downloads/Mathematics/.lake/packages/Qq/.lake/build/lib/lean:<home>/Downloads/Mathematics/.lake/packages/aesop/.lake/build/lib/lean:<home>/Downloads/Mathematics/.lake/packages/proofwidgets/.lake/build/lib/lean:<home>/Downloads/Mathematics/.lake/packages/importGraph/.lake/build/lib/lean:<home>/Downloads/Mathematics/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<home>/Downloads/Mathematics/.lake/packages/plausible/.lake/build/lib/lean:<home>/Downloads/Mathematics/.lake/packages/mathlib/.lake/build/lib/lean:<home>/Downloads/Mathematics/.lake/packages/TauCeti/.lake/build/lib/lean:<clean-tree>/.lake/build/lib/lean <home>/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean <clean-tree>/lean/TR05/SmallOrders.lean -o <clean-tree>/.lake/build/lib/lean/TR05/SmallOrders.olean -i <clean-tree>/.lake/build/lib/lean/TR05/SmallOrders.ilean -c <clean-tree>/.lake/build/ir/TR05/SmallOrders.c --setup <clean-tree>/.lake/build/ir/TR05/SmallOrders.setup.json --json
+error: module source file:
+   <clean-tree>/lean/TR05/SmallOrders.lean
+changed since build began; rerun the build
+Some required targets logged failures:
+- TR05.SmallOrders
+error: build failed

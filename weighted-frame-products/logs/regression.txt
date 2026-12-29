@@ -1,0 +1,77 @@
+103 source and build inputs match logs/sources.sha256
+checked dimensions.csv
+checked designs.csv
+checked counts.md
+Checked 8191 rows, including 5836 selected by Lean rules.
+Design inputs included 2444 skew and 1012 symmetric orders.
+{'construction': 7372, 'kernel': 6751, 'computer-assisted': 819}
+7624 {'algebraic': 6674, 'multiplier': 8, 'nine classes': 556, 'further doubling': 315, 'two cores': 71}
+Additional odd hypotheses: 437 from 533 to 8177
+995 odd cases in the Lean reduction = 459 baseline + 3 full + 533 reduced
+437 remaining odd cases = 156 baseline + 1 full + 280 reduced
+verified 35
+verified 51
+verified 67
+verified 75
+verified 91
+verified 99
+verified 115
+verified 123
+verified 147
+verified 155
+verified 171
+verified 183
+verified 187
+verified 195
+verified 203
+verified 219
+65: verified
+Verified symmetric core of order 441
+38 generated Lean files in a fresh directory
+Source regeneration and both catalogue joins match byte for byte
+exact/check.py matches logs/entries.txt
+orbits/check.py matches logs/orbit-integers.txt
+pairs/check.py matches logs/pairs-integers.txt
+cross/check.py matches logs/cross-integers.txt
+real/check.py matches real/bounds.csv
+d=4 eighth-root two-circulant and its conference square passed
+Paley and its double passed for q = 3
+Paley and its double passed for q = 5
+Paley and its double passed for q = 7
+Paley and its double passed for q = 11
+Paley and its double passed for q = 13
+Paley and its double passed for q = 17
+Paley and its double passed for q = 19
+Paley and its double passed for q = 23
+Paley and its double passed for q = 29
+Paley and its double passed for q = 31
+Paley and its double passed for q = 9
+Paley and its double passed for q = 25
+Paley and its double passed for q = 27
+Paley and its double passed for q = 49
+2 16 513392
+3 45069 497760
+5 41980 739387
+6 16267 1458621
+7 36344 1562646
+8 60104 1384160
+9 50036 1928018
+10 71379 2080030
+11 60629 2671247
+12 133603 2918210
+13 113415 4198598
+14 79339 3705784
+15 108567 3621353
+16 72969 4246791
+17 104105 4261561
+18 85485 4614420
+19 83134 5285923
+20 141797 8088926
+64 409106 32703229
+77 320885 43001978
+166 584584 136733362
+209 603694 188126627
+221 638396 197355618
+245 668484 236164655
+256 834926 258929432
+Regression checks passed

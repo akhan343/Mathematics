@@ -1,0 +1,65 @@
+Certificate SHA256 6d4f5de92979616be413f7ab7f5758c64e6145307081d3c6498d05d44d798a3b
+Checked 100 minors
+Checked 200 minors
+Checked 300 minors
+Checked 400 minors
+Checked 500 minors
+Checked 600 minors
+Checked 700 minors
+Checked 800 minors
+Checked 900 minors
+Checked 1000 minors
+Checked 1100 minors
+Checked 1200 minors
+Checked 1300 minors
+Checked 1400 minors
+Checked 1500 minors
+Checked 1600 minors
+Checked 1700 minors
+Verified 1755 nonzero minors modulo 251.
+Largest ambient dimension: 2500
+Largest certified rank: 93
+r=2 direct minimal witnesses=0 stopping nodes=0
+r=3 direct minimal witnesses=1 stopping nodes=1
+r=4 direct minimal witnesses=2 stopping nodes=5
+r=5 direct minimal witnesses=4 stopping nodes=13
+r=6 direct minimal witnesses=6 stopping nodes=24
+r=7 direct minimal witnesses=9 stopping nodes=45
+r=8 direct minimal witnesses=10 stopping nodes=71
+r=9 direct minimal witnesses=12 stopping nodes=110
+r=10 direct minimal witnesses=16 stopping nodes=162
+r=11 direct minimal witnesses=20 stopping nodes=225
+r=12 direct minimal witnesses=20 stopping nodes=298
+r=13 direct minimal witnesses=22 stopping nodes=392
+r=14 direct minimal witnesses=27 stopping nodes=503
+r=15 direct minimal witnesses=30 stopping nodes=632
+r=16 direct minimal witnesses=34 stopping nodes=780
+r=17 direct minimal witnesses=39 stopping nodes=954
+r=18 direct minimal witnesses=42 stopping nodes=1140
+r=19 direct minimal witnesses=44 stopping nodes=1364
+r=20 direct minimal witnesses=50 stopping nodes=1605
+r=21 direct minimal witnesses=52 stopping nodes=1875
+r=22 direct minimal witnesses=58 stopping nodes=2177
+r=23 direct minimal witnesses=63 stopping nodes=2510
+r=24 direct minimal witnesses=66 stopping nodes=2851
+r=25 direct minimal witnesses=69 stopping nodes=3258
+r=26 direct minimal witnesses=72 stopping nodes=3685
+r=27 direct minimal witnesses=77 stopping nodes=4133
+r=28 direct minimal witnesses=81 stopping nodes=4623
+r=29 direct minimal witnesses=88 stopping nodes=5168
+r=30 direct minimal witnesses=94 stopping nodes=5724
+r=31 direct minimal witnesses=97 stopping nodes=6356
+r=32 direct minimal witnesses=102 stopping nodes=6990
+r=33 direct minimal witnesses=106 stopping nodes=7685
+r=34 direct minimal witnesses=111 stopping nodes=8439
+r=35 direct minimal witnesses=117 stopping nodes=9211
+r=36 direct minimal witnesses=123 stopping nodes=10051
+r=37 direct minimal witnesses=127 stopping nodes=10953
+r=38 direct minimal witnesses=134 stopping nodes=11879
+r=39 direct minimal witnesses=137 stopping nodes=12825
+r=40 direct minimal witnesses=143 stopping nodes=13859
+Total minimal requests 2305
+Product cap 1024, 1586 formats, 26528 pairs above largest side, 227 top ranks above 40.
+Coverage audit assumes the separately justified inheritance, exclusions and largest-side bound.
+This is an algebraic certificate. Identifiability is a separate hypothesis.
+OK verify

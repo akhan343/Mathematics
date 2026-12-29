@@ -1,0 +1,16 @@
+module TR31.Word total 25
+module TR31.WordCubic total 61
+module TR31.WordDirect total 26
+module TR31.WordEncoding total 7
+_private.TR31.WordEncoding.0.TR31.Word.Encoding.spread [propext, Classical.choice, Quot.sound]
+_private.TR31.WordEncoding.0.TR31.Word.Encoding.branch._unsafe_rec []
+_private.TR31.WordEncoding.0.TR31.Word.Encoding.propose [propext, Classical.choice, Quot.sound]
+TR31.Word.Encoding.«termWordData%_____[_,,]» []
+TR31.Word.Encoding.«_aux_TR31_WordEncoding___elabRules_TR31_Word_Encoding_termWordData%_____[_,,]_1» [propext,
+ Classical.choice,
+ Quot.sound]
+_private.TR31.WordEncoding.0.TR31.Word.Encoding.branch []
+_private.TR31.WordEncoding.0.TR31.Word.Encoding.lookup []
+module TR31.WordIntervals total 11
+module TR31.WordSix total 13
+module TR31.CubeCell total 8

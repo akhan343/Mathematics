@@ -1,0 +1,303 @@
+\section{Exact interpolation for exterior fourth powers}\label{sec:mixed}
+
+We now close the gap in \sref{sec:quartic}. The key modification is to
+put only three vectors of some frames in the smaller space. This produces
+a second type of condition there. On a space of dimension $m$, four of
+the new conditions have nominal size $4(m-3)$, exceeding $4m-15$ by
+three. This small difference allows a square interpolation problem in
+every dimension. The remaining rounding is absorbed by varying the
+numbers of tagged frames asymmetrically.
+
+\subsection{Three kinds of frame}
+Write $M(n)=\binom n4$, $d(n)=4n-15$, $g(n)=3n-4$ and use $P$ from
+\sref{sec:quartic}. In this section the difference operator is backward,
+$\nabla f(n)=f(n)-f(n-8)$. For $0\le h\le 3$, mark $h$ blocks of width
+eight and use the rows of \sref{sec:split}. Their number is
+$R_h(n)=\nabla^h M(n)$. In particular
+$R_3(n)=512(n-24)+5376$. A fourth block of width $w$ gives $512w$
+rows. The first marked block, when present, is called $A$.
+A positive tag still imposes zero entries on its block and restricts
+all replacements to that block.
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Kind & Allowed replacements & Free size & Tagged size at width $w$\\
+\midrule
+Full & All slots & $d(n)$ & $4w$\\
+Partial & Fourth slot only & $n-3$ & $w$\\
+Carrier & First three slots, fourth only in $A$ & $g(n)$ & $3w$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A carrier requires a first block and cannot have tag $A$. Its first
+three vectors vanish on $A$. Its last vector has nonzero projection
+on $A$. The fourth-slot replacements on $A$ are available only to a
+free carrier.
+
+Call the sum of the displayed sizes the nominal column count. It bounds
+rank, even though we allow redundant columns in selecting minors.
+Indeed, if $H$ is the complement of $A$ and $F\subset H$ is spanned
+by the first three vectors, the partial space in $H$ is
+$\bigwedge^3 F\wedge H$ of dimension $n-11$. This lies in the kernel
+of the carrier tangent space upon restricting to rows meeting $A$.
+Thus its projected dimension is at most $d(n)-(n-11)=g(n)$.
+The allowed carrier replacements generate the projected tangent space
+because every omitted fourth-slot column vanishes there. The other
+bounds follow directly. Here we work on the open set of frames of full
+rank, as suffices for the polynomial minor argument.
+
+A test succeeds if the smaller of the row count and the nominal column
+count is attainable. We call the case of equality square. Write the
+\emph{slack} for rows minus nominal columns. In Lemma~\ref{lem:split}
+apply the count rule separately to each kind. A free frame of the smaller
+problem, called the trace, supplies a new tagged frame of the same kind
+in the residual problem. Both the row and the nominal column counts
+add. In particular the increment for a carrier is $3w$. A selection of
+trace columns vanishes on the residual rows, and the residual columns
+are permitted in the parent. The same product of determinants proves
+the rule, with the specified zero entries throughout. Thus a square
+successful trace and successful residual imply success in the parent,
+whose slack equals the residual slack. Equally, a successful square
+residual and successful trace suffice, with parent slack equal to trace
+slack. In either case the two certified ranks add to the smaller parent
+count.
+
+The initial cut has a different rule. With $n=m+8$ and $s=a+c+x$,
+take a trace of $a$ full and $c$ partial frames in dimension $m$.
+Take a residual with $x$ free full frames, $c$ free carriers and
+$a$ full frames tagged $A$. These two tests suffice for $s$ ordinary
+full frames when the trace is square. Indeed, each partial frame shares
+its first three vectors with one carrier. Its selected columns use
+only fourth-slot replacements in $H$, so its original fourth vector
+plays no role. The carrier supplies the fourth vector and all remaining
+selected replacements. The diagonal determinants are again separately
+nonzero polynomials in the joint parameter set. Additivity follows from
+$(m-3)+g(n)=d(n)$.
+
+\subsection{The square trace}
+We give explicit counts $a(n),c(n)$ of full and partial frames.
+For $n=8+8t+r$, $0\le r<8$, set
+\begin{align*}
+ (b_0,\ldots,b_7)&=(1197,969,261,225,477,633,309,657),\\
+ z(n)&=\frac{3+24(r\bmod 2)}{16}t+\frac{b_r}{512},\\
+ a(n)&=P(n)-\frac{n-3}{3}z(n)-\frac{385}{2048},\\
+ c(n)&=4P(n)-z(n)-4a(n).
+\end{align*}
+These formulas can also be evaluated below eight to take differences.
+They give $d(n)a(n)+(n-3)c(n)=M(n)$. In each residue the polynomials
+in $t$ are integer-valued of degrees three and two. This follows by
+checking $t=0,1,2,3$ and expanding in binomial coefficients.
+Their third differences are $32$ and $0$.
+
+At level $h$, in dimension $n$, take $\nabla^h a(n)$ free full
+frames and $\nabla^h c(n)$ free partial frames. For each of the $h$
+tags use $\nabla^{h-1}a(n-8)$ full and $\nabla^{h-1}c(n-8)$ partial
+frames. All these tests are square by differencing the identity above.
+The following table gives the initial dimensions.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Level & 0 & 1 & 2 & 3 & 4\\
+\midrule
+Initial $n$ & $8$--$15$ & $16$--$23$ & $17$--$24$ & $24$--$31$ & $32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Level four has only $32$ full frames on each tag. Its test at $32$
+works in every larger dimension by extension. Each other level follows
+from the same level eight dimensions lower and the next level in the
+current dimension. Consequently the finite tests in the table imply
+success of the square trace for every $n\ge8$.
+
+\subsection{The remaining systems}
+For $n\ge16$ let $s_-(n),s_+(n)$ be the floor and ceiling of
+$M(n)/d(n)$ below $32$, and $\floor{P(n)},\floor{P(n)}+1$ thereafter.
+The latter are adjacent and bracket $M(n)/d(n)$.
+Indeed $2048P(n)$ is an odd integer, as one checks at four consecutive
+values of $t$ in each residue and then by differences. Thus $d(n)\ge1155$
+suffices by $M(n)=d(n)P(n)+1155/2048$. Smaller dimensions can be
+checked directly.
+
+Use the following order of counts from now on. A pair $(x,e)$ counts
+free full frames and free carriers. A single $a'$ counts full frames
+tagged $A$. Each subsequent tag has two counts, full and carrier.
+No partial frames remain. Define
+\[
+ X(n)=P(n)-a(n-8)-c(n-8),\qquad Y(n)=c(n-8).
+\]
+The second differences $T=\nabla^2 X$ and $U=\nabla^2 Y$ are
+$(T,U)=(29,4)$ for even $n$ and $(5,36)$ for odd $n$.
+Also $64\nabla X$ is integral. These identities follow by substitution.
+The initial cut calls for the one-block systems
+\[
+ B_\pm(n)=\big(s_\pm(n)-a(n-8)-Y(n),\ Y(n),\ a(n-8)\big).
+\]
+We use an additional square one-block system $B_0(n)$ and a square
+two-block system $C_2(n)$. We specify their integer rounding below.
+For $s\in\{-,0,+\}$ and $n\ge24$, define
+\begin{align*}
+ B_s(n)&=(x,e,a'),\qquad B_0(n-8)=(v,w,z),\\
+ C_s(n)&=(x-v,e-w,a'-z,v,w).
+\end{align*}
+For $s\in\{-,0,+,2\}$ and $n\ge32$, define
+\begin{align*}
+ C_s(n)&=(x,e,a',b,c'),\qquad C_2(n-8)=(v,w,z,y,t'),\\
+ D_s(n)&=(x-v,e-w,a'-z,b-y,c'-t',v,w).
+\end{align*}
+Thus each $C_s$ in the first display is the residual after using $B_0$
+as trace. Each $D_s$ is the residual after using $C_2$ as trace.
+The required initial tests are all $B_s$ for $16\le n<24$ and all
+$C_s$ for $24\le n<32$. Proving all $D_s$ then suffices by induction.
+
+\paragraph{The square one-block system.}
+Use $B_0(16)=(26,5,8)$, $B_0(17)=(30,8,9)$ and
+$B_0(27)=(90,56,31)$. Elsewhere let $x_0$ be the nearest integer to
+$X(n)$ and take $e=Y(n)$ for even $n$, or all candidates
+$e=Y(n)+4i$, $-4\le i\le4$, for odd $n$.
+For each choose the unique integer $x$ in $[x_0-16,x_0+15]$
+for which
+\[
+ a'=\frac{R_1(n)-d(n)x-g(n)e}{32}
+\]
+is integral. This is possible since $d(n)$ is odd.
+For $n<48$ discard triples with negative entries. Choose the
+lexicographically least tuple
+$(U|x-X(n)|+T|e-Y(n)|,x,e,a')$ and use its last three entries.
+
+\paragraph{The square two-block system.}
+Put $e=\nabla Y(n)$ and $t'=2$ for even $n$, $t'=6$ for odd $n$.
+Choose the unique integer $x$ among the eight starting at
+$\floor{\nabla X(n)}-t'$ for which $d(n)x+g(n)e$ is a multiple of eight.
+Write $B_0(n-8)=(b,c',z)$ and put
+\[
+ y=R_2(n)-d(n)x-g(n)e-32b-24c'.
+\]
+Since $R_2(n)$ is divisible by eight, choose $j\in\{0,1,2,3\}$
+congruent to $y/8$ modulo four. If $n<48$ and $j>c'$, subtract four
+from $j$. Then $C_2(n)=(x,e,(y+24j)/32,b,c'-j)$.
+
+\subsection{Periodicity of the three-block problems}
+Write a three-block problem as $(q,u,v)$ with
+$v=(a',b,c',f,l)$ in the order above. Set
+\[
+ W(v)=4(a'+b+f)+3(c'+l),\qquad
+ G=R_3(n)-d(n)q-g(n)u-8W(v).
+\]
+Here $G$ is the slack. For $D_0,D_2$ it is zero, and for $D_\pm$
+it is $M(n)-d(n)s_\pm(n)$.
+Put $L=2048$ and $H=8L=16384$.
+
+\begin{lemma}\label{lem:mixed-period}
+Let $n\ge64$. In passing from $D_s(n)$ to $D_s(n+H)$ the counts
+$q,u$ do not change. The increment of $v$ is
+\[
+ L S+(\epsilon,0,0,0,0),\qquad
+ S=(64-q-3u/4,T,U,T,U).
+\]
+Here $\epsilon=0$ in the square systems, $-L\le\epsilon\le0$
+for $s=-$, and $0\le\epsilon\le L$ for $s=+$.
+\end{lemma}
+\begin{proof}
+Each change $X(n+H)-X(n)$ equals
+$L\nabla X(n)+\binom{L+1}2 T$, a multiple of $32$.
+The same holds for $Y$, and $P-X-Y=a(n-8)$ also changes by
+a multiple of $32$ by its integer binomial expansion.
+The row counts $R_i$ are unchanged modulo $32$, since the difference
+of $24M$ is a multiple of $H$.
+Consequently the candidate offsets $x-X(n),e-Y(n)$ for $B_0$
+and their ordering repeat. No exceptional choices occur at the
+dimensions in use, which are at least $n-16\ge48$.
+The first two counts of each $B_s$ therefore change by exactly the
+changes of $X,Y$. Those of $C_s$ change by $LT,LU$, respectively.
+This includes $C_2$, since its eight-candidate window translates by
+$LT$ and the correction $j$ repeats.
+Subtracting yields the assertion for $q,u$ and the last four entries of
+$v$. In the square case the first entry is forced by the slack identity
+and $4T+3U=128$. In the other two cases
+\[
+ G(n+H)-G(n)=32L\big(P(n)-s_\pm(n)\big).
+\]
+Thus the additional increment of $a'$ is $L(s_\pm(n)-P(n))$,
+as claimed.
+\end{proof}
+
+\subsection{The finite arithmetic and the last cut}
+A step of width $w$ from $(q,u,v)$ to $(q,u,v+v')$ uses a four-block
+test in dimension $24+w$. Its free count is zero. The old tag counts
+are $v'$ and the new tag counts are $(q,u)$. Extending in the unmarked
+coordinates is allowed. This step preserves slack exactly when
+\begin{equation}\label{eq:mixed-packet}
+ 8W(v')+w(4q+3u)=512w.
+\end{equation}
+Only $w=2,4$ are needed here.
+
+\begin{proposition}[Finite calculation]\label{prop:mixed}
+The initial tests above succeed. For each of the four systems $D_s(n)$
+with $32\le n<64+H$, all counts are nonnegative, $4\mid u$ and
+$64-q-3u/4\ge1$. The following two assertions hold.
+\begin{enumerate}
+\item The vector $S$ is a sum of nonnegative steps satisfying
+\eqref{eq:mixed-packet} with total width eight, each with a successful
+four-block test.
+\item The system $D_s(n)$ succeeds.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The finite arithmetic is implemented in \code{code/mixed.py}.
+Here are details of the checks behind the second assertion.
+Reduce $|G|$ by adding tags in the independence case or removing them
+in the filling case. More precisely let $h'=\floor{|G|/8}$, and let $j$
+be the least nonnegative residue of $-h'$ modulo four if $h'\ge6$,
+and zero otherwise. Change $c'$ by $j$ and $a'$ by
+$\floor{(h'-3j)/4}$ in the indicated direction. The code checks
+nonnegativity and that the new slack lies between zero and the original
+slack. Success for these strengthened counts suffices. For independence
+this uses the fact that deleting a group of columns reduces rank by
+at most its nominal size.
+
+For the strengthened counts, choose a seed in dimension $24+(n\bmod2)$
+with the same $q,u$ and slack. The function \code{base} selects its
+five tag counts. Subtract these and
+$\max(0,\floor{(n-32)/8}-16)$ copies of $S$ from the strengthened
+tag counts. The function \code{packets} checks that what remains
+is a sum of steps satisfying \eqref{eq:mixed-packet} whose widths give
+exactly the remaining dimension increase. All summands are checked
+to be nonnegative. Thus only the stated seeds and four-block tests
+need rank computations. The choices of how to distribute the tags
+have no bearing on the implication once the sums are checked.
+
+After removal of duplicates the required minors in
+\code{certificates/mixed} are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Number of marked blocks & 0 & 1 & 2 & 3 & 4\\
+\midrule
+Number of tests & 8 & 30 & 38 & 398 & 2788\\
+Largest order & 1365 & 7490 & 15120 & 8960 & 4096\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each has nonzero determinant modulo $251$ by independent replay.
+The input order and column restrictions are checked at replay time.
+The command \code{python3 code/mixed.py --verify build/replay}
+regenerates the counts and checks the required orders and frame types.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quartic-full}]
+From a successful $D_s(n)$ with $n\ge64$ we may add $L$ copies
+of $S$ using Proposition~\ref{prop:mixed} and the repetition of
+$q,u,T,U$. This proves the system in dimension $n+H$ with the old
+slack. By Lemma~\ref{lem:mixed-period}, delete $-\epsilon$ full
+$A$-tagged frames on the independence side or add $\epsilon$ on
+the filling side. There are enough frames since the first component
+of $S$ is at least one. This proves all four three-block families
+by induction. Their nonnegative counts and the displayed trace rules
+also ensure nonnegativity of the parent counts by induction.
+The square traces and the initial cut now establish the two ordinary
+ranks in every dimension $n\ge16$. Propagation gives every rank.
+For $9\le n\le15$ the ordinary tests of \sref{sec:quartic} suffice.
+The dimension-eight calculation gives the two exceptional dimensions
+and all other ranks there.
+\end{proof}

@@ -1,0 +1,20 @@
+d=4 algebraic check passed
+base: 2 exact checks passed
+low: 508 exact checks passed
+mid: 512 exact checks passed
+high: 512 exact checks passed
+top: 512 exact checks passed
+x4077: 1 exact checks passed
+x4096: 1 exact checks passed
+x8189: 1 exact checks passed
+x8192: 1 exact checks passed
+2050 rectangular Jacobian certificates verified
+d=4 algebraic check passed
+s1: 280 exact checks passed
+280 rectangular Jacobian certificates verified
+d=4 algebraic check passed
+s2: 142 exact checks passed
+142 rectangular Jacobian certificates verified
+d=4 algebraic check passed
+s3: 140 exact checks passed
+140 rectangular Jacobian certificates verified

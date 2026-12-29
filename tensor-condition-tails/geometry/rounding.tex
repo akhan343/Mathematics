@@ -1,0 +1,93 @@
+\smallskip
+\noindent\emph{Allocation.}
+Use cyclic indices $1,\ldots,n$ and put
+\[
+ h=r/n,\qquad e=1+\left\lceil\sqrt{2b+12}\right\rceil .
+\]
+We will use
+\begin{equation}\label{eq:three-room}
+ h\ge e+1,\qquad p-2h>10,\qquad q-2h>6+e.
+\end{equation}
+Indeed $q\le p^2/25$ and $h\le pq/(p+2q-2)$ give
+\[
+ p-2h\ge\frac{p(p-2)}{p+2q-2}\ge\frac{98}{9},\qquad
+ q-2h\ge\frac{q(q-2)}{3q-2}>0.328q>6+e,
+\]
+using $e\le2+\sqrt{4q+8}\le2+2.02\sqrt q$.
+For the lower bound,
+\[
+ h\ge\frac{\sqrt q}{1/5+1/\sqrt q+\sqrt q/p}-\frac1n.
+\]
+If $q\le2p$, the last two terms of the denominator sum to at most
+$3/\sqrt{2p}\le3/\sqrt{200}$, so $h\ge2.42\sqrt q-1/n$.
+If $q\ge2p$, the denominator is at most $1/5+1/\sqrt{200}+1/5$,
+so $h\ge2.12\sqrt q-1/n$, while
+$e\le2+\sqrt{3q+8}\le2+1.75\sqrt q$.
+Both bounds imply \eqref{eq:three-room}.
+
+Choose label counts $l_i$ by rounding their cumulative sums $L_i$,
+with $L_0=0$ and $L_n=r$. For even $b$ use $L_i=\lfloor ih\rfloor$.
+For odd $b$ let $m_0$ be the largest integer at most $h$ with the
+parity of $K$, and set $\beta=h-m_0$. Use
+\[
+ L_i=i m_0+2\lfloor i\beta/2\rfloor\qquad(0\le i<n),
+\]
+replacing the floor by a ceiling if $\beta>1$.
+Then $l_i=L_i-L_{i-1}$ takes values $m_0,m_0+2$, except that
+$l_n=m_0+1$ if $n\beta$ is odd. In particular, in both parity
+cases $h-2<l_i<h+2$, so $e\le l_i<p/2$.
+
+Set $E_i=L_i-ih$. The numbers $bE_i-2U_i$ have range of width
+at most $2b$. To check this, $E_i$ lies in an interval of length
+at most two, and larger regular increments $l_i$ give larger $E_i$.
+Indeed $E_i=E_{i-1}+l_i-h$, and the gap between distinct regular
+increments equals the length of the half-open rounding interval.
+Also $2|U_i-U_j|=|l_i-l_j|(l_i+l_j-1)<2b$ for distinct counts.
+Thus the two differences have opposite signs in the stated expression.
+For the exceptional increment, $E_n=0$. With floor rounding one
+need only check the comparison with $l_i=m_0+2$, where
+$-\beta<E_i\le0$ and $\beta\le1$. With ceiling rounding the
+corresponding comparison is with $l_i=m_0$, where
+$0\le E_i<2-\beta<1$. In either case $2|U_i-U_n|<b$.
+
+Let $a_i\in\{0,1\}$ be the parity of $K-bl_i$. Write
+$A_0=\sum_i a_i$. For odd $b$ only $a_n$ can be nonzero, and
+for even $b$ all $a_i$ are equal. Since $\lambda=nK-br$,
+$A_0\equiv\lambda\pmod2$. Choose provisional spare dimensions
+$\widetilde s_i$ of parity $a_i$ summing to $\lambda$.
+If $A_0\le\lambda$, take
+\[
+ \widetilde s_i=a_i+2\left(\lfloor ix\rfloor-\lfloor(i-1)x\rfloor\right),
+ \qquad x=(\lambda-A_0)/(2n).
+\]
+These are the actual spare dimensions $s_i$ of single slots.
+Otherwise $A_0=n>\lambda$. Take
+\[
+ \widetilde s_i=1-2\left(\lfloor(i+1)x\rfloor-\lfloor ix\rfloor\right),
+ \qquad x=(n-\lambda)/(2n).
+\]
+Here $0<x\le1/2$ and $nx$ is integral, so a $-1$ is always
+followed by a $1$ and the last value is $1$. Pair each $-1$
+with its successor to form a double block with actual spare
+dimensions $(0,0)$. Remaining singles have $s_i=1$. In both
+cases $D_i=\sum_{j\le i}\widetilde s_j-i\lambda/n$ has range of
+width at most three, by the floor formulas and the possible single
+exception in $a_n$.
+
+Request $V_i=U_i+(K-bl_i-\widetilde s_i)/2$ incoming pairs.
+Their sum is $\sum_i U_i$. Put $P_i=\sum_{j=1}^i(U_j-V_{j+1})$.
+Since $K=bh+\lambda/n$, cyclically
+\[
+ 2P_i=bE_{i+1}-2U_{i+1}+D_{i+1}-(bE_1-2U_1+D_1).
+\]
+Thus $d_i=P_i-\min_j P_j+2$ satisfies
+\[
+ 2\le d_i\le b+4,\qquad d_i-d_{i-1}=U_i-V_{i+1}.
+\]
+Send $U_i-d_i$ pairs to slot $i+1$ and $d_i$ pairs to slot $i+2$.
+This realizes all the requests before the double-block correction.
+Since $\binom e2\ge b+6$, we can realize $d_i$ using batches from
+the last $e$ labels, reserving the batch of size one for $i+1$.
+Indeed every integer from $2$ to $\binom e2-2$ is a subset sum
+of $2,\ldots,e-1$. This holds for $e=5$ by inspection and follows
+by induction since the old interval overlaps its translate by $e$.

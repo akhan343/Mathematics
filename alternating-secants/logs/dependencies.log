@@ -1,0 +1,7 @@
+Tue Dec 29 05:43:46 EST 2026
+Transitive closure of the main theorem has 118964 declarations, including 74699 in TR31.
+Traversed 2275950 dependency edges. Axioms [Quot.sound, Classical.choice, propext].
+Root TR31.four_exception
+Verified reachability of 118964 declarations by 2275950 edges
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Tue Dec 29 05:43:57 EST 2026

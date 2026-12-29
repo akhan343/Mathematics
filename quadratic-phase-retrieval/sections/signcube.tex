@@ -1,0 +1,34 @@
+\subsection{A discrete symmetry in dimension seven}
+
+Label the standard basis of $\R^7$ by the nonzero elements of
+$G=\mathbb F_2^3$. A grading by $G$ means that for some direct sum
+$\R^m=\bigoplus_{a\in G}W_a$ we have
+$B(e_i,e_j)\in W_{i+j}$. Such a grading models independent sign
+changes acting by the seven nontrivial characters.
+
+\begin{proposition}\label{prop:cube}
+For a retrieving family with this grading, $m\ge12$.
+\end{proposition}
+\begin{proof}
+Write $b_i=\dim W_i$. For each two-dimensional subspace $H$ of $G$,
+its complement is an affine plane of four labels. Products on the
+corresponding four-space lie in the sum over $H$. Consequently
+$b_0+s_H\ge6$, where $s_H=\sum_{i\in H\setminus\{0\}}b_i$,
+by $\mR(4)=6$.
+
+In fact $s_H\ge4$. Each of the three labels in the sum occurs as
+the sum of two opposite pairs of vertices. All such products are
+nonzero. If $s_H=3$ all three spaces are lines. Writing $xy$ for
+$B(x,y)$ on the four indicated basis vectors, this gives
+$xy=a zw$, $xz=b yw$, $xw=c yz$ with nonzero $a,b,c$.
+The last two relations imply $bc<0$, since otherwise $t=\sqrt{b/c}$
+would give $B(x-cty,z+tw)=0$ with both factors nonzero.
+Permuting the inputs gives $ab<0$ and $ac<0$ as well, a contradiction.
+
+Each nonzero label lies in three of the seven subspaces. Thus
+$3(m-b_0)\ge28$ and $3m+4b_0\ge42$. If $m\le11$ the first
+inequality gives $b_0\le1$, contradicting the second.
+\end{proof}
+
+The theorem \lnref{SignCube.lower} uses binary exclusive-or for label
+addition. It only needs $\sum_i b_i\le m$ and the product inclusions.

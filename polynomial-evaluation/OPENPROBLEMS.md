@@ -16,7 +16,7 @@ There is separate progress at $m=6$. For every fixed $q\in\mathbb R[x]$ of degre
 
 ## Review materials
 
-* [Theorem 1.1 and its proof](mf25.pdf) give the disproof and the explicit witness. The [source](mf25.tex) is self-contained.
+* [Theorem 1.1 and its proof](degree-obstruction.pdf) give the disproof and the explicit witness. The [source](degree-obstruction.tex) is self-contained.
 * [Formal statements](logs/statements.txt) include `MF25.conjecture_false`, `MF25.equation`, `MF25.upper` and `MF25.separation`. The primary proof uses Lean 4.37.0-rc1 with Mathlib and Tau Ceti. It has no external solver premise. [Build and audit instructions](README.md) and [axiom log](logs/axioms.txt) are supplied.
 * Theorem 1.2 is a separate computer-assisted claim. [Its exact verifier](code/verify.py) uses integer arithmetic. The analytic proof and these computations are outside Lean. A kernel proof covers an enlarged 70-entry list of pivot histories and the [optional port](REPLAY.md) checks Xu's three-chart reduction.
 * The [audit](REPORT.md) discusses the closure distinction, all-gate induction, prior work and the limits of the evidence.

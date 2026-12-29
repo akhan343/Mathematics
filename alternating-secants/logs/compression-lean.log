@@ -1,0 +1,63 @@
+Build completed successfully (7050 jobs).
+def TR31.cone : (p N : ℕ) → Set (TR31.Wedge p N) :=
+fun p N => Set.range ⇑(exteriorPower.ιMulti ℂ p)
+def TR31.Compression.Compresses : {K ι κ : Type} →
+  [inst : Field K] → [Fintype κ] → Submodule K (κ → K) → Submodule K (ι → K) → Matrix ι κ K → Prop :=
+fun {K ι κ} [Field K] [Fintype κ] U V A => ∀ v ∈ U, A.mulVec v ∈ V
+def TR31.Compression.bound : ℕ → ℕ → ℕ :=
+fun p N => (N - p + p / 2).choose (p / 2) + (N - p + (p - 1) / 2).choose ((p - 1) / 2)
+def TR31.Compression.cutoff : ℕ → ℕ :=
+fun x =>
+  match x with
+  | 3 => 35
+  | 4 => 48
+  | 5 => 24
+  | 6 => 27
+  | 7 => 23
+  | 8 => 25
+  | 9 => 23
+  | 10 => 25
+  | 11 => 24
+  | 12 => 26
+  | p => 2 * p
+def TR31.Compression.blocks : {p N : ℕ} →
+  {ι κ τ : Type} → (TR31.Wedge p N →ₗ[ℂ] Matrix ι κ ℂ) → (τ → τ → TR31.Wedge p N) → Matrix (τ × ι) (τ × κ) ℂ :=
+fun {p N} {ι κ τ} L w => Matrix.of fun i j => L (w i.1 j.1) i.2 j.2
+TR31.Compression.polynomial_compression {q k b r : ℕ} {K ι κ : Type} [Field K] [Fintype ι] [Fintype κ] [Infinite K]
+  (F : (Fin q → K) → Matrix ι κ K)
+  (hpoly :
+    ∀ (y : Fin q → K),
+      ∃ M,
+        (∀ (i : ι) (j : κ), MvPolynomial.totalDegree (M i j) ≤ k + b + 1) ∧
+          ∀ (z : Fin q → K), M.map ⇑(MvPolynomial.eval z) = F (y + z))
+  (hr : ∀ (z : Fin q → K), (F z).rank ≤ r) :
+  ∃ U V,
+    Fintype.card κ - Module.finrank K ↥U ≤ r * (q + b).choose b ∧
+      Module.finrank K ↥V ≤ r * (q + k).choose k ∧ ∀ (z : Fin q → K), TR31.Compression.Compresses U V (F z)
+TR31.Compression.common {p N r k b : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] (L : TR31.Wedge p N →ₗ[ℂ] Matrix ι κ ℂ)
+  (hr : ∀ x ∈ TR31.cone p N, (L x).rank ≤ r) (hs : p = k + b + 1) :
+  ∃ U V,
+    Fintype.card κ - Module.finrank ℂ ↥U ≤ r * (N - p + b).choose b ∧
+      Module.finrank ℂ ↥V ≤ r * (N - p + k).choose k ∧ ∀ (w : TR31.Wedge p N), TR31.Compression.Compresses U V (L w)
+TR31.Compression.rank_bound {p N r : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] (L : TR31.Wedge p N →ₗ[ℂ] Matrix ι κ ℂ)
+  (hr : ∀ x ∈ TR31.cone p N, (L x).rank ≤ r) (hp : 0 < p) (w : TR31.Wedge p N) :
+  (L w).rank ≤ r * TR31.Compression.bound p N
+TR31.Compression.block_rank_bound {p N r : ℕ} {ι κ τ : Type} [Fintype τ] [Fintype ι] [Fintype κ]
+  (L : TR31.Wedge p N →ₗ[ℂ] Matrix ι κ ℂ) (hr : ∀ x ∈ TR31.cone p N, (L x).rank ≤ r) (hp : 0 < p)
+  (w : τ → τ → TR31.Wedge p N) : (TR31.Compression.blocks L w).rank ≤ Fintype.card τ * (r * TR31.Compression.bound p N)
+TR31.Compression.bound_le_critical_iff {p N : ℕ} (hp : 3 ≤ p) (hn : 2 * p ≤ N) :
+  TR31.Compression.bound p N ≤ N.choose p / (p * (N - p) + 1) ↔ TR31.Compression.cutoff p ≤ N
+TR31.Compression.critical_rank {p N r s : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ]
+  (L : TR31.Wedge p N →ₗ[ℂ] Matrix ι κ ℂ) (hr : ∀ x ∈ TR31.cone p N, (L x).rank ≤ r) (hp : 3 ≤ p) (hn : 2 * p ≤ N)
+  (hc : TR31.Compression.cutoff p ≤ N) (hs : TR31.criticalLow p N ≤ s) (w : TR31.Wedge p N) : (L w).rank ≤ r * s
+TR31.Compression.critical_minor {p N r s : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ]
+  (L : TR31.Wedge p N →ₗ[ℂ] Matrix ι κ ℂ) (hr : ∀ x ∈ TR31.cone p N, (L x).rank ≤ r) (hp : 3 ≤ p) (hn : 2 * p ≤ N)
+  (hc : TR31.Compression.cutoff p ≤ N) (hs : TR31.criticalLow p N ≤ s) (w : TR31.Wedge p N) (a : Fin (r * s + 1) → ι)
+  (c : Fin (r * s + 1) → κ) : ((L w).submatrix a c).det = 0
+'TR31.Compression.polynomial_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Compression.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Compression.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Compression.block_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Compression.bound_le_critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Compression.critical_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Compression.critical_minor' depends on axioms: [propext, Classical.choice, Quot.sound]

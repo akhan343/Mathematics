@@ -1,0 +1,214 @@
+71 candidate pairs
+d 4169 k 8
+attempt 1 residual 1.241293530225687e-12 min_singular 3.3431361721770703 square_system_cond 967.1232067042129
+mp residual 6.73545e-73
+d 4213 k 8
+attempt 1 residual 9.215775619643105e-13 min_singular 3.307353621295768 square_system_cond 955.0401462220756
+mp residual 2.36653e-73
+d 4393 k 8
+attempt 1 residual 1.1574392758808855e-12 min_singular 3.1682617466117313 square_system_cond 411.97766626039595
+mp residual 7.53226e-73
+d 4429 k 8
+attempt 1 residual 2.797868636679546e-13 min_singular 2.153907346525681 square_system_cond 797.6237915585763
+mp residual 4.93109e-73
+d 4577 k 8
+attempt 2 residual 5.481469590081466e-13 min_singular 4.783979150882035 square_system_cond 399.4060238092179
+mp residual 3.22808e-52
+d 4601 k 8
+attempt 1 residual 6.749501510735972e-13 min_singular 1.865392132921412 square_system_cond 682.7354916181077
+mp residual 7.74475e-73
+d 4609 k 8
+attempt 1 residual 6.740397964661054e-13 min_singular 4.051223552190219 square_system_cond 1127.9323127363243
+mp residual 8.20494e-73
+d 4661 k 8
+attempt 1 residual 2.9319037351202926e-13 min_singular 2.4214458902451543 square_system_cond 580.4932351424025
+mp residual 6.37346e-51
+d 4741 k 8
+attempt 1 residual 6.522363261165101e-13 min_singular 5.763394083354336 square_system_cond 334.5159070467175
+mp residual 1.36147e-72
+d 4757 k 8
+attempt 1 residual 2.1845766120141393e-12 min_singular 4.264903445254536 square_system_cond 431.81575046114415
+mp residual 1.45619e-73
+d 4829 k 8
+attempt 1 residual 5.118569925786877e-13 min_singular 2.4315324221698336 square_system_cond 1132.6505362479468
+mp residual 5.62459e-73
+d 4841 k 8
+attempt 2 residual 5.954533013943337e-13 min_singular 2.8179764057028134 square_system_cond 359.41614801169254
+mp residual 5.63461e-73
+d 4853 k 8
+attempt 1 residual 4.944805228189743e-13 min_singular 4.340709906249679 square_system_cond 436.6491757875723
+mp residual 2.90112e-53
+d 4873 k 8
+attempt 1 residual 8.125791411976385e-13 min_singular 4.196146444555984 square_system_cond 321.26039935848456
+mp residual 8.44551e-51
+d 4897 k 8
+attempt 1 residual 5.727308196133046e-13 min_singular 2.6256224926301077 square_system_cond 218.13556532250757
+mp residual 1.02819e-72
+d 5029 k 8
+attempt 1 residual 2.3791884519157806e-12 min_singular 4.656530535800074 square_system_cond 541.6552042050516
+mp residual 6.62838e-73
+d 5093 k 8
+attempt 1 residual 7.429936316433364e-13 min_singular 3.6723498055478827 square_system_cond 1241.7446848815825
+mp residual 6.63675e-73
+d 5129 k 8
+attempt 1 residual 3.916171935778961e-13 min_singular 4.038553670030676 square_system_cond 505.97880868614
+mp residual 7.24417e-73
+d 5221 k 8
+attempt 1 residual 3.8982028409837004e-13 min_singular 3.523043802358183 square_system_cond 920.4020764805994
+mp residual 1.17649e-72
+d 5269 k 8
+attempt 1 residual 4.1152021504616726e-13 min_singular 3.557245949198371 square_system_cond 525.0349517074782
+mp residual 9.00374e-73
+d 5293 k 8
+attempt 1 residual 1.3062314735673442e-12 min_singular 3.541771935932491 square_system_cond 509.943938281381
+mp residual 7.34926e-73
+d 5357 k 8
+attempt 1 residual 6.898986978109388e-13 min_singular 2.7730896847659814 square_system_cond 1217.084278218583
+mp residual 7.59907e-51
+d 5401 k 8
+attempt 1 residual 1.2225491280335587e-12 min_singular 4.462554491083046 square_system_cond 543.4502673783512
+mp residual 1.42356e-72
+d 5461 k 8
+attempt 1 residual 1.387839601906846e-12 min_singular 3.730744246803265 square_system_cond 874.535099128656
+mp residual 3.18264e-73
+d 5489 k 8
+attempt 1 residual 4.4795941677689707e-13 min_singular 2.9228587370671 square_system_cond 895.6430484228927
+mp residual 8.79102e-73
+d 5533 k 8
+attempt 1 residual 3.0793509585421095e-12 min_singular 3.7547036252084367 square_system_cond 1070.3037304648635
+mp residual 1.69439e-72
+d 5561 k 8
+attempt 1 residual 9.860656657075923e-13 min_singular 2.8250105897350544 square_system_cond 374.3633480041107
+mp residual 5.74207e-73
+d 5609 k 8
+attempt 1 residual 4.1297168672533387e-13 min_singular 4.932868402847455 square_system_cond 324.644264293166
+mp residual 1.18078e-72
+d 5633 k 8
+attempt 1 residual 7.036178366585329e-13 min_singular 1.965871072854087 square_system_cond 1473.404566971462
+mp residual 6.91832e-73
+d 5753 k 8
+attempt 1 residual 1.3573641286133557e-12 min_singular 3.9676528249612835 square_system_cond 654.685548575366
+mp residual 5.67659e-73
+d 5773 k 8
+attempt 1 residual 5.793136933916515e-13 min_singular 4.015274868034353 square_system_cond 724.8008557056997
+mp residual 9.49609e-73
+d 5893 k 8
+attempt 1 residual 5.17808780415676e-13 min_singular 3.3079088371993106 square_system_cond 215.00567559018813
+mp residual 7.15207e-73
+d 5969 k 8
+attempt 1 residual 5.086264053263607e-13 min_singular 1.5968061546172745 square_system_cond 1595.1714950452174
+mp residual 4.69375e-73
+d 6017 k 8
+attempt 1 residual 1.667489935362666e-12 min_singular 5.242673767440979 square_system_cond 635.8760311108967
+mp residual 5.64827e-73
+d 6077 k 8
+attempt 1 residual 7.561797400762027e-13 min_singular 2.988524189889679 square_system_cond 301.1759461015599
+mp residual 6.16156e-73
+d 6157 k 8
+attempt 1 residual 4.3446452819785984e-13 min_singular 3.9220360530533456 square_system_cond 318.19437186520406
+mp residual 8.94196e-52
+d 6193 k 8
+attempt 1 residual 1.2877264703854419e-12 min_singular 4.855376709207308 square_system_cond 632.5559781327838
+mp residual 9.97146e-73
+d 6233 k 8
+attempt 1 residual 2.246393575363571e-12 min_singular 4.620731140123482 square_system_cond 600.3803395291789
+mp residual 1.31367e-72
+d 6281 k 8
+attempt 1 residual 1.1452023204124585e-12 min_singular 5.271565555770714 square_system_cond 961.165649664803
+mp residual 8.42864e-73
+d 6313 k 8
+attempt 1 residual 1.141176596431759e-12 min_singular 2.888310998981046 square_system_cond 610.457723719138
+mp residual 9.97629e-73
+d 6457 k 8
+attempt 1 residual 9.674568798776046e-13 min_singular 3.2727013458598617 square_system_cond 2048.651991607568
+mp residual 9.4369e-73
+d 6493 k 8
+attempt 1 residual 1.705130371369476e-12 min_singular 4.433155558722336 square_system_cond 475.66493662678477
+mp residual 8.73354e-73
+d 6509 k 8
+attempt 1 residual 3.4003316605492836e-13 min_singular 4.567693524291132 square_system_cond 596.4102167356755
+mp residual 2.94569e-51
+d 6533 k 8
+attempt 1 residual 6.56012813633663e-13 min_singular 2.4404905285377216 square_system_cond 562.6572581694322
+mp residual 1.00296e-53
+d 6557 k 8
+attempt 1 residual 6.867038054936026e-13 min_singular 4.457585410181966 square_system_cond 403.52433396415734
+mp residual 7.61516e-51
+d 6677 k 8
+attempt 1 residual 1.9144419546079182e-12 min_singular 2.1698576291095755 square_system_cond 1319.4883205748638
+mp residual 5.60588e-73
+d 6809 k 8
+attempt 1 residual 1.6719482807836046e-12 min_singular 3.606617574772608 square_system_cond 1270.977043478318
+mp residual 1.08523e-72
+d 6901 k 8
+attempt 1 residual 5.018616773935314e-13 min_singular 3.855359766208481 square_system_cond 541.0383058103339
+mp residual 1.53269e-72
+d 6941 k 8
+attempt 1 residual 1.1408996012530895e-12 min_singular 4.7764733658869725 square_system_cond 695.6963242763553
+mp residual 5.08719e-73
+d 7009 k 8
+attempt 2 residual 8.45202923019133e-13 min_singular 4.269117053259662 square_system_cond 666.4133848714913
+mp residual 1.40628e-51
+d 7061 k 8
+attempt 1 residual 1.3909722645365964e-12 min_singular 4.772627542945659 square_system_cond 832.4089435429846
+mp residual 1.19054e-72
+d 7073 k 8
+attempt 1 residual 2.3350064775687288e-12 min_singular 5.253188921860842 square_system_cond 1605.1663453743251
+mp residual 8.87629e-73
+d 7097 k 8
+attempt 2 residual 9.848773370627208e-13 min_singular 2.6451496914532844 square_system_cond 1536.5759410693793
+mp residual 1.19406e-72
+d 7117 k 8
+attempt 1 residual 1.1554589417398962e-12 min_singular 5.10714074463533 square_system_cond 919.1159591458147
+mp residual 4.67969e-73
+d 7153 k 8
+attempt 1 residual 8.181376821421525e-13 min_singular 4.8753308144771275 square_system_cond 1005.2619898490043
+mp residual 1.63352e-51
+d 7169 k 8
+attempt 1 residual 4.861949433183396e-13 min_singular 1.6320796190613494 square_system_cond 777.5970209886005
+mp residual 7.1533e-73
+d 7181 k 8
+attempt 1 residual 4.450119567457517e-13 min_singular 4.675997467166855 square_system_cond 382.6805282282609
+mp residual 1.05308e-72
+d 7249 k 8
+attempt 1 residual 3.033479555979096e-12 min_singular 4.572201295810661 square_system_cond 715.8937181769093
+mp residual 1.10484e-72
+d 7313 k 8
+attempt 2 residual 4.87567078530269e-13 min_singular 4.7385612293103305 square_system_cond 326.2907655073208
+mp residual 1.0994e-52
+d 7493 k 8
+attempt 2 residual 8.516774312538166e-13 min_singular 3.7410275354537488 square_system_cond 528.842122832692
+mp residual 1.33606e-72
+d 7513 k 8
+attempt 1 residual 1.2021917337543411e-12 min_singular 3.986452904422704 square_system_cond 1003.5431094002525
+mp residual 1.40954e-72
+d 7601 k 8
+attempt 1 residual 6.04740101902752e-13 min_singular 4.371139183149351 square_system_cond 1095.1060599453033
+mp residual 3.88542e-73
+d 7613 k 8
+attempt 1 residual 6.896618211929969e-13 min_singular 3.9833491627261717 square_system_cond 726.7769597210903
+mp residual 1.08551e-72
+d 7661 k 8
+attempt 1 residual 2.5873608459300727e-12 min_singular 4.667023568212448 square_system_cond 395.1830051789996
+mp residual 8.17905e-73
+d 7697 k 8
+attempt 1 residual 5.999676452583704e-13 min_singular 3.815805030577542 square_system_cond 664.6081620205401
+mp residual 9.9556e-73
+d 7729 k 8
+attempt 1 residual 2.5027296840444853e-12 min_singular 2.879139257520414 square_system_cond 442.3467060669503
+mp residual 5.41328e-73
+d 7849 k 8
+attempt 1 residual 1.0130926233922406e-12 min_singular 5.329897279486779 square_system_cond 542.0175817940643
+mp residual 1.41584e-72
+d 7981 k 8
+attempt 1 residual 1.0079195808797379e-12 min_singular 4.972035061745664 square_system_cond 712.1225660187463
+mp residual 9.53181e-73
+d 7997 k 8
+attempt 1 residual 1.4109641099624965e-12 min_singular 3.7584724046896256 square_system_cond 858.7031247983386
+mp residual 1.09937e-72
+d 8129 k 8
+attempt 1 residual 1.1247896030731828e-12 min_singular 5.302038363292124 square_system_cond 780.9314862454212
+mp residual 7.9178e-52
+d 8173 k 8
+attempt 1 residual 4.289409614751087e-12 min_singular 2.997558595218477 square_system_cond 1202.2589836916784
+mp residual 3.1884e-72

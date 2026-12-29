@@ -1,0 +1,7 @@
+SymPy 1.14.0
+branch 1 polynomial 9*p**7 - 22*p**6 - 6*p**5 + 78*p**4 - 148*p**3 + 168*p**2 - 104*p + 24
+values at 0 and 2 24 104
+branch 2 polynomial -8*p**8 + 64*p**7 - 233*p**6 + 502*p**5 - 681*p**4 + 572*p**3 - 276*p**2 + 64*p - 4
+values at 0 and 2 -4 -4
+sparse determinant 8*f**4 and normalized product s**5*(f + s)
+All symbolic identities passed. Uniformity is proved in QuinticCompact.lean.

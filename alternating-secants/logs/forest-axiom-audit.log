@@ -1,0 +1,162 @@
+def TR31.Forest.Prior : ℕ → ℕ → Prop :=
+fun p N =>
+  ∀ (a n : ℕ), 3 ≤ a → a ≤ p → 2 * a ≤ n → 10 ≤ n → n < N → ∀ (s : ℕ), TR31.secantDim a n s = ↑(TR31.expectedDim a n s)
+structure TR31.Forest.Rules : Prop
+number of parameters: 0
+fields:
+  TR31.Forest.Rules.valid : ∀ {u : TR31.Node}, u.valid = true → u.Valid
+  TR31.Forest.Rules.stationary : ∀ {u : TR31.Node}, u.Valid → u.prefixCheck = true → u.Independent
+  TR31.Forest.Rules.numeric : ∀ {u : TR31.Node} [inst : NeZero u.n],
+      u.Valid →
+        u.weight ≤ TR31.Layered.fast u.n u.a →
+          TR31.Binary.Independent (min u.a (u.n - u.a)) u.n u.numeric → u.Independent
+  TR31.Forest.Rules.split : ∀ {u : TR31.Node} {c : TR31.Node.Step},
+      u.Valid → u.splitCheck c = true → (u.left c).Independent → (u.right c).Independent → u.Independent
+  TR31.Forest.Rules.dual : ∀ {u : TR31.Node}, u.Independent → u.Valid → u.complement.Independent
+constructor:
+  TR31.Forest.Rules.mk (valid : ∀ {u : TR31.Node}, u.valid = true → u.Valid)
+    (stationary : ∀ {u : TR31.Node}, u.Valid → u.prefixCheck = true → u.Independent)
+    (numeric :
+      ∀ {u : TR31.Node} [inst : NeZero u.n],
+        u.Valid →
+          u.weight ≤ TR31.Layered.fast u.n u.a →
+            TR31.Binary.Independent (min u.a (u.n - u.a)) u.n u.numeric → u.Independent)
+    (split :
+      ∀ {u : TR31.Node} {c : TR31.Node.Step},
+        u.Valid → u.splitCheck c = true → (u.left c).Independent → (u.right c).Independent → u.Independent)
+    (dual : ∀ {u : TR31.Node}, u.Independent → u.Valid → u.complement.Independent) : TR31.Forest.Rules
+structure TR31.Forest.Extra (more : TR31.Node → ℕ → Bool) : Prop
+number of parameters: 1
+fields:
+  TR31.Forest.Extra.promote : ∀ {u : TR31.Node} {k : ℕ},
+      (∀ (s : ℕ), TR31.secantDim u.a u.n s = ↑(TR31.expectedDim u.a u.n s)) → u.Valid → more u k = true → u.Independent
+constructor:
+  TR31.Forest.Extra.mk {more : TR31.Node → ℕ → Bool}
+    (promote :
+      ∀ {u : TR31.Node} {k : ℕ},
+        (∀ (s : ℕ), TR31.secantDim u.a u.n s = ↑(TR31.expectedDim u.a u.n s)) →
+          u.Valid → more u k = true → u.Independent) :
+    TR31.Forest.Extra more
+def TR31.Forest.Goal : ℕ → ℕ → ℕ → Prop :=
+fun p N s => min (N.choose p) (s * (p * (N - p) + 1)) ≤ TR31.secRank p N s
+def TR31.Transfer.FourNeeds : Prop :=
+∀ {q : ℕ}, 6 ≤ q → TR31.Transfer.ChainTriple 2 (q + 2)
+TR31.Transfer.four_chain : TR31.Transfer.FourNeeds
+TR31.Opening.sound {p N s A B C : ℕ} {L R : TR31.Node} (h : TR31.Opening.accept p N s A B C L R = true) (_hl : L.Valid)
+  (hr : R.Valid) (hL : L.Independent) (hR : R.Independent) :
+  min (N.choose p) (s * (p * (N - p) + 1)) ≤ TR31.secRank p N s
+TR31.Layered.cover (p N s : ℕ) (hp : 6 ≤ p) (hn : 2 * p ≤ N) (h : N < TR31.Large.cutoff p)
+  (hs : s = TR31.criticalLow p N ∨ s = TR31.criticalHigh p N) (hres : (p, N, s) ∉ TR31.Layered.remaining) :
+  min (N.choose p) (s * (p * (N - p) + 1)) ≤ TR31.secRank p N s
+TR31.Forest.fastCheck_eq (more : TR31.Node → ℕ → Bool) (p N : ℕ) (t : TR31.Forest.Tree) (u : TR31.Node) :
+  TR31.Forest.fastCheck more p N t u = TR31.Forest.check more p N t u
+TR31.Compact.standard (r : TR31.Forest.Rules) (e : TR31.Forest.Extra TR31.Node.promoteCheck) (p n s : ℕ)
+  (pr : TR31.Forest.Prior p n) (hp : 4 ≤ p) (hp' : p ≤ 8) (_hn : 2 * p ≤ n) (_h : 9 ≤ n)
+  (upper : n ≤ if p = 4 then 26 else if p = 5 then 20 else if p = 6 then 18 else 17) (large : 10000 ≤ n.choose p) :
+  TR31.secantDim p n s = ↑(TR31.expectedDim p n s)
+TR31.CompactExtra.standard (r : TR31.Forest.Rules) (e : TR31.Forest.Extra TR31.Node.promoteCheck) (p n s : ℕ)
+  (pr : TR31.Forest.Prior p n) (hp : 4 ≤ p) (hp' : p ≤ 8) (_hn : 2 * p ≤ n) (_h : 9 ≤ n)
+  (_upper : n ≤ if p = 4 then 26 else if p = 5 then 20 else if p = 6 then 18 else 17) (large : 6000 ≤ n.choose p)
+  (small : n.choose p < 10000) : TR31.secantDim p n s = ↑(TR31.expectedDim p n s)
+TR31.MiddleFive.all (rules : TR31.Forest.Rules) (e : TR31.Forest.Extra TR31.Node.promoteCheck)
+  (base : TR31.Forest.Prior 5 21) (low : TR31.Forest.Prior 4 81) (N s : ℕ) (hl : 21 ≤ N) (hu : N ≤ 81) :
+  TR31.secantDim 5 N s = ↑(TR31.expectedDim 5 N s)
+'TR31.Transfer.four_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Opening.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Layered.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Forest.fastCheck_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.Compact.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.CompactExtra.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR31.MiddleFive.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+module TR31.FourChainSeed total 29
+module TR31.FourChain total 17
+module TR31.LayerCheck total 51
+module TR31.LayerGeometry total 57
+module TR31.LayerSchedule total 17
+module TR31.Layered total 117
+module TR31.Compact.Block193 total 50
+module TR31.Compact.Block203 total 30
+module TR31.Compact.Block209 total 25
+module TR31.Compact.Block214 total 20
+module TR31.Compact.Block218 total 20
+module TR31.Compact.Block222 total 20
+module TR31.Compact.Block226 total 20
+module TR31.OpeningSpec total 7
+module TR31.OpeningFrame total 24
+module TR31.OpeningPair total 17
+module TR31.OpeningJoin total 23
+module TR31.OpeningSides total 18
+module TR31.Opening total 13
+module TR31.Forest total 97
+module TR31.ForestFast total 47
+module TR31.Compact.P4N24 total 6
+module TR31.Compact.P4N25 total 6
+module TR31.Compact.P4N26 total 6
+module TR31.Compact.Block000 total 155
+module TR31.Compact.Block031 total 100
+module TR31.Compact.Block069 total 85
+module TR31.Compact.Block086 total 85
+module TR31.Compact.Block103 total 85
+module TR31.Compact.Block151 total 75
+module TR31.Compact.Block180 total 65
+module TR31.Compact.P5N19 total 6
+module TR31.Compact.Block166 total 70
+module TR31.Compact.P5N20 total 3
+module TR31.Compact.Block051 total 90
+module TR31.Compact.Block136 total 75
+module TR31.Compact.P6N17 total 6
+module TR31.Compact.Block120 total 80
+module TR31.Compact.P6N18 total 6
+module TR31.Compact.P7N16 total 6
+module TR31.Compact.P7N17 total 6
+module TR31.Compact.P8N16 total 3
+module TR31.Compact.P8N17 total 6
+module TR31.Compact total 22
+module TR31.CompactExtra.Block076 total 45
+module TR31.CompactExtra.Block085 total 25
+module TR31.CompactExtra.Block090 total 20
+module TR31.CompactExtra.P4N22 total 6
+module TR31.CompactExtra.Block094 total 5
+module TR31.CompactExtra.P4N23 total 3
+module TR31.CompactExtra.Block000 total 135
+module TR31.CompactExtra.Block027 total 90
+module TR31.CompactExtra.Block045 total 85
+module TR31.CompactExtra.Block062 total 70
+module TR31.CompactExtra.P5N17 total 6
+module TR31.CompactExtra.P5N18 total 6
+module TR31.CompactExtra.P6N16 total 6
+module TR31.CompactExtra.P7N15 total 6
+module TR31.CompactExtra total 24
+module TR31.MiddleFive.Block000 total 50
+module TR31.MiddleFive.Block010 total 50
+module TR31.MiddleFive.Block020 total 50
+module TR31.MiddleFive.Block030 total 50
+module TR31.MiddleFive.Block040 total 50
+module TR31.MiddleFive.Block050 total 50
+module TR31.MiddleFive.Block060 total 50
+module TR31.MiddleFive.Block070 total 15
+module TR31.MiddleFive.Rows000 total 15
+module TR31.MiddleFive.Rows005 total 15
+module TR31.MiddleFive.Rows010 total 15
+module TR31.MiddleFive.Rows015 total 15
+module TR31.MiddleFive.Rows020 total 15
+module TR31.MiddleFive.Rows025 total 15
+module TR31.MiddleFive.Rows030 total 15
+module TR31.MiddleFive.Rows035 total 15
+module TR31.MiddleFive.Rows040 total 15
+module TR31.MiddleFive.Rows045 total 15
+module TR31.MiddleFive.Rows050 total 15
+module TR31.MiddleFive.Rows055 total 15
+module TR31.MiddleFive.Rows060 total 15
+module TR31.MiddleFive.Rows065 total 15
+module TR31.MiddleFive.Rows070 total 15
+module TR31.MiddleFive.Rows075 total 15
+module TR31.MiddleFive.Rows080 total 15
+module TR31.MiddleFive.Rows085 total 15
+module TR31.MiddleFive.Rows090 total 15
+module TR31.MiddleFive.Rows095 total 15
+module TR31.MiddleFive.Rows100 total 15
+module TR31.MiddleFive.Rows105 total 15
+module TR31.MiddleFive.Rows110 total 15
+module TR31.MiddleFive.Rows115 total 12
+module TR31.MiddleFive total 72

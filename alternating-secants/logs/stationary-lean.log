@@ -1,0 +1,560 @@
+ℹ [6604/7008] Replayed TR31.Stationary
+info: lean/TR31/Stationary.lean:370:0: 'TR31.Stationary.General.prefix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Stationary.lean:371:0: 'TR31.Stationary.General.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Stationary.lean:372:0: 'TR31.Stationary.General.independent_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Stationary.lean:373:0: 'TR31.Stationary.General.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6618/7008] Replayed TR31.StationaryPolynomial
+info: lean/TR31/StationaryPolynomial.lean:346:0: 'TR31.Stationary.Polynomial.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryPolynomial.lean:347:0: 'TR31.Stationary.Polynomial.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryPolynomial.lean:348:0: 'TR31.Stationary.Polynomial.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6918/7008] Replayed TR31.StationaryExterior
+info: lean/TR31/StationaryExterior.lean:328:0: 'TR31.Stationary.Exterior.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:329:0: 'TR31.Stationary.Exterior.orbit_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:330:0: 'TR31.Stationary.Exterior.maximal_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:331:0: 'TR31.Stationary.Exterior.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:332:0: 'TR31.Stationary.Exterior.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7057/7122] Replayed TR31.TransferLinear
+info: lean/TR31/TransferLinear.lean:158:0: 'TR31.Transfer.base_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7059/7122] Replayed TR31.Orbit
+info: lean/TR31/Orbit.lean:153:0: 'TR31.Orbit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7061/7122] Replayed TR31.OrbitEnough
+info: lean/TR31/OrbitEnough.lean:42:0: 'TR31.Stationary.General.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/OrbitEnough.lean:71:0: 'TR31.Orbit.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7069/7122] Replayed TR31.TransferRank
+info: lean/TR31/TransferRank.lean:113:0: 'TR31.Transfer.Good.augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferRank.lean:114:0: 'TR31.Transfer.exists_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7071/7122] Replayed TR31.TransferShift
+info: lean/TR31/TransferShift.lean:141:0: 'TR31.Transfer.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferShift.lean:142:0: 'TR31.Transfer.Shared.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7073/7122] Replayed TR31.Transfer
+info: lean/TR31/Transfer.lean:130:0: 'TR31.Transfer.Good.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Transfer.lean:131:0: 'TR31.Transfer.Good.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Transfer.lean:132:0: 'TR31.Transfer.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7075/7122] Replayed TR31.TransferJoin
+info: lean/TR31/TransferJoin.lean:57:0: 'TR31.Transfer.projection_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferJoin.lean:58:0: 'TR31.Transfer.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7077/7122] Replayed TR31.OrbitCut
+info: lean/TR31/OrbitCut.lean:146:0: 'TR31.Orbit.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/OrbitCut.lean:147:0: 'TR31.Orbit.reverse_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7079/7122] Replayed TR31.OrbitSecond
+info: lean/TR31/OrbitSecond.lean:72:0: 'TR31.Orbit.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/OrbitSecond.lean:73:0: 'TR31.Orbit.co_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7083/7122] Replayed TR31.TransferBasic
+info: lean/TR31/TransferBasic.lean:146:0: 'TR31.Transfer.star_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferBasic.lean:147:0: 'TR31.Transfer.faces_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7087/7122] Replayed TR31.OrbitFirst
+info: lean/TR31/OrbitFirst.lean:81:0: 'TR31.Orbit.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7089/7122] Replayed TR31.TransferStar
+info: lean/TR31/TransferStar.lean:121:0: 'TR31.Transfer.star_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7091/7122] Replayed TR31.TransferStandard
+info: lean/TR31/TransferStandard.lean:117:0: 'TR31.Transfer.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferStandard.lean:118:0: 'TR31.Transfer.costandard' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7093/7122] Replayed TR31.TransferPure
+info: lean/TR31/TransferPure.lean:104:0: 'TR31.Transfer.Good.pure_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferPure.lean:105:0: 'TR31.Transfer.Good.pure_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7095/7122] Replayed TR31.LargeGeometry
+info: lean/TR31/LargeGeometry.lean:43:0: 'TR31.Large.secRank_of_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/LargeGeometry.lean:57:0: 'TR31.Large.secRank_of_first_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/LargeGeometry.lean:58:0: 'TR31.Large.secRank_of_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7101/7122] Replayed TR31.OrbitLayers
+info: lean/TR31/OrbitLayers.lean:102:0: 'TR31.Orbit.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7103/7122] Replayed TR31.OrbitCoPlan
+info: lean/TR31/OrbitCoPlan.lean:112:0: 'TR31.Orbit.co_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7107/7122] Replayed TR31.OrbitFund
+info: lean/TR31/OrbitFund.lean:76:0: 'TR31.Orbit.fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7109/7122] Replayed TR31.OrbitChain
+info: lean/TR31/OrbitChain.lean:84:0: 'TR31.Orbit.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7111/7122] Replayed TR31.ChainGeometry
+info: lean/TR31/ChainGeometry.lean:46:0: 'TR31.Transfer.five_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/ChainGeometry.lean:79:0: 'TR31.Large.secRank_of_chain_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/ChainGeometry.lean:80:0: 'TR31.Large.secRank_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/ChainGeometry.lean:81:0: 'TR31.Large.secRank_four_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7121/7122] Replayed TR31.TopPairs
+info: lean/TR31/TopPairs.lean:228:0: 'TR31.Split.Lines.balanced_of_dvd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TopPairs.lean:229:0: 'TR31.Split.hasTiles_of_dvd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TopPairs.lean:230:0: 'TR31.Split.unit_witness_of_dvd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7122 jobs).
+TR31.Split.unit_witness_of_dvd_square {p L k : ℕ} {a : ℕ → ℕ} (hp : 4 ≤ p) (hL : 0 < L) (hd : p ∣ L ^ 2)
+  (hk : k = L * p) (m : ℕ) (ha : ∀ (t : Fin p), k ^ (p - 1) / p ^ 2 ≤ a (↑t + 1)) :
+  ∃ r c,
+    (∀ (i : Fin (k ^ p)), Split.RowOK (Split.cuts k) p (m + p * k) (r i)) ∧
+      (∀ (j : Fin (k ^ p)), Split.ColOK (Split.cuts k) p (m + p * k) a (c j)) ∧
+        ∃ x, IsUnit (Split.mat (Split.cuts k) x r c).det
+'TR31.Split.unit_witness_of_dvd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure TR31.Stationary.General {ι K V : Type} [DecidableEq ι] [Field K] [AddCommGroup V] [Module K V]
+  (X : Stationary.Family ι K V) (d : ι → ℕ) : Prop
+number of parameters: 9
+fields:
+  TR31.Stationary.General.dim : ∀ (x : Stationary.Label ι), Module.finrank K ↥(X x) = d x.1
+  TR31.Stationary.General.uniform : ∀ (S T : Stationary.Samples ι),
+      Stationary.profile S = Stationary.profile T → Stationary.rank X S = Stationary.rank X T
+  TR31.Stationary.General.escapes : ∀ (S : Stationary.Samples ι),
+      Stationary.rank X S < Module.finrank K V →
+        ∀ (x : Stationary.Label ι) (v : V),
+          v ≠ 0 → ∃ T, Stationary.profile T = Stationary.profile S ∧ x ∉ T ∧ v ∉ Finset.sup T X
+constructor:
+  TR31.Stationary.General.mk {ι K V : Type} [DecidableEq ι] [Field K] [AddCommGroup V] [Module K V]
+    {X : Stationary.Family ι K V} {d : ι → ℕ} (dim : ∀ (x : Stationary.Label ι), Module.finrank K ↥(X x) = d x.1)
+    (uniform :
+      ∀ (S T : Stationary.Samples ι),
+        Stationary.profile S = Stationary.profile T → Stationary.rank X S = Stationary.rank X T)
+    (escapes :
+      ∀ (S : Stationary.Samples ι),
+        Stationary.rank X S < Module.finrank K V →
+          ∀ (x : Stationary.Label ι) (v : V),
+            v ≠ 0 → ∃ T, Stationary.profile T = Stationary.profile S ∧ x ∉ T ∧ v ∉ Finset.sup T X) :
+    Stationary.General X d
+def TR31.Stationary.profile : {ι : Type} → [DecidableEq ι] → Stationary.Samples ι → ι → ℕ :=
+fun {ι} [DecidableEq ι] S i => {a ∈ S | a.1 = i}.card
+def TR31.Stationary.weight : {ι : Type} → (ι → ℕ) → Stationary.Samples ι → ℕ :=
+fun {ι} d S => ∑ a ∈ S, d a.1
+def TR31.Stationary.rank : {ι K V : Type} →
+  [inst : Field K] →
+    [inst_1 : AddCommGroup V] → [inst_2 : Module K V] → Stationary.Family ι K V → Stationary.Samples ι → ℕ :=
+fun {ι K V} [Field K] [AddCommGroup V] [Module K V] X S => Module.finrank K ↥(Finset.sup S X)
+def TR31.Stationary.overlap : {ι K V : Type} →
+  [inst : Field K] →
+    [inst_1 : AddCommGroup V] →
+      [inst_2 : Module K V] → Stationary.Family ι K V → Stationary.Label ι → Stationary.Samples ι → ℕ :=
+fun {ι K V} [Field K] [AddCommGroup V] [Module K V] X x S => Module.finrank K ↥(X x ⊓ Finset.sup S X)
+TR31.Stationary.General.exchange {ι K V : Type} [DecidableEq ι] [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {d : ι → ℕ} {X : Stationary.Family ι K V} {S : Stationary.Samples ι} {x : Stationary.Label ι}
+  (g : Stationary.General X d) (hx : x ∉ S) (hS : Stationary.rank X S < Module.finrank K V)
+  (hpos : 0 < Stationary.overlap X x S) :
+  ∃ U y z,
+    Stationary.profile U = Stationary.profile S ∧
+      x ∉ U ∧
+        y ∈ U ∧
+          z ∉ U ∧
+            x ≠ z ∧
+              y.1 = z.1 ∧
+                Stationary.overlap X x (Finset.erase U y) < Stationary.overlap X x U ∧
+                  Stationary.overlap X x U < Stationary.overlap X x (insert z U)
+'TR31.Stationary.General.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.General.prefix_rank {ι K V : Type} [DecidableEq ι] [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {d : ι → ℕ} {X : Stationary.Family ι K V} {S : Stationary.Samples ι} {x : Stationary.Label ι}
+  {D : ℕ} (g : Stationary.General X d) (hx : x ∉ S) (hD : ∀ a ∈ S, d a.1 ≤ D)
+  (h : Stationary.rank X S + (d x.1 - 1) * D < Module.finrank K V) :
+  Stationary.rank X (insert x S) = d x.1 + Stationary.rank X S
+'TR31.Stationary.General.prefix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.General.prefix {ι K V : Type} [DecidableEq ι] [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {d : ι → ℕ} {X : Stationary.Family ι K V} {S : Stationary.Samples ι} {x : Stationary.Label ι}
+  {D : ℕ} (g : Stationary.General X d) (hx : x ∉ S) (hD : ∀ a ∈ S, d a.1 ≤ D)
+  (hs : Stationary.rank X S = Stationary.weight d S)
+  (h : Stationary.weight d S + (d x.1 - 1) * D < Module.finrank K V) :
+  Stationary.rank X (insert x S) = Stationary.weight d (insert x S)
+'TR31.Stationary.General.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.General.independent {ι K V : Type} [DecidableEq ι] [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {d : ι → ℕ} {X : Stationary.Family ι K V} {D : ℕ} (g : Stationary.General X d)
+  (S : Stationary.Samples ι) (hD : ∀ a ∈ S, d a.1 ≤ D) (h : Stationary.weight d S + (D - 1) ^ 2 ≤ Module.finrank K V) :
+  Stationary.rank X S = Stationary.weight d S
+'TR31.Stationary.General.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.General.independent_profile {ι K V : Type} [DecidableEq ι] [Fintype ι] [Field K] [AddCommGroup V]
+  [Module K V] [FiniteDimensional K V] {d : ι → ℕ} {X : Stationary.Family ι K V} {D : ℕ} (g : Stationary.General X d)
+  (S : Stationary.Samples ι) (hD : ∀ (i : ι), d i ≤ D)
+  (h : ∑ i, Stationary.profile S i * d i + D * ∑ i, d i ≤ Module.finrank K V) :
+  Stationary.rank X S = ∑ i, Stationary.profile S i * d i
+'TR31.Stationary.General.independent_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.General.filling {ι K V : Type} [DecidableEq ι] [Fintype ι] [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {d : ι → ℕ} {X : Stationary.Family ι K V} {D : ℕ} (g : Stationary.General X d)
+  (S : Stationary.Samples ι) (hD : ∀ (i : ι), d i ≤ D)
+  (h : Module.finrank K V + (D - 1) * ∑ i, (d i - 1) ≤ Stationary.weight d S) : Stationary.rank X S = Module.finrank K V
+'TR31.Stationary.General.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TR31.Stationary.Polynomial.Irreducible : {ι ρ κ σ K : Type} →
+  [inst : Field K] → Stationary.Polynomial.System ι ρ κ σ K → [Fintype ρ] → Prop :=
+fun {ι ρ κ σ K} [Field K] P [Fintype ρ] =>
+  ∀ (W : Submodule K (ρ → K)),
+    Module.finrank K ↥W < Fintype.card ρ →
+      ∀ (v : ρ → K), v ≠ 0 → ∃ e, Stationary.Polynomial.Preserved P e ∧ v ∉ Submodule.map (↑e) W
+def TR31.Stationary.Polynomial.Preserved : {ι ρ κ σ K : Type} →
+  [inst : Field K] → Stationary.Polynomial.System ι ρ κ σ K → ((ρ → K) ≃ₗ[K] ρ → K) → Prop :=
+fun {ι ρ κ σ K} [Field K] P e =>
+  ∀ (i : ι) (u : σ → K), ∃ v, Stationary.Polynomial.chart P i v = Submodule.map (↑e) (Stationary.Polynomial.chart P i u)
+def TR31.Stationary.Polynomial.generic : {ι ρ κ σ K : Type} →
+  [inst : Field K] →
+    Stationary.Polynomial.System ι ρ κ σ K →
+      Stationary.Family ι (Stationary.Polynomial.FieldOf ι σ K) (ρ → Stationary.Polynomial.FieldOf ι σ K) :=
+fun {ι ρ κ σ K} [Field K] P a =>
+  Submodule.span (Stationary.Polynomial.FieldOf ι σ K)
+    (Set.range
+      ((Stationary.Polynomial.block P a).map
+          ⇑(algebraMap (Stationary.Polynomial.Ring ι σ K) (Stationary.Polynomial.FieldOf ι σ K))).col)
+TR31.Stationary.Polynomial.general {ι ρ κ σ K : Type} [Field K] (P : Stationary.Polynomial.System ι ρ κ σ K) [Fintype ρ]
+  [Fintype κ] [Infinite K] [DecidableEq ι] (h : Stationary.Polynomial.Irreducible P) (d : ι → ℕ)
+  (hd : ∀ (i : ι), IsGreatest (Set.range fun u => ((P i).map ⇑(MvPolynomial.eval u)).rank) (d i)) :
+  Stationary.General (Stationary.Polynomial.generic P) d
+'TR31.Stationary.Polynomial.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.Polynomial.independent {ι ρ κ σ K : Type} [Field K] (P : Stationary.Polynomial.System ι ρ κ σ K)
+  [Fintype ρ] [Fintype κ] [Infinite K] [DecidableEq ι] (h : Stationary.Polynomial.Irreducible P) (d : ι → ℕ)
+  (hd : ∀ (i : ι), IsGreatest (Set.range fun u => ((P i).map ⇑(MvPolynomial.eval u)).rank) (d i))
+  (S : Stationary.Samples ι) {D : ℕ} (hD : ∀ a ∈ S, d a.1 ≤ D)
+  (hs : Stationary.weight d S + (D - 1) ^ 2 ≤ Fintype.card ρ) :
+  ∃ u, Stationary.rank (Stationary.Polynomial.realized P u) S = Stationary.weight d S
+'TR31.Stationary.Polynomial.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.Polynomial.filling {ι ρ κ σ K : Type} [Field K] (P : Stationary.Polynomial.System ι ρ κ σ K) [Fintype ρ]
+  [Fintype κ] [Infinite K] [DecidableEq ι] [Fintype ι] (h : Stationary.Polynomial.Irreducible P) (d : ι → ℕ)
+  (hd : ∀ (i : ι), IsGreatest (Set.range fun u => ((P i).map ⇑(MvPolynomial.eval u)).rank) (d i))
+  (S : Stationary.Samples ι) {D : ℕ} (hD : ∀ (i : ι), d i ≤ D)
+  (hs : Fintype.card ρ + (D - 1) * ∑ i, (d i - 1) ≤ Stationary.weight d S) :
+  ∃ u, Stationary.rank (Stationary.Polynomial.realized P u) S = Fintype.card ρ
+'TR31.Stationary.Polynomial.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TR31.Stationary.Exterior.action : {K : Type} →
+  [inst : Field K] →
+    {n : ℕ} → (p : ℕ) → Stationary.Exterior.End n K → Stationary.Exterior.V p n K →ₗ[K] Stationary.Exterior.V p n K :=
+fun {K} [Field K] {n} p A =>
+  ↑(Stationary.Exterior.coord K p n) ∘ₗ
+    exteriorPower.map p (Matrix.mulVecLin A) ∘ₗ ↑(Stationary.Exterior.coord K p n).symm
+TR31.Stationary.Exterior.irreducible {K ι κ : Type} [Field K] {p n : ℕ} [Infinite K]
+  (B : ι → κ → Stationary.Exterior.V p n K) : Stationary.Polynomial.Irreducible (Stationary.Exterior.system B)
+'TR31.Stationary.Exterior.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.Exterior.orbit_general {K ι κ : Type} [Field K] {p n : ℕ} [Infinite K] [Fintype κ] [DecidableEq ι]
+  (B : ι → κ → Stationary.Exterior.V p n K) :
+  Stationary.General (Stationary.Polynomial.generic (Stationary.Exterior.system B)) (Stationary.Exterior.width B)
+'TR31.Stationary.Exterior.orbit_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.Exterior.maximal_orbit {K ι κ : Type} [Field K] {p n : ℕ} [Infinite K] [Fintype κ]
+  (B : ι → κ → Stationary.Exterior.V p n K) (S : Stationary.Samples ι) :
+  ∃ A,
+    (∀ a ∈ S, Matrix.det (A a) ≠ 0) ∧
+      Stationary.rank (Stationary.Exterior.translates B A) S =
+        Stationary.rank (Stationary.Polynomial.generic (Stationary.Exterior.system B)) S
+'TR31.Stationary.Exterior.maximal_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.Exterior.independent {K ι κ : Type} [Field K] {p n : ℕ} [Infinite K] [Fintype κ] [DecidableEq ι]
+  (B : ι → κ → Stationary.Exterior.V p n K) (S : Stationary.Samples ι) {D : ℕ}
+  (hD : ∀ a ∈ S, Stationary.Exterior.width B a.1 ≤ D)
+  (h : Stationary.weight (Stationary.Exterior.width B) S + (D - 1) ^ 2 ≤ Fintype.card ↑(Rows p n)) :
+  ∃ A,
+    (∀ a ∈ S, Matrix.det (A a) ≠ 0) ∧
+      Stationary.rank (Stationary.Exterior.translates B A) S = Stationary.weight (Stationary.Exterior.width B) S
+'TR31.Stationary.Exterior.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.Exterior.filling {K ι κ : Type} [Field K] {p n : ℕ} [Infinite K] [Fintype κ] [DecidableEq ι] [Fintype ι]
+  (B : ι → κ → Stationary.Exterior.V p n K) (S : Stationary.Samples ι) {D : ℕ}
+  (hD : ∀ (i : ι), Stationary.Exterior.width B i ≤ D)
+  (h :
+    Fintype.card ↑(Rows p n) + (D - 1) * ∑ i, (Stationary.Exterior.width B i - 1) ≤
+      Stationary.weight (Stationary.Exterior.width B) S) :
+  ∃ A,
+    (∀ a ∈ S, Matrix.det (A a) ≠ 0) ∧ Stationary.rank (Stationary.Exterior.translates B A) S = Fintype.card ↑(Rows p n)
+'TR31.Stationary.Exterior.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def TR31.Orbit.Space : ℕ → ℕ → Type :=
+fun p n => Submodule ℂ ↥(⋀[ℂ]^p (Transfer.V n))
+def TR31.Orbit.move : {p n : ℕ} → Orbit.Auto n → Orbit.Space p n → Orbit.Space p n :=
+fun {p n} g S => Submodule.map (exteriorPower.map p ↑g) S
+def TR31.Orbit.Span : {α : Type} → {p n : ℕ} → (α → Orbit.Space p n) → (α → Orbit.Auto n) → Orbit.Space p n :=
+fun {α} {p n} S g => ⨆ a, Orbit.move (g a) (S a)
+def TR31.Orbit.Good : {α : Type} → {p n : ℕ} → (α → Orbit.Space p n) → ℕ → Prop :=
+fun {α} {p n} S r => ∃ g, r ≤ Module.finrank ℂ ↥(Orbit.Span S g)
+TR31.Orbit.simultaneous {α : Type} {p q n : ℕ} [Fintype α] {S : α → Orbit.Space p n} {T : α → Orbit.Space q n} {r s : ℕ}
+  (hs : Orbit.Good S r) (ht : Orbit.Good T s) :
+  ∃ g, r ≤ Module.finrank ℂ ↥(Orbit.Span S g) ∧ s ≤ Module.finrank ℂ ↥(Orbit.Span T g)
+'TR31.Orbit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.enough {α : Type} {p n : ℕ} [Fintype α] (S : α → Orbit.Space p n) (c : α → ℕ) {D : ℕ}
+  (hc : ∀ (a : α), Module.finrank ℂ ↥(S a) = 1 ∨ Module.finrank ℂ ↥(S a) ≤ c a)
+  (hD : ∀ (a : α), Module.finrank ℂ ↥(S a) ≤ D) (hr : ∑ a, c a + D ^ 2 ≤ n.choose p) :
+  Orbit.Good S (min (n.choose p) (∑ a, Module.finrank ℂ ↥(S a)))
+'TR31.Orbit.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure TR31.Orbit.Standard {p n : ℕ} (b : ℕ) (U S : Orbit.Space (p + 1) (n + 1)) : Prop
+number of parameters: 5
+fields:
+  TR31.Orbit.Standard.x : ∃ g, Orbit.Pure (Orbit.move g U) ((p + 1) * (b - 1) + 1) (p + 1)
+  TR31.Orbit.Standard.y : ∃ g, Orbit.Pure (Orbit.move g U) b (p * b + 1)
+  TR31.Orbit.Standard.z : ∃ g, Orbit.Pure (Orbit.move g S) b 1
+  TR31.Orbit.Standard.w : ∃ g, Orbit.Pure (Orbit.move g S) 0 (b + 1)
+  TR31.Orbit.Standard.t : ∃ g h, Orbit.Reverse (Orbit.move g S ⊔ Orbit.move h S) 1 (2 * b + 1)
+constructor:
+  TR31.Orbit.Standard.mk {p n b : ℕ} {U S : Orbit.Space (p + 1) (n + 1)}
+    (x : ∃ g, Orbit.Pure (Orbit.move g U) ((p + 1) * (b - 1) + 1) (p + 1))
+    (y : ∃ g, Orbit.Pure (Orbit.move g U) b (p * b + 1)) (z : ∃ g, Orbit.Pure (Orbit.move g S) b 1)
+    (w : ∃ g, Orbit.Pure (Orbit.move g S) 0 (b + 1))
+    (t : ∃ g h, Orbit.Reverse (Orbit.move g S ⊔ Orbit.move h S) 1 (2 * b + 1)) : Orbit.Standard b U S
+structure TR31.Orbit.CoStandard {p n : ℕ} (a : ℕ) (U B : Orbit.Space (p + 1) (n + 1)) : Prop
+number of parameters: 5
+fields:
+  TR31.Orbit.CoStandard.x : ∃ g, Orbit.Pure (Orbit.move g U) a (a * p + 1)
+  TR31.Orbit.CoStandard.y : ∃ g, Orbit.Pure (Orbit.move g U) ((a - 1) * (p + 1) + 1) (p + 1)
+  TR31.Orbit.CoStandard.z : ∃ g, Orbit.Pure (Orbit.move g B) 1 (p + 1)
+  TR31.Orbit.CoStandard.w : ∃ g, Orbit.Pure (Orbit.move g B) (p + 1 + 1) 0
+  TR31.Orbit.CoStandard.t : ∃ g h, Orbit.Forward (Orbit.move g B ⊔ Orbit.move h B) (2 * (p + 1) + 1) 1
+constructor:
+  TR31.Orbit.CoStandard.mk {p n a : ℕ} {U B : Orbit.Space (p + 1) (n + 1)}
+    (x : ∃ g, Orbit.Pure (Orbit.move g U) a (a * p + 1))
+    (y : ∃ g, Orbit.Pure (Orbit.move g U) ((a - 1) * (p + 1) + 1) (p + 1))
+    (z : ∃ g, Orbit.Pure (Orbit.move g B) 1 (p + 1)) (w : ∃ g, Orbit.Pure (Orbit.move g B) (p + 1 + 1) 0)
+    (t : ∃ g h, Orbit.Forward (Orbit.move g B ⊔ Orbit.move h B) (2 * (p + 1) + 1) 1) : Orbit.CoStandard a U B
+def TR31.Orbit.Pure : {p n : ℕ} → Orbit.Space (p + 1) (n + 1) → ℕ → ℕ → Prop :=
+fun {p n} M u v =>
+  ∃ X Y,
+    Submodule.map (Transfer.inside (p + 1) n) X ≤ M ∧
+      Submodule.map (Transfer.front p n) Y ≤ M ∧ Module.finrank ℂ ↥X = u ∧ Module.finrank ℂ ↥Y = v
+def TR31.Orbit.Reverse : {p n : ℕ} → Orbit.Space (p + 1) (n + 1) → ℕ → ℕ → Prop :=
+fun {p n} M u v =>
+  ∃ X Y,
+    Submodule.map (Transfer.inside (p + 1) n) X ≤ M ∧
+      (∀ x ∈ Y, ∃ y, (Transfer.inside (p + 1) n) y + (Transfer.front p n) x ∈ M) ∧
+        Module.finrank ℂ ↥X = u ∧ Module.finrank ℂ ↥Y = v
+def TR31.Orbit.Forward : {p n : ℕ} → Orbit.Space (p + 1) (n + 1) → ℕ → ℕ → Prop :=
+fun {p n} M u v =>
+  ∃ X Y,
+    X ≤ Submodule.map (Transfer.forget (p + 1) n) M ∧
+      Submodule.map (Transfer.front p n) Y ≤ M ∧ Module.finrank ℂ ↥X = u ∧ Module.finrank ℂ ↥Y = v
+TR31.Orbit.cut {α : Type} {p n r s : ℕ} [Fintype α] {M : α → Orbit.Space (p + 1) (n + 1)}
+  {X : α → Orbit.Space (p + 1) n} {Y : α → Orbit.Space p n}
+  (hX : ∀ (a : α), X a ≤ Submodule.map (Transfer.forget (p + 1) n) (M a))
+  (hY : ∀ (a : α), Submodule.map (Transfer.front p n) (Y a) ≤ M a) (hx : Orbit.Good X r) (hy : Orbit.Good Y s) :
+  Orbit.Good M (r + s)
+'TR31.Orbit.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.reverse_cut {α : Type} {p n r s : ℕ} [Fintype α] {M : α → Orbit.Space (p + 1) (n + 1)}
+  {X : α → Orbit.Space (p + 1) n} {Y : α → Orbit.Space p n}
+  (hX : ∀ (a : α), Submodule.map (Transfer.inside (p + 1) n) (X a) ≤ M a)
+  (hY : ∀ (a : α), ∀ x ∈ Y a, ∃ y, (Transfer.inside (p + 1) n) y + (Transfer.front p n) x ∈ M a) (hx : Orbit.Good X r)
+  (hy : Orbit.Good Y s) : Orbit.Good M (r + s)
+'TR31.Orbit.reverse_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.ungroup {p n A B h x y z w t : ℕ} {U S H : Orbit.Space p n} {r : ℕ} (ha : x + y = A) (hb : z + w + 2 * t = B)
+  (gx gy gz gw gt gt' gh : Orbit.Auto n)
+  (hs :
+    Orbit.Good
+      (Orbit.six x y z w t h (Orbit.move gx U) (Orbit.move gy U) (Orbit.move gz S) (Orbit.move gw S)
+        (Orbit.move gt S ⊔ Orbit.move gt' S) (Orbit.move gh H))
+      r) :
+  Orbit.Good (Orbit.three A B h U S H) r
+'TR31.Orbit.ungroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure TR31.Large.Second (d a b A B h u v : ℕ) : Type
+number of parameters: 8
+fields:
+  TR31.Large.Second.x : ℕ
+  TR31.Large.Second.y : ℕ
+  TR31.Large.Second.z : ℕ
+  TR31.Large.Second.w : ℕ
+  TR31.Large.Second.t : ℕ
+  TR31.Large.Second.ordinary : self.x + self.y = A
+  TR31.Large.Second.stars : self.z + self.w + 2 * self.t = B
+  TR31.Large.Second.bound : a * b + 1 ≤ d
+  TR31.Large.Second.group : u + v ≤ 3 * d
+  TR31.Large.Second.room₀ : Large.left a b self.x self.y self.z h u + (3 * d) ^ 2 ≤ (a + b - 1).choose a
+  TR31.Large.Second.room₁ : Large.right a b self.x self.y self.w self.t h v + (3 * d) ^ 2 ≤ (a + b - 1).choose (a - 1)
+  TR31.Large.Second.total : min ((a + b).choose a) (Large.wt a b A B h (u + v)) ≤
+      min ((a + b - 1).choose a) (Large.left a b self.x self.y self.z h u + self.t) +
+        min ((a + b - 1).choose (a - 1)) (Large.right a b self.x self.y self.w self.t h v + self.z)
+constructor:
+  TR31.Large.Second.mk {d a b A B h u v : ℕ} (x y z w t : ℕ) (ordinary : x + y = A) (stars : z + w + 2 * t = B)
+    (bound : a * b + 1 ≤ d) (group : u + v ≤ 3 * d)
+    (room₀ : Large.left a b x y z h u + (3 * d) ^ 2 ≤ (a + b - 1).choose a)
+    (room₁ : Large.right a b x y w t h v + (3 * d) ^ 2 ≤ (a + b - 1).choose (a - 1))
+    (total :
+      min ((a + b).choose a) (Large.wt a b A B h (u + v)) ≤
+        min ((a + b - 1).choose a) (Large.left a b x y z h u + t) +
+          min ((a + b - 1).choose (a - 1)) (Large.right a b x y w t h v + z)) :
+    Large.Second d a b A B h u v
+structure TR31.Large.First (p q s : ℕ) : Type
+number of parameters: 3
+fields:
+  TR31.Large.First.A : ℕ
+  TR31.Large.First.B : ℕ
+  TR31.Large.First.h : ℕ
+  TR31.Large.First.frames : self.A + self.B + 3 * self.h = s
+  TR31.Large.First.lhs : Large.Second (p * q + 1) p (q - 1) self.A self.B self.h (3 * (p * (q - 2) + 1) - 1) (3 * p)
+  TR31.Large.First.rhs : Large.Second (p * q + 1) q (p - 1) self.B self.A self.h 0 (3 * p + 1)
+  TR31.Large.First.total : min ((p + q).choose p) (s * (p * q + 1)) ≤
+      min ((p + (q - 1)).choose p) (Large.wt p (q - 1) self.A self.B self.h (3 * (p * (q - 2) + 1) - 1 + 3 * p)) +
+        min ((q + (p - 1)).choose q) (Large.wt q (p - 1) self.B self.A self.h (0 + (3 * p + 1)))
+constructor:
+  TR31.Large.First.mk {p q s : ℕ} (A B h : ℕ) (frames : A + B + 3 * h = s)
+    (lhs : Large.Second (p * q + 1) p (q - 1) A B h (3 * (p * (q - 2) + 1) - 1) (3 * p))
+    (rhs : Large.Second (p * q + 1) q (p - 1) B A h 0 (3 * p + 1))
+    (total :
+      min ((p + q).choose p) (s * (p * q + 1)) ≤
+        min ((p + (q - 1)).choose p) (Large.wt p (q - 1) A B h (3 * (p * (q - 2) + 1) - 1 + 3 * p)) +
+          min ((q + (p - 1)).choose q) (Large.wt q (p - 1) B A h (0 + (3 * p + 1)))) :
+    Large.First p q s
+TR31.Orbit.second {p n d b A B h u v : ℕ} {U S H : Orbit.Space (p + 1) (n + 1)} (hn : n = p + b) (hp : 4 ≤ p)
+  (hb : 5 ≤ b) (plan : Large.Second d (p + 1) b A B h u v) (std : Orbit.Standard b U S)
+  (grp : ∃ g, Orbit.Pure (Orbit.move g H) u v) :
+  Orbit.Good (Orbit.three A B h U S H) (min ((p + 1 + b).choose (p + 1)) (Large.wt (p + 1) b A B h (u + v)))
+'TR31.Orbit.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.co_second {p n d b A B h u v : ℕ} {U S H : Orbit.Space (p + 1) (n + 1)} (hn : n = p + b) (hp : 3 ≤ p)
+  (hb : 5 ≤ b) (plan : Large.Second d b (p + 1) A B h u v) (std : Orbit.CoStandard b U S)
+  (grp : ∃ g, Orbit.Pure (Orbit.move g H) v u) :
+  Orbit.Good (Orbit.three A B h U S H) (min ((b + (p + 1)).choose b) (Large.wt b (p + 1) A B h (u + v)))
+'TR31.Orbit.co_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.first {p n s A B h l m : ℕ} (x : Fin (p + 1) → Transfer.V n) (y : Fin p → Transfer.V n)
+  (z : Transfer.Three (p + 1) (n + 1)) {X : Orbit.Space (p + 1) n} {Y : Orbit.Space p n}
+  (hX : X ≤ Submodule.map (Transfer.forget (p + 1) n) (Transfer.tangent z))
+  (hY : Submodule.map (Transfer.front p n) Y ≤ Transfer.tangent z)
+  (hx : Orbit.Good (Orbit.three A B h (wedgeTangent ℂ x) (Transfer.star y) X) l)
+  (hy : Orbit.Good (Orbit.three B A h (wedgeTangent ℂ y) (Transfer.faces x) Y) m) (hs : A + B + 3 * h = s) :
+  l + m ≤ secRank (p + 1) (n + 1) s
+'TR31.Orbit.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Large.secRank_of_triple {k d s : ℕ} (hk : 3 ≤ k) (hd : 4 ≤ d) (plan : Large.First (k + 2) (d + 2) s)
+  {x : Transfer.Three (k + 1) (k + 1 + d)} {v : ↥(⋀[ℂ]^(k + 1) (Transfer.V (k + 1 + d)))} (good : Transfer.Good x v)
+  (hL :
+    ∃ g,
+      Orbit.Pure (Orbit.move g (Transfer.tangent (Transfer.common (Transfer.extra x)))) (3 * ((k + 2) * d + 1) - 1)
+        (3 * (k + 2)))
+  (hR :
+    ∃ g,
+      Orbit.Pure
+        (Orbit.move g
+          (Transfer.augmented (Transfer.common (Transfer.extra x))
+            ((Transfer.inside (k + 1) (k + 1 + d + 1)) ((Transfer.inside (k + 1) (k + 1 + d)) v))))
+        (3 * (k + 2) + 1) 0) :
+  min ((k + 2 + (d + 2)).choose (k + 2)) (s * ((k + 2) * (d + 2) + 1)) ≤ secRank (k + 2) (k + 2 + (d + 2)) s
+'TR31.Large.secRank_of_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Large.secRank_of_first_five {p q s : ℕ} (hp : 5 ≤ p) (hq : 6 ≤ q) (plan : Large.First p q s) :
+  min ((p + q).choose p) (s * (p * q + 1)) ≤ secRank p (p + q) s
+'TR31.Large.secRank_of_first_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Large.secRank_of_first {p q s : ℕ} (hp : 6 ≤ p) (hq : 6 ≤ q) (plan : Large.First p q s) :
+  min ((p + q).choose p) (s * (p * q + 1)) ≤ secRank p (p + q) s
+'TR31.Large.secRank_of_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TR31.secRank : ℕ → ℕ → ℕ → ℕ :=
+fun p N s => (genericJacobian (pluckerSum p N s)).rank
+TR31.secantDim_eq_secRank (p N s : ℕ) : secantDim p N s = ↑(secRank p N s)
+'TR31.secantDim_eq_secRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TR31.Large.cluster : ℕ → ℕ → ℕ :=
+fun p b => 3 * (p * b + 1) - 1
+def TR31.Large.cost : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p b A B h => Large.wt p b A B h (Large.cluster p b)
+def TR31.Large.grouped : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p b y w t h => y * ((p - 1) * b + 1) + w * (b + 1) + t * (2 * b + 1) + h * (3 * p)
+inductive TR31.Large.Chain : ℕ → ℕ → ℕ → ℕ → ℕ → Prop
+number of parameters: 2
+constructors:
+TR31.Large.Chain.stop : ∀ {p h b A B : ℕ},
+  4 ≤ b →
+    A * (p * b + 1) + h * Large.cluster p b + (3 * p * b + 1) ^ 2 ≤ (p + b).choose p →
+      Large.cost p b A B h + b * (3 * p * b + 1) ≤ (p + b).choose p → Large.Chain p h b A B
+TR31.Large.Chain.step : ∀ {p h b A B x y z w t : ℕ},
+  5 ≤ b →
+    x + y = A →
+      z + w + 2 * t = B →
+        Large.cost p (b - 1) x (z + y) h + t ≤ (p + b - 1).choose p →
+          Large.grouped p b y w t h + ((p - 1) * b) ^ 2 ≤ (p + b - 1).choose (p - 1) →
+            Large.right p b x y w t h (3 * p) + (p - 1) ^ 2 * b ≤ (p + b - 1).choose (p - 1) →
+              Large.right p b x y w t h (3 * p) + z ≤ (p + b - 1).choose (p - 1) →
+                Large.Chain p h (b - 1) x (z + y) → Large.Chain p h b A B
+structure TR31.Large.CoPlan (p q A B h : ℕ) : Type
+number of parameters: 5
+fields:
+  TR31.Large.CoPlan.z : ℕ
+  TR31.Large.CoPlan.w : ℕ
+  TR31.Large.CoPlan.t : ℕ
+  TR31.Large.CoPlan.stars : self.z + self.w + 2 * self.t = B
+  TR31.Large.CoPlan.leftRoom : (self.z + A) * (p - 1) + (p - 2) ^ 2 ≤ (q + (p - 1) - 1).choose q
+  TR31.Large.CoPlan.large : A * ((q - 1) * (p - 1) + 1) + ((q - 1) * (p - 1)) ^ 2 ≤ (q + (p - 1) - 1).choose (q - 1)
+  TR31.Large.CoPlan.small : Large.right q (p - 1) 0 A self.w self.t h (3 * p + 1) + 3 * p * ((q - 1) * (p - 1)) ≤
+      (q + (p - 1) - 1).choose (q - 1)
+  TR31.Large.CoPlan.total : min ((q + (p - 1)).choose q) (Large.wt q (p - 1) A B h (3 * p + 1)) ≤
+      min ((q + (p - 1) - 1).choose q) ((self.z + A) * (p - 1) + self.t) +
+        min ((q + (p - 1) - 1).choose (q - 1)) (Large.right q (p - 1) 0 A self.w self.t h (3 * p + 1) + self.z)
+constructor:
+  TR31.Large.CoPlan.mk {p q A B h : ℕ} (z w t : ℕ) (stars : z + w + 2 * t = B)
+    (leftRoom : (z + A) * (p - 1) + (p - 2) ^ 2 ≤ (q + (p - 1) - 1).choose q)
+    (large : A * ((q - 1) * (p - 1) + 1) + ((q - 1) * (p - 1)) ^ 2 ≤ (q + (p - 1) - 1).choose (q - 1))
+    (small :
+      Large.right q (p - 1) 0 A w t h (3 * p + 1) + 3 * p * ((q - 1) * (p - 1)) ≤ (q + (p - 1) - 1).choose (q - 1))
+    (total :
+      min ((q + (p - 1)).choose q) (Large.wt q (p - 1) A B h (3 * p + 1)) ≤
+        min ((q + (p - 1) - 1).choose q) ((z + A) * (p - 1) + t) +
+          min ((q + (p - 1) - 1).choose (q - 1)) (Large.right q (p - 1) 0 A w t h (3 * p + 1) + z)) :
+    Large.CoPlan p q A B h
+structure TR31.Large.ChainPlan (p q s : ℕ) : Type
+number of parameters: 3
+fields:
+  TR31.Large.ChainPlan.A : ℕ
+  TR31.Large.ChainPlan.B : ℕ
+  TR31.Large.ChainPlan.h : ℕ
+  TR31.Large.ChainPlan.frames : self.A + self.B + 3 * self.h = s
+  TR31.Large.ChainPlan.lhs : Large.Chain p self.h (q - 1) self.A self.B
+  TR31.Large.ChainPlan.rhs : Large.CoPlan p q self.B self.A self.h
+  TR31.Large.ChainPlan.total : min ((p + q).choose p) (s * (p * q + 1)) ≤
+      Large.cost p (q - 1) self.A self.B self.h +
+        min ((q + (p - 1)).choose q) (Large.wt q (p - 1) self.B self.A self.h (3 * p + 1))
+constructor:
+  TR31.Large.ChainPlan.mk {p q s : ℕ} (A B h : ℕ) (frames : A + B + 3 * h = s) (lhs : Large.Chain p h (q - 1) A B)
+    (rhs : Large.CoPlan p q B A h)
+    (total :
+      min ((p + q).choose p) (s * (p * q + 1)) ≤
+        Large.cost p (q - 1) A B h + min ((q + (p - 1)).choose q) (Large.wt q (p - 1) B A h (3 * p + 1))) :
+    Large.ChainPlan p q s
+inductive TR31.Orbit.Nested : (p : ℕ) → {n : ℕ} → Orbit.Space (p + 1) n → Prop
+number of parameters: 1
+constructors:
+TR31.Orbit.Nested.base : ∀ {p n : ℕ} {U : Orbit.Space (p + 1) n},
+  n = p + 1 + 4 → Module.finrank ℂ ↥U = Large.cluster (p + 1) 4 → Orbit.Nested p U
+TR31.Orbit.Nested.extra : ∀ {p n : ℕ} {U : Orbit.Space (p + 1) (n + 1)} {X : Orbit.Space (p + 1) n}
+  {Y : Orbit.Space p n} (g : Orbit.Auto (n + 1)),
+  Orbit.Nested p X →
+    Module.finrank ℂ ↥U = Large.cluster (p + 1) (n + 1 - (p + 1)) →
+      Module.finrank ℂ ↥Y = 3 * (p + 1) →
+        Submodule.map (Transfer.inside (p + 1) n) X ≤ Orbit.move g U →
+          Submodule.map (Transfer.front p n) Y ≤ Orbit.move g U → Orbit.Nested p U
+def TR31.Transfer.ChainTriple : ℕ → ℕ → Prop :=
+fun k n =>
+  ∃ z X Y,
+    X ≤ Submodule.map (Transfer.forget (k + 2) (n + 1)) (Transfer.tangent z) ∧
+      Submodule.map (Transfer.front (k + 1) (n + 1)) Y ≤ Transfer.tangent z ∧
+        Orbit.Nested (k + 1) X ∧ ∃ g, Orbit.Pure (Orbit.move g Y) (3 * (k + 2) + 1) 0
+def TR31.Transfer.FourNeeds : Prop :=
+∀ {q : ℕ}, 6 ≤ q → Transfer.ChainTriple 2 (q + 2)
+TR31.Stationary.General.medium {α K V : Type} [DecidableEq α] [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {X : Stationary.Family α K V} {d : α → ℕ} (g : Stationary.General X d)
+  (S : Stationary.Samples α) (b : α → ℕ) {D m : ℕ} (hD : ∀ a ∈ S, d a.1 ≤ D) (hb : ∀ a ∈ S, d a.1 ≤ m ∨ d a.1 ≤ b a.1)
+  (hr : Stationary.weight b S + (D - 1) ^ 2 ≤ Module.finrank K V)
+  (hs : Stationary.weight d S + (m - 1) * (D - 1) ≤ Module.finrank K V) : Stationary.rank X S = Stationary.weight d S
+'TR31.Stationary.General.medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Stationary.General.layers {α K V : Type} [DecidableEq α] [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {X : Stationary.Family α K V} {d : α → ℕ} (g : Stationary.General X d)
+  (S : Stationary.Samples α) (b c : α → ℕ) {D m : ℕ} (hD : ∀ a ∈ S, d a.1 ≤ D) (hb : ∀ a ∈ S, d a.1 ≤ m ∨ d a.1 ≤ b a.1)
+  (hc : ∀ a ∈ S, d a.1 = 1 ∨ d a.1 ≤ c a.1) (hr : Stationary.weight b S + (D - 1) ^ 2 ≤ Module.finrank K V)
+  (hs : Stationary.weight c S + (m - 1) * (D - 1) ≤ Module.finrank K V) :
+  min (Module.finrank K V) (Stationary.weight d S) ≤ Stationary.rank X S
+'TR31.Stationary.General.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.layers {α : Type} {p n : ℕ} [Fintype α] (S : α → Orbit.Space p n) (b c : α → ℕ) {D m : ℕ}
+  (hD : ∀ (a : α), Module.finrank ℂ ↥(S a) ≤ D)
+  (hb : ∀ (a : α), Module.finrank ℂ ↥(S a) ≤ m ∨ Module.finrank ℂ ↥(S a) ≤ b a)
+  (hc : ∀ (a : α), Module.finrank ℂ ↥(S a) = 1 ∨ Module.finrank ℂ ↥(S a) ≤ c a)
+  (hr : ∑ a, b a + (D - 1) ^ 2 ≤ n.choose p) (hs : ∑ a, c a + (m - 1) * (D - 1) ≤ n.choose p) :
+  Orbit.Good S (min (n.choose p) (∑ a, Module.finrank ℂ ↥(S a)))
+'TR31.Orbit.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.fund {p n x y z t h u : ℕ} {U S H L : Orbit.Space p n} {w : ℕ}
+  (hg : Orbit.Good (Orbit.three x (z + y) h U S H) u) (hl : Module.finrank ℂ ↥L = 1) (ht : u + t ≤ n.choose p) :
+  Orbit.Good (Orbit.six x y z w t h U S S ⊥ L H) (u + t)
+'TR31.Orbit.fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.chain_right {p b n h x y z w t : ℕ} (hp : 4 ≤ p) (hb : 5 ≤ b) (hn : n = p + b - 1)
+  (large : Large.grouped p b y w t h + ((p - 1) * b) ^ 2 ≤ (p + b - 1).choose (p - 1))
+  (small : Large.right p b x y w t h (3 * p) + (p - 1) ^ 2 * b ≤ (p + b - 1).choose (p - 1))
+  (total : Large.right p b x y w t h (3 * p) + z ≤ (p + b - 1).choose (p - 1))
+  {Y : Orbit.Groups x y z w t h → Orbit.Space (p - 1) n}
+  (hY : ∀ (i : Orbit.Groups x y z w t h), Module.finrank ℂ ↥(Y i) = Orbit.rdim p b (3 * p) x y z w t h i) :
+  Orbit.Good Y (Large.right p b x y w t h (3 * p) + z)
+'TR31.Orbit.chain_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.chain_stop {p b n h A B : ℕ} (hp : 4 ≤ p) (hb : 4 ≤ b) (hn : n = p + b)
+  (large : A * (p * b + 1) + h * Large.cluster p b + (3 * p * b + 1) ^ 2 ≤ (p + b).choose p)
+  (small : Large.cost p b A B h + b * (3 * p * b + 1) ≤ (p + b).choose p) {T S H : Orbit.Space p n}
+  (ht : Module.finrank ℂ ↥T = p * b + 1) (hs : Module.finrank ℂ ↥S = b + 1)
+  (hh : Module.finrank ℂ ↥H = Large.cluster p b) : Orbit.Good (Orbit.three A B h T S H) (Large.cost p b A B h)
+'TR31.Orbit.chain_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.co_chain {q n A B h k : ℕ} {U S H : Orbit.Space (k + 1) (n + 1)} (hn : n = k + q) (hk : 2 ≤ k) (hq : 6 ≤ q)
+  (plan : Large.CoPlan (k + 2) q A B h) (std : Orbit.CoStandard q U S)
+  (grp : ∃ g, Orbit.Pure (Orbit.move g H) (3 * (k + 2) + 1) 0) :
+  Orbit.Good (Orbit.three A B h U S H)
+    (min ((q + (k + 2 - 1)).choose q) (Large.wt q (k + 2 - 1) A B h (3 * (k + 2) + 1)))
+'TR31.Orbit.co_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Orbit.chain {p b h A B : ℕ} (hp : 3 ≤ p) (plan : Large.Chain (p + 1) h b A B) {n : ℕ}
+  {u : Fin (p + 1) → Transfer.V n} {v : Fin p → Transfer.V n} {H : Orbit.Space (p + 1) n} :
+  n = p + 1 + b →
+    LinearIndependent ℂ u →
+      LinearIndependent ℂ v →
+        Orbit.Nested p H →
+          Orbit.Good (Orbit.three A B h (wedgeTangent ℂ u) (Transfer.star v) H) (Large.cost (p + 1) b A B h)
+'TR31.Orbit.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Transfer.five_chain {k d : ℕ} (hk : 3 ≤ k) (hd : 4 ≤ d) : Transfer.ChainTriple k (k + 1 + d + 1)
+'TR31.Transfer.five_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Large.secRank_of_chain_triple {q k n s : ℕ} (hk : 2 ≤ k) (hq : 6 ≤ q) (hn : n = k + q)
+  (tr : Transfer.ChainTriple k n) (plan : Large.ChainPlan (k + 2) q s) :
+  min ((k + 2 + q).choose (k + 2)) (s * ((k + 2) * q + 1)) ≤ secRank (k + 2) (k + 2 + q) s
+'TR31.Large.secRank_of_chain_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Large.secRank_of_chain {p q s : ℕ} (hp : 5 ≤ p) (hq : 6 ≤ q) (plan : Large.ChainPlan p q s) :
+  min ((p + q).choose p) (s * (p * q + 1)) ≤ secRank p (p + q) s
+'TR31.Large.secRank_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR31.Large.secRank_four_of_chain {q s : ℕ} (four : Transfer.FourNeeds) (hq : 6 ≤ q) (plan : Large.ChainPlan 4 q s) :
+  min ((4 + q).choose 4) (s * (4 * q + 1)) ≤ secRank 4 (4 + q) s
+'TR31.Large.secRank_four_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

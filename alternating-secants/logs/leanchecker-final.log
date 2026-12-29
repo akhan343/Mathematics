@@ -1,0 +1,12 @@
+Tue Dec 29 05:43:40 EST 2026
+leanchecker -v TR31.Resolution TR31.Minors TR31.High.Join TR31.ChainRange TR31.Layered TR31.BinarySound TR31.Word TR31.ForestRules
+replaying TR31.ForestRules
+replaying TR31.Word
+replaying TR31.BinarySound
+replaying TR31.Layered
+replaying TR31.ChainRange
+replaying TR31.High.Join
+replaying TR31.Minors
+replaying TR31.Resolution
+Tue Dec 29 05:44:51 EST 2026
+exit code 0

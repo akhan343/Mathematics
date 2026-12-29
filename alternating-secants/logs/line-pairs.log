@@ -1,0 +1,5 @@
+ℹ [7043/7044] Built TR31.TopPairs (3.7s)
+info: lean/TR31/TopPairs.lean:228:0: 'TR31.Split.Lines.balanced_of_dvd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TopPairs.lean:229:0: 'TR31.Split.hasTiles_of_dvd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TopPairs.lean:230:0: 'TR31.Split.unit_witness_of_dvd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7044 jobs).

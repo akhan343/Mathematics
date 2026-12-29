@@ -1,0 +1,265 @@
+\section{A uniform reduction in large formats}\label{sec:large}
+
+Write $q=N-p$, $d=pq+1$, and $M=\binom Np$.
+We now use a different role for the exceptional triple of four-planes
+in dimension eight. It lets us transfer a single column from one part
+of a hyperplane split to the other. A subsequent split creates ordinary
+decomposable vectors which can fill the last dimensions of each space.
+
+\begin{theorem}\label{thm:large}
+Suppose $6\le p\le q$. If
+\begin{equation}\label{eq:cutoff}
+ p\binom Np\ \ge\ 41 N(pq+1)^3 ,
+\end{equation}
+then $\dim Y_s=E(p,N,s)$ for every $s$. In particular this holds
+for every $p\ge17$ and $N\ge 2p$.
+\end{theorem}
+
+\subsection{General translates}
+We use a variant of the stationarity argument of \cite[Lemma~3.2]{BC}
+allowing several different kinds of subspaces. For the more general
+setting of heterogeneous joins see \cite[Theorem~3.3 and Lemma~3.6]{BCJ}.
+Our proof uses a direct exchange argument. All translates in the
+following discussion are by independently chosen general elements of
+$\operatorname{GL}(V)$ acting on $W=\bigwedge^a V$. Here and below,
+a general rank means the maximum rank, attained on a nonempty Zariski
+open set. The group and its finite products are irreducible.
+
+\begin{lemma}\label{lem:stationary}
+Let $U$ be the sum of a finite list of general translates of subspaces
+of dimensions at most $D$. Let $L$ be a further independent general
+translate of a space of dimension $m>0$. If
+$\dim U+(m-1)D<\dim W$, then $U\cap L=0$.
+In particular a list of total weight $w$ (the sum of the dimensions)
+is independent if $w+D^2\le\dim W$.
+\end{lemma}
+\begin{proof}
+Suppose $\dim(U\cap L)>0$ and $U$ is proper.
+Adjoining a fresh copy of at least one of the kinds occurring in $U$
+must strictly increase this intersection dimension. Otherwise replace
+a single summand by a fresh copy. Both intersections before and after
+the exchange are contained in the intersection for the augmented
+list and have the same dimension as it. Thus they are equal.
+Exchanging the summands one at a time shows that, for fixed general
+$L$, the intersection is the same for two independent general lists.
+It therefore gives a nonzero subspace contained in the sum for
+general choices of the list.
+For precision, fix $L$ and the first list in a nonempty open set
+where the comparison holds on a dense open set of second lists.
+Containment in the sum of maximal rank is given by vanishing of
+bordered minors. Consequently the fixed subspace is contained in
+every sum of maximal rank. The intersection of all such sums is
+invariant under $\operatorname{GL}(V)$ and proper, hence zero.
+Indeed the exterior power is irreducible, as one sees by separating
+the distinct diagonal weights and permuting the coordinate wedges.
+This proves the strict increase.
+
+Starting with positive intersection, at most $m-1$ additions reach
+intersection dimension $m$. At every stage the sum stays proper by
+the size hypothesis, and at dimension $m$ strict increase is impossible.
+This proves the first assertion. Add the members of the list one
+at a time to obtain the second.
+\end{proof}
+
+We will also use the following two elementary rules.
+\begin{enumerate}
+\item Independent general decomposable vectors raise rank by one
+at a time until the ambient space is filled, since they span it.
+\item In the splitting
+$\bigwedge^a V=\bigwedge^a H\oplus e\wedge\bigwedge^{a-1}H$
+for $V=H\oplus\C e$, suppose the specialized span contains
+$L_0\oplus(e\wedge L_1)$. Thus we have lists of pure vectors in
+the two summands. Merely bounding the ranks of the projections
+would be insufficient. To add the two lower bounds it suffices to
+prove them separately when each is an open condition on the same
+irreducible parameter space. Indeed the two nonempty open sets
+then intersect.
+
+Here each parent group, possibly a coupled pair or triple, gives
+at most one group on each side. Fix those two shapes and apply the
+same change of basis of $H$ on both sides, with independent changes
+for different parents. On a dualized side the change is by the
+inverse transpose up to a common scalar. Each side separately thus
+retains all allowed independent changes. We can further specialize
+to prove its rank bound without requiring the same specialization
+on the other side.
+\end{enumerate}
+The second rule also applies to limits. For nonzero parameter $t$
+take any linear combinations of the original columns, with coefficients
+rational in $t$, having finite values at $t=0$ after cancellation.
+A nonzero minor at zero gives the same rank lower bound at general $t$.
+
+\subsection{A transfer of one column}
+In degree $a$ on a space of dimension $a+b$ write $T(U)$ for the
+affine tangent at an $a$-plane, $S(P)=(\bigwedge^{a-1}P)\wedge V$
+for an $(a-1)$-plane, and $B(R)=\bigwedge^a R$ for an $(a+1)$-plane.
+Their dimensions are $ab+1,b+1,a+1$.
+Under the split $V=H\oplus\C e$, to avoid the new coordinate
+will mean to lie in $H$. Such a plane contributes $T$ in
+the first summand and $B$ in the second. A plane containing $e$
+contributes $S$ in the first and $T$ in the second. Exterior duality
+in $H$ interchanges $S$ and $B$ and preserves the tangent construction.
+
+\begin{lemma}\label{lem:one-transfer}
+In degree $p$, for $p,q\ge6$, a limit of spans of three tangent
+spaces contains two groups of ranks $3(d-p)-1$ and $3p+1$ in the two summands.
+Here the limit is taken after rescaling columns, as above.
+For the first group a further split of $H$ can give ranks
+$3(d-2p)-1$ and $3p$. The second group is supported on a subspace
+of $H$ of dimension $p+4$. After exterior duality in $H$ a further
+split can put its entire rank in the second summand.
+\end{lemma}
+\begin{proof}
+Fix disjoint spaces $C,F\subset H$ with $\dim C=p-4$ and $\dim F=8$.
+In $F=A_1\oplus A_2$ take the two four-dimensional coordinate summands
+and their diagonal $A_3$. Put $U_i=C\oplus A_i$.
+In $\bigwedge^4 F$ the three tangents have sum of dimension $50$.
+Indeed this triple represents the open orbit of pairwise complementary
+triples and the exceptional dimension is already proved.
+Their one relation may be chosen with component $v$ on $A_3$
+equal to the derivative of the diagonal wedge under opposite scalings
+on $A_1$ and $A_2$. More explicitly the bidegree $(j,4-j)$ component
+of the diagonal wedge is multiplied by $2j-4$. The middle component
+vanishes, so $v$ belongs to the sum of the first two tangents.
+It is outside the span of the three radial lines, since its middle
+component is zero and its $(3,1)$ component is nonzero.
+
+The three spaces $\bigwedge^3 A_i$ are independent. Projection of the
+third to bidegree $(2,1)$ is injective, since the components arising
+from each choice of three indices have disjoint supports. The three
+spaces $(\bigwedge^4 A_i)\wedge F$ are independent by the same argument
+on the dual four-planes. The radial lines are independent as well.
+Let $H=C\oplus F\oplus E'$. In the tangent sum in $H$ separate the
+terms in which all of $C$ is retained from the terms omitting one
+basis vector of $C$. With all of $C$, the contributions have dimensions
+$50$ and $12\dim E'$ according as the variation is in $F$ or $E'$.
+For each omission they have dimensions $12$ and $3\dim E'$.
+The total is $3(d-p)-1$. The calculation also applies with one
+coordinate of $E'$ removed, yielding the indicated further split,
+since $\dim E'=q-5\ge1$.
+
+The spaces $\bigwedge^{p-1}U_i$ in the second summand have independent
+sum of dimension $3p$ by the same decomposition. Write a volume
+element of $C$ as $c\wedge c'$ with $c$ one basis vector.
+In $U_3$ replace only $c$ by $c+te$. In the first-summand relation
+with component $c\wedge c'\wedge v$, replace that component by
+$(c+te)\wedge c'\wedge v$ and divide the resulting sum by $t$.
+The new vector $e\wedge c'\wedge v$ is independent of the $3p$
+vectors by the radial-line calculation. The previous columns still
+give their original limits. This proves both ranks. The second group
+uses only $C\oplus F$ in $H$, so its dual is divisible by a coordinate
+in the annihilator of $C\oplus F$.
+\end{proof}
+
+\subsection{Creating freely chosen vectors}
+Consider a general list of $A$ tangents, $B$ spaces of kind $S$ and
+$h$ general translates of a fixed group of dimension $u+v$ in degree
+$a$ and dimension $n=a+b$, with $b\ge1$. Suppose the group can be split into parts
+of dimensions $u,v$. Choose $i$ of the tangents to contain the new
+coordinate and the rest to avoid it. Do the same for $j$ of the $S$
+spaces, referring to their defining $(a-1)$-planes.
+For the $B-j$ avoiding planes, each $S$ gives a space of dimension
+$b$ in the first summand and a freely chosen decomposable vector in
+the second. Each of the $j$ containing planes ordinarily gives just
+an $S$ of dimension $b+1$ in the second summand.
+
+For $a\ge3$ we may choose $t$ disjoint pairs among the latter,
+$2t\le j$. In one pair
+let the two defining planes be spanned by a common $(a-3)$-plane $P$,
+one of two independent vectors $x,y$ modulo $P$, and the new coordinate
+$e$. The second-summand spaces intersect in just the line represented
+by $P\wedge x\wedge y$, writing $P$ also for a volume element.
+This follows by completing the vectors to a basis. In the second plane
+replace $e$ by $e+\lambda z$, with $z\in H$ independent modulo
+$P+\langle x,y\rangle$. Subtract the coincident columns with
+consistent signs and divide by $\lambda$. At the limit we gain the
+first-summand vector $P\wedge x\wedge y\wedge z$. It is an arbitrary
+decomposable vector under changes of coordinates. Each pair thus gives
+one freely chosen vector in the first summand and a group of dimension
+$2b+1$ in the second. The total weight is unchanged.
+In particular the first-summand weight is
+\begin{equation}\label{eq:split-weight}
+ A(ab+1-a)+Bb+hu-(a-1)(b-1)i-bj+t.
+\end{equation}
+The two sets of freely chosen vectors are independent of the respective
+other groups in their own summands. They may be correlated with the
+opposite summand, exactly as permitted by the open-set rule.
+
+\subsection{Integer allocation}
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Take $s$ equal to either critical count. Let $\rho=M-sd$,
+$|\rho|<d$. Then $sp/N\ge40d^2$. Put $L=(p-1)(q-1)$ and divide
+\[
+ s(d-p)-\binom{N-1}{p}=\tau L+h,\qquad 0\le h<L.
+\]
+Here $|\tau-sp/N|\le3$ since the left side equals
+$(sp/N)L-q\rho/N$ and $d<2L$.
+Use $\tau$ planes containing the new coordinate and group $3h$ of
+the remaining planes into triples as in Lemma~\ref{lem:one-transfer}.
+The others avoid the new coordinate. The first weight is exactly
+$\binom{N-1}p$ and the second is $\binom{N-1}{p-1}-\rho$.
+
+Apply the preceding construction separately to the first summand
+and to the dual of the second. The data are
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$a$ & $b$ & $A$ & $B$ & $u$ & $v$ & Deficit $\sigma$\\
+\midrule
+$p$ & $q-1$ & $s-\tau-3h$ & $\tau$ & $3(d-2p)-1$ & $3p$ & $0$\\
+$q$ & $p-1$ & $\tau$ & $s-\tau-3h$ & $0$ & $3p+1$ & $\rho$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows $n=N-1=a+b$ and the weight is $\binom na-\sigma$.
+The numbers $A,B$ are within five percent of $s(b+1)/N,sa/N$,
+respectively, since the additive errors are at most $3d+3$.
+Set $K=10d^2$, $j=B-K$, $L'=(a-1)(b-1)$, and
+\[
+ Z=A(ab+1-a)+Bb+hu-\binom{n-1}a-bj+K.
+\]
+Choose $i=\lceil Z/L'\rceil$ and $t=K+iL'-Z$.
+Then $K\le t<K+L'$ and $2t\le j$ by $B\ge38d^2$.
+To check $0\le i\le A$, rewrite
+\[
+ Z=\frac{aAL'-b(b+1)B}{n}+(b+1)K+
+ \frac{h(au-bv)-b\sigma}{n}.
+\]
+The last fraction has absolute value at most $4d^2$. The first
+fraction is positive since $0.95 L'>1.05 b$. For the upper bound,
+\[
+ AL'-Z\ \ge\
+ 0.95\,\frac{s(b+1)}N\,\frac{b(L'+a)}{a+b}-(b+1)K-4d^2>0 .
+\]
+Indeed $b(L'+a)/(a+b)\ge (1-1/a)b\,ab/(a+b)\ge p$
+by $a\ge p$, $b\ge p-1$, $p\ge6$.
+
+By \eqref{eq:split-weight} the first weight equals $\binom{n-1}a$,
+and the second is $\binom{n-1}{a-1}-\sigma$.
+Each summand has at least $K$ freely chosen vectors. All other groups
+have dimension at most $3d$. After reserving the free vectors, their
+total weight is at most the corresponding dimension minus $9d^2$.
+Lemma~\ref{lem:stationary} proves independence. Returning the vectors
+now attains the smaller of the weight and the ambient dimension
+in each summand. The open-set rule applies first to each second cut
+and then to the first cut. Thus the original rank is at least
+$\min(M,sd)$. The two critical counts suffice.
+
+For fixed $p$, the ratio $pM/(Nd^3)$ increases with $N$, since
+$N/(q+1)>(1+1/q)^3$ for $q\ge p\ge6$. Along $N=2p$ the ratio
+is $\binom{2p}p/(2(p^2+1)^3)$ and increases by a factor at least
+$3(6/7)^6>1$ per step. Direct evaluation gives the following first
+values of $N$ satisfying \eqref{eq:cutoff}.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrrrrrrr@{}}
+\toprule
+$p$ &6&7&8&9&10&11&12&13&14&15&16&17\\
+\midrule
+$N$ &1030&217&103&68&53&45&40&38&36&35&34&34\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the final assertion.
+\end{proof}

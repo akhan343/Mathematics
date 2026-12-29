@@ -1,0 +1,6 @@
+start 3
+3 7 False
+start 4
+4 29 True
+start 5
+5 62 True

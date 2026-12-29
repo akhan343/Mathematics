@@ -1,0 +1,25 @@
+Python 3.15.2
+Tue Dec 29 04:02:24 EST 2026
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+compact 20 roots {'numeric': 375, 'split': 951, 'promote-3': 104, 'stationary': 394, 'dual': 78, 'promote-4': 78, 'promote-5': 40} 230 distinct minors
+compact 230 minors, all determinant 1 mod 2, 68349 columns, maximum order 1528
+compact completed in 1.54 seconds
+compact-extra 11 roots {'numeric': 124, 'split': 349, 'promote-3': 58, 'stationary': 163, 'dual': 21, 'promote-4': 17, 'promote-5': 9} 95 distinct minors
+compact-extra 95 minors, all determinant 1 mod 2, 26980 columns, maximum order 1076
+compact-extra completed in 0.59 seconds
+middle4 413 roots {'numeric': 994, 'split': 38501, 'promote-3': 25495, 'stationary': 12801, 'dual': 413, 'promote-4': 37} 65 distinct minors
+middle4 65 minors, all determinant 1 mod 2, 70378 columns, maximum order 2911
+middle4 completed in 16.48 seconds
+middle5 119 roots {'numeric': 132, 'stationary': 2051, 'split': 2628, 'promote-4': 443, 'promote-3': 194, 'dual': 119, 'promote-5': 46} 73 distinct minors
+middle5 73 minors, all determinant 1 mod 2, 16747 columns, maximum order 542
+middle5 completed in 0.53 seconds
+high 2854 endpoints, 2528 layered, 24 delegated to the small-format proofs
+high {'stationary': 2388, 'split': 3253, 'roots': 302, 'numeric': 1469} 1052 distinct minors
+high 1052 minors including 28 patches, all determinant 1 mod 2, 1047754 columns, maximum order 2480
+high completed in 34.74 seconds
+Total 1515 named witnesses with 1230208 pivot rows.
+Tue Dec 29 04:03:19 EST 2026

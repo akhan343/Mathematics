@@ -1,0 +1,9 @@
+one n=10 order=120 rank=120 det=52 seed=42
+a n=5 order=10 rank=10 det=65 seed=42
+b n=14 order=354 rank=354 det=152 seed=42
+c0s n=18 order=648 rank=648 det=239 seed=42
+c0a n=18 order=648 rank=648 det=22 seed=42
+c1s n=19 order=729 rank=729 det=59 seed=42
+c1a n=19 order=729 rank=729 det=179 seed=42
+dA n=20 order=162 rank=162 det=184 seed=42
+dB n=20 order=162 rank=162 det=11 seed=42

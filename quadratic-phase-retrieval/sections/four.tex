@@ -1,0 +1,194 @@
+\section{The complex threshold in dimension four}\label{sec:four}
+
+\begin{theorem}\label{thm:four}
+The ten Hermitian measurements given by
+\[
+ P(a,b),\quad P(c,d),\quad
+ 2(a\bar c-\bar b d),\quad 2(a\bar d+\bar b c)
+\]
+on $(a,b,c,d)\in\C^4$ have the retrieval property. In the last two
+positions take both real and imaginary parts. No nine Hermitian
+matrices have the property.
+\end{theorem}
+
+\subsection{Sufficiency and stability}
+For $z_i\bar z_j$, the two readings of twice that number correspond
+to $E_{ji}+E_{ij}$ and $-iE_{ji}+iE_{ij}$. This convention specifies
+each matrix and uses only Gaussian integers.
+
+If the measurements agree on $x,y$, write $H=xx^*-yy^*$. The two
+diagonal $2\times2$ blocks vanish by the principal-minor argument
+of Proposition~\ref{prop:small}. In particular
+$p=x_0y_1-x_1y_0$ and $q=x_2y_3-x_3y_2$ both vanish.
+The upper right $2\times2$ block has determinant $-p\bar q=0$.
+The four remaining real equations force that block to be of the form
+$\left(\begin{smallmatrix}z&w\\-\bar w&\bar z\end{smallmatrix}\right)$.
+Its determinant is $|z|^2+|w|^2$, so it vanishes as a matrix.
+This proves the upper bound by Lemma~\ref{lem:tests}.
+
+Divide the first six matrices by $\sqrt2$ and the rest by two. Denote
+the resulting orthonormal matrices by $U_j$, and put
+$\mathcal L(H)_j=\tr(U_jH)$. For every difference $H$ as above
+we have the identity
+\begin{equation}\label{eq:fourstable}
+ \|\mathcal L(H)\|_2^2=\tfrac12\|H\|_F^2+|p+q|^2 .
+\end{equation}
+Indeed, expanding the left side and subtracting half the Frobenius
+square leaves the negatives of the two principal block determinants
+minus twice the real part of the upper right determinant. These three
+determinants are $-|p|^2,-|q|^2,-p\bar q$. This proves
+\eqref{eq:fourstable}, including equality in its lower bound at $y=0$.
+In particular the squared norm of the normalized output is $E(x)^2/2$.
+Section~\ref{sec:stability} proves optimality for this stability
+criterion under ambient contraction.
+
+Given noisy normalized measurements $z$, choose a unit eigenvector
+$v$ of $\sum_j z_j U_j$ at its largest eigenvalue $\lambda$ and set
+$\widehat x=\sqrt{2\max(0,\lambda)}\,v$. This is a nearest fit because
+the squared loss at $u$ is
+\[
+ \|z\|_2^2+\tfrac12 E(u)^2-2u^*\Big(\sum_j z_j U_j\Big)u.
+\]
+The Rayleigh bound is attained on the selected line, and minimizing
+over the nonnegative energy gives the formula. Applying
+\eqref{eq:fourstable} and the triangle inequality yields
+\[
+ \|xx^*-\widehat x\widehat x^*\|_F^2
+ \le 8\|z-\mathcal L(xx^*)\|_2^2.
+\]
+These statements and the existence of maximizers of the Rayleigh
+quotient are verified in \lnref{ComplexDecoder.lean}.
+
+\subsection{Why nine cannot suffice}
+We give the complete obstruction without invoking a nonembedding
+theorem. Its motivation is the first Pontryagin class on a projective
+plane. Four copies of the underlying real tautological complex line
+have first Pontryagin class $4h^2$. An oriented real plane summand
+has first Pontryagin class the square of its Euler class. The sum
+cannot be trivial on $\CP^2$~\cite{MS}. The calculation below replaces
+these class identities by ordinary derivatives and one-variable
+integration.
+
+Suppose nine matrices work. For $z\in\C^3$ put $x=(z,0)$.
+In paired real coordinates let $F(z)$ be the real $10\times8$ matrix
+of the real-linear map
+\begin{equation}\label{eq:columns}
+ y\longmapsto\big((\re(x^*A_jy))_{j=1}^9,\ \im(x^*y)\big).
+\end{equation}
+For $z\ne0$ it has full column rank. By Lemma~\ref{lem:slice} the
+first nine components have kernel $i\R x$ and the last is injective
+on that line. Multiplying $z$ by $\exp(2\pi it)$ right multiplies
+$F$ by four copies of the real rotation through $-2\pi t$.
+
+\begin{lemma}\label{lem:normal}
+On the compact set
+\[
+ K=\{z\in\C^3:z_2\in[0,\infty),\quad 1/2\le E(z)\le1\}
+\]
+there are two smoothly varying orthonormal columns spanning
+$\ker F(z)^\top$, defined smoothly in a neighborhood of $K$.
+\end{lemma}
+\begin{proof}
+Along $z_\tau=\tau z+(1-\tau)(0,0,1)$ for $0\le\tau\le1$ the point
+is nonzero. Write $G_A=A^\top A$ for a full column rank matrix $A$.
+For two such matrices use the polynomial operator
+\[
+ S(A,B)=\det(G_B)I-B\operatorname{adj}(G_B)B^\top
+                +A\operatorname{adj}(G_A)A^\top .
+\]
+It sends $\ker A^\top$ into $\ker B^\top$, by the adjugate identity.
+At $B=A$ it is $\det(G_A)I$, invertible. For each fixed $\tau$, compactness
+gives an interval about $\tau$ on which
+$S(F(z_\tau),F(z_\sigma))$ and the reverse operator are invertible
+uniformly for $z\in K$. Thus existence of two independent smooth
+normal columns is locally constant along the path. It holds at the
+constant end, so holds throughout. Gram--Schmidt on the resulting
+two columns gives the assertion. Independence on $K$ ensures the
+normalizing denominators are nonzero on a neighborhood.
+\end{proof}
+
+Write $C(s)=\cos(\pi s/2)$ and $S(s)=\sin(\pi s/2)$. On the unit
+four-cube with coordinates $(s,r,t,u)$ set
+\[
+ z=\big(C(s)^2 C(r)e^{2\pi it},\
+        C(s)^2 S(r)e^{2\pi i(t+u)},\ S(s)^2\big).
+\]
+We have $E(z)=C(s)^4+S(s)^4\in[1/2,1]$ even for arbitrary real
+parameters. Adjoin the two columns from Lemma~\ref{lem:normal} to
+$F(z)$ to obtain a smooth invertible matrix $U$. It is periodic in
+$t,u$ with period one. Its derivatives satisfy
+\begin{equation}\label{eq:collapsed}
+ \partial_t U|_{s=1}=0,\quad
+ \partial_u U|_{r=0}=0,\quad
+ \partial_u U|_{r=1}=\partial_t U|_{r=1}.
+\end{equation}
+
+Let $A_i=U^{-1}\partial_i U$ for $i=s,r,t,u$, using local indices
+distinct from the measurement indices. Put $[X,Y]=XY-YX$ and
+$T(X,Y,Z)=\tr(X[Y,Z])$. Cyclicity of trace makes $T$ alternating.
+For $C_{ijk}=T(A_i,A_j,A_k)$ the product rule gives
+\begin{align}
+ \partial_i A_j-\partial_j A_i&=[A_j,A_i],\label{eq:mc}\\
+ \partial_s C_{rtu}-\partial_r C_{stu}+\partial_t C_{sru}
+                      -\partial_u C_{srt}&=0 .\label{eq:closed}
+\end{align}
+For the first identity differentiate $U A_j=\partial_j U$ and
+subtract the interchanged equation. For the second expand the four
+derivatives and group the twelve terms into six differences of
+derivatives of $A$. Use \eqref{eq:mc}. Opposite pairings coincide
+by $\tr([X,Y][Z,W])=\tr([Z,W][X,Y])$, leaving twice
+\[
+ T([Y,X],Z,W)+T([Z,X],W,Y)+T([W,X],Y,Z)
+\]
+for $(X,Y,Z,W)=(A_s,A_r,A_t,A_u)$. This is zero by trace
+cyclicity and the Jacobi identity.
+
+Integrate \eqref{eq:closed} on the unit cube. The $t$ and $u$
+boundary terms vanish by periodicity. Both $r$ faces and the top
+$s=1$ face vanish by \eqref{eq:collapsed} and alternation. We conclude
+\begin{equation}\label{eq:bottom}
+ \int_{[0,1]^3} C_{rtu}(0,r,t,u)\,dr\,dt\,du=0 .
+\end{equation}
+
+We next evaluate the same integral from the phase action on the bottom
+face $s=0$. All remaining calculations are on this face.
+The first eight columns rotate in their fixed span as $t$ varies,
+so the two normal columns also stay in a fixed plane. Orthonormality
+makes their derivative matrix skew-symmetric there. Hence
+\[
+ A_t=D+aN,\qquad
+ D=\diag(-2\pi J,-2\pi J,-2\pi J,-2\pi J,0_2),\qquad
+ N=\diag(0_8,J)
+\]
+for a scalar function $a$, with $J$ a unit plane rotation generator.
+Thus $DN=ND=0$, $\tr(N^2)=-2$ and $\tr(D^2)=-32\pi^2$.
+Let $d_i=\tr(DA_i)$, $n_i=\tr(NA_i)$ and $f=n_t=-2a$.
+Since $N$ commutes with $A_t$, \eqref{eq:mc} implies
+\[
+ \partial_r f=\partial_t n_r,\qquad
+ \partial_u f=\partial_t n_u.
+\]
+The $t$-mean $\mu=\int_0^1 f\,dt$ is independent of $r,u$ by
+periodicity. Also $\kappa=\partial_r n_u-\partial_u n_r$ is
+independent of $t$, by equality of mixed partials. Cyclicity and
+\eqref{eq:mc} now give
+\[
+ C_{rtu}=\tr(A_t[A_u,A_r])
+        =\partial_r d_u-\partial_u d_r-\tfrac12 f\kappa.
+\]
+At $r=0$ we have $d_u=n_u=0$. At $r=1$ we have
+$d_u=d_t=\tr(D^2)$ and $n_u=f$. Integrating first in $t$, then using
+periodicity in $u$ and these two endpoint evaluations in $r$, gives
+\[
+ \int_{[0,1]^3} C_{rtu}=\tr(D^2)-\tfrac12\mu^2<0.
+\]
+This contradicts \eqref{eq:bottom} and proves Theorem~\ref{thm:four},
+since fewer than nine measurements could be padded to nine.
+
+The nonexistence proof uses the smoothness of the parametrized
+matrices, the fundamental theorem of calculus and Fubini for continuous
+functions on compact boxes. Its Lean proof includes the transport,
+all boundary identities, differentiation under the integral and the
+change of integration order. No characteristic-class statement enters
+the formal argument.
+

@@ -1,0 +1,190 @@
+\section{The remaining formats in degrees at least six}\label{sec:orbits}
+
+\begin{theorem}[Computer-assisted]\label{thm:high}
+For $6\le p\le N/2$ and all $s\ge1$ one has $\dim Y_s=E(p,N,s)$.
+\end{theorem}
+
+Above the cutoff in \sref{sec:large} the proof is uniform. Direct
+ordinary minors, listed in Proposition~\ref{prop:finite} below,
+cover $p=6$ through $N=18$ and $p=7,8$ through $N=17$.
+This leaves $1\,444$ pairs $(p,N)$. We give precise rules for checking
+a finite proof tree at each required endpoint. They use several
+hyperplane cuts in place of the two used in \sref{sec:large}.
+For example $\binom{1029}{6}$ is prohibitively large for dense
+elimination. The largest determinant used by the trees has order
+$2\,480$.
+
+\subsection{Coordinate subspaces and general translates}
+A shape in degree $a$ and dimension $n$ is a set of distinct
+$a$-subsets of $\{0,\ldots,n-1\}$. It represents the span of the
+corresponding coordinate wedges, up to a general change of basis.
+A list of shapes always uses independent changes of basis, including
+for repeated shapes. Its weight is the sum of their cardinalities.
+A node asks that the list be independent, meaning that the sum has
+dimension equal to its weight. A subset $I$ is encoded by
+$\sum_{i\in I}2^i$. Taking complements in every shape of a list and
+replacing $a$ by $n-a$ preserves independence. Indeed under the
+exterior pairing the group action becomes inverse transpose times
+the determinant character. The character only multiplies the columns
+by a nonzero scalar, and the signs from ordering complementary subsets
+do not affect the coordinate subspaces.
+
+In addition to the shapes $T,S,B$ from \sref{sec:large}, a singleton
+denotes an arbitrary decomposable line. A coordinate tangent is the
+ball $|I\cap J|\ge a-1$ about its central set $I$. A coordinate $S$
+is the set of all extensions of one $(a-1)$-subset. A coordinate $B$
+is the set of all $a$-subsets of one $(a+1)$-subset. A shape of size
+$n-a+1$ with intersection of size $a-1$, or of size $a+1$ with
+union of size $a+1$, can accordingly be recorded by its kind alone.
+
+\subsection{Initial transfer and coordinate limits}
+We use the following second way of moving columns. In $H$ take two
+coordinate $p$-planes with common part $C$ of dimension $p-2$ and
+complementary pairs $x_1,x_2$ and $y_1,y_2$ on disjoint coordinates.
+The balls intersect in exactly the four sets $C\cup\{x_i,y_j\}$.
+Their union therefore has size $2(d-p)-4$. In the second plane
+replace one common coordinate $c$ by $c+te$. Subtract the four pairs
+of coincident tangent columns, with their signs aligned, and divide
+by $t$. This gives the four new coordinates
+$(C\setminus\{c\})\cup\{x_i,y_j\}$ in the second summand, in addition
+to the two disjoint lists of $p$ facets of the planes. Their combined
+size is $2p+4$. In the limit we retain the union of the two balls
+in the first summand. The check uses $C$ first, then the $x$ and $y$
+pairs, and takes $c$ to be coordinate zero.
+
+The three-plane construction of Lemma~\ref{lem:one-transfer} also
+gives shapes after a diagonal limit. Order coordinates with $F$ first,
+then $C$, then $E'$, taking $c$ to be the first coordinate of $C$.
+Scale the eight coordinates of $F$ by $z^{2^i}$ for $0\le i<8$.
+In any list of exterior vectors in $F$ take the first independent rows
+in order of increasing mask. Normalize the columns on these pivot rows
+by a change of column basis. Each column has its pivot as its
+lowest-weight term, since the earlier rows are combinations of earlier
+pivot rows. Divide by the pivot power of $z$ and set $z=0$. This gives
+the coordinate subspace on the pivots. One can apply the construction
+to each direct summand distinguished by its coordinates outside $F$.
+
+Explicitly, with $A_i,v$ as in Lemma~\ref{lem:one-transfer}, use the
+pivot sets for the following five spaces in $F$.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Space & Dimension\\
+\midrule
+$\sum_i T(A_i)$ & 50\\
+$\sum_i\bigwedge^3 A_i$ & 12\\
+$\sum_i(\bigwedge^4 A_i)\wedge F$ & 12\\
+$\sum_i\bigwedge^4 A_i$ & 3\\
+$\sum_i\bigwedge^4 A_i+\C v$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first summand adjoin the coordinates of $C$ to the first list,
+and those of $C$ and one coordinate of $E'$ to the second list.
+For each omitted coordinate of $C$ use the third list, and also
+the fourth with one coordinate of $E'$. For the second summand use
+the second list with $C$, and for each omission the fourth list
+with the remaining coordinates of $C$, using the fifth in place of
+the fourth when the omitted coordinate is $c$.
+The checker obtains the five pivot sets by integral elimination.
+Use of the limit is valid separately in the two summands. The rank
+condition for independently translated limiting shapes implies the
+corresponding open rank condition before taking the limit. The
+open-set rule then combines those conditions.
+
+For a critical $s$, put $\rho=M-sd$, and read an integer $\delta$
+between $0$ and $\rho$ in either order. Perform the two divisions
+\[
+ s(d-p)-\binom{N-1}p+\delta=\tau (d-N)+h,\qquad h=4r+j
+\]
+with nonnegative remainders $h<d-N$ and $j<4$. Use $\tau$ planes
+containing $e$, $r$ pairs and $j$ triples as above, and
+$s-\tau-2r-3j$ ungrouped planes avoiding $e$. All counts are checked
+nonnegative. Write the second summand in exterior-dual coordinates.
+The deficits of the two lists are $\delta,\rho-\delta$. When these
+are negative delete exactly the excess number of individual coordinate
+wedges, retaining the other wedges of each affected shape as one group.
+Independence of the truncated lists implies filling. In either case
+their total weight after truncation is $\min(M,sd)$.
+
+\subsection{Internal nodes}
+Let the degree be $a$ and the codimension $b=n-a$. Write the counts
+of $T,S,B$ and singletons as $t,s',c,f$, with the other shapes kept
+as a list. Reserve the $f$ singletons for the end. A node specifies
+numbers $i,j,l,x,y$ with
+\[
+ 0\le i\le t,\quad 0\le j\le s',\quad 0\le l\le c,\quad
+ 0\le 2x\le j,\quad 0\le 2y\le c-l.
+\]
+The first three counts specify defining subspaces containing the new
+coordinate, the rest avoiding it. Pair $2x$ of the containing $S$
+spaces as in \sref{sec:large}, and apply its exterior dual to $2y$
+of the avoiding $B$ spaces. In particular $x>0$ requires $a\ge3$
+and $y>0$ requires $b\ge3$. The child lists, in the order
+$(T,S,B,\text{singleton})$, begin with
+\[
+ \begin{array}{c|cccc}
+ \text{degree }a   & t-i & s'-j+i & c-l-2y & l+x\\
+ \text{degree }a-1 & i   & j-2x & l+t-i & s'-j+y .
+ \end{array}
+\]
+Add $x$ paired $S$ shapes in degree $a-1$ and $y$ dual paired shapes
+in degree $a$. A paired shape is the union of two coordinate $S$
+spaces whose defining subsets differ by one coordinate.
+For each inherited shape choose the indicated axis, send it to
+the new coordinate and split its masks according to whether that
+axis is absent or present. Delete the axis from the coordinate list
+in both children. Each nonempty part remains a single shape.
+
+By the direct-sum, limit and open-set rules, independence in both
+children gives independence of the parent without the reserved
+singletons. Both pairing directions may be used at the same step
+because the limiting columns lie in pure summands. The checker
+requires every weight to fit its ambient dimension and verifies
+that the child weights plus $f$ equal the parent weight. Adding
+the reserved vectors now proves independence at the node.
+
+\subsection{Leaves and replay}
+At a leaf labelled \code{bc}, order the nonsingleton groups by
+decreasing dimension. For each group of size $m$ with earlier
+weight $w$ and earlier maximum size $D$, check
+$w+(m-1)D<\binom na$ whenever $w>0$. It suffices to check the
+last member of each run of equal sizes. Lemma~\ref{lem:stationary}
+and induction give independence.
+
+At any other leaf, remove the reserved singletons and take exterior
+duals if $a>b$. For each remaining shape choose one invertible
+matrix $G$ modulo $251$. A column of the resulting matrix, indexed by
+a mask $J$ of this shape, has entries $\det G[I,J]$ for row masks $I$
+of the same weight. The proof supplies a nonzero minor using all
+these columns. Lifting the matrices entrywise gives invertible integer
+matrices over $\C$ and the indicated independent translates. Both
+leaf rules restore the reserved singletons as above.
+
+\begin{proof}[Proof of Theorem~\ref{thm:high}]
+The files in \code{certificates/orbits/} give the two critical
+counts for every remaining format, using a single tree for coincident
+counts. The check \code{code/orbit\_audit.py} enumerates the required
+roots from \eqref{eq:cutoff} and the direct supplement. It verifies
+$2\,830$ roots, $8\,332$ internal nodes and $12\,513$ applications
+of the prefix test at leaves. The other $1\,479$ leaves require
+$1\,045$ distinct minors after sharing, with the following counts
+by exterior degree after duality.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Degree & 3 & 4 & 5 & 6\\
+\midrule
+Distinct minors & 183 & 331 & 409 & 122\\
+\bottomrule
+\end{tabular}
+\end{center}
+The records in \code{minors.txt} specify matrices by a deterministic
+integer sequence, row lists and determinant residues. The full
+encoding appears in \code{notes/orbit-audit.md}. The independent
+program \code{code/orbit\_verify.cpp} verifies these minors, including
+the invertibility of each $G$, by exact arithmetic. The complete
+integer replay is recorded in \code{logs/orbit-integer.log}.
+Induction up each tree proves the two required ranks. The critical
+rank argument and Theorem~\ref{thm:large} finish the proof.
+\end{proof}

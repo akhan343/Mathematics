@@ -1,0 +1,148 @@
+\section{Additional factors in the repeated-row construction}
+\label{sec:more-modes}
+
+The binary factor in Theorem~\ref{thm:pencil-transfer} can be
+replaced by a product of factors if we replace equal pairs of rows
+by larger groups.  Write $C$ for the tensor product of these factors,
+$A=\dim C$, and $g$ for one plus the sum of their side lengths minus
+one per factor.  Thus $g$ is the dimension of the affine rank-one
+cone in $C$ and $2\le g\le A$.
+
+\begin{theorem}\label{thm:more-modes}
+Take the factors of $C$ followed by sides $P,Q,n$, and put
+$b=P+Q+g-3$, $M=APQ$.  Suppose
+\[
+ 500A(A+18)\le P\le Q\le2P,\qquad n\ge500,\qquad
+ 0.4P\le h:=\left\lfloor\frac{M}{n+b}\right\rfloor\le P-107A .
+\]
+Then $\dim W^+=r(n+b)$ for every $2\le r\le\lfloor nM/(n+b)\rfloor$
+at general choices.  In particular this gives the divergence conclusion
+under the original identifiability hypothesis.  For instance one may
+take $3\times N\times N\times (2N)$ for $N\ge31500$.
+\end{theorem}
+
+\begin{proof}
+Keep the distinguished labels and the coefficient slots of
+Section~\ref{sec:pencil-transfer}.  The vectors $\beta_s$ are now
+general simple tensors in $C$.  Every set of at most $A$ is independent
+since the simple tensors span $C$ and the finitely many open conditions
+can be intersected.  The tangent in a used column $v_s$ is described
+as before with $\mathbb R^2\otimes u_s$ replaced by
+$T_{\beta_s}\otimes u_s$.  In a slot sending dimensions let $d_0$
+be the number of repeated rows, each used by a group of $A$ labels.
+Put $B_0=A(g-2)$.  The debit for $l$ labels is now
+\[
+  d_0(l+B_0).
+\]
+Indeed, the $l$ vectors in an unused column are independent.  In
+a used column reduce modulo $\beta_s\otimes\mathbb R^P$.  Each
+repeated row other than the row of $s$ gives $A-1$ dimensions
+instead of $A$, losing one.  If $s$ belongs to such a group,
+its own row gives $A-1$ dimensions, since the whole group is a
+basis.  Its nominal contribution in the quotient was
+$(g-1)+(A-1)$, including the tangent of $\beta_s$ and the other
+centres.  Thus this column loses $d_0+g-2$ in total instead of
+$d_0$.  There are $A d_0$ such columns, giving the debit above.
+
+For the grouped labels take
+$\alpha_j=e_\delta+t^2\lambda_j e_{\rho_*}$ with all
+$\lambda_j$ distinct.  For an ungrouped label $s$ the previous
+first-order shift sends one copy of $\beta_s$ to its designated
+recipient in each repeated row: expand $\beta_s$ in that group's
+basis, subtract those lifts and divide by $t$.
+In a grouped column $s$ against a different group $I$, expand
+$\beta_s=\sum_{j\in I} c_j\beta_j$.  The second-order subtraction
+sends $\sum_{j\in I}(\lambda_s-\lambda_j)c_j\beta_j$ to $\rho_*$,
+a nonzero vector.  At the row of $s$ itself, expand an arbitrary
+$z\in T_{\beta_s}$ in the basis of its own group.  The same
+subtraction now applies the diagonal map with entries
+$\lambda_s-\lambda_j$ to $z$ in this basis.  Its kernel is exactly
+the centre line and its image avoids that line.  We therefore receive
+$g-1$ new dimensions there.  All grouped columns together send
+$d_0(A d_0+B_0)$ dimensions to their common recipient.
+
+We detail the numerical changes to the allocation.  Use the same
+two classes, $h_i$, $d_i$, $K$, $\lambda$, $R$ and $s_i$ as in
+Section~\ref{sec:pencil-transfer}.  A sender now has $h_i+B_0$
+units of size $d_i$, and $A d_i+B_0$ of these must be sent
+together.  The demands become
+\[
+  C_i=K-bh_i+d_i(h_i+B_0)-s_i .
+\]
+Here $B_0\le0.002P$, $b\le3.01P$, $\lambda/n<1+b/n\le0.007P$,
+$R<3.02P$, and the even allocation of spare capacity in the second
+class gives $s_i\le0.05P$.  Thus $C_i\ge h$ outside the distinguished
+slots, since $20h-2b-0.05P\ge h$.  In the rounding modulo twenty use
+$U=(\lfloor n/2\rfloor-2)(h+B_0)$.  The same bounds
+$0.48h\le J_i\le0.52h$ for ordinary slots follow from
+$B_0/h\le0.005$.  Also $0\le F_i\le1.2P$, since
+$C_i\le20(h+2+B_0)+R$, and $F_i\ge0.009P$ outside $a,c$.
+The circular matching therefore works unchanged, with at most five
+senders of size twenty and three of size one per recipient.
+In particular the common delivery fits because
+$A d_i+B_0\le A(A+18)\le0.002P$.
+
+For independence in a recipient reserve the same fresh rows as
+before and at most $103A$ fresh columns for all incoming groups.
+The margin $P-h\ge107A$ suffices.  At the fresh rows of a receiving
+slot the initial tangent contribution is still at most one line
+per cell.  At fresh grouped columns the additional directions were
+just proved independent, including modulo the centres.  At the
+distinguished slots the second derivative still uses a new row and
+column simultaneously.  It remains to place the grouped centres
+from slots sending nothing to this recipient.  An arbitrary common
+row slice now needs image of dimension at least $A$.  The free
+centres number at least
+\[
+ (n-1)(h-20A-2)-1.72P>AP .
+\]
+Indeed $n\ge10A$ by $n\ge500$ for $A\le 50$, and otherwise by
+$n>M/P-b\ge (A-1)Q-P-A+3$.  Thus the quotient argument with $P$
+row slices suffices.  Simple tensors in each row slice span it,
+even with the product structure imposed on $C$.
+The open conditions and the final rank calculation are as in
+Theorem~\ref{thm:pencil-transfer}.
+\end{proof}
+
+\begin{corollary}\label{cor:three-large}
+For every integer $t\ge7875$, the format and rank
+\[
+ (3,4t,4t,8t+2),\qquad r=24t^2+3t-2
+\]
+are generically complex identifiable and satisfy the tail lower bound
+of Theorem~\ref{thm:chart}.  In particular the mean is infinite.
+\end{corollary}
+\begin{proof}
+Put $A=g=3$, $P=Q=4t$, $n=8t+2$.  Here $b=8t$, $h=3t-1$,
+and $4t\ge31500=500A(A+18)$.  Both bounds on $h$ in
+Theorem~\ref{thm:more-modes} hold.  The parameter bound is
+$R=24t^2+3t-1$, since
+\[
+ \Pi=3(4t)^2(8t+2)=R(16t+2)+10t+2 .
+\]
+The full test at $R$ gives nondefectivity there by the rescaled
+frame calculation.  The complex Segre has nondegenerate Gauss map
+as above, and $R(m+1)\le\Pi$.  Hence
+\cite[Theorem 1.5]{MM} gives identifiability at $r=R-1$.
+The full test at $r$ now gives the asserted tail bound.
+\end{proof}
+
+For comparison, the excess
+$r+\lceil r/s\rceil(m+1-s)-\Pi/s$ in the test of
+\cite[Proposition 17]{Pullagurla} and \cite[Section 4]{Zero}
+is respectively
+\[
+ 2t-2,\quad 3t,\quad 3t,\quad 3t-2
+\]
+for the four choices of the side $s$.  Each is positive.  Moreover
+$\Pi-r(m+1)=26t+4$, whereas reducing any side by one reduces this
+spare dimension by at least $\Pi/(8t+2)-r=48t^2-r>26t+5$.
+Even the weaker rank test then exceeds the ambient dimension.
+Further reductions cannot restore the full test since
+$\Pi/(m+1)$ is nondecreasing in each side.  The reduced-format count
+in \cite[Theorem 2]{BBV} fails as well, since
+$(r-2)(16t-6)>(4t-2)^2(8t)$.
+Finally $R<8(16t-1)^2$ and $(r+2m-1)(m+1)>\Pi$ exclude
+\cite[Theorem 20 and Corollary 22]{Pullagurla}.  This comparison is
+with the explicit sufficient conditions, without asserting that other
+specializations of the earlier methods are impossible.

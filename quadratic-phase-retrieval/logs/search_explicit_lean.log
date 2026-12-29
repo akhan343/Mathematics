@@ -1,0 +1,41 @@
+ℹ [18309/18342] Replayed FR11.HopfPath
+info: lean/FR11/HopfPath.lean:284:0: 'FR11.Hopf.System.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18311/18342] Replayed FR11.HopfBlocks
+info: lean/FR11/HopfBlocks.lean:385:0: 'FR11.Hopf.three_blocks_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfBlocks.lean:386:0: 'FR11.Hopf.three_blocks_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18313/18342] Replayed FR11.HopfFour
+info: lean/FR11/HopfFour.lean:242:0: 'FR11.Hopf.Four.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfFour.lean:243:0: 'FR11.Hopf.Four.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18315/18342] Replayed FR11.HopfTriples
+info: lean/FR11/HopfTriples.lean:263:0: 'FR11.Hopf.Perturbation.collide_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfTriples.lean:264:0: 'FR11.Hopf.three_rows_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18317/18342] Replayed FR11.HopfMatrices
+info: lean/FR11/HopfMatrices.lean:126:0: 'FR11.Hopf.Four.retrieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfMatrices.lean:127:0: 'FR11.Hopf.Four.eight_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfMatrices.lean:128:0: 'FR11.Hopf.Four.seven_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18327/18342] Replayed FR11.HopfCounting
+info: lean/FR11/HopfCounting.lean:97:0: 'FR11.Hopf.Generic.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfCounting.lean:98:0: 'FR11.Hopf.Generic.exists_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18329/18342] Replayed FR11.HopfGeneric
+info: lean/FR11/HopfGeneric.lean:136:0: 'FR11.Hopf.Generic.retrieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfGeneric.lean:137:0: 'FR11.Hopf.Generic.feasible_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfGeneric.lean:138:0: 'FR11.Hopf.Generic.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfGeneric.lean:139:0: 'FR11.Hopf.Generic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfGeneric.lean:140:0: 'FR11.Hopf.Generic.with_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18331/18342] Replayed FR11.HopfPositive
+info: lean/FR11/HopfPositive.lean:92:0: 'FR11.Hopf.Generic.convert_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfPositive.lean:93:0: 'FR11.Hopf.Generic.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfPositive.lean:94:0: 'FR11.Hopf.Generic.positive_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfPositive.lean:95:0: 'FR11.Hopf.Generic.upper_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18333/18342] Replayed FR11.HopfSharp
+info: lean/FR11/HopfSharp.lean:120:0: 'FR11.Hopf.Generic.too_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfSharp.lean:121:0: 'FR11.Hopf.Generic.invariant_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18339/18342] Replayed FR11.HopfInterpolation
+info: lean/FR11/HopfInterpolation.lean:168:0: 'FR11.Hopf.Digits.independent_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfInterpolation.lean:170:0: 'FR11.Hopf.Digits.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18341/18342] Built FR11.HopfExplicit (1.3s)
+info: lean/FR11/HopfExplicit.lean:66:0: 'FR11.Hopf.Generic.explicit_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfExplicit.lean:67:0: 'FR11.Hopf.Generic.explicit_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfExplicit.lean:68:0: 'FR11.Hopf.Generic.explicit_retrieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FR11/HopfExplicit.lean:69:0: 'FR11.Hopf.Generic.explicit_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18342 jobs).

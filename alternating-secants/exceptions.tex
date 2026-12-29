@@ -1,0 +1,185 @@
+\section{Tangent spaces and the four exceptional upper bounds}
+\label{sec:exceptional-upper}
+
+We give direct proofs of the upper bounds in the four classical cases
+\cite{AOP,CGG,BDG}. The proofs use the column variations of a frame,
+which also give a convenient formal description of the intrinsic
+affine tangent space.
+
+\subsection{An affine chart calculation}
+Put $V=\mathbb C^N$ and $F(v)=v_1\wedge\cdots\wedge v_p$ for an
+$N\times p$ matrix of columns. Write $v[\ell\leftarrow y]$ for
+replacement of column $\ell$ by $y$. Define
+\[
+ T(v)=\left\langle F(v[\ell\leftarrow y])\mid
+            1\leq \ell\leq p,\ y\in V\right\rangle.
+\]
+
+\begin{lemma}\label{lem:affine-tangent}
+Suppose $p\geq 1$ and $z=F(v)\ne0$. If $U$ is the column span of $v$,
+the Zariski tangent space at $z$ to the affine closure of the decomposable
+cone equals
+\[
+ T(v)=\left(\bigwedge^{p-1}U\right)\wedge V,
+ \qquad \dim T(v)=p(N-p)+1.
+\]
+\end{lemma}
+\begin{proof}
+Multilinearity gives $T(v)=\operatorname{im}dF_v$.
+Expanding $p-1$ vectors of $U$ in the columns of $v$ kills all terms
+with repetition. This proves the exterior formula. For a coordinate
+verification, let $A$ be a $p\times p$ matrix of column coefficients,
+$B$ a $p$-row restriction of $v$ and $y'$ the same restriction of $y$.
+The determinants with one column replaced in $BA$ form the vector
+\[
+ \operatorname{adj}(BA)y'
+ =\operatorname{adj}(A)\operatorname{adj}(B)y'.
+\]
+Thus the replacements for $vA$ are linear combinations of those for
+$v$, with coefficients independent of the selected rows. This argument
+also applies to singular $A$. Extend the columns of $v$ to a basis of $V$.
+A basis of $T(v)$ consists of $F(v)$ and the $p(N-p)$ single
+replacements by complementary basis vectors. Dual coordinate products
+separate these exterior basis vectors.
+
+Choose linear forms $\rho_j$ satisfying $\rho_j(v_i)=\delta_{ij}$.
+Let $\Delta$ be their alternating product and let the $(a,j)$ entry of
+$G$ be the same alternating product with $\rho_j$ replaced by the $a$th
+ambient coordinate form. These are linear functions on $\bigwedge^p V$.
+For a frame $w$ form $A_{ij}=\rho_j(w_i)$. Then
+$\Delta(F(w))=\det A$. Cramer's rule gives
+\[
+   G(F(w))=w\operatorname{adj}(A)^{\mathsf T},
+   \qquad F(G(F(w)))=\Delta(F(w))^{p-1}F(w).
+\]
+Consequently $F\circ G-\Delta^{p-1}\operatorname{id}$ vanishes on
+the cone and its closure. At $z$ we have $\Delta(z)=1$ and $G(z)=v$.
+On differentiating along any Zariski tangent vector $h$ we find
+\[
+ h=dF_v(dG_z h)-d(\Delta^{p-1})_z(h)z\in T(v).
+\]
+Conversely the derivative of any equation vanishing on the cone
+kills the image of $dF_v$ by the polynomial chain rule.
+\end{proof}
+
+\subsection{Generic frames}
+In the rest of this section take the matrices of frames over the
+rational function field in all their entries. Every selection of $N$
+distinct columns from their concatenation is a basis, since its
+determinant specializes to $1$. By the generic Jacobian formula the
+dimension sought is the dimension of the sum of the spaces $T(v)$.
+A sublist of distinct frames has the generic rank for that shorter list.
+Indeed its minors involve only variables in the selected frames, and
+renaming variables and passing to a larger rational function field
+preserve nonvanishing.
+
+\begin{proposition}\label{prop:three-seven}
+For $(p,N,s)=(3,7,3)$ the affine secant dimension is at most $34$.
+\end{proposition}
+\begin{proof}
+For each $i\in\{1,2,3\}$ choose a nonzero covector killing the two
+frames other than $i$. Such a covector exists because the two frames
+have at most six columns. Its restriction to the $i$th frame is nonzero,
+as the three frames together span. The resulting covectors are independent
+by evaluation on the three frames. Their exterior product kills every
+one-column replacement in every frame, since the two unchanged columns
+have evaluations supported in the same coordinate. The tangent span
+therefore has dimension at most $35-1=34$.
+\end{proof}
+
+\subsection{A common overlap calculation}
+For $p$-column matrices $w,u$ write
+\[
+ D(w,u)=\sum_{\ell=1}^p F(w[\ell\leftarrow u_\ell]).
+\]
+
+\begin{lemma}\label{lem:block-variations}
+Suppose $(p,m)=(4,2)$ or $(3,3)$. Let $v_1,\ldots,v_m$ be frames
+with column spans $U_1,\ldots,U_m$. Suppose $w=\sum_i u_i$ and every
+column of $u_i$ belongs to $U_i$. Then
+\[
+ D(w,u_a)-D(w,u_b)\in T(w)\cap\sum_i T(v_i)
+ \qquad(1\leq a,b\leq m).
+\]
+\end{lemma}
+\begin{proof}
+Membership in $T(w)$ follows from the definition. In the multilinear
+expansion, record each term by a word $r$ of length $p$ on $m$ letters,
+choosing block $r(j)$ in position $j$. The coefficient of a word is
+$|r^{-1}(a)|-|r^{-1}(b)|$.
+For four positions and two letters the words of type $(2,2)$ cancel.
+For three positions and three letters the words of type $(1,1,1)$
+cancel. Every surviving word has at least $p-1$ factors in a single
+$U_i$ and therefore belongs to $T(v_i)$.
+\end{proof}
+
+\begin{proposition}\label{prop:two-overlaps}
+For $(p,N,s)=(4,8,3)$ and $(3,9,4)$ the affine secant dimension
+is at most $50$ and $74$, respectively.
+\end{proposition}
+\begin{proof}
+Write $N=mp$. Designate one of the $m+1$ frames by $w$ and the others
+by $v_1,\ldots,v_m$. The latter give a direct sum decomposition
+$V=\bigoplus_i U_i$. Let $u_i$ be the projection of $w$ onto $U_i$
+column by column. Fix $b=1$ in Lemma~\ref{lem:block-variations}.
+The $m-1$ differences for $a\ne1$ are independent. Indeed, for each such
+$a$, use the basis formed by $w$ and the blocks other than $a$ to choose
+linear forms dual to $w$ and vanishing on those other blocks. Applied to
+$u_i$ they give the identity for $i=a$ and zero otherwise. Their exterior
+product takes value $p$ on $D(w,u_a)$ and zero on the other variations.
+The dimension bound is therefore $(m+1)d-(m-1)$, as claimed.
+\end{proof}
+
+\subsection{A fourth frame in dimension eight}
+\begin{proposition}\label{prop:four-eight}
+For $(p,N,s)=(4,8,4)$ the affine secant dimension is at most $64$.
+\end{proposition}
+\begin{proof}
+Designate the first frame by $w$ and label the others $v_1,v_2,v_3$.
+For each pair $i<j$ set $B=[v_i\ v_j]$ and $b=\det B$. Write
+$\operatorname{adj}(B)w$ as two successive blocks $P_i,P_j$ of four
+rows each and put $u_i=v_iP_i$, $u_j=v_jP_j$. Then
+$bw=u_i+u_j$, identically in the entries. The frames $u_i,u_j$ depend
+on the pair. By Lemma~\ref{lem:block-variations} and $T(bw)\subseteq T(w)$,
+\[
+ H_{ij}=D(bw,u_i)-D(bw,u_j)
+       \in T(w)\cap\bigl(T(v_1)+T(v_2)+T(v_3)\bigr).
+\]
+These three vectors have polynomial entries. To prove independence over
+the generic field it suffices to exhibit one specialization where three
+linear tests give a nonsingular matrix. This avoids any assumption on
+the orbit of a general ordered quadruple.
+
+Specialize $w$ to $\binom{I_4}{0}$ and $v_i$ to
+$\binom{\operatorname{diag}(r_i)}{I_4}$, where the three slope vectors
+are constant zero, constant one and $(2,3,4,5)$, respectively.
+For $1\leq a\leq 3$, test $a$ takes the first four coordinate covectors
+in order and replaces the $a$th by the $(4+a)$th. Put
+$g_a=r_{i,a}-r_{j,a}$ for $1\leq a\leq4$. Here $b=\prod_{a=1}^4 g_a$
+by block elimination. At position $(4+a,a)$ the entries of $u_i$ and
+$u_j$ sum to zero and their weighted sum with weights $r_{i,a},r_{j,a}$
+equals $b$. Hence they equal $b/g_a$ and $-b/g_a$. Only replacement
+in position $a$ contributes to test $a$, giving $2b^4/g_a$.
+For column order $12,13,23$ the test matrix and its determinant are
+\[
+ \begin{pmatrix}
+ -2&-207360000&-663552\\
+ -2&-138240000&-331776\\
+ -2&-103680000&-221184
+ \end{pmatrix},
+ \qquad \det=7644119040000.
+\]
+The three differences are therefore independent over the generic field.
+By Proposition~\ref{prop:two-overlaps} the last three frames contribute
+at most $50$ dimensions. Adding $T(w)$ increases this by at most
+$17-3$, giving the bound $64$.
+\end{proof}
+
+In Lean, \texttt{Four.overlap\_mem} proves the intersection statement.
+The lemma \texttt{Four.map\_probe} shows that the determinant commutes
+with coefficient maps. Exact rational arithmetic proves nonvanishing
+in \texttt{Four.exists\_probe}. The generic independence step is
+\texttt{Four.overlap\_independent}. The four final upper bounds are
+\texttt{secRank\_373\_le}, \texttt{secRank\_483\_le},
+\texttt{secRank\_394\_le} and \texttt{secRank\_484\_le}
+in namespace \texttt{TR31}.

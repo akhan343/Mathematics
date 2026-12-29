@@ -1,0 +1,112 @@
+ℹ [5270/5572] Replayed TR31.BinaryLeaf
+info: lean/TR31/BinaryLeaf.lean:70:0: 'TR31.Binary.slot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6908/7186] Replayed TR31.Stationary
+info: lean/TR31/Stationary.lean:370:0: 'TR31.Stationary.General.prefix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Stationary.lean:371:0: 'TR31.Stationary.General.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Stationary.lean:372:0: 'TR31.Stationary.General.independent_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Stationary.lean:373:0: 'TR31.Stationary.General.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6918/7186] Replayed TR31.StationaryPolynomial
+info: lean/TR31/StationaryPolynomial.lean:346:0: 'TR31.Stationary.Polynomial.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryPolynomial.lean:347:0: 'TR31.Stationary.Polynomial.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryPolynomial.lean:348:0: 'TR31.Stationary.Polynomial.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6920/7186] Replayed TR31.StationaryExterior
+info: lean/TR31/StationaryExterior.lean:328:0: 'TR31.Stationary.Exterior.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:329:0: 'TR31.Stationary.Exterior.orbit_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:330:0: 'TR31.Stationary.Exterior.maximal_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:331:0: 'TR31.Stationary.Exterior.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/StationaryExterior.lean:332:0: 'TR31.Stationary.Exterior.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7058/7186] Replayed TR31.TransferLinear
+info: lean/TR31/TransferLinear.lean:158:0: 'TR31.Transfer.base_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7060/7186] Replayed TR31.Orbit
+info: lean/TR31/Orbit.lean:153:0: 'TR31.Orbit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7066/7186] Replayed TR31.TransferRank
+info: lean/TR31/TransferRank.lean:113:0: 'TR31.Transfer.Good.augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferRank.lean:114:0: 'TR31.Transfer.exists_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7076/7186] Replayed TR31.BinarySound
+info: lean/TR31/BinarySound.lean:143:0: 'TR31.Binary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7078/7186] Replayed TR31.BinaryGood
+info: lean/TR31/BinaryGood.lean:106:0: 'TR31.Binary.good_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7133/7186] Replayed TR31.OrbitEnough
+info: lean/TR31/OrbitEnough.lean:42:0: 'TR31.Stationary.General.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/OrbitEnough.lean:71:0: 'TR31.Orbit.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7136/7218] Replayed TR31.TransferShift
+info: lean/TR31/TransferShift.lean:141:0: 'TR31.Transfer.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferShift.lean:142:0: 'TR31.Transfer.Shared.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7138/7218] Replayed TR31.Transfer
+info: lean/TR31/Transfer.lean:130:0: 'TR31.Transfer.Good.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Transfer.lean:131:0: 'TR31.Transfer.Good.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/Transfer.lean:132:0: 'TR31.Transfer.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7140/7218] Replayed TR31.TransferJoin
+info: lean/TR31/TransferJoin.lean:57:0: 'TR31.Transfer.projection_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferJoin.lean:58:0: 'TR31.Transfer.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7142/7218] Replayed TR31.OrbitCut
+info: lean/TR31/OrbitCut.lean:146:0: 'TR31.Orbit.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/OrbitCut.lean:147:0: 'TR31.Orbit.reverse_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7144/7218] Replayed TR31.TransferBasic
+info: lean/TR31/TransferBasic.lean:146:0: 'TR31.Transfer.star_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferBasic.lean:147:0: 'TR31.Transfer.faces_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7148/7218] Replayed TR31.TransferStar
+info: lean/TR31/TransferStar.lean:121:0: 'TR31.Transfer.star_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7150/7218] Replayed TR31.TransferStandard
+info: lean/TR31/TransferStandard.lean:117:0: 'TR31.Transfer.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/TransferStandard.lean:118:0: 'TR31.Transfer.costandard' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7161/7218] Replayed TR31.BinaryDual
+info: lean/TR31/BinaryDual.lean:108:0: 'TR31.Binary.dual_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7163/7218] Replayed TR31.NodeTangent
+info: lean/TR31/NodeTangent.lean:216:0: 'TR31.Node.masks_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/NodeTangent.lean:217:0: 'TR31.Node.tangent_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7169/7218] Replayed TR31.OrbitLimit
+info: lean/TR31/OrbitLimit.lean:131:0: 'TR31.Orbit.Good.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7171/7218] Replayed TR31.OrbitDegenerate
+info: lean/TR31/OrbitDegenerate.lean:129:0: 'TR31.Orbit.mixed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7177/7218] Replayed TR31.NodeCoordinate
+info: lean/TR31/NodeCoordinate.lean:207:0: 'TR31.Node.masks_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/NodeCoordinate.lean:208:0: 'TR31.Node.masks_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/NodeCoordinate.lean:209:0: 'TR31.Node.masks_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7179/7218] Replayed TR31.NodeValid
+info: lean/TR31/NodeValid.lean:75:0: 'TR31.Node.valid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7181/7218] Replayed TR31.FourBlockMasks
+info: lean/TR31/FourBlockMasks.lean:127:0: 'TR31.FourBlock.valid_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/FourBlockMasks.lean:128:0: 'TR31.FourBlock.valid_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7183/7218] Replayed TR31.OrbitPromote
+info: lean/TR31/OrbitPromote.lean:104:0: 'TR31.Orbit.tangent_promotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7185/7218] Replayed TR31.NodePromoteBasic
+info: lean/TR31/NodePromoteBasic.lean:88:0: 'TR31.Node.fits_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7187/7218] Replayed TR31.NodeOrdinary
+info: lean/TR31/NodeOrdinary.lean:146:0: 'TR31.Node.lower.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7189/7218] Replayed TR31.NodeDual
+info: lean/TR31/NodeDual.lean:77:0: 'TR31.Node.lower.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7191/7218] Replayed TR31.NodeWidth
+info: lean/TR31/NodeWidth.lean:86:0: 'TR31.Node.sizes_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/NodeWidth.lean:87:0: 'TR31.Node.Independent.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7193/7218] Replayed TR31.OrbitPrefix
+info: lean/TR31/OrbitPrefix.lean:133:0: 'TR31.Orbit.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7195/7218] Replayed TR31.NodePromote
+info: lean/TR31/NodePromote.lean:98:0: 'TR31.Node.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7197/7218] Replayed TR31.NodePrefix
+info: lean/TR31/NodePrefix.lean:55:0: 'TR31.Node.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7199/7218] Replayed TR31.FourBlockStop
+info: lean/TR31/FourBlockStop.lean:53:0: 'TR31.FourBlock.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/FourBlockStop.lean:54:0: 'TR31.FourBlock.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7203/7218] Replayed TR31.OrbitFund
+info: lean/TR31/OrbitFund.lean:76:0: 'TR31.Orbit.fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7205/7218] Replayed TR31.NodeNumeric
+info: lean/TR31/NodeNumeric.lean:94:0: 'TR31.Node.numeric_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7207/7218] Replayed TR31.NodeAxis
+info: lean/TR31/NodeAxis.lean:179:0: 'TR31.Node.split_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/NodeAxis.lean:180:0: 'TR31.Node.split_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7209/7218] Replayed TR31.NodeNormal
+info: lean/TR31/NodeNormal.lean:182:0: 'TR31.Node.canonical_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7211/7218] Replayed TR31.NodePair
+info: lean/TR31/NodePair.lean:177:0: 'TR31.Node.pair_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/NodePair.lean:178:0: 'TR31.Node.copair_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7213/7218] Replayed TR31.NodeRules
+info: lean/TR31/NodeRules.lean:137:0: 'TR31.Node.star_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/NodeRules.lean:138:0: 'TR31.Node.face_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7215/7218] Replayed TR31.NodeSplit
+info: lean/TR31/NodeSplit.lean:141:0: 'TR31.Node.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7217/7218] Built TR31.FourBlockStep (2.7s)
+info: lean/TR31/FourBlockStep.lean:133:0: 'TR31.FourBlock.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/FourBlockStep.lean:134:0: 'TR31.FourBlock.verified_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/FourBlockStep.lean:135:0: 'TR31.FourBlock.run_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7218 jobs).

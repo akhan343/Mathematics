@@ -1,0 +1,12 @@
+Tue Dec 29 04:09:49 EST 2026
+Lean export TR31.BinarySound TR31.Word TR31.ForestRules TR31.Forest TR31.FirstMinor -- TR31.Binary.sound TR31.Word.word_sound TR31.Forest.rules TR31.Forest.extra TR31.Forest.prove TR31.Integral.preserved TR31.Integral.existsUnique_first
+ 6350385 337674296 build/recheck/export-rules.jsonl
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 45925 declarations with no errors
+Tue Dec 29 04:12:36 EST 2026
+status 0

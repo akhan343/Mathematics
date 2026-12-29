@@ -1,0 +1,391 @@
+\section{An integral chain proof of the classical real lower bounds}
+\label{sec:fan}
+
+For comparison with the new upper bounds, we give a
+self-contained proof of the following known thresholds
+\cite[Theorem~5.1]{WX}. It works directly with finite integral
+chains and so also supplies a formal verification of the lower
+bound ten in both real dimensions considered here.
+
+\begin{theorem}\label{thm:fan}
+For $r=2^s$ with $s\ge1$,
+\[
+ \mR(r+1)=2r+1,\qquad \mR(r+2)=2r+2.
+\]
+In particular $\mR(d)\ge10$ for every $d\ge6$.
+\end{theorem}
+
+\begin{proof}
+We prove the lower bounds for continuous symmetric maps
+$B:\R^d\times\R^d\to\R^k$ that are odd in each input and
+nonzero whenever both inputs are nonzero. Fix $m<d$.
+All chains below are formal integer combinations of ordered
+lists of vertices. A list of length $j+1$ is a $j$-simplex.
+We use the alternating deletion boundary $\partial$ and write
+$a$ for the antipodal map on vertices and its induced chain map.
+
+\smallskip
+\noindent\emph{Fine chains.}
+We use chains $h_0,\ldots,h_m$ of respective dimensions
+$0,\ldots,m$ such that $h_0$ is a single point and
+\[
+ C_i=h_i-(-1)^i a h_i,\qquad
+ \partial h_{i+1}=C_i,\qquad \partial C_i=0.
+\]
+All vertices can be kept in $3^{-m}\le\|x\|_\infty\le1$ and
+all simplex diameters made arbitrarily small. Here are details.
+Begin with $h_0=[e_1]$. At step $i$ the vertices use only the
+first $i+1$ coordinates and have norm at least $3^{-i}$.
+Send $x$ along $(1-t)x+t e_{i+2}$, $0\le t\le1$.
+The norm is at least $\max((1-t)3^{-i},t)\ge3^{-i-1}$.
+For consecutive time slices $f,g$ use the prism operator
+\[
+ P_{f,g}[x_0,\ldots,x_j]=
+ \sum_{u=0}^j(-1)^u
+ [f x_0,\ldots,f x_u,g x_u,\ldots,g x_j].
+\]
+Deleting vertices gives $\partial P+P\partial=g_*-f_*$.
+Subtract the sum of the prisms on $C_i$ from the cone at the
+last vertex on the final constant image of $C_i$. The boundary
+is $C_i$ by telescoping, since $C_i$ is a cycle, of augmentation
+zero in dimension zero. The next cycle identity follows from
+$a^2=1$. For a requested diameter $\epsilon$, construct the
+earlier chains with diameter below $\epsilon/2$ and use a mesh
+below $\epsilon/4$ in time. The speed is at most two, proving
+the asserted fineness.
+
+\smallskip
+\noindent\emph{An integral product.}
+For simplices $u,v$ of dimensions $i,j$ define the product of
+vertices by $[x]\times[y]=[(x,y)]$. In positive total dimension
+set
+\[
+ u\times v=(u_0,v_0)*\big((\partial u)\times v
+                              +(-1)^i u\times(\partial v)\big),
+\]
+where $x*$ prepends $x$ to each list. Extend bilinearly, taking
+the product with the empty simplex to be zero. In this product
+formula we use zero boundary on vertices. The expression in
+parentheses is a cycle by induction and $\partial^2=0$,
+of augmentation zero in dimension zero. The cone identity thus
+gives the product boundary formula. Induction in the same formula
+shows that swapping the two vertex coordinates sends $u\times v$
+to $(-1)^{ij}v\times u$. The product also commutes with maps on
+each vertex set. All its vertices belong to the product of the
+two original vertex sets. For positive even $i$ and any integral
+$i$-chain $h$, every swap-invariant integral cochain takes an
+even value on $h\times h$. Cross terms come in equal pairs.
+For a simplex times itself the two terms inside the cone are
+interchanged by the swap, which fixes the cone point.
+
+\smallskip
+\noindent\emph{Signed cochains.}
+Label $(x,y)$ by the index of a largest absolute coordinate
+of $B(x,y)$, with its sign. Break ties by the least index.
+Labels belong to $\{\pm1,\ldots,\pm k\}$. They are unchanged
+by swapping inputs and negated by negating either input.
+On the compact product of our shells, the map $B/\|B\|_\infty$
+is uniformly continuous. Thus for sufficiently fine chains no
+product simplex contains opposite labels. Indeed those labels
+would require opposite values $1,-1$ in the same coordinate of
+the normalized output. This applies also to products involving
+$C_i$. We evaluate cochains on the lists of labels.
+
+For such lists define $P_0$ to count a positively labelled
+vertex. For $j\ge1$ put
+\[
+ P_j(u)=
+ \begin{cases}
+ P_{j-1}(\partial u),&\text{if the largest absolute label is positive
+ in sign},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Write $Q_j(u)=P_j(-u)$, where $-u$ here negates every label.
+Then $D_j=P_j+(-1)^j Q_j$ satisfies
+\[
+ D_0([x])=1,\qquad D_j(u)=P_{j-1}(\partial u)\quad(j\ge1).
+\]
+In fact $D_{j-1}(\partial u)=0$ by induction, using zero
+augmentation of an edge boundary initially. Thus the identity
+holds also when the largest absolute label has negative sign.
+Both $P_j,Q_j$ vanish if all absolute labels are at most $j$.
+To see this inductively, either no absolute label $j$ occurs,
+or all copies of $j$ have a common sign. In the first case both
+cochains of degree $j-1$ vanish on the faces. In the second
+case the one corresponding to the opposite sign vanishes on
+every face, by definition on faces containing $j$ in absolute
+value and by induction on the other faces. The identity
+$D_{j-1}(\partial u)=0$ gives the claim for both signs.
+
+\smallskip
+\noindent\emph{Counting.}
+Write $p_{ij},q_{ij},t_{ij}$ for the values of
+$P_{i+j},Q_{i+j},D_{i+j}$ on $h_i\times h_j$. We have
+$t_{00}=1$ and, for $i+j>0$,
+\begin{align*}
+ t_{ij}
+ &=p_{i-1,j}+(-1)^i q_{i-1,j}
+       +(-1)^i\big(p_{i,j-1}+(-1)^j q_{i,j-1}\big),
+\end{align*}
+omitting terms with negative indices. This follows by applying
+$P_{i+j-1}$ to the product boundary. Modulo two it is Pascal's
+recurrence, giving $t_{ij}\equiv\binom{i+j}{i}\pmod2$.
+
+Assume $m\ge r$. The binomial coefficient
+$\binom{2r-1}{r-1}$ is odd, since modulo two
+$(1+x)^{2r-1}=1+x+\cdots+x^{2r-1}$. By swap symmetry at
+$(r-1,r)$ and evenness of $r$,
+\[
+ p_{rr}+q_{rr}=t_{rr}=2(p_{r-1,r}+q_{r-1,r})\equiv2\pmod4.
+\]
+But $p_{rr}$ is even by the diagonal product argument. Hence
+$p_{rr}\ne q_{rr}$. Vanishing of the cochains above the label
+range now forces $k\ge2r+1$.
+
+If $m\ge r+1$ and $k\le2r+1$, the cochain $D_{2r+1}$
+vanishes on $h_{r+1}\times C_r$. Its value is
+\[
+ P_{2r}(C_r\times C_r)=2(p_{rr}-q_{rr}),
+\]
+by the product boundary formula and the two odd symmetries.
+This contradicts the inequality just proved, so $k\ge2r+2$.
+Taking $m=d-1$ and applying Lemma~\ref{lem:tests} gives the
+required lower bounds. Real polynomial multiplication in
+dimension $r+1$ and paired complex multiplication in dimension
+$r+2$ give equality as in Section~\ref{sec:model}.
+\end{proof}
+
+\subsection{Restrictions to two nested subspaces}\label{sec:rankrect}
+
+A feature of the chain proof is useful when some forms have a
+large common kernel. Write $B(x,y)=(x^\top A_jy)_j$ and assume
+the real symmetric matrices $A_j$ retrieve on $\R^d$.
+For $U\subset V$ subspaces, write $\langle B(V,U)\rangle$
+for the span of all vectors $B(x,y)$ with $x\in V$ and $y\in U$.
+
+\begin{theorem}\label{thm:rectangle}
+Let $r=2^s$ with $s\ge1$, and suppose
+$\dim U\ge r+1$ and $\dim V\ge r+2$. Then
+\[
+ \dim\langle B(V,U)\rangle\ge 2r+2.
+\]
+Consequently if $T:\R^m\to\R^t$ is surjective and $TB$ vanishes
+on $V\times U$, then $m\ge 2r+2+t$.
+\end{theorem}
+
+\begin{proof}
+Take $r+2$ independent vectors in $V$, the first $r+1$ in $U$.
+Use their coordinates for the fine chains with $m$ in that
+construction set equal to $r+1$. Each $h_i$ for $i\le r$ has its
+vertices in $U$, and $h_{r+1}$ has its vertices in $V$.
+Use coordinates on the output span in the statement, extending
+the coordinate functionals linearly to all outputs.
+The resulting map remains nonzero on the product of the two
+shells in $V\times U$. It remains symmetric wherever both orders
+are used. The count proving $p_{rr}\ne q_{rr}$ uses only products
+in $U\times U$. Its last application to $h_{r+1}\times C_r$ requires
+only $V\times U$. Thus the same argument proves the claimed
+dimension bound. For the last assertion the span lies in $\ker T$.
+\end{proof}
+
+The argument controls the actual range, in addition to the span.
+
+\begin{corollary}\label{cor:rect-range}
+Under the same hypotheses, $B(V,U)$ meets every output subspace
+$W$ of codimension less than $2r+2$ in a nonzero vector. If
+$m=2r+2$ then $B(V,U)=\R^m$. In this case a stability estimate
+$\|B(x,y)\|^2\ge c\|x\|^2\|y\|^2$ with Euclidean norms and
+$c>0$ implies, for every unit coefficient vector $a\in\R^m$,
+\[
+ \sup_{\substack{x\in V,\ y\in U\\ \|x\|=\|y\|=1}}
+ \left| x^\top \left(\sum_j a_j A_j\right)y\right|
+ \ \ge\sqrt{c}.
+\]
+\end{corollary}
+
+\begin{proof}
+If the intersection is trivial, passing to the quotient by $W$
+gives a map nonzero on the product of shells used in the preceding
+proof, with too few coordinates. When $m=2r+2$ take $W$ to be
+any line and rescale a preimage. In particular write $a=B(x,y)$.
+Then $a^\top B(x,y)=1$ and $c\|x\|^2\|y\|^2\le1$, so normalizing
+$x,y$ gives the estimate.
+\end{proof}
+
+Call $t$ output combinations independent if their coefficient
+vectors are independent, so they give a surjective $T$ as above.
+Say that they kill $K$ if $TB(x,y)=0$ for every $x\in\R^d$
+and $y\in K$. This means that the recombined matrices have $K$
+in their common kernel.
+
+\begin{theorem}\label{thm:recursive}
+Suppose $r=2^s$, $s\ge1$, and $d\ge r+2$. If $t$ independent
+output combinations kill a subspace $K$, then
+\begin{align*}
+ m&\ge 2r+2+t &&\text{if }\dim K\ge r+1,\\
+ m&\ge 2r+1+t &&\text{if }\dim K\ge r\text{ and }t<\mR(d-r).
+\end{align*}
+In the first line it suffices that the sum of the ranks of the
+$t$ recombined matrices be at most $d-r-1$.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:rectangle} to $V=\R^d$ and $U=K$ for the
+first assertion. Intersecting kernels costs at most the sum of
+the ranks in codimension. For the second assertion it remains
+to consider $\dim K=r$. On a complement $W$ to $K$, the polar map
+$TB$ cannot be nonsingular by the definition of $\mR(d-r)$.
+Choose nonzero $z,w\in W$ with $TB(w,z)=0$. If $z,w$ are
+independent put $v=w$. Otherwise $TB(z,z)=0$ and we take any
+$v\in W$ independent of $z$. Then for
+\[
+ U=K+\R z,\qquad V=U+\R v
+\]
+the space $\langle TB(V,U)\rangle$ has dimension at most one.
+Indeed it is generated by $TB(z,z)$ and $TB(v,z)$, one of which
+vanishes. Thus $\dim\langle B(V,U)\rangle\le m-t+1$, giving
+the result by Theorem~\ref{thm:rectangle}.
+\end{proof}
+
+\begin{corollary}\label{cor:restricted}
+The following minima are sharp subject to the stated conditions.
+\begin{enumerate}
+\item In dimension $r+2$ with $r=2^s$, $s\ge1$, requiring even
+one rank-one matrix raises the minimum from $2r+2$ to $2r+3$.
+\item In dimensions seven and eleven, requiring two independent
+output combinations killing a common subspace of codimension two
+gives minima twelve and twenty respectively.
+\item For $r=2^s$ with $s\ge2$, in both dimensions $r+3$ and
+$r+4$ the minimum is $2r+4$ if three independent output
+combinations must kill a common $r$-space.
+\end{enumerate}
+Every upper bound here is attained with the indicated forms
+among the measured coordinates themselves.
+\end{corollary}
+
+\begin{proof}
+The first two lower bounds follow from the first line of
+Theorem~\ref{thm:recursive}. In the first case real polynomial
+multiplication has the rank-one constant output $x_0^2$.
+For the second case use Proposition~\ref{prop:colbrook}
+and Theorem~\ref{thm:quintic}. The cubic construction measures
+the real and imaginary parts of $f_0^2$, the quintic construction
+those of $x_5^2$. In both cases the corresponding complex input
+coordinate is free on the prescribed hyperplane. Its kernel has
+codimension two, and the two scalar polar forms are independent.
+
+In the third case $\mR(d-r)\ge5$ by Theorem~\ref{thm:fan}.
+Apply the second line of Theorem~\ref{thm:recursive} with $t=3$.
+For the matching upper bound put $n=r/4+1$ and take
+$k=2n$ and $2n-4$ scalar rows in Proposition~\ref{prop:generic}.
+The three coordinates of the first quaternionic block kill
+$\ker A_1$, of real dimension at least $4n-4=r$. For the
+dimension $4n-1$ version restrict to a hyperplane containing
+an $r$-space in this kernel, for example
+$\operatorname{Re}(A_1X)=0$. The count is $8n-4=2r+4$.
+\end{proof}
+
+The first line of Theorem~\ref{thm:recursive} also holds with
+$\dim K=r$ if $t\le d-r-2$ and there is $z\notin K$ with
+$TB(z,z)=0$. Indeed $U=K+\R z$ lies in the kernel $V$ of
+$x\mapsto TB(x,z)$, and $\dim V\ge d-t\ge r+2$. These subspaces
+meet the hypotheses of Theorem~\ref{thm:rectangle}. For example,
+if $d\ge r+3$, a single indefinite combination of rank at most
+$d-r$ therefore forces $m\ge 2r+3$. Its quadratic form vanishes
+somewhere on a segment between vectors on which the signs differ.
+No point of this segment can lie in the matrix kernel, since the
+endpoints would then be proportional modulo the kernel.
+
+In particular a putative eleven-row solution in dimension seven
+can have neither two rank-one rows nor a triple supported on
+three common coordinates after a change of basis. A ten-row
+solution could have neither a matrix of rank at most two nor an
+indefinite matrix of rank three among its nontrivial linear
+combinations. These conclusions apply without imposing any
+model on the remaining measurements. They leave the unrestricted
+problem open.
+
+\subsection{An exact recursion for a reflection}\label{sec:reflection}
+
+The preceding restrictions concern ranks. A different restriction
+arises if the span of the forms is required to be invariant under
+a reflection of one coordinate. We give the exact cost in terms of
+the unrestricted minimum one dimension lower.
+
+\begin{theorem}\label{thm:reflection}
+Let $p\ge3$ and $R(s,x)=(-s,x)$ on $\R\times\R^p$. The least
+number of retrieving measurements for which some linear output
+operator $E$ satisfies
+\[
+ E B(u,v)=B(Ru,Rv)\qquad\text{for all }u,v
+\]
+is $\mR(p)+p$. In particular the least number with this symmetry
+in dimension seven is sixteen.
+\end{theorem}
+
+\begin{proof}
+More generally, suppose $U$ is a $p$-space and $z\ne0$.
+If $E$ fixes all of $B(U,U)$ and negates all of $B(U,z)$, its
+$+1$ eigenspace has dimension at least $\mR(p)$ by restriction
+and its $-1$ eigenspace has dimension at least $p$ by injectivity
+of $x\mapsto B(x,z)$. The two eigenspaces intersect trivially.
+Apply this to $U=\{0\}\times\R^p$ and $z=(1,0)$.
+
+For the converse let $P$ be a symmetric nonsingular bilinear map
+on $\R^p$ with $k=\mR(p)$ outputs. Then $k>p$ by
+Theorem~\ref{thm:fan}, using the largest power of two below $p$.
+There exists $a\in\R^k$ outside $\{P(x,x):x\in\R^p\}$. Indeed,
+choose $N=kp^2+1$ targets with their $Nk$ coordinates algebraically
+independent over the rationals. If all had preimages, their entries
+would belong to a field generated by at most $kp^2+Np<Nk$ reals
+from the coefficients and preimages, which is impossible.
+
+Use the map
+\[
+ B((s,x),(t,y))=\big(P(x,y)+st a,\; s y+t x\big)
+\]
+and negate the last $p$ outputs for $E$. At a zero with $st\ne0$,
+the second component gives $y/t=-x/s$, and the first would give
+$P(x/s,x/s)=a$. If just one scalar is zero the corresponding input
+vanishes by the second component. If both are zero use the
+nonsingularity of $P$. Thus the construction attains the count.
+\end{proof}
+
+For the sharp sixteen-row example one can take an explicit $a$.
+Identify the six fixed coordinates with the real and imaginary
+coefficient lists of a complex quadratic. Use complex polynomial
+multiplication for $P$ and the polynomial $z$ for $a$. A square
+with zero constant coefficient has zero coefficient at degree one,
+so $z$ is missed. This gives integer matrices.
+
+\begin{theorem}\label{thm:pairsign}
+In dimension seven, if $R$ instead negates the first two
+coordinates and fixes the other five, the least number subject
+to the equivariance condition in Theorem~\ref{thm:reflection}
+is fifteen.
+\end{theorem}
+
+\begin{proof}
+Write $U$ for the fixed five-space and $Z$ for the negated
+two-space. As before the fixed output space has dimension at least
+$\mR(5)=9$. The space $N=\ker(E+I)$ contains $B(U,Z)$. Its
+dimension is at least five, as $B(\cdot,z)$ embeds $U$ linearly
+into $N$ whenever $z\in Z$ is nonzero. If it were five these
+linear maps would have nonzero determinant for every such $z$ in
+fixed bases. The determinant changes sign between $z$ and $-z$,
+contradicting connectedness of $Z\setminus\{0\}$. Thus $\dim N\ge6$.
+
+For equality identify the signal with the polynomial
+\[
+ f(z)=a+bz+cz^2+dz^4,\quad
+ a=x_2+i x_3,\quad b=x_0+i x_1,\quad c=x_4+i x_5,\quad d=x_6 .
+\]
+Take the coefficient of degree eight of $f^2$, which is real,
+and both parts of the coefficients of degrees zero through six.
+There is no degree-seven term. The corresponding polar
+measurements determine the polynomial product, so the map
+is nonsingular. The input sign change substitutes $-z$ for $z$,
+hence acts by negating precisely the odd coefficients in the
+output.
+\end{proof}

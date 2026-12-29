@@ -1,0 +1,340 @@
+\section{Four modes with one binary factor}\label{sec:pencil-transfer}
+
+We use one mode for coefficients and keep a matrix pencil in the
+remaining three modes.  The distribution of points among coefficient
+slots and the use of a limiting span follow the method of
+\cite[Sections 5, 7 and 8]{Pullagurla}.  Our specialization identifies
+several disjoint pairs of rows of the pencil.  Each such pair releases
+one dimension at \emph{every} column occupied by a point in the slot.
+We can send these dimensions to different slots and control the number
+of senders at each recipient.
+
+\begin{theorem}\label{thm:pencil-transfer}
+In format $2\times P\times Q\times n$, assume
+\[
+ 10^4\le P\le Q\le 2P,\qquad n\ge 500,\qquad
+ \frac{2P}{5}\le h:=\left\lfloor\frac{2PQ}{n+P+Q-1}\right\rfloor
+       \le P-250 .
+\]
+For every $2\le r\le\lfloor 2nPQ/(n+P+Q-1)\rfloor$ the space
+$W^+$ has dimension $D=r(n+P+Q-1)$ for general choices.
+In particular the divergence conclusion holds at each of these ranks
+satisfying the original generic identifiability hypothesis.
+\end{theorem}
+
+Two consequences, in increasing order of the last three sides, are
+\begin{align*}
+ &2\times p\times q\times l,\qquad 10^4\le p\le q\le l\le 2p,\\
+ &2\times p\times q\times l,\qquad
+ 1000\le p\le q,\quad q\ge10^4,\quad q\le l\le q+p-1000 .
+\end{align*}
+In the first line take $n=l$, $P=p$, $Q=q$.  Before taking the
+floor the quotient lies between $p/2$ and $4p^2/(5p-1)$, by
+monotonicity in $q$ and $l$.  In the second line take $n=p$, $P=q$,
+$Q=l$.  The quotient is at least $2q/3$ and falls short of $q$ by
+\[
+ \frac{q(p+q-l-1)}{p+q+l-1}>\frac{999}{4}.
+\]
+This includes $2\times p\times N\times N$ for every
+$1000\le p\le N$ and $N\ge10^4$.
+
+\subsection{The two distinguished labels}
+Work over $\mathbb R$.  Put
+\[
+ A=\mathbb R^n,\qquad
+ B=\mathbb R^2\otimes\mathbb R^P\otimes\mathbb R^Q,\qquad
+ M=2PQ,\qquad b=P+Q-1.
+\]
+We call a coordinate copy $e_i\otimes B$ a slot.  In $B$ write
+$[\beta,u,v]=\beta\otimes u\otimes v$ and use the words row and
+column for the $P$- and $Q$-dimensional modes.  Write $T_y$ for the
+affine tangent space to the rank-one cone in $B$ at $y$.  Its dimension
+is $b+1$.  In a product chart $G$ of projective directions, with
+$G(0)=y$, put
+\[
+ y'=DG(0)w,\qquad y''=D^2G(0)[w,w],\qquad
+ y'''=D^3G(0)[w,w,w].
+\]
+Take distinct slots $a,c$ and the collision path
+$(e_a+z e_c)\otimes G(zw)$.  The other $r-2$ points have the form
+$\alpha_j\otimes y_j$.  We regard $a,c$ as two distinguished labels,
+and the $j$ as ordinary labels.  Set
+$S=\langle y,y',y_j\ (3\le j\le r)\rangle$.
+The space $W^+$ is spanned by $A\otimes S$, the ordinary spaces
+$\alpha_j\otimes T_{y_j}$, and the following vectors, with $x$ ranging
+over the chart directions:
+\begin{align*}
+ & e_a\otimes DG(0)x,\\
+ & e_c\otimes DG(0)x+e_a\otimes D^2G(0)[w,x],\\
+ & \tfrac12 e_c\otimes y''+\tfrac16 e_a\otimes y''' .
+\end{align*}
+Indeed the mixed derivatives in the $A$ directions give
+$A\otimes y'$ modulo $A\otimes y$.  The last vector is the cubic
+coefficient.
+
+The lists used below include the following distinguished space in slot $i$:
+\[
+ H_i=
+ \begin{cases}
+  T_y+\langle y''\rangle & i=a\text{ or }i=c,\\
+  \langle y,y'\rangle & \text{otherwise}.
+ \end{cases}
+\]
+The required dimensions are $b+2$ and $2$, respectively.
+Suppose polynomial vectors in the span for nonzero parameter have, in
+the limit, ordinary contributions $e_i\otimes L_i$ containing all the
+ordinary centre lines $e_i\otimes y_j$ in every slot.
+Suppose also that $L_i+H_i$ is direct with the required dimensions.
+Then the rank in the limit is at least
+$\sum_i\dim(L_i+H_i)$.  To see this, first include the ordinary
+contributions and the two lines of $y,y'$ in each slot.  In slot $a$
+the first family adds $b-1$ dimensions.  Taking $x=w$ in the second
+family adds $e_a\otimes y''$ modulo the vectors already available.
+In the projection to slot $c$, the second family adds $b-1$
+dimensions and the cubic adds one more.  This accounts for both
+distinguished spaces, regardless of the slot-$a$ components of these
+last lifts.  A nonzero minor in the limit stays nonzero for small
+nonzero parameter.
+
+\subsection{Moving dimensions by repeated rows}
+Assign each ordinary label to an initial slot $\delta$, with
+$\alpha_j(0)=e_\delta$.  Ordinarily its contribution is $T_{y_j}$
+in $\delta$ and the centre line $\langle y_j\rangle$ elsewhere.
+A slot with $h_i$ labels, counting the distinguished ones, therefore
+has nominal dimension $r+bh_i$.
+
+Let slot $\delta$ have only ordinary labels.  Write its $l$ points as $y_s=[\beta_s,u_s,v_s]$, numbered locally from $1$ to $l$.
+Take pairwise nonproportional binary vectors $\beta_s$, independent
+columns $v_s$, and independent rows subject to the identifications
+\[
+  u_{2j-1}=u_{2j}=w_j \qquad (1\le j\le d_\delta),
+  \qquad 2d_\delta\le l .
+\]
+Here $d_\delta$ counts pairs, independently of the order of the tensor.
+Write $d_0=d_\delta$ in this local calculation.  Complete the columns
+to a basis.  In each of the $Q-l$ unused columns the tangent sum
+is the span of the $\beta_s\otimes u_s$, of dimension $l$ since the
+two binary vectors at a common row are independent.  In column $v_s$
+it is
+\[
+ \beta_s\otimes\mathbb R^P+
+ \mathbb R^2\otimes u_s+
+ \langle\beta_j\otimes u_j:1\le j\le l\rangle.
+\]
+Modulo the first summand, all $l-d_0$ distinct rows occur.  Thus the
+total dimension is
+\[
+ (Q-l)l+l(P+l-d_0)=l(b+1)-l d_0 .
+\]
+The same count with $d_0=0$ applies to ordinary labels in a slot
+containing a distinguished label.
+
+We now move the lost dimensions to other slots.  A recipient is
+always different from the sender.  For $s>2d_0$ choose arbitrary
+recipients $\rho(s)$ and set
+$\alpha_s=e_\delta+t e_{\rho(s)}$.  For the first $2d_0$ labels
+choose a single recipient $\rho_*$ and put
+\[
+ \alpha_{2j-1}=e_\delta,\qquad
+ \alpha_{2j}=e_\delta+t^2 e_{\rho_*}.
+\]
+When $d_0=0$ keep all coefficients equal to $e_\delta$ instead.
+For $s>2d_0$ and each $j\le d_0$, write
+$\beta_s=x\beta_{2j-1}+z\beta_{2j}$.  At $[\beta_s,w_j,v_s]$
+we can subtract the corresponding lifts in the three tangent spaces:
+\begin{align*}
+ t^{-1}\big(&\alpha_s\otimes[\beta_s,w_j,v_s]
+ -x\alpha_{2j-1}\otimes[\beta_{2j-1},w_j,v_s]\\
+ &\hspace{35mm}-z\alpha_{2j}\otimes[\beta_{2j},w_j,v_s]\big)
+ \longrightarrow e_{\rho(s)}\otimes[\beta_s,w_j,v_s].
+\end{align*}
+The expression is polynomial after cancellation.
+
+For $s\le2d_0$, let $j_0=\lceil s/2\rceil$.  At row $w_{j_0}$,
+the binary vector of the other member of the pair occurs in both
+tangent spaces at column $v_s$.  Subtract its lifts and divide by
+$\pm t^2$ to get that vector in $\rho_*$.  At row $w_j$ with $j\ne j_0$
+use the same relation as in the preceding display but divide by
+$t^2$ instead of $t$.  The binary vector obtained in $\rho_*$ is
+$-z\beta_{2j}$ for odd $s$ and $x\beta_{2j-1}$ for even $s$.
+Both coefficients are nonzero by nonproportionality.  For every $s$
+these operations give $d_0$ vectors, one per repeated row, in addition
+to the centre at $v_s$.  At a repeated centre row the two binary
+directions are independent.  Hence one slot sends $l$ units of size
+$d_0$ each, one unit per column, with the first $2d_0$ units sent
+together.  All slots use the same parameter $t$.
+
+\subsection{Balancing the dimensions}
+Take $r=\lfloor nM/(n+b)\rfloor$, since deleting ordinary labels
+preserves independence of a full set of columns.  Let
+\[
+ K=M-r,\qquad \lambda=nK-rb,\qquad R=K-hb .
+\]
+Here $h=\lfloor r/n\rfloor$,
+$0\le\lambda<n+b$ and $0\le R<b+\lambda/n$ by
+$K=br/n+\lambda/n$.  The inequalities of the theorem imply
+$b\le3P$ and $n+b\le 10P$.
+
+Give $\lfloor n/2\rfloor$ slots $h$ labels each, including slots
+$a,c$ with their distinguished labels.  Call these slots the first
+class.  Distribute the remaining labels over the second class with
+$h_i\in\{h,h+1,h+2\}$, possible since $r-nh<n$.
+Use $d_a=d_c=0$, $d_i=1$ for the other first-class slots and
+$d_i=20$ for the second class.  Allocate the spare dimension
+$\lambda$ as evenly as possible among the second class, giving
+nonnegative integers $s_i$ of sum $\lambda$, zero in the first
+class and at most $0.05P$ in the second.  After sending its own
+units, slot $i$ must receive
+\[
+ C_i=K-bh_i+d_i h_i-s_i
+\]
+dimensions to finish at dimension $M-s_i$.  Thus
+$\sum_i C_i=\sum_i d_i h_i$.
+For $a,c$ the requirement is $R$, for the other first-class slots
+it is $R+h$, and in the second class it lies between
+$20h-2b-0.05P$ and $20(h+2)+R$.  In particular all requirements are
+nonnegative.
+
+First determine how many units of size one each slot receives.
+Let $U=(\lfloor n/2\rfloor-2)h$ be the supply.  Choose
+$J_a,J_c$ to be the least nonnegative residues of $C_a,C_c$
+modulo $20$.  At all other slots prescribe $J_i\equiv C_i\pmod{20}$
+and take $J_i$ within $20$ of $(U-J_a-J_c)/(n-2)$ with
+$\sum_i J_i=U$.  This is possible by rounding down in the specified
+congruence classes and then adding $20$ at a subset of slots, since
+$\sum_i C_i\equiv U\pmod{20}$.  As $n\ge500$ and $h\ge4000$, these
+ordinary requirements satisfy
+\[
+ 0.48h\le J_i\le0.52h\quad(i\ne a,c).
+\]
+They fit since $C_i\ge h$ for these slots.  The remaining demand
+is $F_i=(C_i-J_i)/20$ units of size twenty.  The preceding estimates,
+including $R<b+\lambda/n\le3.02P$, give
+\[
+ 0\le F_i\le1.2P,\qquad F_i\ge0.009P\ \ (i\ne a,c).
+\]
+
+Here are details ensuring that the prescribed deliveries can be
+made with few senders per recipient.  Apply the following construction
+separately to the supplies and demands of units of each size.
+Let $u_i,v_i$ denote the numbers sent and received at slot $i$ in
+one construction.  Their common total $T$ is greater than $10P$,
+and $0\le u_i,v_i\le1.2P$.  Arrange the slots so the partial sums
+of $u_i-v_i$ remain in $[-1.2P,1.2P]$, each time choosing a remaining
+term of sign opposite to the current sum when it is nonzero.
+On a circle of circumference $T$ lay out consecutive half-open
+intervals of integer lengths $u_i$, and in the same order a second
+partition of lengths $v_i$, starting the second at $3P$ instead of
+zero.  Match corresponding unit cells.  The starting points of the
+two intervals of a given slot differ, before reduction modulo $T$,
+by between $1.8P$ and $4.2P$.  Its intervals are disjoint, as required.
+Each nonzero supply has length at least $0.4P$.  Consequently each
+recipient meets at most five senders of size twenty and at most
+three senders of size one, by counting complete supply intervals
+between two endpoint intervals.
+
+Every nonzero supply can send its first $2d_i$ units together.
+Indeed, if it contains a complete recipient interval other than
+those of $a,c$, that interval has length at least $0.009P\ge40$.
+Otherwise its cells meet at most four recipient intervals, including
+the two possible endpoint intervals.  One intersection then has
+length at least $0.1P$.  Assign the paired labels to that recipient
+and assign the remaining labels arbitrarily according to the
+matching.  This finishes the allocation.
+
+\subsection{Independence in each slot}
+For a given slot, the ordinary list consists of its initial
+tangent sum, all ordinary centres from other slots, and the incoming
+vectors computed above.  Its span is the $L_i$ used at the start
+of the proof.  The required count in the full list including $H_i$
+is $M-s_i$ by construction.  We verify this count separately in
+each slot.  The choices are simultaneous because they impose
+nonempty open minor conditions on the same real parameter space.
+Indeed all binary, row and column vectors are free variables subject
+only to the stated row identifications.  The prescribed ranks
+and nonproportionalities are open conditions.  A finite product
+of nonzero polynomials cannot vanish identically.  Thus in testing
+one slot we may specialize the other senders' parameters without
+requiring their own lists to be independent at that specialization.
+
+Fix a slot.  Use coordinate rows and columns for its initial ordinary
+points, subject to the prescribed row identifications.  Reserve two
+new indices in each mode for the distinguished space.  Choose the
+centre at the first new row and column and take a direction changing
+both to the second new indices, leaving the binary vector fixed.
+The same two indices and the same distinguished data can be reserved
+in advance for every slot test, varying only the ordinary labels.
+If the slot is $a$ or $c$, the tangent count with one extra single
+label adds $b+1$ dimensions since there are no repeated rows in
+those slots.  Take the centre binary line distinct from all initial
+ones.  The second derivative then adds the new cell at the second
+pair of indices.  In all other slots the centre and first derivative
+are simply two independent vectors on the unused indices.
+
+For each incoming sender with $d_0$ repeated rows, include also
+all its paired centres, whether or not its paired units arrive
+here.  Reserve $d_0+1$ fresh rows per sender, the $d_0$ repeated rows
+and one extra row for the centres of its received unpaired units.
+Reserve $2d_0$ fresh columns per sender for all its paired labels.
+The bounds on the numbers of senders require at most
+$5\cdot21+3\cdot2$ rows and $5\cdot40+3\cdot2$ columns in addition
+to the initial $h_i\le P-248$ and the two distinguished indices.
+All these choices fit.
+
+For one such sender place its paired labels in their reserved columns.
+Every received unpaired unit uses its extra row for its centre and
+its repeated rows for the transferred vectors.  Use distinct
+coordinate columns within this sender, keeping the paired columns
+reserved, but allowing overlap with initial columns and other
+senders' columns.  This is possible since $h_i\le Q$ for every
+sender.  At a fresh row in any column the already chosen initial
+and distinguished spaces are supported in at most a single binary
+line per cell, the line of the corresponding initial or distinguished
+centre.  There is no such contribution at the reserved paired
+columns.  Choose the sender's binary lines different from all the
+initial and distinguished ones.  Thus every received unpaired unit,
+with its centre, adds $d_0+1$ dimensions.  At a paired column the
+independence is exactly the one verified in the repeated-row
+calculation.  Different senders use disjoint fresh rows.
+
+For a sender with no received units here, its paired centres still
+have to be included.  There are ample unrestricted centres left:
+from the other $n-1$ slots each has at least $h-42$ unpaired ordinary
+labels, and at most $0.52P+1.2P$ labels in total have supplied units
+to this slot.  Hence more than $2P$ unrestricted lines remain after
+setting aside all paired centres.  Until these centres have been
+included the codimension $C$ still available is therefore at least
+$2P$ by the balanced count.  Modulo the current sum, a general row
+slice $\mathbb R^2\otimes u\otimes\mathbb R^Q$ has image of dimension
+at least $C/P\ge2$ since $P$ such slices span $B$.  Its simple tensors
+span that slice, so a general pair of centres with this common row
+adds two dimensions.  Do this for each unplaced pair.  The remaining
+unrestricted simple tensors span $B$ and can be added one at a time
+up to the required dimension.  Restrictions such as distinct binary
+lines and independent columns hold simultaneously by the same open
+minor argument.
+
+All lists attain dimension $M-s_i$.  The limiting span argument
+gives $\dim W^+\ge nM-\lambda=r(n+b)$, which is the number of
+defining columns.  This proves Theorem~\ref{thm:pencil-transfer}.
+
+\begin{remark}
+The binary factor excludes the reduced-format hypothesis of the
+original higher-rank theorem.  However, in $2\times p\times p\times p$
+for $p\ge10^4$, much of the divergence range already follows from
+\cite[Proposition 17]{Pullagurla}.  Write
+$R=\lfloor 2p^3/(3p-1)\rfloor$.  Taking the binary mode for coefficients,
+that proposition requires
+\[
+ r+\lceil r/2\rceil(3p-3)\le p^3
+\]
+and independence of $\lceil r/2\rceil$ general affine tangent spaces
+in $p\times p\times p$.  The displayed count implies
+$\lceil r/2\rceil(3p-2)\le p^3$, so this independence follows
+from \cite[Theorem 4.4]{Lickteig} by Terracini's lemma.
+The count holds through $R-1$, and also at $R$ when $R$ is even or
+$2p^3-R(3p-1)\ge3p-3$.  Thus for this family the potential gain in
+the divergence conclusion over that split is at the remaining odd top
+ranks, subject to generic identifiability.  Theorem~\ref{thm:pencil-transfer}
+proves the full cubic test throughout the stated range.
+\end{remark}

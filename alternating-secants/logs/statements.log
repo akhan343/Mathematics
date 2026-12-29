@@ -1,0 +1,211 @@
+Tue Dec 29 05:43:57 EST 2026
+@[reducible] def TR31.Rows : ℕ → (N : ℕ) → Set (Finset (Fin N)) :=
+fun p N => Set.powersetCard (Fin N) p
+@[reducible] def TR31.Wedge : ℕ → ℕ → Type :=
+fun p N => ↥(⋀[ℂ]^p (Fin N → ℂ))
+@[reducible] def TR31.Param : ℕ → ℕ → ℕ → Type :=
+fun p N s => Fin s × Fin N × Fin p
+def TR31.plucker : (p N : ℕ) → Wedge p N ≃ₗ[ℂ] ↑(Rows p N) → ℂ :=
+fun p N => (Module.Basis.exteriorPower p (Pi.basisFun ℂ (Fin N))).equivFun
+def TR31.cone : (p N : ℕ) → Set (Wedge p N) :=
+fun p N => Set.range ⇑(exteriorPower.ιMulti ℂ p)
+def TR31.coneSums : (p N : ℕ) → ℕ → Set (Wedge p N) :=
+fun p N s => {z | ∃ u, (∀ (j : Fin s), u j ∈ cone p N) ∧ ∑ j, u j = z}
+def MvPolynomial.zariskiClosure.{u_1, u_2, u_3} : (k : Type u_1) →
+  {K : Type u_2} →
+    {σ : Type u_3} → [inst : Field k] → [inst_1 : Field K] → [Algebra k K] → ClosureOperator (Set (σ → K)) :=
+fun k {K} {σ} [Field k] [Field K] [Algebra k K] =>
+  ClosureOperator.ofPred (fun S => MvPolynomial.zeroLocus K (MvPolynomial.vanishingIdeal k S))
+    (fun S => ∃ I, MvPolynomial.zeroLocus K I = S) ⋯ ⋯ ⋯
+def MvPolynomial.vanishingIdeal.{u_1, u_2, u_3} : (k : Type u_1) →
+  {K : Type u_2} →
+    [inst : Field k] → [inst_1 : Field K] → [Algebra k K] → {σ : Type u_3} → Set (σ → K) → Ideal (MvPolynomial σ k) :=
+fun k {K} [Field k] [Field K] [Algebra k K] {σ} V =>
+  { carrier := {p | ∀ x ∈ V, (MvPolynomial.aeval x) p = 0}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def TR31.secant : (p N : ℕ) → ℕ → Set (↑(Rows p N) → ℂ) :=
+fun p N s => (MvPolynomial.zariskiClosure ℂ) (⇑(plucker p N) '' coneSums p N s)
+def TR31.secantDim : ℕ → ℕ → ℕ → WithBot ℕ∞ :=
+fun p N s => ringKrullDim (MvPolynomial ↑(Rows p N) ℂ ⧸ MvPolynomial.vanishingIdeal ℂ (secant p N s))
+def ringKrullDim.{u_1} : (R : Type u_1) → [CommSemiring R] → WithBot ℕ∞ :=
+fun R [CommSemiring R] => Order.krullDim (PrimeSpectrum R)
+def TR31.expectedDim : ℕ → ℕ → ℕ → ℕ :=
+fun p N s => min (N.choose p) (s * (p * (N - p) + 1))
+def TR31.predictedDim : ℕ → ℕ → ℕ → ℕ :=
+fun p N s =>
+  match p, N, s with
+  | 3, 7, 3 => 34
+  | 4, 8, 3 => 50
+  | 4, 8, 4 => 64
+  | 3, 9, 4 => 74
+  | x, x_1, x_2 => expectedDim p N s
+def TR31.FourExceptionConjecture : Prop :=
+∀ (p N s : ℕ), 3 ≤ p → 2 * p ≤ N → 1 ≤ s → secantDim p N s = ↑(predictedDim p N s)
+def TR31.minorMatrix : {p N s : ℕ} → {R : Type} → (Param p N s → R) → Fin s → ↑(Rows p N) → Matrix (Fin p) (Fin p) R :=
+fun {p N s} {R} x j I => Matrix.of fun a b => x (j, (Set.powersetCard.ofFinEmbEquiv.symm I) a, b)
+def TR31.pluckerSum : (p N s : ℕ) → ↑(Rows p N) → MvPolynomial (Param p N s) ℂ :=
+fun p N s I => ∑ j, (minorMatrix MvPolynomial.X j I).det
+def TR31.polynomialMap : {K ι σ : Type} → [inst : Field K] → (ι → MvPolynomial σ K) → (σ → K) → ι → K :=
+fun {K ι σ} [Field K] F x i => (MvPolynomial.aeval x) (F i)
+def TR31.jacobian : {ι σ K : Type} → [inst : Field K] → (ι → MvPolynomial σ K) → Matrix ι σ (MvPolynomial σ K) :=
+fun {ι σ K} [Field K] F => Matrix.of fun i j => (MvPolynomial.pderiv j) (F i)
+def TR31.genericJacobian : {ι σ K : Type} →
+  [inst : Field K] → (ι → MvPolynomial σ K) → Matrix ι σ (FractionRing (MvPolynomial σ K)) :=
+fun {ι σ K} [Field K] F => (jacobian F).map ⇑(algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K)))
+def TR31.tangentMatrix : {p N s : ℕ} →
+  {R : Type} → [CommRing R] → (Param p N s → R) → Matrix (↑(Rows p N)) (Param p N s) R :=
+fun {p N s} {R} [CommRing R] x =>
+  Matrix.of fun I t =>
+    ((minorMatrix x t.1 I).updateCol t.2.2 fun a =>
+        if (Set.powersetCard.ofFinEmbEquiv.symm I) a = t.2.1 then 1 else 0).det
+def TR31.secRank : ℕ → ℕ → ℕ → ℕ :=
+fun p N s => (genericJacobian (pluckerSum p N s)).rank
+def TR31.wedgeTangent : {p : ℕ} →
+  {E : Type} →
+    [inst : AddCommGroup E] →
+      (K : Type) → [inst_1 : Field K] → [inst_2 : Module K E] → (Fin p → E) → Submodule K ↥(⋀[K]^p E) :=
+fun {p} {E} [AddCommGroup E] K [Field K] [Module K E] v =>
+  Submodule.span K (Set.range fun t => (exteriorPower.ιMulti K p) (Function.update v t.1 t.2))
+def TR31.zariskiTangent : {K ι : Type} → [inst : Field K] → [Fintype ι] → Set (ι → K) → (ι → K) → Submodule K (ι → K) :=
+fun {K ι} [Field K] [Fintype ι] S y =>
+  { carrier := {v | ∀ f ∈ MvPolynomial.vanishingIdeal K S, directional y v f = 0}, add_mem' := ⋯, zero_mem' := ⋯,
+    smul_mem' := ⋯ }
+def TR31.criticalLow : ℕ → ℕ → ℕ :=
+fun p N => N.choose p / (p * (N - p) + 1)
+def TR31.criticalHigh : ℕ → ℕ → ℕ :=
+fun p N => (N.choose p + p * (N - p)) / (p * (N - p) + 1)
+@plucker_wedge : ∀ {p N : ℕ} (v : Fin p → Fin N → ℂ) (I : ↑(Rows p N)),
+  (plucker p N) ((exteriorPower.ιMulti ℂ p) v) I =
+    (Matrix.of fun a b => v b ((Set.powersetCard.ofFinEmbEquiv.symm I) a)).det
+plucker_coneSums : ∀ (p N s : ℕ), ⇑(plucker p N) '' coneSums p N s = Set.range (polynomialMap (pluckerSum p N s))
+secant_eq_closure : ∀ (p N s : ℕ),
+  secant p N s = (MvPolynomial.zariskiClosure ℂ) (Set.range (polynomialMap (pluckerSum p N s)))
+secantDim_eq_trdeg : ∀ (p N s : ℕ),
+  secantDim p N s = ↑(Cardinal.toNat (Algebra.trdeg ℂ ↥(Algebra.adjoin ℂ (Set.range (pluckerSum p N s)))))
+@trdeg_eq_rank : ∀ {K σ ι : Type} [inst : Field K] [Fintype σ] [CharZero K] [Fintype ι] (F : ι → MvPolynomial σ K),
+  Cardinal.toNat (Algebra.trdeg K ↥(Algebra.adjoin K (Set.range F))) = (genericJacobian F).rank
+secantDim_eq_secRank : ∀ (p N s : ℕ), secantDim p N s = ↑(secRank p N s)
+secantDim_isGreatest : ∀ (p N s : ℕ),
+  ∃ x,
+    secantDim p N s = ↑(tangentMatrix x).rank ∧ ∀ (y : Param p N s → ℂ), (tangentMatrix y).rank ≤ (tangentMatrix x).rank
+@jacobianAt_pluckerSum : ∀ {p N s : ℕ} (x : Param p N s → ℂ), jacobianAt (pluckerSum p N s) x = tangentMatrix x
+@zariskiTangent_wedge : ∀ {p N : ℕ},
+  0 < p →
+    ∀ (v : Fin p → Fin N → ℂ),
+      (exteriorPower.ιMulti ℂ p) v ≠ 0 →
+        zariskiTangent (secant p N 1) ((plucker p N) ((exteriorPower.ιMulti ℂ p) v)) =
+          Submodule.map (↑(plucker p N)) (wedgeTangent ℂ v)
+@zariskiTangent_wedge_finrank : ∀ {p N : ℕ},
+  0 < p →
+    ∀ (v : Fin p → Fin N → ℂ),
+      (exteriorPower.ιMulti ℂ p) v ≠ 0 →
+        Module.finrank ℂ ↥(zariskiTangent (secant p N 1) ((plucker p N) ((exteriorPower.ιMulti ℂ p) v))) =
+          p * (N - p) + 1
+secRank_one : ∀ (p N : ℕ), 0 < p → p ≤ N → secRank p N 1 = p * (N - p) + 1
+secRank_le_expected : ∀ (p N s : ℕ), 0 < p → p ≤ N → secRank p N s ≤ expectedDim p N s
+secantDim_of_critical : ∀ (p N : ℕ),
+  0 < p →
+    p ≤ N →
+      secantDim p N (criticalLow p N) = ↑(criticalLow p N) * ↑(p * (N - p) + 1) →
+        secantDim p N (criticalHigh p N) = ↑(N.choose p) → ∀ (s : ℕ), secantDim p N s = ↑(expectedDim p N s)
+secantDim_eq_grid_max : ∀ (p N s : ℕ),
+  secantDim p N s = ↑(Finset.univ.sup fun x => (tangentMatrix fun t => ↑↑(x t)).rank)
+four_dimensions : secantDim 3 7 3 = 34 ∧ secantDim 4 8 3 = 50 ∧ secantDim 4 8 4 = 64 ∧ secantDim 3 9 4 = 74
+small_quartic : ∀ (s : ℕ), secantDim 4 8 s = ↑(predictedDim 4 8 s)
+small_cubic : ∀ (n s : ℕ), 6 ≤ n → n ≤ 9 → secantDim 3 n s = ↑(predictedDim 3 n s)
+Large.of_ratio : ∀ (p N s : ℕ),
+  6 ≤ p → 2 * p ≤ N → 41 * N * (p * (N - p) + 1) ^ 3 ≤ p * N.choose p → secantDim p N s = ↑(expectedDim p N s)
+Large.from_seventeen : ∀ (p N s : ℕ), 17 ≤ p → 2 * p ≤ N → secantDim p N s = ↑(expectedDim p N s)
+Large.four : ∀ (N s : ℕ), 4096 ≤ N → secantDim 4 N s = ↑(expectedDim 4 N s)
+Large.five : ∀ (N s : ℕ), 256 ≤ N → secantDim 5 N s = ↑(expectedDim 5 N s)
+structure TR31.Pieces : Prop
+number of parameters: 0
+fields:
+  TR31.Pieces.cubes : ∀ (n s : ℕ), 6 ≤ n → secantDim 3 n s = ↑(predictedDim 3 n s)
+  TR31.Pieces.direct : (∀ (n s : ℕ), 10 ≤ n → secantDim 3 n s = ↑(expectedDim 3 n s)) →
+      ∀ (p N s : ℕ),
+        4 ≤ p →
+          p ≤ 8 →
+            2 * p ≤ N →
+              9 ≤ N →
+                (N ≤ if p = 4 then 26 else if p = 5 then 20 else if p = 6 then 18 else 17) →
+                  secantDim p N s = ↑(expectedDim p N s)
+  TR31.Pieces.middle4 : Forest.Quartic.Span 27 235
+  TR31.Pieces.late4 : Forest.Quartic.Inputs → ∀ (N s : ℕ), 235 ≤ N → N ≤ 494 → secantDim 4 N s = ↑(expectedDim 4 N s)
+  TR31.Pieces.tail4 : ∀ (N s : ℕ), 495 ≤ N → secantDim 4 N s = ↑(expectedDim 4 N s)
+  TR31.Pieces.middle5 : Forest.Rules →
+      Forest.Extra Node.promoteCheck →
+        Forest.Prior 5 21 → Forest.Prior 4 81 → ∀ (N s : ℕ), 21 ≤ N → N ≤ 81 → secantDim 5 N s = ↑(expectedDim 5 N s)
+  TR31.Pieces.tail5 : ∀ (N s : ℕ), 82 ≤ N → secantDim 5 N s = ↑(expectedDim 5 N s)
+  TR31.Pieces.high : Forest.Rules →
+      ∀ (p N s : ℕ),
+        6 ≤ p →
+          2 * p ≤ N →
+            N < Large.cutoff p →
+              s = criticalLow p N ∨ s = criticalHigh p N →
+                decide (p = 6 ∧ N ≤ 18 ∨ (p = 7 ∨ p = 8) ∧ N ≤ 17) = false → Forest.Goal p N s
+constructor:
+  TR31.Pieces.mk (cubes : ∀ (n s : ℕ), 6 ≤ n → secantDim 3 n s = ↑(predictedDim 3 n s))
+    (direct :
+      (∀ (n s : ℕ), 10 ≤ n → secantDim 3 n s = ↑(expectedDim 3 n s)) →
+        ∀ (p N s : ℕ),
+          4 ≤ p →
+            p ≤ 8 →
+              2 * p ≤ N →
+                9 ≤ N →
+                  (N ≤ if p = 4 then 26 else if p = 5 then 20 else if p = 6 then 18 else 17) →
+                    secantDim p N s = ↑(expectedDim p N s))
+    (middle4 : Forest.Quartic.Span 27 235)
+    (late4 : Forest.Quartic.Inputs → ∀ (N s : ℕ), 235 ≤ N → N ≤ 494 → secantDim 4 N s = ↑(expectedDim 4 N s))
+    (tail4 : ∀ (N s : ℕ), 495 ≤ N → secantDim 4 N s = ↑(expectedDim 4 N s))
+    (middle5 :
+      Forest.Rules →
+        Forest.Extra Node.promoteCheck →
+          Forest.Prior 5 21 → Forest.Prior 4 81 → ∀ (N s : ℕ), 21 ≤ N → N ≤ 81 → secantDim 5 N s = ↑(expectedDim 5 N s))
+    (tail5 : ∀ (N s : ℕ), 82 ≤ N → secantDim 5 N s = ↑(expectedDim 5 N s))
+    (high :
+      Forest.Rules →
+        ∀ (p N s : ℕ),
+          6 ≤ p →
+            2 * p ≤ N →
+              N < Large.cutoff p →
+                s = criticalLow p N ∨ s = criticalHigh p N →
+                  decide (p = 6 ∧ N ≤ 18 ∨ (p = 7 ∨ p = 8) ∧ N ≤ 17) = false → Forest.Goal p N s) :
+    Pieces
+Pieces.all : Pieces → FourExceptionConjecture
+verified_pieces : Pieces
+Cubic.all : ∀ (n s : ℕ), 6 ≤ n → secantDim 3 n s = ↑(predictedDim 3 n s)
+ordinary_quartic : ∀ (N s : ℕ), 9 ≤ N → secantDim 4 N s = ↑(expectedDim 4 N s)
+ordinary_quintic : ∀ (N s : ℕ), 10 ≤ N → secantDim 5 N s = ↑(expectedDim 5 N s)
+ordinary_high : ∀ (p N s : ℕ), 6 ≤ p → 2 * p ≤ N → secantDim p N s = ↑(expectedDim p N s)
+theorem TR31.four_exception : FourExceptionConjecture :=
+Pieces.all verified_pieces
+defective_iff : ∀ (p N s : ℕ),
+  3 ≤ p →
+    2 * p ≤ N →
+      1 ≤ s →
+        (secantDim p N s < ↑(expectedDim p N s) ↔
+          p = 3 ∧ N = 7 ∧ s = 3 ∨ p = 4 ∧ N = 8 ∧ s = 3 ∨ p = 4 ∧ N = 8 ∧ s = 4 ∨ p = 3 ∧ N = 9 ∧ s = 4)
+rank_formula : ∀ (p N s : ℕ), 3 ≤ p → 2 * p ≤ N → 1 ≤ s → secRank p N s = predictedDim p N s
+def TR31.Integral.index : {p N s : ℕ} → GridPoint p N s → ℕ :=
+fun {p N s} x => ↑(finFunctionFinEquiv (x ∘ ⇑(Integral.position p N s).symm))
+def TR31.Integral.bound : ℕ → ℕ → ℕ → ℕ :=
+fun p N k => k.factorial * (p.factorial * Integral.base p N ^ p) ^ k
+def TR31.Integral.modulus : {p N s : ℕ} → ℕ → GridPoint p N s → ℕ :=
+fun {p N s} k x => Nat.nth Nat.Prime (Integral.bound p N k + Integral.index x)
+def TR31.Integral.entry : {p N s : ℕ} →
+  (k : ℕ) → (j : Param p N s) → { k_1 // ∀ i ∈ Finset.univ, k_1 ≡ ↑(i j) [MOD Integral.modulus k i] } :=
+fun {p N s} k j => Nat.chineseRemainderOfFinset (fun x => ↑(x j)) (Integral.modulus k) Finset.univ ⋯ ⋯
+def TR31.Integral.frames : (p N s : ℕ) → ℕ → Param p N s → ℤ :=
+fun p N s k j => ↑↑(Integral.entry k j)
+def TR31.Integral.minor : {p N s k : ℕ} → (Param p N s → ℤ) → (Fin k → ↑(Rows p N)) → (Fin k → Param p N s) → ℤ :=
+fun {p N s k} x r c => ((tangentMatrix x).submatrix r c).det
+def TR31.Integral.value : {p N s k : ℕ} → Integral.Indices p N s k → ℤ :=
+fun {p N s k} v => Integral.minor (Integral.frames p N s k) v.1 v.2
+def TR31.Integral.label : {p N s k : ℕ} → Integral.Indices p N s k → ℕ :=
+fun {p N s k} v =>
+  ↑(finFunctionFinEquiv fun i => finProdFinEquiv (Integral.rowCode (v.1 i), (Integral.position p N s) (v.2 i)))
+def TR31.Integral.First : {p N s k : ℕ} → Integral.Indices p N s k → Prop :=
+fun {p N s k} v =>
+  Integral.value v ≠ 0 ∧ ∀ (w : Integral.Indices p N s k), Integral.value w ≠ 0 → Integral.label v ≤ Integral.label w
+integral_certificate : ∀ (p N s : ℕ), 3 ≤ p → 2 * p ≤ N → 1 ≤ s → ∃! v, Integral.First v
+Tue Dec 29 05:43:59 EST 2026

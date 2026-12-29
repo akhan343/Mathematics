@@ -1,0 +1,1005 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,xcolor}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{15,66,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Weighted products and local certificates for redundancy-two complex equiangular tight frames}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\etf}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\J}{\mathbf J}
+\newcommand{\four}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\lean}{\textsc{Lean}}
+\allowdisplaybreaks[1]
+\title[Weighted products for redundancy-two frames]{Weighted products and local certificates for\\
+redundancy-two complex equiangular tight frames}
+\date{29 December 2026}
+\subjclass[2020]{42C15, 05B20, 15B57, 65G20}
+\keywords{Equiangular tight frame, Hermitian conference matrix, complementary sequences, Fourier transform, verified computation}
+\setlength{\emergencystretch}{1.6em}
+\microtypesetup{expansion=false}
+\begin{document}
+\begin{abstract}
+Write $\etf(d)$ for existence of $2d$ complex equiangular tight frame vectors in dimension $d$.
+We separate two disjoint supports in a tensor construction and assign distinct Hermitian weights to them.
+This proves $\etf(mq)$ whenever $m\ge2$, $2m-1$ and $q$ are prime powers, $q\equiv3\pmod4$ and $q>2m$.
+The size inequality is sharp for this weighted construction at these orders.
+A fourth-root Fourier construction gives $\etf(m b^{2k+1})$ for every fixed prime power $b\equiv5\pmod8$, fixed $m$ as above and all sufficiently large $k$.
+Lean verifies these results, a list of 7,624 distinct dimensions through 8,192 and existence in every dimension from 2 to 532.
+A further Lean-verified argument treats all sufficiently large prime powers $q\equiv5\pmod8$ uniformly in all eligible seed sizes.
+We also give a dimension-independent sufficient condition for solving the complementary sequence equations after scaling their rectangular Jacobian.
+Integer certificates and standard constructions together establish existence through dimension 8,192.
+The bulk integer verification is external to Lean.
+The all-dimension conjecture remains open here.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+
+Let $\etf(d)$ mean that there is a matrix $V\in\C^{d\times 2d}$ with
+\begin{equation}\label{frame}
+ VV^*=2I_d,\qquad (V^*V)_{jj}=1,\qquad
+ \abs{(V^*V)_{jk}}^2=(2d-1)^{-1}\quad(j\ne k).
+\end{equation}
+The diagonal entries are the squared Euclidean norms of the columns.
+Fallon and Iverson \cite{FI} ask if $\etf(d)$ holds for every integer $d\ge2$.
+This is FR-09 of Open Problems in Numerical Linear Algebra \cite{OP}.
+The angle in \eqref{frame} attains the Welch bound \cite{Welch}.
+Indeed the positive Gram eigenvalues of $2d$ unit vectors have sum $2d$ and number at most $d$.
+Their squared sum is at least $4d$, leaving at least $2d$ in the sum of the squared magnitudes of the off-diagonal entries.
+Equality in the resulting maximum bound forces equality both in Cauchy--Schwarz and in the averaging step.
+
+Here are the principal construction results. A prime power always has a positive exponent.
+\begin{theorem}\label{intro}
+Suppose $m\ge2$ and $2m-1$ is a prime power.
+\begin{enumerate}
+\item If $q>2m$ is a prime power congruent to $3$ modulo $4$, then $\etf(mq)$.
+\item If $\etf(m+1)$, then $\etf(m(2m+1))$.
+\item If $b$ is a fixed prime power congruent to $5$ modulo $8$, then for every sufficiently large integer $k$, $\etf(m b^{2k+1})$.
+\end{enumerate}
+Every conclusion also holds after multiplying the dimension by any power of two.
+\end{theorem}
+
+All three assertions are formalized. The first is explicit even in extension fields.
+For instance $m=7$ gives dimensions $133$ and $413$ with $q=19,59$.
+The existence theorem of Iverson, Jasper and Mixon \cite{IJM} already covers $133$.
+Their historical table listed $133$ among gaps in explicit constructions.
+For the third assertion the starting index can depend on $m$ and $b$.
+In Section~\ref{uniform} we give a further Lean-verified proof with an absolute threshold for $q\equiv5\pmod8$ and all $2m<q$.
+No unknown threshold is used to count a finite case.
+
+\subsection*{Context and provenance}
+Paley's quadratic characters \cite{Paley}, the parametric conference families of Et-Taoui \cite{ET} and the doubling theorems of Fallon and Iverson \cite{FI} are precedents.
+The graph construction and the abelian Fourier formulation are due to Iverson, Jasper and Mixon \cite{IJM}.
+Their computer-assisted results give two-circulant existence through 165, with numerical evidence through 1500.
+Colbrook supplied rational certificates for $166,209,256,1505$ \cite{Col}.
+Glazyrin \cite{Gl} developed tensor and power methods, including dimensions $93$ and $105$ and the map $d\mapsto((2d-1)^r+1)/2$.
+In particular the reversing monomial symmetry used below is already in \cite[Remark 2 and Lemma 3.1]{Gl}.
+Our variation assigns different matrices to the two supports in that construction. This changes the scalar problem into a weighted pair problem.
+The odd power argument adapts Turyn's pattern \cite{Tur,Gl} to preserve two Fourier identities simultaneously.
+The local certificate argument draws on \cite{CKM,IJM,Col,Rump}.
+No priority assertion for an individual dimension follows from the absence of a construction in any selected table.
+The dated search and the precise comparison rules accompany the paper.
+
+\section{Conferences and complementary sequences}\label{basic}
+
+A \emph{conference} here is a Hermitian matrix $X$ of order $n$ with zero diagonal, off-diagonal entries of modulus one and $X^2=(n-1)I$.
+The adjective Hermitian is essential.
+For example complex odd conference signals \cite{Signals} supply skew-symmetric cores whose unimodular entries can have nonreal phases.
+Multiplication by $\ii$ makes a skew-symmetric matrix Hermitian precisely when its entries are real.
+
+\begin{lemma}\label{gram}
+For $d\ge1$, $\etf(d)$ is equivalent to existence of a conference of order $2d$.
+Given such a conference $X$, the matrix $G=I+X/\sqrt{2d-1}$ is a positive semidefinite Gram matrix with characteristic polynomial $t^d(t-2)^d$.
+\end{lemma}
+\begin{proof}
+$G$ is Hermitian and $G^2=2G$. Its eigenvalues belong to $\{0,2\}$, and $\tr G=2d$ fixes the two multiplicities at $d$.
+In particular $G$ is positive semidefinite. Its diagonal and off-diagonal entries have the required values directly.
+If the columns of $U$ form an orthonormal basis of its 2-eigenspace, then $G=2UU^*$ and $V=\sqrt2 U^*$ satisfies \eqref{frame} with $V^*V=G$.
+Conversely, \eqref{frame} implies $(V^*V)^2=2V^*V$.
+Thus $\sqrt{2d-1}(V^*V-I)$ has the four conference properties.
+\end{proof}
+
+Suppose $A=A^*$ has zero diagonal and unit off-diagonal moduli, $B$ has all entries of modulus one, $AB=BA$ and $B$ is normal.
+Then $A$ also commutes with $B^*$, and direct multiplication gives
+\begin{equation}\label{block}
+ \begin{pmatrix}A&B\\B^*&-A\end{pmatrix}
+ \text{ is a conference}\quad\Longleftrightarrow\quad A^2+BB^*=(2d-1)I
+\end{equation}
+for blocks of size $d$.
+Taking $A$ itself a conference and $B=A+\ii I$ gives doubling \cite{FI}.
+On a finite abelian group $H$ of order $d$, let $A_{jk}=a(j-k)$ and $B_{jk}=b(j-k)$.
+Assume
+\[
+ a(0)=0,\quad a(-j)=\conj{a(j)},\quad \abs{a(j)}=1\ (j\ne0),\quad \abs{b(j)}=1\ (\text{all }j).
+\]
+Convolution commutes and adjoints are again convolution matrices. The $(i,j)$ entry on the right of the sum in \eqref{block} is $R_{j-i}$ with
+\begin{equation}\label{cor}
+ R_s=\sum_{x\in H}\left(a(x)\conj{a(x+s)}+b(x)\conj{b(x+s)}\right).
+\end{equation}
+Thus $R_0=2d-1$ automatically and exactly the vanishing of the other shifts is required.
+Equivalently $\abs{\widehat a}^2+\abs{\widehat b}^2=2d-1$ at every character for the unnormalized transform.
+When $H$ is cyclic these are the two-circulant equations.
+This equivalence is internal to the block ansatz. Failure of the ansatz in a dimension could not disprove FR-09.
+
+\section{Two weights in a tensor product}\label{product}
+
+Let $X$ be a conference of order $N=2m$. Suppose $M$ is a Hermitian monomial involution satisfying $MX=-XM$.
+By monomial we mean one nonzero in each row and column, here necessarily of modulus one.
+Put $L=N-1$ and $T=\ii XM$.
+The three Hermitian matrices $X,T,M$ anticommute in pairs and square to $LI,LI,I$, respectively.
+In any column, multiplication by $M$ selects a column of $X$ and multiplies it by a phase. Its unique zero is in the row occupied by $M$.
+Thus exactly one of $T,M$ is nonzero at each position, with modulus one.
+
+\begin{theorem}[Weighted product]\label{wp}
+Let $A,B$ be commuting Hermitian matrices of order $q$, both zero on the diagonal and unimodular elsewhere. If
+\begin{equation}\label{weight}
+ LA^2+B^2=(L+1)(q-1)I,
+\end{equation}
+then a conference of order $Nq$ is given by
+\begin{equation}\label{tensor}
+ Y=X\otimes I_q+T\otimes A+M\otimes B .
+\end{equation}
+\end{theorem}
+\begin{proof}
+All summands are Hermitian. At equal inner indices only the first term contributes.
+At distinct inner indices precisely one of the last two contributes. These give exactly the required diagonal and moduli.
+Anticommutation and $AB=BA$ cancel every mixed term in the square, leaving
+$LI_{Nq}+I_N\otimes(LA^2+B^2)=(Nq-1)I_{Nq}$.
+\end{proof}
+When $A=B$ the two supports recombine into the single Hadamard factor $T+M$ in Glazyrin's construction \cite{Gl}. For odd $q>1$ the equation with $A=B$ would require a conference of odd order, impossible by the trace. Separating the weights avoids this restriction.
+
+\subsection{Projective seeds}
+We recall the seed to specify all phases. Let $p=N-1$ be an odd prime power, let $\chi$ be the quadratic character on $\F_p$ extended by zero, and choose $\gamma$ of modulus one with $\gamma^2=\chi(-1)$.
+Use representatives $v_x=(x,1)^t$ and $v_\infty=(1,0)^t$. Set
+\[
+ X_{ij}=\gamma\chi(\det(v_i,v_j)).
+\]
+The swap of representatives gives Hermiticity. The finite rows of the core sum to zero and two distinct such rows have inner product $-1$, since $(x-t)/(y-t)$ for $t\ne y$ runs through all field elements except 1.
+The border supplies the missing 1, giving $X^2=pI$.
+Choose $a$ with $\chi(-a)=-1$ and write
+\[
+ \begin{pmatrix}0&a\\1&0\end{pmatrix}v_i=c_i v_{\pi i}.
+\]
+Then $\pi$ interchanges zero and infinity and takes $x\ne0$ to $a/x$.
+Here $c_0=a$, $c_\infty=1$, $c_x=x$ otherwise and $c_i c_{\pi i}=a$.
+Choose $\abs{\delta}=1$, $\delta^2=\chi(a)$, and set $M_{i,\pi i}=\delta\chi(c_i)$ with zeros elsewhere.
+This unitary matrix squares to $I$ and is Hermitian.
+Taking determinants after the linear change gives
+$\chi(c_i c_j)X_{\pi i,\pi j}=-X_{ij}$, hence $MXM^*=-X$.
+This is the reversing seed of \cite{Gl} in projective coordinates.
+
+\subsection{A sharp size test for skew cores}
+Write $\J$ for the all-ones matrix and $E=\J-I$.
+Let $W$ be Hermitian of order $q$ with zero diagonal, off-diagonal entries $\pm\ii$, $W\J=0$ and $W^2=qI-\J$.
+The same character computation supplies $W_{xy}=\ii\chi(x-y)$ if $q$ is a prime power congruent to $3$ modulo $4$.
+
+\begin{theorem}\label{sharp}
+Suppose $N>2$ is even, $q>1$ is odd and $W$ as above exists.
+Then a pair as in Theorem~\ref{wp} with $L=N-1$ exists if and only if $N<q$.
+Necessity holds without the assumption on $W$.
+\end{theorem}
+\begin{proof}
+For sufficiency put
+\[
+ s=\frac{N}{q-1},\quad a=\frac{s(1-s)}{N-2s},\quad b=s-a,\qquad
+ (t,y,u,v)=\left(\sqrt{a/L},\sqrt{1-a/L},\sqrt b,-\sqrt{1-b}\right).
+\]
+Since $0<s\le1$ and $N>2$, we have $0\le a\le s$ and $0\le b\le1$.
+The identity $a(L-a)=b(1-b)$ gives $Lty+uv=0$.
+Take $A=tE+yW$, $B=uE+vW$.
+The two summands have real and purely imaginary entries, giving the required moduli.
+They commute since $EW=WE=-W$.
+Using $Lt^2+u^2=s$ gives
+\[
+ LA^2+B^2=sE^2+(N-s)W^2=N(q-1)I,
+\]
+where $E^2=I+(q-2)\J$.
+
+For necessity the eigenvalues $x_j$ of $A$ sum to zero, satisfy $\sum x_j^2=q(q-1)$ and have $x_j^2\le R^2=N(q-1)/(N-1)$ by $B^2\succeq0$.
+At most $(q-1)/2$ lie on the smaller of the nonnegative and negative sides. Sum $x_j^2+R x_j$ if the nonnegative side is smaller, and $x_j^2-R x_j$ otherwise.
+Terms on the larger side are nonpositive and each remaining term is at most $2R^2$.
+Thus $q(q-1)\le(q-1)R^2$, giving $N\le q$. Parity makes the inequality strict.
+\end{proof}
+
+\begin{corollary}\label{border}
+For $q=N+1$ it suffices to have any conference of order $q+1$ and the reversing seed of order $N$.
+\end{corollary}
+\begin{proof}
+Partition that conference as $\left(\begin{smallmatrix}0&w^*\\w&A\end{smallmatrix}\right)$.
+Then $A^2=qI-ww^*$, $Aw=0$ and all entries of $w$ have modulus one.
+Take $B=ww^*-I$. Now $B^2=I+(q-2)ww^*$ and $AB=BA=-A$, giving \eqref{weight} with $L=q-2$.
+\end{proof}
+This proves parts (1) and (2) of Theorem~\ref{intro} using Lemma~\ref{gram}.
+At $m=7$ the corollary recovers dimension 105, also covered in \cite{Gl}.
+The construction does not establish a reversing symmetry for the product.
+
+\subsection{An arithmetic comparison}
+For primes $q\equiv59\pmod{252}$ take $d=7q$. These primes are unbounded by Dirichlet's theorem since $(59,252)=1$.
+Then $q>14$, $q\equiv3\pmod4$ and $13=2\cdot7-1$ is prime.
+We have $d\equiv1\pmod4$, $3\nmid d$, $d\equiv21\pmod{49}$ and $2d-1\equiv6\pmod9$.
+Thus $7$ divides $d$ exactly once and $3$ divides $2d-1$ exactly once.
+Neither number is a prime power or a sum of two squares, and $2d-1$ is no proper perfect power.
+For the square test, if a prime congruent to 3 modulo 4 divides a sum of two squares, it divides both summands' bases.
+These exclusions separate an unbounded subfamily from the elementary parameter tests, including the odd prime power, direct Paley and core power tests.
+They do not exclude every construction in the literature.
+
+\subsection{A real matrix criterion at equal weights}\label{realpair}
+There is a smaller sufficient problem at $N=2$. Transpose in the following statement is ordinary transpose.
+\begin{theorem}\label{rp}
+For each order $d$, existence of a pair $A,A^t$ as in \eqref{weight} at $L=1$ is equivalent to existence of a real matrix $W$ with
+\begin{equation}\label{opp}
+ W_{ii}=0,\quad W_{ij}^2+W_{ji}^2=2\ (i\ne j),\qquad
+ WW^t=W^tW=(d-1)I .
+\end{equation}
+Either condition gives $\etf(d)$ for $d>0$.
+\end{theorem}
+\begin{proof}
+Put $\alpha=(1+\ii)/2$, $\beta=\conj\alpha$. If \eqref{opp} holds, take $A=\alpha W+\beta W^t$. It is Hermitian, has zero diagonal and satisfies $\abs{A_{ij}}^2=(W_{ij}^2+W_{ji}^2)/2$. The two combinations $A,A^t$ commute. Since $\alpha^2+\beta^2=0$ and $2\alpha\beta=1$, their squares sum to $WW^t+W^t W=2(d-1)I$.
+Conversely take $W=\alpha A^t+\beta A$, which is real by Hermitian symmetry. The inverse formulas give the same entry identities and $WW^t=W^tW=(A^2+(A^t)^2)/2$.
+Use $B=A^t+\ii I$ in \eqref{block}. The extra term fills its diagonal and adds $I$ to $BB^*$ compared to $(A^t)^2$.
+\end{proof}
+
+For $d=2h+1$ take $W_{ij}=r_{i-j}$, with $r_0=0$ and $r_{\pm j}=u_j\pm v_j$ for $1\le j\le h$, $u_j^2+v_j^2=1$. It remains to impose just $h$ real correlations $\sum_j r_j r_{j+s}=0$, $1\le s\le h$. The supplementary real circulant calculation gives square contraction certificates for all 100 odd orders $3$ through $201$. These external checks add no dimensions to the formal list. Theorem~\ref{rp} and the implication from the correlation equations are checked in Lean. Existence in every odd order would suffice by doubling. We do not know how to obtain it.
+
+\section{A fourth-root Fourier construction}\label{odd}
+
+We next reduce the simultaneous Fourier constraints in \eqref{weight} to four real equations. This works at certain odd orders where no skew core is available.
+
+\subsection{A signal and its square}
+Use a finite abelian group $H$ of order $q$ with dual identified with $H$. Write $\four$ for Fourier transform with positive character kernel and normalization $q^{-1/2}$.
+Suppose that $f,h$ vanish at zero, are odd, and take fourth roots of unity elsewhere. We require
+\begin{equation}\label{data}
+ \four f=g h,\quad \four\conj f=-\conj g\,\conj h,\quad
+ \four(f^2)=h^2,\qquad
+ g=\alpha+\ii\beta,\quad \abs g=1,\quad \alpha\beta\ne0.
+\end{equation}
+Squares here are pointwise.
+On $\mathbb Z/5\mathbb Z$ take $f=(0,1,\ii,-\ii,-1)$ and $h=\conj f$.
+Direct summation with kernel $\exp(2\pi\ii kx/5)$ gives
+$g=(-2\sin(4\pi/5)+2\ii\sin(2\pi/5))/\sqrt5$.
+
+\begin{lemma}\label{char}
+Data \eqref{data} exist for every prime power $q\equiv5\pmod8$.
+\end{lemma}
+\begin{proof}
+Choose a quartic character $\eta$ of $\F_q^*$ and put $\chi=\eta^2$, extending both by zero. Then $\eta(-1)=-1$ by cyclicity.
+With $\psi$ a nontrivial additive character, take kernel $\psi(kx)$ and put $G(\rho)=\sum_x\rho(x)\psi(x)$.
+For nontrivial $\rho$, substituting $x=ty$ in $\abs{G(\rho)}^2$ gives the inner sum $\sum_{y\ne0}\psi((t-1)y)$ equal to $q-1$ for $t=1$ and $-1$ otherwise. Hence $\abs{G(\rho)}^2=q$ by the vanishing character sum.
+Conjugation gives $G(\conj\rho)=\rho(-1)\conj{G(\rho)}$.
+Choose $\lambda\in\{1,\ii\}$ with $G(\chi)=\sqrt q\,\lambda^2$.
+Then $f=\eta$, $h=\lambda\conj\eta$, $g=G(\eta)/(\lambda\sqrt q)$ give the transform identities by substitution at nonzero frequencies and character summation at zero.
+
+In $G(\eta)^2$ group terms by $s=x+y$. The zero group vanishes since $\sum\chi=0$. Substituting $x=st$ for $s\ne0$ yields
+\[
+ G(\eta)^2=G(\chi)\mathcal J,\qquad
+ \mathcal J=\sum_t\eta(t)\eta(1-t)=\sqrt q\, g^2.
+\]
+This Jacobi sum belongs to $\mathbb Z[\ii]$. Its squared modulus $q$ is no square modulo 8, so $\Im\mathcal J\ne0$. This proves the last condition in \eqref{data}.
+\end{proof}
+
+\begin{lemma}[Odd powers]\label{powers}
+Data \eqref{data} on $H$ give data with the same $g$ on $H^r$ for every positive odd $r$.
+\end{lemma}
+\begin{proof}
+Use cyclic words in $W,I,J$ with $I,J$ occurring only as adjacent pairs $IJ$, allowing adjacency across the last and first positions.
+Interpret $I$ as the impulse at zero and $J$ as the constant one.
+For a word with $2l+1$ single letters $W$, replace those letters alternately, counting from the right, by $f,-\conj f,f,\dots,f$.
+Sum the corresponding tensors over the words to obtain $f_r$.
+This uses the support pattern of \cite{Tur,Gl}.
+For a nonzero tuple every run of zero coordinates starts with $I$ and alternates $I,J$. A run of odd length consumes the next nonzero coordinate as $J$. All remaining nonzero coordinates carry $W$.
+This is the unique contributing word, including the case with no zeros.
+The all-zero tuple has no contributing word because $r$ is odd.
+
+Since $\four I=J/\sqrt q$ and $\four J=\sqrt q I$, these letters swap on transformation and their factors cancel.
+Each $W$ contributes either $g h$ or $\conj g\,\conj h$, so the total phase is $g^{l+1}\conj g^{\,l}=g$.
+Define $h_r$ by the swapped letters and the resulting $h,\conj h$ factors.
+Reversing the cyclic order proves the same disjointness on the dual side.
+The signals are odd because each word has an odd number of odd factors. They are fourth roots off zero.
+Squaring the sums eliminates mixed terms by disjointness, and both choices of $W$ have square $f^2$ in time and $h^2$ in frequency.
+This proves the square identity. Conjugation with negation gives the remaining identity.
+\end{proof}
+
+\subsection{A regular limiting system}
+Put $\tau=q^{-1/4}$.
+For $u=(u_1,u_2)$ with $\abs{\tau u_j}<1$ define
+\[
+ c_j=\sqrt{1-\tau^2u_j^2},\qquad z=\frac{c_1+c_2}{2},\qquad
+ s=\frac{u_2^2-u_1^2}{2(c_1+c_2)},\qquad
+ U=\begin{pmatrix}-\beta&\alpha\\ \alpha&\beta\end{pmatrix}.
+\]
+Write $z_u,s_u$ when the argument needs emphasis.
+The rationalized expression for $s$ is smooth at $\tau=0$ and satisfies $\tau^2s=(c_1-c_2)/2$.
+Define
+\begin{equation}\label{wave}
+ a_u(x)=\tau^2s\one_{x\ne0}+z f(x)^2+
+       \ii\tau\left(u_1\Re f(x)+u_2\Im f(x)\right).
+\end{equation}
+For $f=1,\ii$ these entries are $c_1+\ii\tau u_1,-c_2+\ii\tau u_2$ respectively. Opposite classes give the conjugates.
+The associated convolution matrix thus has the desired Hermitian symmetry and entry moduli.
+Its normalized Fourier values at zero and away from zero, respectively, are
+\begin{equation}\label{levels}
+ (1-\tau^4)s,\qquad D_j(u)\pm\tau (Uu)_j,\qquad
+ D(u)=(z-\tau^4s,-z-\tau^4s).
+\end{equation}
+Indeed, $\four(\ii\Re f)=-\Im(gh)$ and $\four(\ii\Im f)=\Re(gh)$.
+Use $j=1$ for $h=\pm1$ and $j=2$ for $h=\mp\ii$.
+The unnormalized values give the eigenvalues up to permutation by frequency negation.
+
+For a second vector $v$ let $[H]=LH(u)+H(v)$, with $L>0$ fixed.
+The following system suffices for the convolution matrices from $a_u,a_v$ to satisfy \eqref{weight}.
+\begin{align}
+ (1-\tau^4)[s^2]&=L+1,\label{sys}\\
+ [D_j(u)(Uu)_j]&=0\quad(j=1,2),\nonumber\\
+ [(Uu)_1^2-(Uu)_2^2-4\tau^2zs]&=0.\nonumber
+\end{align}
+Inside brackets the whole expression is evaluated at each vector.
+The first equation fixes the zero frequency. The middle two cancel the odd terms in the paired squares. The last equates the two averages since $D_1^2-D_2^2=-4\tau^4zs$.
+Finally,
+\[
+ \frac{D_1^2+D_2^2+\tau^2\norm{Uu}^2}{2}
+ =1-\tau^4(1-\tau^4)s^2
+\]
+by $U^tU=I$ and the two unit moduli.
+Thus the common weighted value is $(L+1)(1-\tau^4)$ as required.
+
+\begin{theorem}\label{lift}
+Let $m\ge1$. Fix a reversing conference seed of order $2m$ and data \eqref{data} on a group of order $b>1$. For every sufficiently large $k$, $\etf(m b^{2k+1})$ holds.
+\end{theorem}
+\begin{proof}
+At $\tau=0$ we have $z=1$, $s=(u_2^2-u_1^2)/4$.
+The middle equations in \eqref{sys} eliminate $v=-Lu$ since $U^2=I$.
+In coordinates $w=Uu$ the others become
+\[
+ (L+L^4)s_u^2=L+1,\qquad (L+L^2)(w_1^2-w_2^2)=0.
+\]
+Set $w=(r,r)$ with $r>0$. Then $s_u=\alpha\beta r^2$ and
+$r^4=(L+1)/((L+L^4)(\alpha\beta)^2)$.
+The second residual has nonzero derivative along $(1,-1)$ and zero radial derivative.
+The first residual has radial derivative $4(L+1)/r$ along $(1,1)$.
+This proves nonsingularity after the invertible linear elimination, hence for the full four-variable system.
+The implicit function theorem gives solutions in the strict square-root domain for all sufficiently small $\tau$.
+Take $L=2m-1$ and $q=b^{2k+1}$ using Lemma~\ref{powers}.
+Fourier inversion, \eqref{levels} and \eqref{sys} give \eqref{weight}.
+Theorem~\ref{wp} and Lemma~\ref{gram} finish the proof.
+\end{proof}
+Lemma~\ref{char} now proves Theorem~\ref{intro}(3).
+For $m=217=7\cdot31$ the seed uses the prime 433.
+Along exponents $3^k$, $k\ge1$, we have $5^{3^k}\equiv125\pmod{252}$ by cubing.
+The dimensions $217\cdot5^{3^k}$ meet the same exclusions as in Section~\ref{product} by the valuations at 7 and 3.
+Moreover their only prime-power divisors congruent to $3$ modulo $4$ are $7$ and $31$, both too small for part (1) of Theorem~\ref{intro} with the complementary cofactor.
+
+\section{A uniform quartic theorem}\label{uniform}
+
+\begin{theorem}\label{uniformthm}
+There is an absolute integer $Q$ such that for every prime power $q>Q$ with $q\equiv5\pmod8$ and every even $N>2$, there exist two commuting Hermitian weights of order $q$ as in Theorem~\ref{wp} with $L=N-1$ if and only if $N<q$.
+In particular, for every such $q$, \emph{simultaneously} for all $m\ge2$ with $2m<q$ and $2m-1$ a prime power, $\etf(mq)$ holds.
+\end{theorem}
+
+The difficulty is that the phase in Lemma~\ref{char} can approach a coordinate axis as $q$ varies. Also, $L$ can grow nearly as fast as $q$. We resolve both issues by changes of variables.
+The trace argument of Theorem~\ref{sharp} proves necessity.
+At $N=q-1$ the weights follow from Corollary~\ref{border} using a Paley conference of order $q+1$.
+For the rest of the proof let $L\ge3$ and $L+2<q$.
+
+\subsection{Regularization at the axes}
+Use the normalized data of Lemma~\ref{char}. Put
+\[
+ H=q^{-1/2},\quad p=\abs{\alpha\beta},\quad e=\operatorname{sgn}(\alpha\beta),
+ \quad D=\alpha^2-\beta^2,\quad \delta=H/p .
+\]
+We have $0<p\le1/2$ and $0<\delta\le2$ since $\abs{\Im\mathcal J}=2\sqrt q\,p$ is a positive integer.
+For real variables $z,s,r,b$ set $a=U(r+pb,r-pb)^t$ and define a signal
+\[
+ Hs\one_{x\ne0}+z f(x)^2+\ii\sqrt\delta\,(a_1\Re f(x)+a_2\Im f(x)).
+\]
+The two equations
+\begin{equation}\label{unit}
+ z^2+H^2s^2+\delta(r^2+p^2b^2)=1,\qquad
+ zs=Drb+e(r^2-p^2b^2)
+\end{equation}
+ensure the two unit moduli. Indeed $a_2^2-a_1^2=4p(Drb+e(r^2-p^2b^2))$.
+The two squared moduli have average one and difference zero. There is no sign constraint on the real parts.
+Use $Z,S,R,B$ for the second signal and again write $[\cdot]$ for the weighted sum with weights $L,1$.
+
+As in \eqref{levels} the normalized Fourier values are $(1-H^2)s$ at zero, and
+$z-H^2s\pm\sqrt\delta(r+pb)$ and $-z-H^2s\pm\sqrt\delta(r-pb)$ otherwise.
+It suffices, in addition to the two copies of \eqref{unit}, to solve
+\begin{equation}\label{reg}
+\begin{aligned}
+ (1-H^2)[s^2]&=L+1, & [zr-p^3\delta^2sb]&=0,\\
+ [zb-p\delta^2sr]&=0, & [rb-p\delta zs]&=0 .
+\end{aligned}
+\end{equation}
+In fact the second and third equations cancel the two odd terms, and the difference of the pair averages is $4H[rb-p\delta zs]$.
+The first equation fixes the zero level. The trace then fixes every remaining weighted level at the same value.
+This reduction uses $H=p\delta$. In the implicit function arguments we extend the polynomials to open neighborhoods of limiting parameter values.
+
+\subsection{Bounded weights}
+Suppose there were counterexamples with $q\to\infty$ and $L$ bounded. Pass to a convergent subsequence of all parameters. At a limit $H=p\delta=0$ and $e^2=1$.
+Seek a solution with $b=B=0$, $r>0>R$ and $z,Z>0$. Then
+\[
+ z=\sqrt{1-\delta r^2},\quad Z=\sqrt{1-\delta R^2},\qquad
+ s=e r^2/z,\quad S=e R^2/Z.
+\]
+The last two equations of \eqref{reg} at the limit have differential in $b,B$ alone with determinant $L(zR-Zr)\ne0$.
+The two copies of \eqref{unit} eliminate $z,Z,s,S$ regularly.
+It remains to solve
+\begin{equation}\label{rad}
+ L r^4/z^2+R^4/Z^2=L+1,\qquad Lzr+ZR=0 .
+\end{equation}
+
+For $\delta=0$ take $R=-Lr$ and $(L+L^4)r^4=L+1$.
+For $\delta>0$ set $x=\delta r^2$, $y=\delta R^2$ and
+\[
+ x(y)=\frac{1-\sqrt{1-4y(1-y)/L^2}}{2},\qquad 0\le y\le1 .
+\]
+Then $0\le x\le1/4$ since $L\ge3$. This solves $L^2 x(1-x)=y(1-y)$.
+The continuous function
+\[
+ Lx^2(1-y)+y^2(1-x)-\delta^2(L+1)(1-x)(1-y)
+\]
+is negative at zero and positive at one. An interior zero gives $x>0$ and a solution of \eqref{rad} with the specified signs.
+
+For both cases write $F(r)=r^4/z^2$, $G(r)=zr$ with $z$ as above.
+Then $F'(r)=2r^3(1+z^2)/z^4$ and $G'(r)=(2z^2-1)/z$.
+Up to a positive factor the determinant in \eqref{rad} is
+\[
+ r^3(1+z^2)Z^3(2Z^2-1)-R^3(1+Z^2)z^3(2z^2-1).
+\]
+It is positive. Indeed $z^2\ge3/4$, $z\ge4/5$, $0<Z\le1$ and $-R=Lzr/Z\ge2r$.
+The first term is at least $-2r^3$, and the contribution from the second is at least $8r^3(4/5)^3/2>2r^3$.
+Thus the full Jacobian is invertible. The implicit function theorem supplies real solutions for all sufficiently late terms of the subsequence, a contradiction.
+
+\subsection{Unbounded weights}
+It remains to exclude counterexamples along $L\to\infty$.
+Put
+\[
+ T=L^{-1/2},\quad \lambda=\sqrt{L/q},\quad P=p+\lambda,\quad
+ n=p/P,\quad m'=\lambda/P,\quad K=1-(L+1)/(q-1).
+\]
+Here $m'$ is a real scaling parameter, independent of the notation for seed dimension.
+We have $0<K<1$, $n+m'=1$, $P<3/2$, $H=T\lambda$, $\delta=Tm'/n$ and
+\begin{equation}\label{parameter}
+ (1-K)(1-T^2\lambda^2)=\lambda^2(1+T^2).
+\end{equation}
+With $u=\sqrt T$, $v=\sqrt n$, $w=\sqrt K$, change variables as follows, using $a$ now as a scalar and $f_0$ as a real unknown.
+\[
+\begin{array}{llll}
+ r=u^3v^3wa,& b=u^5Pw b'/v,&s=T^3nKf_0,& z=z,\\
+ R=vwc/u,& B=uvPw d,& S=F/T,& Z=nKW.
+\end{array}
+\]
+The following polynomial system is sufficient.
+\begin{equation}\label{big}
+\begin{aligned}
+ z^2+T^8\lambda^2 n^2 K^2 f_0^2+T^4 m' K(n^2 a^2+T^2 P^4 {b'}^2)&=1,\\
+ z f_0&=DTP a b'+e(n^2a^2-T^2P^4{b'}^2),\\
+ n^2 K W^2-\lambda^2 T^6 n^2 K f_0^2+m'(c^2+T^2P^4n^2d^2)&=1,\\
+ W F&=DTP c d+e(c^2-T^2P^4n^2d^2),\\
+ (1-T^2\lambda^2)(T^6n^2K^2 f_0^2+F^2)&=1+T^2,\\
+ z a+K W c&=P^2\lambda^2(T^6 K f_0 b'+T^2 F d),\\
+ z b'+n^2 K W d&=(m')^2(T^4 n^2 K f_0 a+F c),\\
+ T^2 a b'+c d&=m'(T^2 z f_0+W F).
+\end{aligned}
+\end{equation}
+For verification, subtract right sides from left sides in \eqref{unit}, its second copy, and \eqref{reg}, reading each row from left to right.
+After substitution the residuals numbered $1,2,4,5,6,7,8$ are the corresponding residuals of \eqref{big} multiplied respectively by
+\[
+ 1,\quad T^3nK,\quad nK/T,\quad L,\quad v^3w/u,\quad uPw/v,\quad nPK.
+\]
+The third is $K$ times the third residual plus
+$\lambda^2(F^2+T^6n^2K^2 f_0^2)-(1-K)$, which vanishes by row five and \eqref{parameter}.
+This verification allows $K$ arbitrarily close to zero.
+
+Pass to a subsequence of parameters converging with $T=0$ in the limit.
+There $K=1-\lambda^2$, $n+m'=1$, $\lambda=m'P$.
+Either $m'>0$ or $n=K=1$.
+A regular limiting solution is
+\[
+\begin{aligned}
+ &z=1,\quad F=e,\quad W=c^2,\qquad n^2Kc^4+m'c^2=1,\quad c>0,\\
+ &a=-KWc,\quad d=m'WF/c,\quad b'=(m')^2 Fc-n^2KWd,\quad f_0=e n^2 a^2 .
+\end{aligned}
+\]
+Indeed rows one and five eliminate $z,F$ with derivatives $2,2e$.
+Row four eliminates $W$ with derivative $e$. After elimination, row three has derivative $4n^2Kc^3+2m'c>0$ and the left side increases from zero to infinity.
+Rows six, eight, seven and two now eliminate $a,d,b',f_0$ with derivatives $1,c,1,1$.
+The implicit function theorem again contradicts the purported counterexamples.
+Together the bounded and unbounded cases give the absolute threshold of Theorem~\ref{uniformthm}. Applying \eqref{tensor} proves its frame conclusion.
+\hfill$\square$
+
+\section{Local existence for the cyclic equations}\label{cert}
+
+We give an independent method in dimensions where no suitable tensor construction is known to us.
+In \eqref{cor} on the cyclic group of order $d$, fix $b_0=1$ and $a_{d/2}=1$ when applicable.
+Let $n=d-1$, $j_0=\lfloor n/2\rfloor$ and $m=n+j_0$.
+The free entries are $a_1,\dots,a_{j_0},b_1,\dots,b_{d-1}$.
+At an admissible anchor, multiply each free entry by
+\[
+ Q(t)=\frac{1+\ii t}{1-\ii t}
+\]
+with a separate real increment for each. Fill the conjugated positions afterwards.
+Numerator and denominator are conjugates and the denominator never vanishes, so $\abs{Q(t)}=1$ and $Q(-t)=\conj{Q(t)}$.
+Let $F:\R^m\to\R^n$ consist of the real parts at shifts $1,\dots,\lfloor d/2\rfloor$ and imaginary parts at shifts $1,\dots,j_0$. The remaining equations follow by $R_{-s}=\conj{R_s}$, including reality at a half-period. Put $J=DF(0)$.
+For a free entry $v_j$ of $v=a,b$ the complex derivative at shift $s$ is
+\[
+ c\ii\left(v_j\conj{v_{j+s}}-v_{j-s}\conj{v_j}\right),
+ \qquad c=4\ (a),\quad c=2\ (b).
+\]
+Indeed $Q'(0)=2\ii$ and the signed contribution of the reflected $a$-entry doubles the single-entry derivative.
+
+\subsection{Square certificates}
+We first recover the constants in the exposition of Colbrook's method \cite{Col}.
+Freeze enough variables to leave $n$ active and take all norms in this paragraph to be the sup norm or the induced row-sum norm.
+The bounds $\abs{Q'}\le2$ and $\abs{Q''}\le4$ follow by differentiation.
+Each product of two phases contributes at most $4+2\cdot2\cdot2+4=16$ to the sum of absolute Hessian entries of one component, even when its two coordinates coincide or are negated.
+There are at most $2d$ terms. Hence $\norm{DF(t)-J}\le32d\norm t$ and $\norm{F(t)-F(0)-Jt}\le16d\norm t^2$ by integration.
+Take $\norm{MF(0)}\le a$, $\norm{I-MJ}\le b$, $\norm M\le K$ for a square matrix $M$.
+If
+\[
+ a+b\rho+16dK\rho^2<\rho,\qquad b+32dK\rho<1,\qquad \rho>0,
+\]
+then $t\mapsto t-MF(t)$ is a contraction of the closed ball of radius $\rho$ into itself. Since $b<1$, $MJ$ is invertible by the Neumann series, so $M$ is invertible as well.
+The fixed point is therefore a zero of $F$.
+The accompanying independent program rechecks the four archived inputs at radius $10^{-8}$. Its exact rational bounds, file digests and rounding analysis are included separately.
+
+\subsection{A rectangular criterion}
+Work in Euclidean norms unless marked otherwise. Set $\sigma=\sqrt d$.
+No free coordinate will be frozen.
+\begin{lemma}\label{secant}
+For $N(t)=F(t)-F(0)-Jt$,
+\[
+ \norm{N(t)-N(u)}\le16\sigma(\norm t+\norm u)\norm{t-u}.
+\]
+\end{lemma}
+\begin{proof}
+The identity $Q(x)-Q(y)=2\ii(x-y)/((1-\ii x)(1-\ii y))$ gives
+\[
+ \abs{Q(x)-Q(y)-2\ii(x-y)}\le2\abs{x-y}(\abs x+\abs y)
+\]
+because the reciprocal factors have modulus at most one and distance from one bounded by $\abs x,\abs y$.
+For a product use $ab-cd=((a-c)(b+d)+(a+c)(b-d))/2$.
+The difference after linearization of the product is bounded by twice the sum of the two absolute coordinate changes times the sum of the four absolute coordinate values.
+The anchor factors have modulus at most one.
+
+On the list of both full sequences the shift is a permutation.
+Adding a list of absolute coordinates to its shifted copy costs at most a factor two in Euclidean norm.
+Cauchy--Schwarz after summation thus gives a factor $2\cdot2\cdot2=8$ per complex shift in the full lists.
+Expanding free coordinates to the two lists repeats each at most twice, costing $\sqrt2$ for each of two norms.
+Packing at most $d$ real components costs at most $\sigma$, proving the bound.
+\end{proof}
+
+\begin{theorem}\label{patch}
+Assume
+\begin{equation}\label{tests}
+ \norm{F(0)}_\infty\le 1/1024,\qquad
+ \norm{J^t y}\ge(\sigma/2)\norm y\qquad(y\in\R^n).
+\end{equation}
+Then $\etf(d)$ holds. More precisely, there is a map $z\mapsto u_z$ on the radius $1/256$ ball in $\ker J$ into the zeros of $F$, with orthogonal projection $z$ onto this kernel and
+\[
+ \norm{z-w}\le\norm{u_z-u_w}\le\sqrt{4/3}\norm{z-w}.
+\]
+\end{theorem}
+\begin{proof}
+$P=J^t(JJ^t)^{-1}$ is a right inverse of norm at most $2/\sigma$ with image orthogonal to $\ker J$ by the second inequality.
+For $\norm z\le1/256$ in that kernel use the map $x\mapsto x-F(z+Px)$ on the closed ball of radius $\sigma/512$ in $\R^n$.
+There $\norm{z+Px}\le1/128$.
+The image norm is bounded by $\sigma/1024+16\sigma/128^2=\sigma/512$, and Lemma~\ref{secant} gives Lipschitz bound $32\sigma(2/\sigma)/128=1/2$.
+Its unique fixed point $x_z$ gives $u_z=z+Px_z$ with $F(u_z)=0$.
+The frame follows by \eqref{block} and Lemma~\ref{gram}. For two zeros so obtained,
+\[
+ \norm{x_z-x_w}=\norm{N(u_z)-N(u_w)}
+ \le (\sigma/4)\norm{u_z-u_w}.
+\]
+Consequently $\norm{P(x_z-x_w)}\le\norm{u_z-u_w}/2$.
+The orthogonal decomposition gives both bounds.
+\end{proof}
+
+The parameter dimension is $j_0$ since $J$ is onto. In ordinary calculus the patch is smooth in its interior, as $\norm{DF(u_z)P-I}\le1/2$ by Lemma~\ref{secant}.
+Restoring the common phase of $b$ adds one parameter.
+Each frequency block of the Gram matrix is positive semidefinite of rank one and trace two by \eqref{block}.
+Choose a nonzero diagonal entry and factor smoothly using its positive square root.
+The $d$ factors each admit a free phase. Inverse transformation gives two circulant synthesis matrices.
+Locally the Gram recovers the sequences and the common phase from $b_0$. The nonzero chosen entries recover the factor phases and the inverse Cayley chart followed by projection recovers $z$.
+This gives a patch of dimension $j_0+1+d=\lceil3d/2\rceil$ in generating pairs as studied in \cite{IJM}, before any equivalence quotient.
+The smooth synthesis assertion is a written consequence. The formal patch estimate concerns the increments.
+
+\section{Integer certificates and finite coverage}\label{finite}
+
+\subsection{The acceptance test}
+Here $C,T$ are real matrices of sizes $n\times m,n\times n$. An approximate factor is useful even without a verified algorithm for computing it \cite{Rump}.
+\begin{lemma}\label{grid}
+The second condition in \eqref{tests} follows from
+\[
+ \norm{CC^t-(5d/16)I-TT^t}_\infty\le d/32,\qquad
+ \norm{C-J}_F^2\le d/4096 .
+\]
+In particular, the second of these holds for entrywise error at most $1/S$ with $4096nm\le dS^2$.
+\end{lemma}
+\begin{proof}
+For a symmetric residual $E$, $2\abs{y_i y_j}\le y_i^2+y_j^2$ bounds $\abs{y^t E y}$ by $\norm E_\infty\norm y^2$.
+Thus $\norm{C^t y}^2\ge (9d/32)\norm y^2$. The Frobenius error costs at most $\sigma/64$ in operator norm and $\sqrt{9/32}\ge33/64$.
+\end{proof}
+
+For a compact record let $D=2^{22}$ and write each stored integer as $2p+e$ with $e\in\{0,1\}$ and $\abs p\le D$.
+The corresponding anchor is $(-1)^e Q(p/D)$.
+Truncate its real and imaginary parts toward zero on the grid of mesh $1/U$, $U=2^{36}$.
+Each Cartesian product component of two complex anchors has error at most $4/U$ by telescoping products of components of absolute value at most one.
+Therefore the errors in each correlation component and each Jacobian entry are at most $8d/U$ and $32/U$ respectively.
+Include the first error in the residual test and round the approximate Jacobian to the grid $1/S$, $S=2^{16}$, to obtain $C$.
+Since $32/U+1/(2S)\le1/S$, the entry test of Lemma~\ref{grid} applies once the size condition is checked.
+
+The verifier uses integer rounded Cholesky elimination to propose a triangular $ST$ for $(SC)(SC)^t-(5d/16)S^2 I$.
+It accumulates the absolute row sums of the exact residual after subtracting $(ST)(ST)^t$, requiring them to be less than $dS^2/32$.
+These tests involve integer arithmetic only.
+The program enforces $d\le2^{14}$, $\abs{(SC)_{ij}}\le8S$ and a squared row norm bound $64mS^2<2^{53}$ on both scaled matrices.
+Cauchy--Schwarz bounds partial dot products by this same quantity.
+It uses signed 128-bit intermediates for the anchor and correlation computations, whose scales are bounded by $2UD^2$ and $4dU^2$.
+The supplement details the remaining overflow guards and gives an independent, slower arbitrary-precision implementation for spot checks.
+
+\begin{theorem}[Computer-assisted, external arithmetic]\label{coverage}
+$\etf(d)$ holds for $2\le d\le4096$. There are also direct cyclic certificates at $8189$ and $8192$.
+\end{theorem}
+\begin{proof}
+The 2,612 records in the accompanying archive passed Lemma~\ref{grid} and the first test of \eqref{tests}.
+The largest certified residual bound was $4980568/2^{36}$ at $8189$.
+The largest certified row error divided by $d$ was $21799464031/17592186044416$ at $8192$.
+Theorem~\ref{patch} applies to each.
+For the interval, the disjoint partition in the replay program gives the following counts.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Reason for existence in $[2,4096]$&Count\\
+\midrule
+Cyclic grid certificate &2610\\
+Eighth roots in dimension four&1\\
+Doubling from a smaller dimension&1023\\
+Paley with $2d-1$ a prime power&241\\
+Odd prime power $d$&220\\
+\midrule
+Total&4095\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $d=4$ take $\omega=e^{\ii\pi/4}$ and use
+$a=(0,\omega,1,\conj\omega)$, $b=(1,\conj\omega,\ii,-\omega)$.
+In \eqref{cor} the two contributions at shift one are $2\omega,-2\omega$, and the shift two sum vanishes.
+Doubling and Paley were proved above.
+For completeness let $q=d$ be an odd prime power and let $W$ be the finite Paley core of Section~\ref{product}, so $W^2=qI-\J$, $W\J=0$. In \eqref{block} use $A=W$.
+For $q\equiv1\pmod4$, set $x=2/(1+\sqrt{2q-1})$, $y=\sqrt{1-x^2}$, $B=(1-x)I+x\J+\ii yW$.
+Then $(q-1)x^2+2x=2$, and $BB^*=((1-x)^2+qy^2)I+(2x(1-x)+qx^2-y^2)\J=(q-1)I+\J$.
+For $q\equiv3\pmod4$ use $x=\sqrt{2/(q+1)}$, $y=\sqrt{1-x^2}$, $B=x\J+yW+\ii yI$.
+Now $BB^*=(q+1)y^2I+(qx^2-y^2)\J=(q-1)I+\J$.
+Both choices are normal, unimodular and commute with $W$. These are the familiar character cases of \cite{FI,IJM}.
+\end{proof}
+
+\subsection{Discovery and verification}
+The search minimized the squared frequency residual using FFTs and random phases, then quantized the candidate before invoking the verifier.
+For example, at $d=2048$ the estimated smallest row singular value was $28.09$ and the estimated condition number was $9.38$, compared with $325.92$ for a pivoted square subsystem. This behavior motivated use of all available columns.
+At $d=4$ the searches missed full rank although the displayed pair is exact.
+Neither the numerical diagnostics nor the optimization path is used in the acceptance test.
+
+\subsection{Cyclic certificates with multiplier symmetry}
+
+Here is a second test that keeps the exact integer computations small enough for kernel reduction in several additional dimensions.
+Let $d\le512$, and use $k\le64$ real variables $x$ with the sup norm.
+Choose admissible rational complex anchors $a,b$ and rational $d\times k$ matrices $A,B$ with entries of absolute value at most $100$ and $A_{-j,l}=-A_{j,l}$.
+Use the deformed entries
+\[
+ a_j Q((Ax)_j),\qquad b_j Q((Bx)_j).
+\]
+These preserve all anchor conditions. Define $F_i$ by taking either the real or the imaginary part of the new correlation at a specified shift $s_i$, for $1\le i\le k$.
+
+For every nonzero shift $t$ require a shift $s$ for which both components are read, and a unit $u$ modulo $d$ preserving all four tables under $j\mapsto uj$, such that $us=\pm t$.
+A change of summation index gives $R_{us}=R_s$ throughout the deformation. Since $R_{-t}=\conj{R_t}$, any zero of $F$ solves all required equations.
+
+For a sequence $v$ and its direction matrix $D_v$ the contribution to the complex derivative in column $l$ is
+\[
+ 2\ii\sum_j v_j\conj{v_{j+s}}\big((D_v)_{jl}-(D_v)_{j+s,l}\big).
+\]
+Add both contributions and take the selected component to obtain $J_{il}$.
+Test
+\begin{equation}\label{orbit-test}
+ \abs{F_i(0)}\le10^{-21},\qquad
+ \abs{J_{il}-\delta_{il}}\le10^{-4}.
+\end{equation}
+For positive common denominators $D,E$ of anchors and directions, the denominators to clear are $D^2$ and $D^2E$, respectively.
+
+On the ball of radius $\rho=10^{-18}$ the derivative of $x\mapsto x-F(x)$ has norm at most
+\[
+ 10^{-4} k+32d(100k)^2\rho < 1/2.
+\]
+Indeed, the square-certificate Hessian estimate applies on the two full lists of phases, with each direction now costing at most $100k$ in sup norm.
+The map preserves the ball since $10^{-21}+\rho/2<\rho$.
+The fixed point solves $F=0$. The formal proof uses the equivalent secant argument, bounding the Euclidean norm of the concatenated lists by $\sqrt{2d}\,100k\norm{x}_\infty$.
+
+We used the odd-order subgroup of the unit group to form labels for positions. The inputs specify a label map and a unit for every required shift. The verifier checks the map directly and does not assume a particular orbit classification.
+Discovery used random least squares, pivoted QR, high precision Newton iteration on a square subsystem and a rounded inverse absorbed in the directions. For the anchors we rounded signed Cayley coordinates to multiples of $10^{-27}$. The direction denominator was $10^{12}$.
+The eight input sizes were as follows.
+\[
+\begin{array}{c|rrrrrrrr}
+ d&77&185&209&253&259&267&377&483\\
+ k&8&24&8&8&14&26&24&26
+\end{array}
+\]
+All eight coverage tests and all inequalities \eqref{orbit-test} are proved in Lean from the integer data.
+In particular $209$ has another certificate besides the one of \cite{Col}.
+
+\subsection{Design inputs and the finite list}
+
+We use selected sign matrices from known families, including Goethals--Seidel arrays, Spence's construction and the order $188$ design of \DJ okovi\'c \cite{GS,Sp,Dj}. We also use the graphs of Gritsenko and Mathon \cite{Gr,Ma}.
+The supplementary files specify the constructions and sources. A direct check suffices independently of the search or construction method.
+
+For order $n<511$, let $H$ be the sign matrix obtained by putting ones on the diagonal of a real core. For each row encode each negative sign by a digit one in base $512$, with all other digits zero.
+Check the digits and their range. Reduction modulo $511$ counts ones exactly, also after applying bitwise exclusive-or to two rows.
+Thus row sums and Hamming distances give the row sums and dot products of $H$.
+Verify $H\one=\one$, the prescribed symmetry of $H-I$, and for $i\ne j$ the identities
+\[
+ (HH^t)_{ij}=H_{ij}+H_{ji}-1 .
+\]
+It follows that $(H-I)(H-I)^t=nI-\J$. Setting $W=H-I$ in the symmetric case and $W=\ii(H-I)$ in the skew case gives $W^2=nI-\J$, $W\one=0$.
+Bordering by a zero on the diagonal and ones in the new off-diagonal positions gives a conference of order $n+1$. The odd-order construction in Theorem~\ref{coverage} applies as well.
+In the skew case we also use the classical skew doubling. In core coordinates the new core of order $2n+1$ is
+\[
+ \begin{pmatrix}
+ 0 & \ii\one^t & -\ii\one^t\\
+ -\ii\one & W & W+\ii I\\
+ \ii\one & W-\ii I & -W
+ \end{pmatrix}.
+\]
+Its row sums vanish. Squaring the lower right two-by-two block gives two diagonal blocks $(2n+1)I-2\J$ with zero cross terms. Adding the contribution of the first column gives the required square.
+For instance the skew core of order $35$ and the reversing seed of order $14$ give $\etf(245)$ by Theorem~\ref{sharp}.
+
+\begin{theorem}[Formal finite list]\label{census}
+The explicit list \code{FR09.Census.dimensions} has length $6674$, without repetitions. Every entry $d$ satisfies $2\le d\le8192$ and $\etf(d)$.
+\end{theorem}
+\begin{proof}
+Each leaf of the supplied binary tree records a dimension and a derivation using Paley, odd prime powers, the explicit skew product, the checked designs, the border case or doubling.
+Prime powers carry a base and exponent. The primality check requires $p\ge2$, $p<(B+1)^2$ and $\gcd(p,B!)=1$ for a chosen small bound $B$.
+A nontrivial divisor up to $\sqrt p$ would divide $B!$, a contradiction.
+At an interior node a checked integer cut separates the two disjoint ranges of the children.
+Induction therefore proves soundness, absence of repeats and the length computation.
+The concrete tests are reduced in the Lean kernel, independently of the program selecting the leaves.
+\end{proof}
+This list is nonconsecutive. It has a different proof and a different scope from Theorem~\ref{coverage}.
+
+\begin{corollary}[Formal interval]
+For every integer $2\le d\le290$, $\etf(d)$ holds.
+\end{corollary}
+\begin{proof}
+The six multiplier certificates supply the cases $77,185,209,253,259,267$.
+Each remaining integer has a checked algebraic derivation as above.
+The proof of \code{FR09.Census.interval} splits the interval and verifies each case directly.
+\end{proof}
+
+\subsection{Eight equations for a product of two skew cores}\label{eight}
+
+We give another finite application of \eqref{orbit-test}. Here the number of variables and the number of summands are independent of the core orders.
+Let $p=4m+3$, $q=4n+3$ support skew cores as in Theorem~\ref{sharp}, and take $d=pq$.
+For each core label a pair of positions by $0,1,2$ if its entry is $0,\ii,-\ii$, respectively. Reversing the pair negates the label modulo three.
+These are the relations of a doubly regular tournament \cite{RB}. For a pair $x,y$ of label $t$ in the first core, let $C_m(t)_{ij}$ count positions $z$ for which $x,z$ and $y,z$ have respective labels $i,j$.
+Then
+\[
+ C_m(0)=\diag(1,2m+1,2m+1),\quad
+ C_m(1)=\begin{pmatrix}0&0&1\\1&m&m\\0&m+1&m\end{pmatrix},
+ \quad C_m(2)=C_m(1)^t .
+\]
+Indeed the two orientations occur equally often in each row. The first row and column of the middle table account for $z=x,y$. The remaining row and column sums together with the signed dot product $-1$ determine the four other entries.
+
+Use the two labels together, writing $\mathcal I=(\mathbb Z/3)^2$. Two tables $a,b$ on $\mathcal I$ specify matrices $A,B$ on the product of the vertex sets by lookup.
+Assume $a_0=0$, $a_{-i}=\conj{a_i}$ and all other required moduli one, including $\abs{b_0}=1$.
+The three relation matrices in a factor lie in the commuting span of $I,\J,W$.
+The span is closed under adjoints, so the commutations in \eqref{block} follow by taking tensor products.
+In particular $A$ is Hermitian and $B$ normal.
+The entry of $A^2+BB^*$ at label $t$ is
+\[
+ H_t=\sum_{i,j\in\mathcal I}
+ C_m(t_1)_{i_1j_1} C_n(t_2)_{i_2j_2}
+ (a_i\conj{a_j}+b_i\conj{b_j}).
+\]
+The diagonal is correct and $H_{-t}=\conj{H_t}$. Thus it suffices to set the real and imaginary parts to zero for $t=(0,1),(1,0),(1,1),(1,2)$.
+
+Deform the nine entries of each table by the same Cayley rule with $k=8$, requiring opposite directions on $i,-i$ in the first table.
+Apply \eqref{orbit-test} to the eight real readings of $H_t$, with the same bound of $100$ on direction entries. The derivative formula now uses the displayed multiplicities.
+The weights at each label sum to $pq$. Hence the same Hessian estimate gives a contraction on the radius $10^{-18}$ ball whenever $pq\le10^6$. The formal proof bounds each of the $81$ weights separately by $10^6$ and uses the two-point estimate instead of differentiation.
+
+\begin{theorem}[Checked products]\label{two}
+For every pair $p,q$ in the following table, $\etf(pq)$ holds.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{rl}
+\toprule
+$p$ & $q$\\
+\midrule
+11 & 379, 383, 419, 431, 439, 443, 463, 479, 487, 491, 499, 503, 523, 547\\
+   & 563, 571, 587, 607, 619, 631, 643, 647, 659, 683, 691, 727, 739, 743\\
+23 & 191, 199, 211, 223, 227, 251, 271, 283, 307, 311, 331, 347\\
+43 & 103, 107, 127, 131, 151, 163, 167, 179\\
+47 & 103, 107, 127, 131, 139, 151, 163, 167\\
+59 & 79, 83, 103, 107, 127, 131\\
+67 & 71, 79, 83, 103, 107\\
+71 & 79, 83, 103\\
+79 & 83\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Both factors are primes congruent to three modulo four, so the Paley cores suffice.
+The $71$ sets of anchors and directions in \code{TwoInputs.lean} pass the integer checks for \eqref{orbit-test}. Theorems \code{FR09.Two.solve} and \code{FR09.Two.frame} give the zeros and the frames, and \code{FR09.Two.verified} checks the list. A separate program recomputes the counts directly from quadratic residues. Its largest residual bound was below $2.04\cdot10^{-24}$ and the largest entrywise Jacobian defect below $4.59\cdot10^{-9}$.
+\end{proof}
+The pairs were selected from gaps in a bounded comparison with other constructions. That selection is external to the proof and implies no assertion of priority.
+
+\begin{corollary}[Combined list]
+The list \code{FR09.Census.combined} has $6751$ distinct entries in $[2,8192]$, all satisfying \eqref{frame}.
+\end{corollary}
+\begin{proof}
+Append the first six cyclic cases and the $71$ products to the $6674$ algebraic cases. A bit mask distinguishes the two parts and is checked on every entry by \code{FR09.Census.all_verified}.
+\end{proof}
+
+\subsection{Products of two odd fields with either symmetry}\label{cross}
+
+The eight equations extend to two odd prime powers $p,q$ without the congruence assumptions in Section~\ref{eight}. On $\F_s$ use labels $0,1,2$ for zero, nonzero squares and nonsquares. Write $\nu_s$ for the identity on labels if $s=1\bmod 4$ and negation modulo three if $s=3\bmod4$.
+For $x-y$ of label $t$, write $K_s(t)_{ij}$ for the number of $z$ such that $x-z,y-z$ have labels $i,j$.
+
+\begin{lemma}\label{cross-count}
+At $t=0$ the table is $\diag(1,(s-1)/2,(s-1)/2)$. For $t\ne0$, the cells $(0,\nu_s(t))$ and $(t,0)$ have value one, and the other cells involving zero vanish. The four cells with $i,j\ne0$ have value $\lfloor s/4\rfloor$ except for a change at $(\nu_s(t),t)$. There add one if $s=3\bmod4$ and subtract one if $s=1\bmod4$.
+\end{lemma}
+\begin{proof}
+The exceptional positions $z=x,y$ give the stated cells. The row and column sums are $1,(s-1)/2,(s-1)/2$. Weight the remaining four cells with $+1$ on their diagonal and $-1$ elsewhere. Their weighted sum equals $\sum_z\chi(x-z)\chi(y-z)=-1$ by the Paley identity. These margins and this weighted sum uniquely determine the four entries, giving the claimed values.
+\end{proof}
+
+In the product put $\nu(i,j)=(\nu_p(i),\nu_q(j))$ and replace the tables $C_m,C_n$ in $H_t$ by $K_p,K_q$.
+The two sequences on $\F_p\times\F_q$ are read from the nine values in each table. Impose $a_{\nu(i)}=\conj{a_i}$, using zero at the origin and unit moduli elsewhere as before.
+The product counts are independent in the two factors. Thus the $H_t$ are the combined correlations up to reversing the shift.
+As $H_{\nu(t)}=\conj{H_t}$, take a real reading at each fixed nonzero label and both components at one label in each two-element orbit. This always gives eight real equations.
+Assign opposite directions to reversed $a$-entries, including a zero direction at a fixed label.
+With $pq\le10^6$ the proof in Section~\ref{eight} gives a frame whenever the tests \eqref{orbit-test} and the same direction bounds hold.
+
+\begin{theorem}[Extended list]\label{ext-list}
+The list \code{FR09.Census.catalogue} contains $7624$ distinct integers $d$ in $[2,8192]$, each with a frame satisfying \eqref{frame}. Every integer $2\le d\le532$ has such a frame.
+\end{theorem}
+\begin{proof}
+The archive adds 556 disjoint field products to the preceding combined list. The split by the two residue classes modulo four is
+\[
+ \begin{array}{c|rrr}
+  (p\bmod4,q\bmod4)&(3,3)&(3,1)&(1,1)\\ \hline
+  \text{accepted records}&56&378&122 .
+ \end{array}
+\]
+The kernel verifies the field orders, entry conditions and rational tests for every record using Lemma~\ref{cross-count} and the eight equations. The two additional cyclic tests at $377$ and $483$ bring the count to $7309$. Doubling contributes $315$ more.
+Specifically, a checked bit mask tests for each retained $d$ that either a direct proof is present or $d$ is even with $d/2$ retained. Strong induction proves the claim. The kernel checks the length and distinctness of the filtered list, and membership throughout the initial interval.
+\end{proof}
+
+\subsection{Repeated prime divisors and a longer interval}
+
+Reducing the number of coordinates by multiplier symmetry is useful only if the symmetry leaves room for a zero.
+\begin{lemma}\label{forbidden}
+Suppose $d=pq$ with $p\ge3$ prime and $p\mid q$. If both sequences in \eqref{cor} on $\mathbb Z/d$ are invariant under multiplication by $1+q$, then $R_q\ne0$.
+\end{lemma}
+\begin{proof}
+We have $q^2=0\bmod d$. If $p\nmid j$, choose $r$ with $rj=1\bmod p$. Then $(1+q)^rj=j+q\bmod d$.
+Both summands indexed by such a $j$ are one. At each of the remaining $q$ indices the real part of their sum is at least $-2$.
+Hence $\Re R_q\ge 2(d-q)-2q>0$.
+\end{proof}
+
+For odd $d$ we therefore use the subgroup $H$ of units $u$ such that for each $p^a\parallel d$,
+\[
+ u^{f_p}\equiv1\pmod{p^a},\qquad f_p=\text{largest odd divisor of }p-1.
+\]
+The order of every such $u$ is odd, so no nonzero orbit equals its negative. Indeed $uj=-j$ would imply $j=-j$ on raising $u$ to its order.
+When $p^2\mid d$, the multiplier $1+d/p$ has order $p$ modulo $p^a$ and is excluded.
+Take one representative from each opposite pair of nonzero orbits. Write $k$ for the number of nonzero orbits.
+Use one free $a$-entry per representative, imposing reflection, and one free $b$-entry per orbit, with $b_0=1$. Use real and imaginary parts at the chosen representatives.
+This gives $m=3k/2$ coordinates and $k$ readings. The readings separate zero on this family by $R_{us}=R_s$ for $u\in H$ and $R_{-s}=\conj{R_s}$.
+
+\begin{lemma}\label{reduced}
+With this choice let $h>0$. Suppose the two inequalities of Lemma~\ref{grid} hold with $d$ replaced there by $h^2$ and $n=k$. If
+\[
+ \norm{F(0)}_\infty\le h^2/(1024dk),
+\]
+then $F$ has a zero of norm at most $h/(128d\sqrt{k})$.
+\end{lemma}
+\begin{proof}
+The linear expansion of increments to both full lists has operator norm at most $\sqrt{2d}$ since each output is zero or a signed coordinate.
+The proof of Lemma~\ref{secant} gives the secant constant $8\cdot2d\sqrt{k}$.
+The Gram bound gives a right inverse $P$ of $J$ of norm at most $2/h$.
+Set $s=h^2/(d\sqrt{k})$. Then $\norm{F(0)}\le s/1024$.
+On the closed ball $\norm z\le s/256$ the map $z\mapsto z-F(Pz)$ has Lipschitz constant at most
+\[
+ 16d\sqrt{k}\,(2/h)^2(2s/256)=1/2 .
+\]
+It maps this ball into itself since $s/1024+s/512\le s/256$.
+At a fixed point, $Pz$ is the required zero.
+\end{proof}
+
+\begin{theorem}[Computer-assisted, external arithmetic]\label{extension}
+For every $2\le d\le8192$ there exists a frame satisfying \eqref{frame}.
+\end{theorem}
+\begin{proof}
+It suffices to supply the 995 odd integers in \code{FR09.Census.needed}.
+Indeed a kernel-checked bit mask covers every odd integer from 3 through 8191 by this list and the combined list. For even dimensions greater than two use doubling and strong induction. Dimension two belongs to the combined list.
+
+Of the 995, exactly 459 occur in the archive of Theorem~\ref{coverage}.
+At $4131$, $6425$ and $7803$ we used three more records of the same type. For the remaining 533 we used Lemma~\ref{reduced}.
+The verifier enumerates $H$, checks the orbit partition and opposite pairing, and constructs the signed coordinate expansion just described.
+It uses the preceding rational encoding with $D=2^{50}$, $U=2^{53}$ and $S=2^{30}$.
+The residual bound is $\mathrm{up}/U$, where $\mathrm{up}$ is $8d$ plus the ceiling of $U$ times the largest absolute component of the correlations of the truncated anchors.
+Sum the derivatives of the positions with a common label before rounding. This costs at most $32d/U+1/(2S)\le1/S$ per entry. The verifier chooses $h=2^r$ with $-4\le r\le10$ and checks
+\[
+ 1024dk\,\mathrm{up}\le Uh^2,\qquad 4096km\le h^2 S^2.
+\]
+It then checks the scaled Gram residual exactly as before with $h^2$ in place of $d$.
+All records passed. The programs, inputs, individual integer bounds, fixed-width arithmetic analysis and exact list comparison are included in the supplement.
+
+Theorem~\ref{ext-list} shortens the external part. With that theorem the kernel reduces the same interval to 437 odd cases in \code{FR09.Census.residualCases}. The archive comparison locates 156 in the first grid archive, one at $6425$ in the additional full grids, and 280 in the reduced grids. The longer partition above provides overlapping checks.
+\end{proof}
+
+\section{Verification boundaries and remaining question}
+
+The archive includes the statements, proofs and transitive axiom audit for the conference equivalence, the conditional block equivalence, the weighted and border constructions, both Fourier arguments, the rectangular criterion and the finite list.
+Specifically, \code{FR09.uniform_product} has the single existential threshold \emph{before} both universal quantifiers $q,m$.
+The abelian Fourier proofs allow noncyclic groups.
+The formal version of the odd prime-power skew case uses a signature followed by doubling, giving the same existence conclusion as the alternate blocks above.
+The contraction file proves the general analytic implication from real matrix inequalities and checks two grid records, in dimensions two and three, with exact arithmetic. The eight multiplier certificates, $71$ skew-core certificates and $556$ two-field certificates are checked separately, including their analytic implications. The square criterion, including both constants, is formalized in \code{FR09.Cert.frame_of_square}.
+Theorem~\ref{extension} uses the checked implication \code{FR09.Census.up_to_8192_iff}. The stronger \code{FR09.Census.extended_iff} needs only 437 of its 995 cases. These are discharged by external arithmetic.
+The other 2,610 checks in the first grid archive after dimensions two and three, the three additional full grids, the 533 reduced grids, the rounding analysis and the four historical inputs all lie outside the Lean proof. The analytic reduced-grid criterion and Lemma~\ref{forbidden} are formalized.
+The file \code{Vectors.lean} proves the equivalence with unit vectors and the frame operator acting on every vector.
+The supplementary literature catalogue uses additional published results whose proofs have not all been formalized here.
+
+The theorem \code{FR09.remaining_cases} uses strong induction to reduce the problem to a least failure. It gives a threshold $Q$ for which it suffices to consider odd $d>290$ outside the combined list, with neither $d$ nor $2d-1$ a prime power, and subject to the following further restrictions. For \emph{every} factorization $d=mq$ with $m\ge2$, $2m-1$ a prime power and $2m<q$, there is no skew core of order $q$, one has $q\ne2m+1$, and if $q$ is a prime power congruent to $5$ modulo $8$, then $q\le Q$. The endpoint exclusion uses the smaller case $m+1$. Theorem~\ref{ext-list} improves the lower bound to $d>532$ in the formal results. With Theorem~\ref{extension} it becomes $d>8192$.
+
+The sharp restriction $N<q$ applies to \eqref{weight}. It cannot obstruct an unrestricted solution of \eqref{frame}.
+Equally, Theorem~\ref{patch} does not ensure existence of an anchor satisfying \eqref{tests} for every $d$.
+An unrestricted counterexample or a construction covering every dimension would require a further argument.
+
+\section*{Acknowledgments}
+The problem and the doubling method originate with Fallon and Iverson.
+We acknowledge the contributions of Iverson, Jasper and Mixon to the two-circulant method, Glazyrin to the reversing seed and tensor approach, Colbrook and the repository reviewers to exact certification, and the contributors to Lean, Mathlib and Tau Ceti.
+
+\section*{Declaration of AI assistance}
+GPT-6, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments. It also developed the proposed extensions and prepared the supplementary audits. The work awaits independent mathematical review.
+
+\begin{thebibliography}{99}
+\bibitem{CKM} H. Cohn, A. Kumar and G. Minton, Optimal simplices and codes in projective spaces, \emph{Geom. Topol.} \textbf{20} (2016), \arx{1308.3188}.
+\bibitem{Col} M. J. Colbrook, FR-09 certificate submission, 11 September 2026, with
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/788392e1ca128c6338a771b5e53baec57a241d46/references/colbrook-frames-2026-09-11/conference-proof.md}{reviewer-authored mathematical exposition} and archived inputs in \cite{OP}.
+\bibitem{Dj} D. \v{Z}. \DJ okovi\'c, Skew-Hadamard matrices of orders 188 and 388 exist, \arx{0704.0640} (2007).
+\bibitem{ET} B. Et-Taoui, Complex conference matrices, complex Hadamard matrices and equiangular tight frames, \arx{1409.5720} (2014).
+\bibitem{FI} K. Fallon and J. W. Iverson, On the optimal arrangement of $2d$ lines in $\C^d$, \emph{Inf. Inference} \textbf{14} (2025), \href{https://doi.org/10.1093/imaiai/iaaf008}{iaaf008}, \arx{2312.09975}.
+\bibitem{Signals} K. Fallon and J. W. Iverson, Conference signals, \arx{2610.09169} (2026).
+\bibitem{Gl} A. Glazyrin, New constructions of optimal arrangements of $2d$ lines in $\C^d$, \arx{2608.16116} (2026).
+\bibitem{GS} J. M. Goethals and J. J. Seidel, A skew Hadamard matrix of order 36, \emph{J. Austral. Math. Soc.} \textbf{11} (1970), 343--344.
+\bibitem{Gr} O. Gritsenko, On strongly regular graph with parameters $(65,32,15,16)$, \arx{2102.05432} (2021).
+\bibitem{IJM} J. W. Iverson, J. Jasper and D. G. Mixon, More on the optimal arrangement of $2d$ lines in $\C^d$, \arx{2410.17379} (2024).
+\bibitem{Ma} R. Mathon, Symmetric conference matrices of order $pq^2+1$, \emph{Canad. J. Math.} \textbf{30} (1978), 321--331.
+\bibitem{OP} Open Problems in Numerical Linear Algebra,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/788392e1ca128c6338a771b5e53baec57a241d46/frames-and-matrix-designs/FR-09}{FR-09, frames and matrix designs}, checked 29 December 2026.
+\bibitem{Paley} R. E. A. C. Paley, On orthogonal matrices, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+\bibitem{RB} K. B. Reid and E. Brown, Doubly regular tournaments are equivalent to skew Hadamard matrices, \emph{J. Combin. Theory Ser. A} \textbf{12} (1972), 332--338.
+\bibitem{Rump} S. M. Rump, Verification of positive definiteness, \emph{BIT} \textbf{46} (2006).
+\bibitem{Sp} E. Spence, Skew-Hadamard matrices of order $2(q+1)$, \emph{Discrete Math.} \textbf{18} (1977), 79--85.
+\bibitem{Tur} R. J. Turyn, On $C$-matrices of arbitrary powers, \emph{Canad. J. Math.} \textbf{23} (1971), 531--535.
+\bibitem{Welch} L. R. Welch, Lower bounds on the maximum cross correlation of signals, \emph{IEEE Trans. Inform. Theory} \textbf{20} (1974), 397--399.
+\end{thebibliography}
+\end{document}

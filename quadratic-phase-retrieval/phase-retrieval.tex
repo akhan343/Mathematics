@@ -1,0 +1,253 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in,headheight=14pt]{geometry}
+\usepackage{microtype,amsmath,amssymb,booktabs,array,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,
+  urlcolor=MidnightBlue,pdfauthor={FR-11 research project},
+  pdftitle={Quadratic phase retrieval in low dimensions}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\mR}{m_{\R}}
+\newcommand{\mC}{m_{\C}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\lnref}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\title[Quadratic phase retrieval in low dimensions]{Quadratic phase retrieval in low dimensions\\
+and embeddings of projective space}
+\author{FR-11 research project}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 42C15, 15A63. Secondary 57R40, 15A60, 68V15.}
+\keywords{Generalized phase retrieval, symmetric bilinear maps, Hermitian matrices,
+projective space, Clifford systems, formal verification}
+\begin{document}
+\begin{abstract}
+We study recovery of an arbitrary vector, with unknown norm, from
+self-adjoint quadratic measurements. In real dimension eight we give
+twelve integral measurements with a signed sum-of-squares certificate.
+A change of the measurements makes all twelve positive definite and
+gives a rational embedding of $\RP^7$ into $\R^{11}$. A second construction
+uses four quaternionic Hopf blocks. In dimension seven, twelve is
+optimal under continuous rotation symmetry, with a realizing family
+using only $0,1,-1$. We prove obstructions to reducing
+the count in dimension seven for measurements with a common kernel,
+polynomial quotients and collections containing complete Hopf blocks.
+An explicit family of quaternionic rows yields
+$m_{\R}(4n-1)\le m_{\R}(4n)\le 8n-4$ for all $n\ge2$, even with
+positive definite integer matrices. We also give a weighted product construction
+on complex quintics.
+In complex dimension four we prove that the minimum is ten, with a
+lower bound by an integral calculation on a four-dimensional box.
+We also give spectral decoders and determine the cost of a prescribed
+stability level over both fields in every dimension at least three.
+The principal results are verified in Lean~4. The unrestricted
+minimum in real dimension seven remains open.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{sec:intro}
+
+Let $\F=\R$ or $\C$, and let $\mathcal H_d(\F)$ consist of the
+self-adjoint $d\times d$ matrices over $\F$. It is a real vector space.
+For $A=(A_j)_{j=1}^m$ in this space put
+\[
+ q_A(x)=(x^*A_jx)_{j=1}^m,\qquad
+ L_A(X)=(\tr(A_j X))_{j=1}^m .
+\]
+We seek the least $m$, written $m_{\F}(d)$, such that some $A$ satisfies
+\begin{equation}\label{eq:pr}
+ q_A(x)=q_A(y)\quad\Longrightarrow\quad
+ y=\omega x\quad\text{for some }\omega\in\F,\quad |\omega|=1 .
+\end{equation}
+The quantifiers include zero. There is no restriction on matrix rank or
+inertia and no measurement of the norm is supplied for free.
+This is FR-11 in OpenProblemsInNLA~\cite{FR11}.
+A real quadratic form and a Hermitian quadratic form each count as one
+real scalar. Every complex output in a real construction costs two.
+
+\begin{theorem}[Measurement counts]\label{thm:main}
+In the unrestricted model,
+\[
+ \boxed{\mC(4)=10},\qquad
+ \boxed{\mR(4n-1)\le\mR(4n)\le 8n-4}\quad(n\ge2).
+\]
+The real bounds hold with positive definite integer matrices.
+In particular
+\[
+ 10\le\mR(7)\le\mR(8)\le12,\qquad
+ 18\le\mR(11)\le\mR(12)\le20.
+\]
+In dimension eight, twelve indefinite measurements suffice with
+integral entries of absolute value at most two. In dimension seven,
+twelve suffice with entries in $\{-1,0,1\}$.
+\end{theorem}
+
+The real twelve-row construction of Section~\ref{sec:eight} is specified by
+small integers. Its stability and a nearest-point decoder follow from two
+tensor identities. The positive definite version yields the projective
+embedding in Section~\ref{sec:projective}. Section~\ref{sec:hopf} gives the
+second construction. Section~\ref{sec:rotation} gives the ternary
+example and the rotation obstruction, and Section~\ref{sec:generic} gives the infinite family.
+Sections~\ref{sec:colbrook} and~\ref{sec:quintic}
+describe two kinds of polynomial constructions. Section~\ref{sec:four}
+proves the complex equality and Section~\ref{sec:stability} determines a
+separate minimum with a stability constraint.
+
+\begin{table}[ht]
+\centering
+\caption{Selected unrestricted counts. Brackets indicate bounds.
+The last column lists what is proved in the accompanying formalization
+for these counts. The complex dimension eight interval is external.}\label{tab:status}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Field and dimension & Range & Lean results here\\
+\midrule
+$\R$, $d=1,\ldots,6$ & $1,2,5,6,9,10$ & equalities\\
+$\C$, $d=1,2,3,4$ & $1,3,8,10$ & equalities\\
+$\R$, $d=7$ & $[10,12]$ & $[10,12]$, restricted optima\\
+$\R$, $d=8$ & $[10,12]$ & $[10,12]$, positive definite upper bound\\
+$\R$, $d=11$ & $[18,20]$ & $[18,20]$\\
+$\R$, $d=12$ & $[18,20]$ & $[18,20]$\\
+$\C$, $d=8$ & $[24,25]$ & no resolution, see \cite{Xu26}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope of the improvements}
+Wang and Xu~\cite[Theorems 5.1--5.3]{WX} give real upper bounds $2d-1$
+in odd dimensions and $2d-2$ in even dimensions, with equality for
+$d=2^k+1$ and $2^k+2$, respectively, $k\ge1$. Restricting the inputs to
+a coordinate subspace preserves retrieval. Thus the lower bounds on the open real cases in
+Table~\ref{tab:status} follow from the equalities at $6$ and $10$.
+We give an integral chain proof in Section~\ref{sec:fan}. The bound in dimension seven was proved in September 2026 by
+Colbrook~\cite{Colbrook,Review}. His construction also gives thirteen
+in dimension eight by one additional scalar, as explained below.
+Twelve in dimension eight improves both this extension and the
+fourteen given by complex polynomial multiplication. For every $n\ge2$ we save two measurements
+in dimension $4n$ and one in dimension $4n-1$ relative to the two
+classical upper bounds. Frick~\cite[Lemma 4.1]{Frick} also obtains
+$2d-2$ positive definite measurements in even dimension $d\ge4$.
+The general construction uses algebraically independent parameters
+and supplies their binary expansions. Theorem~\ref{thm:integral}
+then gives integral representatives, without an entry-size bound.
+A separate construction on quintics uses compactness to select a
+small parameter.
+
+For $\C$ and $d>4$, set $\alpha$ equal to the number of ones in the
+binary expansion of $d-1$. The bounds of Wang and Xu, as stated in
+\cite[Theorem 4.6]{Xu26}, are
+\[
+ 4d-2-2\alpha+\epsilon\le\mC(d)\le
+ 4d-3-\alpha-\boldsymbol{1}_{2\mid d}.
+\]
+Here $\epsilon$ is zero except for odd $d$ with $\alpha\equiv2,3$
+modulo four, when it is one or two, respectively. In particular the
+two endpoints coincide at $d=5,6,7$ and differ by one at $8$.
+The statements for $d>4$ leave $d=4$ outside their range.
+Ten self-adjoint observables for pure-state tomography in dimension four
+are already suggested by the Milgram construction discussed in
+\cite[Theorem 3]{HMW} and the two-qubit Pauli literature~\cite{Ma,LSZ}.
+The lower bound also has a classical explanation by characteristic
+classes. Our contribution here is a direct proof of both bounds with
+the same unknown-norm convention, including an elementary formal
+nonexistence proof. We make no priority claim for the numerical value
+or the Pauli basis. The distinct rank-one question in $\C^4$ is treated
+by Huang and Kim~\cite{HK}.
+
+The problem numbering in the repository refers to
+\cite[Problems 4.1 and 4.3]{Xu26}. Xu's earlier review~\cite{Xu17}
+is useful for the distinction between ordinary phase retrieval,
+generalized measurements and low-rank recovery.
+The literature comparisons in this subsection are external to the
+formal proof of Theorem~\ref{thm:main}. The project contains no proof
+that eleven arbitrary symmetric forms on $\R^7$ must fail.
+
+
+\input{sections/model}
+\input{sections/geometry}
+\input{sections/fan}
+\input{sections/signcube}
+\input{sections/eight}
+\input{sections/projective}
+\input{sections/hopf}
+\input{sections/rotation}
+\input{sections/nilpotent}
+\input{sections/generic}
+\input{sections/applications}
+\input{sections/colbrook}
+\input{sections/obstruction}
+\input{sections/quintic}
+\input{sections/four}
+\input{sections/blocks}
+\input{sections/stability}
+\input{sections/integer}
+
+\section{Verification and remaining questions}
+
+The formal development uses Lean 4 and Mathlib. The entry point
+\lnref{FR11.Results} assembles the exact low-dimensional counts and the
+unrestricted inequalities of Theorem~\ref{thm:main}. The family bounds
+and their positive definite versions use no genericity hypothesis on
+the signals. Algebraic independence in Proposition~\ref{prop:generic}
+is a sufficient condition on the chosen rows. The existence theorem
+discharges it. The quintic alternative also proves existence, without
+selecting explicit numerical parameters.
+
+For the finite certificates the proof reconstructs the bilinear maps
+or checks coefficient identities inside the kernel of Lean. The
+integer arrays in the accompanying data files can also be checked
+independently by exact arithmetic. No optimizer, external polynomial
+solver, imported topological obstruction or floating-point computation
+is a premise of a formal theorem. The axiom audit tests all project
+declarations, including private lemmas, against the standard list
+\lnref{propext}, \lnref{Classical.choice} and \lnref{Quot.sound}.
+Numerical discovery, source comparisons, the smooth chart interpretation
+of the projective results and the application~\eqref{eq:partition} are
+outside this audit.
+
+The bounds leave three possibilities in real dimension seven.
+Any retrieving family of eleven measurements would have only finitely
+many orthogonal symmetries of its span. It could neither factor through
+the product of cubics on a real hyperplane nor contain three complete
+Hopf blocks on a hyperplane of $\HH^2$.
+The searches included projections of twelve-row examples,
+optimization of measurement subspaces and searches for signed
+certificates. Finding a small residual can identify where a particular
+proposal needs analysis. Failure to find a positive margin in any
+of these tests gives no universal obstruction. In the complex case
+the exact unrestricted minimum with eight coordinates still lies
+beyond the arguments here. Neither the stability constraint nor a
+restriction to rank-one measurements can settle those remaining
+unrestricted cases by itself.
+
+\section*{Declaration of AI assistance}
+
+GPT-6, used through OpenAI Codex with parallel agents, generated the
+manuscript, the Lean formalization, and the computational experiments.
+
+\input{references}
+

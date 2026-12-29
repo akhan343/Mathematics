@@ -1,0 +1,8 @@
+Graph agrees with printed axioms for all 119 public theorems.
+73996 kernel constants, 33 local modules, 1935 local declarations.
+Independent replay records for 33 of 33 local modules.
+1917 replayed additions matched by name, kind and multiplicity, including 1430 theorem declarations.
+16 constructors and recursors checked with inductives.
+2 compiler helpers outside the graph skipped by Lean4Lean.
+partial TR05.Cubic.parity._unsafe_rec
+partial _private.TR05.RankTwo.0.TR05.RankTwo.jet._unsafe_rec

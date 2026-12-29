@@ -1,0 +1,13 @@
+{"dimension": 1999999971112, "format": [2, 10000, 10000, 10000], "max_senders": 4, "max_slot_unused": 6, "min_free_cols": 3246, "min_free_rows": 3304, "min_unrestricted": 66442559, "rank": 66668888, "unused": 28888}
+{"dimension": 199999998737, "format": [2, 10000, 10000, 1000], "max_senders": 4, "max_slot_unused": 3, "min_free_cols": 389, "min_free_rows": 447, "min_unrestricted": 9479492, "rank": 9524263, "unused": 1263}
+{"dimension": 102399998373, "format": [2, 10000, 10000, 512], "max_senders": 4, "max_slot_unused": 7, "min_free_cols": 162, "min_free_rows": 203, "min_unrestricted": 4957766, "rank": 4992443, "unused": 1627}
+{"dimension": 7999999996800, "format": [2, 10000, 20000, 20000], "max_senders": 4, "max_slot_unused": 1, "min_free_cols": 11914, "min_free_rows": 1972, "min_unrestricted": 159563202, "rank": 160003200, "unused": 3200}
+{"dimension": 28000400000000, "format": [2, 10000, 20000, 70001], "max_senders": 3, "max_slot_unused": 0, "min_free_cols": 15916, "min_free_rows": 5974, "min_unrestricted": 278524102, "rank": 280004000, "unused": 0}
+{"dimension": 22499999953043, "format": [2, 150000, 150000, 500], "max_senders": 4, "max_slot_unused": 188, "min_free_cols": 163, "min_free_rows": 205, "min_unrestricted": 74495953, "rank": 74875457, "unused": 46957}
+{"dimension": 4588258649492, "format": [2, 12345, 15051, 12347], "max_senders": 4, "max_slot_unused": 4, "min_free_cols": 5613, "min_free_rows": 2948, "min_unrestricted": 115169347, "rank": 115451126, "unused": 19438}
+{"dimension": 39999999941229, "format": [2, 20000, 25000, 40000], "max_senders": 4, "max_slot_unused": 3, "min_free_cols": 13148, "min_free_rows": 8189, "min_unrestricted": 469725055, "rank": 470593771, "unused": 58771}
+{"directions_moved": 2, "format": [2, 4, 5, 2], "labels": 2, "pairs": 1, "prime": 1009, "rank_at_7": 20, "rank_base": 18, "rank_with_limits": 20}
+{"directions_moved": 8, "format": [2, 10, 11, 4], "labels": 8, "pairs": 1, "prime": 1009, "rank_at_7": 192, "rank_base": 184, "rank_with_limits": 192}
+{"directions_moved": 33, "format": [2, 13, 14, 5], "labels": 11, "pairs": 3, "prime": 1009, "rank_at_7": 341, "rank_base": 308, "rank_with_limits": 341}
+{"directions_moved": 800, "format": [2, 42, 43, 2], "labels": 40, "pairs": 20, "prime": 1009, "rank_at_7": 3440, "rank_base": 2640, "rank_with_limits": 3440}
+{"directions_moved": 1020, "format": [2, 53, 54, 7], "labels": 51, "pairs": 20, "prime": 1009, "rank_at_7": 5763, "rank_base": 4743, "rank_with_limits": 5763}

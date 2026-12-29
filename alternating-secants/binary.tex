@@ -1,0 +1,46 @@
+\subsection{Sparse binary witnesses for exterior powers}\label{sec:binary}
+The formal proof uses sparse binary specializations for the numerical
+leaves of the orbit recursion. Of the 42 formats in the small
+ordinary supplement, the 25 with $\binom np<6000$ use this method
+directly. The remaining 17 use trees. Independently checkable direct binary specializations for
+those 17 are also supplied in \code{certificates/direct-binary}.
+Write $e_I$ for a coordinate wedge, $I\subseteq\{0,\ldots,n-1\}$,
+$|I|=p$. A test asks whether $m$ columns
+\[
+       v_j=(\textstyle\bigwedge^p g_{b(j)})e_{I_j}
+       \qquad (0\le j<m)
+\]
+can be independent. Here $b(j)$ specifies the group, so columns in
+one group must use a common linear map. The search uses maps whose
+columns are sums of at most three coordinate vectors. Unused inputs
+can be sent to zero.
+
+For each $p$-subset $J$, store a word $U_J$ of $m$ bits. Bit $i$
+gives the coefficient at $e_J^*$ of a proposed dual vector $\ell_i$.
+To evaluate all $m$ dual vectors on $v_j$, expand its factors one
+at a time. A branch that repeats a coordinate contributes zero.
+A branch ending at $J$ contributes $U_J$, and the words are combined
+by exclusive or. In characteristic two the permutation signs are
+irrelevant. The check requires the result for column $j$ to be
+$2^j$. In particular,
+\[
+           (\ell_i(v_j))_{i,j}=I_m\quad\text{over }\mathbf F_2.
+\]
+Choose integral lifts of both the maps and the coefficients of the
+forms. The determinant of the resulting pairing matrix is odd by
+reduction modulo two. It is therefore nonzero over $\mathbb C$.
+Even if some of the lifted maps are singular, the same independence
+is attained by invertible maps. Indeed the nonvanishing determinant
+and the nonvanishing determinants of the individual maps give
+nonempty open conditions in one affine space of matrix entries.
+
+The proof of \code{TR31.Binary.sound} formalizes the expansion by
+currying an alternating form, then compares the integer pairing matrix
+with its reductions and its complex image. The data elaborator
+performs binary elimination to propose the words. The Lean kernel
+checks each required word equality. For the ordinary tests take
+$m=\binom np$, $d=p(n-p)+1$ and $t=\lfloor m/d\rfloor$.
+Use $t$ complete tangent groups, then $m-td$ columns from one more
+group. The prefix of $td$ columns is independent, and the full list
+spans. Thus a single test supplies both critical bounds. This is the
+argument of \code{TR31.Direct.endpoints}.

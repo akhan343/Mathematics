@@ -1,0 +1,8 @@
+symbolic d=5 rank=4 Hessian 1-sum at 0 <= 160
+symbolic d=6 rank=5 Hessian 1-sum at 0 <= 192
+Newton 11 free index 10 value 0.0 steps 4 max residual 1.3127e-75
+Newton 11 free index 10 value 0.005 steps 5 max residual 9.10915e-70
+Newton 11 free index 10 value 0.01 steps 5 max residual 5.00371e-70
+Newton 11 free index 10 value 0.015 steps 5 max residual 2.62809e-70
+Newton 11 free index 10 value 0.02 steps 5 max residual 1.31433e-70
+Newton 11 free index 10 value 0.025 steps 5 max residual 6.21541e-71

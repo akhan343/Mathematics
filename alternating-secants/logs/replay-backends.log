@@ -1,0 +1,8 @@
+Tue Dec 29 04:09:39 EST 2026
+First portion of mixed, finite, signed quintic logs used portable integer code. Next verifier launches enable Arm integer dot products. Current per-file invocations continue with their original binaries.
+    3252 logs/verify-mixed-integer.log
+      50 logs/finite-integer.log
+     318 logs/verify-quintic-signed-integer.log
+    3620 total
+c++ -std=c++17 -O3 -Wall -Wextra -DTR31_ARM_DOT code/verify.cpp -o build/arm-check
+All arithmetic remains exact over unsigned integers. The same full replay runs without the compiler flag on any C++17 platform.

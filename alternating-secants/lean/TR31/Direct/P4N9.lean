@@ -1,0 +1,26 @@
+module
+import TR31.DirectProof
+import TR31.DirectEncoding
+public import TR31.Propagation
+
+/- Generated with code/direct_binary.py. -/
+noncomputable section
+set_option maxRecDepth 30000
+set_option maxHeartbeats 500000000
+set_option Elab.async false
+namespace TR31.Direct.P4N9
+
+private def T : List ℕ := [0xf,0x17,0x1b,0x1d,0x1e,0x27,0x2b,0x2d,0x2e,0x47,0x4b,0x4d,0x4e,0x87,0x8b,0x8d,0x8e,0x107,0x10b,0x10d,0x10e]
+private def X : List ℕ := []
+private def g : ℕ → ℕ := directMaps% [0x7000009000001000003000005000704000302070603000801,0x5000003000008000001000006000705030201000905000403,0x5000001000007000009000008000605080703000902080401,0x4000009000007000002000005000805000401000503000604,0x4000006000007000002000003000903040301000504000802,0x3000009000004000001000007080403090504000402000706,0x0]
+private def u : ℕ → ℕ := directInverse% 4 9 0x10e86c2e0e8e46a2d0e4e2692c8e2e168ac4e1e0e86c2e0f 0x0 [0x7000009000001000003000005000704000302070603000801,0x5000003000008000001000006000705030201000905000403,0x5000001000007000009000008000605080703000902080401,0x4000009000007000002000005000805000401000503000604,0x4000006000007000002000003000903040301000504000802,0x3000009000004000001000007080403090504000402000706,0x0]
+
+private theorem s0 : series u g 4 9 T 0 6 = true := by decide +kernel
+private theorem allRows : series u g 4 9 T 0 6 = true := s0
+
+public theorem valid : ∀ s, secantDim 4 9 s = expectedDim 4 9 s :=
+  endpoints (by decide) (by decide) 6 T X u g
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) allRows (by decide +kernel)
+
+#print axioms valid
+end TR31.Direct.P4N9

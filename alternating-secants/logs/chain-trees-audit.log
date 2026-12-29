@@ -1,0 +1,10 @@
+42 small ordinary formats, 25 direct and 17 compact
+compact [(4, 22), (4, 23), (4, 24), (4, 25), (4, 26), (5, 17), (5, 18), (5, 19), (5, 20), (6, 16), (6, 17), (6, 18), (7, 15), (7, 16), (7, 17), (8, 16), (8, 17)]
+middle4 27..144 {'dual': 233, 'numeric': 866, 'promote-3': 15930, 'promote-4': 1, 'roots': 233, 'split': 18126, 'stationary': 1795} 65 distinct
+ordinary starts 15931
+2528 layered plans, 10112 bounds, smallest D 5 smallest m 6
+compact 20 roots {'numeric': 375, 'split': 951, 'promote-3': 104, 'stationary': 394, 'dual': 78, 'promote-4': 78, 'promote-5': 40} 230 distinct minors
+compact-extra 11 roots {'numeric': 124, 'split': 349, 'promote-3': 58, 'stationary': 163, 'dual': 21, 'promote-4': 17, 'promote-5': 9} 95 distinct minors
+middle5 119 roots {'numeric': 132, 'stationary': 2051, 'split': 2628, 'promote-4': 443, 'promote-3': 194, 'dual': 119, 'promote-5': 46} 73 distinct minors
+high 2854 endpoints, 2528 layered, 24 delegated to the small-format proofs
+high {'stationary': 2388, 'split': 3253, 'roots': 302, 'numeric': 1469} 1052 distinct minors

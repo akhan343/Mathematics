@@ -1,0 +1,13 @@
+format (2, 2, 2) shape (8, 8) pivot rows (0, 1, 2, 3, 4, 5, 6, 7) exact determinant 2
+nonzero residuals ['-2*t**3']
+format (3, 3, 3) shape (27, 14) pivot rows (0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 18, 19) exact determinant 2
+nonzero residuals ['-2*t**3']
+format (2, 3, 4, 2) shape (48, 16) pivot rows (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 24, 25) exact determinant 2
+nonzero residuals ['-2*t**3']
+format (2, 2, 2, 2, 2) shape (32, 12) pivot rows (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17) exact determinant -2
+nonzero residuals ['-2*t**3', '-4*t**5']
+tr(H) = 16*t**2*(t**8 - 2*t**6 + 10*t**4 - 2*t**2 + 1)/(t**2 + 1)**6
+det(H) = 256*t**8/(t**2 + 1)**8
+det(T^T T) = 2097152*t**18*(t**4 + 1)**3/(t**2 + 1)**24
+lim J^2/t^18 = 2097152
+lim sigma_min^2/t^6 = 8

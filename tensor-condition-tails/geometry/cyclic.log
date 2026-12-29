@@ -1,0 +1,38 @@
+internal 3 prime 30013 rank 6
+internal 4 prime 40009 rank 8
+internal 5 prime 50021 rank 10
+internal 6 prime 60013 rank 12
+internal 7 prime 70001 rank 14
+internal 8 prime 80153 rank 16
+internal 9 prime 90001 rank 18
+internal 10 prime 100151 rank 20
+internal 11 prime 110023 rank 22
+internal 12 prime 120049 rank 24
+internal 13 prime 130027 rank 26
+internal 14 prime 140057 rank 28
+internal 15 prime 150001 rank 30
+internal 16 prime 160001 rank 32
+internal 17 prime 170239 rank 34
+internal 18 prime 180001 rank 36
+internal 19 prime 190837 rank 38
+internal 20 prime 200041 rank 40
+internal 21 prime 210127 rank 42
+internal 22 prime 220177 rank 44
+internal 23 prime 230047 rank 46
+internal 24 prime 240049 rank 48
+direct 3 4 5 r 9 ordinary rank 59
+direct 3 4 5 r 9 special rank 59
+direct 3 5 7 r 20 ordinary rank 105
+direct 3 5 7 r 20 special rank 105
+direct 3 8 10 r 56 ordinary rank 240
+direct 3 8 10 r 56 special rank 240
+direct 4 5 6 r 18 ordinary rank 120
+direct 4 5 6 r 18 special rank 120
+direct 4 5 8 r 25 ordinary rank 159
+direct 4 5 8 r 25 special rank 159
+direct 5 6 8 r 33 ordinary rank 240
+direct 5 6 8 r 33 special rank 240
+direct 6 7 8 r 40 ordinary rank 334
+direct 6 7 8 r 40 special rank 334
+direct 7 8 9 r 54 ordinary rank 501
+direct 7 8 9 r 54 special rank 501

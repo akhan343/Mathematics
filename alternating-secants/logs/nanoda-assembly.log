@@ -1,0 +1,20 @@
+Tue Dec 29 04:15:11 EST 2026
+Lean export TR31.Assembly TR31.ChainLarge -- TR31.Pieces.all TR31.four_dimensions TR31.Large.of_ratio TR31.Large.of_cutoff TR31.Large.from_seventeen TR31.Large.four TR31.Large.five
+ 7091726 375915322 build/recheck/export-assembly.jsonl
+Theorem TR31.Large.of_cutoff type 6364789 proof 6364913
+Theorem TR31.Pieces.all type 6368191 proof 6369150
+Theorem TR31.four_dimensions type 6397072 proof 6397088
+Theorem TR31.Large.of_ratio type 6397554 proof 6397640
+Theorem TR31.Large.from_seventeen type 6397929 proof 6398022
+Theorem TR31.Large.four type 6709667 proof 6709738
+Theorem TR31.Large.five type 6760330 proof 6760412
+Export SHA-256 d8152574d8a34acdda8ba54344e364e0c87fd8db511ba6ee658d856bf841d6ca
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 46963 declarations with no errors
+Tue Dec 29 04:32:53 EST 2026
+status 0

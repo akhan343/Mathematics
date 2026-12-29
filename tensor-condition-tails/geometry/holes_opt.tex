@@ -1,0 +1,244 @@
+\subsection{Removing points from the array}\label{sec:holes}
+
+Normal spaces of higher dimension can be treated by differentiating
+the equations of the normals. This allows groups larger than the
+number of independent rows.
+
+\begin{theorem}\label{thm:holes}
+Let $4\le p\le q$, $P=p-1$, $Q=q-1$. For integers $E,s\ge1$
+put $r=PQ-E$ and $n=r-s$. Suppose some integer $g$ satisfies
+\[
+ g\ge4,\qquad g+E\le Q,\qquad
+ g(E+1)\ge p+Q+E,\qquad sg\le r .
+\]
+Then the full test holds through rank $r$ in format
+$p\times q\times n$. In particular all ranks from two through
+$r-1$ are generically complex identifiable with infinite mean, and
+the tail lower bound holds at $r$ under the original
+identifiability hypothesis.
+\end{theorem}
+
+\begin{lemma}\label{lem:normal-matrix}
+For $g\ge4$ take general real $a_i,b_i,d_i,z_i$ for $1\le i\le g$, subject to $z_1=0$.
+Put
+\[
+ D_{ik}=a_i-a_k+d_i(b_i-b_k),\qquad
+ B_{ik}=(d_i-d_k)/D_{ik}\quad(i\ne k),\qquad B_{ii}=0 .
+\]
+In $\mathbb R^{g+3}$ define
+\begin{align*}
+ N_i&=(1,-a_i,-b_i,(1-B_{ik}(b_i-b_k))_{k=1}^g)
+             &&(1\le i\le g),\\
+ L_i&=(0,-d_i z_i,z_i,(B_{ik}(z_i-z_k))_{k=1}^g)
+             &&(1\le i\le g).
+\end{align*}
+Then $N_1,\ldots,N_g,L_2-L_1,L_3-L_1,L_4-L_1$ form a basis.
+\end{lemma}
+
+\begin{proof}
+Write $M$ for the matrix with these rows in the displayed order.
+We maintain the additional condition
+$(M^{-1})_{3+j,j}\ne1$ for some $j\le g$. For $g=4$ use
+$a=d=(0,1,2,3)$, $b=(0,1,3,2)$ and $z=(0,0,1,1)$.
+Direct expansion gives determinant $1/9$ and signed cofactor
+at $(1,4)$ equal to $5/6$, so $j=1$ works.
+The script \texttt{geometry/check\_normal.py} reproduces both
+values by rational permutation sums.
+
+Add a new index with parameters
+\[
+ (a_j-d_j t+c t^2,\ b_j+t,\ d_j+t,\ z_j)
+\]
+and put its new row and column last. As $t\to0$ the new row
+agrees on the old columns with $N_j$ except at $3+j$, where
+the entry is $u=c/(c+1)$ instead of $1$. Indeed the two cross
+denominators are $(c+1)t^2,-ct^2$. The new column agrees on the
+old rows with column $3+j$ except for row $j$, where the entry
+is $u^{-1}$ instead of $1$. The $L_i$ entries cause no correction
+since the new $z$ is $z_j$. The bottom right entry is one.
+Consequently the Schur complement has limit
+\[
+ (u-1)(u^{-1}-1)\big(1-(M^{-1})_{3+j,j}\big).
+\]
+Choose $c\ne0,-1$ so that this limit is neither zero nor one.
+The enlarged matrix is invertible for small nonzero $t$ and its
+new inverse entry is the reciprocal of the Schur complement.
+Returning the new row to its prescribed position gives the desired
+index for the next step. These are rational open conditions, so
+the induction proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:holes}]
+Use the notation of Theorem~\ref{thm:eccentric}, with $r$ generators
+of $S$ and $\dim S^\perp=p+Q+E$. As there, the rank tests for
+individual tangents and the distinguished spaces hold generically.
+Now the normal spaces $W_j^\perp\subset S^\perp$ have dimension
+$E+1$. It suffices to show that those at any $g$ labels, including
+at most one distinguished label, together span $S^\perp$ generically.
+Indeed we can then take $s$ disjoint groups of this type since
+$sg\le r$ and $r=PQ-E\ge2Q+g$. The common vector in each group
+is annihilated by all its normal spaces. The dimension count also
+holds since $s(p+Q+E)\le r(E+1)$.
+
+Use the previous array with shear parameter one, omitting $(1,h)$
+for the last $E$ columns $h\in J=\{Q-E+1,\ldots,Q\}$. Start with
+general scalars without the earlier equality $a_{11}=a_{12}$.
+Select the $g$ positions $(2,i)$ for $1\le i\le g$, abbreviating
+$a_i=a_{2i}$, $b_i=a_{3i}$ in all columns.
+
+If all selected labels are ordinary, take $c_{11}=c_{31}$ and
+use $(1,1),(3,1)$ as $y,y'$, moving just the first matrix factor.
+No selected centre shares this equality. Otherwise take
+$c_{11}=c_{21}$, with $y=U_{21}\otimes Z_{21}$ selected. Use
+\[
+ y'=X_{11}\otimes Z_{21}+\epsilon U_{21}\otimes f_0,
+ \qquad w=\epsilon X_{11}\otimes f_0 .
+\]
+Keep the vector $w/\epsilon$ in the distinguished tangent list
+and work at the limit $\epsilon=0$. Thus $y'$ occupies position
+$(1,1)$. The lost equation for the row coordinate $r_1$ in the
+normal at $(2,1)$ is restored exactly by $F(X_{11},f_0)=0$,
+giving $r_1=-a_{11}F(e_0,f_0)$. In particular the formulas for
+selected normalized forms are the same in both tests.
+
+The forms
+$H_h=e_1^*\otimes f_h^*$, $h\in J$, annihilate $S$ and every
+selected tangent. In addition to the previous $p+Q$ coordinates
+on $S^\perp$, use the values on $e_1\otimes f_h$ for $h\in J$.
+They are free since the remaining array equations again determine
+the other entries by undoing the shears. For each selected
+centre the previous normal equations in the first $p+Q$ coordinates
+are unchanged. In fact neither the tangent nor the retained array
+uses the removed entries $(1,h)$, and adding the equations at
+the missing positions would determine only those entries.
+
+At each selected centre take the previous form normalized by
+$F(e_0,f_0)=1$, setting the new coordinates to zero. Project to
+the following $g+3$ coordinates, writing $u=F(e_0,f_0)$.
+\[
+ u,\qquad r_2,r_3,\qquad
+ \left(\frac{F(e_0,f_k)+c_{3k}u}{c_{3k}-c_{2k}}\right)_{1\le k\le g}.
+\]
+The formulas in Theorem~\ref{thm:eccentric} give $N_i$ in
+Lemma~\ref{lem:normal-matrix}. We will obtain the missing three
+directions from first variations.
+
+\smallskip
+\noindent\emph{Realizing prescribed equations.}
+For each $h\in J$ prescribe scalars $\phi_h(l,k)$ supported on
+\[
+ \begin{split}
+ & (l,k)\quad (l\ne2,\ 2\le k\le g),\\
+ & (2,k)\quad (k>g,\ k\notin J\text{ or } k=h).
+ \end{split}
+\]
+We use variations $\dot Y_{lk}$ of the unselected ordinary centres
+with $-H_h(\dot Y_{lk})=\phi_h(l,k)$ simultaneously.
+First add $\eta e_1$ to the first vector of each unselected ordinary
+point outside the columns of $J$, with $\eta$ small and nonzero.
+This leaves all $H_h$ in the selected normal spaces. Every such
+first vector now has nonzero $e_1$ coordinate, so varying the
+second vector in the $f_h$ directions realizes all prescribed
+values independently. In column $h\in J$ one realizes the sole
+allowed value $\phi_h(2,h)$ by changing the first vector in the
+$e_1$ direction. Other variations are zero.
+
+Vary along these directions with parameter $\delta$. At selected
+centre $i$ solve the normal equations with $u=0$ and the new
+coordinates those of $H_h$. The solution $G_{i,h}(\delta)$ exists
+uniquely and varies smoothly near zero, with $G_{i,h}(0)=H_h$.
+Indeed the $r$ centre equations, the $p+q-2$ further tangent
+equations, and the $E+1$ normalizations form an invertible square
+system at the original array by the preceding calculations.
+Denote the derivative at zero by $A_{i,h}$. Its normalizing
+coordinates are zero, it kills the fixed tangent at $i$, and it
+takes the prescribed values $\phi_h(l,k)$ on the array generators.
+These linear systems depend continuously on $\eta$ down to zero,
+even though the chosen velocities need not be bounded there.
+
+\smallskip
+\noindent\emph{Computing the variations.}
+Evaluate these derivative systems at $\eta=0$. For a given $h$
+write $\phi=\phi_h$ and
+$z_i=\phi(3,i)/(c_{3i}-c_{2i})$. For the form $A_{i,h}$ we get
+\begin{align*}
+ r_l&=\frac{\phi(l,i)}{c_{li}-c_{2i}}\quad(l\ne2),\qquad
+ r_2=-d_i z_i,\qquad F(e_0,f_i)=0,\\
+ F(e_0,f_k)&=\frac{-\phi(2,k)}{D_{ik}}
+       -B_{ik}\big[\phi(3,k)+(c_{2k}-c_{3k})z_i\big]\quad(k\ne i).
+\end{align*}
+Here $z_1=0$ by the support condition. When $c_{11}=c_{21}$
+and $i=1$, replace the fraction for $r_1$ by zero, as required
+by the extra equation on $X_{11}\otimes f_0$.
+Indeed subtract the zero value on $X_{li}\otimes Z_{2i}$ from
+the prescribed value on $X_{li}\otimes Z_{li}$. This gives the
+first identity, and then $r_2$ follows by tangency. For the
+second line subtract the prescribed value on $U_{2k}\otimes Z_{2k}$
+from zero on $U_{2i}\otimes Z_{2k}$, using
+$F(X_{3k},Z_{2k})=\phi(3,k)+(c_{2k}-c_{3k})z_i$.
+Thus the displayed projection of $A_{i,h}$ is $L_i$ of the lemma.
+
+Use the $g-1$ differences $A_{i,h}-A_{1,h}$, $2\le i\le g$, for
+each $h$. These belong to $S^\perp$. For one $h_0\in J$ use
+general $z_i$ with $z_1=0$. When $g=4$, we must have $E\ge2$
+since $4(E+1)\ge p+Q+E\ge8+2E$. In that case choose a second
+$h_1\in J$ with the same $z_i$ as $h_0$. In all other groups set
+every $z_i=0$.
+By the lemma, the normalized forms and the first three differences
+for $h_0$ span all $g+3$ displayed coordinates. The $H_h$ supply
+the additional $E$ coordinates. Eliminate all these coordinates
+from the remaining differences using those pivot vectors.
+
+\smallskip
+\noindent\emph{Filling the remaining coordinates.}
+There remain $Q-g$ column coordinates $F(e_0,f_k)$ for $k>g$,
+and $p-3$ row coordinates $r_l$ for $l\ne2,3$.
+Partition the indices $k>g$ among $h\in J$, assigning $h$ to
+itself. For $g\ge5$ use capacities $g-4$ for $h_0$ and $g-1$
+otherwise. For $g=4$ use a joint capacity of three for $h_0,h_1$
+and three for each other group. This is possible since
+\[
+ E(g-1)-3\ge Q-g+p-3 .
+\]
+For each assigned $k$ use $\phi_h(2,k)$ as a free variable.
+Before the elimination its coefficient in the $k$th column
+coordinate on the $g-1$ differences is
+\[
+ \left(D_{1k}^{-1}-D_{ik}^{-1}\right)_{2\le i\le g}
+\]
+in group $h$, and zero elsewhere. It has no effect on any other
+coordinate. When $g\ge5$ the elimination acts on this vector
+by a fixed surjection to the remaining $g-4$ rows in group $h_0$,
+and by the identity in the other groups. For $g=4$ eliminate the
+three displayed differences in group $h_1$ by subtracting the
+corresponding three in group $h_0$, since their projections agree.
+Thus assignments to $h_0$ or $h_1$ give the same coefficient
+formula up to sign in the joint block of three remaining rows.
+All pivot coefficients depend only on the displayed projection
+and the new coordinates.
+
+As $a_k,b_k$ vary, these vectors span $\mathbb R^{g-1}$. Set
+$b_k=0$ and use the distinct poles $a_i+d_i b_i$ as functions
+of $a_k$ to see that their entries are linearly independent
+rational functions. Different $k>g$ use independent parameters,
+so after the surjection the assigned vectors are generically
+independent in each group. This proves full column rank for
+general choices of the free variables, by taking their product
+in an appropriate minor. Finally the row coordinates on the
+remaining differences can be assigned arbitrarily using the
+$\phi_h(l,i)$ for $l\ne2,3$, without changing the columns or
+the pivot coefficients. The dimension inequality gives enough
+differences to fill them.
+
+The nonzero minor persists for small nonzero $\eta$. The differences
+are limits of $(G_{i,h}(\delta)-G_{1,h}(\delta))/\delta$, and the
+other normalized forms also continue smoothly. Thus for small
+nonzero $\delta$ the selected normal spaces span $S^\perp$.
+In the distinguished test this persists for small nonzero $\epsilon$,
+using the scaled column $w/\epsilon$. As before these separate
+tests prove the generic condition and the theorem.
+\end{proof}
+
+For example $p=4$, $q\ge70$, $E=1$, $s=5$ allow
+$g=\lceil(q+4)/2\rceil$. We get generic identifiability and
+divergence in $4\times q\times(3q-9)$ at rank $3q-5$.

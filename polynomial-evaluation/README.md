@@ -1,8 +1,8 @@
 # A degree obstruction for polynomial evaluation with a fixed product budget
 
-**December 26 update.** The [verified formula and sharp deficit](sharp/README.md) project proves the Xu–Wang equivalent $m^2-d(m)\sim(\ln 2)m^2/\ln m$ in this model. It adds an executable sum and product for every budget, superadditivity for positive budgets, a refined eventual construction and upper bounds $d(8)\le56$ and $d(9)\le72$. The numerical decision at six remains open. [Paper](sharp/sharp.pdf) · [Lean](sharp/Transfer.lean) · [Axiom audit](sharp/logs/axioms.txt) · [Source archive](mf25-source.zip). The new development has its own Lake project inside `sharp`. Use its [build instructions](sharp/README.md#reproduction) for these theorems.
+**December 26 update.** The [verified formula and sharp deficit](sharp/README.md) project proves the Xu–Wang equivalent $m^2-d(m)\sim(\ln 2)m^2/\ln m$ in this model. It adds an executable sum and product for every budget, superadditivity for positive budgets, a refined eventual construction and upper bounds $d(8)\le56$ and $d(9)\le72$. The numerical decision at six remains open. [Paper](sharp/sharp.pdf) · [Lean](sharp/Transfer.lean) · [Axiom audit](sharp/logs/axioms.txt) · [Source archive](polynomial-evaluation-source.zip). The new development has its own Lake project inside `sharp`. Use its [build instructions](sharp/README.md#reproduction) for these theorems.
 
-**December 21 follow-up.** [The second-order deficit in polynomial evaluation](frontier/frontier.pdf) gives a conventional proof draft for $m^2-d(m)=\Theta(m^2/\log m)$, a finite arithmetic formula and bounds at budgets 7 through 10. [Verification scope and reproduction](frontier/README.md) explain which results are checked by Lean and which use external proofs. The exact choices at six and seven remain open. The logs in this directory concern the earlier paper. [Current audit](frontier/logs/audit.txt) · [Latest axiom log](frontier/logs/axioms.txt) · [Combined source archive](mf25-source.zip).
+**December 21 follow-up.** [The second-order deficit in polynomial evaluation](frontier/frontier.pdf) gives a conventional proof draft for $m^2-d(m)=\Theta(m^2/\log m)$, a finite arithmetic formula and bounds at budgets 7 through 10. [Verification scope and reproduction](frontier/README.md) explain which results are checked by Lean and which use external proofs. The exact choices at six and seven remain open. The logs in this directory concern the earlier paper. [Current audit](frontier/logs/audit.txt) · [Latest axiom log](frontier/logs/axioms.txt) · [Combined source archive](polynomial-evaluation-source.zip).
 
 **MF-25 Conjecture 1 is false.** For every $m\ge19$, the Lean development proves
 $$
@@ -12,7 +12,7 @@ In particular $d(19)\le341$. For every $r\ge m(m-1)$ a nonzero rational polynomi
 
 **The exact value of $d(6)$ is still open.** A separate computer-assisted proof gives an exact six-product segment through $x^{32}$ along every real line in coefficient space. The segment length can depend on the line. The proof uses an external integer certificate. Lean verifies the general disproof, the explicit obstruction and a complete conservative enumeration at six products. The optional replay of Minrui Xu's work proves the dichotomy $d(6)\in\{30,32\}$ in this model.
 
-[Paper](mf25.pdf) · [AMS-LaTeX source](mf25.tex) · [Lean entry point](lean/MF25.lean) · [Formal statements](logs/statements.txt) · [Axiom log](logs/axioms.txt) · [Audit and literature](REPORT.md) · [Proposed catalogue report](OPENPROBLEMS.md) · [Hexagon notes](HEXAGON.md)
+[Paper](degree-obstruction.pdf) · [AMS-LaTeX source](degree-obstruction.tex) · [Lean entry point](lean/MF25.lean) · [Formal statements](logs/statements.txt) · [Axiom log](logs/axioms.txt) · [Audit and literature](REPORT.md) · [Proposed catalogue report](OPENPROBLEMS.md) · [Hexagon notes](HEXAGON.md)
 
 The problem is the [real, fixed-degree Euclidean formulation of MF-25](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md). The proof excludes **all** degrees at or above the proposed value in the stated range. It does not compute $d(19)$ exactly. Hernandez's asymptotic limit is compatible with this result.
 
@@ -94,10 +94,10 @@ The numerical solver can follow different paths on different platforms. [Axis se
 ```sh
 out=$(mktemp -d)
 for pass in 1 2 3; do
-  pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$out" mf25.tex || exit 1
+  pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$out" degree-obstruction.tex || exit 1
 done
-cp "$out/mf25.pdf" mf25.pdf
-python3 -I code/package.py "$out/mf25-source.zip"
+cp "$out/degree-obstruction.pdf" degree-obstruction.pdf
+python3 -I code/package.py "$out/polynomial-evaluation-source.zip"
 ```
 
 The archive contains an independent Lake configuration, the toolchain and manifest, the TeX and PDF, source and certificates, logs and a file hash list. Run `shasum -a 256 -c SHA256SUMS` in the extracted `mf25` directory. No third-party Lean source tree or compiled project objects are bundled.

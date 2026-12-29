@@ -1,0 +1,141 @@
+PiTensorProduct.tprod.{u_1, u_4, u_8} {ι : Type u_1} (R : Type u_4) [CommSemiring R] {s : ι → Type u_8}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] : (Π (i : ι), s i) →ₘₗ[R] PiTensorProduct R fun i => s i
+PiTensorProduct.lift.tprod.{u_1, u_4, u_5, u_8, u_10} {ι : Type u_1} {R : Type u_4} {S : Type u_5} [CommSemiring R]
+  [CommSemiring S] {σ : R →+* S} {s : ι → Type u_8} [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)]
+  {E : Type u_10} [AddCommMonoid E] [Module S E] {φ : (Π (i : ι), s i) →ₘₛₗ[σ] E} (f : (i : ι) → s i) :
+  (PiTensorProduct.lift φ) ((PiTensorProduct.tprod R) f) = φ f
+Basis.piTensorProduct.{u_1, u_2, u_3, u_4} {ι : Type u_1} {R : Type u_2} {M : ι → Type u_3} {κ : ι → Type u_4}
+  [CommSemiring R] [(i : ι) → AddCommMonoid (M i)] [(i : ι) → Module R (M i)] [Finite ι]
+  (b : (i : ι) → Basis (κ i) R (M i)) : Basis ((i : ι) → κ i) R (PiTensorProduct R fun i => M i)
+Basis.piTensorProduct_repr_tprod_apply.{u_1, u_2, u_3, u_4} {ι : Type u_1} {R : Type u_2} {M : ι → Type u_3}
+  {κ : ι → Type u_4} [CommSemiring R] [(i : ι) → AddCommMonoid (M i)] [(i : ι) → Module R (M i)] [Fintype ι]
+  (b : (i : ι) → Basis (κ i) R (M i)) (x : (i : ι) → M i) (p : (i : ι) → κ i) :
+  ((Basis.piTensorProduct b).repr ((PiTensorProduct.tprod R) x)) p = ∏ i, ((b i).repr (x i)) (p i)
+HasFDerivAt.multilinear_comp.{v, u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type v}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {ι : Type u_2} {E : ι → Type u_3} [(i : ι) → NormedAddCommGroup (E i)]
+  [(i : ι) → NormedSpace 𝕜 (E i)] [Fintype ι] (f : ContinuousMultilinearMap 𝕜 E F) [DecidableEq ι] {G : Type u_4}
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {g : (i : ι) → G → E i} {g' : (i : ι) → G →L[𝕜] E i} {x : G}
+  (hg : ∀ (i : ι), HasFDerivAt (g i) (g' i) x) :
+  HasFDerivAt (fun x => f fun i => g i x) (∑ i, f.toContinuousLinearMap (fun j => g j x) i ∘SL g' i) x
+HasFDerivAt.finsetProd.{u_1, u_2, u_4, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {ι : Type u_4} {𝔸' : Type u_6} [NormedCommRing 𝔸'] [NormedAlgebra 𝕜 𝔸']
+  {u : Finset ι} {g : ι → E → 𝔸'} {g' : ι → E →L[𝕜] 𝔸'} [DecidableEq ι] {x : E}
+  (hg : ∀ i ∈ u, HasFDerivAt (g i) (g' i) x) :
+  HasFDerivAt (fun x => ∏ i ∈ u, g i x) (∑ i ∈ u, (∏ j ∈ u.erase i, g j x) • g' i) x
+fderiv_finsetProd.{u_1, u_2, u_4, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {ι : Type u_4} {𝔸' : Type u_6} [NormedCommRing 𝔸'] [NormedAlgebra 𝕜 𝔸'] {u : Finset ι}
+  {g : ι → E → 𝔸'} [DecidableEq ι] {x : E} (hg : ∀ i ∈ u, DifferentiableAt 𝕜 (g i) x) :
+  fderiv 𝕜 (fun x => ∏ i ∈ u, g i x) x = ∑ i ∈ u, (∏ j ∈ u.erase i, g j x) • fderiv 𝕜 (g i) x
+ContDiffAt.toOpenPartialHomeomorph.{u_1, u_2, u_3} {𝕂 : Type u_1} [RCLike 𝕂] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕂 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕂 F] [CompleteSpace E] (f : E → F)
+  {f' : E ≃L[𝕂] F} {a : E} {n : WithTop ℕ∞} (hf : ContDiffAt 𝕂 n f a) (hf' : HasFDerivAt f (↑f') a) (hn : n ≠ 0) :
+  OpenPartialHomeomorph E F
+ContDiffAt.to_localInverse.{u_1, u_2, u_3} {𝕂 : Type u_1} [RCLike 𝕂] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕂 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕂 F] [CompleteSpace E] {f : E → F}
+  {f' : E ≃L[𝕂] F} {a : E} {n : WithTop ℕ∞} (hf : ContDiffAt 𝕂 n f a) (hf' : HasFDerivAt f (↑f') a) (hn : n ≠ 0) :
+  ContDiffAt 𝕂 n (hf.localInverse hf' hn) (f a)
+HasStrictFDerivAt.to_localInverse.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F}
+  {f' : E ≃L[𝕜] F} {a : E} [CompleteSpace E] (hf : HasStrictFDerivAt f (↑f') a) :
+  HasStrictFDerivAt (HasStrictFDerivAt.localInverse f f' a hf) (↑f'.symm) (f a)
+LinearMap.singularValues.{u_1, u_2, u_3} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
+  [FiniteDimensional 𝕜 F] (T : E →ₗ[𝕜] F) : ℕ →₀ ℝ
+LinearMap.singularValues_antitone.{u_1, u_2, u_3} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
+  [FiniteDimensional 𝕜 F] (T : E →ₗ[𝕜] F) : Antitone ⇑T.singularValues
+LinearMap.sq_singularValues_fin.{u_1, u_2, u_3} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
+  [FiniteDimensional 𝕜 F] (T : E →ₗ[𝕜] F) {n : ℕ} (hn : finrank 𝕜 E = n) (i : Fin n) :
+  T.singularValues ↑i ^ 2 = ⋯.eigenvalues hn i
+LinearMap.injective_iff_forall_lt_finrank_singularValues_pos.{u_1, u_2, u_3} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] {F : Type u_3} [NormedAddCommGroup F]
+  [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F] (T : E →ₗ[𝕜] F) :
+  Function.Injective ⇑T ↔ ∀ i < finrank 𝕜 E, 0 < T.singularValues i
+LinearMap.normDet_sq_eq_det_gram.{u_1, u_2, u_3, u_5} {𝕜 : Type u_1} {U : Type u_2} {V : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup U] [InnerProductSpace 𝕜 U] [FiniteDimensional 𝕜 U] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
+  {ι : Type u_5} [Fintype ι] [DecidableEq ι] (f : U →ₗ[𝕜] V) (b : OrthonormalBasis ι 𝕜 U) :
+  ↑(f.normDet ^ 2) = (Matrix.gram 𝕜 fun x => f (b x)).det
+LinearMap.normDet_comp.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {U : Type u_2} {V : Type u_3} {W : Type u_4} [RCLike 𝕜]
+  [NormedAddCommGroup U] [InnerProductSpace 𝕜 U] [FiniteDimensional 𝕜 U] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
+  [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] (f : U →ₗ[𝕜] V) (g : V →ₗ[𝕜] W) :
+  (g ∘ₗ f).normDet = (g.domRestrict f.range).normDet * f.normDet
+LinearMap.normDet_comp_of_finrank_eq.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {U : Type u_2} {V : Type u_3} {W : Type u_4}
+  [RCLike 𝕜] [NormedAddCommGroup U] [InnerProductSpace 𝕜 U] [FiniteDimensional 𝕜 U] [NormedAddCommGroup V]
+  [InnerProductSpace 𝕜 V] [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] [FiniteDimensional 𝕜 V] (f : U →ₗ[𝕜] V)
+  (g : V →ₗ[𝕜] W) (h : finrank 𝕜 U = finrank 𝕜 V) : (g ∘ₗ f).normDet = g.normDet * f.normDet
+LinearMap.normDet_eq_prod_singularValues.{u_1, u_2, u_3} {𝕜 : Type u_1} {U : Type u_2} {V : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup U] [InnerProductSpace 𝕜 U] [FiniteDimensional 𝕜 U] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
+  [FiniteDimensional 𝕜 V] (f : U →ₗ[𝕜] V) : f.normDet = ∏ i ∈ Finset.range (finrank 𝕜 U), f.singularValues i
+LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume.{u_5, u_6} {U : Type u_5} {V : Type u_6}
+  [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace U] [BorelSpace U] [MeasurableSpace V] [BorelSpace V] (f : U →ₗ[ℝ] V) (s : Set U) :
+  (MeasureTheory.Measure.euclideanHausdorffMeasure (finrank ℝ U)) (⇑f '' s) =
+    ENNReal.ofReal f.normDet * MeasureTheory.volume s
+ContinuousLinearMap.normDet_sq.{u_1, u_2, u_3} {𝕜 : Type u_1} {U : Type u_2} {V : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup U] [InnerProductSpace 𝕜 U] [FiniteDimensional 𝕜 U] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
+  [CompleteSpace V] (f : U →L[𝕜] V) : ↑((↑f).normDet ^ 2) = (ContinuousLinearMap.adjoint f ∘SL f).det
+Matrix.det_gram_ne_zero_iff_linearIndependent.{u_1, u_2, u_4} {E : Type u_1} {n : Type u_2} {𝕜 : Type u_4} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype n] [DecidableEq n] {v : n → E} :
+  (Matrix.gram 𝕜 v).det ≠ 0 ↔ LinearIndependent 𝕜 v
+Matrix.gram_eq_conjTranspose_mul.{u_1, u_2, u_4, u_5} {E : Type u_1} {n : Type u_2} {𝕜 : Type u_4} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {ι : Type u_5} [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) (v : n → E) :
+  Matrix.gram 𝕜 v =
+    (Matrix.of fun i j => (b.repr (v j)).ofLp i).conjTranspose * Matrix.of fun i j => (b.repr (v j)).ofLp i
+MeasureTheory.Measure.euclideanHausdorffMeasure.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℕ) : MeasureTheory.Measure X
+MeasureTheory.euclideanHausdorffMeasure_homothety_image.{u_3, u_4, u_5} {𝕜 : Type u_3} {V : Type u_4} {P : Type u_5}
+  [NormedField 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [MeasurableSpace P] [MetricSpace P] [NormedAddTorsor V P]
+  [BorelSpace P] (d : ℕ) (x : P) {c : 𝕜} (hc : c ≠ 0) (s : Set P) :
+  (MeasureTheory.Measure.euclideanHausdorffMeasure d) (⇑(AffineMap.homothety x c) '' s) =
+    ‖c‖₊ ^ d • (MeasureTheory.Measure.euclideanHausdorffMeasure d) s
+InnerProductSpace.euclideanHausdorffMeasure_eq_volume.{u_3} {V : Type u_3} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] :
+  MeasureTheory.Measure.euclideanHausdorffMeasure (finrank ℝ V) = MeasureTheory.volume
+MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} {f : E → E} {f' : E → E →L[ℝ] E} [MeasurableSpace E]
+  [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (hs : MeasurableSet s)
+  (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hf : Set.InjOn f s) (g : E → ENNReal) :
+  ∫⁻ (x : E) in f '' s, g x ∂μ = ∫⁻ (x : E) in s, ENNReal.ofReal |(f' x).det| * g (f x) ∂μ
+MeasureTheory.lintegral_withDensity_eq_lintegral_mul_non_measurable.{u_1} {α : Type u_1} {m0 : MeasurableSpace α}
+  (μ : MeasureTheory.Measure α) {f : α → ENNReal} (f_meas : Measurable f) (hf : ∀ᵐ (x : α) ∂μ, f x < ⊤)
+  (g : α → ENNReal) : ∫⁻ (a : α), g a ∂μ.withDensity f = ∫⁻ (a : α), (f * g) a ∂μ
+MeasureTheory.withDensity_apply.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  (f : α → ENNReal) {s : Set α} (hs : MeasurableSet s) : (μ.withDensity f) s = ∫⁻ (a : α) in s, f a ∂μ
+MeasureTheory.withDensity_absolutelyContinuous.{u_1} {α : Type u_1} {m : MeasurableSpace α}
+  (μ : MeasureTheory.Measure α) (f : α → ENNReal) : (μ.withDensity f).AbsolutelyContinuous μ
+MeasureTheory.lintegral_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : MeasureTheory.Measure α} {ν : MeasureTheory.Measure β} [MeasureTheory.SFinite ν] (f : α × β → ENNReal)
+  (hf : AEMeasurable f (μ.prod ν)) : ∫⁻ (z : α × β), f z ∂μ.prod ν = ∫⁻ (x : α), ∫⁻ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.lintegral_prod_mul.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : MeasureTheory.Measure α} {ν : MeasureTheory.Measure β} [MeasureTheory.SFinite ν] {f : α → ENNReal}
+  {g : β → ENNReal} (hf : AEMeasurable f μ) (hg : AEMeasurable g ν) :
+  ∫⁻ (z : α × β), f z.1 * g z.2 ∂μ.prod ν = (∫⁻ (x : α), f x ∂μ) * ∫⁻ (y : β), g y ∂ν
+MeasureTheory.setLIntegral_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} (s : Set α)
+  (c : ENNReal) : ∫⁻ (x : α) in s, c ∂μ = c * μ s
+MeasureTheory.setLIntegral_mono'.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {s : Set α}
+  {f g : α → ENNReal} (hs : MeasurableSet s) (hfg : ∀ x ∈ s, f x ≤ g x) :
+  ∫⁻ (x : α) in s, f x ∂μ ≤ ∫⁻ (x : α) in s, g x ∂μ
+MeasureTheory.setLIntegral_le_lintegral.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  (s : Set α) (f : α → ENNReal) : ∫⁻ (x : α) in s, f x ∂μ ≤ ∫⁻ (x : α), f x ∂μ
+MeasureTheory.lintegral_smul_measure.{u_1, u_4} {α : Type u_1} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  {R : Type u_4} [SMul R ENNReal] [IsScalarTower R ENNReal ENNReal] (c : R) (f : α → ENNReal) :
+  ∫⁻ (a : α), f a ∂c • μ = c • ∫⁻ (a : α), f a ∂μ
+MeasureTheory.lintegral_eq_lintegral_measure_ofReal_le.{u_1} {α : Type u_1} [MeasurableSpace α]
+  (μ : MeasureTheory.Measure α) {f : α → ENNReal} (hf : AEMeasurable f μ) :
+  ∫⁻ (x : α), f x ∂μ = ∫⁻ (t : ℝ) in Set.Ioi 0, μ {x | ENNReal.ofReal t ≤ f x}
+MeasureTheory.lintegral_eq_lintegral_meas_lt.{u_1} {α : Type u_1} [MeasurableSpace α] {f : α → ℝ}
+  (μ : MeasureTheory.Measure α) (f_nn : 0 ≤ᵐ[μ] f) (f_mble : AEMeasurable f μ) :
+  ∫⁻ (ω : α), ENNReal.ofReal (f ω) ∂μ = ∫⁻ (t : ℝ) in Set.Ioi 0, μ {a | t < f a}
+MeasureTheory.lintegral_ofReal_ne_top_iff_integrable.{u_1} {α : Type u_1} {m : MeasurableSpace α}
+  {μ : MeasureTheory.Measure α} {f : α → ℝ} (hfm : MeasureTheory.AEStronglyMeasurable f μ) (hf : 0 ≤ᵐ[μ] f) :
+  ∫⁻ (a : α), ENNReal.ofReal (f a) ∂μ ≠ ⊤ ↔ MeasureTheory.Integrable f μ
+intervalIntegral.integrableOn_Ioo_rpow_iff {s t : ℝ} (ht : 0 < t) :
+  MeasureTheory.IntegrableOn (fun x => x ^ s) (Set.Ioo 0 t) MeasureTheory.volume ↔ -1 < s
+not_integrableOn_Ioi_inv {a : ℝ} : ¬MeasureTheory.IntegrableOn (fun x => x⁻¹) (Set.Ioi a) MeasureTheory.volume
+integrableOn_Ioi_rpow_iff {s t : ℝ} (ht : 0 < t) :
+  MeasureTheory.IntegrableOn (fun x => x ^ s) (Set.Ioi t) MeasureTheory.volume ↔ s < -1
+Asymptotics.IsBigO.of_bound.{u_1, u_2, u_3} {α : Type u_1} {E : Type u_2} {F : Type u_3} {f : α → E} {g : α → F}
+  {l : Filter α} [Norm E] [Norm F] (c : ℝ) (h : ∀ᶠ (x : α) in l, ‖f x‖ ≤ c * ‖g x‖) : f =O[l] g
+Asymptotics.IsBigO.bound.{u_1, u_2, u_3} {α : Type u_1} {E : Type u_2} {F : Type u_3} {f : α → E} {g : α → F}
+  {l : Filter α} [Norm E] [Norm F] : f =O[l] g → ∃ c, ∀ᶠ (x : α) in l, ‖f x‖ ≤ c * ‖g x‖

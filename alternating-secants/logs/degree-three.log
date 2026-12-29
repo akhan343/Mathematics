@@ -1,0 +1,26 @@
+Tue Dec 29 03:59:51 EST 2026
+ℹ [7138/7180] Replayed TR31.CubeAnchorWord
+info: lean/TR31/CubeAnchorWord.lean:68:0: 'TR31.CubeAnchor.of_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7148/7180] Replayed TR31.CubeAnchor
+info: lean/TR31/CubeAnchor.lean:142:0: 'TR31.CubeAnchor.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7154/7180] Replayed TR31.CubeAnchorTag
+info: lean/TR31/CubeAnchorTag.lean:249:0: 'TR31.CubeAnchor.glue_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7158/7180] Replayed TR31.CubeEndpoint
+info: lean/TR31/CubeEndpoint.lean:223:0: 'TR31.CubeAnchor.Curve.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7167/7190] Built TR31.Statements (5.9s)
+ℹ [7216/7250] Replayed TR31.CubeAnchorConcrete
+info: lean/TR31/CubeAnchorConcrete.lean:155:0: 'TR31.CubeAnchor.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/CubeAnchorConcrete.lean:156:0: 'TR31.CubeAnchor.square_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7466/7492] Replayed TR31.CubeEndpointOne
+info: lean/TR31/CubeEndpointOne.lean:197:0: 'TR31.CubeAnchor.Curve.One.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7506/7536] Replayed TR31.CubeAnchorOne
+info: lean/TR31/CubeAnchorOne.lean:154:0: 'TR31.CubeAnchor.One.transfer_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/CubeAnchorOne.lean:155:0: 'TR31.CubeAnchor.One.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7695/7700] Built TR31.Residue12Cells (6.3s)
+✔ [7697/7700] Built TR31.Residue12Result (7.5s)
+ℹ [7699/7700] Built TR31.DegreeThree (3.7s)
+info: lean/TR31/DegreeThree.lean:68:0: 'TR31.Cubic.all_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/DegreeThree.lean:69:0: 'TR31.Cubic.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/DegreeThree.lean:70:0: 'TR31.Cubic.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TR31/DegreeThree.lean:71:0: 'TR31.fourException_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7700 jobs).

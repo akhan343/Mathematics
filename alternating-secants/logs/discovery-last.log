@@ -1,0 +1,6 @@
+certificates/r1-54-lo.txt 21879x21874 rank=21874 det=63 seed=42 42.708s
+certificates/r1-54-hi.txt 21879x21955 rank=21879 det=28 seed=42 44.024s
+certificates/r1-55-lo.txt 22959x22951 rank=22951 det=70 seed=42 49.140s
+certificates/r1-55-hi.txt 22959x23032 rank=22959 det=197 seed=42 37.070s
+certificates/r1-56-lo.txt 24066x24046 rank=24046 det=48 seed=42 41.989s
+certificates/r1-56-hi.txt 24066x24127 rank=24066 det=174 seed=42 62.996s

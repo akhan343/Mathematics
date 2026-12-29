@@ -1,0 +1,267 @@
+\section{Conormal spaces with a distinguished pair}
+\label{sec:lift}
+
+The ordinary conormal method, the dimension lift and the grouping
+of coefficient relations below are due to the Friedland research
+archive \cite{FriedlandArchive}. Specifically we use the notes
+\emph{Genuine quotient conormal general position by dimension lift;
+Gale gluing} (12 December 2026, Sections 1--4), together with the
+ordinary normal-line reduction of 3 December. The ordinary result
+already gives nondefectivity, hence the corresponding identifiability
+consequences in its range. We extend the argument to a collision.
+There are two distinguished labels with equal normal spaces, and the
+common centre span must contain the first derivative of a simple
+matrix. We verify both kinds of group that arise under these
+constraints.
+
+\begin{theorem}\label{thm:lift}
+For a format $p\times q\times n$ with $p,q\ge4$ put
+\[
+ b=p+q-2,\qquad k=pq-r,\qquad h=k-b.
+\]
+Suppose $h\ge1$ and
+\[
+ g=\max\{3,\lceil k/h\rceil\},\qquad
+ g<r,\qquad n<r,\qquad (r-n)g\le r .
+\]
+Then the full cubic test holds through rank $r$. In particular
+all ranks from two through $r-1$ are generically complex identifiable
+and have infinite mean. At rank $r$ the infinite mean conclusion
+assumes the original identifiability hypothesis.
+\end{theorem}
+
+\begin{proof}
+Use the first limit of Section~\ref{sec:three}.
+Write $B=\mathbb R^p\otimes\mathbb R^q$ and take
+\[
+ y=x\otimes z,\quad y'=x'\otimes z+x\otimes z',\quad
+ w=x'\otimes z',\qquad Y_i=x_i\otimes z_i\quad(3\le i\le r).
+\]
+Put $S=\langle y,y',Y_3,\ldots,Y_r\rangle$ and $V=B/S$.
+In $V$ use the images $W_i$ of $T_{Y_i}$ at ordinary labels
+$i\ge3$, and the image of $T_y+\langle w\rangle$ at both
+distinguished labels $i=1,2$. Here $T_{x\otimes z}$ is the matrix
+tangent space $x\otimes\mathbb R^q+\mathbb R^p\otimes z$.
+Generically $\dim S=r$, $\dim V=k$ and $\dim W_i=b$.
+Indeed, for a distinguished test, $T_y+\langle w\rangle$ has
+dimension $b+2$ and contains $y,y'$ for independent mode changes.
+Add $r-2$ ordinary points by spanning. For an ordinary test, choose
+$y,y'$ independent modulo the given tangent by using a fresh row
+and two fresh columns, then add $r-3$ other ordinary points by
+spanning. These open conditions hold simultaneously.
+
+Let $K_i=W_i^\perp\subset V^*=S^\perp$, of dimension $h$, where
+the superscript denotes annihilator. Our claim is that any $g$
+of these subspaces, with at most one distinguished label, generically
+span $V^*$. We call a group marked if it contains a distinguished
+label. We need the claim for both types whenever the required
+labels exist. It suffices to produce separate witnesses since on
+the individual rank opens the bases of the $K_i$ can be computed
+by rational elimination. A spanning test only needs the dimensions
+of $S$ and the selected $K_i$ at its witness. All the open conditions
+are on the same irreducible space of raw factors.
+
+\smallskip
+\noindent\emph{Why this suffices.}
+Choose $r-n$ disjoint groups of $g$ labels, with at most one
+distinguished label in each group. This is possible since $g<r$
+and $(r-n)g\le r$. Take the images $\alpha_i$ of the coordinate
+vectors under the quotient of $\mathbb R^r$ by the span of the
+group indicators. They are nonzero and the first two are independent,
+so identify the quotient with $\mathbb R^n$ to make those two basis
+vectors. In the limiting system we have $\mathbb R^n\otimes S$.
+Modulo this space the other contributions are $\alpha_i\otimes W_i$.
+If $\sum_i\alpha_i\otimes v_i=0$ with $v_i\in W_i$, then $v_i$
+is constant on each group and zero on unused labels. Each common
+vector is killed by a spanning set of forms, hence vanishes.
+This proves the required dimension $nr+rb$.
+
+\smallskip
+\noindent\emph{A base with three selected labels.}
+Suppose $h\ge b-2$. Then $g=3$ and
+$r\le(p-2)(q-2)+2$. We give the construction at equality and can
+delete unselected ordinary labels for smaller $r$.
+Choose the three selected centres at cells $(1,1),(2,2),(3,3)$.
+Use also every cell $(i,j)$ with $i,j\ge4$, and the following
+additional simple matrices:
+\[
+ (e_1+e_2)\otimes f_j\quad(j\ge4),\qquad
+ e_i\otimes(f_1+f_2)\quad(i\ge4).
+\]
+This gives $(p-2)(q-2)+2$ independent generators of $S$.
+
+For an unmarked test use $e_4\otimes f_4$ and
+$(e_1+e_2)\otimes f_4$ as $y,y'$. A single moving factor is
+permitted here since the distinguished spaces are unselected.
+In the quotient, the off-diagonal entries of the first three rows
+and columns in the initial $3$-by-$3$ square belong to exactly two
+selected tangents each. In each remaining column the first three
+entries are taken modulo $e_1+e_2$, so the three images are nonzero
+lines with zero common intersection. The analogous assertion holds
+in the remaining rows. Thus the three $W_i$ each have dimension $b$
+and zero common intersection, which is the desired spanning property.
+
+For a marked test take $y=e_1\otimes f_1$ and replace the added
+matrix $(e_1+e_2)\otimes f_4$ by
+\[
+ y'=e_1\otimes f_4+\epsilon e_2\otimes f_1,
+ \qquad w=\epsilon e_2\otimes f_4.
+\]
+Use $w/\epsilon$ in the distinguished tangent list and take
+$\epsilon\to0$. Only the fourth column calculation changes.
+Modulo $e_1$, the three contributions there are the lines of
+$e_2,e_2,e_3$, again sufficient. This persists for nonzero
+$\epsilon$. Deleting unused ordinary points preserves the test
+because the new quotient maps onto the old one, isomorphically on
+each selected image of dimension $b$. This proves the base
+whenever the chosen type of group exists.
+
+\smallskip
+\noindent\emph{Small bases.}
+For $h=1,2,3$ we also use the following exact checks. The last two
+columns give the ranks of the sums of the indicated $K_i$.
+\[
+\begin{array}{rrrrr|rr}
+ p&q&h&r&g&\text{unmarked}&\text{marked}\\ \hline
+ 4&4&1&9&7&7&7\\
+ 4&5&1&12&8&8&8\\
+ 4&4&2&8&4&8&8\\
+ 4&4&3&7&3&9&9
+\end{array}
+\]
+For reproducibility, use the prime $1009$, $x=e_1$, $x'=e_2$,
+$z=f_1$, $z'=f_2$. Fill $x_3,z_3,x_4,z_4,\ldots,x_r,z_r$
+in order with consecutive entries $2^{t^3}\bmod 1009$,
+$t=1,2,\ldots$. Take the first $g$ ordinary labels or the first
+$g-1$ and label one. For each $K_i$, row reduce the list of
+generators of $S$ followed by both sets of coordinate tangent
+variations for label $i$ and, if distinguished, $w$. These lists
+have rank $pq-h$ and $S$ has rank $r$ in all four cases. Stack
+the nullspace bases and row reduce to obtain the table. The full
+integer-arithmetic replay is \texttt{geometry/check\_lift.py}.
+These are nonvanishing tests. The dimension upper bounds on the
+original lists hold in characteristic zero, so the same pivots
+give nullspace bases over the rationals with denominators prime
+to $1009$, and the final nonzero minors lift.
+
+\smallskip
+\noindent\emph{Dimension lift.}
+We now use the lift from \cite{FriedlandArchive} with the two
+distinguished labels retained. Increase $q$ by one, keeping $h$
+fixed. This increases $k$ by one and $r$ by $p-1$.
+Embed the old points and directions in the larger space, with new
+basis vector $e$ in the second factor. Add $p-1$ ordinary points
+$w_j\otimes(e+z_j^*)$, where the $w_j$ are a basis of a hyperplane
+$\ker\ell\subset\mathbb R^p$ and the $z_j^*$ are unrestricted old
+second-factor vectors. Here the star is just an index decoration.
+The new centre list is independent from the new coordinates.
+Write a new form as $(F,f)$ with old part $F\in S^\perp$ and
+last column $f\in(\mathbb R^p)^*$. It vanishes at all added
+points precisely when
+\[
+ f(w_j)=-F(w_j,z_j^*).
+\]
+For an old selected label with first vector $x_i$, the remaining
+conditions are exactly $F\in K_i$ and $f(x_i)=0$. This also holds
+for the distinguished label, using $x_i=x$, since $y'$ and $w$
+are unchanged in old coordinates. For general $\ell$ restriction
+is therefore an isomorphism from each selected new normal space
+to its old one.
+
+Suppose the selected old spaces span $S^\perp$ and their dimensions
+sum to more than $k$. Take a nonzero relation $\sum F_i=0$ with
+$F_i\in K_i$, say $F_{i_0}\ne0$. The selected first vectors are
+pairwise nonproportional for general data. Choose $\ell_0$ killing
+$x_{i_0}$ and none of the others, with $\ker\ell_0$ not contained
+in the left radical of $F_{i_0}$. This excludes only a finite
+union of proper closed sets among the hyperplanes through
+$x_{i_0}$, since the radical condition excludes at most one
+hyperplane. Take $v\in\ker\ell_0$ with $F_{i_0}(v,-)\ne0$.
+Use $w_1=x_{i_0}+v,w_2=v$ and complete to a basis. Choose
+$z_1^*$ with $F_{i_0}(w_1,z_1^*)\ne0$ and all other $z_j^*=0$.
+
+Choose $u$ with $\ell_0(u)=1$ and deform $\ell_0$ to $\ell_t$
+with $\ell_t(u)=1$, $\ell_t(x_{i_0})=t$, replacing $w_j$ by
+$w_j(t)=w_j-\ell_t(w_j)u$. Write
+$x_i=\ell_t(x_i)u+\sum_j a_{ij}w_j(t)$, whose coefficients
+$a_{ij}$ are constant by projection along $u$. For the unique
+lift $(F_i,f_i)$ we have
+\[
+ f_i(u)=\frac{a_{i1}F_i(w_1(t),z_1^*)}{\ell_t(x_i)}.
+\]
+Only the term $i=i_0$ has a simple pole with nonzero residue,
+since $a_{i_0,1}=1$. Thus $\sum f_i\ne0$ for small nonzero $t$.
+The lifted sum projects onto the old space and contains a nonzero
+vector in the one-dimensional kernel. This proves spanning in the
+new space. The same argument interchanges the factors.
+
+For clarity, at each lift the new required group size is the
+old size or one greater. Choose the new group among old labels,
+including the distinguished one precisely for a marked test.
+Its old span is full by the previous assertion and its dimension
+sum is at least $k+1$. The requisite number of old ordinary labels
+is available. For $h=1$ start from $4\times5$ or its transpose,
+treating $4\times4$ separately. For $h=2,3$ start from $4\times4$.
+For $h\ge4$ and $b>h+2$, reduce the two sides to dimensions at
+least four with sum $h+4$ and start from the three-label base.
+In each starting case $r-2\ge g+1$, and each lift adds at least
+three ordinary labels while $g$ increases by at most one.
+This proves the claim. Deletion and \cite[Theorem 1.5]{MM} give
+the remaining conclusions.
+\end{proof}
+
+For instance put $p=6t+2$, $q=p+2$ with $t\ge1$,
+$r=p(p-1)$ and $n=r-\lfloor r/3\rfloor$. Then $g=3$,
+$k=3p$, $h=p$ and $npq-r(n+b)=2p$. Thus rank $r-1$ is
+identifiable and has infinite mean. The reduced-format rank $r-3$
+already exceeds $(p-2)(q-2)$. Moreover $(p-3)(q-3)<r-4$, so
+\cite[Proposition 18]{Pullagurla} does not apply with the large
+side distinguished. Its bound on the number of triples fails
+with either other side distinguished.
+
+A numerical instance requiring a marked group is $5\times17\times61$
+at rank $64$. Here $b=20$, $k=21$, $h=1$ and three disjoint groups
+of $21$ use more than the $62$ ordinary labels. The ambient
+dimension is $5185$ and the parameter dimension is $5184$.
+The format is balanced in the sense $61\le 5\cdot17-20$, and
+\cite[Theorem 1.1]{COV} supplies generic complex identifiability
+at this subgeneric rank. Thus the theorem gives the lower tail and
+infinite mean. The reduced dimensions $3,15,59$ at rank $62$
+violate the parameter count. The triple criterion of
+\cite[Proposition 18]{Pullagurla} with the largest side distinguished
+would require $(5-3)(17-3)\ge61$.
+The companion file \texttt{geometry/marked.json} also gives a
+direct simultaneous witness modulo $1009$. In the ordering
+$1,3,4,\ldots,64$, omitting the repeated label $2$, use consecutive
+groups of $21$. The program \texttt{verify\_marked.py} checks
+the $64$ centre dimensions, the $63$ augmented ranks of $84$,
+annihilation by the supplied forms, and all three group ranks.
+The lifting argument for the finite bases applies to these
+one-dimensional nullspaces as well.
+
+\begin{remark}\label{rem:whole-square}
+There is a complementary range with a particularly short transfer
+calculation. Suppose $p\le q$, $n\ge4$, and
+\[
+ l=\lceil r/n\rceil\ge2,\qquad p\ge 2l+2,\qquad
+ r+(p+q-2)l\le pq .
+\]
+The full cubic test holds through rank $r$. Indeed, in
+Section~\ref{sec:three} distribute the labels among $n$ slots of
+sizes $l_i\in\{l-1,l\}$, putting the distinguished labels in slots
+$1$ and $3$. Send all $l_i(l_i-1)$ shared entries to slot $i+1$
+cyclically. With $b=p+q-2$, the required dimension in slot $i$ is
+\[
+ r+b l_i-l_i(l_i-1)+l_{i-1}(l_{i-1}-1)\le r+bl\le pq .
+\]
+The only possible increase over $r+b l_i$ is $2(l-1)\le b$ when
+$l_i=l-1$. Modulo the initial tangents the rectangle has dimensions
+$p-l_i,q-l_i$, both at least $l_{i-1}+2$. Thus the one incoming
+square and two free indices fit. At most one of the current and
+preceding slots contains a distinguished label. The diagonal cells,
+off-diagonal entries and free indices therefore give the same
+independence test as in Section~\ref{sec:three}. Summing the
+dimensions cancels all transfer terms and gives $r(n+b)$.
+For example $p=q=N\ge6$, $r=(N-2)^2$, $n=\lceil r/2\rceil$
+satisfy these inequalities with $l=2$.
+\end{remark}

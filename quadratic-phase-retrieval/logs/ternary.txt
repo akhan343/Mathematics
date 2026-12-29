@@ -1,0 +1,1 @@
+Twelve symmetric ternary matrices agree with both stored arrays.

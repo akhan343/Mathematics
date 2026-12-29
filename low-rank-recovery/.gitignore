@@ -1,0 +1,13 @@
+.lake/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+/low-rank-recovery-source.zip
+/hexagon-source.zip
+/SHA256SUMS

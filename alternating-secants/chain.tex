@@ -1,0 +1,183 @@
+\section{Repeated hyperplane cuts in degrees four and five}\label{sec:chain}
+
+The following alternative to the mixed interpolations substantially
+reduces the determinant sizes needed for a formal proof. We keep the
+exterior degree fixed on one side of each cut. Every paired specialization
+on the other side leaves a freely chosen vector behind. The resulting
+reserve eventually permits an application of Lemma~\ref{lem:stationary}.
+
+\begin{proposition}\label{prop:chain}
+Both critical ranks are attained for $p=4$, $N\ge495$ and for $p=5$,
+$N\ge82$. The proof uses only inequalities for $N\ge4096$ and $N\ge256$,
+respectively. In the intervening strips it uses a bounded integer recursion.
+\end{proposition}
+
+\subsection{The initial split}
+Take $(p,N)$ in the ranges of Proposition~\ref{prop:chain}, $s$ equal
+to either critical count and $q=N-p$. Set $a=p-1$ and
+$c=a(q-1)$. Write
+\[
+ s(d-p)-\binom{N-1}p=Bc+h,\qquad 0\le h<c,\qquad A=s-B-3h .
+\]
+The estimates for the infinite ranges and the checks in the finite
+strips below ensure $A,B\ge0$. Use the first split of \sref{sec:large}, with $A$ ordinary tangents in
+the hyperplane, $B$ through the new direction, and $h$ triples. The
+first group of each triple can undergo further splits as long as there
+is a coordinate outside the subspace of dimension $p+4$ supporting the
+three planes. In dimension $p+b$ its weight is $u_b=3pb+2$. Each
+cut removes $3p$ dimensions from this group.
+
+For $p=5$ the proof of Lemma~\ref{lem:one-transfer} applies verbatim.
+For $p=4$ write the diagonal generators as $a_i+b_i$, $1\le i\le4$,
+and perturb only the first by adding $te$. In the relation of that
+lemma the term varying slot one remains unchanged. The other three
+terms yield, after subtraction and division by $t$, the variation of
+the last three generators under opposite scalings, wedged with $e$.
+On the three-vector factor take the difference of coordinate
+functionals at $(a_2,a_3,b_4)$ and $(a_2,b_3,b_4)$. It vanishes on
+the twelve ordinary cofactors and evaluates to $1-(-1)=2$ on the new
+variation. This gives the claimed extra column also in degree four.
+
+We use the following consequence of Lemma~\ref{lem:stationary}.
+For a prefix of weight $W$ including the current member of dimension $m$,
+with all preceding dimensions at most $D$, it suffices that
+\[
+                 W+(m-1)(D-1)\le\dim W_{\rm amb}.
+\]
+Indeed the preceding weight is $W-m$. Thus one can process the largest
+groups first and use a smaller margin for the subsequent groups.
+
+The second summand, after duality, has $B$ tangents, $A$ spaces of kind
+$S$, and $h$ groups of size $3p+1$. Put
+\[
+ m=\binom{N-2}{p-2},\quad n=\binom{N-2}{p-1},\quad k=(p-2)^2,
+ \qquad m-k=aZ+r,\quad 0\le r<a.
+\]
+In the next cut send all tangents through the new direction. Of the
+$S$ spaces let $z=Z-B$ avoid it, pair $2t$ through it, where $t=k+r$,
+and send the remaining $w=A-z-2t$ through it singly. All the groups
+from triples go to the second side. The first side has $Z$ spaces of
+dimension $a$ and $t$ free vectors, exactly filling $m$. The second
+side has weight $n-\rho$, with $\rho=M-sd$, including $z$ free vectors.
+Process the $B$ groups of size $c+1$ first and then the others of size
+at most $3p+1$. The following inequalities suffice:
+\begin{equation}\label{eq:side}
+  a(B+3pc+d)+p^2\le m,\qquad m+2p^2\le A,\qquad B(c+1)+c^2\le n .
+\end{equation}
+Indeed $z\ge3pc+d$, $k\le t\le p^2$, $w\ge0$, and $|\rho|\le d$.
+The prefix test and the free vectors give rank $\min(n,n-\rho)$.
+
+\subsection{The remaining recursion}
+The first summand starts in dimension $p+b$, $b=q-1$, with zero
+reserve. At any later stage use the current values of $A,B$ and let
+\[
+ W_b=(pb+1)A+(b+1)B+u_bh,\qquad K=\binom{p+b}p-W_b .
+\]
+Here $K$ counts spare dimensions. We seek independence of the
+groups of weight $W_b$. No prescribed simple vectors are carried
+into this smaller space. At $b\ge4$ one may stop if
+\begin{equation}\label{eq:stop}
+ K+(b+1)B\ge(3pb+1)^2,\qquad K\ge b(3pb+1).
+\end{equation}
+These are the prefix tests before and after adding the $S$ spaces.
+Otherwise, for $b\ge5$ choose $y$ tangents through the new direction,
+$x=A-y$ avoiding it, $w$ single and $t$ paired groups of kind $S$
+through it, and $z=B-w-2t$ avoiding it. In the second summand let
+\[
+ H_b=\binom{p+b-1}{p-1},\qquad
+ G=y(ab+1)+w(b+1)+t(2b+1)+3ph .
+\]
+Require all counts nonnegative and
+\begin{equation}\label{eq:next}
+ G+(ab)^2\le H_b,\qquad G+px+a^2 b\le H_b,\qquad G+px+z=H_b .
+\end{equation}
+Here $ab+1\ge3p$ for the indicated $b$. The $x$ faces of dimension
+$p$ are added after the groups counted in $G$, then the $z$ free
+vectors complete the rank. On the first side the new data are
+\[
+                 (b-1,\ x,\ z+y,\ K+t)
+\]
+in place of $(b,A,B,K)$. This follows by conservation of weight,
+including the $t$ free vectors from the pairs. First recurse on the
+groups alone. At this level the $K+t$ spare dimensions then allow us
+to add back the $t$ general simple vectors supplied by the current
+pairs. This leaves $K$ dimensions free. Any vectors due at earlier
+levels are added back only upon returning to their own ambient spaces.
+For the finite checks with $G+px+z=H_b-\delta$, $\delta\ge0$, the new
+reserve is $K+t-\delta$. We use the actual reserve and check that
+it is at least $t$.
+
+\subsection{Bounds for the infinite ranges}
+For completeness we give reproducible polynomial checks of the sizes.
+Use the following constants.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$p$ & $N_0$ & $T/N$ & $g$ & $v$ & $w_0$ & $b_0$\\
+\midrule
+4 &4096&20&96&2&3&2730\\
+5 &256&40&600&3&4&192\\
+\bottomrule
+\end{tabular}
+\end{center}
+Suppose $N\ge N_0$. The first division gives
+$sp/N-3\le B\le sp/N+2$ and $A\ge sq/N-4d$ by the identity used
+in \sref{sec:large}. The following hold:
+\[
+ sp\ge (3p+1)^2N^2+3N,\qquad sq\ge4dN,\qquad
+ sg\le N^{p-1},
+\]
+as do \eqref{eq:side}. To check, replace $s$ in lower and upper
+bounds by $M/d-1$ and $M/d+1$, respectively, using the bounds on $A,B$
+just given. Multiply by $p!\,Nd$ and substitute $N=N_0+X$.
+In all six differences, larger side minus smaller, the coefficients
+are nonnegative. These are the six checks in \code{ChainEnvelope}
+and \code{ChainBounds}.
+
+Maintain $B\ge(3p+1)^2 N$, $A+B+3h\le s$, and
+\[
+       (q-1-b)(T-p)\le K\le(q-1-b)(T+N).
+\]
+The first inequality of \eqref{eq:stop} is automatic. If $w_0 b<vN$
+then $b(3pb+1)\le(q-1-b)(T-p)$, by substituting $vN/w_0$ for $b$
+and using $N\ge N_0$. Otherwise $b\ge b_0$ and
+\begin{align*}
+ \binom{p+b}p+2pb^2(T+N)&\le b H_b,\\
+ p\big(bs+3d(pb+1)+N(T+N)\big)+(ab)^3&\le p\binom{p+b-1}p .
+\end{align*}
+For the coefficient checks replace $s$ by $(w_0 b/v)^{p-1}/g$,
+$d$ by $2pb$, and $N$ in the remaining terms by $2b$, with $T/N$
+fixed. Clear denominators and expand at $b=b_0+X$. Both differences
+again have nonnegative coefficients (\code{ChainRows}, \code{ChainBounds}).
+
+Put $C=p(A+3h)+B$, $R=H_b-C$, $L=a(b-1)$. Since $bC\le W_b$,
+the first bound gives $R\ge2pb(T+N)$. Write
+$R=(b-1)u+\ell$ with $T\le\ell<T+b-1$. Then $u\ge2p\ell$.
+Choose
+\[
+ y=\ceil{(u-2\ell)/a},\qquad w=ay+2\ell-u,\qquad t=\ell-w.
+\]
+Thus $0\le w<a$, $T-p\le t\le T+N$, $y\ge 2\ell$ and
+$yL+wb+t(2b-1)=R$. In particular $z\ge a^2 b$, $z+y\ge B$.
+To see that enough tangents remain, use
+\[
+ AL+b(A+B)+hu_{b-1}+K+C=\binom{p+b-1}p+H_b .
+\]
+Since $yL+C\le H_b$, $h\le d$ and $L\le ab$, the second bound gives
+$p(A-y)L\ge(ab)^2L$. This proves $x\ge0$ and \eqref{eq:next}.
+The three maintained bounds follow immediately for the new data,
+so the recursion terminates.
+
+\subsection{The two finite strips}
+For $495\le N<4096$ in degree four and $82\le N<256$ in degree
+five one can simply check the cuts. The checker \code{ChainQuick}
+uses the same first division and opposite cut, checking the actual
+prefix margins. It varies the target for $\ell$ in the recursion.
+Each step checks the counts, the first-side capacity including $t$,
+and \eqref{eq:next} with the final equality relaxed to $\le$.
+Slack is harmless because only independence is needed here.
+A successful run ends with \eqref{eq:stop}. Both critical counts
+pass these tests throughout the two strips. The independent integer
+calculation in \code{code/audit\_chain.py} replays the cuts and
+checks the polynomial estimates. This proves
+Proposition~\ref{prop:chain}.

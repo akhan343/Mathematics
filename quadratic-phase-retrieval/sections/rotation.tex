@@ -1,0 +1,123 @@
+\section{A sharp obstruction from rotation symmetry}\label{sec:rotation}
+
+In dimension seven, an eleven-output example would have to break
+every continuous orthogonal symmetry, even allowing arbitrary linear
+changes of the outputs. Write $B$ for the polar map and $W$ for the
+real span of the measurement matrices.
+
+\begin{theorem}\label{thm:rotation}
+Among retrieving families on $\R^7$ admitting a nonzero skew matrix
+$T$ and a real output endomorphism $S$ with
+\begin{equation}\label{eq:rotation}
+ S B(x,y)= B(Tx,y)+B(x,Ty),
+\end{equation}
+the exact minimum is twelve. In particular, if $m\le11$ and the family
+retrieves, the group
+\[
+ G=\{P\in O(7):P^\top W P=W\}
+\]
+is finite.
+\end{theorem}
+
+\subsection{Lower bound}
+
+Normalize $T$ and $S$ by a common positive factor so that the largest
+eigenvalue of $T^\top T=-T^2$ is $1$. Put $U=\ker(T^2+I)$ and let
+$L$ be its orthogonal complement. The dimension of $U$ is $2,4$ or $6$
+since $T$ acts on $U$ as a complex structure. The real symmetric
+spectral theorem makes $L$ the span of the remaining eigenspaces.
+Set $D=S^2+4I$. We first establish
+\begin{equation}\label{eq:rotation-ranks}
+ B(\R^7,L)\subset\operatorname{im}D,
+ \qquad B(x,Tx)\in\ker D\quad(x\in U).
+\end{equation}
+Indeed for $T^2x=-a x$, $T^2y=-b y$,
+\[
+ DB(x,y)=(4-a-b)B(x,y)+2B(Tx,Ty).
+\]
+Applying this also to $Tx,Ty$ yields a system with determinant
+$(4-a-b)^2-4ab>0$ when $0\le a\le1$ and $0\le b<1$. This proves the
+first inclusion, and substitution of $y=Tx$ with $x\in U$ gives the
+second. Thus $\ker D$ is nonzero by nonsingularity, and even-dimensional
+since $S/2$ acts there as a complex structure.
+
+If $\dim U=2$, then $\dim L=5$ and Theorem~\ref{thm:rectangle} gives
+$\operatorname{rank}D\ge10$. Together with $\dim\ker D\ge2$ this
+proves the claim.
+
+If $\dim U=4$, then $\operatorname{rank}D\ge8$. Indeed otherwise
+compress $\operatorname{im}D$ injectively into $\R^7$ and consider the
+determinant of $x\mapsto B(x,y)$ in those coordinates for $y\in L$.
+It is odd and nonzero off the origin, impossible on a space of dimension
+three. Moreover $\dim\ker D\ge4$. If it were two, the two real
+coordinates of $x\mapsto B(x,Tx)$ would be quadratic forms on $U$
+with no common nonzero zero. Their values reverse sign under
+$x\mapsto Tx$, contradicting Lemma~\ref{lem:hopf-split}.
+
+If $\dim U=6$, take $0\ne z\in\ker T$, available by the odd size of
+the skew matrix. On $B(U,U)$ the operator $S^2 D$ vanishes by the
+displayed formula, so its kernel has dimension at least ten by
+Theorem~\ref{thm:rectangle}. On the six-dimensional space $B(z,U)$
+we have $S^2=-I$, so $S^2D=-3I$ there. In this case $m\ge16$.
+
+To see the finiteness assertion, $G$ is compact since the closed
+inclusion $P^\top W P\subset W$ already implies equality for an
+orthogonal matrix. If $G$ were infinite there would be distinct
+$P_n\in G$ tending to the identity, by translating a converging
+subsequence. Write $P_n=I+t_n T_n$ with $t_n=\|P_n-I\|>0$ and
+pass to a converging subsequence $T_n\to T$, $\|T\|=1$. Expanding
+orthogonality gives $T^\top=-T$, while expanding the congruences gives
+\[
+ T^\top X+XT=\lim_n\frac{P_n^\top X P_n-X}{t_n}\in W
+ \qquad(X\in W).
+\]
+Expressing each of these derivatives at the measurement matrices in
+their span gives $S$ as in~\eqref{eq:rotation}.
+
+\subsection{A circle-equivariant construction}
+
+Identify $\R^7=\R\oplus\C^3$ with coordinates $(t,a,b,c)$. Use two
+real outputs and five complex outputs, each split into real and
+imaginary parts, given by
+\begin{align*}
+ &t^2,\quad |a|^2,\quad 2ta-2\bar b c,\quad
+ 2tb+a^2+2i\bar a c,\\
+ &2tc+2ab,\qquad 2ac+b^2,\qquad c^2 .
+\end{align*}
+The matrices have entries $0,\pm1$. Under
+$(t,a,b,c)\mapsto(t,wa,w^2 b,w^3 c)$ with $|w|=1$, the five complex
+outputs acquire factors $w,w^2,w^3,w^4,w^6$, respectively. Thus
+\eqref{eq:rotation} holds with the input and output generators acting
+by multiplication by $i$ times the corresponding weights.
+
+Suppose the polar outputs vanish on $(t,a,b,c),(s,x,y,z)$.
+Then $cz=0$, so by symmetry take $c=0$. The remaining equations are
+\begin{align*}
+ ts&=0,\qquad \operatorname{Re}(\bar a x)=0,\qquad tx+sa=\bar b z,\\
+ ty+sb+ax+i\bar a z&=0,\qquad tz+ay+bx=0,\qquad az+by=0.
+\end{align*}
+If $b=0$ and $a\ne0$, they give successively $z=y=x=s=0$.
+If $a=b=0$, either $t=0$ or the second input vanishes.
+If $a=0$ and $b\ne0$, first $y=s=0$, then
+$(t^2+|b|^2)z=0$ and $x=0$.
+
+Now take $ab\ne0$. Multiply the last three left sides by
+$az$, $bx-tz$, $-ax$, respectively, and add. This gives
+\[
+ (-t^2+i|a|^2)z^2+sba z+b^2 x^2=0.
+\]
+Put $A=|a|^2$, $B_0=|b|^2$, $X=\bar a x$ and
+$Z=\bar a\bar b z=tX+sA$. After multiplication by
+$\bar a^2\bar b^2$ the equation becomes
+\[
+ (-t^2+iA) Z^2 +s B_0 A Z+B_0^2 X^2=0.
+\]
+Since $X$ is purely imaginary and $ts=0$, the three numbers
+$Z^2,sZ,X^2$ are real. The imaginary part gives $A Z^2=0$.
+Consequently $z=0$ and the equations imply $y=x=s=0$.
+This completes the proof of Theorem~\ref{thm:rotation}.
+
+In the namespace \lnref{FR11.Rotation}, theorem \lnref{finite} establishes
+finiteness of the symmetry group. Theorem \lnref{Example.sharp} gives
+the exact threshold under the infinitesimal condition, and
+\lnref{Example.coefficients} checks every entry of the ternary table.

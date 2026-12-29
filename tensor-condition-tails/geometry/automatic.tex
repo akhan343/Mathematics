@@ -1,0 +1,103 @@
+\subsection{The cubic column is automatic}\label{sec:automatic}
+
+The column modulo $W$ is a refined cubic of the type studied
+by Griffiths and Harris \cite[(6.10)--(6.15)]{GH} and Landsberg
+\cite[(8.6), (10.1)]{Landsberg}. In the smooth setting the dimension
+formula in the latter work already relates its vanishing to secant
+defect. Projection away from the other $r-2$ tangent spaces need
+not give a smooth embedded variety. We give a direct incidence
+argument for the implication needed here, working on the original
+point charts. We make no claim to priority for the refined cubic
+or the smooth antecedent.
+
+\begin{theorem}\label{thm:automatic}
+Suppose the $r$ ordinary affine tangent spaces are independent at
+general points. For general data,
+$\dim W^+=\dim W+1$.
+Consequently the weak test $\dim W=D-1$ and the full cubic test
+$\dim W^+=D$ are equivalent as existence tests.
+\end{theorem}
+\begin{proof}
+Work over $\C$. Use local affine representatives $f_j=f(x_j)$ of
+the projective Segre at $r-1$ points, with point one distinguished.
+Let $\delta=D-1-\dim W\ge0$ at general data. Over the nonempty open
+set of tuples $(x_1,\ldots,x_{r-1},[v])$ where $W$ has maximal rank,
+consider projective hyperplanes $H$ satisfying
+\begin{equation}\label{eq:inc}
+ Hf_j=0,\quad HDf_j=0\quad(1\le j\le r-1),
+ \qquad HD^2f_1(v,-)=0 .
+\end{equation}
+These equations are linear of constant rank $\dim W$ in $H$.
+Their incidence $I$ is therefore a smooth irreducible projective
+bundle of dimension
+\[
+ (r-1)m+(m-1)+\Pi-1-\dim W=\Pi-r-1+\delta .
+\]
+In particular the displayed equations give its actual tangent
+equations upon linearization, as is also seen by solving with a
+fixed invertible minor.
+
+Suppose the cubic column belongs to $W$ generically. At a general
+incidence point let $B=HD^2f_1$, $K=\ker B$, $h=\dim K\ge1$ and
+$C=HD^3f_1$. Keeping all $x_j$ and $H$ fixed, admissible $[v]$
+range over an open subset of $\mathbf P(K)$. Hence $C(v,v,v)=0$
+on $K$ and $C|_{K^3}=0$ by polarization.
+
+Project $I$ to $(H,x_2,\ldots,x_{r-1})$.
+In the kernel of its differential the only variables are a
+displacement $u$ of $x_1$ and $\dot v$ modulo $\langle v\rangle$.
+Linearizing \eqref{eq:inc} gives precisely
+\[
+ u\in K,\qquad B(\dot v,-)=-C(u,v,-).
+\]
+For every $u\in K$ the right side annihilates $K$, so the second
+equation has solutions, of dimension $h-1$ modulo $\langle v\rangle$.
+The differential kernel has dimension $2h-1$.
+
+Let $J$ be the image of $I$ after forgetting $[v]$, restricted to
+a smooth dense open where $h$ is constant. The forgetful map there
+is open in a projective kernel bundle of relative dimension $h-1$,
+so $\dim J=\dim I-h+1$. The projection of $J$ to
+$(H,x_2,\ldots,x_{r-1})$ thus has general fiber dimension $h$,
+with tangent in the $x_1$ coordinates equal to $K$.
+Here and below we restrict to the smooth loci of the image closures
+and apply generic smoothness in characteristic zero
+\cite{Hartshorne}.
+
+Take two copies of $J$ over the same base
+$(H,x_2,\ldots,x_{r-1})$, denoting the second choice of first
+point by $x_r$. The fiber product is smooth near the general
+diagonal. The component through this diagonal has dimension
+$\dim J+h=\Pi-r+\delta$. It dominates the space of ordinary
+$r$-tuples. Indeed, for fixed general $x_1,\ldots,x_{r-1}$ the
+possible $x_r$ include smooth germs through $x_1$ with general
+tangent direction $v$: take a general incidence over these points
+and $[v]$, then move the second copy in its smooth fiber, whose
+tangent contains $v$. A proper closed subset of the chart cannot
+contain such germs. The first nonzero homogeneous term at $x_1$
+of a nonzero polynomial vanishing on it would vanish in general
+directions.
+
+But this component parameterizes just the $r$ points and a
+hyperplane tangent at all of them. Over ordinary general $r$-tuples
+the latter incidence is empty if $\Pi=D$ and otherwise has
+dimension $rm+\Pi-1-D=\Pi-r-1$ by independence. This contradiction
+proves the assertion. The nonempty open rank tests descend to real
+data by the affine polynomial argument of Theorem~\ref{thm:chart}.
+\end{proof}
+
+\begin{remark}
+This proof only needs smooth dense point charts and ordinary
+tangent independence. It does not imply that the union of the
+smooth tangent spaces has codimension one in the secant variety
+for an arbitrary singular image. For instance, let
+$\gamma(t)=(1,t,\ldots,t^5)$ and take the projective closure of
+$\gamma(t)+a\gamma'(t)$. At general $a\ne0$ its affine tangent is
+$\langle\gamma,\gamma',\gamma''\rangle$. The union of these
+projective planes has dimension three, by differentiating in $t$
+at a general plane point. But two general planes span projective
+five-space, since a polynomial of degree at most five with triple
+zeros at two distinct parameters vanishes. Thus the secant
+dimension is five. This illustrates the limitation of applying a
+smooth dimension dichotomy after tangential projection.
+\end{remark}

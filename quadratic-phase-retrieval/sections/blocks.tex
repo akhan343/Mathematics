@@ -1,0 +1,49 @@
+\section{Anti-diagonals in complex dimension}\label{sec:blocks}
+
+For completeness we describe two explicit constructions verified for
+arbitrary input size. These give useful checks on the small examples
+and on the distinction between rank and inertia. The numerical bounds
+also follow from general work on phase retrieval and tomography
+\cite{WX,HMW} in the applicable ranges.
+
+For $d\ge2$ one can take $4d-4$ Gaussian integer Hermitian
+measurements. Read the sum of the entries of $H=xx^*$ on each
+anti-diagonal $i+j=s$ for $0\le s\le2d-2$. On the interior
+anti-diagonals read also the weighted sum with weight
+$\sqrt{-1}(i-j)$. Each sum is real by Hermitian symmetry.
+For a nonzero matrix in the kernel, the first occupied anti-diagonal
+must have at least three entries. Indeed one entry cannot sum to
+zero, and two distinct positions have distinct second weights.
+Choosing three occupied rows in increasing order and their matching
+columns in decreasing order gives a triangular minor with three
+nonzero diagonal entries. Thus the kernel has minimum nonzero rank
+at least three.
+
+For $d=2n\ge4$ the ten measurements of Section~\ref{sec:four} have
+a block extension with $4d-6$ rows. Write a signal as pairs
+$(a_j,b_j)$, $0\le j<n$. For each $i\le j$ put
+\[
+ u_{ij}=a_i\bar a_j-b_j\bar b_i,\qquad
+ v_{ij}=a_i\bar b_j+a_j\bar b_i .
+\]
+For each sum $i+j=s$, add over the pairs with $i\le j$. Use twice the
+real part of the sum of the $u_{ij}$ and both parts of twice the sum
+of the $v_{ij}$. On $1\le s\le2n-3$ include twice the imaginary
+part of the sum of the $u_{ij}$ as well. This gives
+$3(2n-1)+(2n-3)=4d-6$ real readings.
+
+Suppose two signals give equal readings and let $k$ be the first
+pair occupied in either signal. If there is no such pair both vanish.
+On $s=2k$ all other pairs involve an earlier zero pair, so the
+diagonal block of the difference $H$ at $k$ vanishes by
+\eqref{eq:pauli}. After a common phase adjustment of the second
+signal the two $k$-th pairs agree and are nonzero. Inductively, if
+the signals agree through pair $j-1$ with $j>k$, all terms on
+$s=k+j$ except $(k,j)$ cancel. The four equations for the remaining
+term make the $(k,j)$ cross block quaternionic as in
+Section~\ref{sec:four}. Its two rows are proportional because the
+two $k$-th pairs coincide. Its determinant is therefore zero, hence
+the block is zero, and equality of the $j$-th pairs follows.
+This proves the claim. The two constructions are formalized in
+\lnref{GeneralHankel.lean} and \lnref{GeneralBlocks.lean}.
+
