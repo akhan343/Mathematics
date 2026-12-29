@@ -1,0 +1,361 @@
+Fresh project in <temporary directory>
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+TauCeti e0e414ce57522ba17560057ad0d7f2edab91bf0c
+mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+plausible 0d8633efc105d6b15b59a8103614ae0291ee8827
+LeanSearchClient 146200e1ecbf7397e361475b5c0905adc5fe0670
+importGraph cf947504529b8e2ee114e852133d13e4ac923e9b
+proofwidgets 197b8bdfd8bbfea6dff6ac04170a710b231c3aaa
+aesop 637fdbb8689a3387a82568b07355231f892144d7
+Qq ad0c9f87cfe7b41b93446472004724a1646a22f4
+batteries 87486d547af639cb39c01f0d2f8025aa47d7dde1
+Cli c830de39b67d5d447d854a4e390fff9bb0a9c897
+ℹ [10984/11374] Built RA17.Recovery (1.2s)
+info: RA17/Recovery.lean:209:0: 'RA17.measure_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:210:0: 'RA17.rank_le_iff_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:211:0: 'RA17.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:212:0: 'RA17.exists_measure_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:213:0: 'RA17.achievable_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:214:0: 'RA17.mu_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:215:0: 'RA17.achievable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:216:0: 'RA17.uniform_iff_highRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:217:0: 'RA17.attained_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:218:0: 'RA17.dim_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:219:0: 'RA17.mu_eq_sq_sub_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Recovery.lean:220:0: 'RA17.mu_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [10986/11374] Built RA17.Bands.Defs (1.1s)
+ℹ [11290/11374] Built RA17.Bands.AP (1.4s)
+info: RA17/Bands/AP.lean:171:0: 'RA17.Bands.ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [11291/11376] Built RA17.Words (2.1s)
+ℹ [11300/11376] Built RA17.Bounds (1.5s)
+info: RA17/Bounds.lean:100:0: 'RA17.lower_of_achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bounds.lean:101:0: 'RA17.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bounds.lean:102:0: 'RA17.dim_le_one_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bounds.lean:103:0: 'RA17.one_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bounds.lean:104:0: 'RA17.M_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bounds.lean:105:0: 'RA17.mu_corank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11301/11376] Built RA17.Clifford.Transport (1.5s)
+info: RA17/Clifford/Transport.lean:133:0: 'RA17.Transport.le_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Transport.lean:134:0: 'RA17.Transport.crop_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Transport.lean:135:0: 'RA17.Transport.pad_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Transport.lean:136:0: 'RA17.Transport.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Transport.lean:137:0: 'RA17.Transport.block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Transport.lean:138:0: 'RA17.Transport.synchronize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11302/11382] Built RA17.Diagonal (1.8s)
+info: RA17/Diagonal.lean:222:0: 'RA17.Diagonal.extend_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Diagonal.lean:223:0: 'RA17.Diagonal.extend_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Diagonal.lean:224:0: 'RA17.Diagonal.many_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Diagonal.lean:225:0: 'RA17.Diagonal.highRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Diagonal.lean:226:0: 'RA17.Diagonal.tests_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Diagonal.lean:227:0: 'RA17.Diagonal.tests_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Diagonal.lean:228:0: 'RA17.sq_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Diagonal.lean:229:0: 'RA17.mu_le_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11305/11486] Built RA17.Box (1.7s)
+info: RA17/Box.lean:164:0: 'RA17.achievable_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Box.lean:165:0: 'RA17.normalize_to_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Box.lean:166:0: 'RA17.minorPower_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Box.lean:167:0: 'RA17.minorPower_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Box.lean:168:0: 'RA17.minorPower_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Box.lean:169:0: 'RA17.residual_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Box.lean:170:0: 'RA17.uniform_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11514/11702] Built RA17.Bands.Count (2.2s)
+info: RA17/Bands/Count.lean:170:0: 'RA17.Bands.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Count.lean:171:0: 'RA17.Bands.lower_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12102/12368] Built RA17.Six.Factor (2.5s)
+info: RA17/Six/Factor.lean:121:0: 'RA17.Six.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Factor.lean:122:0: 'RA17.Six.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Factor.lean:123:0: 'RA17.Six.common_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12104/12368] Built RA17.Bands.Generic (2.6s)
+info: RA17/Bands/Generic.lean:126:0: 'RA17.Bands.Generic.independent_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Generic.lean:127:0: 'RA17.Bands.Generic.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Generic.lean:128:0: 'RA17.Bands.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12798/13134] Built RA17.Bands.Chains (2.0s)
+info: RA17/Bands/Chains.lean:240:0: 'RA17.Bands.chains_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Chains.lean:241:0: 'RA17.Bands.chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [14802/15234] Built RA17.Cells (2.0s)
+info: RA17/Cells.lean:88:0: 'RA17.Cells.Tracks.allBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [14804/15234] Built RA17.Height (2.1s)
+info: RA17/Height.lean:207:0: 'RA17.Budget.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Height.lean:208:0: 'RA17.Budget.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Height.lean:209:0: 'RA17.Budget.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Height.lean:210:0: 'RA17.Budget.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Height.lean:211:0: 'RA17.Budget.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Height.lean:212:0: 'RA17.Budget.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Height.lean:213:0: 'RA17.Projection.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [15854/16226] Built RA17.Six.Minor (1.5s)
+info: RA17/Six/Minor.lean:95:0: 'RA17.Six.skew_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Minor.lean:96:0: 'RA17.Six.chart_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18509/18613] Built RA17.Separation (2.1s)
+info: RA17/Separation.lean:133:0: 'RA17.Cells.small_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18511/18613] Built RA17.Seven.Defs (1.2s)
+ℹ [18513/18613] Built RA17.Six.Binary (2.2s)
+info: RA17/Six/Binary.lean:121:0: 'RA17.Six.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Binary.lean:122:0: 'RA17.Six.block_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18515/18613] Built RA17.Bands.Rescale (1.4s)
+info: RA17/Bands/Rescale.lean:94:0: 'RA17.Bands.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18517/18613] Built RA17.Bands.Extreme (1.6s)
+info: RA17/Bands/Extreme.lean:178:0: 'RA17.Bands.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18518/18613] Built RA17.Seven.Moments (1.2s)
+info: RA17/Seven/Moments.lean:119:0: 'RA17.Seven.moments_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18519/18613] Built RA17.Margin (2.1s)
+info: RA17/Margin.lean:158:0: 'RA17.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18522/18613] Built RA17.Seven.Rescale (1.0s)
+info: RA17/Seven/Rescale.lean:110:0: 'RA17.Seven.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18525/18613] Built RA17.C3.WordsDefs (4.5s)
+✔ [18527/18613] Built RA17.C3.Defs (4.7s)
+ℹ [18529/18613] Built RA17.Bands.Chart (3.9s)
+info: RA17/Bands/Chart.lean:212:0: 'RA17.Bands.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18531/18613] Built RA17.Seven.Orbit (4.5s)
+info: RA17/Seven/Orbit.lean:47:0: 'RA17.Seven.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven/Orbit.lean:48:0: 'RA17.Seven.closure_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18532/18613] Built RA17.Bands.Reality (5.1s)
+info: RA17/Bands/Reality.lean:177:0: 'RA17.Bands.toBands_reality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Reality.lean:178:0: 'RA17.Bands.toBands_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Reality.lean:179:0: 'RA17.Bands.toBands_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Reality.lean:180:0: 'RA17.Bands.reverse_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Reality.lean:181:0: 'RA17.Bands.band_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Reality.lean:182:0: 'RA17.Bands.valid_of_bandForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Reality.lean:183:0: 'RA17.Bands.bandProbes_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands/Reality.lean:184:0: 'RA17.Bands.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18533/18613] Built RA17.Grid (2.0s)
+info: RA17/Grid.lean:140:0: 'RA17.Budget.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Grid.lean:141:0: 'RA17.pass_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Grid.lean:142:0: 'RA17.pass_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18537/18613] Built RA17.C3.Moments (2.5s)
+info: RA17/C3/Moments.lean:120:0: 'RA17.C3.moments_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18538/18613] Built RA17.Six.Pencil (3.5s)
+info: RA17/Six/Pencil.lean:101:0: 'RA17.Six.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Pencil.lean:102:0: 'RA17.Six.herm_zero_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18539/18613] Built RA17.C3.Totals (3.1s)
+info: RA17/C3/Totals.lean:99:0: 'RA17.C3.total_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Totals.lean:100:0: 'RA17.C3.total_need' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Totals.lean:101:0: 'RA17.C3.cost_of_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18540/18613] Built RA17.C3.Words (3.5s)
+info: RA17/C3/Words.lean:207:0: 'RA17.C3.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Words.lean:208:0: 'RA17.C3.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Words.lean:209:0: 'RA17.C3.two_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Words.lean:210:0: 'RA17.C3.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18541/18613] Built RA17.C3.Rescale (2.6s)
+info: RA17/C3/Rescale.lean:112:0: 'RA17.C3.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18543/18613] Built RA17.Seven.Projection (2.5s)
+info: RA17/Seven/Projection.lean:169:0: 'RA17.Seven.projection_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven/Projection.lean:170:0: 'RA17.Seven.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18549/18613] Built RA17.C3.Count (2.7s)
+info: RA17/C3/Count.lean:155:0: 'RA17.C3.contradiction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18550/18613] Built RA17.Clifford.Design (13s)
+info: RA17/Clifford/Design.lean:211:0: 'RA17.Clifford.Design.gram_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Design.lean:212:0: 'RA17.Clifford.Design.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Design.lean:213:0: 'RA17.Clifford.Design.le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Design.lean:214:0: 'RA17.Clifford.Design.mu_le_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Design.lean:215:0: 'RA17.Clifford.Design.block_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Design.lean:216:0: 'RA17.Clifford.Design.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Design.lean:217:0: 'RA17.Clifford.Design.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Design.lean:218:0: 'RA17.Clifford.Design.det_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Design.lean:219:0: 'RA17.Clifford.quaternionSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Design.lean:220:0: 'RA17.Clifford.octonion_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18551/18613] Built RA17.Energy (2.3s)
+info: RA17/Energy.lean:86:0: 'RA17.uniform_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Energy.lean:87:0: 'RA17.residual_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18554/18613] Built RA17.C3.Reality (3.1s)
+info: RA17/C3/Reality.lean:147:0: 'RA17.C3.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Reality.lean:148:0: 'RA17.C3.toBands_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Reality.lean:149:0: 'RA17.C3.reverse_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Reality.lean:150:0: 'RA17.C3.quota_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Reality.lean:151:0: 'RA17.C3.reverse_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Reality.lean:152:0: 'RA17.C3.band_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Reality.lean:153:0: 'RA17.C3.valid_of_bandForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Reality.lean:154:0: 'RA17.C3.bandProbes_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Reality.lean:155:0: 'RA17.C3.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18557/18613] Built RA17.Seven.Reality (3.2s)
+info: RA17/Seven/Reality.lean:141:0: 'RA17.Seven.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven/Reality.lean:142:0: 'RA17.Seven.toBands_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven/Reality.lean:143:0: 'RA17.Seven.reverse_quota' depends on axioms: [propext]
+info: RA17/Seven/Reality.lean:144:0: 'RA17.Seven.quota_le_five' depends on axioms: [propext]
+info: RA17/Seven/Reality.lean:145:0: 'RA17.Seven.reverse_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven/Reality.lean:146:0: 'RA17.Seven.band_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven/Reality.lean:147:0: 'RA17.Seven.valid_of_bandForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven/Reality.lean:148:0: 'RA17.Seven.bandProbes_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven/Reality.lean:149:0: 'RA17.Seven.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18558/18613] Built RA17.Seven.Table (9.7s)
+info: RA17/Seven/Table.lean:170:0: 'RA17.Seven.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18559/18613] Built RA17.Six.Kernel (1.0s)
+info: RA17/Six/Kernel.lean:94:0: 'RA17.Six.params_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Kernel.lean:95:0: 'RA17.Six.min_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Kernel.lean:96:0: 'RA17.Six.pencil_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Kernel.lean:97:0: 'RA17.Six.dim_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Kernel.lean:98:0: 'RA17.Six.highRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Kernel.lean:99:0: 'RA17.Six.seventeen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Kernel.lean:100:0: 'RA17.Six.mu_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Kernel.lean:101:0: 'RA17.Six.exists_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18561/18613] Built RA17.Clifford.Minors (1.7s)
+info: RA17/Clifford/Minors.lean:102:0: 'RA17.Minors.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Minors.lean:103:0: 'RA17.Minors.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Minors.lean:104:0: 'RA17.Minors.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Minors.lean:105:0: 'RA17.Minors.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Minors.lean:155:0: 'RA17.Minors.continuous_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Minors.lean:156:0: 'RA17.Minors.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Minors.lean:157:0: 'RA17.Minors.rational_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18565/18613] Built RA17.C3.Projection (2.8s)
+info: RA17/C3/Projection.lean:170:0: 'RA17.C3.projection_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Projection.lean:171:0: 'RA17.C3.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18567/18613] Built RA17.C3.Estimates (3.7s)
+ℹ [18569/18613] Built RA17.Formula (2.7s)
+info: RA17/Formula.lean:121:0: 'RA17.row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Formula.lean:122:0: 'RA17.row_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Formula.lean:123:0: 'RA17.integer_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Formula.lean:124:0: 'RA17.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Formula.lean:125:0: 'RA17.obstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Formula.lean:126:0: 'RA17.count_eq_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Formula.lean:127:0: 'RA17.improves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Formula.lean:128:0: 'RA17.optimal_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Formula.lean:129:0: 'RA17.optimal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Formula.lean:130:0: 'RA17.no_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18571/18613] Built RA17.C3.Avoidance (2.6s)
+info: RA17/C3/Avoidance.lean:49:0: 'RA17.C3.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Avoidance.lean:50:0: 'RA17.C3.gain_of_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18573/18613] Built RA17.Seven.Count (3.2s)
+info: RA17/Seven/Count.lean:148:0: 'RA17.Seven.contradiction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18575/18613] Built RA17.Clifford.Pattern (5.3s)
+info: RA17/Clifford/Pattern.lean:234:0: 'RA17.Clifford.Pattern.tests_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Pattern.lean:235:0: 'RA17.Clifford.Pattern.tests_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Pattern.lean:236:0: 'RA17.Clifford.Pattern.tests_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Pattern.lean:237:0: 'RA17.Clifford.Pattern.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Pattern.lean:238:0: 'RA17.Clifford.Pattern.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford/Pattern.lean:239:0: 'RA17.Clifford.Pattern.octonionPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18577/18613] Built RA17.Bands (9.1s)
+info: RA17/Bands.lean:81:0: 'RA17.Bands.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands.lean:82:0: 'RA17.Bands.gain_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands.lean:83:0: 'RA17.Bands.rank_one_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands.lean:84:0: 'RA17.Bands.mu_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Bands.lean:85:0: 'RA17.Bands.mu_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18579/18613] Built RA17.Sieve (2.2s)
+info: RA17/Sieve.lean:103:0: 'RA17.Sieve.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Sieve.lean:104:0: 'RA17.Sieve.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18581/18613] Built RA17.C3.Table (2.8s)
+info: RA17/C3/Table.lean:191:0: 'RA17.C3.Table.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Table.lean:192:0: 'RA17.C3.Table.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Table.lean:193:0: 'RA17.C3.Table.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Table.lean:194:0: 'RA17.C3.Table.natural_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Table.lean:195:0: 'RA17.C3.Table.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Table.lean:196:0: 'RA17.C3.Table.even_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Table.lean:197:0: 'RA17.C3.Table.reorder_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Table.lean:198:0: 'RA17.C3.Table.reorder_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3/Table.lean:199:0: 'RA17.C3.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18583/18613] Built RA17.Clifford (1.2s)
+info: RA17/Clifford.lean:105:0: 'RA17.Clifford.nearby_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:106:0: 'RA17.Clifford.nearby_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:107:0: 'RA17.Clifford.mu_255_126' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:108:0: 'RA17.Clifford.family_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:109:0: 'RA17.Clifford.family_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:110:0: 'RA17.Clifford.family_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:111:0: 'RA17.Clifford.hurwitz_radon_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:112:0: 'RA17.Clifford.mu_le_hurwitz_radon' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:113:0: 'RA17.Clifford.mu_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:114:0: 'RA17.Clifford.mu_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:115:0: 'RA17.Clifford.mu_8_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:116:0: 'RA17.Clifford.mu_16_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Clifford.lean:117:0: 'RA17.Clifford.mu_24_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18585/18613] Built RA17.Graph (2.2s)
+info: RA17/Graph.lean:179:0: 'RA17.Graph.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Graph.lean:180:0: 'RA17.Graph.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Graph.lean:181:0: 'RA17.Graph.min_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Graph.lean:182:0: 'RA17.Graph.min_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Graph.lean:183:0: 'RA17.Graph.integer_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Graph.lean:184:0: 'RA17.Graph.answer_eq_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Graph.lean:185:0: 'RA17.Graph.two_adic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Graph.lean:186:0: 'RA17.Graph.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18587/18613] Built RA17.Six.Compression (1.8s)
+info: RA17/Six/Compression.lean:180:0: 'RA17.Reflection.maximum_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Compression.lean:181:0: 'RA17.Reflection.table_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Compression.lean:182:0: 'RA17.Reflection.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18589/18613] Built RA17.Seven (3.9s)
+info: RA17/Seven.lean:43:0: 'RA17.Seven.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven.lean:44:0: 'RA17.Seven.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Seven.lean:45:0: 'RA17.Seven.mu_seven_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18591/18613] Built RA17.Four (7.0s)
+info: RA17/Four.lean:388:0: 'RA17.Four.rows_injective' depends on axioms: [propext]
+info: RA17/Four.lean:389:0: 'RA17.Four.energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:390:0: 'RA17.Four.sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:391:0: 'RA17.Four.energy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:392:0: 'RA17.Four.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:393:0: 'RA17.Four.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:394:0: 'RA17.Four.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:395:0: 'RA17.Four.highRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:396:0: 'RA17.Four.tests_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:397:0: 'RA17.Four.tests_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:398:0: 'RA17.Four.mu_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:399:0: 'RA17.Four.block_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:400:0: 'RA17.Four.extend_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:401:0: 'RA17.Four.extension_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:402:0: 'RA17.Four.attained_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:403:0: 'RA17.Four.M_le_M_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:404:0: 'RA17.Four.lifted_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:405:0: 'RA17.Four.five_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:406:0: 'RA17.Four.coordinates_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:407:0: 'RA17.Four.checks_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:408:0: 'RA17.Four.wideMap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:409:0: 'RA17.Four.lifted_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:410:0: 'RA17.Four.lifted_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:411:0: 'RA17.Four.mu_le_sub_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four.lean:412:0: 'RA17.Four.mu_12_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18593/18613] Built RA17.Six.Reflection (1.5s)
+info: RA17/Six/Reflection.lean:112:0: 'RA17.Reflection.dualBlock_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Reflection.lean:113:0: 'RA17.Reflection.reflected_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Reflection.lean:114:0: 'RA17.Reflection.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Reflection.lean:186:0: 'RA17.Reflection.reflect_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Reflection.lean:187:0: 'RA17.Reflection.eventual_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Reflection.lean:188:0: 'RA17.Reflection.minus_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Reflection.lean:189:0: 'RA17.Reflection.plus_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Reflection.lean:190:0: 'RA17.Reflection.mu_minus_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Reflection.lean:191:0: 'RA17.Reflection.mu_plus_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18595/18613] Built RA17.Four.Margin (1.5s)
+info: RA17/Four/Margin.lean:100:0: 'RA17.Four.Margin.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four/Margin.lean:101:0: 'RA17.Four.Margin.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four/Margin.lean:102:0: 'RA17.Four.Margin.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four/Margin.lean:103:0: 'RA17.Four.Margin.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four/Margin.lean:104:0: 'RA17.Four.Margin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four/Margin.lean:105:0: 'RA17.Four.Margin.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Four/Margin.lean:106:0: 'RA17.Four.Margin.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18597/18613] Built RA17.Pencils (2.7s)
+info: RA17/Pencils.lean:148:0: 'RA17.Pencils.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Pencils.lean:149:0: 'RA17.Pencils.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Pencils.lean:150:0: 'RA17.Pencils.homogeneity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Pencils.lean:151:0: 'RA17.Pencils.grid_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Pencils.lean:152:0: 'RA17.Pencils.rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18599/18613] Built RA17.Classification (1.4s)
+info: RA17/Classification.lean:48:0: 'RA17.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Classification.lean:49:0: 'RA17.iff_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Classification.lean:50:0: 'RA17.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Classification.lean:51:0: 'RA17.evaluate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18601/18613] Built RA17.Six.Rows (14s)
+info: RA17/Six/Rows.lean:68:0: 'RA17.Six.sensing_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six/Rows.lean:69:0: 'RA17.Six.sensing_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18603/18613] Built RA17.Spaces (2.5s)
+info: RA17/Spaces.lean:42:0: 'RA17.attained_iff_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Spaces.lean:43:0: 'RA17.space_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Spaces.lean:44:0: 'RA17.seven_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Spaces.lean:45:0: 'RA17.seven_rank_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Spaces.lean:46:0: 'RA17.ten_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18605/18613] Built RA17.Trace (1.4s)
+info: RA17/Trace.lean:46:0: 'RA17.Graph.width_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Trace.lean:47:0: 'RA17.Graph.integer_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Trace.lean:48:0: 'RA17.trace_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18607/18613] Built RA17.Six (846ms)
+info: RA17/Six.lean:39:0: 'RA17.Six.measure_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six.lean:40:0: 'RA17.Six.ker_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/Six.lean:41:0: 'RA17.Six.uniform_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18609/18613] Built RA17.C3 (2.2s)
+info: RA17/C3.lean:30:0: 'RA17.C3.corank_three_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3.lean:31:0: 'RA17.C3.ten_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RA17/C3.lean:32:0: 'RA17.C3.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18611/18613] Built RA17 (2.2s)
+Build completed successfully (18613 jobs).
+Checked 1850 declarations in 67 project modules.
+Transitive union [Quot.sound, Classical.choice, propext]
+Transitive closure of all project declarations has 62980 declarations, including 1833 in RA17.
+Traversed 1562912 dependency edges. Axioms [Quot.sound, Classical.choice, propext].
+Root RA17.classification
+Verified reachability of 62980 declarations by 1562912 edges
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Clean build and dependency checks passed.

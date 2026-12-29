@@ -1,0 +1,28 @@
+Lean export RA17.Graph -- RA17.Graph.two_adic_formula RA17.Graph.answer_eq_mu RA17.Graph.strict_iff RA17.Graph.integer_pos RA17.count_eq_mu RA17.improves_iff RA17.optimal_nonempty RA17.optimal_sound RA17.no_smaller RA17.obstruction_iff RA17.mu_eq_sq_sub_M RA17.mu_full RA17.mu_corank_one RA17.lower RA17.mu_le_complex RA17.uniform_iff RA17.minorPower_pencil RA17.Diagonal.tests_uniform
+ 6913345 371976986 build/recheck/export-formula.jsonl
+Theorem RA17.uniform_iff type 1793675 proof 1794609
+Theorem RA17.Graph.answer_eq_mu type 6330116 proof 6330133
+Theorem RA17.Graph.two_adic_formula type 6330146 proof 6330216
+Theorem RA17.Graph.integer_pos type 6330356 proof 6330645
+Theorem RA17.Graph.strict_iff type 6330662 proof 6330883
+Theorem RA17.count_eq_mu type 6333531 proof 6333822
+Theorem RA17.improves_iff type 6335452 proof 6335539
+Theorem RA17.optimal_nonempty type 6335601 proof 6335803
+Theorem RA17.optimal_sound type 6336527 proof 6336610
+Theorem RA17.obstruction_iff type 6336652 proof 6336923
+Theorem RA17.no_smaller type 6336928 proof 6337060
+Theorem RA17.mu_eq_sq_sub_M type 6343978 proof 6344317
+Theorem RA17.mu_full type 6344826 proof 6345128
+Theorem RA17.mu_corank_one type 6423979 proof 6424073
+Theorem RA17.lower type 6425170 proof 6425179
+Theorem RA17.mu_le_complex type 6516137 proof 6516260
+Theorem RA17.minorPower_pencil type 6516517 proof 6517202
+Theorem RA17.Diagonal.tests_uniform type 6519746 proof 6519844
+Export SHA-256 b8f6f9b32bc391d08d658f298fd6eefe1ac73cf4c2bea780405bcea13ef4ee07
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 55102 declarations with no errors

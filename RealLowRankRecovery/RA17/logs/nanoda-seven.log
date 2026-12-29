@@ -1,0 +1,21 @@
+Lean export RA17.Seven -- RA17.Seven.mu_seven_two RA17.Seven.avoidance RA17.Seven.symmetric RA17.Seven.projection RA17.Seven.moments_zero RA17.Seven.orbit RA17.Seven.table RA17.Seven.contradiction_count RA17.Seven.rescale RA17.Seven.realize RA17.Seven.generic
+ 7715131 413797418 build/recheck/export-seven.jsonl
+Theorem RA17.Seven.generic type 2908338 proof 2909595
+Theorem RA17.Seven.realize type 2950334 proof 2950352
+Theorem RA17.Seven.rescale type 6117254 proof 6119007
+Theorem RA17.Seven.symmetric type 6120828 proof 6121059
+Theorem RA17.Seven.table type 6127745 proof 6134202
+Theorem RA17.Seven.orbit type 7142629 proof 7143411
+Theorem RA17.Seven.moments_zero type 7239070 proof 7239803
+Theorem RA17.Seven.projection type 7239818 proof 7239832
+Theorem RA17.Seven.contradiction_count type 7291180 proof 7291735
+Theorem RA17.Seven.avoidance type 7291744 proof 7292192
+Theorem RA17.Seven.mu_seven_two type 2950331 proof 7292290
+Export SHA-256 0d592d76bfee99c57f363aef4edafccf76e23bc71cf389900e07bc234a18f93c
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 58578 declarations with no errors

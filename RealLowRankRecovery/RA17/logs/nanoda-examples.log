@@ -1,0 +1,20 @@
+Lean export RA17.Four RA17.Clifford RA17.Six -- RA17.Four.sos RA17.Four.tests_uniform RA17.Four.mu_le_sub_five RA17.Four.M_le_M_add RA17.Clifford.family_uniform RA17.Clifford.family_signed RA17.Clifford.nearby_le_M RA17.Six.uniform_nineteen RA17.Six.min_rank RA17.Six.dim_range
+ 3722598 197490452 build/recheck/export-examples.jsonl
+Theorem RA17.Four.sos type 716629 proof 892947
+Theorem RA17.Four.tests_uniform type 2554159 proof 2554216
+Theorem RA17.Four.mu_le_sub_five type 2806129 proof 2806155
+Theorem RA17.Four.M_le_M_add type 2816295 proof 2816538
+Theorem RA17.Clifford.family_uniform type 2882812 proof 2882825
+Theorem RA17.Clifford.family_signed type 2884534 proof 2884549
+Theorem RA17.Clifford.nearby_le_M type 2912214 proof 2912269
+Theorem RA17.Six.dim_range type 3479732 proof 3479804
+Theorem RA17.Six.min_rank type 3518248 proof 3518259
+Theorem RA17.Six.uniform_nineteen type 3518338 proof 3518391
+Export SHA-256 d0bc83ded5843d613d22d04cddaa9eccffb544ca5b336422f8fa5f557c272c9b
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 29044 declarations with no errors

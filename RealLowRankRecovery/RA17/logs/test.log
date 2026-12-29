@@ -1,0 +1,197 @@
+Python 3.15.2
+test_all_small_graphs (__main__.Tests.test_all_small_graphs) ... ok
+test_boundary (__main__.Tests.test_boundary) ... ok
+test_ordered (__main__.Tests.test_ordered) ... ok
+test_small_row (__main__.Tests.test_small_row) ... ok
+test_words (__main__.Tests.test_words) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.121s
+
+OK
+Steps for m=d²: 272
+step 0, D=12, H has 15 bits
+step 1, D=300, H has 519 bits
+step 2, D=180300, H has 320808 bits
+Stopping the size illustration before the next very large power.
+Next H has at least 115683004201 bits.
+test_archive_comparison_counts (__main__.BoundsTests.test_archive_comparison_counts) ... ok
+test_c3_boundary_check_independent_row_orders (__main__.BoundsTests.test_c3_boundary_check_independent_row_orders) ... ok
+test_combined_table (__main__.BoundsTests.test_combined_table) ... ok
+test_domains (__main__.BoundsTests.test_domains) ... ok
+test_every_schur_partition_through_11 (__main__.BoundsTests.test_every_schur_partition_through_11) ... ok
+test_generated_csv (__main__.BoundsTests.test_generated_csv) ... ok
+test_index_binary_identity (__main__.BoundsTests.test_index_binary_identity) ... ok
+test_known_cases (__main__.BoundsTests.test_known_cases) ... ok
+test_product_and_parity (__main__.BoundsTests.test_product_and_parity) ... ok
+test_upper_rules (__main__.BoundsTests.test_upper_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.479s
+
+OK
+Verified 36 parameter pairs and rejected two altered files.
+Minimum rank three
+Support    lower bound    required
+0           5              4
+1           8              7
+2           6              5
+3           4              3
+4           4              3
+01          13             11
+02          11             9
+03          9              7
+04          7              7
+12          14             13
+13          12             11
+14          12             11
+23          10             9
+24          9              9
+34          10             7
+012         19             17
+013         18             15
+014         17             15
+023         16             13
+024         13             13
+034         15             11
+123         18             17
+124         18             17
+134         18             15
+234         16             13
+0123        23             21
+0124        23             21
+0134        23             19
+0234        21             17
+1234        22             21
+01234       25             25
+Passed all 31 incidence inequalities.
+Minimum rank five
+Label patterns for 3 to 7 points: [1701, 1050, 266, 28, 1]
+Line families for 3 to 7 points: [1, 5, 31, 352, 8389]
+Support    lower bound    required
+01          6              3
+02          5              3
+03          3              3
+12          7              3
+13          4              3
+14          6              3
+23          4              3
+24          3              3
+012         9              5
+013         9              5
+014         8              5
+023         8              5
+024         5              5
+034         8              5
+123         9              5
+124         8              5
+134         9              5
+234         7              5
+0123        9              7
+0124        9              7
+0134        9              7
+0234        9              7
+1234        9              7
+01234       9              9
+Passed all 24 incidence inequalities.
+Verified projection costs for all 128 symmetric supports and 39 total readings.
+Distances (1, 2)
+7 0213645/1024536
+8 02135476/10243657
+9 021354678/102435867
+Distances (1, 4)
+7 0241635/1305246
+8 02753146/13642057
+9 024163857/130527468
+Distances (1, 2, 4)
+7 1425036/0361425
+8 03652147/12743056
+9 035824176/217460358
+Distances (4,)
+7 0126453/4562013
+8 01234567/45670123
+9 012345678/456701238
+Distances (2, 4)
+7 0123456/2305614
+8 01234567/23016745
+9 012345678/230167854
+Verified all blocks and joins.
+Projection counts checked 1920
+support  entries  rank1  rank2  codim  required
+0              7      1      2      5         4
+1             12      2      4      8         7
+2             10      2      4      6         5
+3              8      2      4      4         3
+4              6      1      2      4         3
+01            19      3      6     13        11
+02            17      3      6     11         9
+03            15      3      6      9         7
+04            13      3      6      7         7
+12            22      4      8     14        13
+13            20      4      8     12        11
+14            18      3      6     12        11
+23            18      4      8     10         9
+24            16      3      7      9         9
+34            14      2      4     10         7
+012           29      5     10     19        17
+013           27      5      9     18        15
+014           25      4      8     17        15
+023           25      5      9     16        13
+024           23      5     10     13        13
+034           21      3      6     15        11
+123           30      6     12     18        17
+124           28      5     10     18        17
+134           26      4      8     18        15
+234           24      4      8     16        13
+0123          37      7     14     23        21
+0124          35      6     12     23        21
+0134          33      5     10     23        19
+0234          31      5     10     21        17
+1234          36      6     14     22        21
+01234         43      9     18     25        25
+Passed 31 supports.
+Symbolic conversion and interpolation checks passed at d = 4, 6, ..., 16.
+q=1, six-dimensional plane determinants [-7, -6, -6]
+q=2, eps=1, 4AC-B^2=539, D=179
+  candidate from z=0, requires full coefficient replay
+q=2, eps=2, 4AC-B^2=12, D=178
+  candidate from z=0, requires full coefficient replay
+q=2, six-dimensional plane determinants [-31, -30, -33]
+q=3, six-dimensional plane determinants [-71, -70, -78]
+q=4, six-dimensional plane determinants [-127, -126, -141]
+four.json verified d=4 r=1 measurements=11 kernel_dim=5
+six.json verified d=6 r=1 measurements=19 kernel_dim=17
+eight.json verified d=8 r=3 measurements=56 kernel_dim=8
+twelve.json verified d=12 r=5 measurements=139 kernel_dim=5
+sixteen.json verified d=16 r=7 measurements=247 kernel_dim=9
+test_clifford (__main__.Examples.test_clifford) ... ok
+test_committed_examples (__main__.Examples.test_committed_examples) ... ok
+test_diagonal (__main__.Examples.test_diagonal) ... ok
+test_minor_generator (__main__.Examples.test_minor_generator) ... ok
+test_more_lifts (__main__.Examples.test_more_lifts) ... ok
+test_rejections (__main__.Examples.test_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.239s
+
+OK
+Gram replay passed, lower bound 2.3014940425365, gap < 10^(-27)
+d=7, r=1: verified two failures. Relative radius 4.89e-18, Lipschitz bound 2.96e-21
+d=7, r=2: verified two failures. Relative radius 4.9e-18, Lipschitz bound 1.46e-21
+lex basis: [{(1, 0): Fraction(1, 1), (0, 1): Fraction(3, 280), (0, 0): Fraction(-9, 70)}, {(0, 2): Fraction(1, 1), (0, 1): Fraction(-164, 1), (0, 0): Fraction(10048, 27)}]
+Projection roots near 2.301494042536457 161.69850595746354
+Fiber sign sets in the nine cells: [[1], [0, 1], [-1, 0, 1], [-1, 0, 1], [-1, 0, 1], [-1, 0, 1], [-1, 0, 1], [-1, 0], [-1]]
+test_contractions (__main__.DiscoveryTests.test_contractions) ... ok
+test_corrupted_box (__main__.DiscoveryTests.test_corrupted_box) ... ok
+test_diagonal (__main__.DiscoveryTests.test_diagonal) ... ok
+test_exaggerated (__main__.DiscoveryTests.test_exaggerated) ... ok
+test_indefinite (__main__.DiscoveryTests.test_indefinite) ... ok
+test_interpolation (__main__.DiscoveryTests.test_interpolation) ... ok
+test_reduced_cad (__main__.DiscoveryTests.test_reduced_cad) ... ok
+test_zero_inverse (__main__.DiscoveryTests.test_zero_inverse) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.036s
+
+OK
+All deterministic replays passed.

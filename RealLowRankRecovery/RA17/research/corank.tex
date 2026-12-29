@@ -1,0 +1,96 @@
+\section{All strict gains at corank three}\label{sec:three}
+
+The permutation method also gives a uniform construction for every
+order of even determinantal degree at corank three. The projection
+argument will use four absolute offsets, one fewer than in
+Section~\ref{sec:seven}. For fixed odd corank, \cite[Theorem~6.2
+and Corollary~6.5]{YW} obtains an odd map at the relevant orders
+and linear subspaces for all sufficiently large such orders. Here
+there is no unspecified cutoff at corank three.
+
+\begin{theorem}\label{thm:c3}
+For $d\ge7$ with $d\equiv1$ or $7\pmod8$,
+\[
+                   \mR(d,(d-3)/2)\le d^2-10 .
+\]
+\end{theorem}
+\begin{corollary}
+For odd $d\ge5$ the real count at corank three is strictly below
+$d^2-9$ precisely for $d\equiv\pm1\pmod8$.
+\end{corollary}
+\begin{proof}
+For $d\equiv\pm3\pmod8$ apply odd degree as in
+Section~\ref{sec:prior}. Use Theorem~\ref{thm:c3} in the other cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c3}]
+Put $D=d-1$. Reverse the columns after the change of coordinates of
+Section~\ref{sec:bands}, so the signed bands now have offsets $i-j$.
+For a band of absolute offset $t$, take $d-t-g(t)$ tests, where
+\[
+         g(0)=g(1)=2,\qquad g(2)=g(4)=1
+\]
+and $g$ is zero elsewhere. The total number of tests is $d^2-10$.
+Use the conjugation, independence and readout rules of
+Section~\ref{sec:bands}.
+
+Let $T$ be the signed support of a putative nonzero obstruction of
+rank at most $d-3$. It is invariant under negation. Write
+$S=\{|t|:t\in T\}\cap\{0,1,2,4\}$ and
+$G=2|S|+2\mathbf1_{1\in S}$. The number of active tests is the
+number of slots in the supported bands minus $G$. After reordering
+the rows and columns, let $n_h$ be the number of such slots on the
+new diagonal of offset $h$. Lemma~\ref{lem:permproj} applies
+word for word with cap $d-3$, using ordinary diagonals instead of
+antidiagonals. Thus relative to counting every slot, the number of
+field generators can be reduced by
+\[
+                         L=\sum_h\max(0,n_h-(d-3)).
+\]
+As in the proof of Theorem~\ref{thm:seven}, it suffices that
+$L\ge G-1$ if any off-center band is occupied and $L\ge G$ otherwise.
+Indeed the prescribed entries after rescaling contribute two or one
+additional independent scalars, respectively. The rescaling now uses
+$\lambda\beta^{i-j}$. We may ignore slots outside $S$ when lower
+bounding $L$.
+
+In the original order the contribution of the central diagonal is
+three if present. The pair of first diagonals contributes four if
+present, and the pair of second diagonals contributes two. This
+suffices when $4\notin S$, and also whenever $0\in S$. Indeed, in the
+second case the center contributes one more than its cost in $G$,
+and the possible pair at offset four costs only two.
+
+To handle the remaining sets use the following table of pairs of local
+row and column orders. Digits of each string give the old labels in
+new order, starting at zero within a block. Add to each digit the
+total length of earlier blocks.
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+$S$ & length 7 & length 8 & length 9\\
+\midrule
+$1,2$ & 0213645/1024536 & 02135476/10243657 & 021354678/102435867\\
+$1,4$ & 0241635/1305246 & 02753146/13642057 & 024163857/130527468\\
+$1,2,4$ & 1425036/0361425 & 03652147/12743056 & 035824176/217460358\\
+$4$ & 0126453/4562013 & 01234567/45670123 & 012345678/456701238\\
+$2,4$ & 0123456/2305614 & 01234567/23016745 & 012345678/230167854\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row of this table also handles $\{1,2\}$, already
+covered by the original order. In the first three rows take the block
+of length seven or nine in the required residue class, then as many
+blocks of length eight as needed. For the last two rows place the
+odd block last.
+
+To check the table, write $R_i,C_i$ for the two strings. In every
+row $|R_i-C_i|\in S$, with just one possible exception at the last
+index of an odd block for $S=\{4\}$. In the first three rows
+$|R_{i+1}-C_i|\in S$, and in the third also $|R_i-C_{i+1}|\in S$.
+These checks include the joins because each following eight-block
+starts with $0,1$ before translation. Thus the first three rows
+give $L\ge5,5,7$, respectively. The last two give $L\ge2,3$.
+All exceed or equal the required values. This proves the theorem.
+\end{proof}

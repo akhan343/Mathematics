@@ -1,0 +1,5 @@
+Transitive closure of all project declarations has 62980 declarations, including 1833 in RA17.
+Traversed 1562912 dependency edges. Axioms [Quot.sound, Classical.choice, propext].
+Root RA17.classification
+Verified reachability of 62980 declarations by 1562912 edges
+Axioms ['Classical.choice', 'Quot.sound', 'propext']

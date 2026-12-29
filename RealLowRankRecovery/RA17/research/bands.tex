@@ -1,0 +1,180 @@
+\section{When rank one saves a measurement}\label{sec:bands}
+
+There is a short answer to the strict comparison problem at rank one.
+The construction in this section uses the circle symmetry idea of
+\cite[Section~5]{YW}. It treats both parities of the matrix order.
+The new application is to odd orders, for which keeping the rank
+fixed changes the corank as the order grows.
+
+\begin{theorem}[Signed bands]\label{thm:bands}
+If $d\ge2$ and $d-1$ is not a power of two, then
+\[
+                          \mR(d,1)\le4d-5 .
+\]
+In particular $\mR(7,1)\le23$.
+\end{theorem}
+
+\begin{corollary}\label{cor:rankone}
+For $d\ge2$, one has $\mR(d,1)<4d-4$ exactly when $d-1$ is not a
+power of two.
+\end{corollary}
+\begin{proof}
+For $d=2$ use Lemma~\ref{lem:kernel}. If $d=2^j+1$ with $j\ge1$,
+the degree at $c=d-2$ is odd, giving equality by Xu's obstruction
+\cite{Xu}, recalled in Section~\ref{sec:prior}. Theorem~\ref{thm:bands}
+supplies the other direction.
+\end{proof}
+
+Lean verifies Theorem~\ref{thm:bands}. The quoted odd-degree obstruction
+in Corollary~\ref{cor:rankone} is a conventional input. The corollary
+detects a saving and leaves its size to be determined, for example
+by Theorem~\ref{thm:main}.
+
+\subsection{The measurements}
+Write $D=d-1$ and choose a power of two $p$ with $p<D<2p$.
+Index rows and columns by $0,\ldots,D$, and put $i'=D-i$.
+For a real matrix $X$ form the complex matrix
+\[
+ A_{ij}= X_{i,j'}+X_{i',j}+\mathrm i(X_{ij}-X_{i',j'}).
+\]
+Thus $A_{i'j'}=\overline{A_{ij}}$. Equivalently,
+$A=UXU^\top/2$ where $U=(1+\mathrm i)I+(1-\mathrm i)J$ for the
+reversal $J$. The eigenvalues of $U$ belong to $\{2,2\mathrm i\}$,
+so the transformation preserves rank.
+
+Use bands $z=i+j$ and write $e_z$ for the number of tests assigned to band $z$. Use the following linear forms.
+\[
+ e_z=
+ \begin{cases}
+ 3 & z=D,\\
+ 1 & z\in\{0,2D,D-p,D+p\},\\
+ 2 & \text{otherwise}.
+ \end{cases}
+ \qquad
+ L_{z,l}(A)=\sum_{i+j=z}q_{z,l,i}A_{ij}\quad(0\le l<e_z).
+\]
+Take one real measurement $\Re L_{z,l}+\Im L_{z,l}$ per test.
+The sum of the $e_z$ is $4D-1=4d-5$. Index all coefficients by
+slots $s=(z,l,i)$, allowing all $l=0,1,2$ and all $i$, including the
+unused slots. Require $q_{\bar s}=\overline{q_s}$ for
+$\bar s=(2D-z,l,D-i)$. Opposite outputs give the sum and difference
+of the real and imaginary parts, and central tests are real.
+Consequently zero measurements imply $L_{z,l}(A)=0$ for every test.
+
+Take the whole family $(q_s)$ and two further nonzero numbers $a,b$
+algebraically independent over $\Q$. To see compatibility with
+conjugation, choose independent real numbers $x_s$ and put
+$q_s=x_s+x_{\bar s}+\mathrm i(x_s-x_{\bar s})$. This is an
+invertible linear substitution over $\Q(\mathrm i)$, including at
+fixed slots. Choose $a,b$ from two additional independent real
+coordinates. Each measurement is a real functional, hence is realized
+by its values on the matrix units.
+
+Suppose that the tests vanish and $0<\rank A\le2$. Let $T$ be the set
+of occupied bands and $t=|T|$. Each occupied band has at least two
+nonzero entries, as the coefficients are nonzero. If it has at least
+two tests, it has at least three nonzero entries, by the nonzero
+two-column determinants of the generic tests. Bands $0,2D$ are empty.
+In the highest occupied band, the rows and columns of the nonzero
+entries, ordered oppositely, give a triangular submatrix with nonzero
+diagonal. It follows that the rank is two, this band has exactly two
+nonzero entries and only one test, and by reflection the two extreme
+bands are $D\pm p$.
+
+\subsection{A sumset estimate}
+The next lemma is the reason for taking a power of two.
+Let $I_0,J_0\subseteq\{0,\ldots,D\}$ be the nonzero row and column
+sets. Factor a rank-two matrix through $\C^2$. Label the rows by their
+projective directions in the first factor and the columns by the
+directions of their annihilators in the second. An entry in the
+active rectangle is nonzero precisely when the labels differ. Both
+sides use at least two labels.
+
+\begin{lemma}\label{lem:chain}
+Write $m=|I_0|$, $n'=|J_0|$ and let $k'$ be the number of distinct
+labels on the two sides together. If every sum $z\in T$ occurs in
+at least two nonzero positions and $D\pm p\in T$, then
+\[
+                    m+n'+k'-4\le2t.
+\]
+The inequality is strict if $D\notin T$.
+\end{lemma}
+\begin{proof}
+The least row and least column must have the same label $\alpha$,
+since otherwise the minimum sum occurs just once. Write $a_q,b_q$
+for the number of rows and columns with label $q$. Let $\gamma$ label
+the last row different in label from $\alpha$, and $\delta$ the last
+such column. Follow the first row through all columns of label
+different from $\alpha$, ending at that last such column. Continue
+down this column using all remaining rows of label different from
+$\delta$. The sums strictly increase. Starting with the first column
+instead gives the other bound in
+\[
+ t\ge m+n'-1-b_\alpha-a_\delta,\qquad
+ t\ge m+n'-1-a_\alpha-b_\gamma .
+\]
+Put $w_q=a_q+b_q-1$, so $\sum_q w_q=m+n'-k'$. If $\gamma\ne\delta$
+then $a_\delta+b_\gamma\le w_\delta+w_\gamma$ and addition gives the
+strict bound. Otherwise $a_\delta+b_\gamma=w_\gamma+1$, giving the
+weak bound. Equality requires every label other than $\alpha,\gamma$
+to occur exactly once.
+
+In that case take the rows with label $\alpha$ or a singleton label
+and the columns with label $\gamma$ or a singleton label. Form a
+second rectangle with $\alpha,\gamma$ interchanged. Each consists of
+nonzero positions. For each rectangle with sides $I,J$,
+\[
+                |I|+|J|-1\le |I+J|\le |T|.
+\]
+The lower bound follows by following any monotone path of unit steps in
+the ordered rectangle from the least pair to the greatest pair. The two lower bounds sum to
+$m+n'+k'-4$ since exactly $k'-2$ indices have been counted twice.
+Thus both sumsets are $T$ and both bounds are sharp.
+
+Both sides of such a rectangle have at least two elements, as a
+singleton side would give diameter at most $D<2p$. Any monotone path
+with unit steps in the ordered rectangle lists the entire sumset in
+order. Exchanging successive horizontal and vertical steps through
+any elementary square shows that all consecutive gaps on both sides
+are equal. Consequently $T$ is an arithmetic progression with
+positive step $g\le D$. Since $g\mid 2p$ and $g<2p$ with $p$ a power
+of two, $g\mid p$. The progression contains the midpoint $D$ of its
+two members $D\pm p$.
+\end{proof}
+
+\subsection{Eliminating a collision}
+\begin{proof}[Proof of Theorem~\ref{thm:bands}]
+Over $\C$ replace $A_{ij}$ by $B_{ij}=\lambda\beta^{i+j}A_{ij}$
+with $\lambda,\beta\ne0$. This preserves all signed zero tests, rank
+and the exact zero pattern. Choose one nonzero position on each of
+the two extreme bands. The two entries there can be prescribed to be
+$a,b$ by extracting a $2p$-th root for $\beta$ from their ratio,
+then choosing $\lambda$. We no longer impose the conjugation rule on
+$B$. The passage from real tests to the full signed equations was
+made before this step.
+
+The entries of $B$ are contained in a field generated over $\Q$ by
+at most $m+n'+k'-4$ numbers. Indeed use two independent rows as
+a row basis. The first factor in the rank factorization then has
+two rows equal to the coordinate vectors. Their scalars and directions
+are fixed. All other nonzero rows and columns each cost one scalar,
+and each direction except the two coordinate directions costs one
+slope. This gives the asserted count, also when a direction is
+vertical.
+
+In each active signed test solve for the coefficient of one nonzero
+entry of $B$ by division. The solved slots are disjoint, and their
+number is
+\[
+              e=\sum_{z\in T} e_z=2t-2+{\bf1}_{D\in T}.
+\]
+If $P$ is the number of all slots, the $P-e$ remaining coefficients
+and the field generators just described recover all $P$ coefficients
+and also $a,b$. Their algebraic independence forces
+\[
+             2t+{\bf1}_{D\in T}=e+2\le m+n'+k'-4.
+\]
+This contradicts Lemma~\ref{lem:chain} whether or not $D\in T$.
+Thus the only rank-at-most-two element in the real kernel is zero.
+Lemma~\ref{lem:kernel} finishes the proof.
+\end{proof}

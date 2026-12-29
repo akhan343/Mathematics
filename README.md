@@ -6,6 +6,7 @@ Some mathematical results I found with AI. Project pages explain which results a
 
 | Paper | Research and verification status | Materials |
 | --- | --- | --- |
+| A finite arithmetic formula for uniform real low-rank matrix recovery | RA-17. Lean proves a finite graph formula for every minimum, including integral attainability and impossibility below it. The graph is impractically large. Lean also proves rank-one savings when d−1 is not a power of two, 19 explicit measurements at (6,1), and corank-three savings at every d ≥ 7 congruent to ±1 mod 8. Awaiting external review. | [Project](RealLowRankRecovery/RA17/) · [PDF](RealLowRankRecovery/RA17/ra17.pdf) · [LaTeX](RealLowRankRecovery/RA17/ra17.tex) · [Lean](RealLowRankRecovery/RA17/RA17.lean) · [Audit](RealLowRankRecovery/RA17/REPORT.md) |
 | Volume sampling and real row selection in the GTZ conjecture | Partial progress on RA-18. Lean reduces every fixed rank to one explicit finite test and the universal conjecture to equal-length frames. For $k=\min(r,n-r)$, Lean checks $t(r,n)^2<200n/183$ for $k=3$, $t(r,n)^2\le 4k(n-k+3)/11$ for $4\le k\le7$ and $t(r,n)^2\le 19k(n-k+3)/54$ for $k\ge8$. The sharper large-rank coefficient tends to $33/106$ relative to $r(n-r)$. A separate computer-assisted proof gives the exact threshold for near-equal squared row lengths at rank three. The upper bound $n$ remains unresolved here. | [Project](gtz-selection/README.md) · [Short paper](gtz-selection/decision.pdf) · [Full PDF](gtz-selection/gtz.pdf) · [LaTeX](gtz-selection/gtz.tex) · [Lean](gtz-selection/lean/RA18.lean) · [Audit](gtz-selection/REPORT.md) · [Axioms](gtz-selection/logs/axioms.txt) |
 | Polynomial evaluation with a fixed product budget | Lean verifies the Xu–Wang equivalent $m^2-d(m)\sim m^2/\log_2m$ in the span model, an exact finite arithmetic formula, superadditivity for positive budgets, and $d(m)\le m(m-1)$ for $m\ge8$. The numerical choice at six remains open. | [Project](polynomial-evaluation/sharp/README.md) · [Paper](polynomial-evaluation/sharp/sharp.pdf) · [Lean](polynomial-evaluation/sharp/Transfer.lean) · [Audit](polynomial-evaluation/sharp/logs/axioms.txt) · [Archive](polynomial-evaluation/mf25-source.zip) |
 | Paired rows and small positive permanents of sign matrices | Partial progress on AC-11. Lean verifies divisibility, a sharp criterion for row pairing at the minimum valuation, two border identities and an even-order transfer theorem. Complete integer computations give maximally paired extremizers through order 40. The order-31 seed for the bound $p_n\le 2^{n-4}$ at even orders $n\ge36$ is evaluated externally. | [Project](sign-permanent/README.md) · [PDF](sign-permanent/permanent.pdf) · [LaTeX](sign-permanent/permanent.tex) · [Lean](sign-permanent/lean/AC11.lean) · [Audit](sign-permanent/REPORT.md) · [Axioms](sign-permanent/logs/axioms.txt) |
@@ -26,6 +27,8 @@ lake env lean Audit.lean
 ```
 
 The default build checks the libraries listed in the Lake configuration. The audit rejects project declarations that depend on axioms other than `propext`, `Classical.choice`, and `Quot.sound`. See [Audit.lean](Audit.lean).
+
+The [RA-17 project](RealLowRankRecovery/RA17/) has a separate pinned Lake environment. Run its build and audit inside `RealLowRankRecovery/RA17/`.
 
 | Library | Lean entry point | Build command |
 | --- | --- | --- |

@@ -1,0 +1,7 @@
+'RA17.Four.Margin.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA17.Four.Margin.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA17.Four.Margin.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA17.Four.Margin.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA17.Four.Margin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA17.Four.Margin.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA17.Four.Margin.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+Lean export RA17.Six.Reflection RA17.Four.Margin RA17.Clifford.Minors -- RA17.Reflection.reflected_pencil RA17.Reflection.reflection RA17.Reflection.eventual_symmetry RA17.Reflection.mu_plus_six RA17.Reflection.mu_minus_six RA17.Minors.multiplicity RA17.Minors.radial RA17.Minors.rational_margin RA17.Minors.pencil RA17.Four.Margin.criterion RA17.Four.Margin.rational
+ 4146588 221136663 build/recheck/export-propagation.jsonl
+Theorem RA17.Reflection.reflected_pencil type 2609749 proof 2610605
+Theorem RA17.Reflection.reflection type 2625252 proof 2625454
+Theorem RA17.Reflection.eventual_symmetry type 2649971 proof 2650559
+Theorem RA17.Reflection.mu_plus_six type 3184274 proof 3184346
+Theorem RA17.Reflection.mu_minus_six type 3186593 proof 3186668
+Theorem RA17.Minors.multiplicity type 3265912 proof 3267032
+Theorem RA17.Minors.radial type 3487786 proof 3488566
+Theorem RA17.Minors.rational_margin type 3621638 proof 3624297
+Theorem RA17.Minors.pencil type 3626106 proof 3626208
+Theorem RA17.Four.Margin.criterion type 3902486 proof 3902599
+Theorem RA17.Four.Margin.rational type 3907429 proof 3912678
+Export SHA-256 e608b034c00b3f0249f1df7c9012e4d90c88bc92f9e8a8c402075696b403165b
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 33254 declarations with no errors

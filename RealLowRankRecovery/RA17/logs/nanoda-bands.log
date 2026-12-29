@@ -1,0 +1,23 @@
+Lean export RA17.Bands -- RA17.Bands.rank_one_gain RA17.Bands.mu_seven RA17.Bands.mu_ten RA17.Bands.avoidance RA17.Bands.generic RA17.Bands.generators RA17.Bands.lower_count RA17.Bands.chart RA17.Bands.chains RA17.Bands.ap RA17.Bands.realize RA17.Bands.extremes RA17.Bands.rescale
+ 7020027 377662897 build/recheck/export-bands.jsonl
+Theorem RA17.Bands.generic type 2911467 proof 2912920
+Theorem RA17.Bands.realize type 2982705 proof 2982739
+Theorem RA17.Bands.extremes type 3042572 proof 3044516
+Theorem RA17.Bands.rescale type 6194309 proof 6195610
+Theorem RA17.Bands.chart type 6509047 proof 6512348
+Theorem RA17.Bands.ap type 6556257 proof 6559194
+Theorem RA17.Bands.chains type 6559301 proof 6559697
+Theorem RA17.Bands.generators type 6604589 proof 6605422
+Theorem RA17.Bands.lower_count type 6617599 proof 6618355
+Theorem RA17.Bands.avoidance type 6619214 proof 6623570
+Theorem RA17.Bands.rank_one_gain type 6623753 proof 6623908
+Theorem RA17.Bands.mu_seven type 6623912 proof 6623960
+Theorem RA17.Bands.mu_ten type 6623968 proof 6624019
+Export SHA-256 bb0ba1c3732b62cb2240e0dcc4d00e84cdf3878d71007e1ec3a0f5327d676c41
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 55304 declarations with no errors

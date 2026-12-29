@@ -1,0 +1,969 @@
+def RA17.Uniform : {d m : ℕ} → ℕ → (Fin m → RA17.Mat d) → Prop :=
+fun {d m} r A =>
+  ∀ (X Y : RA17.Mat d), Matrix.rank X ≤ r → Matrix.rank Y ≤ r → (RA17.measure A) X = (RA17.measure A) Y → X = Y
+def RA17.measure : {d m : ℕ} → (Fin m → RA17.Mat d) → RA17.Mat d →ₗ[ℝ] Fin m → ℝ :=
+fun {d m} A => LinearMap.pi fun i => Matrix.traceLinearMap (Fin d) ℝ ℝ ∘ₗ LinearMap.mulLeft ℝ (Matrix.transpose (A i))
+def RA17.mu : ℕ → ℕ → ℕ :=
+fun d r => Nat.find ⋯
+def RA17.HighRank : {d : ℕ} → ℕ → Submodule ℝ (RA17.Mat d) → Prop :=
+fun {d} c W => ∀ X ∈ W, X ≠ 0 → d - c + 1 ≤ Matrix.rank X
+def RA17.M : ℕ → ℕ → ℕ :=
+fun d c => Nat.findGreatest (RA17.Attained d c) (d ^ 2)
+def RA17.Graph.answer : ℕ → ℕ → ℕ :=
+fun d r => (RA17.Graph.integer d r).natAbs.factorization 2 / RA17.Graph.width d r
+def RA17.Graph.integer : ℕ → ℕ → ℤ :=
+fun d r =>
+  have U := Finset.univ;
+  RA17.Sieve.value U (RA17.Graph.targets d r (RA17.Graph.common d r) (RA17.Graph.order d r))
+    (RA17.Graph.edge (RA17.Graph.common d r)) (2 ^ RA17.Sieve.bits U)
+def RA17.Graph.targets : (d : ℕ) → ℕ → ℕ → (N : ℕ) → Finset (RA17.Graph.Vertex d N) :=
+fun d r S N => {y | RA17.Graph.cost r y ≤ (↑S)⁻¹ / 2}
+def RA17.Graph.common : ℕ → ℕ → ℕ :=
+fun d r => (d ^ 2 + 2) * (∑ i ∈ Finset.range (d ^ 2 + 1), RA17.scale d r i + 1)
+def RA17.Graph.order : ℕ → ℕ → ℕ :=
+fun d r => RA17.sizeAt d r (d ^ 2) (RA17.Graph.common d r)
+def RA17.Graph.edge : {d N : ℕ} → ℕ → RA17.Graph.Vertex d N → RA17.Graph.Vertex d N → Bool :=
+fun {d N} S x y => decide ((↑S)⁻¹ / 2 < RA17.Graph.response x y)
+def RA17.Sieve.value : {α β : Type} → Finset α → Finset β → (α → β → Bool) → ℕ → ℤ :=
+fun {α β} U V hit b => ∑ T ∈ V.powerset, (-1) ^ T.card * (1 + ↑b) ^ (RA17.Sieve.available U hit T).card
+def RA17.count : ℕ → ℕ → ℕ :=
+fun d r => {m ∈ Finset.range (d ^ 2) | RA17.test d r m = false}.card
+def RA17.test : ℕ → ℕ → ℕ → Bool :=
+fun d r m => decide (∃ x, RA17.rowOK r (RA17.scale d r m) x = true)
+def RA17.rowOK : {d m N : ℕ} → ℕ → ℕ → (RA17.Probe d m → RA17.Label N) → Bool :=
+fun {d m N} r S x =>
+  decide (∀ (y : RA17.Entry d → RA17.Label N), (↑S)⁻¹ / 2 < RA17.energy r (RA17.node ∘ x) (RA17.node ∘ y))
+def RA17.energy : {d m : ℕ} → {R : Type} → [CommRing R] → ℕ → (RA17.Probe d m → R) → (RA17.Entry d → R) → R :=
+fun {d m} {R} [CommRing R] r a x =>
+  (∑ i, x i ^ 2 - 1) ^ 2 + ∑ i, (∑ j, ∑ k, a (i, j, k) * x (j, k)) ^ 2 +
+    ∑ I ∈ RA17.picks (2 * r + 1) d, ∑ J ∈ RA17.picks (2 * r + 1) d, (Matrix.of fun i j => x (I i, J j)).det ^ 2
+RA17.Bands.Generic.independent_reals (ι : Type) [Finite ι] : ∃ x, AlgebraicIndependent ℚ x
+'RA17.Bands.Generic.independent_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.Generic.mix {ι : Type} (s : ι → ι) (hs : Function.Involutive s) (x : ι → ℂ) (hx : AlgebraicIndependent ℚ x) :
+  AlgebraicIndependent ℚ fun i => x i + x (s i) + Complex.I * (x i - x (s i))
+'RA17.Bands.Generic.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.ap {d p : ℕ} (hd : d < 2 * p) (hp : ∃ k, p = 2 ^ k) (I J : Finset (Fin (d + 1))) (T : Finset ℕ)
+  (hI : I.Nonempty) (hJ : J.Nonempty) (hT : ∀ i ∈ I, ∀ j ∈ J, ↑i + ↑j ∈ T) (h1 : d + p ∈ T) (h2 : d - p ∈ T)
+  (hp' : p ≤ d) (he : I.card + J.card = T.card + 1) : d ∈ T
+'RA17.Bands.ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.avoidance {d p : ℕ} (hp : 0 < p) (hd : p < d) (hd' : d < 2 * p) (hp' : ∃ k, p = 2 ^ k)
+  {q : RA17.Bands.Slot d → ℂ} {a b : ℂ} (hq : AlgebraicIndependent ℚ (Sum.elim q fun x => if x = true then a else b))
+  (A : RA17.Bands.CMat d) (hr : Matrix.rank A ≤ 2) (hv : RA17.Bands.Valid p q A)
+  (hc : ∀ (i j : Fin (d + 1)), A i.rev j.rev = star (A i j)) : A = 0
+'RA17.Bands.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.bandProbes_uniform {d p : ℕ} (hp : 0 < p) (hd : p < d) (q : RA17.Bands.Slot d → ℂ)
+  (hq : ∀ (s : RA17.Bands.Slot d), q (RA17.Bands.flip s) = star (q s))
+  (h :
+    ∀ (A : RA17.Bands.CMat d),
+      Matrix.rank A ≤ 2 → RA17.Bands.Valid p q A → (∀ (i j : Fin (d + 1)), A i.rev j.rev = star (A i j)) → A = 0) :
+  RA17.Uniform 1 (RA17.Bands.bandProbes hp hd q)
+'RA17.Bands.bandProbes_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.band_count {d p : ℕ} (hp : 0 < p) (hd : p < d) : Fintype.card (RA17.Bands.BandIndex d p) = 4 * (d + 1) - 5
+'RA17.Bands.band_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.chains {d p : ℕ} (hd : d < 2 * p) (hp : ∃ k, p = 2 ^ k) (I J : Finset (Fin (d + 1))) (a b : Fin (d + 1) → ℂ)
+  (T : Finset ℕ) (hI : 2 ≤ (Finset.image a I).card) (hJ : 2 ≤ (Finset.image b J).card)
+  (hT : ∀ (z : ℕ), z ∈ T ↔ ∃ i ∈ I, ∃ j ∈ J, a i ≠ b j ∧ ↑i + ↑j = z)
+  (hmax : ∀ z ∈ T, ∃ i ∈ I, ∃ j ∈ J, ∃ x ∈ I, ∃ y ∈ J, a i ≠ b j ∧ a x ≠ b y ∧ ↑i + ↑j = z ∧ ↑x + ↑y = z ∧ i ≠ x)
+  (h1 : d + p ∈ T) (h2 : d - p ∈ T) (hp' : p ≤ d) :
+  I.card + J.card + (Finset.image a I ∪ Finset.image b J).card ≤ 2 * T.card + 4 ∧
+    (d ∉ T → I.card + J.card + (Finset.image a I ∪ Finset.image b J).card < 2 * T.card + 4)
+'RA17.Bands.chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.chains_rectangle {d : ℕ} (I J : Finset (Fin (d + 1))) (a b : Fin (d + 1) → ℂ) (T : Finset ℕ)
+  (hI : 2 ≤ (Finset.image a I).card) (hJ : 2 ≤ (Finset.image b J).card)
+  (hT : ∀ (z : ℕ), z ∈ T ↔ ∃ i ∈ I, ∃ j ∈ J, a i ≠ b j ∧ ↑i + ↑j = z)
+  (hmax : ∀ z ∈ T, ∃ i ∈ I, ∃ j ∈ J, ∃ x ∈ I, ∃ y ∈ J, a i ≠ b j ∧ a x ≠ b y ∧ ↑i + ↑j = z ∧ ↑x + ↑y = z ∧ i ≠ x) :
+  have n := I.card + J.card + (Finset.image a I ∪ Finset.image b J).card;
+  n ≤ 2 * T.card + 4 ∧
+    (n = 2 * T.card + 4 →
+      ∃ X Y, X.Nonempty ∧ Y.Nonempty ∧ (∀ i ∈ X, ∀ j ∈ Y, ↑i + ↑j ∈ T) ∧ X.card + Y.card = T.card + 1)
+'RA17.Bands.chains_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.chart {d : ℕ} (A : Matrix (Fin (d + 1)) (Fin (d + 1)) ℂ) (hr : A.rank = 2) :
+  ∃ I J a b S,
+    2 ≤ (Finset.image a I).card ∧
+      2 ≤ (Finset.image b J).card ∧
+        (∀ (i j : Fin (d + 1)), A i j ≠ 0 ↔ i ∈ I ∧ j ∈ J ∧ a i ≠ b j) ∧
+          S.card + 4 ≤ I.card + J.card + (Finset.image a I ∪ Finset.image b J).card ∧
+            ∀ (i j : Fin (d + 1)), A i j ∈ IntermediateField.adjoin ℚ ↑S
+'RA17.Bands.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.extremes {d p : ℕ} (hp : 0 < p) (hd : p < d) (q : RA17.Bands.Slot d → ℂ) (hq : AlgebraicIndependent ℚ q)
+  (A : RA17.Bands.CMat d) (hr : Matrix.rank A ≤ 2) (hv : RA17.Bands.Valid p q A)
+  (hc : ∀ (i j : Fin (d + 1)), A i.rev j.rev = star (A i j)) (ha : A ≠ 0) :
+  Matrix.rank A = 2 ∧
+    d + p ∈ RA17.Bands.supp A ∧
+      d - p ∈ RA17.Bands.supp A ∧
+        ∀ z ∈ RA17.Bands.supp A, ∃ i j x y, A i j ≠ 0 ∧ A x y ≠ 0 ∧ ↑i + ↑j = z ∧ ↑x + ↑y = z ∧ i ≠ x
+'RA17.Bands.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.gain_between {d p : ℕ} (hp : 0 < p) (hd : p < d) (hd' : d < 2 * p) (hp' : ∃ k, p = 2 ^ k) :
+  RA17.mu (d + 1) 1 ≤ 4 * (d + 1) - 5
+'RA17.Bands.gain_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.generators {ι : Type} [Fintype ι] {x : ι → ℂ} (hx : AlgebraicIndependent ℚ x) {S : Finset ℂ}
+  (hs : ∀ (i : ι), x i ∈ IntermediateField.adjoin ℚ ↑S) : Fintype.card ι ≤ S.card
+'RA17.Bands.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.generic (d : ℕ) :
+  ∃ q a b,
+    (∀ (i : RA17.Bands.Slot d), q (RA17.Bands.flip i) = star (q i)) ∧
+      AlgebraicIndependent ℚ (Sum.elim q fun x => if x = true then a else b)
+'RA17.Bands.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.lower_count {d p : ℕ} {q : RA17.Bands.Slot d → ℂ} {a b : ℂ} {A : RA17.Bands.CMat d} (hp : 0 < p) (hd : p < d)
+  (hq : AlgebraicIndependent ℚ (Sum.elim q fun t => if t = true then a else b)) (hv : RA17.Bands.Valid p q A)
+  (h1 : d + p ∈ RA17.Bands.supp A) (h2 : d - p ∈ RA17.Bands.supp A) (h3 : 0 ∉ RA17.Bands.supp A)
+  (h4 : 2 * d ∉ RA17.Bands.supp A) (ha : ∃ i j, A i j = a) (hb : ∃ i j, A i j = b) (S : Finset ℂ)
+  (hS : ∀ (i j : Fin (d + 1)), A i j ∈ IntermediateField.adjoin ℚ ↑S) :
+  (2 * (RA17.Bands.supp A).card + if d ∈ RA17.Bands.supp A then 1 else 0) ≤ S.card
+'RA17.Bands.lower_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.mu_seven : RA17.mu 7 1 ≤ 23
+'RA17.Bands.mu_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.mu_ten : RA17.mu 10 1 ≤ 35
+'RA17.Bands.mu_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.rank_one_gain (d : ℕ) (hd : 2 ≤ d) (h : ¬∃ j, d - 1 = 2 ^ j) : RA17.mu d 1 ≤ 4 * d - 5
+'RA17.Bands.rank_one_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.realize {d p : ℕ} (hp : 0 < p) (hd : p < d) (q : RA17.Bands.Slot d → ℂ)
+  (hq : ∀ (s : RA17.Bands.Slot d), q (RA17.Bands.flip s) = star (q s))
+  (h :
+    ∀ (A : RA17.Bands.CMat d),
+      Matrix.rank A ≤ 2 → RA17.Bands.Valid p q A → (∀ (i j : Fin (d + 1)), A i.rev j.rev = star (A i j)) → A = 0) :
+  RA17.mu (d + 1) 1 ≤ 4 * (d + 1) - 5
+'RA17.Bands.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.rescale {d p : ℕ} (hp : 0 < p) (hd : p < d) (q : RA17.Bands.Slot d → ℂ) (A : RA17.Bands.CMat d)
+  (hr : Matrix.rank A = 2) (hv : RA17.Bands.Valid p q A) (h1 : d + p ∈ RA17.Bands.supp A)
+  (h2 : d - p ∈ RA17.Bands.supp A) (a b : ℂ) (ha : a ≠ 0) (hb : b ≠ 0) :
+  ∃ B,
+    Matrix.rank B = 2 ∧
+      RA17.Bands.Valid p q B ∧
+        RA17.Bands.supp B = RA17.Bands.supp A ∧
+          (∀ (i j : Fin (d + 1)), B i j ≠ 0 ↔ A i j ≠ 0) ∧ (∃ i j, B i j = a) ∧ ∃ i j, B i j = b
+'RA17.Bands.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.reverse_sample {d : ℕ} (q : RA17.Bands.Slot d → ℂ)
+  (hq : ∀ (s : RA17.Bands.Slot d), q (RA17.Bands.flip s) = star (q s)) (A : RA17.Bands.CMat d)
+  (ha : ∀ (i j : Fin (d + 1)), A i.rev j.rev = star (A i j)) (z : Fin (2 * d + 1)) (l : Fin 3) :
+  RA17.Bands.sample q A z.rev l = star (RA17.Bands.sample q A z l)
+'RA17.Bands.reverse_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.toBands_injective (d : ℕ) : Function.Injective ⇑(RA17.Bands.toBands d)
+'RA17.Bands.toBands_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.toBands_rank {d : ℕ} {X : RA17.Mat (d + 1)} (hX : Matrix.rank X ≤ 2) :
+  Matrix.rank ((RA17.Bands.toBands d) X) ≤ 2
+'RA17.Bands.toBands_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.toBands_reality {d : ℕ} (X : RA17.Mat (d + 1)) (i j : Fin (d + 1)) :
+  (RA17.Bands.toBands d) X i.rev j.rev = star ((RA17.Bands.toBands d) X i j)
+'RA17.Bands.toBands_reality' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Bands.valid_of_bandForm {d p : ℕ} (hp : 0 < p) (hd : p < d) (q : RA17.Bands.Slot d → ℂ)
+  (hq : ∀ (s : RA17.Bands.Slot d), q (RA17.Bands.flip s) = star (q s)) (X : RA17.Mat (d + 1))
+  (h : ∀ (a : RA17.Bands.BandIndex d p), (RA17.Bands.bandForm q a) X = 0) :
+  RA17.Bands.Valid p q ((RA17.Bands.toBands d) X)
+'RA17.Bands.valid_of_bandForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Budget.det {ι : Type} {D H k : ℕ} (M : Matrix (Fin k) (Fin k) (MvPolynomial ι ℤ))
+  (h : ∀ (i j : Fin k), RA17.Budget D H (M i j)) : RA17.Budget (k * D) (k.factorial * H ^ k) M.det
+'RA17.Budget.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Budget.estimate {D H : ℕ} {α : Type} {p : MvPolynomial α ℤ} (hp : RA17.Budget D H p) {x y : α → ℝ} {δ : ℝ}
+  (hδ : 0 ≤ δ) (hx : RA17.Box x) (hy : RA17.Box y) (hd : ∀ (i : α), |x i - y i| ≤ δ) :
+  |(MvPolynomial.eval₂Hom (Int.castRingHom ℝ) y) p| ≤ ↑H ∧
+    |(MvPolynomial.eval₂Hom (Int.castRingHom ℝ) x) p - (MvPolynomial.eval₂Hom (Int.castRingHom ℝ) y) p| ≤ ↑D * ↑H * δ
+'RA17.Budget.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Budget.mul {ι : Type} {D E H K : ℕ} {p q : MvPolynomial ι ℤ} (hp : RA17.Budget D H p) (hq : RA17.Budget E K q) :
+  RA17.Budget (D + E) (H * K) (p * q)
+'RA17.Budget.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Budget.prod {ι : Type} {D H : ℕ} {α : Type} (s : Finset α) (f : α → MvPolynomial ι ℤ)
+  (hf : ∀ (i : α), RA17.Budget D H (f i)) : RA17.Budget (s.card * D) (H ^ s.card) (∏ i ∈ s, f i)
+'RA17.Budget.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Budget.split {D H n : ℕ} {f : MvPolynomial (Fin (n + 1)) ℤ} (h : RA17.Budget D H f) :
+  ((MvPolynomial.finSuccEquiv ℤ n) f).natDegree ≤ D ∧
+    ∀ (i : ℕ), RA17.Budget D H (((MvPolynomial.finSuccEquiv ℤ n) f).coeff i)
+'RA17.Budget.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Budget.square {ι : Type} {D H : ℕ} {p : MvPolynomial ι ℤ} (hp : RA17.Budget D H p) :
+  RA17.Budget (D + D) (H * H) (p ^ 2)
+'RA17.Budget.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Budget.sum {ι : Type} {D H : ℕ} {α : Type} (s : Finset α) (f : α → MvPolynomial ι ℤ)
+  (hf : ∀ (i : α), RA17.Budget D H (f i)) : RA17.Budget D (s.card * H) (∑ i ∈ s, f i)
+'RA17.Budget.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.Table.even_offsets {D : ℕ} (T : Finset (RA17.C3.Z D)) (hd : 7 ≤ D + 1) (h : (D + 1) % 8 = 1 ∨ (D + 1) % 8 = 7)
+  (hs : ∀ (z : RA17.C3.Z D), Fin.rev z ∈ T ↔ z ∈ T) (h2 : 2 ∈ RA17.C3.Table.offsets T)
+  (h4 : 4 ∈ RA17.C3.Table.offsets T) : ∃ R C, 3 ≤ RA17.C3.Table.total T R C
+'RA17.C3.Table.even_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.Table.five {D : ℕ} (T : Finset (RA17.C3.Z D)) (hd : 7 ≤ D + 1) (R C : RA17.C3.Perm D) :
+  RA17.C3.Table.saved T R C 0 0 + RA17.C3.Table.saved T R C 1 0 + RA17.C3.Table.saved T R C 0 1 +
+        RA17.C3.Table.saved T R C 2 0 +
+      RA17.C3.Table.saved T R C 0 2 ≤
+    RA17.C3.Table.total T R C
+'RA17.C3.Table.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.Table.gain_bound {D : ℕ} (T : Finset (RA17.C3.Z D)) :
+  ∑ z ∈ T, RA17.C3.gain (RA17.C3.off z) ≤
+    (((if 0 ∈ RA17.C3.Table.offsets T then 2 else 0) + if 1 ∈ RA17.C3.Table.offsets T then 4 else 0) +
+        if 2 ∈ RA17.C3.Table.offsets T then 2 else 0) +
+      if 4 ∈ RA17.C3.Table.offsets T then 2 else 0
+'RA17.C3.Table.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.Table.line {D : ℕ} (T : Finset (RA17.C3.Z D)) (hs : ∀ (z : RA17.C3.Z D), Fin.rev z ∈ T ↔ z ∈ T)
+  {R C : RA17.C3.Perm D} {a b n : ℕ} (A : Finset (Fin n)) (ha : n + a ≤ D + 1) (hb : n + b ≤ D + 1)
+  (hp :
+    ∀ i ∈ A, ∀ (x y : RA17.C3.I D), ↑x = ↑i + a → ↑y = ↑i + b → RA17.C3.close (RA17.C3.Table.offsets T) ↑(R x) ↑(C y)) :
+  A.card - (D - 2) ≤ RA17.C3.Table.saved T R C a b
+'RA17.C3.Table.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.Table.natural_order {D : ℕ} (T : Finset (RA17.C3.Z D)) (hd : 7 ≤ D + 1)
+  (hs : ∀ (z : RA17.C3.Z D), Fin.rev z ∈ T ↔ z ∈ T) :
+  ∃ R C,
+    (((if 0 ∈ RA17.C3.Table.offsets T then 3 else 0) + if 1 ∈ RA17.C3.Table.offsets T then 4 else 0) +
+        if 2 ∈ RA17.C3.Table.offsets T then 2 else 0) ≤
+      RA17.C3.Table.total T R C
+'RA17.C3.Table.natural_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.Table.outer {D : ℕ} (T : Finset (RA17.C3.Z D)) (hd : 7 ≤ D + 1) (h : (D + 1) % 8 = 1 ∨ (D + 1) % 8 = 7)
+  (hs : ∀ (z : RA17.C3.Z D), Fin.rev z ∈ T ↔ z ∈ T) (h4 : 4 ∈ RA17.C3.Table.offsets T) :
+  ∃ R C, 2 ≤ RA17.C3.Table.total T R C
+'RA17.C3.Table.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.Table.reorder_mixed {D : ℕ} (T : Finset (RA17.C3.Z D)) (hd : 7 ≤ D + 1) (h : (D + 1) % 8 = 1 ∨ (D + 1) % 8 = 7)
+  (hs : ∀ (z : RA17.C3.Z D), Fin.rev z ∈ T ↔ z ∈ T) (S : Finset ℕ) (hsub : S ⊆ RA17.C3.Table.offsets T)
+  (he : S = {1, 2} ∨ S = {1, 4} ∨ S = {1, 2, 4}) : ∃ R C, (if S = {1, 2, 4} then 7 else 5) ≤ RA17.C3.Table.total T R C
+'RA17.C3.Table.reorder_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.Table.reorder_parity {D : ℕ} (T : Finset (RA17.C3.Z D)) (hd : 7 ≤ D + 1) (h : (D + 1) % 8 = 1 ∨ (D + 1) % 8 = 7)
+  (hs : ∀ (z : RA17.C3.Z D), Fin.rev z ∈ T ↔ z ∈ T) (h0 : 0 ∈ RA17.C3.Table.offsets T)
+  (h2 : 2 ∈ RA17.C3.Table.offsets T) (h4 : 4 ∈ RA17.C3.Table.offsets T) : ∃ R C, 5 ≤ RA17.C3.Table.total T R C
+'RA17.C3.Table.reorder_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.avoidance {D : ℕ} (hd : 7 ≤ D + 1) (hcrit : RA17.C3.Criterion D) {q : RA17.C3.Key D → ℂ} {a b : ℂ}
+  (hq : AlgebraicIndependent ℚ (Sum.elim q fun x => if x = true then a else b)) (A : RA17.Bands.CMat D)
+  (hr : Matrix.rank A ≤ D - 2) (hv : RA17.C3.Valid q A) (hc : ∀ (i j : Fin (D + 1)), A i.rev j.rev = star (A i j)) :
+  A = 0
+'RA17.C3.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.bandProbes_uniform {D : ℕ} (r : ℕ) (hr : 2 * r = D - 2) (q : RA17.C3.Key D → ℂ)
+  (hq : ∀ (s : RA17.C3.Key D), q (RA17.C3.reflect s) = star (q s))
+  (h :
+    ∀ (A : RA17.Bands.CMat D),
+      Matrix.rank A ≤ D - 2 → RA17.C3.Valid q A → (∀ (i j : Fin (D + 1)), A i.rev j.rev = star (A i j)) → A = 0) :
+  RA17.Uniform r (RA17.C3.bandProbes q)
+'RA17.C3.bandProbes_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.band_count (D : ℕ) : Fintype.card (RA17.C3.BandIndex D) = RA17.C3.need Finset.univ
+'RA17.C3.band_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.contradiction_count {D : ℕ} {q : RA17.C3.Key D → ℂ} {a b : ℂ} {A : RA17.Bands.CMat D}
+  (hq : AlgebraicIndependent ℚ (Sum.elim q fun t => if t = true then a else b)) (hv : RA17.C3.Valid q A)
+  (ha : ∃ i j, A i j = a) (hb : ¬RA17.C3.support A ⊆ {RA17.C3.middle D} → ∃ i j, A i j = b) (S : Finset ℂ)
+  (hs : S.card ≤ RA17.C3.need (RA17.C3.support A) + if RA17.C3.support A ⊆ {RA17.C3.middle D} then 0 else 1)
+  (hS : ∀ (i j : Fin (D + 1)), IsAlgebraic (↥(IntermediateField.adjoin ℚ ↑S)) (A i j)) : False
+'RA17.C3.contradiction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.corank_three_gain (d r : ℕ) (hr : 2 * r + 3 = d) (hd : 7 ≤ d) (h : d % 8 = 1 ∨ d % 8 = 7) :
+  RA17.mu d r ≤ d ^ 2 - 10
+'RA17.C3.corank_three_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.cost_of_savings {D : ℕ} (hd : 7 ≤ D + 1) {T : Finset (RA17.C3.Z D)} {U V : RA17.C3.Perm D}
+  (h :
+    ∑ z ∈ T, RA17.C3.gain (RA17.C3.off z) ≤
+      ∑ z, ((RA17.C3.band U V T z).card - (D - 2)) + if T ⊆ {RA17.C3.middle D} then 0 else 1) :
+  RA17.C3.cost U V T ≤ RA17.C3.need T + if T ⊆ {RA17.C3.middle D} then 0 else 1
+'RA17.C3.cost_of_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.four {d : ℕ} (hd : 7 ≤ d) (h : d % 8 = 1 ∨ d % 8 = 7) :
+  ∃ R C, ∀ (i : Fin d), ↑i + 1 < d → RA17.C3.close {4} ↑(R i) ↑(C i)
+'RA17.C3.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.gain_of_criterion {D : ℕ} (r : ℕ) (hr : 2 * r = D - 2) (hd : 7 ≤ D + 1) (hcrit : RA17.C3.Criterion D) :
+  RA17.mu (D + 1) r ≤ (D + 1) ^ 2 - 10
+'RA17.C3.gain_of_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.generic (D : ℕ) :
+  ∃ q a b,
+    (∀ (s : RA17.C3.Key D), q (RA17.C3.reflect s) = star (q s)) ∧
+      AlgebraicIndependent ℚ (Sum.elim q fun x => if x = true then a else b)
+'RA17.C3.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.mixed {d : ℕ} (hd : 7 ≤ d) (h : d % 8 = 1 ∨ d % 8 = 7) {S : Finset ℕ}
+  (hs : S = {1, 2} ∨ S = {1, 4} ∨ S = {1, 2, 4}) :
+  ∃ R C,
+    (∀ (i : Fin d), RA17.C3.close S ↑(R i) ↑(C i)) ∧
+      (∀ (i j : Fin d), ↑i + 1 = ↑j → RA17.C3.close S ↑(R j) ↑(C i)) ∧
+        (S = {1, 2, 4} → ∀ (i j : Fin d), ↑i + 1 = ↑j → RA17.C3.close S ↑(R i) ↑(C j))
+'RA17.C3.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.moments_zero {D : ℕ} (U V : RA17.C3.Perm D) (T : Finset (RA17.C3.Z D)) (A : RA17.Bands.CMat D)
+  (hr : Matrix.rank A ≤ D - 2) (hs : RA17.C3.support A ⊆ T)
+  (h : ∀ (z : RA17.C3.Z D), ∀ l < min (D - 2) (RA17.C3.band U V T z).card, RA17.C3.moment U V T A z l = 0) : A = 0
+'RA17.C3.moments_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.nine : RA17.mu 9 3 ≤ 71
+'RA17.C3.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.parity {d : ℕ} (hd : 7 ≤ d) (h : d % 8 = 1 ∨ d % 8 = 7) :
+  ∃ R, ∀ (i j : Fin d), ↑i + 1 = ↑j → ↑i ≠ d / 2 → RA17.C3.close {0, 2, 4} ↑(R i) ↑(R j)
+'RA17.C3.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.projection {D : ℕ} (U V : RA17.C3.Perm D) (A : RA17.Bands.CMat D) (hr : Matrix.rank A ≤ D - 2) :
+  ∃ S,
+    S.card ≤ RA17.C3.cost U V (RA17.C3.support A) ∧
+      ∀ (i j : Fin (D + 1)), IsAlgebraic (↥(IntermediateField.adjoin ℚ ↑S)) (A i j)
+'RA17.C3.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.projection_of_moments {D : ℕ} (U V : RA17.C3.Perm D) (A : RA17.Bands.CMat D) (hr : Matrix.rank A ≤ D - 2)
+  (hz :
+    ∀ (B : RA17.Bands.CMat D),
+      Matrix.rank B ≤ D - 2 →
+        RA17.C3.support B ⊆ RA17.C3.support A →
+          (∀ (z : RA17.C3.Z D),
+              ∀ l < min (D - 2) (RA17.C3.band U V (RA17.C3.support A) z).card,
+                RA17.C3.moment U V (RA17.C3.support A) B z l = 0) →
+            B = 0) :
+  ∃ S,
+    S.card ≤ RA17.C3.cost U V (RA17.C3.support A) ∧
+      ∀ (i j : Fin (D + 1)), IsAlgebraic (↥(IntermediateField.adjoin ℚ ↑S)) (A i j)
+'RA17.C3.projection_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.quota_bound {D : ℕ} (z : RA17.C3.Z D) : RA17.C3.quota z ≤ D + 1
+'RA17.C3.quota_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.realize {D : ℕ} (r : ℕ) (hr : 2 * r = D - 2) (q : RA17.C3.Key D → ℂ)
+  (hq : ∀ (s : RA17.C3.Key D), q (RA17.C3.reflect s) = star (q s))
+  (h :
+    ∀ (A : RA17.Bands.CMat D),
+      Matrix.rank A ≤ D - 2 → RA17.C3.Valid q A → (∀ (i j : Fin (D + 1)), A i.rev j.rev = star (A i j)) → A = 0) :
+  RA17.mu (D + 1) r ≤ RA17.C3.need Finset.univ
+'RA17.C3.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.rescale {D : ℕ} (A : RA17.Bands.CMat D) (q : RA17.C3.Key D → ℂ) (hv : RA17.C3.Valid q A) (h : A ≠ 0)
+  (hsymm : ∀ (z : RA17.C3.Z D), Fin.rev z ∈ RA17.C3.support A ↔ z ∈ RA17.C3.support A) (a b : ℂ) (ha : a ≠ 0)
+  (hb : b ≠ 0) :
+  ∃ B,
+    Matrix.rank B = Matrix.rank A ∧
+      RA17.C3.Valid q B ∧
+        RA17.C3.support B = RA17.C3.support A ∧
+          (∃ i j, B i j = a) ∧ (¬RA17.C3.support A ⊆ {RA17.C3.middle D} → ∃ i j, B i j = b)
+'RA17.C3.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.reverse_quota {D : ℕ} (z : RA17.C3.Z D) : RA17.C3.quota (Fin.rev z) = RA17.C3.quota z
+'RA17.C3.reverse_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.reverse_sample {D : ℕ} (q : RA17.C3.Key D → ℂ) (hq : ∀ (s : RA17.C3.Key D), q (RA17.C3.reflect s) = star (q s))
+  (A : RA17.Bands.CMat D) (ha : ∀ (i j : Fin (D + 1)), A i.rev j.rev = star (A i j)) (z : RA17.C3.Z D)
+  (l : RA17.C3.I D) : RA17.C3.sample q A (Fin.rev z) l = star (RA17.C3.sample q A z l)
+'RA17.C3.reverse_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.table {D : ℕ} (hd : 7 ≤ D + 1) (h : (D + 1) % 8 = 1 ∨ (D + 1) % 8 = 7) (T : Finset (Fin (2 * D + 1)))
+  (hs : ∀ (z : Fin (2 * D + 1)), z.rev ∈ T ↔ z ∈ T) :
+  ∃ U V,
+    ∑ z ∈ T, RA17.C3.gain (RA17.C3.off z) ≤
+      ∑ z, ((RA17.C3.band U V T z).card - (D - 2)) + if T ⊆ {RA17.C3.middle D} then 0 else 1
+'RA17.C3.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.ten_dimensions (d : ℕ) (hd : 7 ≤ d) (h : d % 8 = 1 ∨ d % 8 = 7) : RA17.Attained d 3 10
+'RA17.C3.ten_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.toBands_rank {D k : ℕ} {X : RA17.Mat (D + 1)} (hX : Matrix.rank X ≤ k) :
+  Matrix.rank ((RA17.Bands.toBands D) X) ≤ k
+'RA17.C3.toBands_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.total_gain (D : ℕ) (hd : 7 ≤ D + 1) : ∑ z, RA17.C3.gain (RA17.C3.off z) = 10
+'RA17.C3.total_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.total_need (D : ℕ) (hd : 7 ≤ D + 1) : RA17.C3.need Finset.univ = (D + 1) ^ 2 - 10
+'RA17.C3.total_need' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.two_four {d : ℕ} (hd : 7 ≤ d) (h : d % 8 = 1 ∨ d % 8 = 7) :
+  ∃ R C, ∀ (i : Fin d), RA17.C3.close {2, 4} ↑(R i) ↑(C i)
+'RA17.C3.two_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.C3.valid_of_bandForm {D : ℕ} (q : RA17.C3.Key D → ℂ)
+  (hq : ∀ (s : RA17.C3.Key D), q (RA17.C3.reflect s) = star (q s)) (X : RA17.Mat (D + 1))
+  (h : ∀ (a : RA17.C3.BandIndex D), (RA17.C3.bandForm q a) X = 0) : RA17.C3.Valid q ((RA17.Bands.toBands D) X)
+'RA17.C3.valid_of_bandForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Cells.Tracks.allBlock {n : ℕ} (k : ℕ) {P : RA17.Cells.Family (n + k)} {p : RA17.Cells.Vec (n + k) → Prop}
+  (hp : RA17.Cells.Tracks P p) :
+  RA17.Cells.Tracks (RA17.Cells.cut n k P) fun x => ∀ (u : RA17.Cells.Vec k), p (RA17.Cells.join u x)
+'RA17.Cells.Tracks.allBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Cells.small_interval {D H : ℕ} {P : RA17.Cells.Family 1} {p : RA17.Cells.Vec 1 → Prop} (h : RA17.Cells.Tracks P p)
+  (hb : ∀ f ∈ P, RA17.Budget D H f) {x : ℝ} (hx : 0 < x) (hx' : x ≤ (↑(RA17.Cells.radiusDen D H))⁻¹)
+  (hp : p fun x_1 => x) : p fun x => (↑(RA17.Cells.radiusDen D H))⁻¹
+'RA17.Cells.small_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Design.block_gram {k l d e : ℕ} (A : RA17.Clifford.Design k d) (B : RA17.Clifford.Design l e)
+  (x : Fin k → ℝ) (y : Fin l → ℝ) :
+  (RA17.Clifford.Design.block (A.pencil x) (B.pencil y)).transpose *
+      RA17.Clifford.Design.block (A.pencil x) (B.pencil y) =
+    (∑ i, x i ^ 2 + ∑ j, y j ^ 2) • 1
+'RA17.Clifford.Design.block_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Design.det_sq {k d : ℕ} (A : RA17.Clifford.Design k d) (x : Fin k → ℝ) :
+  Matrix.det (A.pencil x) ^ 2 = (∑ i, x i ^ 2) ^ d
+'RA17.Clifford.Design.det_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Design.gram_rev {k d : ℕ} (A : RA17.Clifford.Design k d) (x : Fin k → ℝ) :
+  A.pencil x * Matrix.transpose (A.pencil x) = (∑ i, x i ^ 2) • 1
+'RA17.Clifford.Design.gram_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Design.inflate {k d : ℕ} (A : RA17.Clifford.Design k d) (s : ℕ) : RA17.Clifford.Design k (d * s)
+'RA17.Clifford.Design.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Design.join {k l d e : ℕ} (A : RA17.Clifford.Design k d) (B : RA17.Clifford.Design l e) :
+  RA17.Clifford.Design (k + l) (d * e + d * e)
+'RA17.Clifford.Design.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Design.le_M {k d c : ℕ} (A : RA17.Clifford.Design k d) (hd : 0 < d) (hc : 1 ≤ c) : k ≤ RA17.M d c
+'RA17.Clifford.Design.le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Design.mu_le_sub {k d r : ℕ} (A : RA17.Clifford.Design k d) (hr : 2 * r < d) : RA17.mu d r ≤ d ^ 2 - k
+'RA17.Clifford.Design.mu_le_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Design.rank {k d : ℕ} (A : RA17.Clifford.Design k d) (x : Fin k → ℝ) (hx : x ≠ 0) :
+  Matrix.rank (A.pencil x) = d
+'RA17.Clifford.Design.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Pattern.inflate {k d : ℕ} (A : RA17.Clifford.Pattern k d) (s : ℕ) (hs : 0 < s) :
+  RA17.Clifford.Pattern k (d * s)
+'RA17.Clifford.Pattern.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Pattern.join {k l d e : ℕ} (A : RA17.Clifford.Pattern k d) (B : RA17.Clifford.Pattern l e) :
+  RA17.Clifford.Pattern (k + l) (d * e + d * e)
+'RA17.Clifford.Pattern.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Pattern.octonionPattern : RA17.Clifford.Pattern 8 8
+'RA17.Clifford.Pattern.octonionPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Pattern.tests_kernel {k d : ℕ} (A : RA17.Clifford.Pattern k d) :
+  (RA17.measure A.tests).ker = A.pencil.range
+'RA17.Clifford.Pattern.tests_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Pattern.tests_signed {k d : ℕ} (A : RA17.Clifford.Pattern k d) (i : Fin (d ^ 2 - k)) (u v : Fin d) :
+  A.tests i u v = 0 ∨ A.tests i u v = 1 ∨ A.tests i u v = -1
+'RA17.Clifford.Pattern.tests_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.Pattern.tests_uniform {k d r : ℕ} (A : RA17.Clifford.Pattern k d) (hr : 2 * r < d) :
+  RA17.Uniform r A.tests
+'RA17.Clifford.Pattern.tests_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.family_gram (a b s : ℕ) (hb : b < 4) (hs : 0 < s) (x : Fin (2 ^ b + 8 * a) → ℝ) :
+  Matrix.transpose ((RA17.Clifford.family a b s hb hs).pencil x) * (RA17.Clifford.family a b s hb hs).pencil x =
+    (∑ i, x i ^ 2) • 1
+'RA17.Clifford.family_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.family_signed {a b s : ℕ} (hb : b < 4) (hs : 0 < s) (i : Fin ((2 ^ b * 16 ^ a * s) ^ 2 - (2 ^ b + 8 * a)))
+  (u v : Fin (2 ^ b * 16 ^ a * s)) :
+  (RA17.Clifford.family a b s hb hs).tests i u v = 0 ∨
+    (RA17.Clifford.family a b s hb hs).tests i u v = 1 ∨ (RA17.Clifford.family a b s hb hs).tests i u v = -1
+'RA17.Clifford.family_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.family_uniform {r a b s : ℕ} (hb : b < 4) (hs : 0 < s) (hr : 2 * r < 2 ^ b * 16 ^ a * s) :
+  RA17.Uniform r (RA17.Clifford.family a b s hb hs).tests
+'RA17.Clifford.family_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.hurwitz_radon_le_M {c a b s : ℕ} (hb : b < 4) (hs : 0 < s) (hc : 1 ≤ c) :
+  2 ^ b + 8 * a ≤ RA17.M (2 ^ b * 16 ^ a * s) c
+'RA17.Clifford.hurwitz_radon_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.mu_16_7 : RA17.mu 16 7 ≤ 247
+'RA17.Clifford.mu_16_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.mu_24_11 : RA17.mu 24 11 ≤ 568
+'RA17.Clifford.mu_24_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.mu_255_126 : RA17.mu 255 126 ≤ 65008
+'RA17.Clifford.mu_255_126' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.mu_8_3 : RA17.mu 8 3 ≤ 56
+'RA17.Clifford.mu_8_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.mu_le_eight {d r : ℕ} (hd : 8 ∣ d) (hr : 2 * r < d) : RA17.mu d r ≤ d ^ 2 - 8
+'RA17.Clifford.mu_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.mu_le_hurwitz_radon {r a b s : ℕ} (hb : b < 4) (hr : 2 * r < 2 ^ b * 16 ^ a * s) :
+  RA17.mu (2 ^ b * 16 ^ a * s) r ≤ (2 ^ b * 16 ^ a * s) ^ 2 - (2 ^ b + 8 * a)
+'RA17.Clifford.mu_le_hurwitz_radon' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.mu_le_nine {d r : ℕ} (hd : 16 ∣ d) (hr : 2 * r < d) : RA17.mu d r ≤ d ^ 2 - 9
+'RA17.Clifford.mu_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.nearby_improvement {d r a b s : ℕ} (hb : b < 4) (hs : 0 < s)
+  (h : 2 ^ b * 16 ^ a * s - d + (d - 2 ^ b * 16 ^ a * s) < d - 2 * r) (hg : (d - 2 * r) ^ 2 < 2 ^ b + 8 * a) :
+  RA17.mu d r < d ^ 2 - (d - 2 * r) ^ 2
+'RA17.Clifford.nearby_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.nearby_le_M {d c a b s : ℕ} (hb : b < 4) (hs : 0 < s)
+  (h : 2 ^ b * 16 ^ a * s - d + (d - 2 ^ b * 16 ^ a * s) < c) (hc : c ≤ d) : 2 ^ b + 8 * a ≤ RA17.M d c
+'RA17.Clifford.nearby_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.octonion_gram (x : Fin 8 → ℝ) :
+  Matrix.transpose ((RA17.Clifford.evaluate RA17.Clifford.octonionTable) x) *
+      (RA17.Clifford.evaluate RA17.Clifford.octonionTable) x =
+    (∑ i, x i ^ 2) • 1
+'RA17.Clifford.octonion_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Clifford.quaternionSeed : RA17.Clifford.Design 4 4
+'RA17.Clifford.quaternionSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Diagonal.extend_corner {c d : ℕ} (hc : c ≤ d) (X : RA17.Mat c) (i j : Fin c) :
+  (RA17.Diagonal.extend c d) X (Fin.castLE hc i) (Fin.castLE hc j) = X i j
+'RA17.Diagonal.extend_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Diagonal.extend_injective {c d : ℕ} (hc : c ≤ d) : Function.Injective ⇑(RA17.Diagonal.extend c d)
+'RA17.Diagonal.extend_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Diagonal.highRank {c d : ℕ} (hc : c ≤ d) : RA17.HighRank c (RA17.Diagonal.extend c d).range
+'RA17.Diagonal.highRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Diagonal.many_samples {c d : ℕ} (hc : c ≤ d) (X : RA17.Mat c) (h : ℤ) (hp : (RA17.Diagonal.poly h) X ≠ 0) :
+  d - c + 1 ≤ {i ∈ Finset.range (d - h.natAbs) | Polynomial.eval (↑i) ((RA17.Diagonal.poly h) X) ≠ 0}.card
+'RA17.Diagonal.many_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Diagonal.tests_kernel {c d : ℕ} (hc : c ≤ d) :
+  (RA17.measure (RA17.Diagonal.tests hc)).ker = (RA17.Diagonal.extend c d).range
+'RA17.Diagonal.tests_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Diagonal.tests_uniform {d r : ℕ} (h : 2 * r ≤ d) : RA17.Uniform r (RA17.Diagonal.tests ⋯)
+'RA17.Diagonal.tests_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.M_le_M_add {a b l c : ℕ} (D : RA17.Clifford.Design l b) (hc : c ≤ a) (hk : RA17.M a c ≤ l) :
+  RA17.M a c ≤ RA17.M (a + b) c
+'RA17.Four.M_le_M_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.Margin.attained : ∃ v, ∑ i, v i ^ 2 = 1 ∧ RA17.Four.energy (RA17.Four.pencil v) = RA17.Four.Margin.optimum
+'RA17.Four.Margin.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.Margin.coefficients :
+  0 < RA17.Four.Margin.a ∧
+    RA17.Four.Margin.a < 1 ∧
+      6 * RA17.Four.Margin.a ^ 2 + 9 * RA17.Four.Margin.a - 1 = 0 ∧
+        RA17.Four.Margin.tangent RA17.Four.Margin.a = RA17.Four.Margin.optimum
+'RA17.Four.Margin.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.Margin.criterion (e : ℝ) :
+  (∀ (v : RA17.Four.Params), e * (∑ i, v i ^ 2) ^ 3 ≤ RA17.Four.energy (RA17.Four.pencil v)) ↔
+    e ≤ RA17.Four.Margin.optimum
+'RA17.Four.Margin.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.Margin.lower {u : ℝ} (hu : 0 ≤ u) (hd : 0 ≤ 6 * u ^ 2 + 9 * u - 1) (v : RA17.Four.Params) :
+  RA17.Four.Margin.tangent u * (∑ i, v i ^ 2) ^ 3 ≤ RA17.Four.energy (RA17.Four.pencil v)
+'RA17.Four.Margin.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.Margin.rational :
+  2 < RA17.Four.Margin.eps ∧
+    RA17.Four.Margin.eps ≤ RA17.Four.Margin.optimum ∧ RA17.Four.Margin.optimum - RA17.Four.Margin.eps < 1 / 10 ^ 27
+'RA17.Four.Margin.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.Margin.reduced (x y z s t u : ℝ) :
+  have p := x ^ 2 + y ^ 2 + z ^ 2;
+  have q := s ^ 2 + t ^ 2;
+  have n := p + q;
+  RA17.Four.energy (RA17.Four.matrix x y z s t) - RA17.Four.Margin.tangent u * n ^ 3 =
+    ((144 + 128 * u) * n + 64 * q) * (q - u * n) ^ 2 + 32 * (6 * u ^ 2 + 9 * u - 1) * q * n ^ 2 + 64 * z ^ 2 * q * n
+'RA17.Four.Margin.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.Margin.sharp (v : RA17.Four.Params) :
+  RA17.Four.Margin.optimum * (∑ i, v i ^ 2) ^ 3 ≤ RA17.Four.energy (RA17.Four.pencil v)
+'RA17.Four.Margin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.attained_add {a b k l c : ℕ} (D : RA17.Clifford.Design l b) (hc : c ≤ a) (hk : k ≤ l)
+  (hw : RA17.Attained a c k) : RA17.Attained (a + b) c k
+'RA17.Four.attained_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.block_rank {a b : ℕ} (A : RA17.Mat a) (B : RA17.Mat b) (hb : Matrix.rank B = b) :
+  Matrix.rank A + b ≤ (Matrix.fromBlocks A 0 0 B).rank
+'RA17.Four.block_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.checks_zero {b : ℕ} (T : RA17.Four.Params →ₗ[ℝ] RA17.Mat b) (X : RA17.Four.BlockMat b) :
+  (RA17.Four.checks T) X = 0 ↔ ∃ v, Matrix.fromBlocks (RA17.Four.pencil v) 0 0 (T v) = X
+'RA17.Four.checks_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.coordinates_pencil (v : RA17.Four.Params) : RA17.Four.coordinates (RA17.Four.pencil v) = v
+'RA17.Four.coordinates_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.dim : Module.finrank ℝ ↥RA17.Four.pencil.range = 5
+'RA17.Four.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.energy_lower (v : RA17.Four.Params) : 2 * (∑ i, v i ^ 2) ^ 3 ≤ RA17.Four.energy (RA17.Four.pencil v)
+'RA17.Four.energy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.energy_zero {A : RA17.Mat 4} (ha : Matrix.rank A ≤ 2) : RA17.Four.energy A = 0
+'RA17.Four.energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.extend_rank {a b k l : ℕ} (P : (Fin k → ℝ) →ₗ[ℝ] RA17.Mat a) (D : RA17.Clifford.Design l b) (h : k ≤ l)
+  {v : Fin k → ℝ} (hv : v ≠ 0) : Matrix.rank (P v) + b ≤ Matrix.rank ((RA17.Four.extend P D h) v)
+'RA17.Four.extend_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.extension_dim {a b k l c : ℕ} (P : (Fin k → ℝ) →ₗ[ℝ] RA17.Mat a) (D : RA17.Clifford.Design l b) (h : k ≤ l)
+  (hc : c ≤ a) (hr : ∀ (v : Fin k → ℝ), v ≠ 0 → a - c + 1 ≤ Matrix.rank (P v)) : RA17.Attained (a + b) c k
+'RA17.Four.extension_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.five_le_M (l : ℕ) : 5 ≤ RA17.M (4 + 8 * l) 2
+'RA17.Four.five_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.highRank : RA17.HighRank 2 RA17.Four.pencil.range
+'RA17.Four.highRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.injective : Function.Injective ⇑RA17.Four.pencil
+'RA17.Four.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.lifted_kernel (l : ℕ) : (RA17.measure (RA17.Four.liftedTests l)).ker = (RA17.Four.lifted l).range
+'RA17.Four.lifted_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.lifted_rank (l : ℕ) (v : RA17.Four.Params) (hv : v ≠ 0) : 3 + 8 * l ≤ Matrix.rank ((RA17.Four.lifted l) v)
+'RA17.Four.lifted_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.lifted_uniform (l : ℕ) {r : ℕ} (hr : 2 * r < 4 + 8 * l) : RA17.Uniform r (RA17.Four.liftedTests l)
+'RA17.Four.lifted_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.mu_12_5 : RA17.mu 12 5 ≤ 139
+'RA17.Four.mu_12_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.mu_4_1 : RA17.mu 4 1 ≤ 11
+'RA17.Four.mu_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.mu_le_sub_five (l : ℕ) {r : ℕ} (hr : 2 * r < 4 + 8 * l) : RA17.mu (4 + 8 * l) r ≤ (4 + 8 * l) ^ 2 - 5
+'RA17.Four.mu_le_sub_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.rank (v : RA17.Four.Params) (hv : v ≠ 0) : 3 ≤ Matrix.rank (RA17.Four.pencil v)
+'RA17.Four.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.rows_injective (i : Fin 4) : Function.Injective (RA17.Four.rows i)
+'RA17.Four.rows_injective' depends on axioms: [propext]
+RA17.Four.sos (x y z s t : ℝ) :
+  have p := x ^ 2 + y ^ 2 + z ^ 2;
+  have q := s ^ 2 + t ^ 2;
+  2 * RA17.Four.energy (RA17.Four.matrix x y z s t) - 4 * (p + q) ^ 3 =
+    p * (2 * p - 13 * q) ^ 2 + 3 * p * q ^ 2 + 356 * q ^ 3 + 128 * z ^ 2 * q * (p + q)
+'RA17.Four.sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.tests_kernel : (RA17.measure RA17.Four.tests).ker = RA17.Four.pencil.range
+'RA17.Four.tests_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.tests_uniform : RA17.Uniform 1 RA17.Four.tests
+'RA17.Four.tests_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Four.wideMap_zero {b : ℕ} (T : RA17.Four.Params →ₗ[ℝ] RA17.Mat b) (X : RA17.Mat (4 + b)) :
+  (RA17.Four.wideMap T) X = 0 ↔
+    ∃ v, (Matrix.reindexAlgEquiv ℝ ℝ finSumFinEquiv) (Matrix.fromBlocks (RA17.Four.pencil v) 0 0 (T v)) = X
+'RA17.Four.wideMap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.answer_eq_mu (d r : ℕ) : RA17.Graph.answer d r = RA17.mu d r
+'RA17.Graph.answer_eq_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.complete {d r m : ℕ} (hm : m ≤ d ^ 2) (ha : RA17.Achievable d r m) :
+  ∃ x, RA17.Graph.Hits r (RA17.Graph.common d r) x
+'RA17.Graph.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.integer_pos (d r : ℕ) : 0 < RA17.Graph.integer d r
+'RA17.Graph.integer_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.integer_sound {d r m : ℕ} (hm : m ≤ d ^ 2) {x : Fin m → RA17.Graph.Vertex d (RA17.Graph.order d r)}
+  (h : RA17.Graph.Hits r (RA17.Graph.common d r) x) :
+  RA17.Uniform r fun i => (RA17.integerProbes (Function.uncurry x) i).map Int.cast
+'RA17.Graph.integer_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.min_attained (d r : ℕ) : ∃ C ∈ RA17.Graph.coveringSets d r, C.card = RA17.mu d r
+'RA17.Graph.min_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.min_bound {d r : ℕ} (C : Finset (RA17.Graph.Vertex d (RA17.Graph.order d r)))
+  (h : C ∈ RA17.Graph.coveringSets d r) : RA17.mu d r ≤ C.card
+'RA17.Graph.min_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.sound {d r m : ℕ} (hm : m ≤ d ^ 2) {x : Fin m → RA17.Graph.Vertex d (RA17.Graph.order d r)}
+  (h : RA17.Graph.Hits r (RA17.Graph.common d r) x) : RA17.Uniform r (RA17.unflatten (RA17.point (Function.uncurry x)))
+'RA17.Graph.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.strict_iff (d r : ℕ) :
+  RA17.mu d r < d ^ 2 - (d - 2 * r) ^ 2 ↔
+    ¬(2 ^ RA17.Graph.width d r) ^ (d ^ 2 - (d - 2 * r) ^ 2) ∣ (RA17.Graph.integer d r).natAbs
+'RA17.Graph.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.two_adic_formula (d r : ℕ) :
+  RA17.mu d r = multiplicity 2 (RA17.Graph.integer d r).natAbs / RA17.Graph.width d r
+'RA17.Graph.two_adic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Graph.width_eq (d r : ℕ) : RA17.Graph.width d r = (2 * RA17.Graph.order d r + 1) ^ d ^ 2 + 1
+'RA17.Graph.width_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.M_one {d : ℕ} (hd : Odd d) : RA17.M d 1 = 1
+'RA17.M_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Minors.continuous_F (d p : ℕ) : Continuous (RA17.Minors.F p)
+'RA17.Minors.continuous_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Minors.homogeneous {d : ℕ} (X : RA17.Mat d) (p : ℕ) (t : ℝ) :
+  RA17.Minors.F p (t • X) = (t ^ 2) ^ p * RA17.Minors.F p X
+'RA17.Minors.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Minors.multiplicity {d : ℕ} (X : RA17.Mat d) (p : ℕ) : RA17.minorPower p X = ↑p.factorial ^ 2 * RA17.Minors.F p X
+'RA17.Minors.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Minors.pencil {d p : ℕ} {ι : Type} (P : (ι → ℝ) →ₗ[ℝ] RA17.Mat d) :
+  (∀ (x : ι → ℝ), x ≠ 0 → 0 < RA17.Minors.F (p + 1) (P x)) ↔
+    Function.Injective ⇑P ∧ ∀ X ∈ P.range, X ≠ 0 → p < Matrix.rank X
+'RA17.Minors.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Minors.pos {d p : ℕ} (X : RA17.Mat d) : 0 < RA17.Minors.F (p + 1) X ↔ p < Matrix.rank X
+'RA17.Minors.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Minors.radial {d k : ℕ} (A : RA17.Clifford.Design k d) (p : ℕ) (x : Fin k → ℝ) :
+  RA17.Minors.F p (A.pencil x) = ↑(d.choose p) * (∑ i, x i ^ 2) ^ p
+'RA17.Minors.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Minors.rational_margin {d p : ℕ} {ι : Type} [Fintype ι] (P : (ι → ℝ) →ₗ[ℝ] RA17.Mat d) :
+  (∀ (x : ι → ℝ), x ≠ 0 → 0 < RA17.Minors.F (p + 1) (P x)) ↔
+    ∃ ε, 0 < ε ∧ ∀ (x : ι → ℝ), ↑ε * (∑ i, x i ^ 2) ^ (p + 1) ≤ RA17.Minors.F (p + 1) (P x)
+'RA17.Minors.rational_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Pencils.bound (d k t : ℕ) : RA17.Budget (RA17.Pencils.deg k) (RA17.Pencils.mass d k t) (RA17.Pencils.p d k t)
+'RA17.Pencils.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Pencils.grid_pencil {d c t : ℕ} (h : RA17.Attained d c t) :
+  ∃ v,
+    ∀ (x : Fin t → ℝ),
+      x ≠ 0 →
+        (↑(RA17.Pencils.gap d (d - c + 1) t))⁻¹ / 2 * (∑ i, x i ^ 2) ^ (d - c + 1) <
+          RA17.minorPower (d - c + 1) ((RA17.Pencils.B (RA17.point v)) x)
+'RA17.Pencils.grid_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Pencils.homogeneity {d : ℕ} (k : ℕ) (s : ℝ) (X : RA17.Mat d) :
+  RA17.minorPower k (s • X) = (s ^ 2) ^ k * RA17.minorPower k X
+'RA17.Pencils.homogeneity' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Pencils.original {d c t : ℕ} (h : RA17.Attained d c t) :
+  ∃ a, RA17.Box a ∧ ∀ (x : Fin t → ℝ), x ≠ 0 → d - c < Matrix.rank ((RA17.Pencils.B a) x)
+'RA17.Pencils.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Pencils.rational_iff {d c t : ℕ} :
+  RA17.Attained d c t ↔
+    ∃ v, Function.Injective ⇑(RA17.Pencils.B (RA17.point v)) ∧ RA17.HighRank c (RA17.Pencils.B (RA17.point v)).range
+'RA17.Pencils.rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Projection.project {n D H : ℕ} {P : Finset (MvPolynomial (Fin (n + 1)) ℤ)} (h : ∀ f ∈ P, RA17.Budget D H f)
+  (f : MvPolynomial (Fin n) ℤ) : f ∈ P.integerProjection → RA17.Budget (RA17.stepD D) (RA17.stepH D H) f
+'RA17.Projection.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.compression {N d k : ℕ} (D : RA17.Clifford.Design k N) (P : RA17.Reflection.Pencil k d) (hk : 0 < k)
+  (hn : d * k ≤ N) :
+  ∃ G Q,
+    Function.Injective ⇑G ∧
+      ∀ (x : Fin k → ℝ) (v : RA17.Reflection.V d), Q (Matrix.mulVec (D.pencil x) (G v)) = Matrix.mulVec (P x) v
+'RA17.Reflection.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.dualBlock_corank {N d k m : ℕ} (D : RA17.Clifford.Design k N) (P : RA17.Reflection.Pencil k d)
+  (G : RA17.Reflection.V d →ₗ[ℝ] RA17.Reflection.V N) (Q : RA17.Reflection.V N →ₗ[ℝ] RA17.Reflection.V d)
+  (he : ∀ (x : Fin k → ℝ) (v : RA17.Reflection.V d), Q (Matrix.mulVec (D.pencil x) (G v)) = Matrix.mulVec (P x) v)
+  (Z : RA17.Reflection.V m →ₗ[ℝ] RA17.Reflection.V N) (hz : Function.Injective ⇑Z)
+  (hQZ : ∀ (v : RA17.Reflection.V m), Q (Z v) = 0) (R : RA17.Reflection.V N →ₗ[ℝ] RA17.Reflection.V m)
+  (hr : R.ker = G.range) (x : RA17.Reflection.V k) (hx : x ≠ 0) :
+  m - Matrix.rank ((RA17.Reflection.dualBlock D Z R) x) ≤ d - Matrix.rank (P x)
+'RA17.Reflection.dualBlock_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.eventual_symmetry {N k : ℕ} (D : RA17.Clifford.Design k N) (hn : 0 < N) (c : ℕ) :
+  ∃ B, ∀ (a b : ℕ), B ≤ a → B ≤ b → a ≡ b [MOD N] ∨ N ∣ a + b → (k ≤ RA17.M a c ↔ k ≤ RA17.M b c)
+'RA17.Reflection.eventual_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.maximum_image {ι : Type} [Fintype ι] {N : ℕ} {A B : Matrix (Fin N) ι ℝ}
+  (h : ∀ (t : ℝ), (A + t • B).rank ≤ A.rank) {x : ι → ℝ} (hx : A.mulVec x = 0) : B.mulVec x ∈ A.mulVecLin.range
+'RA17.Reflection.maximum_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.minus_six (s : ℕ) (hs : 0 < s) : 17 ≤ RA17.M (256 * s - 6) 4
+'RA17.Reflection.minus_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.mu_minus_six (s : ℕ) (hs : 0 < s) : RA17.mu (256 * s - 6) (128 * s - 5) ≤ (256 * s - 6) ^ 2 - 17
+'RA17.Reflection.mu_minus_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.mu_plus_six (s : ℕ) : RA17.mu (256 * s + 6) (128 * s + 1) ≤ (256 * s + 6) ^ 2 - 17
+'RA17.Reflection.mu_plus_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.plus_six (s : ℕ) : 17 ≤ RA17.M (256 * s + 6) 4
+'RA17.Reflection.plus_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.reflect_mod {N k c : ℕ} (D : RA17.Clifford.Design k N) {a b : ℕ} (h : k ≤ RA17.M a c) (hd : N ∣ a + b)
+  (hs : a * k ≤ a + b) (hc : c ≤ b) : k ≤ RA17.M b c
+'RA17.Reflection.reflect_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.reflected_pencil {N d k : ℕ} (D : RA17.Clifford.Design k N) (P : RA17.Reflection.Pencil k d)
+  (hk : 0 < k) (hn : d * k ≤ N) :
+  ∃ F, ∀ (x : RA17.Reflection.V k), x ≠ 0 → N - d - Matrix.rank (F x) ≤ d - Matrix.rank (P x)
+'RA17.Reflection.reflected_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.reflection {N d k c : ℕ} (D : RA17.Clifford.Design k N) (h : k ≤ RA17.M d c) (hn : d * k ≤ N)
+  (hc : c ≤ N - d) : k ≤ RA17.M (N - d) c
+'RA17.Reflection.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Reflection.table_full {N d k : ℕ} (D : RA17.Clifford.Design k N) (hn : d * k ≤ N) :
+  ∃ g, Function.Injective ⇑((RA17.Reflection.table D.pencil) g).mulVecLin
+'RA17.Reflection.table_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.avoidance {q : RA17.Seven.Key → ℂ} {a b : ℂ}
+  (hq : AlgebraicIndependent ℚ (Sum.elim q fun x => if x = true then a else b)) (A : RA17.Seven.Mat7)
+  (hr : Matrix.rank A ≤ 4) (hv : RA17.Seven.Valid q A) (hc : ∀ (i j : Fin (6 + 1)), A i.rev j.rev = star (A i j)) :
+  A = 0
+'RA17.Seven.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.bandProbes_uniform (q : RA17.Seven.Key → ℂ)
+  (hq : ∀ (s : RA17.Seven.Key), q (RA17.Seven.reflect s) = star (q s))
+  (h :
+    ∀ (A : RA17.Seven.Mat7),
+      Matrix.rank A ≤ 4 → RA17.Seven.Valid q A → (∀ (i j : Fin (6 + 1)), A i.rev j.rev = star (A i j)) → A = 0) :
+  RA17.Uniform 2 (RA17.Seven.bandProbes q)
+'RA17.Seven.bandProbes_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.band_count : Fintype.card RA17.Seven.BandIndex = 39
+'RA17.Seven.band_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.closure_adjoin (S : Finset ℂ) (x : ℂ) (h : IsAlgebraic (↥(IntermediateField.adjoin ℚ ↑S)) x) :
+  x ∈ (AlgebraicIndependent.matroid ℚ ℂ).closure ↑S
+'RA17.Seven.closure_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.contradiction_count {q : RA17.Seven.Key → ℂ} {a b : ℂ} {A : RA17.Seven.Mat7}
+  (hq : AlgebraicIndependent ℚ (Sum.elim q fun t => if t = true then a else b)) (hv : RA17.Seven.Valid q A)
+  (ha : ∃ i j, A i j = a) (hb : ¬RA17.Seven.support A ⊆ {6} → ∃ i j, A i j = b) (S : Finset ℂ)
+  (hs : S.card ≤ RA17.Seven.need (RA17.Seven.support A) + if RA17.Seven.support A ⊆ {6} then 0 else 1)
+  (hS : ∀ (i j : Fin (6 + 1)), IsAlgebraic (↥(IntermediateField.adjoin ℚ ↑S)) (A i j)) : False
+'RA17.Seven.contradiction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.generic :
+  ∃ q a b,
+    (∀ (s : RA17.Seven.Key), q (RA17.Seven.reflect s) = star (q s)) ∧
+      AlgebraicIndependent ℚ (Sum.elim q fun x => if x = true then a else b)
+'RA17.Seven.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.moments_zero (U V : RA17.Seven.Perm) (T : Finset (Fin 13)) (A : RA17.Seven.Mat7) (hr : Matrix.rank A ≤ 4)
+  (hs : RA17.Seven.support A ⊆ T)
+  (h : ∀ (z : Fin 13), ∀ l < min 4 (RA17.Seven.band U V T z).card, RA17.Seven.moment U V T A z l = 0) : A = 0
+'RA17.Seven.moments_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.mu_seven_two : RA17.mu 7 2 ≤ 39
+'RA17.Seven.mu_seven_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.orbit (F : IntermediateField ℚ ℂ) (x : ℂ) (h : ∃ C, ∀ (σ : ℂ →ₐ[↥F] ℂ), ‖σ x‖ ≤ C) : IsAlgebraic (↥F) x
+'RA17.Seven.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.projection (U V : RA17.Seven.Perm) (A : RA17.Seven.Mat7) (hr : Matrix.rank A ≤ 4) :
+  ∃ S,
+    S.card ≤ RA17.Seven.cost U V (RA17.Seven.support A) ∧
+      ∀ (i j : Fin (6 + 1)), IsAlgebraic (↥(IntermediateField.adjoin ℚ ↑S)) (A i j)
+'RA17.Seven.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.projection_of_moments (U V : RA17.Seven.Perm) (A : RA17.Seven.Mat7) (hr : Matrix.rank A ≤ 4)
+  (hz :
+    ∀ (B : RA17.Seven.Mat7),
+      Matrix.rank B ≤ 4 →
+        RA17.Seven.support B ⊆ RA17.Seven.support A →
+          (∀ (z : Fin 13),
+              ∀ l < min 4 (RA17.Seven.band U V (RA17.Seven.support A) z).card,
+                RA17.Seven.moment U V (RA17.Seven.support A) B z l = 0) →
+            B = 0) :
+  ∃ S,
+    S.card ≤ RA17.Seven.cost U V (RA17.Seven.support A) ∧
+      ∀ (i j : Fin (6 + 1)), IsAlgebraic (↥(IntermediateField.adjoin ℚ ↑S)) (A i j)
+'RA17.Seven.projection_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.quota_le_five (z : Fin 13) : RA17.Seven.quota z ≤ 5
+'RA17.Seven.quota_le_five' depends on axioms: [propext]
+RA17.Seven.realize (q : RA17.Seven.Key → ℂ) (hq : ∀ (s : RA17.Seven.Key), q (RA17.Seven.reflect s) = star (q s))
+  (h :
+    ∀ (A : RA17.Seven.Mat7),
+      Matrix.rank A ≤ 4 → RA17.Seven.Valid q A → (∀ (i j : Fin (6 + 1)), A i.rev j.rev = star (A i j)) → A = 0) :
+  RA17.mu 7 2 ≤ 39
+'RA17.Seven.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.rescale (A : RA17.Seven.Mat7) (q : RA17.Seven.Key → ℂ) (hv : RA17.Seven.Valid q A) (h : A ≠ 0)
+  (hsymm : ∀ (z : Fin 13), z.rev ∈ RA17.Seven.support A ↔ z ∈ RA17.Seven.support A) (a b : ℂ) (ha : a ≠ 0)
+  (hb : b ≠ 0) :
+  ∃ B,
+    Matrix.rank B = Matrix.rank A ∧
+      RA17.Seven.Valid q B ∧
+        RA17.Seven.support B = RA17.Seven.support A ∧
+          (∃ i j, B i j = a) ∧ (¬RA17.Seven.support A ⊆ {6} → ∃ i j, B i j = b)
+'RA17.Seven.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.reverse_quota (z : Fin 13) : RA17.Seven.quota z.rev = RA17.Seven.quota z
+'RA17.Seven.reverse_quota' depends on axioms: [propext]
+RA17.Seven.reverse_sample (q : RA17.Seven.Key → ℂ) (hq : ∀ (s : RA17.Seven.Key), q (RA17.Seven.reflect s) = star (q s))
+  (A : RA17.Seven.Mat7) (ha : ∀ (i j : Fin (6 + 1)), A i.rev j.rev = star (A i j)) (z : Fin 13) (l : Fin 5) :
+  RA17.Seven.sample q A z.rev l = star (RA17.Seven.sample q A z l)
+'RA17.Seven.reverse_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.symmetric {A : RA17.Seven.Mat7} (hc : ∀ (i j : Fin (6 + 1)), A i.rev j.rev = star (A i j)) (z : Fin 13) :
+  z.rev ∈ RA17.Seven.support A ↔ z ∈ RA17.Seven.support A
+'RA17.Seven.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.table (T : Finset (Fin 13)) (h : ∀ (z : Fin 13), z.rev ∈ T ↔ z ∈ T) :
+  ∃ U V, RA17.Seven.cost U V T ≤ RA17.Seven.need T + if T ⊆ {6} then 0 else 1
+'RA17.Seven.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.toBands_rank_four {X : RA17.Mat 7} (hX : Matrix.rank X ≤ 4) : Matrix.rank ((RA17.Bands.toBands 6) X) ≤ 4
+'RA17.Seven.toBands_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Seven.valid_of_bandForm (q : RA17.Seven.Key → ℂ)
+  (hq : ∀ (s : RA17.Seven.Key), q (RA17.Seven.reflect s) = star (q s)) (X : RA17.Mat 7)
+  (h : ∀ (a : RA17.Seven.BandIndex), (RA17.Seven.bandForm q a) X = 0) : RA17.Seven.Valid q ((RA17.Bands.toBands 6) X)
+'RA17.Seven.valid_of_bandForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Sieve.expansion {α β : Type} [DecidableEq β] (U : Finset α) (V : Finset β) (hit : α → β → Bool) (b : ℕ) :
+  RA17.Sieve.value U V hit b = ↑(∑ C ∈ RA17.Sieve.covers U V hit, b ^ C.card)
+'RA17.Sieve.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Sieve.extract {α β : Type} [DecidableEq β] (U : Finset α) (V : Finset β) (hit : α → β → Bool) {k : ℕ}
+  (small : ∀ C ∈ RA17.Sieve.covers U V hit, k ≤ C.card) (attains : ∃ C ∈ RA17.Sieve.covers U V hit, C.card = k) :
+  RA17.Sieve.readout U V hit = k
+'RA17.Sieve.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.binary {x y z t : ℂ} (h : Matrix.mulVec (RA17.Six.antilin x y z t) ![x, y, z] = 0) :
+  (x = 0 ∨ x = t) ∧ (y = 0 ∨ y = t) ∧ (z = 0 ∨ z = t)
+'RA17.Six.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.block_chart {x y z t : ℂ} (hx : x = 0 ∨ x = t) (hy : y = 0 ∨ y = t) (hz : z = 0 ∨ z = t)
+  (hn : x = 0 → y = 0 → z = 0 → t = 0) :
+  RA17.Six.Chart (RA17.Six.block x y z t) ∧ (Matrix.det (RA17.Six.block x y z t) = 0 → x = 0)
+'RA17.Six.block_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.chart_principal {A B : RA17.Six.CMat} {U V : RA17.Six.CCols} (ha : A = U * Matrix.conjTranspose V)
+  (hb : B = U * Matrix.transpose V) (hh : Matrix.IsHermitian A) {i j : Fin 3}
+  (hc : RA17.Six.Chart (RA17.Six.principal B i j)) : 0 ≤ (Matrix.det (RA17.Six.principal A i j)).re
+'RA17.Six.chart_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.common_kernel {U V : RA17.Six.CCols} (hh : (U * Matrix.conjTranspose V).IsHermitian) :
+  ∃ v, v ≠ 0 ∧ (U * Matrix.transpose V).mulVec v = 0 ∧ (U * Matrix.transpose V).transpose.mulVec v = 0
+'RA17.Six.common_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.dim_range : Module.finrank ℝ ↥RA17.Six.pencil.range = 17
+'RA17.Six.dim_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.exists_nineteen : RA17.Achievable 6 1 19
+'RA17.Six.exists_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.factor {A B : RA17.Six.CMat} (h : Matrix.rank (RA17.Six.realForm A B) ≤ 2) :
+  ∃ U V, A = U * Matrix.conjTranspose V ∧ B = U * Matrix.transpose V
+'RA17.Six.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.herm_zero_params (u : RA17.Six.Params) (h1 : 0 ≤ (Matrix.det (RA17.Six.principal (RA17.Six.herm u) 1 2)).re)
+  (h2 : 0 ≤ (Matrix.det (RA17.Six.principal (RA17.Six.herm u) 2 0)).re)
+  (h3 : 0 ≤ (Matrix.det (RA17.Six.principal (RA17.Six.herm u) 0 1)).re) (i : Fin 17) : ↑i < 8 → u i = 0
+'RA17.Six.herm_zero_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.highRank : RA17.HighRank 4 RA17.Six.pencil.range
+'RA17.Six.highRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.ker_nineteen : (RA17.measure RA17.Six.nineteen).ker = RA17.Six.pencil.range
+'RA17.Six.ker_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.measure_nineteen : RA17.measure RA17.Six.nineteen = RA17.Six.sensing
+'RA17.Six.measure_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.min_rank (u : RA17.Six.Params) (hu : u ≠ 0) : 3 ≤ Matrix.rank (RA17.Six.pencil u)
+'RA17.Six.min_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.mu_six : RA17.mu 6 1 ≤ 19
+'RA17.Six.mu_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.params_zero {u : RA17.Six.Params} (h : Matrix.rank (RA17.Six.pencil u) ≤ 2) : u = 0
+'RA17.Six.params_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.pencil : RA17.Six.Params →ₗ[ℝ] RA17.Mat 6
+'RA17.Six.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.pencil_injective : Function.Injective ⇑RA17.Six.pencil
+'RA17.Six.pencil_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.sensing_pencil (u : RA17.Six.Params) : RA17.Six.sensing (RA17.Six.pencil u) = 0
+'RA17.Six.sensing_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.sensing_surj : Function.Surjective ⇑RA17.Six.sensing
+'RA17.Six.sensing_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.seventeen_le : 17 ≤ RA17.M 6 4
+'RA17.Six.seventeen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.shift_zero {H : RA17.Six.CMat} {a : ℝ} (hh : Matrix.IsHermitian H)
+  (hr : Matrix.rank (H + (↑a * Complex.I) • 1) ≤ 2) : a = 0
+'RA17.Six.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.skew_det (U V : RA17.Six.Pair) (hh : (U * Matrix.conjTranspose V).IsHermitian) :
+  RA17.Six.skew (U * Matrix.transpose V) * (starRingEnd ℂ) (U * Matrix.transpose V).det +
+      (starRingEnd ℂ) (RA17.Six.skew (U * Matrix.transpose V)) * (U * Matrix.conjTranspose V).det =
+    0
+'RA17.Six.skew_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Six.uniform_nineteen : RA17.Uniform 1 RA17.Six.nineteen
+'RA17.Six.uniform_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Transport.block_lower {d e : ℕ} (X : RA17.Mat d) (Y : RA17.Mat e) :
+  Matrix.rank X + Matrix.rank Y ≤ (Matrix.fromBlocks X 0 0 Y).rank
+'RA17.Transport.block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Transport.crop_loss {d e : ℕ} (h : d ≤ e) (X : RA17.Mat e) :
+  Matrix.rank X ≤ Matrix.rank ((RA17.Transport.crop h) X) + 2 * (e - d)
+'RA17.Transport.crop_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Transport.le_M_iff {d k c : ℕ} : k ≤ RA17.M d c ↔ ∃ P, ∀ (x : Fin k → ℝ), x ≠ 0 → d - c + 1 ≤ Matrix.rank (P x)
+'RA17.Transport.le_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Transport.nearby {d e c b : ℕ} (he : b ≤ e) (h : c + (d - e) + (e - d) ≤ b) : RA17.M d c ≤ RA17.M e b
+'RA17.Transport.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Transport.pad_rank {d e : ℕ} (h : d ≤ e) (X : RA17.Mat d) : Matrix.rank ((RA17.Transport.pad h) X) = Matrix.rank X
+'RA17.Transport.pad_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.Transport.synchronize {d e c b : ℕ} (hc : 1 ≤ c) (hb : 1 ≤ b) :
+  min (RA17.M d c) (RA17.M e b) ≤ RA17.M (d + e) (c + b - 1)
+'RA17.Transport.synchronize' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.achievable_box {d m r : ℕ} : RA17.Achievable d r m ↔ ∃ a, RA17.Box a ∧ RA17.Uniform r (RA17.unflatten a)
+'RA17.achievable_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.achievable_iff {d m r : ℕ} : RA17.Achievable d r m ↔ RA17.mu d r ≤ m
+'RA17.achievable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.achievable_mu (d r : ℕ) : RA17.Achievable d r (RA17.mu d r)
+'RA17.achievable_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.attained_M (d c : ℕ) : RA17.Attained d c (RA17.M d c)
+'RA17.attained_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.attained_iff_le_M {d c k : ℕ} : RA17.Attained d c k ↔ k ≤ RA17.M d c
+'RA17.attained_iff_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.classification (d r : ℕ) :
+  (∃ A, RA17.Uniform r fun i => (A i).map Int.cast) ∧
+    ∀ m < RA17.Graph.answer d r,
+      ∀ (A : Fin m → RA17.Mat d),
+        ∃ X Y, Matrix.rank X ≤ r ∧ Matrix.rank Y ≤ r ∧ (RA17.measure A) X = (RA17.measure A) Y ∧ X ≠ Y
+'RA17.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.count_eq_mu (d r : ℕ) : RA17.count d r = RA17.mu d r
+'RA17.count_eq_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.dim_le_M {d c : ℕ} {W : Submodule ℝ (RA17.Mat d)} (h : RA17.HighRank c W) : Module.finrank ℝ ↥W ≤ RA17.M d c
+'RA17.dim_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.dim_le_one_of_odd {d : ℕ} (hd : Odd d) {W : Submodule ℝ (RA17.Mat d)} (hW : RA17.HighRank 1 W) :
+  Module.finrank ℝ ↥W ≤ 1
+'RA17.dim_le_one_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.evaluate_spec (d r : ℕ) : RA17.evaluate d r = RA17.mu d r
+'RA17.evaluate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.exists_measure_ker {d m : ℕ} (W : Submodule ℝ (RA17.Mat d)) (h : d ^ 2 ≤ m + Module.finrank ℝ ↥W) :
+  ∃ A, (RA17.measure A).ker = W
+'RA17.exists_measure_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.iff_enough (d r m : ℕ) : (∃ A, RA17.Uniform r A) ↔ RA17.Graph.answer d r ≤ m
+'RA17.iff_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.improves_iff {d r : ℕ} : RA17.improves d r = true ↔ RA17.mu d r < d ^ 2 - (d - 2 * r) ^ 2
+'RA17.improves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.integer_uniform {d r m S : ℕ} {x : RA17.Probe d m → RA17.Label (RA17.sizeAt d r m S)} (hs : 0 < S)
+  (h : RA17.rowOK r S x = true) : RA17.Uniform r fun i => (RA17.integerProbes x i).map Int.cast
+'RA17.integer_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.lower {d r : ℕ} (h : 2 * r ≤ d) : d * (2 * r) ≤ RA17.mu d r
+'RA17.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.lower_of_achievable {d m r : ℕ} (h : 2 * r ≤ d) (ha : RA17.Achievable d r m) : d * (2 * r) ≤ m
+'RA17.lower_of_achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.margin {α β : Type} {D H : ℕ} {p : MvPolynomial (α ⊕ β) ℤ} (hp : RA17.Budget D H p) {a b : ℕ} (e : α ≃ Fin a)
+  (f : β ≃ Fin b) (hw : RA17.Wins p 0) : RA17.Wins p (↑(RA17.denominator a b D H))⁻¹
+'RA17.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.measure_probes {d m : ℕ} (f : RA17.Mat d →ₗ[ℝ] Fin m → ℝ) : RA17.measure (RA17.probes f) = f
+'RA17.measure_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.minorPower_eq_zero {d k : ℕ} (X : RA17.Mat d) : RA17.minorPower (k + 1) X = 0 ↔ Matrix.rank X ≤ k
+'RA17.minorPower_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.minorPower_pencil {d k : ℕ} {ι : Type} (B : (ι → ℝ) →ₗ[ℝ] RA17.Mat d) :
+  (∀ (x : ι → ℝ), x ≠ 0 → 0 < RA17.minorPower (k + 1) (B x)) ↔
+    Function.Injective ⇑B ∧ ∀ X ∈ B.range, X ≠ 0 → k < Matrix.rank X
+'RA17.minorPower_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.minorPower_pos {d k : ℕ} (X : RA17.Mat d) : 0 < RA17.minorPower (k + 1) X ↔ k < Matrix.rank X
+'RA17.minorPower_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.mu_corank_one (r : ℕ) : RA17.mu (2 * r + 1) r = (2 * r + 1) ^ 2 - 1
+'RA17.mu_corank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.mu_eq_sq_sub_M {d r : ℕ} (h : 2 * r < d) : RA17.mu d r = d ^ 2 - RA17.M d (d - 2 * r)
+'RA17.mu_eq_sq_sub_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.mu_full {d r : ℕ} (h : d ≤ 2 * r) : RA17.mu d r = d ^ 2
+'RA17.mu_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.mu_le_complex {d r : ℕ} (h : 2 * r ≤ d) : RA17.mu d r ≤ d ^ 2 - (d - 2 * r) ^ 2
+'RA17.mu_le_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.mu_le_sq (d r : ℕ) : RA17.mu d r ≤ d ^ 2
+'RA17.mu_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.no_smaller {d r m : ℕ} (h : m < RA17.count d r) (A : Fin m → RA17.Mat d) :
+  ∃ X Y, Matrix.rank X ≤ r ∧ Matrix.rank Y ≤ r ∧ (RA17.measure A) X = (RA17.measure A) Y ∧ X ≠ Y
+'RA17.no_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.normalize_to_box {ι : Type} [Fintype ι] (x : ι → ℝ) (hx : x ≠ 0) :
+  ∃ t, t ≠ 0 ∧ RA17.Box (t • x) ∧ ∑ i, (t • x) i ^ 2 = 1
+'RA17.normalize_to_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.obstruction_iff {d r m : ℕ} :
+  RA17.test d r m = false ↔
+    ∀ (A : Fin m → RA17.Mat d),
+      ∃ X Y, Matrix.rank X ≤ r ∧ Matrix.rank Y ≤ r ∧ (RA17.measure A) X = (RA17.measure A) Y ∧ X ≠ Y
+'RA17.obstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.one_le_M {d c : ℕ} (hd : 0 < d) (hc : 1 ≤ c) : 1 ≤ RA17.M d c
+'RA17.one_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.optimal_nonempty (d r : ℕ) : (RA17.optimalLabels d r).Nonempty
+'RA17.optimal_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.optimal_sound {d r : ℕ} {x : RA17.Probe d (RA17.count d r) → RA17.Label (RA17.size d r (RA17.count d r))}
+  (hx : x ∈ RA17.optimalLabels d r) : RA17.Uniform r fun i => (RA17.integerProbes x i).map Int.cast
+'RA17.optimal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.pass_complete {D H S : ℕ} {α β : Type} {p : MvPolynomial (α ⊕ β) ℤ} (hp : RA17.Budget D H p) (hs : 0 < S)
+  (h : RA17.Wins p (↑S)⁻¹) : ∃ x, RA17.Pass p S (RA17.mesh S D H) x
+'RA17.pass_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.pass_sound {D H S : ℕ} {α β : Type} {p : MvPolynomial (α ⊕ β) ℤ} (hp : RA17.Budget D H p) (hs : 0 < S)
+  {x : α → RA17.Label (RA17.mesh S D H)} (hx : RA17.Pass p S (RA17.mesh S D H) x) (y : β → ℝ) :
+  RA17.Box y → 0 < RA17.score p (RA17.point x) y
+'RA17.pass_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.rank_le_iff_difference {d r : ℕ} (X : RA17.Mat d) :
+  Matrix.rank X ≤ 2 * r ↔ ∃ Y Z, Matrix.rank Y ≤ r ∧ Matrix.rank Z ≤ r ∧ X = Y - Z
+'RA17.rank_le_iff_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.residual_budget (d r m : ℕ) : RA17.Budget (RA17.degreeCap r) (RA17.massCap d r m) (RA17.residual d r m)
+'RA17.residual_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.residual_eq_zero {d m r : ℕ} (A : Fin m → RA17.Mat d) (x : RA17.Entry d → ℝ) :
+  (∑ i, x i ^ 2 - 1) ^ 2 + ∑ i, (RA17.measure A) (RA17.matrixOf x) i ^ 2 +
+        RA17.minorPower (2 * r + 1) (RA17.matrixOf x) =
+      0 ↔
+    (∑ i, x i ^ 2 = 1 ∧ (RA17.measure A) (RA17.matrixOf x) = 0) ∧ Matrix.rank (RA17.matrixOf x) ≤ 2 * r
+'RA17.residual_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.row_iff {d r m N S : ℕ} {x : RA17.Probe d m → RA17.Label N} :
+  RA17.rowOK r S x = true ↔ RA17.Pass (RA17.residual d r m) S N x
+'RA17.row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.row_uniform {d r m S : ℕ} {x : RA17.Probe d m → RA17.Label (RA17.sizeAt d r m S)} (hs : 0 < S)
+  (h : RA17.rowOK r S x = true) : RA17.Uniform r (RA17.unflatten (RA17.point x))
+'RA17.row_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.seven_rank_five : RA17.Attained 7 3 10
+'RA17.seven_rank_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.seven_rank_three : RA17.Attained 7 5 26
+'RA17.seven_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.space_of_bound {d r k : ℕ} (hr : 2 * r < d) (hk : k ≤ d ^ 2) (h : RA17.mu d r ≤ d ^ 2 - k) :
+  RA17.Attained d (d - 2 * r) k
+'RA17.space_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.sq_le_M {c d : ℕ} (hc : c ≤ d) : c ^ 2 ≤ RA17.M d c
+'RA17.sq_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.strict_gain (d r : ℕ) (h : 2 * r ≤ d) :
+  RA17.mu d r < 4 * d * r - 4 * r ^ 2 ↔
+    ¬(2 ^ RA17.Graph.width d r) ^ (4 * d * r - 4 * r ^ 2) ∣ (RA17.Graph.integer d r).natAbs
+'RA17.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.ten_rank_three : RA17.Attained 10 8 65
+'RA17.ten_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.test_iff {d r m : ℕ} : RA17.test d r m = true ↔ RA17.Achievable d r m
+'RA17.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.trace_classification (d r : ℕ) :
+  (∃ A,
+      ∀ (X Y : Matrix (Fin d) (Fin d) ℝ),
+        X.rank ≤ r →
+          Y.rank ≤ r →
+            (∀ (i : Fin (RA17.Graph.answer d r)),
+                (((A i).map Int.cast).transpose * X).trace = (((A i).map Int.cast).transpose * Y).trace) →
+              X = Y) ∧
+    ∀ m < RA17.Graph.answer d r,
+      ∀ (A : Fin m → Matrix (Fin d) (Fin d) ℝ),
+        ∃ X Y,
+          X.rank ≤ r ∧ Y.rank ≤ r ∧ (∀ (i : Fin m), ((A i).transpose * X).trace = ((A i).transpose * Y).trace) ∧ X ≠ Y
+'RA17.trace_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.uniform_box {d m r : ℕ} (a : RA17.Probe d m → ℝ) :
+  RA17.Uniform r (RA17.unflatten a) ↔
+    ∀ (x : RA17.Entry d → ℝ),
+      RA17.Box x →
+        (∑ i, x i ^ 2 - 1) ^ 2 + ∑ i, (RA17.measure (RA17.unflatten a)) (RA17.matrixOf x) i ^ 2 +
+            ∑ I, ∑ J, (Matrix.submatrix (RA17.matrixOf x) ⇑I ⇑J).det ^ 2 >
+          0
+'RA17.uniform_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.uniform_energy {d m r : ℕ} (a : RA17.Probe d m → ℝ) :
+  RA17.Uniform r (RA17.unflatten a) ↔ ∀ (x : RA17.Entry d → ℝ), RA17.Box x → 0 < RA17.energy r a x
+'RA17.uniform_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.uniform_iff {d m r : ℕ} (A : Fin m → RA17.Mat d) :
+  RA17.Uniform r A ↔ ∀ (X : RA17.Mat d), Matrix.rank X ≤ 2 * r → (RA17.measure A) X = 0 → X = 0
+'RA17.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RA17.uniform_iff_highRank {d m r : ℕ} (h : 2 * r ≤ d) (A : Fin m → RA17.Mat d) :
+  RA17.Uniform r A ↔ RA17.HighRank (d - 2 * r) (RA17.measure A).ker
+'RA17.uniform_iff_highRank' depends on axioms: [propext, Classical.choice, Quot.sound]

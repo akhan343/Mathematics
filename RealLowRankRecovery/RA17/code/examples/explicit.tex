@@ -1,0 +1,106 @@
+% This file is an article section, to be included in the parent amsart source.
+\section{Two small integer pencils}
+\label{sec:smallinteger}
+
+Here are direct certificates for two upper bounds.  The counts are known from
+earlier work.  We give the pencils to make the bounds reproducible with small
+integer entries.  The splitting of a real map into linear and antilinear
+parts follows the strategy of Yang and Wang, Section~5.  The pencil in size
+six replaces the general-position step with seven two-dimensional checks.
+
+\subsection{Size four and its extensions}
+Write \(P=x^2+y^2+z^2\) and \(Q=s^2+t^2\).  On \(\mathbb C^2\) use
+the real-linear operator
+\[
+ u\longmapsto
+ \begin{pmatrix}x&y+iz\\y-iz&-x\end{pmatrix}u+
+ (s+it)\begin{pmatrix}2i&1\\-1&2i\end{pmatrix}\overline u .
+\]
+In the order of coordinates given by real parts followed by imaginary parts,
+let \(F_3\) denote the sum of the squares of its sixteen minors of size
+three, using increasing row and column lists. Expanding gives
+\begin{align*}
+ 2F_3-4(P+Q)^3
+  ={}&P(2P-13Q)^2+3PQ^2+356Q^3\\
+     &{}+128z^2Q(P+Q).
+\end{align*}
+The right hand side is a sum of weighted squares.  This proves
+\(F_3\ge 2(P+Q)^3\) and certifies a five-dimensional kernel, hence eleven
+measurements.  By appending any number of diagonal blocks from a
+five-variable order-eight orthogonal design on the same variables, one
+obtains a pencil of minimum nonzero rank at least \(d-1\) for every
+\(d=4+8\ell\).  This uses the extension mechanism in the earlier RA-17
+archive with a different initial block.
+
+\subsection{Size six}
+Write \({\bf1}=(1,1,1)^T\), \(G=I+{\bf1}{\bf1}^T\).
+For \(b\in\mathbb C^3\) write \([b]u=b\times u\), using the complex
+bilinear cross product, and set
+\[
+ S(b)_{ij}=(b_i+b_j)G_{ij}-\delta_{ij}(Gb)_i,
+ \qquad B=[b]+2i\bigl(S(b)-tG\bigr),\qquad t\in\mathbb C .
+\]
+Take \(A=H+i a I\), with \(H\) any traceless Hermitian matrix of size
+three and \(a\in\mathbb R\).  Then
+\[
+                 L(u)=Au+B\overline u
+\]
+is a real pencil in \(8+1+6+2=17\) parameters. The splitting into
+linear and antilinear parts is unique by evaluating at \(u\) and \(iu\).
+The skew part of \(B\) determines \(b\), after which the remaining parameters
+are uniquely determined.
+
+Assume that the real rank is at most two. Factor the real matrix through
+two real columns, padding with zeroes if necessary. For the real column
+pair $P$ and row pair $Q$, write
+$P=\left(\begin{smallmatrix}P_1\\P_2\end{smallmatrix}\right)$,
+$Q=(Q_1\ Q_2)$ in blocks of size three along the real and imaginary
+coordinates. Then
+\[
+ U=P_1+iP_2,\quad V=(Q_1^T+iQ_2^T)/2,\qquad
+ A=UV^*,\quad B=UV^T.
+\]
+Thus $A$ has a nonzero kernel vector $v$ over $\mathbb C$.
+Taking imaginary parts in $v^*Av=0$ gives $a=0$. Hermitian symmetry
+now gives $(U\ V)(V\ {-U})^*=0$, so the ranks of the two factors
+sum to at most four. They are equal by column permutation and sign
+changes, hence at most two. There is a nonzero vector annihilated by
+$U^T,V^T$ and consequently by $B,B^T$.
+
+The skew part of $B$ makes $b$ a multiple of this common kernel vector.
+In particular $Bb=0$. Since $S(b)b=G(b_1^2,b_2^2,b_3^2)^T$ and $G$
+is invertible, each $b_j$ equals either zero or $t$. If $b=0$, the common
+kernel forces $t=0$. Otherwise $b=tw$ for a nonzero binary vector $w$.
+Set $s=w^Tw$ in this case. Write $b=(x,y,z)^T$ and let $B'$ be the
+principal block obtained by deleting the first coordinate. Then
+\[
+ \det B'=x^2-4\bigl((2y-z-x-2t)(2z-x-y-2t)-(y+z-t)^2\bigr).
+\]
+On the binary choices the determinant vanishes if $x=0$ and otherwise
+equals $-D_s x^2$, where $(D_1,D_2,D_3)=(31,15,11)$. The skew
+difference $\sigma=B'_{12}-B'_{21}$ is $-2x$. These formulas hold
+cyclically. The independent certificate program checks the determinants
+on $w^\perp$ at $t=1$, equivalently the sums of principal minors since
+$B$ kills $w$ and preserves its orthogonal complement. They are $-sD_s$.
+
+For the same pair of coordinates write $A'=LR^*$, $B'=LR^T$,
+where $L,R$ are the indicated rows of $U,V$. The two determinants
+vanish together. Moreover,
+\[
+ \sigma\overline{\det B'}+\overline\sigma\det A'=0 .
+\]
+Indeed $C=\operatorname{adj}(L)R$ satisfies
+$(\det L)C^*=\overline{\det L}\,C$ by multiplying $LR^*=RL^*$
+on the left by $\operatorname{adj}(L)$ and on the right by its adjoint.
+Subtract the two off-diagonal entries, use $C_{12}-C_{21}=-\sigma$,
+and multiply by $\overline{\det R}$. This argument includes singular
+factors. For $x\ne0$ it gives $\det A'=D_s|x|^2$. Thus all principal
+minors of order two in $H=A$ are nonnegative. Their sum is
+$-\operatorname{tr}(H^2)/2$ by the trace condition, forcing $H=0$.
+The vanishing determinants now force $b=0$ and $t=0$ as well.
+
+This proves that every nonzero parameter vector gives real rank at
+least three. The annihilator of this integer pencil gives nineteen
+real measurements. The accompanying certificate files list both bases
+in row-major order. Lean verifies the explicit measurement kernel and
+uniform injectivity in \texttt{RA17.Six.uniform\_nineteen}.

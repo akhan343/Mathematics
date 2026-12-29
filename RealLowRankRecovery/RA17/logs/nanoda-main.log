@@ -1,0 +1,19 @@
+Lean export RA17.Trace -- RA17.trace_classification RA17.Graph.integer_sound RA17.Graph.width_eq RA17.classification RA17.iff_enough RA17.strict_gain RA17.evaluate_spec RA17.Pencils.rational_iff RA17.Pencils.grid_pencil
+ 6886624 370900024 build/recheck/export-main.jsonl
+Theorem RA17.classification type 6334653 proof 6334834
+Theorem RA17.trace_classification type 6334905 proof 6335949
+Theorem RA17.Graph.integer_sound type 6335970 proof 6336507
+Theorem RA17.Graph.width_eq type 6336555 proof 6336710
+Theorem RA17.iff_enough type 6336717 proof 6336744
+Theorem RA17.strict_gain type 6339234 proof 6340213
+Theorem RA17.evaluate_spec type 6427249 proof 6427422
+Theorem RA17.Pencils.grid_pencil type 6492007 proof 6493268
+Theorem RA17.Pencils.rational_iff type 6494107 proof 6494503
+Export SHA-256 a1efdde1fc37a2b24fba80944ae4489f2f53ae9121d3bb4369860f167aca8f8d
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 54840 declarations with no errors

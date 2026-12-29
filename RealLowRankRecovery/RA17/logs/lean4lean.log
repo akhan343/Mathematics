@@ -1,0 +1,6 @@
+lean4lean found a problem in RA17.Sieve:
+failed to read file './.lake/build/lib/lean/RA17/Sieve.olean', incompatible header
+lean4lean found a problem in RA17.Graph:
+failed to read file './.lake/build/lib/lean/RA17/Graph.olean', incompatible header
+replaying RA17.Sieve
+replaying RA17.Graph

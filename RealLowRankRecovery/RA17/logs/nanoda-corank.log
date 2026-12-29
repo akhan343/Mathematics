@@ -1,0 +1,27 @@
+Lean export RA17.C3 -- RA17.C3.corank_three_gain RA17.C3.ten_dimensions RA17.C3.nine RA17.C3.gain_of_criterion RA17.C3.avoidance RA17.C3.table RA17.C3.mixed RA17.C3.parity RA17.C3.four RA17.C3.two_four RA17.C3.projection RA17.C3.total_need RA17.C3.realize RA17.attained_iff_le_M RA17.seven_rank_three RA17.seven_rank_five RA17.ten_rank_three
+ 8120000 435253112 build/recheck/export-corank.jsonl
+Theorem RA17.C3.total_need type 2940788 proof 2941027
+Theorem RA17.C3.realize type 2982004 proof 2982038
+Theorem RA17.C3.projection type 7265686 proof 7265704
+Theorem RA17.C3.avoidance type 7317493 proof 7318270
+Theorem RA17.C3.gain_of_criterion type 7318285 proof 7318483
+Theorem RA17.C3.mixed type 7390969 proof 7391829
+Theorem RA17.C3.two_four type 7397730 proof 7398076
+Theorem RA17.C3.four type 7399469 proof 7399732
+Theorem RA17.C3.table type 7402853 proof 7405918
+Theorem RA17.C3.corank_three_gain type 7405934 proof 7406014
+Theorem RA17.attained_iff_le_M type 7414838 proof 7415935
+Theorem RA17.C3.ten_dimensions type 7420242 proof 7421395
+Theorem RA17.C3.nine type 7421403 proof 7421458
+Theorem RA17.C3.parity type 7431448 proof 7432477
+Theorem RA17.seven_rank_three type 7642384 proof 7642419
+Theorem RA17.seven_rank_five type 7690283 proof 7690314
+Theorem RA17.ten_rank_three type 7690380 proof 7690413
+Export SHA-256 6809c68d775ad75c3f2122ca0fe667a14be1141535c27db560967e5c756b86bb
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 59603 declarations with no errors

@@ -1,0 +1,900 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hmargin=1.08in,vmargin=1.04in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,63,100}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A finite arithmetic formula for uniform real low-rank recovery}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Gr}{Gr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\mR}{\mu_{\R}}
+\newcommand{\nuu}{\nu_2}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\title[Uniform real low-rank recovery]{A finite arithmetic formula for uniform\\ real low-rank matrix recovery}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 15A03, 15A60. Secondary 14P10, 05C69, 68V15}
+\keywords{matrix sensing, minimum rank, real determinantal variety, finite covers, cylindrical algebraic decomposition, Lean}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For each matrix dimension $d$ and rank bound $r$ we construct an integer
+$Z>0$ and a width $w$ by a fixed recurrence, integer comparisons and
+finite sums. The minimum number of unrestricted real linear measurements
+for uniform recovery is $\lfloor\nuu(Z)/w\rfloor$. One incidence graph,
+independent of the proposed measurement count, suffices. Its left
+vertices are individual measurements and its right vertices are selected
+integer matrices. We prove a quantitative separation theorem that makes
+the covering number of this graph exact. It also gives a height bound
+for integer optimal systems and a rational lower bound for the minor
+polynomial of a suitable pencil in every attainable dimension.
+The formula is effective and prohibitively large. Separately we give
+small integer systems, including an explicit seventeen-dimensional
+kernel in size six. At rank one we prove that $4d-5$ measurements
+suffice whenever $d-1$ is not a power of two. Together with Xu's
+odd-degree obstruction this characterizes strict gain at rank one.
+The arithmetic formula, both directions of its optimality, the
+rank-one construction and the small integer pencils have Lean~4
+proofs. We also give a verified construction at corank three.
+For $d\ge7$ with $d\equiv\pm1\pmod8$ it saves a measurement,
+giving $39$ at $(7,2)$. Odd degree excludes a saving in the other
+two odd residue classes.
+\end{abstract}
+\maketitle
+\section{The recovery problem and the answer}
+
+Let $d\ge2$ and $1\le r\le\lfloor d/2\rfloor$. Write
+$\calM_{d,r}=\{X\in\R^{d\times d}:\rank X\le r\}$ and
+$\inner{A}{X}=\tr(A^\top X)$. We seek the least $m=\mR(d,r)$
+such that there exist $A_1,\dots,A_m\in\R^{d\times d}$ with
+\[
+ \forall X,Y\in\calM_{d,r},\qquad
+ \bigl(\forall j,\ \inner{A_j}{X}=\inner{A_j}{Y}\bigr)\implies X=Y .
+\]
+This is Xu's problem \cite{Xu,XuSurvey} and RA-17 in
+\cite{NLA}. Put $n=d^2$, $c=d-2r$, $k=2r+1$ and $b=n-c^2$.
+The benchmark over $\C$ is $b$. For example, $b=20$ at $(6,1)$,
+where nineteen measurements suffice.
+
+Our answer uses the valuation of an integer computed from incidence
+counts. The determinantal degree appearing in earlier obstructions is
+a different integer. We first give the entire formula, including its
+size parameters. Section~\ref{sec:proof} proves it.
+
+\subsection{Size parameters}
+Write $(d)_k=d(d-1)\cdots(d-k+1)$, interpreted as zero for $k>d$.
+For $0\le m\le n$ put
+\begin{equation}\label{eq:caps}
+ D=4+2k,\qquad H_m=(n+1)^2+mn^2+\bigl((d)_k\, k!\bigr)^2 .
+\end{equation}
+Use the single update
+\begin{equation}\label{eq:update}
+ \mathcal T(u,v)=\bigl(u+2u^2,\ v+(2u)!\bigl((u+1)v+1\bigr)^{2u}\bigr).
+\end{equation}
+For any $a,e,D,H$ define
+\[
+ (u,v)=\mathcal T^{\,a+e}(D+2,H+2),\qquad
+ L(a,e,D,H)=(u+1)v+2.
+\]
+Here the superscript denotes iteration. Define
+\begin{equation}\label{eq:SN}
+ L_m=L(mn,n,D,H_m),\quad
+ S=(n+2)\left(1+\sum_{m=0}^n L_m\right),\quad
+ N=2S(DH_n+1).
+\end{equation}
+The indices $m$ in this expression just supply integer arguments to
+the same recurrence. No feasibility information enters these parameters.
+
+\subsection{A graph and a single integer}
+Let $F_k(X)$ be the sum of squared $k$-minors, once per pair of
+$k$-element subsets. Write $\FF_k=(k!)^2 F_k$ for the version summing
+over all ordered injections. An empty sum is zero. Define
+\[
+ U=\{-N,\ldots,N\}^{d\times d},\qquad
+ C(Y)=(\norm{Y}_F^2-1)^2+\FF_k(Y),\qquad
+ V=\{y\in U:2S C(y/N)\le 1\}.
+\]
+Join $x\in U$ to $y\in V$ precisely when
+\begin{equation}\label{eq:edge}
+                 2S\inner{x}{y}^{2}>N^4 .
+\end{equation}
+One can form $V$ using only integers by multiplying its comparison by
+$N^{\max(4,2k)}$. For $T\subseteq V$ let $a(T)$ be the number of $x\in U$
+with no neighbor in $T$. Set
+\begin{equation}\label{eq:z}
+ w=(2N+1)^n+1,\qquad B=2^w,\qquad
+ Z=\sum_{T\subseteq V}(-1)^{|T|}(1+B)^{a(T)}.
+\end{equation}
+
+\begin{theorem}[Arithmetic formula]\label{thm:main}
+The integer $Z$ in \eqref{eq:z} is positive and
+\[
+ \boxed{\displaystyle\mR(d,r)=\left\lfloor\frac{\nuu(Z)}{w}\right\rfloor .}
+\]
+Equivalently, $\mR(d,r)$ is the least size of a subset of $U$ meeting
+the neighborhood of every vertex in $V$. Every such minimum cover is
+an optimal system of integer measurement matrices. For every smaller
+count and every real system there are distinct matrices of rank at most
+$r$ with identical measurements. In particular,
+\[
+       \mR(d,r)<4dr-4r^2\quad\Longleftrightarrow\quad B^{\,b}\nmid Z.
+\]
+\end{theorem}
+
+Thus only one finite graph is needed even to compare different
+measurement counts. The valuation extracts the first occupied block
+of $w$ binary digits. The graph contains individual matrices on both
+sides, and testing an edge requires one inner product. The signed sum
+does not enumerate measurement lists or invoke real root finding.
+A second formula in Section~\ref{sec:direct} is more convenient for
+extracting matrices. Both formulas have enormous worst-case size.
+For example, for the $m=n$ term at $(4,1)$, the initial degree is 12.
+After two steps the degree is $180300$ and the height parameter has
+$320808$ bits. The next height has over $10^{11}$ bits, with 269
+further steps. We do not use this calculation to infer the value 11.
+
+\subsection{Scope and antecedents}
+Real polynomial feasibility for fixed inputs was already decidable.
+Collins's projection \cite{Collins} and quantitative bounds on real
+solutions \cite{JKM,BasuRoy,JPT} supply relevant precedent.
+In particular, a small positive scalar in a quantified semialgebraic
+problem can be controlled by elimination. Our contribution is the
+specified all-integer formula, the proof that this particular finite
+incidence problem captures both players with stated constants, and
+the accompanying formal verification. No regularity of an optimizing
+kernel or a genericity assumption on the signals is needed. The proof
+uses the integer projection and delineation results in Tau Ceti
+\cite{TC}. We make no claim that the large valuation in
+Theorem~\ref{thm:main} simplifies to a short congruence in $d,r$.
+
+The explicit systems in Section~\ref{sec:smallinteger} have small entries.
+Their counts already follow from earlier results, in some cases by
+combining manuscripts. Section~\ref{sec:prior} records the provenance.
+Section~\ref{sec:bands} gives a structural rank-one theorem, and
+Section~\ref{sec:seven} gives the rank-two saving in size seven
+by permuting rows and columns. Section~\ref{sec:three} uses the
+same argument with a repeating pattern for all the corank-three
+savings. The classification by the integer $Z$ is independent of these
+examples and all topological bounds used for comparison.
+
+\section{From matrices to a compact problem}\label{sec:compact}
+
+For a positive integer $c\le d$ let $M(d,c)$ be the greatest dimension
+of a real vector subspace $W$ of $d$-square matrices such that
+$\rank X\ge d-c+1$ for every nonzero $X\in W$. Existence of a maximum
+follows from finite dimensionality and the zero subspace.
+
+\begin{lemma}[Kernel criterion]\label{lem:kernel}
+A linear map is injective on $\calM_{d,r}$ exactly when its kernel
+contains no nonzero matrix of rank at most $2r$. Consequently
+\[
+ \mR(d,r)=
+ \begin{cases}
+ d^2-M(d,d-2r),&d>2r,\\
+ d^2,&d=2r .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+A difference of two rank-at-most-$r$ matrices has rank at most $2r$.
+Conversely, factor a matrix of rank at most $2r$ as $LR$ through
+$\R^{2r}$, padding with zeros. Partition the inner dimension into two
+groups of size $r$. Then $LR=L_1R_1-(-L_2R_2)$ realizes the required
+difference. Apply linearity, as in \cite{ENP,Xu}. A kernel of dimension
+$h$ requires at least $d^2-h$ coordinates by rank-nullity. A basis of
+its annihilator realizes equality, since each functional has a unique
+trace-pairing matrix, obtained by evaluating it on the matrix units.
+If $d=2r$ the forbidden cone is the entire ambient space.
+\end{proof}
+
+Every rank-$k$ matrix has a nonzero $k$-minor, and the criterion
+$\FF_k(X)>0\iff\rank X\ge k$ holds even when $k>d$.
+Define, for a tuple $A=(A_1,\ldots,A_m)$,
+\begin{equation}\label{eq:energy}
+ E_m(A,X)= C(X)+\sum_{j=1}^m\inner{A_j}{X}^{2}.
+\end{equation}
+We say a vector or array is in the box if all its coordinates are in
+$[-1,1]$. A real system of length $m$ exists precisely when
+\begin{equation}\label{eq:game}
+       \exists A\text{ in the box}\quad
+       \forall X\text{ in the box}\quad E_m(A,X)>0.
+\end{equation}
+Indeed, multiply all measurements by a common positive constant to
+put them in the box. A nonzero forbidden kernel element can be divided
+by its Frobenius norm. The resulting unit matrix is in the box and
+makes \eqref{eq:energy} zero. Each summand is nonnegative, so every
+zero arises this way. This argument retains all ranks below $k$, including
+singular points of the determinantal variety.
+
+\section{Explicit separation for two blocks of variables}\label{sec:sep}
+
+Write $I=[-1,1]$. Say that an integer polynomial has budget $(D,H)$
+if it is a sum of at most $H$ signed monomials of degree at most $D$,
+allowing repetitions and the empty product. This is equivalent to a
+degree and coefficient $\ell^1$ bound, with the zero polynomial allowed.
+From the expansion into signed words we have
+\begin{equation}\label{eq:lip}
+ |p(z)|\le H,\qquad |p(z)-p(z')|\le DH\norm{z-z'}_\infty
+ \quad(z,z'\text{ in the box}).
+\end{equation}
+For the second bound replace factors one at a time. Each other factor
+has absolute value at most one.
+
+\begin{lemma}[One projection]\label{lem:projection}
+Suppose all members of a finite family of integer polynomials have
+budget $(u,v)$. Their Collins projection in one variable has budget
+$\mathcal T(u,v)$, member by member.
+\end{lemma}
+\begin{proof}
+Use all truncations of each polynomial in the first variable. Retain
+their coefficients and all principal subresultant coefficients for a
+truncation with its derivative and for pairs of truncations. Take every
+index from zero through the smaller of the actual degrees. Splitting
+off one variable assigns each word to a single coefficient. Hence a
+coefficient of any truncation has budget $(u,v)$, and a coefficient
+of its derivative has budget at most $(u,(u+1)v+1)$. Each principal
+subresultant is a determinant of size $s\le2u$ with entries among
+these coefficients and zero. By Leibniz expansion the bounds are
+$su$ and $s!((u+1)v+1)^s$, also valid for $s=0$. The update
+\eqref{eq:update} dominates these and the original coefficient bounds.
+\end{proof}
+
+\begin{theorem}[Separation]\label{thm:sep}
+Let $p$ in $a+e$ variables have budget $(D,H)$. If some $u\in I^a$
+satisfies $p(u,v)>0$ for all $v\in I^e$, there is $u'\in I^a$ with
+\[
+                 p(u',v)>1/L(a,e,D,H)\qquad(v\in I^e).
+\]
+\end{theorem}
+
+\begin{proof}
+Keep a single free scalar $t$. Consider
+\[
+        W(t) \ \Longleftrightarrow\
+        \exists u\in I^a\ \forall v\in I^e,\quad p(u,v)>t.
+\]
+Start with $p-t$ and the coordinate tests $z_i^2-1$, of common budget
+$(D+2,H+2)$. Project out $v$ first, then $u$. Lemma~\ref{lem:projection}
+gives a univariate family of budget $(u_*,v_*)=\mathcal T^{a+e}(D+2,H+2)$.
+
+We spell out the truth-invariance argument, since both quantifiers
+matter. Use the Collins delineability theorem \cite{Collins,TC} with
+the projection described in Lemma~\ref{lem:projection}. Over a connected
+base on which the projection has invariant signs, the lifted cylinder
+has a stack of continuous root sections and intervening sectors. These
+are connected, project onto the entire base, and have constant signs
+for the original polynomials. The version used here includes nullified
+polynomials. If a predicate is constant on each cell, existence in a
+fiber is constant on the base. Indeed any witness lies on a cell
+meeting every other fiber. Negation then handles the universal quantifier.
+Induction gives constancy of $W$ on each connected set of invariant
+univariate signs. Box membership is included in the sign conditions,
+and the quantified variables range over the full line in this lifting
+argument. Integer projection agrees with real projection after embedding
+coefficients, since injection preserves the formal degrees of each
+truncation and derivative.
+
+Write $L=(u_*+1)v_*+2$. Every nonzero final polynomial
+$q(t)=\sum_{j=h}^{u_*}a_jt^j$ with $a_h\ne0$ has no zero in
+$(0,1/L]$. A zero there would give
+\[
+      1\le |a_h|\le t\sum_{j>h}|a_j|\le t(u_*+1)v_*<1.
+\]
+The zero polynomial has constant sign as well. By compactness of
+$I^e$, $W(0)$ implies $W(t)$ at some $0<t\le1/L$, using half the
+positive minimum or $1/L$, whichever is smaller. Sign invariance
+on this interval implies $W(1/L)$.
+\end{proof}
+
+Equation~\eqref{eq:energy} has budget \eqref{eq:caps}. Indeed its
+normalization and measurement terms require at most $(n+1)^2$ and
+$mn^2$ words of degree at most four. There are $(d)_k^2$ ordered
+minors, and each square contributes at most $(k!)^2$ words of degree
+$2k$. Thus Theorem~\ref{thm:sep} applies to \eqref{eq:game} with the
+explicit constant $L_m$.
+
+\section{An exact finite cover}\label{sec:proof}
+
+\begin{lemma}\label{lem:cover}
+For $0\le m\le n$, a real uniform system of length $m$ exists if and
+only if $m$ vertices of $U$, allowing repetitions, cover $V$.
+Every such list is itself a uniform system.
+\end{lemma}
+\begin{proof}
+Put $\tau=1/(2S)$. Each point of the box can be rounded coordinatewise
+to the grid $U/N$ with error at most $1/N$ in sup norm, by rounding
+$Nz+N$ down in each coordinate. By \eqref{eq:lip}, rounding either the
+whole measurement list or the input changes $E_m$ by at most
+\[
+              DH_m/N\le DH_n/N<\tau .
+\]
+Let $x_1,\ldots,x_m$ cover $V$. At every grid input $y/N$ either
+$C(y/N)>\tau$ or, by \eqref{eq:edge}, a squared measurement using
+$x_i/N$ exceeds $\tau$. Hence $E_m$ is strictly positive for every
+real input in the box by rounding the input. Common rescaling of the
+rows by $N$ preserves injectivity.
+
+Conversely suppose a system exists. By Theorem~\ref{thm:sep} there
+is one for which $E_m>1/L_m$ throughout the input box. Round its
+coefficients to $x_i/N$. If $y\in V$ were missed, the rounded energy
+at $y/N$ would be at most $(m+1)\tau$. Before rounding it would then
+be less than $(m+2)\tau$. But $S\ge(m+2)L_m$ by \eqref{eq:SN}.
+This contradicts the chosen lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The least cover size is at most $\mR(d,r)$ by taking a system of that
+length, using $\mR(d,r)\le n$, and deleting repetitions after
+Lemma~\ref{lem:cover}. Any cover of size at most $n$ yields measurements
+of that length by the same lemma. Larger covers cannot improve the
+minimum. This proves equality of the two integers.
+
+Let $\mathcal C$ be the family of all covering subsets of $U$. For
+each fixed $T$, expand $(1+B)^{a(T)}$ by choosing a subset of the
+vertices that miss $T$. Interchanging the finite sums gives
+\[
+ Z=\sum_{P\subseteq U} B^{|P|}
+          \sum_{T\subseteq V\setminus\Gamma(P)}(-1)^{|T|}
+   =\sum_{P\in\mathcal C} B^{|P|},
+\]
+where $\Gamma(P)$ is the union of the neighborhoods. The inner sum
+is zero if any vertex remains uncovered and one otherwise. Thus $Z>0$.
+If the minimum size is $h$, its coefficient in this base-$B$ expansion
+is between $1$ and $2^{|U|}<B$. Consequently $B^h\mid Z$ and
+$B^{h+1}\nmid Z$. This proves the valuation formula and the stated
+divisibility test. A smaller system would give a smaller cover, so
+its failure is witnessed by an actual collision by Lemma~\ref{lem:kernel}.
+\end{proof}
+
+
+\section{Extraction and rational pencils}\label{sec:direct}
+
+There is a second, direct way to find the matrices. At length $m$
+put $N_m=2L_m(DH_m+1)$ and let $I_m=I\cap N_m^{-1}\Z$. Compute the bit
+\[
+ q_m=\max_{A\in I_m^{mn}}\ \min_{X\in I_m^{n}}
+      {\bf1}\{2L_m E_m(A,X)>1\}.
+\]
+All these comparisons are rational. We have
+\[
+                  \mR(d,r)=\sum_{m=0}^{n-1}(1-q_m).
+\]
+Indeed, a successful grid system works over the reals by rounding the
+input at cost less than $1/(2L_m)$. If any real system works, separation
+and rounding the measurements give a successful grid system. Appending
+zero measurements preserves success. The failed indices therefore form
+the initial interval of length $\mR(d,r)$. At that length, including
+when it equals $n$, take the first successful array in lexicographic
+order and multiply it by $N_m$. This also bounds the absolute value
+of each integer entry by $N_m$.
+
+For a fixed candidate, the soundness direction works with any positive
+integer in place of $L_m$, provided the grid is changed accordingly.
+One can check an upper bound using a much smaller margin denominator if
+the particular system permits it. Failure of such a check at a smaller
+denominator gives no lower bound.
+
+\begin{theorem}[Rational bases with a uniform margin]\label{thm:pencil}
+Let $1\le c\le d$, $j=d-c+1$, and suppose dimension $t$ is attained
+in the definition of $M(d,c)$. Put
+\begin{align*}
+ D'&=4+4j,& H'&=(t+1)^2+(d)_j^2(j!\,t^j)^2,\\
+ L'&=L(tn,t,D',H'),& N'&=2L'(D'H'+1).
+\end{align*}
+There are $t$ matrices $P_i$ with entries in $I\cap (N')^{-1}\Z$
+such that for every $x\in\R^t\setminus\{0\}$,
+\[
+ F_j\left(\sum_i x_i P_i\right)>
+       \frac{1}{2L'(j!)^2}\left(\sum_i x_i^2\right)^j .
+\]
+Conversely any such list spans an admissible space of dimension $t$.
+\end{theorem}
+\begin{proof}
+Scale a basis into the box. Apply Theorem~\ref{thm:sep} to
+\[
+ p(P,x)=(\norm{x}^2-1)^2+\FF_j\left(\sum_i x_i P_i\right).
+\]
+For each ordered minor there are at most $j!\,t^j$ signed terms of
+degree $2j$ in both groups together, giving the stated budget. The
+initial basis has positive score on the whole box, by the rank
+condition when $x\ne0$ and the first summand at zero. Round the
+improved basis to the grid at cost less than $1/(2L')$. Evaluate on
+the unit sphere and use homogeneity and $\FF_j=(j!)^2 F_j$. In the
+reverse direction the inequality simultaneously excludes linear
+dependence and every nonzero matrix below the required rank.
+\end{proof}
+
+For any given pencil, positivity of $F_j$ off the origin is equivalent
+to a lower bound $\varepsilon\norm{x}^{2j}$ with rational
+$\varepsilon>0$. Minimize on the unit sphere and use density of the
+rationals, treating $t=0$ separately. This also explains qualitatively
+why a rational perturbation works. Theorem~\ref{thm:pencil} controls
+the denominator for some basis in each attainable dimension. It does
+not assert that the original real subspace is defined over $\Q$.
+
+\section{Smaller constructions and a reflection principle}
+
+For reference, $2dr\le\mR(d,r)\le b$. For the lower bound restrict to
+matrices supported in the first $2r$ columns. For the upper bound use
+diagonal interpolation, cf.\ \cite{H1,YW}. On the diagonal of offset
+$h=\text{column}-\text{row}$ take values of a polynomial of degree
+less than $\ell=\max(c-|h|,0)$ at consecutive integers, using zero if
+$\ell=0$. Its first $\ell$ values are free, giving $c^2$ parameters in
+the leading $c$-square. A nonzero diagonal has at least $d-c+1$ nonzero
+values. On the largest occupied offset the corresponding rows and
+columns give a lower triangular submatrix with nonzero diagonal. Use
+as measurements the entries outside the leading square minus their
+interpolations. At $d=2r+1$, a nonsingular pencil of dimension two would
+give a nonvanishing odd determinant on a circle. The identity line
+therefore yields the exact answer $d^2-1$.
+
+\subsection{Designs and transport}
+Call a real linear pencil $D(x)$ of order $h$ on $p$ variables a
+design if $D(x)^\top D(x)=\norm{x}^2 I_h$. For $h=16^\alpha 2^\beta s$,
+$0\le\beta<4$, $s$ odd, one can take $p=\rho(h)=8\alpha+2^\beta$.
+The optimality of this value for nonsingular subspaces is classical
+\cite{ALP}. Only existence is needed here. Start with multiplication
+in the real, complex, quaternion or octonion normed algebra of dimension
+$2^\beta$. For designs $A,B$ of orders $e,f$ respectively form
+\[
+ \begin{pmatrix}
+  A(x)\otimes I_f & I_e\otimes B(y)\\
+  -I_e\otimes B(y)^\top & A(x)^\top\otimes I_f
+ \end{pmatrix}.
+\]
+The factors on different indices commute, giving the design identity
+by multiplication. Join with the octonion seed $\alpha$ times and
+tensor with $I_s$. The signed arrays use only zero and signed coordinates.
+Mark one positive occurrence per coordinate, read the associated entries
+of an input as $x$, and measure the discrepancies at the remaining
+positions. This gives $h^2-p$ signed measurements. Cauchy--Binet gives
+the exact radial certificate $F_j(D(x))=\binom hj\norm{x}^{2j}$ by
+summing the diagonal entries of the compound Gram matrix.
+
+Cropping by $l$ rows and columns loses at most $2l$ in rank. Zero
+padding preserves rank. Also two pencils on the same parameter vector
+can be combined diagonally. Thus, for valid thresholds,
+\[
+ \begin{split}
+ M(d,c)&\le M(e,a)\qquad(c+|d-e|\le a\le e),\\
+ \min\{M(d,c),M(e,a)\}&\le M(d+e,c+a-1).
+ \end{split}
+\]
+For the second assertion restrict both pencils to the smaller parameter
+count and add the ranks. In particular, if $|h-d|<c$ and $\rho(h)>c^2$
+then $\mR(d,r)<b$. These rules appear in related forms in \cite{YW}.
+
+\subsection{Reflection}
+Yang and Wang \cite[Section~7.3]{YW} observe that feasibility of a
+fixed dimension is eventually periodic by block extension. One can
+also relate opposite residues by a linear construction.
+
+\begin{theorem}[Reflection]\label{thm:reflect}
+Suppose there is a design of order $h$ in $p\ge1$ variables.
+If $p\le M(d,c)$, $h\ge dp$ and $c\le h-d$, then
+\[
+                         p\le M(h-d,c).
+\]
+In fact the reflected pencil has no larger nullity at each nonzero
+parameter. For fixed $p,c,h$ with $h>0$, the predicate $p\le M(d,c)$
+eventually depends only on $d\bmod h$ up to sign.
+\end{theorem}
+
+\begin{proof}
+Write $D(x)=\sum_{i=1}^p x_i D_i$. There are vectors $g_1,\ldots,g_d$
+for which the $dp$ columns $D_i g_j$ are independent. Use the Flanders--Atkinson argument
+\cite[Lemma~2.3]{Flanders}. Let $A$
+be a matrix of these columns of maximum possible rank, and let $B$
+be any other such matrix. If $0\ne z\in\ker A$, then $Bz$ belongs to
+the image of $A+tB$ for every nonzero $t$, since $(A+tB)z=tBz$.
+By closedness of the rank bound applied to $[A+tB\mid Bz]$, we get
+$Bz\in\operatorname{im}A$. Varying just one vector of $B$ corresponding
+to a nonzero block $z_j$ produces every possible $Bz$, since $D(z_j)$
+is invertible. This forces $A$ to have rank $h$, contradicting
+$\rank A<dp\le h$.
+
+Take a witnessing pencil $P(x)=\sum x_i P_i$ of order $d$.
+Writing $G$ for the matrix of the $g_j$, choose $Q$ sending the
+columns $D_i g_j$ to $P_i e_j$. Hence $QD(x)G=P(x)$ and $G$ is
+injective. Choose an injection $J\colon\R^{h-d}\to\ker Q$ and a
+quotient map $R\colon\R^h\to\R^{h-d}$ with kernel $\operatorname{im}G$.
+Use the pencil
+\[
+                          R D(x)^\top J.
+\]
+For $x\ne0$, if $v$ belongs to its kernel then $D(x)^\top Jv=Gu$ for
+a unique $u$. This assignment is linear and injective. Multiplication
+by $QD(x)$ gives $P(x)u=\norm{x}^2 QJv=0$, proving the comparison.
+
+For each residue modulo $h$ having a witness, fix the least witnessing
+size $a\ge c$. Every sufficiently large $b\equiv-a\bmod h$ then works
+by reflecting across the direct sum of $(a+b)/h$ copies of the design.
+Take the maximum cutoff over the finitely many residues. Opposite
+large residues have identical feasibility, and two sizes in the same
+residue may be compared through a third in the opposite one.
+\end{proof}
+
+For example, the size-six pencil below and a seventeen-variable
+design of order $256$ give $M(256s\pm6,4)\ge17$ for $s\ge1$.
+These numerical inequalities are also covered by \cite{YW}. The
+reflection gives a way to transport a specified linear pencil. The
+eventual symmetry alone gives no effective onset of periodicity.
+
+\input{code/examples/explicit.tex}
+
+\subsection{A sharp test for the first pencil}
+For the particular five-parameter choice in size four we can do better
+than the rational margin $2$. Keep its $P,Q,z$, and let $T=P+Q$.
+For any real $u$ the same identity yields
+\begin{align*}
+ F_3-(4-144u^2-128u^3)T^3
+  ={}&\bigl((144+128u)T+64Q\bigr)(Q-uT)^2\\
+     &+32(6u^2+9u-1)QT^2+64z^2QT .
+\end{align*}
+Put $a=(\sqrt{105}-9)/12$. The middle term vanishes at $u=a$.
+Equality holds for $z=0$, $T=1$, $Q=a$. The largest possible
+coefficient for this pencil is therefore
+\[
+                4-144a^2-128a^3=82-70\sqrt{105}/9.
+\]
+Rounding $a$ upwards to a dyadic $u$ also gives a rational weighted
+sum of squares. The supplied certificate uses the upper endpoint after
+96 bisections, giving an error below $10^{-27}$. The two Gram blocks
+on $(P,Q)$, weighted by $P$ and $Q$, are
+\[
+ (144+128u)vv^\top,\qquad
+ (208+128u)vv^\top+32(6u^2+9u-1)ee^\top
+\]
+with $v=(-u,1-u)^\top$ and $e=(1,1)^\top$. The term $64z^2QT$ is
+separate. This example permits exact semidefinite optimization without
+a floating point solver.
+
+\input{research/bands.tex}
+\input{research/projection.tex}
+\input{research/corank.tex}
+
+\section{Comparison with earlier results}\label{sec:prior}
+
+This section records conventional mathematical deductions, independent
+of the proof of Theorem~\ref{thm:main}. The accompanying literature log
+gives an extended audit and links to the specific source files. The
+dates matter because the September entry in \cite{NLA} predates
+\cite{YW}, and a separate manuscript \cite{Index} survives in an
+archive outside the reviewed continuation.
+
+\subsection{Complex geometry and parity}
+Assume $c>0$. Over $\C$ the projective rank-at-most-$2r$ locus has
+codimension $c^2$. Indeed, on a chart with an invertible $2r$-square
+block, the remaining $c$-square block is determined by the Schur
+complement. The lower ranks have smaller dimension, by the same
+argument, and are limits of matrices of rank $2r$. The projective
+dimension theorem forces intersection with every projective
+$c^2$-plane. Diagonal interpolation works over $\C$ too. This proves
+the complex threshold $b$, using complex-linear measurements
+\cite{Xu}. Over $\R$, conjugate pairs can account for all points in
+a transverse section. The degree \cite{FK,NZ} is
+\[
+ \Delta(d,c)=\prod_{i=0}^{c-1}\prod_{j=0}^{c-1}\frac{d+j-i}{c+j-i}
+   =\prod_{i=0}^{c-1}\frac{(d+i)!\,i!}{(d-c+i)!(c+i)!}.
+\]
+For odd degree a generic real projective $c^2$-plane contains a real
+point of the variety. Such transverse planes are dense in the real
+Grassmannian since the generic complex condition is Zariski open and
+the real charts are Zariski dense. Arbitrary planes follow by compactness
+of real projective space, giving $\mR=b$.
+
+For dyadic $q=1,2,4,\ldots$ set $\tau_q(x)=\operatorname{dist}(x,2q\Z)$.
+Then \cite[Lemma~2.4]{YW}
+\[
+ v=\nuu\Delta(d,c)=
+        \sum_q\max\{\tau_q(c)-\tau_q(d),0\}.
+\]
+To see this, count the pairs $i,j$ in the degree product with
+$i-j$ congruent to $d$ modulo $2q$ and subtract the count for $c$.
+For $c=2qg+\sigma$ with $0\le\sigma<2q$, each residue has multiplicity
+$g$ plus the indicator of the first $\sigma$ residues. The constant
+and linear terms cancel, leaving the difference of overlaps. At
+shift $x\in[0,2q)$ the overlap is
+$(\sigma-x)_++(\sigma+x-2q)_+$, where $y_+=\max(y,0)$. This gives the
+summand. In particular doubling both arguments doubles the valuation.
+If $P_c$ is the least power of two at least $c$, then
+$v=0$ precisely for $d\equiv\pm c\bmod 2P_c$ \cite{Rees,NZ}.
+Indeed vanishing at $q=P_c$ and, for $P_c>1$, at $q=P_c/2$ forces
+$\tau_{P_c}(d)=c$. This equality suffices by the nested periods.
+
+\subsection{What the December result adds}
+For even $d,c$ Yang and Wang \cite[Theorems~1.1 and 5.1]{YW} give
+\[
+              c^2+{\bf1}_{v>0}\le M(d,c)\le c^2+v .
+\]
+Thus in even size strict improvement is equivalent to even degree.
+The lower estimate on $M$ here produces real linear spaces. In the
+mixed part of their construction, one normalizes scale and also one
+circle phase before applying a dimension count in coefficient space.
+The second normalization is essential for gaining one dimension.
+For odd $d,c$, their Theorem~1.3 gives the parity criterion at
+sufficiently large $d$ for each \emph{fixed} $c$. It does not give
+an onset applicable to the smallest cases in size seven.
+Their opposite-parity and valuation-one statements cannot be applied
+directly since $d-c=2r$. A continuous odd map on the unit link, or a
+choice of independent continuous sections on a Grassmannian, is a
+different condition from a fixed linear measurement map
+\cite{H2}. Neither relaxation is used for sufficiency here.
+
+For $d=2l$, $c=2s$, set $u=\nuu\Delta(l,s)=v/2$. The earlier
+index bound \cite[Theorem~1.1]{Index}, expressed using the degree, gives
+\begin{equation}\label{eq:index}
+               M(2l,2s)\le c^2+2u-(u\bmod2).
+\end{equation}
+We include some details of the translation. Restrict an admissible
+space to the complementary bundle $Q$ on $\Gr_{2r}(\R^{2l})$.
+Restriction is injective at every fiber, since vanishing on a
+$2s$-plane is forbidden. The residual bundle in $2lQ$ has rank
+$t=4ls-M$. The spin$^c$ index in \cite{Index} has the form
+$2^{\lfloor t/2\rfloor}J$ and must be integral, and even for
+$t\equiv2\bmod4$ by the half-spin splitting. Write $p(i)$ for the
+binary digit sum, $P(m)=\sum_{i<m}p(i)$, $S(m)=P(l)-P(l-m)-P(m)$.
+The determinant calculation there gives
+\[
+ -\nuu J=2rs+r-(r\bmod2)-S(\lceil r/2\rceil)-S(\lfloor r/2\rfloor).
+\]
+Legendre's formula gives $u=2P(l)-P(r)-P(2l-r)+s$.
+Separating even and odd summands in $P$ reduces the displayed
+exponent to $2rs-u$. Thus $t\ge4rs-2u$, with equality impossible
+for odd $u$. This gives \eqref{eq:index}. The verification notes
+expand this check, including the characteristic class hypotheses.
+
+Consequently $u=1$ gives $\mR=b-1$. By \cite[Corollary~2.5(c)]{YW}
+at \emph{half size}, this condition holds precisely for $s$ a power
+of two and $l\equiv\pm(s+1)\bmod 4s$. At rank one this includes
+$d=2^j+2$ for $j\ge1$, with $\mR=4d-5$.
+The following counts are consequences of earlier arguments. The
+last column lists only sufficiency results from our separate small
+constructions in Lean. The numerical lower bounds in the middle
+columns are conventional.
+
+\begin{center}
+\begin{tabular}{@{}rrrrlcl@{}}
+\toprule
+$d$ & $r$ & $b$ & $v$ & Prior sources & $\mR$ & Lean upper bound\\
+\midrule
+4 & 1 & 12 & 2 & \cite{Xu,H1} & 11 & 11\\
+6 & 1 & 20 & 2 & \cite{H2,YW} & 19 & 19\\
+8 & 3 & 60 & 4 & \cite{ALP,Causin} & 56 & 56\\
+10 & 1 & 36 & 2 & \cite{H2,YW} & 35 & 35\\
+10 & 3 & 84 & 2 & \cite{Index,YW} & 83 & 84\\
+12 & 5 & 140 & 2 & \cite{Index} & 139 & 139\\
+16 & 7 & 252 & 6 & \cite{Index} & 247 & 247\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Compared with the archived bounds table through $d=32$, the December
+construction gives seven additional matching counts when combined
+with the earlier obstructions. In $(d,r,\mR)$ notation they are
+$(6,1,19)$, $(10,1,35)$, $(10,3,83)$, $(18,1,67)$, $(22,7,419)$,
+$(22,9,467)$ and $(26,11,659)$. The two counts $139$ and $247$ are
+already explicit in \cite{Index}. For example at $c=2$ the index has
+$|J|=d/2^{d-1}$. Hypothetical kernel dimensions six and ten in sizes
+twelve and sixteen would give $t=18,22$ and absolute indices $3,1$,
+respectively, violating evenness. The unsigned archive is a separate
+source from Holden's two reviewed submissions.
+
+An earlier explicit size-six solution by Abdul-Hadi \cite{AH} also
+uses a traceless Hermitian matrix plus an imaginary scalar for the
+complex-linear part. Its antilinear part differs from the one in
+Section~\ref{sec:smallinteger}. We make no claim to the first explicit
+system or to inequivalence of the two pencils.
+Kim \cite{Kim} reports the same numerical criterion as
+Corollary~\ref{cor:rankone} for complex phase retrieval.
+That problem uses Hermitian inputs. The real forms differ, and the
+natural map $X\mapsto X+X^\top+\mathrm i(X-X^\top)$ sends
+$E_{12}+E_{34}$ from rank two to rank four. Our proof is independent
+of that manuscript.
+
+The accompanying table compares all 256 pairs through size 32.
+Its listed earlier rules give 79 singleton intervals. They leave
+$19$--$24$ for $(7,1)$ and $32$--$40$ for $(7,2)$. The separate
+rectangular argument in the notes raises the latter lower endpoint
+to $33$, subject to the topological inputs stated there. These
+intervals describe the earlier bounds only. With the signed bands
+and the new incidence calculations the resulting intervals are
+$19$--$23$ for $(7,1)$ and $33$--$39$ for $(7,2)$. We have not
+evaluated \eqref{eq:z} in these cases.
+
+\section{Verification and limits}
+
+The Lean~4 development uses Mathlib and Tau Ceti \cite{Mathlib,TC}.
+The main declarations are \code{RA17.Graph.two\_adic\_formula},
+\code{RA17.trace\_classification} and \code{RA17.strict\_gain}.
+The first identifies the valuation with the real minimum. The second
+states the integer construction and the universal real obstruction
+with each trace equality written out. The third verifies the strict
+comparison with $4dr-4r^2$ when $2r\le d$. The finite operations in
+the formula use natural numbers, integers and rational comparisons.
+Quantification over reals occurs in its specification and proof.
+
+The same project proves the separation theorem, the rational basis
+bound, the real interpolation construction, the design and reflection
+rules, the signed-band theorem in both parities and the two small
+integer pencils. It checks the sharp margin given
+above directly by polynomial algebra. The transitive declaration audit
+found only propositional extensionality, classical choice and quotient
+soundness. The archive contains pins, statements, logs, the dependency
+graph and instructions for independent proof-term replay with Nanoda.
+The proof of Theorem~\ref{thm:seven} is also verified in
+\code{RA17.Seven.mu\_seven\_two}. The auxiliary projection uses an
+automorphism result from Tau Ceti.
+The general corank-three construction, including the block joins,
+is verified in \code{RA17.C3.corank\_three\_gain}.
+Neither the complex dimension theorem nor the specialized index,
+cohomology and general-position results in Section~\ref{sec:prior}
+are formalized here. In particular the specialized numerical
+optimality claims in that section are conventional deductions.
+The general formula does not use those claims.
+
+Independent exact-arithmetic programs verify the example data and
+rational Gram identities. Exploratory experiments at $(7,1)$ and
+$(7,2)$ produced positive scores on sampled directions. After
+rounding, both candidates admitted forbidden matrices, certified by
+rational contraction bounds in kernel charts. The negative examples
+exclude only those particular candidates. Numerical searches, these
+contraction calculations and the parsing of data files are outside
+the formal proof.
+
+The finite formula settles the count in the sense of an effective
+arithmetic classification. A practically evaluable general rule, or
+a description of all optimal spaces up to equivalence, would provide
+further information. No claim of priority for general real elimination,
+odd-degree arguments, or the earlier numerical counts is intended.
+
+\section*{Declaration of AI assistance}
+
+GPT-6, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, the computational experiments and the accompanying
+research notes. Additional Codex agents assisted with the literature
+search, constructions and proof review. The local review was AI-assisted.
+No external peer review is implied.
+
+\begin{thebibliography}{99}
+
+\bibitem{AH} N. Abdul-Hadi,
+\emph{Nineteen measurements for rank-one recovery in real six-by-six matrices},
+\href{https://github.com/nazeeh111/open-mathematics/blob/bc3d93b0dacf2fa79e81b421196528bcef7e21e7/problems/38-rank-one-recovery/verification.tex}{repository manuscript}, December 12, 2026.
+
+\bibitem{Kim} M. Kim,
+\emph{Complex phase retrieval with $4d-5$ measurements},
+\href{https://github.com/rkka02/phase-retrieval-4d-5/blob/c7a0b4532cc65ea14b5bff02cc4a3dd5ac94f97a/paper/main.tex}{repository manuscript}, August 2026.
+
+\bibitem{ALP}
+J.~F. Adams, P.~D. Lax and R.~S. Phillips,
+\emph{On matrices whose real linear combinations are nonsingular},
+Proc. Amer. Math. Soc. \textbf{16} (1965), 318--322.
+\href{https://doi.org/10.2307/2033871}{Article} and
+\href{https://doi.org/10.1090/S0002-9939-1966-0201460-1}{correction}.
+
+\bibitem{BasuRoy}
+S.~Basu and M.-F. Roy,
+\emph{Bounding the radii of balls meeting every connected component of
+semi-algebraic sets}, J. Symbolic Comput. \textbf{45} (2010), 1270--1279.
+\href{https://doi.org/10.1016/j.jsc.2010.06.009}{DOI}.
+
+\bibitem{Causin}
+A.~Causin, \emph{On the dimension of some real, bounded rank, matrix
+spaces}, \href{https://arxiv.org/abs/0911.1810}{arXiv:0911.1810}.
+
+\bibitem{Collins}
+G.~E. Collins,
+\emph{Quantifier elimination for real closed fields by cylindrical
+algebraic decomposition}, Lecture Notes in Computer Science \textbf{33}
+(1975), 134--183.
+\href{https://doi.org/10.1007/3-540-07407-4_17}{DOI}.
+
+\bibitem{ENP}
+Y.~C. Eldar, D.~Needell and Y.~Plan, \emph{Uniqueness conditions for
+low-rank matrix recovery}, Appl. Comput. Harmon. Anal. (2012).
+\href{https://doi.org/10.1016/j.acha.2012.04.002}{DOI}.
+
+\bibitem{FK}
+S.~Friedland and C.~Krattenthaler, \emph{2-adic valuations of certain
+ratios of products of factorials and applications},
+\href{https://arxiv.org/abs/math/0508498}{arXiv:math/0508498}.
+
+\bibitem{FS}
+M.~A. Forbes and A.~Shpilka, \emph{On identity testing of tensors, low-rank
+recovery and compressed sensing}, Construction~5.7 and Theorem~5.8,
+\href{https://arxiv.org/abs/1111.0663}{arXiv:1111.0663}.
+
+\bibitem{GS}
+D.~Glassbrenner and K.~E. Smith, \emph{Sparse systems of parameters for
+determinantal varieties}, \href{https://sites.lsa.umich.edu/kesmith/wp-content/uploads/sites/1309/2024/07/NCjan.pdf}{Theorem~5.2}.
+
+\bibitem{GR}
+E.~Gorla and A.~Ravagnani, \emph{Subspace codes from Ferrers diagrams},
+Theorem~32, \href{https://arxiv.org/abs/1405.2736}{arXiv:1405.2736}.
+
+\bibitem{H1}
+S.~Holden, \emph{Exact cases and certified bounds}, RA-17,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/references/holden-ra17-2026-09-12}{September 12, 2026 submission}.
+
+\bibitem{H2}
+S.~Holden, \emph{Linear recovery and its topological relaxation}, RA-17,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/references/holden-ra17-continuation-2026-09-13}{September 13, 2026 continuation}.
+
+\bibitem{Index}
+Unsigned manuscript, \emph{Index obstructions and exact corank-one
+cases for RA-17}, preserved as the index manuscript inside
+the \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/957c36750778d0414bdaab6ee0b92d6db7396253/references/holden-ra17-continuation-2026-09-13/prior/RA17_extended_partial_resolution.zip}{prior archive} of \cite{H2}.
+
+\bibitem{JPT}
+G.~Jeronimo, D.~Perrucci and E.~Tsigaridas, \emph{On the minimum of a
+polynomial function on a basic closed semialgebraic set and applications},
+SIAM J. Optim. \textbf{23} (2013), 241--255.
+\href{https://doi.org/10.1137/110857751}{DOI}.
+
+\bibitem{JKM}
+P.~Jungeblut, L.~Kleist and T.~Miltzow, \emph{The complexity of the
+Hausdorff distance}, LIPIcs \textbf{224} (2022), 48:1--48:17.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2022.48}{DOI}.
+
+\bibitem{Mathlib}
+The Mathlib Community,
+\href{https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8}{\emph{Mathlib for Lean 4}}, revision \code{31ce06eaadf4}.
+
+\bibitem{NZ}
+A.~Neri and F.~Zullo, \emph{Rank-metric codes over arbitrary fields},
+\href{https://arxiv.org/abs/2601.15464}{arXiv:2601.15464}.
+
+\bibitem{NLA}
+OpenProblemsInNLA, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/randomized-and-low-rank-approximation/RA-17/README.md}{\emph{RA-17}}, problem statement,
+audit and partial solutions, accessed December 29, 2026.
+
+\bibitem{Rees}
+E.~G. Rees, \emph{Linear spaces of real matrices of large rank},
+Proc. Roy. Soc. Edinburgh Sect. A (1996).
+\href{https://doi.org/10.1017/S030821050003064X}{DOI}.
+
+\bibitem{Flanders}
+C.~de Seguins Pazzis, \emph{Local linear dependence seen through duality I},
+Lemma~2.3, \href{https://arxiv.org/abs/1306.1845}{arXiv:1306.1845}.
+
+\bibitem{TC}
+Tau Ceti Project,
+\href{https://github.com/TauCetiProject/TauCeti/tree/e0e414ce57522ba17560057ad0d7f2edab91bf0c}{\emph{Tau Ceti}}, revision \code{e0e414ce5752}, in particular
+the integer projection and real delineation modules.
+
+\bibitem{Xu}
+Z.~Xu, \emph{The minimal measurement number for low-rank matrix recovery},
+Appl. Comput. Harmon. Anal. (2018).
+\href{https://doi.org/10.1016/j.acha.2017.01.005}{DOI}.
+
+\bibitem{XuSurvey}
+Z.~Xu, \emph{Signal recovery on algebraic varieties using linear samples},
+Problem~5.1, \href{https://arxiv.org/abs/2506.17572}{arXiv:2506.17572}.
+
+\bibitem{YW}
+W.~Yang and Y.~Wang, \emph{Real matrix spaces of high minimum rank at
+fixed corank}, \href{https://hexagonmath.org/2612.01101v1}{Hexagon
+2612.01101v1}, December 10, 2026.
+\end{thebibliography}
+\end{document}

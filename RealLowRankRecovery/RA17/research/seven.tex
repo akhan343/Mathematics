@@ -1,0 +1,186 @@
+\section{A circle action in size seven}\label{sec:seven}
+
+\begin{theorem}\label{thm:seven}
+There is a ten-dimensional real linear space of $7$-square matrices of
+minimum nonzero rank at least five. Thus $\mR(7,2)\le39$.
+\end{theorem}
+
+The proof uses the circle idea of \cite[Section~5]{YW} with five weights
+and a finite incidence count. This section is a conventional proof with
+a reproducible integer check, outside the Lean proof of the general formula.
+
+\begin{proof}
+Use the real form of $\C^7$ with coordinates indexed by $-3,\ldots,3$
+satisfying $v_{-j}=\overline{v_j}$. An operator preserving this form
+has $A_{-i,-j}=\overline{A_{ij}}$. Its complex rank equals its real
+rank on the real form by complexification. The parameters are
+$u,v\in\R$ and $z_1,\ldots,z_4\in\C$. Set
+\[
+ A_{ii}=a_i u+b_i v,\qquad
+ A_{ij}=c_{ij} z_{i-j}\quad(1\le i-j\le4),
+\]
+fill the opposite bands by conjugation and use zero elsewhere.
+Take $a_0,b_0$ real and impose the conjugation rule for the other
+diagonal coefficients. Choose all remaining free real coordinates of
+the coefficients, including real and imaginary parts, algebraically
+independent over $\Q$. This is possible by successive choices outside
+the algebraic closure of a countable field.
+
+Let $S\subseteq\{0,1,2,3,4\}$ record the occupied parameter groups,
+using $0$ for $(u,v)\ne(0,0)$. On support $\{0\}$ the six noncentral
+diagonal entries are nonzero by independence. For each singleton
+$\{s\}$ with $s>0$ the pattern has a matching of size six. Indeed the
+vertices ordered by residue modulo $s$ form paths with lengths in
+vertices $(7),(4,3),(3,2,2),(2,2,2,1)$ respectively. Pair consecutive
+vertices and use both orientations of each pair. The corresponding
+minor is a nonzero polynomial in independent entries at $z_s=1$,
+since the entries on opposite bands are invertible linear combinations
+over $\Q(i)$ of the free real coordinates. Scaling and conjugating by
+$\operatorname{diag}(e^{ij\theta})$ reduce any nonzero $z_s$ to one.
+This operation preserves rank and acts on each $z_j$ by the common
+scale and phase $e^{ij\theta}$.
+
+For mixed support normalize any occupied positive weight in this way.
+At most $2|S|-2$ real quantities remain. If $L$ entries of $A$ lie on
+the occupied bands, these $L$ entries have transcendence degree at
+least $L-(2|S|-2)$ over $\Q(i)$. Indeed over the field generated
+by the normalized parameters and their conjugates, those entries are
+$L$ independent linear forms in the original free coefficient
+coordinates. This follows on the diagonal by using any nonzero real
+parameter and on each other band by undoing the scale and conjugate
+pairing. If there are $D$ free coefficient
+coordinates, adjoining $D-L$ of them to the entries and normalized
+parameters recovers all $D$, proving the bound.
+
+On support $\{0,4\}$ the matrix splits into three full blocks of order
+two and a singleton. Each loss of one rank costs at least one degree
+of transcendence, by the determinant equation or vanishing of a whole
+block. Thus a loss of three is impossible. On $\{3,4\}$ every row
+connects to $i\pm3$ modulo seven, with nonzero entries. The kernel
+equations link successive coordinates with step six modulo seven.
+Hence the nullity is at most one.
+
+For every other mixed support, suppose the kernel contains a complex
+three-plane. Represent it by three basis columns, with seven row vectors
+$w_j\in\C^3$. Let $t$ count the nonzero vectors and $m$ their distinct
+projective points. Thus $3\le m\le t\le7$. Record the sets of points on
+all lines containing at least three of them. Any two sets intersect in
+at most one point and all are proper. Let $h$ be the sum of the two
+largest values of $|L'|-2$ for these sets $L'$, padding with zeros.
+
+The plane has transcendence degree at most $t+2m-9-h$ in normalized
+coordinates. Before normalization allow a scalar per nonzero row and
+two coordinates per point. Requiring $l$ points on one line costs
+$l-2$, since the line takes two coordinates and each point takes one
+more. The two savings add even when the lines share one point, since
+that point is then determined by the lines. To subtract nine, normalize
+three independent rows to the identity. Right multiplication by a
+matrix of nine fresh independent transcendentals gives another
+representative with the same incidences. Its three chosen rows recover
+the multiplier, so its transcendence degree is exactly nine greater.
+
+For each row $i$ let $r_i$ be the dimension spanned by the $w_j$ with
+$|i-j|\in S$. Vanishing on the plane imposes $r_i$ independent linear
+conditions on the entries of that row. Hence the transcendence degree
+of the $L$ entries is at most
+\[
+                 L-\sum_i r_i+t+2m-9-h .
+\]
+The following finite check gives $\sum_i r_i-t-2m+9+h\ge2|S|-1$,
+contradicting the lower bound.
+
+Label the rows in order, allowing zero, an existing point label, or
+the next unused label. For each $m=3,\ldots,7$ this gives respectively
+$1701,1050,266,28,1$ patterns. For each pattern enumerate subfamilies
+of all proper subsets of the labels of size at least three, accepting
+a new subset only if it meets each previous one in at most one point.
+There are respectively $1,5,31,352,8389$ families. Extra configurations
+that are unrealizable cause no problem. Compute $r_i$ by counting the
+distinct nonzero labels in row $i$'s support. Keep counts below three
+and replace larger counts, including three, by two if the set is
+contained in a recorded line, and by three otherwise.
+The minima of $\sum_i r_i-t-2m+9+h$ are as follows, with a string
+of digits denoting a support.
+\[
+\begin{array}{c|rrrrrrrr}
+ S&01&02&03&12&13&14&23&24\\ \hline
+ &6&5&3&7&4&6&4&3\\[2pt]
+ S&012&013&014&023&024&034&123&124\\ \hline
+ &9&9&8&8&5&8&9&8\\[2pt]
+ S&134&234&0123&0124&0134&0234&1234&01234\\ \hline
+ &9&7&9&9&9&9&9&9
+\end{array}
+\]
+The accompanying \texttt{code/seven.py} reproduces the enumeration.
+All nonzero parameter choices therefore have rank at least five, also
+proving injectivity of the ten-parameter pencil. Lemma~\ref{lem:kernel}
+gives the measurement bound.
+\end{proof}
+
+\begin{theorem}\label{thm:sevenone}
+There is a $26$-dimensional real linear space of $7$-square matrices
+of minimum nonzero rank at least three. Thus $\mR(7,1)\le23$.
+\end{theorem}
+
+\begin{proof}
+Use the same circle action. This time the real dimensions of the
+parameter groups at weights $0,1,2,3,4$ are respectively
+\[
+                             4,\ 8,\ 6,\ 4,\ 4 .
+\]
+On the diagonal use real-linear forms on $\R^4$, with the same
+conjugation rule. On each band of positive weight $s$, use independent
+complex-linear forms on $\C^{d_s/2}$, where $d_s$ is its real parameter
+dimension. The opposite band again follows by conjugation. Choose all
+free coefficient coordinates algebraically independent as before.
+
+Write $D_S=\sum_{s\in S}d_s$ and let $b_S=1$ for $S=\{0\}$ and $2$
+otherwise. Scale one nonzero parameter coordinate to one, using also
+the circle if there is a positive weight. In the latter case use a
+coordinate of that weight. By the same argument the transcendence
+degree of the $L$ entries on the occupied bands is at least
+$L-D_S+b_S$. Indeed each occupied band has some nonzero parameter
+coordinate, so its entries and their opposite partners are independent
+linear forms over the field of normalized parameters.
+
+To bound transcendence degree under the assumption of rank at most
+two, first consider rank one. The support is a nonempty rectangle of
+allowed positions. For each nonempty column set take all rows allowed
+on those columns. If their number is positive, the number of rows
+plus the number of columns minus one bounds the transcendence degree
+for this rectangle by rank-one factorization.
+
+For rank two, take a basis of the row space in a two-by-seven array
+with columns $w_j\in\C^2$. With $t$ nonzero columns and $m$ distinct
+projective points, the normalized row space takes at most $t+m-4$
+degrees of transcendence. This follows by the same change-of-basis
+argument. In each row $i$ let $J_i$ be the set of distinct nonzero
+point labels at \emph{forbidden} columns $j$, those with $|i-j|\notin S$.
+The coefficients expressing that row in the basis must annihilate the
+corresponding columns. They have $\max(0,2-|J_i|)$ free coordinates.
+If no $J_i$ is empty, at least two distinct singleton sets must occur.
+Otherwise every row would lie in the same subspace of dimension at
+most one. Discard all patterns violating this necessary condition.
+Thus a bound for the entries is
+\[
+               t+m-4+\sum_i\max(0,2-|J_i|).
+\]
+Enumerate labels as before, now allowing $m=2$. For each support,
+subtract from $L$ the maximum of zero, the rectangle bounds and all
+retained row-space bounds. The results, reproduced by the same script,
+are as follows.
+\[
+\begin{array}{c|rrrrrrrr}
+ S&0&1&2&3&4&01&02&03\\ \hline
+ &5&8&6&4&4&13&11&9\\[2pt]
+ S&04&12&13&14&23&24&34&012\\ \hline
+ &7&14&12&12&10&9&10&19\\[2pt]
+ S&013&014&023&024&034&123&124&134\\ \hline
+ &18&17&16&13&15&18&18&18\\[2pt]
+ S&234&0123&0124&0134&0234&1234&01234\\ \hline
+ &16&23&23&23&21&22&25
+\end{array}
+\]
+Each entry exceeds $D_S-b_S$, giving the contradiction. As before,
+the rank condition proves injectivity of the parameter map.
+\end{proof}

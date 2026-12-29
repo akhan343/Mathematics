@@ -1,0 +1,86 @@
+% Article section for the parent amsart source.
+\section{Reflection of pencils and symmetry of residues}
+\label{sec:reflection}
+
+Yang and Wang's Theorem~1.5(b) proves that for fixed $c,k$ the
+condition $M(d,c)\ge k$ eventually depends only on a residue of $d$.
+Here we obtain invariance under negation as well. The finite step is
+a construction that compares the coranks at every parameter.
+
+Let $D(x)$ be a real linear pencil of order $N$ in $k$ variables
+with $D(x)^TD(x)=\|x\|^2I$. It satisfies the reverse identity
+$D(x)D(x)^T=\|x\|^2I$ as well.
+
+\begin{theorem}\label{thm:reflection}
+Let $1\le k$ and $dk\le N$. For any real linear pencil $P(x)$
+of order $d$ in these variables, there is a real linear pencil
+$F(x)$ of order $N-d$ satisfying
+\[
+ \dim\ker F(x)\le \dim\ker P(x) \qquad (x\ne0).
+\]
+In particular, if $1\le c\le\min(d,N-d)$ and $M(d,c)\ge k$,
+then $M(N-d,c)\ge k$.
+\end{theorem}
+
+\begin{proof}
+First choose $g_1,\ldots,g_d$ in $\mathbb R^N$ for which the map
+\[
+ T_g:(\mathbb R^k)^d\longrightarrow\mathbb R^N,\qquad
+             u\longmapsto\sum_{j=1}^d D(u_j)g_j
+\]
+is injective. To see that this is possible, maximize its rank over $g$,
+write $A=T_g$, and suppose $Au=0$ for some $u\ne0$. For each $y$
+choose $B=T_h$ with $Bu=y$, using the invertibility of some $D(u_j)$.
+Then $[A+tB\mid y]$ has rank at most $\operatorname{rank}A$ for $t\ne0$
+because $y=(A+tB)(u/t)$. The same holds at zero by closedness,
+so $y$ belongs to the image of $A$. Surjectivity implies injectivity
+since $dk\le N$, a contradiction.
+
+Write $G$ for the matrix of the $g_j$. Testing $T_g$ on $u_j=v_jx$
+for a fixed nonzero $x$ proves $G$ injective. On the image of $T_g$ set
+$Q T_g(u)=\sum_j P(u_j)e_j$, and extend $Q$ linearly to $\mathbb R^N$.
+Then $Q D(x)G=P(x)$. Take an injection $Z$ from $\mathbb R^{N-d}$
+into $\ker Q$, and a quotient map $R$ onto $\mathbb R^{N-d}$ with
+kernel $\operatorname{im}G$. Put
+\[
+                         F(x)=R D(x)^T Z .
+\]
+For $x\ne0$, any $y$ in its kernel satisfies $D(x)^TZy=Gv$
+for a unique $v$. This correspondence is linear and injective, and
+$P(x)v=\|x\|^2QZy=0$. This proves the comparison. The last
+assertion follows by choosing $P$ to parametrize a $k$-dimensional
+subspace, since corank below $c$ excludes the zero matrix in order
+$N-d$.
+\end{proof}
+
+\begin{corollary}\label{cor:reflection}
+Fix $k,c\ge1$ and a design as above of positive order $N$.
+There is a bound $B$ such that whenever $a,b\ge B$ and
+$a\equiv\pm b\pmod N$ one has
+\[
+                   M(a,c)\ge k\quad\Longleftrightarrow\quad M(b,c)\ge k.
+\]
+\end{corollary}
+
+\begin{proof}
+For each residue admitting some $d\ge c$ with $M(d,c)\ge k$, take
+the least such $d$. Choose $B\ge c$ at least $dk$ for each choice.
+Suppose $a+b$ is divisible by $N$ and $M(a,c)\ge k$. For the
+representative $d$ of the residue of $a$, the sum $d+b$ is a
+multiple of $N$ and $d+b\ge dk$. Repeat the design on the diagonal
+to order $d+b$, then apply Theorem~\ref{thm:reflection}. This gives
+$M(b,c)\ge k$. Interchange $a,b$ for the converse. Two applications,
+using a large representative of the opposite class, cover equal residues.
+\end{proof}
+
+The proof gives no numerical cutoff without information about first
+occurrences. For a concrete seed the finite reflection has an explicit
+threshold. Take the seventeen-variable pencil of order six, and
+a Hurwitz--Radon design of order $256s$ for $s\ge1$. Since $102\le256s$,
+reflection and ordinary block summation give, respectively,
+\[
+ M(256s-6,4)\ge17,\qquad M(256s+6,4)\ge17 .
+\]
+Each bound gives $d^2-17$ measurements, one fewer than the complex
+count. These inequalities also follow from Yang and Wang's existence
+theorem. The transfer above uses only linear pencils.
