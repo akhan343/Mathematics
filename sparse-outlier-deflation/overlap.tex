@@ -1,0 +1,75 @@
+
+\begin{corollary}[Aggregate leverage]\label{cor:overlap}
+With the notation of Theorem~\ref{thm:powered}, put
+$\nu_c=\|V^\top e_c\|^2$. For each input row of width at most
+$D^2$ put $m_r=\sum_{c:A_{rc}\ne0}\nu_c$. In place of
+\eqref{eq:exposure} it suffices that
+\begin{equation}\label{eq:overlap}
+ \sum_r m_r^2\le K N,\qquad
+ \sum_r m_r\le K(k^2+N/D).
+\end{equation}
+The same conclusion holds for the transposed criteria.
+\end{corollary}
+\begin{proof}
+Use the same algorithm, increasing the last two sparse factor
+caps to $C L^{12} B^{4(T-1)+2}(k^2+N/\rho_{T-1})$. Put $a_c=\nu_c+1/D$.
+In the proof of \eqref{eq:ybase}, the discarded column bound and
+$\|F_0 VV^\top e_c\|^2\le2u\nu_c$ now give
+$\|X Z e_c\|^2=O(u a_c)$ after the embedding. The two estimates for
+$P_+e_c$ and $Ee_c/u$ have squared bounds $O(a_c)$, by exactly
+the same splitting. This gives $p_c\le h a_c$ and
+$q_d\le h(a_d+\sum_c\xi_c f_{cd}/p_c)$, with
+$\sum_c f_{cd}\le a_d$, for the same construction with adjusted
+absolute constants. For a retained low-row support $I_r$ of size
+$w_r$, put $b_r=\sum_{c\in I_r}a_c$. The pair estimate is now
+$2h^2 b_r^2+h b_r$. Since $b_r\le m_r+w_r/D$,
+\[
+ \sum b_r^2\le2\sum m_r^2+2\sum w_r^2/D^2\le(2K+2)N,
+ \qquad \sum b_r\le 2N .
+\]
+Thus the pair cap and its probability bound are unchanged.
+
+In \eqref{eq:powered-mean} the same split gives $O(u a_c)$
+on the right. Consequently the marginal inclusion bounds for
+$S$ and $\Pi_{T-1}$ are now $O(L a_c)$ and
+$O(L\gamma_{T-1}a_c)$, respectively. The two low-row factors
+cost at most a logarithmic factor times
+$\gamma_{T-1}(\sum m_r+N/D)$ in expectation. For the high-row
+factor the contribution of $\nu_c$ costs at most
+$\widetilde O(k)\sum_c\nu_c=\widetilde O(k^2)$ before the
+multiplier, since its height after the embedding is
+$\widetilde O(k)$. The $1/D$ part costs $\widetilde O(N/D)$.
+This also bounds $C_{T-1}$ on low rows. On the original high rows
+for $C_{T-1}$ use the ordinary row upper bound
+$O(L(\gamma_{T-1}\mu_r+1/\rho_{T-1}))$.
+The $\nu_c$ part of the column estimate is a fixed upper term,
+and its product with the leading row term sums to
+$O(L^2\gamma_{T-1}^2 k^2)$. For the remaining column term
+one needs the more precise argument below.
+
+
+Specifically, condition on $B_T$ before drawing the new rows.
+The old-block term in the conditional column bound is
+$O(L\gamma_{T-1}\|B_T Z e_c\|^2/u)$. Multiply by the new
+row bound, which holds uniformly given this history, and only then
+take the expectation over $B_T$. The result uses the same product
+estimate with $a_c$ in place of $\nu_c$. For the new-block term
+drop the row indicator and use the original unweighted expectation
+$\mathbb E\|B_{T-1}Ze_c\|^2\le a_0$. Summation gives
+$\widetilde O(\gamma_{T-1}^2(k^2+N/D))$ for all these entries.
+The factor $\gamma_{T-1}^2\le B^{4(T-1)+2}$ is included in
+the interior caps and unrolling as in \eqref{eq:stacked-caps}.
+For the two new sparse factors one may likewise use this
+$B^{4(T-1)+2}$ multiplier in their caps. The two sample dimensions
+use $\sum_c a_c=k+n/D$. No other estimate requires a uniform
+leverage bound.
+
+Finally \eqref{eq:exposure} implies both bounds in
+\eqref{eq:overlap} after changing $K$ to $K^2$, by
+$m_r\le K w_r^{\rm in}/D$ with $w_r^{\rm in}\le D^2$
+the original width. The converse fails even for arbitrarily
+large $k$. For a diagonal matrix of order $k^3$ with $k$
+entries equal to two and the rest equal to one, the two sums
+in \eqref{eq:overlap} are both $k$. The maximum leverage is one
+while $D$ tends to infinity.
+\end{proof}

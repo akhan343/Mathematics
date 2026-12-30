@@ -1,0 +1,51 @@
+\subsection{An obstruction for the terminal mask}
+
+The scale of the terminal construction is sharp for selection of a
+union of rows and columns followed by conventional ridge sampling.
+This restriction is essential to the following proposition.
+
+\begin{proposition}[Mask obstruction]\label{prop:barrier}
+Let $d\ge 2$, $k\ge1$, $n=kd$, and let $A$ be block diagonal
+with $k$ copies of
+\[
+ A_0=I_d+d^{-1/2}\mathbf 1\mathbf 1^\top .
+\]
+Then $N=kd^2$, the outliers equal $1+\sqrt d$ and the remaining
+singular values are all one. Let $X$ retain the union of any
+selected rows and columns of $A$, zeroing the other entries.
+If $0<c\le 1$, $0<u\le cd/2$, then
+\[
+ X^\top X+uI\succeq c(A^\top A+uI)
+ \quad\Longrightarrow\quad
+ \sum_r\tau_r(X,u)\ge\frac{cn}{4(4+u)}.
+\]
+
+\end{proposition}
+\begin{proof}
+The spectral claim follows by splitting each block into the constant
+line and its orthogonal complement. In fact the leverage bound holds
+for any nonnegative $A$ with all row and column sums equal to $M>0$,
+diagonal entries at least one and squared column norms at most four,
+when $u\le cM^2/2$. Here $M=1+\sqrt d$ and the squared norms are
+$2+2/\sqrt d$.
+Let $S$ be the union of the marked index sets. The sum of the entries
+of $X$ is at most $2M|S|$ and each row sum is at most $M$. Testing
+the Gram comparison on the all-ones vector gives
+\[
+ cM^2n/2\le c(M^2+u)n-un\le\|X\mathbf1\|^2\le 2M^2|S|.
+\]
+Hence $|S|\ge cn/4$. For row $x_r^\top$ and
+$G=X^\top X+uI$, completing the square gives
+$\tau_r(X,u)\ge 2x_r^\top z-z^\top Gz$ for every $z$.
+For $r\in S$, the diagonal entry $X_{rr}$ is retained. Taking
+$z=e_r/(4+u)$ gives $\tau_r(X,u)\ge 1/(4+u)$.
+The other scores are nonnegative, proving the claim.
+\end{proof}
+
+Any sampling rule with inclusion probabilities at least the ridge
+scores has at least this expected row count. For fixed $c$, obtaining
+expected row count $O(k)$ forces $u=\Omega(d)$ as $d\to\infty$,
+where $d=n/k=\sqrt{N/k}$. Logarithmic slack in the row budget
+correspondingly relaxes this lower bound. The blocks themselves
+can be solved directly by a rank-one correction. The obstruction
+applies only to this mask and sampling strategy.

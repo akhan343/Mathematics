@@ -1,0 +1,3 @@
+$ lake env leanchecker --fresh --verbose KE01
+replaying KE01 with --fresh
+Kernel replay passed.

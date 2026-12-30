@@ -1,0 +1,70 @@
+\subsection{Quadratic preprocessing by rounded matrix iteration}
+\label{sec:quadratic}
+
+\begin{corollary}\label{cor:quadratic}
+In the same exact arithmetic model the solver of
+Theorem~\ref{thm:packed} can achieve worst-case work
+$\widetilde O(N\kappa+k^2)$, independently of any fast matrix
+multiplication algorithm.
+\end{corollary}
+
+\begin{proof}
+Only the construction of the small inverse needs to change.
+For an $r$ by $r$ product of dyadic matrices with at most $b$
+bits for both integer and fractional parts, clear the common
+power-of-two denominator of each matrix.  Pack the columns of
+the left matrix along the output row index as above.  Each
+column of the right matrix then gives one packed dot product.
+Each signed output digit has magnitude at most $r2^{4b}$.
+With $O(b+\log(2r))$ bits per digit, packing once, applying to
+all $r$ columns, decoding every entry and restoring the denominator
+cost $O(r^2(b+\log(2r)))$ operations.  The result is exact.
+No two packed columns are multiplied together.
+
+Suppose $r>0$ and put $p=10^4L^2$.  On every draw,
+\[
+ r\le 2^p,\qquad 2^{-p}I\preceq K\preceq 2^p I .
+\]
+Indeed $2^{-2L}\le h\le 2^{5L}$, $\|Z\|\le n^2/h=4^j/(64\kappa^2)\le2^{2L}$ and
+$\|F\|\le2^{20L^2+10L}$ by the deterministic sketch norm
+bound.  Apply these estimates to
+$K=h(I+F^\top F+F^\top ZF)\succeq hI$.
+Write $[\cdot]$ for symmetric entrywise rounding to the nearest
+multiple of $2^{-20p}$, with fixed tie breaking.  Then
+$K_1=[K]$ has error at most $r2^{-20p}\le2^{-19p}$ in norm
+and spectrum in $[2^{-p-1},2^{p+1}]$.  Use the rounded
+Newton--Schulz iteration \cite{schulz}
+\[
+ X_0=2^{-p-1}I,\qquad
+ X_{i+1}=[2X_i-X_iK_1X_i],\qquad t=4p+4 .
+\]
+For $e_i=\|I-X_iK_1\|$ we have
+$e_0\le a:=1-2^{-2p-2}$ and
+$e_{i+1}\le e_i^2+2^{1-18p}$ by squaring the residual
+before rounding.  For $0\le i\le t$ induction gives
+\[
+ e_i\le a^{2^i}+(2^i-1)2^{1-18p}\le1 .
+\]
+Indeed the added term is at most $2^{5-14p}<1-a$, and squaring
+on $[0,1]$ at most doubles a difference.  Now
+$a^{2^t}\le\exp(-2^{2p+2})\le 2^{-6p}$.  Consequently
+\[
+ \|X_t-K^{-1}\|
+ \le 2^{p+1}e_t+2^{p+1}2^{-19p}2^p\le 2^{-4p},
+\]
+using the inverse difference identity in the second term.
+
+Throughout $\|X_i\|\le 2^{p+2}$.  The unrounded intermediate
+products have magnitude at most $2^{3p+5}$ per entry and common
+denominators dividing $2^{60p}$.  Thus each step costs
+$O(r^2p)$ by the product procedure, including the rounding
+by comparisons and subtractions.  The initial rounding of $K$
+also fits this cost, even when $K$ has nondyadic entries.
+Finally round $X_t$ to the nearest multiple of $2^{-p}$.
+Each entry differs from its exact inverse entry by at most
+$2^{-p-1}+2^{-4p}\le 2^{-p}$, as required in
+Theorem~\ref{thm:packed}.  The subsequent packed applications
+and error estimates are unchanged.  The empty case requires no
+inversion.  The total replacement cost $O(r^2p^2)$ is
+$\widetilde O(k^2)$ per trial on every path.
+\end{proof}

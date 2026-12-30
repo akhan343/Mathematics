@@ -1,0 +1,178 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype,url}
+\usepackage[letterpaper,textwidth=159mm,textheight=232mm,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,72,103}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Sparse outlier deflation in exact arithmetic}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\nnz}{nnz}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\title[Sparse outlier deflation]{Sparse outlier deflation in exact arithmetic}
+% Add contributor-authorized \author, \address and \email here for deposit.
+\date{December 30, 2026}
+\subjclass[2020]{65F08, 65F10, 68W20}
+\keywords{Sparse linear systems, spectral outliers, preconditioning,
+ridge leverage scores, Lean 4, KE-01}
+\begin{document}
+\begin{abstract}
+Suppose all but the largest $k$ singular values of a nonsingular
+sparse matrix lie within a factor $\kappa$ of the smallest.
+We give a randomized algorithm for a relative residual of at most
+$\varepsilon$ with probability at least $0.99$. Its worst-case cost
+is $\widetilde O(N\kappa+k^2)$ exact arithmetic operations, where
+$N$ counts input nonzeros. This implies the proposed bound in KE-01.
+The algorithm encodes many right hand sides in one exact register.
+It decodes a small matrix of moments after sparse products and
+fast transforms. A second encoding permits repeated applications
+of a rounded small inverse in nearly linear work. The resulting
+preconditioner is nonlinear. We bound the propagated errors and
+use exact certificates to control the cost on failed random paths.
+The argument requires unrestricted precision and gives no bit
+complexity or floating-point stability guarantee. We also give
+alternatives that avoid packing. Lean 4 checks the
+quadratic outlier bound for a variant with explicit work charges
+and finite fair-coin trees.
+\end{abstract}
+\maketitle
+
+\section{Problem and scope}
+Consider the sparse outlier problem KE-01 \cite{catalog,simons}.
+The input consists of the nonzero coordinates of a nonsingular real
+$n$ by $n$ matrix $A$, a nonzero vector $b$, an integer $0\le k<n$,
+and real numbers $\kappa\ge1$ and $0<\varepsilon<1/2$.
+For the ordered singular values $\sigma_1\ge\cdots\ge\sigma_n>0$
+the only spectral promise is
+\[
+ \sigma_{k+1}\le\kappa\sigma_n .
+\]
+Write $N=\nnz(A)$ and $\kappa_2(A)=\sigma_1/\sigma_n$. The goal is
+a vector $x$ with $\|Ax-b\|_2\le\varepsilon\|b\|_2$ with probability
+at least $0.99$ in $\widetilde O(N\kappa+k^{\omega_0})$ exact
+arithmetic operations. The notation suppresses only fixed powers of
+$1+\log(n\kappa_2(A)/\varepsilon)$. We assume an actual
+$O(m^{\omega_0})$ square arithmetic multiplication algorithm with
+$\omega_0>2$. We make no claim of numerical stability in this model.
+
+\subsection{Main result and guide}
+Theorem~\ref{thm:packed} gives the proposed bound. The computation
+uses the given coordinate lists, arithmetic and comparisons on
+exact reals, and independent fair bits. Corollary~\ref{cor:quadratic}
+eliminates the multiplication premise as well.
+The essential distinction is between \emph{propagating} a block
+and \emph{reading} it. An $n$ by $k$ block may have far too many
+entries to read. We propagate a single radix evaluation of the
+block through a linear computation and read only a small final
+projection. This by itself leaves a quadratic charge at each
+iteration. A second use of the encoding moves that charge to setup.
+Both uses depend on bounding the sizes of all digits after
+quantization. We never quantize the residual test.
+
+Section~\ref{sec:packed} gives the proof directly. The later
+sections study algorithms that avoid encoding long integers.
+Theorem~\ref{thm:chain} applies to arbitrary support and arbitrary
+singular vectors. Its additional work before simplification is
+\[
+ \widetilde O_\delta\bigl(\kappa k^2
+        \min(n/k,\sqrt{N/k})^{1/2+\delta}\bigr)
+ \qquad(k>0,\ \delta>0).
+\]
+In particular it gives the target for all inputs satisfying
+$\kappa\le k^{\omega_0-7/3-\eta}$, with any fixed $\eta>0$.
+It also gives the target when $N\ge k^{7/3+\eta}$.
+For example, with $n$ and $N$ of order $k^{5/2}$, $\kappa=2$
+and $\omega_0=3$, the target is of order $k^3$ up to logarithms.
+The general Krylov estimate below has order $k^{7/2}$ and the
+dense dimension term alone has order $k^5$.
+For positive definite inputs, Theorem~\ref{thm:spd} further
+covers arbitrary tail ratios for $\omega_0\ge18/7$.
+Theorem~\ref{thm:det} gives a different range for low arboricity,
+including bounded $\kappa$ for every fixed admissible exponent.
+Neither theorem requires a gap after the $k$th singular value.
+Theorems~\ref{thm:filtered} and~\ref{thm:arrow} improve the
+exponents by ending the sampling chain at a power filter.
+
+\subsection{Starting points and comparisons}
+We credit Sidney Holden \cite{holden} for the following baseline and
+the exact flat-tail constructions. Run conjugate gradients (CG)
+\cite{hs} on $H=A^\top A$, $c=A^\top b$ from zero, applying
+the factors separately. For $x_*=A^{-1}b$ the energy error
+$\|x-x_*\|_H$ equals the physical residual norm. The CG minimum
+over the Krylov space is bounded by testing any polynomial
+$p(0)=1$ of degree at most the step count, since
+$x=(I-p(H))x_*$ belongs to this space.
+For $\lambda_i=\sigma_i^2$, $a=\lambda_n$, $d=\lambda_{k+1}>a$,
+test
+\[
+ p(z)=\prod_{i=1}^k(1-z/\lambda_i)
+ \frac{T_m((d+a-2z)/(d-a))}{T_m((d+a)/(d-a))}.
+\]
+The product vanishes on the leading eigenvalues and lies in $[0,1]$
+on $[a,d]$. The Chebyshev quotient has magnitude at most
+$2((\kappa-1)/(\kappa+1))^m$ there. Taking
+$m=\lceil(\kappa/2)\log(2/\varepsilon)\rceil$ suffices, since
+$\log((\kappa+1)/(\kappa-1))\ge2/\kappa$. For $d=a$ use
+$1-z/a$ in place of the quotient. The algorithm evaluates no
+spectral data. It tests the squared residual and terminates in at most
+$n$ iterations by a polynomial vanishing on the whole spectrum.
+Each iteration uses two sparse products and $O(n)$ additional work.
+This proves Holden's bound
+\[
+ O\bigl(N\min\{n,k+1+\kappa\log(2/\varepsilon)\}\bigr).
+\]
+It suffices when $k\le\kappa$, including $k=0$, or
+$N\le k^{\omega_0-1}$. For $n\le2k$ a separate dense solve suffices,
+using positive definite block elimination on $A^\top A$.
+
+For a positive definite matrix $\alpha I+R$ with $R\succeq0$ of rank
+at most $k$, Holden recovers $\alpha$ by repeated polynomial gcds
+on a principal block of order $2k+1$ if $n>2k$. Only $\alpha$ has
+multiplicity exceeding $k$ there. An embedding injective on the
+leading space gives $R=FW^{-1}F^\top$ by selecting independent
+sketched columns and inserting the orthogonal projector onto
+$\operatorname{range}(R^{1/2})$. A second sparse embedding
+preconditions $\alpha W+F^\top F$. A varying tail removes the
+rank identity. For flat singular tails one can instead build
+$A^\top A$, but outer products of rows of sizes $w_i$ cost
+$\Theta(\sum_i w_i^2)$ by that method. Even one dense row can
+make the sum quadratic. We use no such assembly at ambient order
+in the sparse branches below. The accompanying literature review
+details the embeddings, accuracy transfer and arithmetic assumptions.
+
+The dense solver of Derezi\'nski and Sidford \cite[Theorem~29]{ds}
+has a dimension term of order $n^2\kappa$ up to logarithms on using
+the supplied bound on all tail ratios. Liu, Nguyen, Peng and Yang
+\cite[Theorem~1.1]{lnpy} study bounded tails in a bit model.
+Their factor with $m$ rows, $d$ columns and maximum row size $s$
+leads to an $ms$ charge and a $\sqrt{d/k}\,k^2$ term, with further
+exponent slack. For our problem one could use $A$ as the factor,
+but $ns$ can greatly exceed $N$, and the input precision and
+conditioning promises differ. We use ideas from both algorithms.
+Our changes concern the sparse two-sided transition, the terminal
+selection, the count under adaptive sampling and the control of work
+even if estimates fail. The zero-outlier case throughout is handled
+by the baseline.
+
+\input{packed}
+\input{quadratic}
+\input{doubling}
+\input{chain}
+\input{filtered}
+\input{arrow}
+\input{barrier}
+\input{positive}
+\input{powergram}
+\input{overlap}
+\input{hidden}
+\input{deterministic}
+\input{assessment}
+\input{references}
+\end{document}

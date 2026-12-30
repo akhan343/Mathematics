@@ -1,0 +1,15 @@
+/.lake/
+__pycache__/
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+/KE01-checkpoint.zip
+/CHECKPOINT.md
+/logs/checkpoint/
+/sparse-outlier-deflation-source.zip
+/submission/*.zip
+.DS_Store
+/deflation.log
+/deflation.toc
+/deflation.synctex.gz

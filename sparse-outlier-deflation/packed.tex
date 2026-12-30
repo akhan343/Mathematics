@@ -1,0 +1,368 @@
+\section{Packing both the construction and the applications}
+\label{sec:packed}
+
+The arithmetic model permits a further reduction. A single field
+element can store an integer of unrestricted length. We will use
+this twice. In the construction we pack a block of right hand
+sides and extract only a small matrix of moments. For repeated
+applications we pack the rows of a rounded dense inverse. Here the
+right hand side changes adaptively and must itself be rounded.
+Consequently the computed inverse action need not be linear.
+We bound this error through the entire iteration.
+
+\begin{theorem}\label{thm:packed}
+For every attained square multiplication exponent $\omega_0>2$,
+the original sparse inputs admit a randomized solver with residual
+at most $\varepsilon\|b\|$ with probability at least $0.99$ and
+worst-case work
+\begin{equation}\label{eq:packed}
+ \widetilde O\bigl(N\kappa+k^{\omega_0}\bigr).
+\end{equation}
+Here a field operation on exact real numbers has unit cost,
+including on arbitrarily large integers. Outside the supplied multiplication routine, comparisons,
+fair bits and elementary index operations also obey this bound. The algorithm
+uses no integer-part, remainder, digit-access or square-root
+primitive. The suppressed power of
+$1+\log(n\kappa_2(A)/\varepsilon)$ is fixed for each chosen
+multiplication algorithm.
+\end{theorem}
+
+\begin{proof}
+For $k\le\kappa$ use Holden's baseline. Henceforth
+$1\le\kappa<k<n$. Normalize $A$ and $b$ \emph{separately} by
+their largest absolute entries, saving both scales. Multiply
+the normalized solution by the original scale of $b$ divided
+by the original scale of $A$ to recover the desired output. Relative
+residuals agree. Use the notation $H=A^\top A$, $a=\sigma_n^2$,
+$s=n^2 4^{-j}$ and $L=10+j+\lceil\log_2(n/\varepsilon)\rceil$
+for trials $j=0,1,\ldots$. Compute the ceiling by doubling
+$\varepsilon$ until reaching $n$. Build row and column lists by
+counting into $n$ buckets in each orientation, with $O(N+n)$ work.
+Advance only on a nonzero vector passing the exact certificate
+$\|Ay\|^2\le 4s\|y\|^2$. Initially $a\le n^2$. Each advance
+therefore preserves $a\le16s$, even after a bad sketch. Since
+$\sigma_1\ge1$, we have $a\ge\kappa_2(A)^{-2}$. Hence on every path
+\begin{equation}\label{eq:pack-scale}
+ j\le 2+\log_2(n\kappa_2(A)),\qquad
+ \sigma_{k+1}\le4\kappa\sqrt s.
+\end{equation}
+We will use
+\[
+ n,\kappa\le 2^L,\qquad 2^{-2L}\le s\le 2^{2L},
+ \qquad 1\le\|b\|\le\sqrt n.
+\]
+All arithmetic bounds below are per trial until the final sum.
+Set $p=10^4 L^2$.
+
+\paragraph{Signed integers in a field register.}
+We use the radix principle of Kronecker substitution
+\cite{kronecker}. For $q$ integer coefficients $d_i$ with $|d_i|\le 2^w$ set
+$\beta=2^{w+2}$. Given
+$u=\sum_{i=0}^{q-1}d_i\beta^i$, recover the coefficients in
+descending order. After higher terms have been subtracted, division
+by $\beta^i$ gives a number within
+$2^w/(\beta-1)<1/2$ of $d_i$. Identify the integer by a binary
+search with half-integer comparison thresholds and subtract
+$d_i\beta^i$. The powers of two through $2^{w+2}$ and powers of
+$\beta$ through $\beta^q$ cost $O(w+q+1)$ multiplications.
+For example the search can determine the largest integer in
+$[0,2^{w+1}]$ bounded by the quotient plus $2^w+1/2$,
+trying powers of two in descending order by addition and comparison,
+then subtract $2^w$. Thus extraction costs
+$O((q+1)(w+1))$ operations. We use the same search with
+integer thresholds to truncate a real of magnitude at most $2^v$
+toward zero to a $2^{-w}$ grid, by scaling its absolute value by
+$2^w$, in $O(v+w+1)$ operations for nonnegative integers $v,w$.
+
+\paragraph{A fixed reference preconditioner.}
+Truncate each entry of $A$ toward zero to $j+2$ fractional bits,
+giving $A'=2^{-j-2}B$ with $B$ integral. In spectral norm
+\[
+ \|A-A'\|\le n2^{-j-2}=\sqrt s/4,\qquad \|A'\|\le n.
+\]
+Put $h=64\kappa^2s$, $Z=A'A'^\top/h$, and $\ell=10L$.
+The eigenspace $\mathcal U$ of $Z$ above one has dimension at
+most $k$. Indeed on the original right singular tail $\|A'x\|$
+is at most $(4\kappa+1/4)\sqrt{s}\|x\|$, so the claim follows
+by the minimum--maximum principle.
+
+Pad to the least power of four $d\ge n$. Apply independent
+coordinate signs and the normalized Walsh transform in dimension
+$d$ \cite{srht}. Retain coordinates independently with probability
+$\pi$ given by rounding $\min(1,10^6 kL^2/d)$ upward to a power of
+$1/4$. Scale the sampled coordinates by $1/\sqrt\pi$. The map
+from the original space to the $r$ retained coordinates is
+$\Omega^\top$. Both orientations cost $O(d\log d)$ by the
+sum and difference butterflies. All normalizing factors are powers
+of two, and each coin needs at most $2L$ bits. Stop with failure if
+$r>10^{20} k L^{10}$. Write $\Omega_0=\sqrt{d\pi}\,\Omega$,
+which has entries in $\{-1,1\}$.
+
+Except with probability at most $10^{-8}L^{-6}$ including overflow,
+\[
+ \|\Omega^\top y\|^2\ge\tfrac12\|y\|^2\quad(y\in\mathcal U).
+\]
+To see this, take an orthonormal frame on $\mathcal U$, fixed
+before the draw. Each entry after signs and butterflies has
+moment generating function bounded by $\exp(t^2/(2d))$ since
+$\cosh x\le\exp(x^2/2)$. Exponential Markov and a union bound
+give squared row norms $\|v_i\|^2\le100 k L/d$ except with
+probability $2dk e^{-50L}$. Condition on these signs.
+For $\pi<1$ the independent centered summands
+$(\xi_i/\pi-1)v_i v_i^\top$ of the Gram error, with
+$\xi_i$ the inclusion bits, have norms at most $1/(10^4L)$.
+The sum of their expected squares has the same norm bound,
+since $\sum v_i v_i^\top=I$ and
+$(v_i v_i^\top)^2=\|v_i\|^2 v_i v_i^\top$.
+Matrix Bernstein \cite[Theorem~1.4]{tropp} for both signs
+bounds failure at deviation $1/2$ by $2k\exp(-1000L)$.
+Full inclusion or an empty frame needs no test.
+Finally $\mathbb E r\le4\cdot10^6 kL^2$, so Markov bounds
+overflow by $4\cdot10^{-14}L^{-8}$. These losses sum to the
+claimed bound for $L\ge10$.
+Always $\|\Omega\|\le\sqrt d\le2^L$.
+Define, without constructing the tall matrices,
+\[
+ F=Z^\ell\Omega,\qquad Y=A'^\top F,\qquad
+ P=hI+Y(I+F^\top F)^{-1}Y^\top .
+\]
+On this event $Z\preceq 2(I+FF^\top)$. In detail, for a unit
+vector $x=y+z$ split along $\mathcal U$ and its complement,
+$\|Z^\ell z\|\le1$ and
+\[
+ \|Z^\ell y\|^2\le2\|F^\top y\|^2
+    \le4(\|F^\top x\|^2+2^{2L}).
+\]
+Jensen's inequality gives
+$x^\top Zx\le(1+4\cdot 2^{2L}+4\|F^\top x\|^2)^{1/(2\ell)}
+\le2(1+\|F^\top x\|^2)$.
+The identity $I-F(I+F^\top F)^{-1}F^\top=(I+FF^\top)^{-1}$
+and the squared norm bound on $(I+FF^\top)^{-1/2}A'$ give
+\[
+ 0\preceq hI+A'^\top A'-P=A'^\top(I+FF^\top)^{-1}A'
+     \preceq2hI.
+\]
+Since $P\succeq hI$, this bounds $hI+A'^\top A'$ between
+$P$ and $3P$. Also the squared triangle inequality in both
+directions, with $2\|A-A'\|^2\le s/8\le h$, places
+$hI+A'^\top A'$ between $(H+hI)/2$ and $2(H+hI)$.
+For $G=H+sI$ always, and for $G=H$ when $a\ge s$, we conclude
+\begin{equation}\label{eq:packed-order}
+  G/6\preceq P\preceq 130\kappa^2 G .
+\end{equation}
+Indeed $sI\preceq G$, $H\preceq G\preceq H+hI$.
+Use the fixed reference inverse
+\begin{equation}\label{eq:packed-Q}
+ K=h(I+F^\top F+F^\top ZF),\qquad
+ Q=P^{-1}=h^{-1}(I-Y K^{-1}Y^\top).
+\end{equation}
+This is the Woodbury identity since $Y^\top Y=hF^\top ZF$.
+The small matrix $K$ is positive definite regardless of sketch
+quality. With $r=0$ the correction is zero.
+
+\paragraph{Exact construction of the small inverse.}
+For $z=2\ell,2\ell+1$ we need the two integer matrices
+\[
+ M_z=\Omega_0^\top(BB^\top)^z\Omega_0.
+\]
+Each entry has absolute value at most
+$n(n^2 2^{2j+4})^z\le2^{100 L^2}$, using column norms
+$\sqrt n$ for $\Omega_0$ and $\|B\|\le n2^{j+2}$.
+Use the signed packing above with $w=p$ and $q=r$. Start with
+$v=(1,\beta,\ldots,\beta^{r-1})^\top$. Compute
+$\Omega_0v$ by the unnormalized Walsh transform, perform $z$
+sparse pairs of products, and apply $\Omega_0^\top$ by the
+reverse transform. The resulting vector is exactly $M_zv$.
+Each coordinate encodes one complete row of $M_z$. Decode these
+$r$ coordinates in $O((r+1)^2 p)$ work. There is no extraction
+at any intermediate dimension. The sparse and transform work
+is $O(NL+n\log(2n))$ since $N\ge n$.
+Rescaling $M_z$ by
+$(d\pi)^{-1}(2^{-2j-4}/h)^z$ gives $\Omega^\top Z^z\Omega$.
+These two matrices give $K$ exactly. Invert by the positive
+definite block elimination in $O((r+1)^{\omega_0})$ operations. Indeed pad by an identity
+to dyadic order, invert the leading half block and then its Schur
+complement, both positive definite by restriction and completing
+the square. The usual block inverse formula takes a constant
+number of half-size products, so the recurrence is
+$T(m)\le 2T(m/2)+O(m^{\omega_0})$.
+
+\paragraph{Repeated approximate dense products.}
+The following deterministic bounds require no embedding event.
+We have $h^{-1}\le2^{2L}$, $\|Z\|\le2^{4L}$,
+$\|Y\|\le2^{42L^2}$ and $\|K^{-1}\|\le2^{2L}$.
+Set $D=K^{-1}$. Truncate $D$ once to the $2^{-p}$ grid as
+$D'=2^{-p}D_0$. For an input $v$ to the approximate action
+of $Q$, compute $y=Y^\top v$ exactly by sparse products and
+the fast transform. Clip each coordinate to $[-2^p,2^p]$
+and truncate to the same grid, obtaining $y'=2^{-p}y_0$.
+The integer entries of $D_0,y_0$ have magnitude at most
+$2^{2p}$. Take $w=5p$, so the signed coefficient bound covers
+$r2^{4p}$ since $r\le4n\le2^{2L}$. For each column $j'$ of
+$D_0$ store the single scalar
+\[
+  u_{j'}=\sum_{i=0}^{r-1}\beta^i(D_0)_{i j'},
+       \qquad \beta=2^{5p+2}.
+\]
+Compute $\sum_{j'}u_{j'}(y_0)_{j'}$ in $O(r+1)$ operations.
+Decode this one scalar to get $D_0y_0$ and multiply by $2^{-2p}$
+to obtain $D'y'$. This construction and all truncations of
+$D$ cost $O((r+1)^2 p)$ once. Each new dense action, including
+clipping, truncating the input and extracting the output, takes
+$O((r+1)p)$ operations. Return
+\[
+ \mathcal Q(v)=h^{-1}(v-YD'y').
+\]
+The two products involving $Y$ cost $O(N L+n\log(2n))$
+by applying the original factors of $Z$ successively. Thus one
+application of $\mathcal Q$ costs $\widetilde O(N)$, using $k<n$.
+
+For $\|v\|\le2^{700L}$ we have
+$\|y\|\le2^{42L^2+700L}\le2^{112L^2}$, so no clipping occurs.
+Then $\|D'-D\|\le r2^{-p}$ and
+$\|y'-y\|\le\sqrt r\,2^{-p}$, whence
+\[
+ \|D'y'-Dy\|\le
+ r2^{-p}2^{112L^2}+(2^{2L}+r2^{-p})\sqrt r\,2^{-p}
+ \le 2^{-9000 L^2}.
+\]
+Multiplying by $\|Y\|/h$ yields
+\begin{equation}\label{eq:packed-error}
+ \|\mathcal Q(v)-Qv\|\le2^{-1000L}
+       \qquad (\|v\|\le 2^{700L}).
+\end{equation}
+Clipping keeps every search within its prescribed cost even
+when the iterates are arbitrarily large on a bad history.
+
+\paragraph{Polynomial iteration with the rounded dense action.}
+We give the stability details since replacing the rounded map
+by a linear map throughout the iteration would be unjustified.
+Suppose \eqref{eq:packed-order} holds for $G$ as above.
+Then $QG$ is self-adjoint in the $P$ inner product and its
+spectrum lies in $[l,u]$, where
+\[
+ l=1/(256\kappa^2),\quad u=8,\quad
+ c=(u+l)/(u-l),\quad e=2/(u-l).
+\]
+Put $T=cI-eQG$. For the Chebyshev polynomials of the first and
+second kinds we have
+\[
+ \|T_i(T)\|\le2^{3L},\qquad
+ \|U_i(T)\|\le(i+1)2^{3L}.
+\]
+Indeed $T$ has spectrum in $[-1,1]$ in that inner product,
+and $hI\preceq P\preceq(h+n^2)I$ gives a norm conversion
+factor at most $\sqrt{1+n^2/h}\le2^{3L}$. The scalar bounds
+follow from $T_i(\cos t)=\cos(it)$ and
+$U_i(\cos t)=\sin((i+1)t)/\sin t$, extended by continuity.
+
+Compute $d_i=T_i(c)$ by the scalar recurrence up to the first
+$m$ with $d_m\ge2^{500L}$. This takes $m=O(\kappa L)$, with
+$m\le 2^{4L}$. In fact $d_i=\cosh(i\alpha)$ where
+\[
+ \alpha=\log\frac{\sqrt u+\sqrt l}{\sqrt u-\sqrt l}
+       \ge 2\sqrt{l/u}\ge 1/(24\kappa).
+\]
+Thus $m\le\lceil24\kappa(500L+1)\rceil\le2^{4L}$
+for $L\ge10$, and $d_i\le2^{501L}$ through $m$ by the
+recurrence and $1<c<2$. No transcendental function is evaluated.
+
+For a right hand side $v$ with $\|v\|\le2^{4L}$ compute
+\begin{align*}
+ t_0&=0,\qquad t_1=e\mathcal Q(v),\\
+ t_{i+1}&=2c t_i+2e\mathcal Q(d_i v-G t_i)-t_{i-1}
+                      \qquad (1\le i<m),\\
+ \mathcal S_G(v)&=t_m/d_m .
+\end{align*}
+With $Q$ in place of $\mathcal Q$ the exact recurrence gives
+$r_i=(d_i I-T_i(T))G^{-1}v$, by substitution. Since
+$\|G^{-1}\|\le1/s\le 2^{2L}$, we have $\|r_i\|\le2^{508L}$.
+Write $f_1=t_1-r_1$ and for $i\ge1$ let $f_{i+1}$ be $2e$
+times the local difference in \eqref{eq:packed-error} at
+$d_i v-Gt_i$. Subtracting the exact recurrence gives
+\[
+ t_j-r_j=\sum_{i=1}^j U_{j-i}(T) f_i
+        \qquad(1\le j\le m)
+\]
+by the second-kind recurrence. We now induct on $j$.
+As long as all earlier errors have norm at most one, the next
+operand has norm at most
+$2^{505L}+2^{3L}(2^{508L}+1)<2^{700L}$ because
+$\|G\|\le2^{3L}$. The first operand is $v$ itself. Hence
+$\|f_i\|\le 2\cdot 2^{-1000L}$ through $j$, and
+\[
+ \|t_j-r_j\|\le 2m^2 2^{3L} 2^{-1000L}\le2^{-988L}<1.
+\]
+This proves the induction. Dividing at the final step gives
+\begin{equation}\label{eq:packed-solve}
+ \|\mathcal S_G(v)-G^{-1}v\|
+ \le 2^{-988L}+2^{3L+6L-500L}\le2^{-490L}.
+\end{equation}
+Every multiplication by $G$ uses sparse products, and the
+operation count of the recurrence is fixed before seeing $v$.
+
+\paragraph{Trial decision and residual.}
+Use $G=H+sI$ and $V=sG^{-1}$. For each of $1000L$ fresh
+independent sign vectors $z$, start at $z$ and iterate
+$v\mapsto s\mathcal S_G(v)$ for $10L$ steps.
+Let $\widetilde y$ denote the result and $y=V^{10L}z$.
+Since $\|V\|\le1$, \eqref{eq:packed-solve} gives
+\[
+ \|\widetilde y-y\|\le 10L\,2^{2L-490L}\le 2^{-480L}.
+\]
+The same estimate through each earlier step keeps the inputs
+within $\sqrt n+1\le2^{4L}$, justifying the induction.
+Advance if any computed $\widetilde y$ passes the exact
+nonzero Rayleigh certificate.
+
+When $a\le s$ a unit top eigenvector $w$ of $V$ has eigenvalue
+at least $1/2$. With probability at least $1/12$,
+$|w^\top z|^2\ge1/2$, since $X=|w^\top z|^2$ has mean one and second moment
+$3-2\sum_i w_i^4\le3$ by expanding. Indeed
+$1/2\le \mathbb E[X\mathbf1_{X\ge1/2}]\le\sqrt{3\Pr(X\ge1/2)}$. On this event
+$\|y\|^2\ge2^{-20L-1}$, hence $\|y\|\ge2^{-10L-1}$, and splitting at eigenvalue $1/3$ gives
+\[
+ \frac{y^\top V^{-1}y}{\|y\|^2}
+ \le3+6n(2/3)^{20L}\le3.5 .
+\]
+Here the low part contributes at most $n(1/3)^{20L-1}$ before
+division. Thus $\|Ay\|\le\sqrt{2.5s}\|y\|$.
+Since $\|A\|\le2^L$ and $\sqrt s\ge2^{-L}$, the computed vector
+has norm at least $0.99\|y\|$ and
+$\|A\widetilde y\|\le(\sqrt{2.5}+0.01)\sqrt s\|y\|$.
+It passes. The conditional probability of missing every such
+certificate is at most $(11/12)^{1000L}\le10^{-8} L^{-6}$.
+
+If there is no advancement, compute $x=\mathcal S_H(A^\top b)$.
+Return after rescaling if the explicit normalized residual test
+passes, otherwise terminate with failure. On the good events
+$a\ge s$ and $\|A^\top b\|\le2^{4L}$. Hence
+\eqref{eq:packed-solve} gives
+$\|Ax-b\|\le2^{L-490L}\le\varepsilon\|b\|$.
+All divisions in the iteration have positive denominators on
+every history. A failed trial can return zero as its failure
+output. The sum of conditional failure bounds is at most
+$\sum_{j\ge0}2\cdot10^{-8}(10+j)^{-6}<0.01$.
+
+\paragraph{Total work.}
+Generating the Walsh signs and rounded inclusion coins uses
+$O(nL)$ fair bits and operations. Testing the cap precedes
+the small dense work. Sparse organization, trial setup, input
+truncation, both moment extractions, inversion and storage of the
+packed columns together cost
+$\widetilde O(N+k^{\omega_0})$. The exponent assumption absorbs
+the $r^2$ charges. Each trial uses $O(L^2)$ calls to the
+polynomial solve, each with $O(\kappa L)$ steps costing
+$\widetilde O(N)$ apiece, including all dense actions. This
+also covers the exact certificate and residual checks. By
+\eqref{eq:pack-scale}, the number of trials and all values
+of $L$ reached on any history are
+$O(1+\log(n\kappa_2(A)/\varepsilon))$. This proves
+\eqref{eq:packed}.
+\end{proof}
+
+The packed integers can have lengths proportional to the number
+of packed coordinates times the precision parameter. The proof
+uses exact arithmetic on such integers throughout. The work bound
+does not extend by this argument to a bit model or a fixed
+floating-point format.

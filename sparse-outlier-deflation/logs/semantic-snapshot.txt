@@ -1,0 +1,118 @@
+checking Imports
+checking ConjugateGradient
+checking Base
+checking ChainCost
+checking Dual
+checking Spectrum
+checking Stack
+checking StackCount
+checking Trim
+checking StackLeverage
+checking Select
+checking Woodbury
+checking StackSampler
+checking Layers
+checking Deflation
+checking Kernel
+checking Invert
+checking Mask
+checking MaskBarrier
+checking Result
+checking Tail
+checking Reference
+checking Endpoint
+checking Uniform
+checking StackApplications
+checking StackMoments
+checking StackProbe
+'KE01.MaskBarrier.block_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Cubic.sparse_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Cubic.reference_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Cubic.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Cubic.gram_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Cubic.doubling_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.estimate_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.probability_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.energy_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.deflated_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.dense_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Cubic.invert_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.woodbury_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.solve_ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.endpoint_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.last_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.primal19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.expected_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.interior_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.final_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.History.weight_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.scheduled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.block_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.fair_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.ChainCost.chain_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KE01.Imports
+Checking KE01.Base
+Checking KE01.ChainCost
+Checking KE01.ConjugateGradient
+Checking KE01.Dual
+Checking KE01.Spectrum
+Checking KE01.Trim
+Checking KE01.Select
+Checking KE01.Layers
+Checking KE01.Woodbury
+Checking KE01.Deflation
+Checking KE01.Kernel
+Checking KE01.Stack
+Checking KE01.Mask
+Checking KE01.Tail
+Checking KE01.StackLeverage
+Checking KE01.Endpoint
+Checking KE01.Invert
+Checking KE01.MaskBarrier
+Checking KE01.Result
+Checking KE01.Reference
+Checking KE01.StackCount
+Checking KE01.StackSampler
+Checking KE01.StackApplications
+Checking KE01.StackMoments
+Checking KE01.StackProbe
+Checking KE01.Uniform
+Checked 663 declarations in 27 project modules.
+'Audit.chain_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.positive_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.mask_nonuniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.residual_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.joint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+691d99b8a8cad45220b4e52f273605f8a2aeac71fc29f5e90d7d21ae3d4f7ee4 lean/KE01/Base.lean
+b13aeb34bb25d64360ef887845d712b6f171d70a27ed3ff1fa9d813cf8974178 lean/KE01/ChainCost.lean
+8c3fe2984e8bb95181357430e13a8b0ab15f9e443a36ed1c7655fd3d524d0058 lean/KE01/ConjugateGradient.lean
+c021fe2cd271afe1b9e5cf5647b7190fe0e15f608db128b3cdfd479446715527 lean/KE01/Deflation.lean
+b6214d5db121f9dd1223b460b12f9673d77d2574dec027a2182f061d8b3b4d1e lean/KE01/Dual.lean
+8d89aabe5f08c3f3a60505893c6e628f961c85569cf6bcea351d317dc5c43922 lean/KE01/Endpoint.lean
+6c0d1c810deecbac6980eef7c0bc517c0231e4616074e9b037c1e9710604b156 lean/KE01/Imports.lean
+11064c920c558f45692e0b8140ca44b4ac8c49e44bd83048e1a0b5c074d3d570 lean/KE01/Invert.lean
+1f0a589f3dcb413065140a81ec2060130aed68b2391f59c5f7d789c642817c27 lean/KE01/Kernel.lean
+efa6767cd26f7c29fd4168d6746e6ba222993de56fa7376b932860bbd175597f lean/KE01/Layers.lean
+bea240912adb2c5aac6cd29ef328954a35ef5a85be20933a28d18a7e8988d9fa lean/KE01/Mask.lean
+138ebf989f585da0167d240d352adceedf08bd7afd531796d6477d799d3f60b1 lean/KE01/MaskBarrier.lean
+f97b5dfa2353bb60b965614f89e0718df26ba79c53dcb1809f04533ad6038874 lean/KE01/Reference.lean
+cb067b28d36f786ba60b46a69553f1dd34aeab4ed5546faf7025b1ff37c03d76 lean/KE01/Result.lean
+50fa7af95b377419815ef5a81d59ed4bbeef1bf012a8281154436f464b9aabd4 lean/KE01/Select.lean
+659c7d556490e068daaf310269a622682a0f51a9335cce86bcd0441c6a93f94e lean/KE01/Spectrum.lean
+beac31c63b1906aa85b9d724ef52de91bcb63b60c7a8076280940aaa25f6c5f7 lean/KE01/Stack.lean
+57d4020b7a6506b0862e7d48239b822df160fa815687b8ad3eb908aff2b46afb lean/KE01/StackApplications.lean
+740c788ee5472a20d2cf89e55742530b839eb0632463a31152c7d2c0d01a8441 lean/KE01/StackCount.lean
+c71b94d1d076ce781be1dc43e5b5a4aff818d0137835b9912e8f34cbe2bca28a lean/KE01/StackLeverage.lean
+ea3d0aa2a926412f9a5211720cc027ab3f3f2e8b5207396f32c9b870707e4558 lean/KE01/StackMoments.lean
+c549d7819d325c7a86e2af689f40f0a0d2ef29052d6fae264759d506db8b286b lean/KE01/StackProbe.lean
+e88584fbf5cd42a5d1b0f56844583a04e455e9b78f5c2d4982c2e613382904dc lean/KE01/StackSampler.lean
+0894778b6a87d702ca59ace405b87ab744d6d87a003a1cb84a8e85f909f89ad1 lean/KE01/Tail.lean
+87b34dff2a007afe91316a161d3ba8460df9e966c2c8975637e9748701a47e8c lean/KE01/Trim.lean
+622f78b461a36672f7a78b652c9b0b850d0aa7765214ec7e815a73e5c9a9b52e lean/KE01/Uniform.lean
+e60e23f58fb5336d6553d90a115146727e56afa17014af0b8feaa7000aefb79e lean/KE01/Woodbury.lean

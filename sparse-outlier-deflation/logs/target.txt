@@ -1,0 +1,24 @@
+'Audit.tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.normalize_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.cubic_client' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.sparse_outlier_deflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+KE01.KE_01 {n k : ℕ} {κ ε ω : ℝ} (hω : 2 < ω) (c : Coordinates n n)
+  (hc : ∀ (i j : Fin n) (h : j ∈ c.slot i), c.value i j h ≠ 0) (b : Vec n) (hkn : k < n) (hA : IsUnit c.mat.det)
+  (hκ : 1 ≤ κ) (ht : sv c.mat k / sv c.mat (n - 1) ≤ κ) (he : 0 < ε) (he' : ε < 1 / 2) :
+  have r := sparseSolve c b hkn hA hκ ht he he';
+  have T :=
+    uniformConstant * (1 + Real.log (↑n * (sv c.mat 0 / sv c.mat (n - 1)) / ε)) ^ 26 * (↑c.entries * κ + ↑k ^ ω);
+  99 / 100 ≤ Run.mass (fun z => norm₂ (c.mat *ᵥ z.getD 0 - b) ≤ ε * norm₂ b) r.run.erase ∧
+    r.run.Within T ∧ r.BitsWithin T
+KE01.quadratic_solver {n k : ℕ} {κ ε : ℝ} (c : Coordinates n n)
+  (hc : ∀ (i j : Fin n) (h : j ∈ c.slot i), c.value i j h ≠ 0) (b : Vec n) (hkn : k < n) (hA : IsUnit c.mat.det)
+  (hκ : 1 ≤ κ) (ht : sv c.mat k / sv c.mat (n - 1) ≤ κ) (he : 0 < ε) (he' : ε < 1 / 2) :
+  have r := sparseSolve c b hkn hA hκ ht he he';
+  have P := fun x => norm₂ (c.mat *ᵥ x - b) ≤ ε * norm₂ b;
+  have T :=
+    uniformConstant * (1 + Real.log (↑n * (sv c.mat 0 / sv c.mat (n - 1)) / ε)) ^ 26 * (↑c.entries * κ + ↑k ^ 2);
+  Run.Safe P r.run.erase ∧
+    99 / 100 ≤ Run.mass (fun z => ∃ x, z = some x ∧ P x) r.run.erase ∧ r.run.Within T ∧ r.BitsWithin T

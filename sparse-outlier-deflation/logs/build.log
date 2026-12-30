@@ -1,0 +1,82 @@
+ℹ [7113/7213] Replayed KE01.ScheduleAudit
+info: lean/KE01/ScheduleAudit.lean:6:0: 'KE01.Schedule.input_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:7:0: 'KE01.Schedule.measured_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:8:0: 'KE01.Schedule.measured_with_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:9:0: 'KE01.Schedule.construct_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:10:0: 'KE01.Schedule.interior_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:11:0: 'KE01.Schedule.terminal_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:12:0: 'KE01.Schedule.trial_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:13:0: 'KE01.Schedule.scheduled_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:14:0: 'KE01.Schedule.estimates_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:15:0: 'KE01.Schedule.output_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:16:0: 'KE01.Schedule.input_measured_with_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7123/7213] Replayed KE01.PowerCore
+info: lean/KE01/PowerCore.lean:251:0: 'KE01.PowerCore.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7127/7213] Replayed KE01.PowerCoreFrame
+info: lean/KE01/PowerCoreFrame.lean:189:0: 'KE01.PowerCore.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7147/7213] Replayed KE01.EarlyBound
+info: lean/KE01/EarlyBound.lean:216:0: 'KE01.TracePower.Early.Params.quota_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/EarlyBound.lean:217:0: 'KE01.TracePower.Early.Params.setup_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7155/7213] Replayed KE01.EarlyOuter
+info: lean/KE01/EarlyOuter.lean:231:0: 'KE01.TracePower.Input.filtered_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7157/7213] Replayed KE01.BaselineProof
+info: lean/KE01/BaselineProof.lean:216:0: 'KE01.Baseline.steps_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/BaselineProof.lean:217:0: 'KE01.Baseline.n_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7159/7213] Replayed KE01.Baseline
+info: lean/KE01/Baseline.lean:201:0: 'KE01.Baseline.holden_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Baseline.lean:202:0: 'KE01.Baseline.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7163/7213] Replayed KE01.CubicRate
+info: lean/KE01/CubicRate.lean:106:0: 'KE01.TracePower.sparse_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7165/7213] Replayed KE01.CoordinateRate
+info: lean/KE01/CoordinateRate.lean:54:0: 'KE01.Coordinates.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7167/7213] Replayed KE01.Overlap
+info: lean/KE01/Overlap.lean:68:0: 'KE01.TracePower.Wedges.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Overlap.lean:69:0: 'KE01.TracePower.Wedges.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7169/7213] Replayed KE01.ArrowCount
+info: lean/KE01/ArrowCount.lean:99:0: 'KE01.TracePower.Arrow.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7175/7213] Replayed KE01.ArithmeticExample
+info: lean/KE01/ArithmeticExample.lean:87:0: 'KE01.Arithmetic.Example.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7177/7213] Replayed KE01.Radix
+info: lean/KE01/Radix.lean:573:0: 'KE01.Radix.act_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Radix.lean:846:0: 'KE01.Radix.core_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7179/7213] Replayed KE01.PackedInput
+info: lean/KE01/PackedInput.lean:36:0: 'KE01.Radix.action_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedInput.lean:231:0: 'KE01.Radix.input_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedInput.lean:232:0: 'KE01.Radix.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7181/7213] Replayed KE01.Doubling
+info: lean/KE01/Doubling.lean:266:0: 'KE01.Doubling.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Doubling.lean:267:0: 'KE01.Doubling.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7183/7213] Replayed KE01.PackedSolve
+info: lean/KE01/PackedSolve.lean:184:0: 'KE01.Doubling.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedSolve.lean:185:0: 'KE01.Doubling.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7185/7213] Replayed KE01.PackedTrial
+info: lean/KE01/PackedTrial.lean:185:0: 'KE01.TracePower.Packing.good_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedTrial.lean:186:0: 'KE01.TracePower.Packing.solve_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7189/7213] Replayed KE01.PackedOuter
+info: lean/KE01/PackedOuter.lean:550:0: 'KE01.TracePower.PackedOuter.sparse_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedOuter.lean:551:0: 'KE01.TracePower.PackedOuter.coordinate_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7191/7213] Replayed KE01.Resolution
+info: lean/KE01/Resolution.lean:63:0: 'KE01.packed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Resolution.lean:64:0: 'KE01.sparse_outlier_deflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7197/7213] Replayed KE01.QuadraticAction
+info: lean/KE01/QuadraticAction.lean:124:0: 'KE01.Quadratic.packed_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/QuadraticAction.lean:125:0: 'KE01.Quadratic.approx_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7199/7213] Replayed KE01.IdealInverse
+info: lean/KE01/IdealInverse.lean:172:0: 'KE01.Quadratic.ideal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7201/7213] Replayed KE01.RoundedInverse
+info: lean/KE01/RoundedInverse.lean:241:0: 'KE01.Quadratic.invert_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7203/7213] Replayed KE01.PackedBits
+info: lean/KE01/PackedBits.lean:228:0: 'KE01.TracePower.PackedOuter.decode_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedBits.lean:229:0: 'KE01.TracePower.PackedOuter.bitLength_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedBits.lean:230:0: 'KE01.TracePower.PackedOuter.coordinate_implements' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedBits.lean:231:0: 'KE01.TracePower.PackedOuter.coordinate_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7205/7213] Replayed KE01.QuadraticSolver
+info: lean/KE01/QuadraticSolver.lean:112:0: 'KE01.Quadratic.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7207/7213] Replayed KE01.Clocks
+info: lean/KE01/Clocks.lean:122:0: 'KE01.Implementation.scaleInput_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Clocks.lean:123:0: 'KE01.Implementation.trial_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7209/7213] Replayed KE01.Main
+info: lean/KE01/Main.lean:84:0: 'KE01.quadratic_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Main.lean:85:0: 'KE01.KE_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7211/7213] Built KE01 (1.1s)
+Build completed successfully (7213 jobs).

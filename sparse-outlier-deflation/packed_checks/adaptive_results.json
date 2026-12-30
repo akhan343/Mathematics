@@ -1,0 +1,1848 @@
+{
+  "python": "3.15.2",
+  "runs": [
+    {
+      "U": 16,
+      "action_bits": 32,
+      "bits": 64,
+      "cap": 8,
+      "case": "negative",
+      "cost": {
+        "bits": 55,
+        "calls": 1472,
+        "clips": 0,
+        "comparisons": 515927,
+        "field": 1867589,
+        "max_moment_bits": 89,
+        "phases": {
+          "advance": [
+            4,
+            0,
+            0
+          ],
+          "core": [
+            95,
+            0,
+            0
+          ],
+          "initial": [
+            26,
+            12,
+            0
+          ],
+          "input_round": [
+            355,
+            135,
+            0
+          ],
+          "moments": [
+            2282,
+            552,
+            0
+          ],
+          "newton": [
+            1421962,
+            410112,
+            0
+          ],
+          "physical": [
+            67290,
+            20416,
+            0
+          ],
+          "prepare": [
+            1589,
+            312,
+            0
+          ],
+          "rayleigh": [
+            100,
+            10,
+            0
+          ],
+          "residual": [
+            15,
+            1,
+            0
+          ],
+          "restore": [
+            4,
+            0,
+            0
+          ],
+          "sample_shift": [
+            15,
+            25,
+            55
+          ],
+          "shifted": [
+            373852,
+            84352,
+            0
+          ]
+        },
+        "slots": 2383571,
+        "zero_peaks": 0
+      },
+      "depth": 6,
+      "ell": 1,
+      "eps": "1/16",
+      "k": 2,
+      "kappa": "1",
+      "n": 3,
+      "nnz": 3,
+      "p": 12,
+      "power_steps": 2,
+      "probes": 1,
+      "seed": 1,
+      "status": "accepted",
+      "trials": [
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.015698042003892906
+            }
+          ],
+          "h": "576",
+          "j": 0,
+          "max_inverse_error": 9.45671551589739e-21,
+          "probes": [
+            [
+              -1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9",
+          "selected": [
+            0
+          ],
+          "signs": [
+            -1,
+            1,
+            1
+          ],
+          "slots": 432287,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.05381860792474511
+            }
+          ],
+          "h": "144",
+          "j": 1,
+          "probes": [
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9/4",
+          "selected": [],
+          "signs": [
+            -1,
+            1,
+            -1
+          ],
+          "slots": 70937,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.15748546129220078
+            }
+          ],
+          "h": "36",
+          "j": 2,
+          "max_inverse_error": 3.7999408306397613e-20,
+          "probes": [
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9/16",
+          "selected": [
+            1
+          ],
+          "signs": [
+            -1,
+            1,
+            1
+          ],
+          "slots": 432809,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.5108933498526882
+            }
+          ],
+          "h": "9",
+          "j": 3,
+          "probes": [
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9/64",
+          "selected": [],
+          "signs": [
+            1,
+            1,
+            -1
+          ],
+          "slots": 70979,
+          "status": "advance"
+        },
+        {
+          "actions": 192,
+          "certificates": [
+            {
+              "passed": false,
+              "quotient_over_threshold": 1.9110750737423001
+            }
+          ],
+          "h": "9/4",
+          "j": 4,
+          "max_inverse_error": 3.805791548167723e-20,
+          "probes": [
+            [
+              -1,
+              1,
+              -1
+            ]
+          ],
+          "ratio_squared_sha256": "8e4cf530aa9757aac4c3a4bb4fb2e881fbcdcf794af5aa84db480d7977af026d",
+          "relative_residual": 0.006393987897553519,
+          "s": "9/256",
+          "selected": [
+            1,
+            3
+          ],
+          "signs": [
+            1,
+            1,
+            -1
+          ],
+          "slots": 1376521,
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "U": 16,
+      "action_bits": 32,
+      "bits": 64,
+      "cap": 8,
+      "case": "nonnormal",
+      "cost": {
+        "bits": 55,
+        "calls": 2048,
+        "clips": 0,
+        "comparisons": 918381,
+        "field": 3089050,
+        "max_moment_bits": 92,
+        "phases": {
+          "advance": [
+            4,
+            0,
+            0
+          ],
+          "core": [
+            120,
+            0,
+            0
+          ],
+          "initial": [
+            30,
+            16,
+            0
+          ],
+          "input_round": [
+            625,
+            225,
+            0
+          ],
+          "moments": [
+            3773,
+            988,
+            0
+          ],
+          "newton": [
+            2460001,
+            751872,
+            0
+          ],
+          "physical": [
+            70802,
+            20416,
+            0
+          ],
+          "prepare": [
+            2535,
+            572,
+            0
+          ],
+          "rayleigh": [
+            120,
+            10,
+            0
+          ],
+          "residual": [
+            19,
+            1,
+            0
+          ],
+          "restore": [
+            4,
+            0,
+            0
+          ],
+          "sample_shift": [
+            15,
+            25,
+            55
+          ],
+          "shifted": [
+            551002,
+            144256,
+            0
+          ]
+        },
+        "slots": 4007486,
+        "zero_peaks": 0
+      },
+      "depth": 6,
+      "ell": 1,
+      "eps": "1/16",
+      "k": 2,
+      "kappa": "1",
+      "n": 3,
+      "nnz": 5,
+      "p": 12,
+      "power_steps": 2,
+      "probes": 1,
+      "seed": 8,
+      "status": "accepted",
+      "trials": [
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.025411903390150318
+            }
+          ],
+          "h": "576",
+          "j": 0,
+          "max_inverse_error": 4.553348819273137e-20,
+          "probes": [
+            [
+              -1,
+              -1,
+              -1
+            ]
+          ],
+          "s": "9",
+          "selected": [
+            2
+          ],
+          "signs": [
+            -1,
+            -1,
+            1
+          ],
+          "slots": 434589,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.06014801499338467
+            }
+          ],
+          "h": "144",
+          "j": 1,
+          "max_inverse_error": 2.6772816300775783e-20,
+          "probes": [
+            [
+              -1,
+              -1,
+              -1
+            ]
+          ],
+          "s": "9/4",
+          "selected": [
+            1
+          ],
+          "signs": [
+            1,
+            1,
+            1
+          ],
+          "slots": 436810,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.24819436668227096
+            }
+          ],
+          "h": "36",
+          "j": 2,
+          "max_inverse_error": 2.1956322378300654e-20,
+          "probes": [
+            [
+              -1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9/16",
+          "selected": [
+            0
+          ],
+          "signs": [
+            -1,
+            1,
+            -1
+          ],
+          "slots": 434879,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.8256326869285933
+            }
+          ],
+          "h": "9",
+          "j": 3,
+          "max_inverse_error": 3.5914026265807204e-20,
+          "probes": [
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "s": "9/64",
+          "selected": [
+            1,
+            2
+          ],
+          "signs": [
+            1,
+            -1,
+            1
+          ],
+          "slots": 1300713,
+          "status": "advance"
+        },
+        {
+          "actions": 192,
+          "certificates": [
+            {
+              "passed": false,
+              "quotient_over_threshold": 1.572924562941672
+            }
+          ],
+          "h": "9/4",
+          "j": 4,
+          "max_inverse_error": 5.147407081299461e-20,
+          "probes": [
+            [
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "ratio_squared_sha256": "2d9650f01cce184eb4165d7027ace5c93c04199dbfffe54a0455a4c2dd4c1d17",
+          "relative_residual": 0.0037081125332074365,
+          "s": "9/256",
+          "selected": [
+            2,
+            3
+          ],
+          "signs": [
+            -1,
+            -1,
+            1
+          ],
+          "slots": 1400449,
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "U": 16,
+      "action_bits": 32,
+      "bits": 64,
+      "cap": 8,
+      "case": "mixed",
+      "cost": {
+        "bits": 55,
+        "calls": 1856,
+        "clips": 0,
+        "comparisons": 693019,
+        "field": 2453877,
+        "max_moment_bits": 88,
+        "phases": {
+          "advance": [
+            4,
+            0,
+            0
+          ],
+          "core": [
+            105,
+            0,
+            0
+          ],
+          "initial": [
+            34,
+            20,
+            0
+          ],
+          "input_round": [
+            911,
+            315,
+            0
+          ],
+          "moments": [
+            3004,
+            712,
+            0
+          ],
+          "newton": [
+            1861340,
+            546816,
+            0
+          ],
+          "physical": [
+            72334,
+            20416,
+            0
+          ],
+          "prepare": [
+            1965,
+            416,
+            0
+          ],
+          "rayleigh": [
+            140,
+            10,
+            0
+          ],
+          "residual": [
+            23,
+            1,
+            0
+          ],
+          "restore": [
+            4,
+            0,
+            0
+          ],
+          "sample_shift": [
+            15,
+            25,
+            55
+          ],
+          "shifted": [
+            513998,
+            124288,
+            0
+          ]
+        },
+        "slots": 3146951,
+        "zero_peaks": 0
+      },
+      "depth": 6,
+      "ell": 1,
+      "eps": "1/16",
+      "k": 2,
+      "kappa": "1",
+      "n": 3,
+      "nnz": 7,
+      "p": 12,
+      "power_steps": 2,
+      "probes": 1,
+      "seed": 10,
+      "status": "accepted",
+      "trials": [
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.013788597510914768
+            }
+          ],
+          "h": "576",
+          "j": 0,
+          "max_inverse_error": 3.5833949221411387e-20,
+          "probes": [
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "s": "9",
+          "selected": [
+            0
+          ],
+          "signs": [
+            1,
+            -1,
+            -1
+          ],
+          "slots": 434035,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.04031964967213566
+            }
+          ],
+          "h": "144",
+          "j": 1,
+          "max_inverse_error": 1.159075523957449e-20,
+          "probes": [
+            [
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "s": "9/4",
+          "selected": [
+            1
+          ],
+          "signs": [
+            -1,
+            1,
+            1
+          ],
+          "slots": 434714,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.24224321247397618
+            }
+          ],
+          "h": "36",
+          "j": 2,
+          "max_inverse_error": 3.532637440685383e-20,
+          "probes": [
+            [
+              1,
+              -1,
+              -1
+            ]
+          ],
+          "s": "9/16",
+          "selected": [
+            2
+          ],
+          "signs": [
+            1,
+            1,
+            1
+          ],
+          "slots": 438909,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.4038588774624247
+            }
+          ],
+          "h": "9",
+          "j": 3,
+          "max_inverse_error": 5.299097691043794e-20,
+          "probes": [
+            [
+              -1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9/64",
+          "selected": [
+            3
+          ],
+          "signs": [
+            -1,
+            -1,
+            1
+          ],
+          "slots": 441720,
+          "status": "advance"
+        },
+        {
+          "actions": 192,
+          "certificates": [
+            {
+              "passed": false,
+              "quotient_over_threshold": 1.8852565073979712
+            }
+          ],
+          "h": "9/4",
+          "j": 4,
+          "max_inverse_error": 4.1908678538510027e-20,
+          "probes": [
+            [
+              1,
+              -1,
+              -1
+            ]
+          ],
+          "ratio_squared_sha256": "7cf18d6bcf6368f3910087d4b0778702966e963e73eb631d1714e23f4d8a44c7",
+          "relative_residual": 0.0063584170306542585,
+          "s": "9/256",
+          "selected": [
+            0,
+            2
+          ],
+          "signs": [
+            -1,
+            -1,
+            1
+          ],
+          "slots": 1397519,
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "U": 16,
+      "action_bits": 32,
+      "bits": 64,
+      "cap": 8,
+      "case": "strong",
+      "cost": {
+        "bits": 96,
+        "calls": 3584,
+        "clips": 0,
+        "comparisons": 2003081,
+        "field": 6320960,
+        "max_moment_bits": 173,
+        "phases": {
+          "advance": [
+            7,
+            0,
+            0
+          ],
+          "core": [
+            253,
+            0,
+            0
+          ],
+          "initial": [
+            34,
+            18,
+            0
+          ],
+          "input_round": [
+            1314,
+            420,
+            0
+          ],
+          "moments": [
+            10939,
+            3142,
+            0
+          ],
+          "newton": [
+            5247973,
+            1708800,
+            0
+          ],
+          "physical": [
+            71111,
+            20544,
+            0
+          ],
+          "prepare": [
+            5592,
+            1300,
+            0
+          ],
+          "rayleigh": [
+            224,
+            16,
+            0
+          ],
+          "residual": [
+            22,
+            1,
+            0
+          ],
+          "restore": [
+            5,
+            0,
+            0
+          ],
+          "sample_shift": [
+            24,
+            40,
+            96
+          ],
+          "shifted": [
+            983462,
+            268800,
+            0
+          ]
+        },
+        "slots": 8324137,
+        "zero_peaks": 0
+      },
+      "depth": 6,
+      "ell": 1,
+      "eps": "1/16",
+      "k": 2,
+      "kappa": "1",
+      "n": 4,
+      "nnz": 5,
+      "p": 12,
+      "power_steps": 2,
+      "probes": 1,
+      "seed": 8,
+      "status": "accepted",
+      "trials": [
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.004973499157877093
+            }
+          ],
+          "h": "1024",
+          "j": 0,
+          "max_inverse_error": 3.5127555110976904e-20,
+          "probes": [
+            [
+              -1,
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "s": "16",
+          "selected": [
+            2
+          ],
+          "signs": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "slots": 425100,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.012827377282284405
+            }
+          ],
+          "h": "256",
+          "j": 1,
+          "max_inverse_error": 3.39661235937498e-21,
+          "probes": [
+            [
+              -1,
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "s": "4",
+          "selected": [
+            0
+          ],
+          "signs": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "slots": 429433,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.013093164428860195
+            }
+          ],
+          "h": "64",
+          "j": 2,
+          "max_inverse_error": 7.90804035262031e-21,
+          "probes": [
+            [
+              -1,
+              1,
+              -1,
+              1
+            ]
+          ],
+          "s": "1",
+          "selected": [
+            3
+          ],
+          "signs": [
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "slots": 427408,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.016056370178262783
+            }
+          ],
+          "h": "16",
+          "j": 3,
+          "max_inverse_error": 4.3113745846304846e-20,
+          "probes": [
+            [
+              -1,
+              -1,
+              1,
+              1
+            ]
+          ],
+          "s": "1/4",
+          "selected": [
+            1,
+            3
+          ],
+          "signs": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "slots": 1283134,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.03137634816259056
+            }
+          ],
+          "h": "4",
+          "j": 4,
+          "max_inverse_error": 6.261094232315803e-22,
+          "probes": [
+            [
+              -1,
+              -1,
+              1,
+              -1
+            ]
+          ],
+          "s": "1/16",
+          "selected": [
+            2
+          ],
+          "signs": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "slots": 431374,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.11237678757132916
+            }
+          ],
+          "h": "1",
+          "j": 5,
+          "max_inverse_error": 3.778106326572964e-20,
+          "probes": [
+            [
+              -1,
+              1,
+              -1,
+              1
+            ]
+          ],
+          "s": "1/64",
+          "selected": [
+            0,
+            2,
+            3
+          ],
+          "signs": [
+            -1,
+            1,
+            1,
+            1
+          ],
+          "slots": 2636771,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.4448571497428888
+            }
+          ],
+          "h": "1/4",
+          "j": 6,
+          "max_inverse_error": 1.0295158593019737e-19,
+          "probes": [
+            [
+              1,
+              -1,
+              1,
+              1
+            ]
+          ],
+          "s": "1/256",
+          "selected": [
+            2,
+            3
+          ],
+          "signs": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "slots": 1297001,
+          "status": "advance"
+        },
+        {
+          "actions": 192,
+          "certificates": [
+            {
+              "passed": false,
+              "quotient_over_threshold": 1.7780058104990104
+            }
+          ],
+          "h": "1/16",
+          "j": 7,
+          "max_inverse_error": 3.689367420786819e-20,
+          "probes": [
+            [
+              -1,
+              -1,
+              1,
+              1
+            ]
+          ],
+          "ratio_squared_sha256": "46f745a0dcf34773e978ca0539e3ccbefef624878bc464f3a4a249eedcd5dc87",
+          "relative_residual": 0.0016570982558714179,
+          "s": "1/1024",
+          "selected": [
+            1,
+            2
+          ],
+          "signs": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "slots": 1393864,
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "U": 16,
+      "action_bits": 32,
+      "bits": 64,
+      "cap": 8,
+      "case": "bounded_tail",
+      "cost": {
+        "bits": 84,
+        "calls": 3264,
+        "clips": 0,
+        "comparisons": 1776042,
+        "field": 5753535,
+        "max_moment_bits": 121,
+        "phases": {
+          "advance": [
+            6,
+            0,
+            0
+          ],
+          "core": [
+            215,
+            0,
+            0
+          ],
+          "initial": [
+            34,
+            18,
+            0
+          ],
+          "input_round": [
+            1006,
+            350,
+            0
+          ],
+          "moments": [
+            8850,
+            2512,
+            0
+          ],
+          "newton": [
+            4773356,
+            1503744,
+            0
+          ],
+          "physical": [
+            70999,
+            20544,
+            0
+          ],
+          "prepare": [
+            4889,
+            1144,
+            0
+          ],
+          "rayleigh": [
+            196,
+            14,
+            0
+          ],
+          "residual": [
+            22,
+            1,
+            0
+          ],
+          "restore": [
+            5,
+            0,
+            0
+          ],
+          "sample_shift": [
+            21,
+            35,
+            84
+          ],
+          "shifted": [
+            893936,
+            247680,
+            0
+          ]
+        },
+        "slots": 7529661,
+        "zero_peaks": 0
+      },
+      "depth": 6,
+      "ell": 1,
+      "eps": "1/16",
+      "k": 2,
+      "kappa": "3/2",
+      "n": 4,
+      "nnz": 5,
+      "p": 12,
+      "power_steps": 2,
+      "probes": 1,
+      "seed": 1,
+      "status": "accepted",
+      "trials": [
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.0019882908184838143
+            }
+          ],
+          "h": "2304",
+          "j": 0,
+          "max_inverse_error": 3.924411447715094e-20,
+          "probes": [
+            [
+              -1,
+              1,
+              -1,
+              -1
+            ]
+          ],
+          "s": "16",
+          "selected": [
+            0
+          ],
+          "signs": [
+            -1,
+            1,
+            1,
+            1
+          ],
+          "slots": 433155,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.00677320526311334
+            }
+          ],
+          "h": "576",
+          "j": 1,
+          "max_inverse_error": 3.3048196296211996e-20,
+          "probes": [
+            [
+              1,
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "s": "4",
+          "selected": [
+            3
+          ],
+          "signs": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "slots": 436373,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.019986811518080756
+            }
+          ],
+          "h": "144",
+          "j": 2,
+          "max_inverse_error": 2.728625372204868e-20,
+          "probes": [
+            [
+              -1,
+              1,
+              1,
+              -1
+            ]
+          ],
+          "s": "1",
+          "selected": [
+            2,
+            3
+          ],
+          "signs": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "slots": 1310403,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.025690115568699805
+            }
+          ],
+          "h": "36",
+          "j": 3,
+          "max_inverse_error": 5.1882837781678477e-20,
+          "probes": [
+            [
+              1,
+              1,
+              -1,
+              1
+            ]
+          ],
+          "s": "1/4",
+          "selected": [
+            1,
+            2
+          ],
+          "signs": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "slots": 1314526,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.09251573482347383
+            }
+          ],
+          "h": "9",
+          "j": 4,
+          "max_inverse_error": 1.7138643522609843e-20,
+          "probes": [
+            [
+              -1,
+              1,
+              -1,
+              1
+            ]
+          ],
+          "s": "1/16",
+          "selected": [
+            1,
+            3
+          ],
+          "signs": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "slots": 1314301,
+          "status": "advance"
+        },
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.3044166012983235
+            }
+          ],
+          "h": "9/4",
+          "j": 5,
+          "max_inverse_error": 4.2830923440155315e-20,
+          "probes": [
+            [
+              -1,
+              1,
+              -1,
+              -1
+            ]
+          ],
+          "s": "1/64",
+          "selected": [
+            1,
+            3
+          ],
+          "signs": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "slots": 1313054,
+          "status": "advance"
+        },
+        {
+          "actions": 192,
+          "certificates": [
+            {
+              "passed": false,
+              "quotient_over_threshold": 1.0879412265119994
+            }
+          ],
+          "h": "9/16",
+          "j": 6,
+          "max_inverse_error": 4.2906366619909193e-20,
+          "probes": [
+            [
+              1,
+              1,
+              1,
+              -1
+            ]
+          ],
+          "ratio_squared_sha256": "a8fc8e9af3dc9681304804fcf4364e7007aa627926dc1a5cf11c667291c3e040",
+          "relative_residual": 0.036731863657746146,
+          "s": "1/256",
+          "selected": [
+            0,
+            3
+          ],
+          "signs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "slots": 1407797,
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "U": 16,
+      "action_bits": 32,
+      "bits": 64,
+      "cap": 8,
+      "case": "negative",
+      "cost": {
+        "bits": 11,
+        "calls": 0,
+        "clips": 0,
+        "comparisons": 17,
+        "field": 29,
+        "max_moment_bits": 0,
+        "phases": {
+          "initial": [
+            26,
+            12,
+            0
+          ],
+          "sample_shift": [
+            3,
+            5,
+            11
+          ]
+        },
+        "slots": 57,
+        "zero_peaks": 0
+      },
+      "depth": 6,
+      "ell": 1,
+      "eps": "1/16",
+      "k": 2,
+      "kappa": "1",
+      "n": 3,
+      "nnz": 3,
+      "p": 12,
+      "power_steps": 2,
+      "probes": 1,
+      "seed": 5,
+      "status": "row_cap",
+      "trials": [
+        {
+          "h": "576",
+          "j": 0,
+          "probes": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "s": "9",
+          "selected": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "signs": [
+            1,
+            -1,
+            1
+          ],
+          "slots": 19,
+          "status": "row_cap"
+        }
+      ]
+    },
+    {
+      "U": 16,
+      "action_bits": 32,
+      "bits": 64,
+      "cap": 1,
+      "case": "negative",
+      "cost": {
+        "bits": 11,
+        "calls": 320,
+        "clips": 0,
+        "comparisons": 89364,
+        "field": 342950,
+        "max_moment_bits": 13,
+        "phases": {
+          "advance": [
+            1,
+            0,
+            0
+          ],
+          "core": [
+            14,
+            0,
+            0
+          ],
+          "initial": [
+            26,
+            12,
+            0
+          ],
+          "input_round": [
+            51,
+            21,
+            0
+          ],
+          "moments": [
+            279,
+            56,
+            0
+          ],
+          "newton": [
+            257135,
+            68352,
+            0
+          ],
+          "prepare": [
+            275,
+            52,
+            0
+          ],
+          "rayleigh": [
+            20,
+            2,
+            0
+          ],
+          "sample_shift": [
+            3,
+            5,
+            11
+          ],
+          "shifted": [
+            85146,
+            20864,
+            0
+          ]
+        },
+        "slots": 432325,
+        "zero_peaks": 0
+      },
+      "depth": 6,
+      "ell": 1,
+      "eps": "1/16",
+      "k": 2,
+      "kappa": "1",
+      "n": 3,
+      "nnz": 3,
+      "p": 12,
+      "power_steps": 2,
+      "probes": 1,
+      "seed": 1,
+      "status": "trial_limit",
+      "trials": [
+        {
+          "actions": 128,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.015698042003892906
+            }
+          ],
+          "h": "576",
+          "j": 0,
+          "max_inverse_error": 9.45671551589739e-21,
+          "probes": [
+            [
+              -1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9",
+          "selected": [
+            0
+          ],
+          "signs": [
+            -1,
+            1,
+            1
+          ],
+          "slots": 432287,
+          "status": "advance"
+        }
+      ]
+    },
+    {
+      "U": 16,
+      "action_bits": 32,
+      "bits": 64,
+      "cap": 8,
+      "case": "negative",
+      "cost": {
+        "bits": 44,
+        "calls": 402,
+        "clips": 0,
+        "comparisons": 138461,
+        "field": 596113,
+        "max_moment_bits": 25,
+        "phases": {
+          "advance": [
+            3,
+            0,
+            0
+          ],
+          "core": [
+            58,
+            0,
+            0
+          ],
+          "initial": [
+            26,
+            12,
+            0
+          ],
+          "input_round": [
+            264,
+            102,
+            0
+          ],
+          "moments": [
+            862,
+            136,
+            0
+          ],
+          "newton": [
+            586434,
+            136704,
+            0
+          ],
+          "physical": [
+            487,
+            14,
+            0
+          ],
+          "prepare": [
+            756,
+            104,
+            0
+          ],
+          "rayleigh": [
+            80,
+            8,
+            0
+          ],
+          "residual": [
+            15,
+            1,
+            0
+          ],
+          "restore": [
+            4,
+            0,
+            0
+          ],
+          "sample_shift": [
+            12,
+            20,
+            44
+          ],
+          "shifted": [
+            7112,
+            1360,
+            0
+          ]
+        },
+        "slots": 734618,
+        "zero_peaks": 0
+      },
+      "depth": 1,
+      "ell": 1,
+      "eps": "1/16",
+      "k": 2,
+      "kappa": "1",
+      "n": 3,
+      "nnz": 3,
+      "p": 12,
+      "power_steps": 2,
+      "probes": 1,
+      "seed": 1,
+      "status": "residual_failure",
+      "trials": [
+        {
+          "actions": 4,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.016777834370271298
+            }
+          ],
+          "h": "576",
+          "j": 0,
+          "max_inverse_error": 9.45671551589739e-21,
+          "probes": [
+            [
+              -1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9",
+          "selected": [
+            0
+          ],
+          "signs": [
+            -1,
+            1,
+            1
+          ],
+          "slots": 329843,
+          "status": "advance"
+        },
+        {
+          "actions": 4,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.06705641394234697
+            }
+          ],
+          "h": "144",
+          "j": 1,
+          "probes": [
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9/4",
+          "selected": [],
+          "signs": [
+            -1,
+            1,
+            -1
+          ],
+          "slots": 37487,
+          "status": "advance"
+        },
+        {
+          "actions": 4,
+          "certificates": [
+            {
+              "passed": true,
+              "quotient_over_threshold": 0.2673374691312822
+            }
+          ],
+          "h": "36",
+          "j": 2,
+          "max_inverse_error": 3.7999408306397613e-20,
+          "probes": [
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "s": "9/16",
+          "selected": [
+            1
+          ],
+          "signs": [
+            -1,
+            1,
+            1
+          ],
+          "slots": 329201,
+          "status": "advance"
+        },
+        {
+          "actions": 6,
+          "certificates": [
+            {
+              "passed": false,
+              "quotient_over_threshold": 1.0550836297935966
+            }
+          ],
+          "h": "9",
+          "j": 3,
+          "probes": [
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "ratio_squared_sha256": "c9e7731cd117db0922a474a105d951634c5587c6c7cb718c21096381776746cf",
+          "relative_residual": 0.8615366851849936,
+          "s": "9/64",
+          "selected": [],
+          "signs": [
+            1,
+            1,
+            -1
+          ],
+          "slots": 38049,
+          "status": "residual_failure"
+        }
+      ]
+    }
+  ],
+  "seconds_including_oracles": [
+    1.232118,
+    2.43847,
+    2.696556,
+    4.803036,
+    4.337473,
+    0.000129,
+    0.317911,
+    0.177546
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "k": 1,
+    "orientation": "coordinate",
+    "rate": "1",
+    "paths": 16,
+    "total": "1",
+    "embedding": "1",
+    "gram_upper_33": "1",
+    "expected_width": "4"
+  },
+  {
+    "k": 1,
+    "orientation": "coordinate",
+    "rate": "1/4",
+    "paths": 256,
+    "total": "1",
+    "embedding": "175/256",
+    "gram_upper_33": "175/256",
+    "expected_width": "1"
+  },
+  {
+    "k": 1,
+    "orientation": "spread",
+    "rate": "1",
+    "paths": 16,
+    "total": "1",
+    "embedding": "1",
+    "gram_upper_33": "1",
+    "expected_width": "4"
+  },
+  {
+    "k": 1,
+    "orientation": "spread",
+    "rate": "1/4",
+    "paths": 256,
+    "total": "1",
+    "embedding": "239/512",
+    "gram_upper_33": "239/512",
+    "expected_width": "1"
+  },
+  {
+    "k": 2,
+    "orientation": "coordinate",
+    "rate": "1",
+    "paths": 16,
+    "total": "1",
+    "embedding": "1",
+    "gram_upper_33": "1",
+    "expected_width": "4"
+  },
+  {
+    "k": 2,
+    "orientation": "coordinate",
+    "rate": "1/4",
+    "paths": 256,
+    "total": "1",
+    "embedding": "49/256",
+    "gram_upper_33": "49/256",
+    "expected_width": "1"
+  },
+  {
+    "k": 2,
+    "orientation": "spread",
+    "rate": "1",
+    "paths": 16,
+    "total": "1",
+    "embedding": "1",
+    "gram_upper_33": "1",
+    "expected_width": "4"
+  },
+  {
+    "k": 2,
+    "orientation": "spread",
+    "rate": "1/4",
+    "paths": 256,
+    "total": "1",
+    "embedding": "65/512",
+    "gram_upper_33": "65/512",
+    "expected_width": "1"
+  }
+]

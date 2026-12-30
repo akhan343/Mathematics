@@ -1,0 +1,250 @@
+\section{Deterministic deflation on low-degree layers}
+\label{sec:det}
+Call a rectangle the restriction of $A$ to a row set and a column
+set, padded with zeros. A plan consists of $\ell$ rectangles whose
+sum is $A$, each given a choice of orientation. Write $B_i$ for the
+oriented rectangles, allowing transposition. Require each column of
+each $B_i$ to have at most $d$ nonzeros. Assume $1\le d\le n$.
+
+\begin{theorem}\label{thm:det}
+For a plan with $\ell=O(\log(2n))$, a deterministic solver achieves
+the KE-01 residual with cost
+\begin{equation}\label{eq:det}
+ \widetilde O\left(N+nd^2+(dk)^{\omega_0}
+      + \sqrt d\,\kappa (N+nd+d^2k^2)\right).
+\end{equation}
+A plan with $d\le 8a$ can be found within the logarithmic overhead
+if every induced subgraph of the bipartite support graph has at most
+$a$ times as many edges as vertices, $a\ge1$. In particular, for
+polylogarithmic arboricity the target holds when
+$\kappa k^2\le N\kappa+k^{\omega_0}$, including $N\ge k^2$
+or $\kappa\le k^{\omega_0-2}$.
+\end{theorem}
+
+\begin{proof}
+The graph assertion follows by low-degree peeling, as in
+\cite[Procedure Partition]{peel}. Double $d$ from one, capped at $n$.
+Try $1+\lceil\log_2(2n)\rceil$ rounds. In each remove the columns
+of degree at most $d$ and then the remaining rows of degree at most
+$d$. These give two rectangles per round, the second transposed.
+Indeed the current graph is induced and each removed edge belongs
+to exactly one of the rectangles. For $d\ge4a$ at least half the
+vertices have degree at most $d$ in every current graph since its
+average degree is at most $2a$. The two removals include these vertices.
+For $d=n$ one round always suffices. Thus we have the asserted bounds,
+with $O(N\log^2(2n))$ work by repeated scans. A graph covered by $a$
+forests satisfies the density hypothesis by counting each forest.
+If $\kappa\ge n$ simply use the baseline.
+
+In each $B_i$ keep rows for which at most $2dk$ rows have at least
+as large a squared norm. Let $m_i$ be the largest squared norm
+of an omitted row, or zero for an empty set. Restore the original
+orientations and sum the retained matrices to obtain $L$. Set
+\[
+ \beta=\ell d\sum_{i=1}^\ell m_i .
+\]
+As in Section~\ref{sec:stacked-chain}, the $(k+1)$st singular value
+of $B_i$ is at most $\sigma=\sigma_{k+1}(A)$, so $m_i\le2\sigma^2$.
+The omitted portion of $B_i$ has squared norm at most $d m_i$.
+By Cauchy--Schwarz over the layers,
+\begin{equation}\label{eq:det-error}
+ \|A-L\|^2\le \beta\le 2\ell^2d\sigma^2 .
+\end{equation}
+
+Let $r$ be the total number of retained rows and $w=\ell\max(1,d)$.
+Then
+\[
+ L=FG,\quad F\in\mathbb R^{n\times r},\quad
+ G\in\mathbb R^{r\times n},\qquad r\le 2\ell dk .
+\]
+For an unflipped block use coordinate columns in $F$ and the packed
+retained rows in $G$, and for a flipped block transpose and swap
+these factors. Concatenate the factors horizontally and vertically,
+respectively. The construction gives at most $w$ entries per row of
+each of $F,G^\top$. Norm computation, selection and assembly take
+$O(\ell(N+n\log(2n)))$ work. If $r\ge n$ solve directly, which fits
+the $(dk)^{\omega_0}$ term with logarithmic overhead. Otherwise
+$\beta>0$, since $\beta=0$ would imply $A=L$ of rank less than $n$.
+
+Put
+\[
+ P=\beta I+L^\top L,\qquad C=2+6\ell^2d\kappa^2 .
+\]
+The squared triangle inequality and \eqref{eq:det-error} give
+\[
+ A^\top A\preceq 2P,\qquad
+ P\preceq 2A^\top A+3\beta I\preceq C A^\top A.
+\]
+Compute the following core once, writing $J=F^\top F$,
+\[
+ K=(\beta I_r+J GG^\top)^{-1}J,\qquad
+ P^{-1}v=\beta^{-1}(v-G^\top K G v).
+\]
+Indeed $\det(I+XY)=\det(I+YX)$ transfers invertibility from
+$I_n+\beta^{-1}G^\top JG$ to $I_r+\beta^{-1}JGG^\top$.
+Multiplication by $P$ verifies the formula. Form the two Grams
+by summing products on ordered support pairs per row, costing
+$O(nw^2+r^2)$ including zero initialization. The remaining
+preprocessing takes $O(r^{\omega_0})$. For an arbitrary nonsingular
+small matrix $V$, invert $V^\top V$ by the positive definite
+recursion of Section~\ref{sec:stacked-chain} and multiply by
+$V^\top$. This use of normal equations is local to the dense solve.
+
+Run CG on $Dy=b$ with $D=AP^{-1}A^\top$. For precision we give
+the iteration, using a fixed horizon $t$. Initialize $(y,r_b,p)=(0,b,b)$.
+In each step compute
+\[
+ \begin{aligned}
+ v&=A(P^{-1}(A^\top p)),&
+ q&=r_b^\top r_b,& \alpha&=q/(p^\top v),\\
+ z&=r_b-\alpha v,&
+ (y,r_b,p)&\gets (y+\alpha p,\ z,\ z+((z^\top z)/q)p).
+ \end{aligned}
+\]
+Use zero for a quotient with zero denominator, which in this CG
+recurrence leaves an exact solution stationary. Return $x=P^{-1}A^\top y$.
+The eigenvalues of $D$ lie in $[1/C,2]$ by the bounds on $P$,
+since $D$ and $P^{-1/2}A^\top A P^{-1/2}$ have the same spectrum.
+Write $y_*=D^{-1}b$. From
+$\|D(y-y_*)\|^2\le2\|y-y_*\|_D^2$,
+$\|y_*\|_D^2\le C\|b\|^2$ and CG convergence, we obtain
+\[
+ \frac{\|Ax-b\|^2}{\|b\|^2}
+ \le 8C\left(\frac{\sqrt{2C}-1}{\sqrt{2C}+1}\right)^{2t}.
+\]
+It suffices to take
+\begin{equation}\label{eq:steps}
+ t\ge \frac{\sqrt{2C}+1}{4}\log(8C/\varepsilon^2).
+\end{equation}
+A power-of-two upper estimate for the square root and a binary
+logarithm rounded up, both found by doubling, suffice. Alternatively
+stop once $\|r_b\|^2\le\varepsilon^2\|b\|^2$, since $r_b=b-Dy$.
+
+For $Z=\nnz(G)\le nw$, charging reductions from zero, the displayed
+iteration and final recovery use the following field-operation slots
+without early testing:
+\begin{equation}\label{eq:work}
+ t(4N+4Z+2r^2+14n+2)+2N+4Z+2r^2+2n .
+\end{equation}
+Here each application of $P^{-1}$ costs $4Z+2r^2+2n$, each sparse
+product with $A$ or $A^\top$ costs $2N$, and the three dot products,
+three vector updates and two divisions cost $12n+2$.
+Adding the control work and setup proves \eqref{eq:det}.
+\end{proof}
+
+\subsection{An explicit cubic specialization}
+\label{sec:cubic}
+Here we state the version checked from the initial branch to final
+output in our Lean field-operation model. Count one slot per scalar
+addition, subtraction, multiplication or division, reserving a slot
+for a quotient even when a zero test sets the result to zero.
+Comparisons, support indexing and choice of integer loop limits are
+separate. A matrix denotes its canonical nonzero coordinates.
+
+\begin{theorem}\label{thm:cubic}
+Suppose each column of $A$ has at most $d$ nonzeros, $1\le d\le n$
+and $1\le\kappa\le k<n$. With the original tail and tolerance
+hypotheses, the reference algorithm below returns $x$ satisfying
+$\|Ax-b\|^2\le\varepsilon^2\|b\|^2$. Its field charge is at most
+\begin{equation}\label{eq:cubic}
+ 4608d^3(1+\log(n/\varepsilon))(k^3+N\kappa).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use a single untransposed layer and solve directly when $n\le2dk$.
+Otherwise $F$ is a coordinate insertion, $K=(\beta I+GG^\top)^{-1}$.
+For any required inverse $V^{-1}$ of order $s$ form $M=V^\top V$.
+Start with the identity and replace its columns successively by the
+columns of $M$, keeping the inverse $X$ of the current matrix.
+Every intermediate matrix is invertible. A kernel vector $x$ would
+satisfy $My+x-y=0$ with $y$ the restriction of $x$ to the already
+replaced coordinates. Multiplication by $y^\top$ forces $y=0$ and
+then $x=0$. At column $j$ set
+\[
+ z=X(Me_j-e_j),\qquad X\gets X-z(e_j^\top X)/(1+z_j).
+\]
+A zero denominator would give a singular next matrix, since $I+ze_j^\top$
+would kill the nonzero $z$. Multiplication verifies the update.
+Return $XV^\top$. Including the two dense products the charge is
+$I(s)=4s^3+s(4s^2+2s+2)$. This works also for order zero.
+
+Let $m$ be the least integer with $2^m\varepsilon\ge n$,
+$c=\lceil\kappa\rceil$, $j=6+3m$ and $t=2dcj$.
+Indeed $8C\le64dn^2\le2^j\varepsilon^2$, while
+$(\sqrt{2C}+1)/4\le2dc$, proving \eqref{eq:steps}.
+Put $s=2dk$. The setup costs at most
+\[
+ 2N+2+2nd^2+s+I(s).
+\]
+This includes row squared norms, a product and a reciprocal for
+the shift, sparse Gram accumulation, diagonal additions and inversion.
+Add \eqref{eq:work} with $Z\le nd$ and $r\le s$.
+This total also dominates $I(n)+2n^2$ in the direct branch.
+Expanding, the iterative term alone is at most
+$48d^2cjN+16d^3cj k^2$, since $N\ge n$.
+The setup and recovery are bounded by
+$160d^3(k^3+N)$ using $d,k\ge1$. Thus the total is at most
+$256d^3j(k^3+Nc)$ using $c\le k$. Now
+$m\le1+2\log(n/\varepsilon)$ and $c\le2\kappa$, giving
+\eqref{eq:cubic}.
+\end{proof}
+
+Computing $c,m$ by increment and doubling takes $O(k+m)$ elementary
+steps. The separate organization and sorting work is
+$O(N\log(2n))$ plus constant access overhead per arithmetic slot.
+The explicit constant in \eqref{eq:cubic} refers only to the field
+kernels. For bounded $d$ the resulting theorem reaches the cubic
+target throughout the stated range. For $\kappa>k$ the baseline
+already reaches it.
+
+\subsection{A solver that constructs the layers}
+\label{sec:graph}
+For a second checked implementation let $a\ge1$ be any integer
+for which every induced bipartite subgraph on $v$ vertices has at
+most $av$ edges. The algorithm is unaware of this witness.
+\begin{theorem}\label{thm:graph}
+Under the hypotheses of Theorem~\ref{thm:cubic} with the column
+bound removed, the automatic algorithm below attains the required
+residual with field charge at most
+\[
+ 18432\cdot128^3 a^3(1+\log(n/\varepsilon))^7
+      (k^3+N\kappa).
+\]
+\end{theorem}
+\begin{proof}
+Take $m$ from the cubic algorithm and run $m$ peeling rounds
+with $d=4e$, trying $e=1,2,4,\ldots$ in turn until the plan is
+valid. Include empty layers, so $\ell=2m$. Validity is tested by
+counting, for every input edge, how many rectangles contain it,
+and checking the degree condition. Each count must equal one, by
+evaluating the matrix identity at that nonzero. These are support
+tests. Since $2^m>2n$, halving proves termination by $e\le2a$.
+The trivial witness $a=n$ always suffices. Repeated passes, tests
+and sorting take $O(Nm\log^2(2n))$ work apart from field charges.
+
+Use the explicit factors in the given order, with $D=\ell^2d$.
+Take the direct branch at $n\le2Dk$. Otherwise compute the two
+sparse Grams and use the cubic inverse on the core, including both
+dense products. Take the iteration horizon of
+Theorem~\ref{thm:cubic} with $D$ in place of $d$. Here $D<n$ on
+this branch and $2+6D\kappa^2=C$, so the proof of
+\eqref{eq:steps} applies unchanged.
+
+With $s=2Dk$, the charge for computing row energies and the
+shift and its reciprocal is at most $2n\ell d+\ell+3\le3nD^2+3$.
+The two Grams require at most $4nD^2$, the diagonal at most $s$,
+and the other core operations at most $4s^3+I(s)$. The iterative
+bound \eqref{eq:work} uses $Z\le nD$ and $r\le s$.
+The total is at most four times the upper estimate used in
+Theorem~\ref{thm:cubic} with $d=D$, including when the direct
+branch is used. This last comparison uses the polynomial cost
+estimate alone, which remains valid for $D>n$.
+Now $D\le32m^2 a\le128(1+\log(n/\varepsilon))^2 a$, as required.
+\end{proof}
+
+This result allows both maximum degrees to grow linearly. For
+instance, take the direct sum of a diagonal matrix with one dense
+row added and a second such matrix transposed. Removing the two
+centers leaves a matching. More generally adding a constant number
+of dense rows or columns to a bounded-arboricity graph increases
+its arboricity by at most that constant.

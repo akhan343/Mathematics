@@ -1,0 +1,282 @@
+[
+  {
+    "name": "direct_boundary",
+    "n": 4,
+    "N": 6,
+    "m": 4,
+    "c": 1,
+    "t": 72,
+    "branch": "direct",
+    "iterations": 0,
+    "x": [
+      "-1/5",
+      "-2",
+      "-1/7",
+      "3"
+    ],
+    "stages": {
+      "inverse": 552,
+      "dense_mv": 32
+    },
+    "counts": {
+      "adds": 212,
+      "subs": 80,
+      "muls": 288,
+      "divisions": 4,
+      "guarded": 0
+    },
+    "slots": 584
+  },
+  {
+    "name": "direct_zero_diagonal",
+    "n": 3,
+    "N": 4,
+    "m": 5,
+    "c": 2,
+    "t": 168,
+    "branch": "direct",
+    "iterations": 0,
+    "x": [
+      "11/9",
+      "-1/6",
+      "-2/3"
+    ],
+    "stages": {
+      "inverse": 240,
+      "dense_mv": 18
+    },
+    "counts": {
+      "adds": 93,
+      "subs": 36,
+      "muls": 126,
+      "divisions": 3,
+      "guarded": 0
+    },
+    "slots": 258
+  },
+  {
+    "name": "empty_core",
+    "n": 5,
+    "N": 7,
+    "m": 5,
+    "c": 1,
+    "t": 84,
+    "branch": "iterative",
+    "iterations": 84,
+    "kept": [],
+    "beta": "2",
+    "x": [
+      "-3",
+      "11/5",
+      "2/5",
+      "2/3",
+      "4"
+    ],
+    "stages": {
+      "norms": 14,
+      "shift": 2,
+      "gram": 0,
+      "diagonal": 0,
+      "inverse": 0,
+      "cg": 8400,
+      "recovery": 24
+    },
+    "counts": {
+      "adds": 3290,
+      "subs": 845,
+      "muls": 4136,
+      "divisions": 169,
+      "guarded": 166
+    },
+    "slots": 8440
+  },
+  {
+    "name": "two_tie_groups",
+    "n": 8,
+    "N": 16,
+    "m": 5,
+    "c": 1,
+    "t": 84,
+    "branch": "iterative",
+    "iterations": 84,
+    "kept": [
+      0,
+      5
+    ],
+    "beta": "100",
+    "x": [
+      "-1/10",
+      "1/2",
+      "7/24",
+      "-1/10",
+      "-1/2",
+      "9/10",
+      "-2/3",
+      "-11/15"
+    ],
+    "stages": {
+      "norms": 32,
+      "shift": 2,
+      "gram": 16,
+      "diagonal": 2,
+      "inverse": 76,
+      "cg": 16968,
+      "recovery": 72
+    },
+    "counts": {
+      "adds": 7136,
+      "subs": 1364,
+      "muls": 8497,
+      "divisions": 171,
+      "guarded": 162
+    },
+    "slots": 17168
+  },
+  {
+    "name": "cutoff_tie",
+    "n": 6,
+    "N": 6,
+    "m": 4,
+    "c": 2,
+    "t": 72,
+    "branch": "iterative",
+    "iterations": 72,
+    "kept": [
+      2,
+      4
+    ],
+    "beta": "25/16",
+    "x": [
+      "-4/17",
+      "12/5",
+      "8/15",
+      "-4/5",
+      "1",
+      "0"
+    ],
+    "stages": {
+      "norms": 12,
+      "shift": 2,
+      "gram": 4,
+      "diagonal": 2,
+      "inverse": 76,
+      "cg": 9072,
+      "recovery": 40
+    },
+    "counts": {
+      "adds": 3650,
+      "subs": 882,
+      "muls": 4529,
+      "divisions": 147,
+      "guarded": 138
+    },
+    "slots": 9208
+  },
+  {
+    "name": "full_budget",
+    "n": 10,
+    "N": 14,
+    "m": 7,
+    "c": 2,
+    "t": 216,
+    "branch": "iterative",
+    "iterations": 216,
+    "kept": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "beta": "2",
+    "x": [
+      "1/40",
+      "8/5",
+      "16/65",
+      "-4/5",
+      "-25/16",
+      "-5/2",
+      "95/24",
+      "5",
+      "7",
+      "-8"
+    ],
+    "stages": {
+      "norms": 28,
+      "shift": 2,
+      "gram": 40,
+      "diagonal": 8,
+      "inverse": 4240,
+      "cg": 80784,
+      "recovery": 224
+    },
+    "counts": {
+      "adds": 37544,
+      "subs": 4906,
+      "muls": 42435,
+      "divisions": 441,
+      "guarded": 418
+    },
+    "slots": 85326
+  },
+  {
+    "name": "wide_rows",
+    "n": 13,
+    "N": 35,
+    "m": 7,
+    "c": 2,
+    "t": 324,
+    "branch": "iterative",
+    "iterations": 324,
+    "kept": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "beta": "108/25",
+    "x": [
+      "-1/4",
+      "1/16",
+      "4/3",
+      "-4/3",
+      "10/3",
+      "-10/3",
+      "2",
+      "8/3",
+      "-2",
+      "-2/3",
+      "4",
+      "14/3",
+      "-20/3"
+    ],
+    "stages": {
+      "norms": 70,
+      "shift": 2,
+      "gram": 192,
+      "diagonal": 12,
+      "inverse": 14136,
+      "cg": 242352,
+      "recovery": 520
+    },
+    "counts": {
+      "adds": 118014,
+      "subs": 10309,
+      "muls": 128300,
+      "divisions": 661,
+      "guarded": 636
+    },
+    "slots": 257284
+  }
+]

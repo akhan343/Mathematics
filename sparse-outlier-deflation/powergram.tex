@@ -1,0 +1,284 @@
+\subsection{A smaller exponent under a leverage hypothesis}
+\label{sec:powergram}
+
+Here we replace the terminal step by sampling a squared operator.
+There are two costs to control. The sampled dot products must be
+formed once. Their factors must also be applied cheaply at the last
+transition of every recursive solve.
+
+\begin{theorem}\label{thm:powered}
+Let $k>0$, and let $D$ be the least power of four at least
+$(N/k)^{1/3}$. Suppose a top $k$ right singular subspace of $A$
+has an orthonormal basis matrix $V$ satisfying
+\begin{equation}\label{eq:exposure}
+ \max_c\|V^\top e_c\|^2\le K/D
+\end{equation}
+for a fixed $K\ge1$. The basis is not an input. For any fixed
+$\delta>0$ the residual and probability requirements hold in
+worst-case work
+\[
+ \widetilde O_{\delta,K}
+  (N\kappa+k^{\omega_0}+\kappa k^2D^{1/2+\delta}).
+\]
+In particular the last term can be replaced by $\kappa k^{11/5+\eta}$
+for any fixed $\eta>0$, retaining the other terms. This includes
+bounded tails for every admissible $\omega_0>11/5$ under
+\eqref{eq:exposure}. The same result holds with the left singular
+subspace in place of the right.
+\end{theorem}
+
+\begin{proof}
+Use the scale trials of Theorem~\ref{thm:chain}, with
+$\kappa<n$, writing $a_0=\lambda_0$ and $u=Da_0$. Since
+$N\ge n>k$, $D>1$. The interior schedule now uses $D$ in
+place of $R$. Constants in comparisons can be enlarged by fixed
+factors. A tilde in a dimension or operation count suppresses
+powers of $L$.
+
+\paragraph{Trimming and compressing the longer rows.}
+Use the same union mask at cutoff $D$, even though $N$ can exceed
+$kD^2$. There are at most $kD^2$ columns of degree greater than $D$.
+The proof by row projection still gives
+$\|F\|^2\le 2D\sigma^2$ for the discarded matrix $F$.
+Restore all discarded entries of every column for which
+$\|F e_c\|^2>2a_0$. At most $4kD$ columns are restored.
+Indeed $F$ is a rectangular restriction padded by zeros, with
+$(k+1)$st singular value at most $\sigma\le\sqrt{a_0}$. Each such
+column has squared projection onto the first $k$ left singular
+directions greater than $a_0$, while the total projected energy
+is at most $2kD\sigma^2$. Denote the new retained matrix by $X_0$
+and the new remainder by $F_0$. Thus
+\[
+ \|F_0\|^2\le 2u,\qquad
+ \|F_0e_c\|^2\le2a_0,\qquad
+ \|X_0 Z e_c\|^2=O_K(a_0),\qquad Z=I-VV^\top .
+\]
+For the last assertion bound $AZe_c$, $F_0 e_c$ and
+$F_0 VV^\top e_c$ separately. Applying the new union mask to
+the two singular parts of $A$ gives $X_0=L_0+E_0$ with
+\[
+ \rank L_0\le 2k,\quad \|E_0\|\le2\sqrt{a_0},\quad
+ \|E_0\|_F^2=O(kD^2 a_0).
+\]
+The identity case of the mask has these properties as well.
+
+Partition $X_0$ by original row widths into $X_l$ of widths at
+most $D^2$ and $X_h$ on the remaining at most $kD$ rows.
+Replace $X_h$ by $P X_h$ with $\widetilde O(k)$ rows, and denote
+the resulting stack by $X$. Use a sparse sign embedding $P$ that
+preserves norms within factors $1/2$ and $2$ on the column space
+of the corresponding rows of $L_0$, and on each of the $n$ vectors
+$X_h Z e_c$. Also require $\|P\|=O(\sqrt D)$.
+
+Here are implementation details. If $D\le C L$, retain $X_h$.
+Otherwise use the block construction of OSNAP \cite{osnap},
+with a square number $s_0=\Theta(L^3)$ of independent groups,
+each hashing every column independently into one of
+$\Theta(k L^5)$ buckets, rounded up to a power of two. Use an
+independent sign of magnitude $1/\sqrt{s_0}$ at the selected
+position in each group. Theorem~9 of \cite{osnap} applied to the
+span of the indicated columns and one extra vector at a time,
+with a union bound, gives the required norm preservation.
+One can take failure probability $2^{-cL}$ per span for a
+sufficiently large constant $c$. If the prescribed embedding has
+more rows than the input block, simply retain the block.
+Each bucket has expected occupancy at most $D$. The probability
+of occupancy at least $4D$ is at most $(e/4)^{4D}$, by bounding
+the expected number of $4D$-subsets. For large enough $C$, all
+buckets satisfy this bound except with probability $O(2^{-cL})$,
+since the total bucket count is at most $kD$. The maximum row
+occupancy bounds the squared norm of each unscaled group with
+disjoint row supports. Averaging those squared bounds proves the
+norm claim. The representation costs $\widetilde O(N)$ including
+random bits. Abort on excessive occupancy.
+
+Consequently, for $Y=X^\top X$,
+\begin{equation}\label{eq:ybase}
+  Y+uI\asymp A^\top A+uI,\qquad
+  \|XZe_c\|^2=O_K(a_0).
+\end{equation}
+Indeed the leading part on the high rows has its norm preserved
+and both versions of the error there have operator norm $O(\sqrt u)$.
+Apply the squared triangle inequality in both directions and then
+use the bound for $F_0$. The second inequality follows by the vector
+tests above. The dimension and spectral estimates also give
+\begin{equation}\label{eq:ytrace}
+ \sum_i\min\{1,\lambda_i(Y)^2/u^2\}=\widetilde O(k).
+\end{equation}
+To see this, remove from $X$ the compressed high rows and the
+leading part of the low rows, a rank-$\widetilde O(k)$ change.
+The fourth powers of the remaining singular values sum to at most
+$\|E_0\|^2\|E_0\|_F^2=O(ku^2)$. The rank perturbation bound follows
+from the min--max principle by restricting to the kernel of the
+change.
+
+\paragraph{Sampling $Y$ without forming it.}
+Start at a shift $w=4^p u^2\ge\|Y\|^2$, descend by factors of four
+to $u^2$, and use probes at $4w$ as in the terminal construction
+with input $Y$. A deterministic upper bound $C' D^2 n^4$ suffices
+for $\|Y\|^2$, by the bucket cap and the entry bound on $X_0$.
+Take the least nonnegative $p$ meeting that bound, which is $O(L)$.
+All shift roots are known. At each step put
+\[
+   R_0= S Y,\qquad W=R_0\Pi^\top ,
+\]
+using fresh row and then column samples. Raw products with $Y$,
+$R_0$ and their transposes cost $\widetilde O(N)$ by applying
+the indicated factors. The two sample counts are
+$\widetilde O(k)$ with the prescribed high probability by
+\eqref{eq:ytrace} and the terminal counting argument. Explicitly,
+the first expected count is bounded by the sum of the ridge scores
+times $O(L)$ plus the floor contribution. For the second, split $Y$
+at eigenvalue $u$. The upper part has rank $\widetilde O(k)$,
+and the expected squared Frobenius norm of the sampled lower part
+is at most $\widetilde O(ku^2)$. The same stopped-expectation
+argument as before applies.
+
+We justify the cost of constructing $W$ itself. Write $P_+$ for
+the spectral projection of $Y$ onto eigenvalues greater than $u$,
+and $E=Y(I-P_+)$. By \eqref{eq:exposure} and \eqref{eq:ybase},
+\[
+ \|P_+ e_c\|^2\lesssim_K D^{-1},\qquad
+ \|Ee_c\|^2/u^2\lesssim_K D^{-1}.
+\]
+For both estimates split $e_c=Ze_c+VV^\top e_c$. Use $P_+\preceq Y/u$,
+$E^2\preceq uY$ on the first summand and the operator norm on the second.
+Hence on good estimates the row inclusion probabilities obey
+$p_c\le h/D$, and the conditional column inclusion probabilities obey
+\[
+ q_d\le h\left(1/D+\sum_c\xi_c f_{cd}/p_c\right),\qquad
+ f_{cd}=E_{cd}^2/(C_K u^2),\qquad \sum_c f_{cd}\le 1/D,
+\]
+for a sufficiently large $C_K$ and $h=O_K(L)$.
+Indeed use the decomposition $R_0=R_0P_++SE$ as in
+\eqref{eq:stacked-column-cap}. In particular
+$\mathbb E q_d\le 2h/D$ with the stopping convention.
+
+For $I$ the support of one low row of $X$, the work in its
+sampled outer product is proportional to the number of ordered
+pairs in $I$ with first coordinate retained by $S$ and second by
+$\Pi$. With $\xi_c$ denoting the first selector, its expected count is
+at most
+\[
+ \sum_{c,d\in I}\mathbb E[\xi_c q_d]
+ \ \le\ 2h^2 |I|^2/D^2 + h |I|/D.
+\]
+Indeed after fixing the first probabilities, the independent draws
+give $\mathbb E[\xi_c\xi_b/p_b]\le p_c+\mathbf 1_{c=b}$.
+Later success indicators can only reduce these nonnegative
+majorants. Since $|I|\le D^2$, the sum over the low rows is
+$\widetilde O(N)$. Count the pairs before generating them. For the
+high rows the intermediate dimension and both sampled dimensions
+are $\widetilde O(k)$, so their whole contribution to $W$ is a
+single padded dense product. Thus all terminal steps together use
+$\widetilde O(N+k^{\omega_0})$ work. The inverse for
+$Y^2+wI$ is obtained at each step by the two raw Woodbury
+switches and refinements using $W$ as before. No hidden rank
+or singular vector is used in this descent.
+
+\paragraph{Returning to the first power.}
+For the final $R_0,W$, put $G=WW^\top+u^2 I$. Construct by dense
+arithmetic a symmetric positive definite matrix $J$ satisfying
+$J\asymp G^{-1/4}$ and commuting with $G$. Use
+\[
+ J=\sum_{i=0}^{m} t_i^{3/4}(G+t_i I)^{-1},\qquad
+ t_i=16^i u^2 .
+\]
+Take $m$ minimal with $t_m\ge\operatorname{tr}(G)+u^2$.
+For each eigenvalue $x$, a term with $x\le t_i<16x$ gives a
+constant times $x^{-1/4}$ from below. The terms on either side
+sum to at most a constant times $x^{-1/4}$ by geometric series.
+The floor on sample probabilities bounds both sampling norms by
+$n^5$, so $m=O(L)$ on every path. The weights are
+$8^iu\sqrt u$, available by field operations. The construction
+takes $\widetilde O(k^{\omega_0})$ work.
+
+Use $B_T=J R_0$ as the final row block, with no dense expansion
+in the ambient dimension. We claim
+\begin{equation}\label{eq:powered-bridge}
+ B_T^\top B_T+uI\asymp Y+uI,\qquad
+ B_T B_T^\top+uI\asymp G^{1/2}.
+\end{equation}
+Indeed $G\asymp R_0 R_0^\top+u^2 I$ and
+$R_0^\top R_0+u^2 I\asymp Y^2+u^2 I$. Square roots preserve
+order, as follows by integrating $M(M+tI)^{-1}$ against
+$t^{-1/2}\,dt/\pi$ using the scalar integral and inversion order.
+Thus $J^2\asymp(R_0R_0^\top+u^2 I)^{-1/2}$. Apply the singular
+value decomposition of $R_0$ and
+$x^2/\sqrt{x^2+u^2}+u\asymp\sqrt{x^2+u^2}$ for the first claim.
+For the second, $u^2 J^2\preceq C''uI$, so adding $u^2 J^2$ to
+the left side changes it by only a constant factor. Now
+$J(R_0 R_0^\top+u^2 I)J\asymp JGJ\asymp G^{1/2}$.
+Consequently $J^2$ is a preconditioner for the terminal dual
+matrix. To apply its high-accuracy inverse, refine with $J^2$
+and the \emph{actual} dual operator only if that operator is cheap.
+
+More precisely, for constructing the probes at the next level,
+the actual $B_T$ and its transpose cost $\widetilde O(N+k^2)$.
+A switch and refinement give the raw solver at $u$ by
+\eqref{eq:ybase} and \eqref{eq:powered-bridge}. Take a fresh
+joint column sample $\Pi_{T-1}$ of the two adjacent row blocks.
+For the compressed recursion we need only a high-accuracy inverse
+for $F_{T-1}F_{T-1}^\top+uI$ where $F_{T-1}=B_T\Pi_{T-1}^\top$.
+By the diagonal block comparison $J^2$ preconditions this matrix
+directly. Apply the polynomial to this compressed matrix. There is
+no call to the uncompressed terminal block in this recursion.
+
+It remains to bound the sizes on the last edge. We have
+\begin{equation}\label{eq:powered-mean}
+ \mathbb E\|B_T Z e_c\|^2=O_K(a_0)
+\end{equation}
+on surviving histories. On the component $P_+ Z e_c$ use
+\eqref{eq:powered-bridge}, $u P_+\preceq Y$ and
+\eqref{eq:ybase}. On the other component use
+$\|J\|^2=O(1/u)$, then
+$\mathbb E\|S E Z e_c\|^2\le\|E Z e_c\|^2\le u\|X Z e_c\|^2$.
+Here $X$ is fixed before the terminal sampling.
+The top-space contribution to the joint column probabilities
+is bounded using $V$ alone. On its orthogonal complement use
+\eqref{eq:powered-mean} and the original row-sampling identity
+$\mathbb E\|B_{T-1} Z e_c\|^2\le a_0$.
+Thus each final column indicator has expectation at most
+$O_K(L\gamma_{T-1}/D)$, by the proof of
+\eqref{eq:stacked-column-cap}. This estimate alone bounds
+the expected nonzeros of $C_{T-1}$ by $O_K(LN/\rho_{T-1})$.
+For $F_{T-1}$ use the representation
+\[
+      F_{T-1}=J(S X^\top)(X\Pi_{T-1}^\top).
+\]
+The two sparse factors have total expected nonzero count
+$\widetilde O_K(N/\rho_{T-1})$, using the two marginal bounds
+on $S,\Pi_{T-1}$ and the sparse representation of $X$. Compress
+the middle index to the union of the two active index sets,
+so no length-$n$ zeroing is charged inside these products.
+The dense factor has $\widetilde O(k^2)$ entries.
+The number of rows of $B_{T-1}$ is bounded as before and
+$\Pi_{T-1}$ selects $\widetilde O_K(n/\rho_{T-1})$ columns.
+These estimates give the same interior work recurrence with
+$D$ replacing $R$, up to fixed powers of $L$ in the last term.
+All other interior comparisons are unchanged.
+
+For clarity, impose deterministic caps on all counts just bounded
+in expectation by multiplying their upper bounds by $C L^8$,
+testing before the corresponding expansions or inversions. Here
+$C$ is a sufficiently large constant depending only on $K$ and
+the fixed embedding constants. For the two terminal sample counts
+one may use $C k L^{18}$, for the low-row pairs $C N L^{10}$,
+and for the last two sparse factors $C N L^{12}/\rho_{T-1}$.
+The upper rank in \eqref{eq:ytrace} is $O(kL^8)$.
+With Markov's inequality these caps cost $O(1/(C L^8))$
+per test, adjusting constants. The sign embedding and the $O(L)$
+additional probe and sampling errors are summable over the trials
+with total failure below $0.01$ including the original events,
+increasing the fixed repetition constants if needed. The power
+test and final solve are unchanged. Thus the same summation
+\eqref{eq:stacked-sum} proves the first assertion. If
+$\alpha=(1/2+\delta)/3<1$, weighted arithmetic--geometric
+mean bounds $k^2 (N/k)^\alpha$ by $N+k^{(2-\alpha)/(1-\alpha)}$,
+giving the second assertion as $\delta$ decreases to zero.
+For the left hypothesis construct the shifted solver for $AA^\top$
+by transposition. A final Woodbury switch and refinement at
+$\lambda_0$ supply the original shifted solver. One may try
+both orientations with the same caps and residual verification.
+\end{proof}
+

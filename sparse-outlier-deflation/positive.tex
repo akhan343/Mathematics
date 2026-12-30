@@ -1,0 +1,98 @@
+\subsection{Positive definite inputs and large tail ratios}
+\label{sec:spd}
+There is a different tradeoff if $A$ is symmetric positive definite.
+Here the ability to apply the positive square root of $H$ at input
+cost changes the dependence on $\kappa$.
+
+\begin{theorem}\label{thm:spd}
+For positive definite $A$ with the original spectral promise, support
+and residual criterion, one can obtain the same probability guarantee
+in worst-case arithmetic work
+\begin{equation}\label{eq:spd}
+ \widetilde O_\eta\left(N\kappa+k^{\omega_0}
+                  + k^{7/3+\eta}+\kappa^{3/7}k^{15/7}\right).
+\end{equation}
+In particular the KE-01 target holds on all such inputs for
+$\omega_0\ge18/7$, and for $\omega_0>7/3$ whenever
+$\kappa\le k^{(7\omega_0-15)/3}$.
+\end{theorem}
+
+\begin{proof}
+Use the baseline for $k=0$ or $\kappa\ge k$. For $1\le\kappa<k$
+use the normalization, trials and selection of Theorem~\ref{thm:chain}.
+Let $r$ be the smaller of $R$ and the least power of four at least
+$\kappa^2$. Start the chain at $h^2=r\lambda_0$, using endpoint
+ratio $R/r$ in the schedule, keeping the same terminal matrix.
+Thus $h=4\kappa\sqrt{rs}$ and the last shift is unchanged.
+When $r=R$ only the terminal construction is needed.
+All bounds of the chain apply down to this new starting point.
+In detail, the estimates of the tail contributions at level $i$
+only improve, since $\sigma^2\le\lambda_0\le h^2$ and the shifts
+are now $h^2\rho_i$. The terminal norm and mass estimates still use
+$R\lambda_0$, and the common-column proof is unchanged. Hence the
+setup work and each application, excluding one-time dense preprocessing
+$\widetilde O(k^{\omega_0})$, are bounded by
+\[
+ \widetilde O_\delta\left(N+k^2(R/r)^{1/2+\delta}\right).
+\]
+
+Take the resulting symmetric inverse approximation $Q$ for
+$M=A^2+h^2 I$, set $J=A+hI$, and use
+\[
+ Z=(QJ+JQ)/2 .
+\]
+With $M^{-1}$ in place of $Q$ the result equals $M^{-1}J$,
+between $J^{-1}$ and $2J^{-1}$ by scalar comparison on the spectrum.
+On good paths the error in the new quadratic form is at most
+\[
+ \theta\|M^{-1/2}x\|\|M^{-1/2}Jx\|
+ \le \theta\frac{\|J\|}{h}\, x^\top M^{-1}Jx .
+\]
+Indeed $M,J$ commute and $J\succeq hI$.
+Since $\|J\|/h\le1+2^j$, this proves
+$J^{-1}/2\preceq Z\preceq4J^{-1}$.
+Only two applications of $Q$ and two sparse products with $J$
+are required.
+
+Set $t=\sqrt{s}$ and compute a high-accuracy inverse $Q_t$ for
+$A+tI$ with $Z$ as preconditioner, using the interval
+$[1/(2(1+h/t)),4]$. This follows from
+$A+tI\preceq J\preceq(h/t)(A+tI)$. Use the power test with
+$P=tQ_t$, advancing only for $y\ne0$ with
+$y^\top Ay\le 2t\|y\|^2$. Such a vector gives
+$\sigma_n^2\le 4s$ on every path, as needed for the same outer loop.
+If $\sigma_n\le t$, then $\lambda_{\max}(P)\ge0.49$ on good paths.
+With the same overlap event and $10L$ powers, splitting at $2/5$
+instead of $1/3$ gives
+\[
+ y^\top P^{-1}y/\|y\|^2
+ \le 5/2+5n\left(\frac{2/5}{0.49}\right)^{20L}< 11/4
+\]
+by $n\le 2^L$, $L\ge10$. Since $A+tI\preceq(1+\theta)tP^{-1}$,
+the vector passes. The repetition count and failure budget are unchanged.
+
+On a successful stopping trial $\sigma_n\ge t$. Then
+$A\preceq J\preceq(1+h/t)A$. Use the same polynomial interval to
+solve $Ax=b$ to relative energy error $\theta$. The relative residual
+is at most $\sqrt{\kappa_2(A)}\theta$ by norm comparison, hence
+at most $\varepsilon$ because $\kappa_2(A)\le n/t=2^j$.
+Test it explicitly as before.
+
+Both outer polynomial degrees are $O(L\sqrt{\kappa}\,r^{1/4})$.
+This multiplier, apart from $L$, is at most $\sqrt{2}\kappa$.
+If $r<R$ then $r\ge\kappa^2$, so the repeated dense applications
+charge at most $\widetilde O_\delta(k^2R^{1/2+\delta})$.
+If $r=R$ they charge
+$\widetilde O(k^2\sqrt{\kappa} R^{1/4})$. Use the previous
+weighted arithmetic--geometric mean bound on the first expression,
+and on the second use
+\[
+ k^2\sqrt{\kappa}(N/k)^{1/8}
+ = (N\kappa)^{1/8}
+   \big(\kappa^{3/7}k^{15/7}\big)^{7/8}.
+\]
+This proves \eqref{eq:spd}. Choose $\eta>0$ with $7/3+\eta<\omega_0$
+for the claimed regimes. In particular $\kappa<k$ implies
+$\kappa^{3/7}k^{15/7}\le k^{18/7}$. For the all-input statement
+one may fix, for instance, $\eta=1/10$.
+\end{proof}

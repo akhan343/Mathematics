@@ -1,0 +1,308 @@
+\subsection{Filtering a sparse block and solving for the remaining rows and columns}
+\label{sec:arrow}
+
+A sharper entry count lets us restrict the expensive batch in
+Theorem~\ref{thm:filtered} to a much sparser submatrix.  The remaining
+rows and columns enter through a small Schur complement.  A direct
+product for its off-diagonal block could lose the saving.  We use the
+power filter a second time to separate the part of that product that
+can be sketched safely.
+
+\begin{theorem}\label{thm:arrow}
+On the original inputs, for every fixed $0<\delta<1/2$ the residual
+and probability guarantees hold in worst-case arithmetic work
+\begin{equation}\label{eq:arrow}
+ \widetilde O_\delta\left(N\kappa+k^{\omega_0}
+        +k^{9/4+\delta/2}\kappa^{3/4-\delta/2}\right).
+\end{equation}
+In particular bounded tail ratios are covered for every admissible
+$\omega_0>9/4$.  More generally for $9/4<\omega_0<3$ the target
+holds when $\kappa\le k^{(4\omega_0-9)/3-\eta}$ for any fixed
+$\eta>0$.
+\end{theorem}
+
+\begin{proof}
+Use the baseline for $k\le\kappa$.  Otherwise we prove, for a
+power of four $1\le R\le 4n$, the bound
+\begin{equation}\label{eq:arrow-free}
+ \widetilde O_\delta\left(N\kappa+k^{\omega_0}
+                 +Nk/R^2+\kappa k^2R^{1/2+\delta}\right).
+\end{equation}
+Use the trials and interior levels of Theorem~\ref{thm:chain}
+with this $R$.  At $R=1$ there are no interior levels.
+In this proof a tilde on any size or cost suppresses fixed powers
+of the trial parameter $L$.
+
+\paragraph{An entry count outside a union of rows and columns.}
+Apply the union mask at cutoff $R$ even if $R^2<N/k$.  At most
+$N/R$ columns and $2kR$ rows are marked.  The row projection
+argument and \eqref{eq:stacked-mask} still apply.  Masking the
+two singular parts as before gives $A'=L'+E'$ with
+\[
+ \rank L'\le2k,\qquad \|E'\|\le2\sigma,\qquad
+ \|E'\|_F^2\le (N/R+2kR)\sigma^2 .
+\]
+These rank and operator norm bounds, together with support
+containment, suffice for the original interior estimates.
+
+At each terminal shift $u\ge R\lambda_0$ sample
+$B_*=SA'$ and $C_*=B_*\Pi^\top$ with probing ratio four.
+Write $m_0=k+N/R^2$.  The expected row and column counts are
+$O(hm_0)$ by the terminal trace bound, using
+$\mathbb E\|SE'\|_F^2\le\|E'\|_F^2$ and $\sigma^2/u\le1/R$.
+The one-block version of \eqref{eq:stacked-nnz} bounds the expected
+nonzeros by $O(h^2(k^2+N/R))$.  All expectations use surviving
+histories without renormalization.
+
+Let $U_*,V_*$ be orthonormal bases of the column and row spaces
+of $L'$, with squared row norms $\mu_i,\nu_j$ respectively.
+Put $T_*=E'(I-V_*V_*^\top)$.  By the estimates leading to
+\eqref{eq:stacked-row-cap} and \eqref{eq:stacked-column-cap},
+on good histories the row and column probabilities satisfy
+\[
+ p_i\le Ch(\mu_i+1/R+n^{-8}),\qquad
+ q_j\le Ch\left(\nu_j+\sum_b\frac{\xi_b}{p_b}
+                             \frac{(T_*)_{bj}^2}{u}+n^{-8}\right)
+\]
+for an absolute $C$, where $\xi_b$ is the first selection indicator.
+As in Theorem~\ref{thm:filtered}, split the selected rows into
+two types for analysis, assigning mass $\min(p_i,Ch\mu_i)$
+to the first type.  For columns use $\min(q_j,Ch\nu_j)$.
+The expected first-type counts are $O(hk)$.  Conditional on the
+first probabilities, let $\zeta_i$ indicate a second-type row and
+write $r_i=\mathbb E\zeta_i\le C'h/R$.  Using independent coins
+for the splits, before subsequent tests we have
+\[
+ \mathbb E[\zeta_i\xi_b/p_b]\le r_i+\mathbf 1_{i=b}.
+\]
+For $b\ne i$ use independence, and for $b=i$ use $r_i/p_i\le1$.
+Thus the surviving mass that both ends of an entry $(i,j)$ are
+selected with the second type is at most
+\[
+ Ch\left(\frac{C'h}{R}
+          \left(n^{-8}+\frac{\|T_*e_j\|^2}{u}\right)
+              +\frac{(T_*)_{ij}^2}{u}\right)
+ \le \frac{C''h^2}{R^2}+Ch\frac{(T_*)_{ij}^2}{u}.
+\]
+Indeed all subsequent indicators can be dropped from these
+nonnegative majorants and $\|T_*e_j\|^2/u\le4/R$.  Summing on
+the input support, the second term costs at most
+$Ch\|E'\|_F^2/u=O(hm_0)$.  The expected number of exceptions
+outside the \emph{union} of the first-type rows and columns is
+therefore $O(h^2m_0)$.
+
+Cap each dimension at $C_0L^{10}m_0$ and total nonzeros at
+$C_0L^{10}(k^2+N/R)$, rounding up.  With the same Markov bounds,
+except with probability $O(C_0^{-1}L^{-8})$ per test, some
+$b=2\lceil C_0 L^{10} k\rceil$ or fewer vertices of the support
+graph cover all but $e=\lceil C_0 L^{10}m_0\rceil$ edges.
+To find a cover, repeatedly remove a maximum current degree
+vertex until at most $e$ edges remain.  Abort if more than
+$b\lceil\log_2(2N)\rceil$ removals would be needed.  Given the
+witness, when $f>e$ edges remain some vertex has degree at least
+$(f-e)/b$.  Thus the positive excess decreases geometrically,
+proving the cap.  Adjacency lists and a heap give
+$O((N+n)\log(2n))$ work even for a rejected draw.
+
+Normalize $K=C_*/\sqrt u$ and permute the removed rows and columns
+first.  Denote these two sets as the boundary and write
+\[
+ K=\begin{bmatrix}B_0&X\\Y&Z\end{bmatrix}.
+\]
+Both boundary dimensions are $\widetilde O(k)$.  The remaining
+block $Z$ has dimensions and nonzeros $\widetilde O(m_0)$.
+The entire matrix has $\widetilde O(k^2+N/R)$ entries in sparse
+storage.
+
+\paragraph{A filter on the remaining block.}
+On successful sampling, at most $2k$ eigenvalues of $KK^\top$
+exceed $16$.  Indeed on $\ker L'$ the first comparison bounds the
+sampled squared norm divided by $u$ on unit inputs by
+$(3/2)(4+1)-1=13/2$.  By the min--max principle and the second
+comparison the corresponding bound on the low left space is
+$(3/2)(13/2+1)-1=41/4<16$.  Restricting to $Z$ cannot increase
+singular values.  Apply the filter of Theorem~\ref{thm:filtered}
+to $Z$ at shift one with rank budget $2k$.  With
+\[
+ F=(ZZ^\top/16)^{10L}\Omega,\qquad
+ D=F(I+F^\top F)^{-1}F^\top,\qquad
+ Q=(I+Z^\top Z)^{-1},\qquad Q'=(I+ZZ^\top)^{-1},
+\]
+the filter guarantee $ZZ^\top\preceq32(I+FF^\top)$ gives
+\begin{equation}\label{eq:arrow-filter}
+ 0\preceq I-D=(I+FF^\top)^{-1}\preceq33Q'.
+\end{equation}
+
+Store both small inverses for this filter and use its polynomial
+refinement to approximate $Q$ by $\widetilde Q$ to relative
+accuracy $\theta_0=2^{-1000L}$.  Constructing the filter takes
+$\widetilde O(m_0 k+k^{\omega_0})$ work.  Either $D$ or
+$\widetilde Q$ applies to one vector in
+$\widetilde O(m_0+k^2)$ and to a batch of $\widetilde O(k)$ vectors
+in $\widetilde O(m_0 k+k^{\omega_0})$.  Indeed every batch step
+uses sparse $Z$ products, fast transforms on individual columns,
+scalar polynomial arithmetic, or products of small dense matrices.
+In particular $F$ and its transpose are applied through their
+factors, never as stored tall dense matrices.
+
+\paragraph{A Schur complement on the boundary.}
+The symmetric matrix with block rows $(I,K)$ and $(K^\top,-I)$
+has inverse of norm at most one, with lower diagonal block
+$-(I+K^\top K)^{-1}$.  Reorder with both boundary groups first.
+The resulting matrix has block rows $(A_0,J)$ and $(J^\top,E)$,
+where
+\[
+ A_0=\begin{bmatrix}I&B_0\\B_0^\top&-I\end{bmatrix},
+ \qquad J=\begin{bmatrix}0&X\\Y^\top&0\end{bmatrix},
+ \qquad E=\begin{bmatrix}I&Z\\Z^\top&-I\end{bmatrix}.
+\]
+Direct multiplication gives
+\[
+ E^{-1}=\begin{bmatrix}Q'&ZQ\\QZ^\top&-Q\end{bmatrix},
+ \qquad Q'=I-ZQZ^\top .
+\]
+Put $A_1=I+XQX^\top$, $A_2=I+Y^\top Q'Y$ and
+$G=\operatorname{diag}(A_1,A_2)$.  Then
+\[
+ S_0=A_0-JE^{-1}J^\top=
+ \begin{bmatrix}A_1&B_0-XQZ^\top Y\\
+ B_0^\top-Y^\top ZQX^\top&-A_2\end{bmatrix}.
+\]
+The square of $G^{-1/2}S_0G^{-1/2}$ dominates the identity
+since its diagonal blocks before squaring are $I,-I$.
+We construct a small explicit $\widehat S$ with error below
+$1/8$ in this normalized norm.
+
+Split the cross product as
+\begin{equation}\label{eq:arrow-cross}
+ XQZ^\top Y
+ =(F^\top ZQX^\top)^\top(I+F^\top F)^{-1}(F^\top Y)
+       +(ZQX^\top)^\top(I-D)Y .
+\end{equation}
+In the first term start with the columns of $X^\top$ and $Y$,
+using $\widetilde Q$ in place of $Q$.  Apply the residual block
+and filter operations in batches.  Only after applying $F^\top$
+do we multiply dense arrays, now of dimensions
+$\widetilde O(k)$.  In the last term
+\[
+ \|(ZQX^\top) A_1^{-1/2}\|\le1,\qquad
+ \|(I-D)Y A_2^{-1/2}\|\le\sqrt{33}.
+\]
+Indeed $Q^2+QZ^\top ZQ=Q$, and $(I-D)^2\preceq I-D\preceq33Q'$
+by \eqref{eq:arrow-filter}.  These bounds permit sketching the
+last term even when the outliers are arbitrarily large.
+
+Specifically form four arrays.  Their ideal formulas are
+\[
+ T_1=\begin{bmatrix}QX^\top\\ ZQX^\top\end{bmatrix},\quad
+ T_2=\begin{bmatrix}QZ^\top Y\\Y-ZQZ^\top Y\end{bmatrix},\quad
+ T_3=ZQX^\top,\qquad T_4=(I-D)Y .
+\]
+We have $T_i^\top T_i=A_i-I$ for $i=1,2$, using
+$(Q')^2+ZQ^2 Z^\top=Q'$ for the second.  Also $T_3^\top T_4$
+is the last product in \eqref{eq:arrow-cross}.
+Compute the arrays with $\widetilde Q$ throughout.  Draw fresh fast
+embeddings on the column spaces of the computed first array, second
+array, and concatenation of the last two, respectively.  Require
+squared distortion $\eta_0=1/1024$ with failure $10^{-9}L^{-6}$
+per embedding.  The signed Walsh argument above applies with the
+constant rate multiplier increased by a factor $O(\eta_0^{-2})$
+using matrix Bernstein.  The spans have ranks $\widetilde O(k)$
+and ambient dimensions at most $2n$.  Use dimension upper bounds
+without computing bases, cap the retained counts as before and
+use the identity if cheaper.  Form the two Grams and the cross
+product only after compression.
+
+Use the resulting diagonal Grams plus identities with the respective
+signs of $S_0$.  For its off-diagonal use $B_0$ minus the two
+computed terms from \eqref{eq:arrow-cross}, inserting the transpose
+in the other block.  This defines $\widehat S$.  On every draw its
+positive diagonal block and the negative of its other diagonal
+block are positive definite.  Block elimination therefore inverts
+it with two positive definite inversions and dense products in
+$\widetilde O(k^{\omega_0})$ work.
+
+\paragraph{Accuracy and repeated use.}
+All paths have $\|K\|\le n^{11}/\sqrt u\le M:=2^{12L}$ by the
+probability floors and the shift bound.  On good paths
+$\|\widetilde Q-Q\|\le\theta_0$.  The first three arrays have
+norm errors at most $2M^3\theta_0$ each and the fourth is exact.
+The error in the first term of \eqref{eq:arrow-cross} is at most
+$M^3\theta_0$ by combining its factors back into the contraction
+$D$.  Right normalization of each array by the corresponding
+$A_i^{-1/2}$ cannot increase its error.  The ideal normalized
+norms are at most $1,1,1,\sqrt{33}$ in order.  On a joint span
+the centered embedding Gram has norm at most $\eta_0$, so the
+cross product changes in norm by at most $\eta_0$ times the
+product of the two norms.  Consequently the normalized errors
+of each diagonal block and the off-diagonal block are bounded by
+$4\eta_0+10M^3\theta_0$ and $12\eta_0+20M^3\theta_0$,
+respectively.  Summing the two operator bounds gives
+\[
+ \|G^{-1/2}(\widehat S-S_0)G^{-1/2}\|<1/8.
+\]
+
+Write $E_1$ for the formula for $E^{-1}$ using $\widetilde Q$
+and $I-Z\widetilde QZ^\top$, and set $S_1=A_0-JE_1J^\top$
+implicitly.  The respective errors from $E^{-1}$ and $S_0$
+are at most $4M^2\theta_0$ and $4M^4\theta_0$ in norm.
+The inverse of the normalized $\widehat S$ has norm at most
+$8/7$.  Therefore $I-\widehat S^{-1} S_1$ has operator norm
+in the $G$ norm at most $(8/7)(1/8+4M^4\theta_0)<1/2$.
+Take $400L$ Richardson steps from zero on $S_1$ preconditioned
+by $\widehat S^{-1}$.  This gives a symmetric map $J_0$ since
+each $(I-\widehat S^{-1}S_1)^i\widehat S^{-1}$ equals its transpose.
+The normalized geometric tail and inverse error identity give
+\[
+ \|J_0-S_0^{-1}\|\le 2\cdot2^{-400L}+8M^4\theta_0,
+\]
+using $G\succeq I$ to return to the ordinary norm.
+
+Approximate the reordered full inverse by
+\[
+ \operatorname{diag}(0,E_1)+
+ \begin{bmatrix}I\\-E_1J^\top\end{bmatrix}J_0
+ \begin{bmatrix}I&-JE_1\end{bmatrix}.
+\]
+The true and approximate tall elimination factors have norm at
+most $3M$ and differ by at most $4M^3\theta_0$.  Also
+$\|S_0^{-1}\|\le1$.  Expanding the difference from exact block
+elimination thus bounds the full norm error by
+$100M^2(2^{-400L}+M^4\theta_0)$.  Extract and negate the principal
+block on all original column coordinates and divide by $u$.
+The relative order error for $(C_*^\top C_*+uI)^{-1}$ is at most
+$1+M^2$ times the full norm error, below $2^{-200L}$.
+
+Each Richardson step applies only the stored small inverse,
+the sparse boundary strips and the residual inverse routine.
+None of the four tall arrays is used in this iteration.
+Thus a terminal application costs $\widetilde O(k^2+N/R)$.
+Setup costs $\widetilde O(m_0 k+k^{\omega_0})$ in addition to
+input scans, including initialization of all batch vectors and
+tall arrays.  Empty blocks are handled by omitting the corresponding
+operations.  The caps precede the expensive steps, the iteration
+counts are fixed, and the inversions are defined on failed sketches.
+The fresh conditional embedding errors and Markov bounds add
+$O(L)$ tests per trial, within the same summable failure budget
+by enlarging fixed constants.
+
+The raw switches, power test and interior estimates are unchanged.
+As in Theorem~\ref{thm:filtered}, the terminal application term in
+\eqref{eq:stacked-sum} contributes
+$\widetilde O_\delta(\kappa k^2 R^{1/2+\delta}
+                  +N\kappa R^{-1/2+\delta})$.
+Adding the separate setup once per terminal descent step proves
+\eqref{eq:arrow-free}.  Take $R$ the smallest power of four with
+$R^2\kappa\ge k$.  Then $Nk/R^2\le N\kappa$ and
+$R<4\sqrt{k/\kappa}$, giving \eqref{eq:arrow}.
+The stated tail regimes follow by taking $\delta$ sufficiently small.
+\end{proof}
+
+One can also set $R$ to the least power of four with
+$R^5\ge (N/(\kappa k))^2$, still at most $4n$.
+This balances the last two terms of \eqref{eq:arrow-free}
+up to the exponent slack when $N\ge\kappa k$, giving the bound
+\[
+ \widetilde O_\delta\left(N\kappa+k^{\omega_0}+\kappa k^2
+   \left(1+(N/(\kappa k))^{1/5+2\delta/5}\right)\right).
+\]

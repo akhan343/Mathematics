@@ -1,0 +1,186 @@
+Wed Dec 30 22:48:31 UTC 2026
+No project cache. Dependency builds from pinned local checkouts.
+✔ [6957/7213] Built KE01.FastEmbedImport (753ms)
+✔ [6959/7213] Built KE01.Imports (968ms)
+✔ [6961/7213] Built KE01.ConjugateGradient (1.3s)
+✔ [6963/7213] Built KE01.Base (1.2s)
+✔ [6965/7213] Built KE01.Spectrum (2.7s)
+✔ [6967/7213] Built KE01.StackCount (2.7s)
+✔ [6969/7213] Built KE01.Dual (2.8s)
+✔ [6971/7213] Built KE01.Stack (2.9s)
+✔ [6973/7213] Built KE01.ChainCost (2.9s)
+✔ [6975/7213] Built KE01.Trim (1.6s)
+✔ [6977/7213] Built KE01.Schedule (1.4s)
+✔ [6979/7213] Built KE01.StackLeverage (1.5s)
+✔ [6981/7213] Built KE01.Select (2.3s)
+✔ [6983/7213] Built KE01.ScheduleCost (2.3s)
+✔ [6985/7213] Built KE01.Woodbury (2.6s)
+✔ [6987/7213] Built KE01.StackSampler (2.6s)
+✔ [6989/7213] Built KE01.TracePower (2.6s)
+✔ [6991/7213] Built KE01.Layers (1.5s)
+✔ [6993/7213] Built KE01.ScheduleBound (1.6s)
+✔ [6995/7213] Built KE01.BernoulliTrace (1.5s)
+✔ [6997/7213] Built KE01.Deflation (1.3s)
+✔ [6999/7213] Built KE01.RidgeConcentration (1.4s)
+✔ [7001/7213] Built KE01.Kernel (1.3s)
+✔ [7003/7213] Built KE01.Mask (2.4s)
+✔ [7005/7213] Built KE01.Invert (2.5s)
+✔ [7007/7213] Built KE01.Result (2.8s)
+✔ [7009/7213] Built KE01.MaskBarrier (3.0s)
+✔ [7011/7213] Built KE01.FastInverse (3.3s)
+✔ [7013/7213] Built KE01.Tail (1.5s)
+✔ [7015/7213] Built KE01.Arithmetic (1.4s)
+✔ [7017/7213] Built KE01.Reference (2.2s)
+✔ [7019/7213] Built KE01.Endpoint (1.7s)
+✔ [7021/7213] Built KE01.ScheduleMoments (2.0s)
+ℹ [7023/7213] Built KE01.ArithmeticExample (1.6s)
+info: lean/KE01/ArithmeticExample.lean:87:0: 'KE01.Arithmetic.Example.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7025/7213] Built KE01.Uniform (2.1s)
+✔ [7027/7213] Built KE01.StackApplications (1.7s)
+✔ [7029/7213] Built KE01.Packed (1.8s)
+✔ [7031/7213] Built KE01.Peel (1.9s)
+✔ [7033/7213] Built KE01.StackMoments (2.1s)
+✔ [7035/7213] Built KE01.JointBernoulli (1.0s)
+✔ [7037/7213] Built KE01.StackProbe (1.6s)
+✔ [7039/7213] Built KE01.Layered (2.1s)
+✔ [7041/7213] Built KE01.SampleStep (1.0s)
+✔ [7043/7213] Built KE01.GraphSolver (2.2s)
+✔ [7045/7213] Built KE01.Power (3.1s)
+✔ [7047/7213] Built KE01.SelectorBits (1.6s)
+✔ [7049/7213] Built KE01.Conditional (1.8s)
+✔ [7051/7213] Built KE01.RobustPower (2.6s)
+✔ [7053/7213] Built KE01.Switch (2.9s)
+✔ [7055/7213] Built KE01.ScheduleTrial (2.0s)
+✔ [7057/7213] Built KE01.PairedStep (2.7s)
+✔ [7059/7213] Built KE01.FastEmbedWalsh (2.8s)
+✔ [7061/7213] Built KE01.Wedges (3.3s)
+✔ [7063/7213] Built KE01.Operator (3.7s)
+ℹ [7065/7213] Built KE01.PowerCore (3.7s)
+info: lean/KE01/PowerCore.lean:251:0: 'KE01.PowerCore.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7067/7213] Built KE01.RowStep (3.5s)
+✔ [7069/7213] Built KE01.RefineScalar (4.1s)
+✔ [7071/7213] Built KE01.ScheduleCaps (4.2s)
+✔ [7073/7213] Built KE01.FastEmbedDefs (3.6s)
+✔ [7075/7213] Built KE01.FastEmbedSigns (3.8s)
+ℹ [7077/7213] Built KE01.ArrowCount (3.6s)
+info: lean/KE01/ArrowCount.lean:99:0: 'KE01.TracePower.Arrow.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7079/7213] Built KE01.Overlap (2.9s)
+info: lean/KE01/Overlap.lean:68:0: 'KE01.TracePower.Wedges.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Overlap.lean:69:0: 'KE01.TracePower.Wedges.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7081/7213] Built KE01.PowerCoreFrame (3.0s)
+info: lean/KE01/PowerCoreFrame.lean:189:0: 'KE01.PowerCore.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7083/7213] Built KE01.FastEmbedSetup (2.8s)
+ℹ [7085/7213] Built KE01.BaselineProof (3.3s)
+info: lean/KE01/BaselineProof.lean:216:0: 'KE01.Baseline.steps_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/BaselineProof.lean:217:0: 'KE01.Baseline.n_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7087/7213] Built KE01.Refine (3.4s)
+✔ [7089/7213] Built KE01.FastEmbedRates (3.1s)
+✔ [7091/7213] Built KE01.FastEmbed (1.8s)
+✔ [7093/7213] Built KE01.RefineKernel (1.8s)
+ℹ [7095/7213] Built KE01.Baseline (2.0s)
+info: lean/KE01/Baseline.lean:201:0: 'KE01.Baseline.holden_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Baseline.lean:202:0: 'KE01.Baseline.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7097/7213] Built KE01.Recursive (1.7s)
+ℹ [7099/7213] Built KE01.Doubling (1.8s)
+info: lean/KE01/Doubling.lean:266:0: 'KE01.Doubling.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Doubling.lean:267:0: 'KE01.Doubling.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7101/7213] Built KE01.Ladder (1.4s)
+✔ [7103/7213] Built KE01.Output (1.4s)
+✔ [7105/7213] Built KE01.Interior (10s)
+ℹ [7107/7213] Built KE01.PackedSolve (1.8s)
+info: lean/KE01/PackedSolve.lean:184:0: 'KE01.Doubling.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedSolve.lean:185:0: 'KE01.Doubling.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7109/7213] Built KE01.ScheduleWork (2.1s)
+✔ [7111/7213] Built KE01.Budget (2.0s)
+✔ [7113/7213] Built KE01.ScheduleTotal (2.0s)
+✔ [7115/7213] Built KE01.TerminalStep (1.8s)
+✔ [7117/7213] Built KE01.ScheduleKernels (1.9s)
+✔ [7119/7213] Built KE01.Envelope (2.1s)
+✔ [7121/7213] Built KE01.Spd (4.2s)
+✔ [7123/7213] Built KE01.ChainScale (2.1s)
+✔ [7125/7213] Built KE01.ScheduleExecution (1.3s)
+✔ [7127/7213] Built KE01.ChainTrace (1.4s)
+✔ [7129/7213] Built KE01.ScheduleSetup (1.6s)
+✔ [7131/7213] Built KE01.Adaptive (1.5s)
+✔ [7133/7213] Built KE01.ProbeOps (1.8s)
+ℹ [7135/7213] Built KE01.ScheduleAudit (1.5s)
+info: lean/KE01/ScheduleAudit.lean:6:0: 'KE01.Schedule.input_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:7:0: 'KE01.Schedule.measured_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:8:0: 'KE01.Schedule.measured_with_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:9:0: 'KE01.Schedule.construct_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:10:0: 'KE01.Schedule.interior_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:11:0: 'KE01.Schedule.terminal_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:12:0: 'KE01.Schedule.trial_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:13:0: 'KE01.Schedule.scheduled_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:14:0: 'KE01.Schedule.estimates_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:15:0: 'KE01.Schedule.output_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:16:0: 'KE01.Schedule.input_measured_with_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7137/7213] Built KE01.Built (1.4s)
+✔ [7139/7213] Built KE01.PowerApply (1.9s)
+✔ [7141/7213] Built KE01.LiveCode (1.5s)
+✔ [7143/7213] Built KE01.PowerApplyRefine (1.6s)
+✔ [7145/7213] Built KE01.Execution (1.4s)
+✔ [7147/7213] Built KE01.PowerApplyBoost (1.3s)
+ℹ [7149/7213] Built KE01.Radix (2.5s)
+info: lean/KE01/Radix.lean:573:0: 'KE01.Radix.act_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Radix.lean:846:0: 'KE01.Radix.core_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7151/7213] Built KE01.Outer (2.7s)
+✔ [7153/7213] Built KE01.Randomized (1.4s)
+ℹ [7155/7213] Built KE01.PackedInput (1.5s)
+info: lean/KE01/PackedInput.lean:36:0: 'KE01.Radix.action_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedInput.lean:231:0: 'KE01.Radix.input_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedInput.lean:232:0: 'KE01.Radix.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7157/7213] Built KE01.Charges (2.2s)
+✔ [7159/7213] Built KE01.ProbeCost (2.3s)
+✔ [7161/7213] Built KE01.LiveWork (2.4s)
+ℹ [7163/7213] Built KE01.QuadraticAction (2.5s)
+info: lean/KE01/QuadraticAction.lean:124:0: 'KE01.Quadratic.packed_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/QuadraticAction.lean:125:0: 'KE01.Quadratic.approx_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7165/7213] Built KE01.IdealInverse (2.5s)
+info: lean/KE01/IdealInverse.lean:172:0: 'KE01.Quadratic.ideal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7167/7213] Built KE01.RoundedInverse (1.5s)
+info: lean/KE01/RoundedInverse.lean:241:0: 'KE01.Quadratic.invert_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7169/7213] Built KE01.Phase (1.8s)
+✔ [7171/7213] Built KE01.Metered (1.4s)
+✔ [7173/7213] Built KE01.Early (1.4s)
+ℹ [7175/7213] Built KE01.EarlyBound (1.5s)
+info: lean/KE01/EarlyBound.lean:216:0: 'KE01.TracePower.Early.Params.quota_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/EarlyBound.lean:217:0: 'KE01.TracePower.Early.Params.setup_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7177/7213] Built KE01.EarlyStep (3.0s)
+✔ [7179/7213] Built KE01.EarlyFilter (1.3s)
+ℹ [7181/7213] Built KE01.PackedTrial (1.7s)
+info: lean/KE01/PackedTrial.lean:185:0: 'KE01.TracePower.Packing.good_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedTrial.lean:186:0: 'KE01.TracePower.Packing.solve_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7183/7213] Built KE01.EarlyCost (1.8s)
+ℹ [7185/7213] Built KE01.EarlyOuter (2.1s)
+info: lean/KE01/EarlyOuter.lean:231:0: 'KE01.TracePower.Input.filtered_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7187/7213] Built KE01.CoreSize (1.5s)
+✔ [7189/7213] Built KE01.EarlyCharge (2.1s)
+✔ [7191/7213] Built KE01.QuadraticCost (1.4s)
+✔ [7193/7213] Built KE01.Filtered (1.6s)
+ℹ [7195/7213] Built KE01.CubicRate (1.3s)
+info: lean/KE01/CubicRate.lean:106:0: 'KE01.TracePower.sparse_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7197/7213] Built KE01.CoordinateRate (1.2s)
+info: lean/KE01/CoordinateRate.lean:54:0: 'KE01.Coordinates.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7199/7213] Built KE01.PackedOuter (1.7s)
+info: lean/KE01/PackedOuter.lean:550:0: 'KE01.TracePower.PackedOuter.sparse_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedOuter.lean:551:0: 'KE01.TracePower.PackedOuter.coordinate_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7201/7213] Built KE01.Resolution (1.3s)
+info: lean/KE01/Resolution.lean:63:0: 'KE01.packed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Resolution.lean:64:0: 'KE01.sparse_outlier_deflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7203/7213] Built KE01.PackedBits (1.5s)
+info: lean/KE01/PackedBits.lean:228:0: 'KE01.TracePower.PackedOuter.decode_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedBits.lean:229:0: 'KE01.TracePower.PackedOuter.bitLength_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedBits.lean:230:0: 'KE01.TracePower.PackedOuter.coordinate_implements' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedBits.lean:231:0: 'KE01.TracePower.PackedOuter.coordinate_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7205/7213] Built KE01.QuadraticSolver (1.4s)
+info: lean/KE01/QuadraticSolver.lean:112:0: 'KE01.Quadratic.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7207/7213] Built KE01.Clocks (1.6s)
+info: lean/KE01/Clocks.lean:122:0: 'KE01.Implementation.scaleInput_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Clocks.lean:123:0: 'KE01.Implementation.trial_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7209/7213] Built KE01.Main (1.4s)
+info: lean/KE01/Main.lean:84:0: 'KE01.quadratic_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Main.lean:85:0: 'KE01.KE_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7211/7213] Built KE01 (1.3s)
+Build completed successfully (7213 jobs).
+Wed Dec 30 22:50:01 UTC 2026

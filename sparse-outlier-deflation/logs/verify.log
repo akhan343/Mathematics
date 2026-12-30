@@ -1,0 +1,355 @@
+ℹ [7113/7213] Replayed KE01.ScheduleAudit
+info: lean/KE01/ScheduleAudit.lean:6:0: 'KE01.Schedule.input_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:7:0: 'KE01.Schedule.measured_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:8:0: 'KE01.Schedule.measured_with_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:9:0: 'KE01.Schedule.construct_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:10:0: 'KE01.Schedule.interior_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:11:0: 'KE01.Schedule.terminal_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:12:0: 'KE01.Schedule.trial_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:13:0: 'KE01.Schedule.scheduled_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:14:0: 'KE01.Schedule.estimates_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:15:0: 'KE01.Schedule.output_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/ScheduleAudit.lean:16:0: 'KE01.Schedule.input_measured_with_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7123/7213] Replayed KE01.PowerCore
+info: lean/KE01/PowerCore.lean:251:0: 'KE01.PowerCore.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7127/7213] Replayed KE01.PowerCoreFrame
+info: lean/KE01/PowerCoreFrame.lean:189:0: 'KE01.PowerCore.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7147/7213] Replayed KE01.EarlyBound
+info: lean/KE01/EarlyBound.lean:216:0: 'KE01.TracePower.Early.Params.quota_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/EarlyBound.lean:217:0: 'KE01.TracePower.Early.Params.setup_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7155/7213] Replayed KE01.EarlyOuter
+info: lean/KE01/EarlyOuter.lean:231:0: 'KE01.TracePower.Input.filtered_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7157/7213] Replayed KE01.BaselineProof
+info: lean/KE01/BaselineProof.lean:216:0: 'KE01.Baseline.steps_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/BaselineProof.lean:217:0: 'KE01.Baseline.n_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7159/7213] Replayed KE01.Baseline
+info: lean/KE01/Baseline.lean:201:0: 'KE01.Baseline.holden_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Baseline.lean:202:0: 'KE01.Baseline.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7163/7213] Replayed KE01.CubicRate
+info: lean/KE01/CubicRate.lean:106:0: 'KE01.TracePower.sparse_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7165/7213] Replayed KE01.CoordinateRate
+info: lean/KE01/CoordinateRate.lean:54:0: 'KE01.Coordinates.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7167/7213] Replayed KE01.Overlap
+info: lean/KE01/Overlap.lean:68:0: 'KE01.TracePower.Wedges.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Overlap.lean:69:0: 'KE01.TracePower.Wedges.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7169/7213] Replayed KE01.ArrowCount
+info: lean/KE01/ArrowCount.lean:99:0: 'KE01.TracePower.Arrow.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7175/7213] Replayed KE01.ArithmeticExample
+info: lean/KE01/ArithmeticExample.lean:87:0: 'KE01.Arithmetic.Example.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7177/7213] Replayed KE01.Radix
+info: lean/KE01/Radix.lean:573:0: 'KE01.Radix.act_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Radix.lean:846:0: 'KE01.Radix.core_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7179/7213] Replayed KE01.PackedInput
+info: lean/KE01/PackedInput.lean:36:0: 'KE01.Radix.action_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedInput.lean:231:0: 'KE01.Radix.input_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedInput.lean:232:0: 'KE01.Radix.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7181/7213] Replayed KE01.Doubling
+info: lean/KE01/Doubling.lean:266:0: 'KE01.Doubling.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Doubling.lean:267:0: 'KE01.Doubling.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7183/7213] Replayed KE01.PackedSolve
+info: lean/KE01/PackedSolve.lean:184:0: 'KE01.Doubling.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedSolve.lean:185:0: 'KE01.Doubling.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7185/7213] Replayed KE01.PackedTrial
+info: lean/KE01/PackedTrial.lean:185:0: 'KE01.TracePower.Packing.good_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedTrial.lean:186:0: 'KE01.TracePower.Packing.solve_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7189/7213] Replayed KE01.PackedOuter
+info: lean/KE01/PackedOuter.lean:550:0: 'KE01.TracePower.PackedOuter.sparse_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedOuter.lean:551:0: 'KE01.TracePower.PackedOuter.coordinate_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7191/7213] Replayed KE01.Resolution
+info: lean/KE01/Resolution.lean:63:0: 'KE01.packed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Resolution.lean:64:0: 'KE01.sparse_outlier_deflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7197/7213] Replayed KE01.QuadraticAction
+info: lean/KE01/QuadraticAction.lean:124:0: 'KE01.Quadratic.packed_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/QuadraticAction.lean:125:0: 'KE01.Quadratic.approx_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7199/7213] Replayed KE01.IdealInverse
+info: lean/KE01/IdealInverse.lean:172:0: 'KE01.Quadratic.ideal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7201/7213] Replayed KE01.RoundedInverse
+info: lean/KE01/RoundedInverse.lean:241:0: 'KE01.Quadratic.invert_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7203/7213] Replayed KE01.PackedBits
+info: lean/KE01/PackedBits.lean:228:0: 'KE01.TracePower.PackedOuter.decode_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedBits.lean:229:0: 'KE01.TracePower.PackedOuter.bitLength_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedBits.lean:230:0: 'KE01.TracePower.PackedOuter.coordinate_implements' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/PackedBits.lean:231:0: 'KE01.TracePower.PackedOuter.coordinate_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7205/7213] Replayed KE01.QuadraticSolver
+info: lean/KE01/QuadraticSolver.lean:112:0: 'KE01.Quadratic.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7207/7213] Replayed KE01.Clocks
+info: lean/KE01/Clocks.lean:122:0: 'KE01.Implementation.scaleInput_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Clocks.lean:123:0: 'KE01.Implementation.trial_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7209/7213] Replayed KE01.Main
+info: lean/KE01/Main.lean:84:0: 'KE01.quadratic_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/KE01/Main.lean:85:0: 'KE01.KE_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7213 jobs).
+leanprover/lean4:v4.37.0-rc1
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+TauCeti e0e414ce57522ba17560057ad0d7f2edab91bf0c https://github.com/TauCetiProject/TauCeti.git
+mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8 https://github.com/leanprover-community/mathlib4
+plausible 0d8633efc105d6b15b59a8103614ae0291ee8827 https://github.com/leanprover-community/plausible
+LeanSearchClient 146200e1ecbf7397e361475b5c0905adc5fe0670 https://github.com/leanprover-community/LeanSearchClient
+importGraph cf947504529b8e2ee114e852133d13e4ac923e9b https://github.com/leanprover-community/import-graph
+proofwidgets 197b8bdfd8bbfea6dff6ac04170a710b231c3aaa https://github.com/leanprover-community/ProofWidgets4
+aesop 637fdbb8689a3387a82568b07355231f892144d7 https://github.com/leanprover-community/aesop
+Qq ad0c9f87cfe7b41b93446472004724a1646a22f4 https://github.com/leanprover-community/quote4
+batteries 87486d547af639cb39c01f0d2f8025aa47d7dde1 https://github.com/leanprover-community/batteries
+Cli c830de39b67d5d447d854a4e390fff9bb0a9c897 https://github.com/leanprover/lean4-cli
+128 local modules reachable from KE01
+67301a9211484a2bb7585472dd16fbaa14d4efb3bc36b5d1c7696bd0143335f0 KE01
+69330b76618c998ed025ef6a00a8a264430e60cd347e4a2387c02a983a25c83b KE01.Adaptive
+274c9a839509f2b8c34127ef24fd548bda2e1ee04288e653753b9216147168d5 KE01.Arithmetic
+951e572ba1835a083dc8e8e80b81eac3438e5a502894e1f522eace5afa21e3ed KE01.ArithmeticExample
+257c33552942a1172f4aa735fd8cda7ad675efbbf863e9281e1c0e77026131a8 KE01.ArrowCount
+691d99b8a8cad45220b4e52f273605f8a2aeac71fc29f5e90d7d21ae3d4f7ee4 KE01.Base
+6ffaa89bfe39fa713cae283572d1e991821663b53a884ce08e21f70914ece4b6 KE01.Baseline
+bc99bea803eb4b5341adc896e268a2a0e3a4673c8b4e0bb6cd5219ad4f393293 KE01.BaselineProof
+cd273fff760f0ca44af35b65f201eb08ec18cc927909da4f070cc1c94b94f02a KE01.BernoulliTrace
+b12ed43d1b18aa437d953ce84c768ee28a2ca12e80dc9952289d6364bb393b35 KE01.Budget
+b4b63ab1bcfb24d2366f8776c1f0690312bd537cecc8b8b0bfcea17124800722 KE01.Built
+b13aeb34bb25d64360ef887845d712b6f171d70a27ed3ff1fa9d813cf8974178 KE01.ChainCost
+3fd36396d319b0fed563deca0cde95a0303e269e724943455d50c9bea9df9998 KE01.ChainScale
+46c487d857a73090361d1cd01d8d48ef75b6c4a07c41a2c0168f9e8bfeb1edfe KE01.ChainTrace
+f93090c171fcc78519390a58c0035c39a9fcdea73378a4686a31f3c4d592c631 KE01.Charges
+e4563ba1692a3f905fd8659c1f7dbb8cd8a011c89e405539fbc0d9629c22e966 KE01.Clocks
+78b535ce8b35fd500dd47a39b0950452d6e8d49c00d7512cb3b87058f983be93 KE01.Conditional
+8c3fe2984e8bb95181357430e13a8b0ab15f9e443a36ed1c7655fd3d524d0058 KE01.ConjugateGradient
+cd8bb5eef12d81f53afe62cd8d04a12051023e046478a1a1f4a949a09aabfd98 KE01.CoordinateRate
+fca562d4a0f8ac4b756294266070f8853b03d4362c6f6ef1ac05a1b0434423f0 KE01.CoreSize
+38cdee768dfcb01541f37e2a1d5e4ad1b31237242799e55cfd11ece23a3275be KE01.CubicRate
+c021fe2cd271afe1b9e5cf5647b7190fe0e15f608db128b3cdfd479446715527 KE01.Deflation
+16add5ab51523b187f9bd6550f8f621a7a78b4cc657c8856eab8ad57ddc105dc KE01.Doubling
+b6214d5db121f9dd1223b460b12f9673d77d2574dec027a2182f061d8b3b4d1e KE01.Dual
+c09f754261aa709523577f0e5ca5622fa09fed5443b46b912727e0b055a8e9a3 KE01.Early
+3e0b1d62c1a544d50501a95a5a580530ff94b8a4055635fc5625ab5b331fad30 KE01.EarlyBound
+04670bb34b01e866465cecb41d82110390990bba46dce3ce0655a773407c0b11 KE01.EarlyCharge
+6b2ad6092a061f5bc17b35dae43286094f32a906bd774185850b8cebb6da255c KE01.EarlyCost
+ac2bb76d53d7f7e74d9907366f0299916c62d2e95209d1fa8e46d3b0a3dbfad0 KE01.EarlyFilter
+b6a2a80805c0d20d2969225af3e64dec99655227b2c2ee4e53ba465e4f48a76a KE01.EarlyOuter
+f3467c3321c3e9e582f04d23f30be6a49f63e45ab19658f08e23be8a6453dbda KE01.EarlyStep
+8d89aabe5f08c3f3a60505893c6e628f961c85569cf6bcea351d317dc5c43922 KE01.Endpoint
+4132cea1268fdb2252ce50f7fbd4b2e48f70f4a93ad204656e9b2040e45166d6 KE01.Envelope
+1c506acf90002c4559e95c12dca78186372802b36a2f11ecae1f8ffd060015e0 KE01.Execution
+53e1656b8ce45af6e860add438c811b1b264d18b712efc9fc8245bd0d0569270 KE01.FastEmbed
+b6909be1d1b202195273a5c2dddda852ebb6c8b6390795b3c88cb6b6b470c073 KE01.FastEmbedDefs
+fd2938704cdd7270a070e5775c3386f4043b0439177b86027883ea8fb3b78f51 KE01.FastEmbedImport
+0b58a6e122c5f7c047d277aaf3ed4f8dbfa59f7c8f6ffd5f3b3dd2e0364cafa4 KE01.FastEmbedRates
+d3fc543d2b8e7a3434538e9c92cb434b94407b1fa92b232a8d621e67e584f62a KE01.FastEmbedSetup
+11bc3466bd86fb8662b0aa62ab15395587e0b82090593e7586e943e20b7f19b9 KE01.FastEmbedSigns
+39c4d6f60e8d4a4b8fca0f7f63151b66fa124eb753b78097095fa4bf7862ed42 KE01.FastEmbedWalsh
+2d0f3b14ad71d28681e63fef20fdf7ec7d72ec0ac1a75b58816426bae69c0dc7 KE01.FastInverse
+2ae0945b8eb82f40c6f1262504186f1c76b924426ef32a5cfde3ce9653f0642a KE01.Filtered
+fba9b70b990cd28746e61a9b68f38f2b3d1f01a3ee0114f0e4d088004d0b109a KE01.GraphSolver
+804a00c81fbe6db924303aa33d7fc1815fdb43aa1d4a090f9b86335ed5bb7399 KE01.IdealInverse
+30757338333a932348c1f06d8680ea84ff7c48e2c6e352298e0972a5518479c1 KE01.Imports
+5ec0ae42baf56d50c52e106bb99065d138f0ddce857f0054eaadb108e43966c4 KE01.Interior
+11064c920c558f45692e0b8140ca44b4ac8c49e44bd83048e1a0b5c074d3d570 KE01.Invert
+bc366d24c0aa6069898a1b2f84b24d2714e9b9da609959b8a17ec08b592f1d2c KE01.JointBernoulli
+1f0a589f3dcb413065140a81ec2060130aed68b2391f59c5f7d789c642817c27 KE01.Kernel
+a6774888ee46a148bf438ecb1dd14fb2b85e8c7b862cae2875e4fd9054612900 KE01.Ladder
+2f696e4aea5a8413775690c21d962ada476da7dab6f98bc8c4ff55ba551f5dca KE01.Layered
+efa6767cd26f7c29fd4168d6746e6ba222993de56fa7376b932860bbd175597f KE01.Layers
+29cec5c8144e69ecc2c47a6cb7fdeb526e4a38505b708e1f55b70808a7895f0e KE01.LiveCode
+c07c878fa8c64cd9b2a8aa5c5c828083496e304b8a2464ef4ff8b37cb56656d6 KE01.LiveWork
+83fd401e8d784ced57f1d7064462da2d28f9ffbc06e65cc712b7ef1c9f13d097 KE01.Main
+bea240912adb2c5aac6cd29ef328954a35ef5a85be20933a28d18a7e8988d9fa KE01.Mask
+138ebf989f585da0167d240d352adceedf08bd7afd531796d6477d799d3f60b1 KE01.MaskBarrier
+55e9e4216f4493d9886132c607a6d65fd01afbf91cceae259e596218913d4c3c KE01.Metered
+458d669c4715bd2001d69a41f39b13eaa8158e0f5fdc8c89802dfb9ff55c91d3 KE01.Operator
+9496daebd48980c5ae0aea09c602cbd0ef2787918612d6776df18aae62aaf7df KE01.Outer
+8e9299a5a39d6206f15a68b9769b5dee107eacc6df3f0a04a3622d1a86196620 KE01.Output
+a87728c17013c8c8b99ab27585db62febb9ac562c13765240df53999fa2e9aee KE01.Overlap
+8497eadcf584650440d2f2769b7923188bc04f021256779d171d4aca78c87e65 KE01.Packed
+00dbf938841c8885c9324f1fae9a12fb3c5acff7fe859c021a6e9111e07197d0 KE01.PackedBits
+4986cd29a069a7ad6268ac3e90e7b74a4dd95aefcb83f3e7b61d5e2ecd4d9db1 KE01.PackedInput
+ea771ac61a3e2a3385b21cc26229c7d41e3bcbf7a749b7cf9df23bc12db147c9 KE01.PackedOuter
+3bf68ac2891c9bc09f255ffd78085d57fb3d43d739037680c5af6b7ff8434fa1 KE01.PackedSolve
+e022935243a906a3be14f4dcec3bb3d605a60453490874ba7dedebc176f02154 KE01.PackedTrial
+d91cc127f7a28a959a06d532abca2bebda06e2f3f128b1242d69903af1f1e11e KE01.PairedStep
+e2d48295dfeb437d4575ba610751f7eb45889cc507f034640f52bfe8948e9d0f KE01.Peel
+c239032c9d0f3eef8c0bcc76b281588046f5464e3fbe756ed7311e10c7b86aac KE01.Phase
+2c76e18b3abd5f2ad1ec7561cecc08bf8d9e056ca8099c111af07dc21ef0ad24 KE01.Power
+e58f4969d2aadcc8ec058f7f316b059f2ee298d1dacff1f3354052a6a8caf5a5 KE01.PowerApply
+d52ad925dc170763167e73918fb47e1bccf745f3706059247037fba72fa7eae7 KE01.PowerApplyBoost
+ba2fa1f2d1a8830704556302cffbaf7ab9a335ee35c5738f71947d9b5f7638bf KE01.PowerApplyRefine
+4643e8d2a88a5e82853a4201812117d22fed12d72464408a0d92a48ddbac70e0 KE01.PowerCore
+a1de2d20a62eba9356f8695ba2848899c132fe759d5fc9e649d7b7e45e997651 KE01.PowerCoreFrame
+4b4b66af0afd71685f0ca66eaa074c2d34f43e4b97cb0266b8ce6d5c4a055d53 KE01.ProbeCost
+f76c0922864910a2c056b1d401ce89114278d662f112490c521a37bb9e9282cd KE01.ProbeOps
+137377750e35d558f8da480eabd51e53855505625b7a64c3cea947411cd8685f KE01.QuadraticAction
+f317d1d8560a9c1b381d17d0c825d9e074fe62acdf367c829386f9f181dbb2c0 KE01.QuadraticCost
+bfd656743e1501fc8f23917a56f18f65d09b1e54308cf7098ae837310c8520de KE01.QuadraticSolver
+1603a356300cf8c5c02e6b4183b0ab1ea20bf1c7bb7f3d473f739a5b292607e8 KE01.Radix
+c99759bf6985b3e876513684228a5887df8f9e35c4531f8ae97697f6f7cb44a0 KE01.Randomized
+15fb4f02d9731092ce7cd4a6f45957eb1353a7ea3923b3b46d9a5c0e350f0d28 KE01.Recursive
+f97b5dfa2353bb60b965614f89e0718df26ba79c53dcb1809f04533ad6038874 KE01.Reference
+1750f1081edef535f4248857e46925ec3f63ea2d7434bf48d800d42368a3b1b2 KE01.Refine
+4cd4e96777b3dbbb8808e14813ad06ce983494f18e332eb6706d53be8a5321c4 KE01.RefineKernel
+c93f0d7402c8668722a987563539e8cdade178ee240d46dca0f643a71226355e KE01.RefineScalar
+7f98498a88c1a0e1f38047f778163b98a6227e5944b1955e7316c995b2449bc3 KE01.Resolution
+cb067b28d36f786ba60b46a69553f1dd34aeab4ed5546faf7025b1ff37c03d76 KE01.Result
+6fb0f8092cd5fb95bd2c1bcb5ea32859ca7c4d06f36b798f07d45471d0cdc73e KE01.RidgeConcentration
+e526259e573d62262fbb4088c248a09e9de3f71912e1515d060f750f862000df KE01.RobustPower
+fee0c9a12214b9b9371e3df8a172c5227f966a73ecbf30051095509967a80b42 KE01.RoundedInverse
+0fda9eef322105d4b51c45404e1ef8bb172d57b6e45ef5f1c7bb274a3f7661e5 KE01.RowStep
+ce33dd71851a1081e2aa6cffbb689835c8fd1711185163301f4d4da646d112a0 KE01.SampleStep
+9b0ababd9c281a3e160d87bf738e6ec83a3a1843a54004018267488ce3131cd2 KE01.Schedule
+6b222bbaedd1fd8add544c024036c04da643cd871ffd2bdd64c764fdbb4cbe78 KE01.ScheduleAudit
+e9dec53a81c448ff513760f7db4bd2983bbc6674ed26c957593c8a394aed2f16 KE01.ScheduleBound
+c887733364b2cb393f2c4eeda79389bb048f6c34461d0c0ae2766021b441bf85 KE01.ScheduleCaps
+c85b7e16fd3a86cb7e64126cf72aa516cb4e844d645c5d1af6aa5e1deaeccbb4 KE01.ScheduleCost
+5a1e0adb196300c2c7bf59282b61de712c4f71655fef3319a6070f98b67ce0ed KE01.ScheduleExecution
+0d735d7a51cc6332be8bd45863c84d1416d77ced83c2db54a3d9cb42ecfc24a7 KE01.ScheduleKernels
+c0b1dc7628771d2d05cc6e08de7365df04eb4f00d8f9121864c27d34baf0850e KE01.ScheduleMoments
+edf1a16ca60bfaf3551e8c3e063dff9e619690d0904ebb56f37c54300c4574f7 KE01.ScheduleSetup
+8b07162ca2cd28f6662ad48506d52cd55494cdfac08c20393163649c79fe3668 KE01.ScheduleTotal
+772a04b21789ddfb3dca8edd02f97f7246dc0f4da543985bfda8dc0632e8db33 KE01.ScheduleTrial
+447f061a5868d2fd1a5961c6d00c72310bbd46327270bb0e5d0794d41c08d605 KE01.ScheduleWork
+50fa7af95b377419815ef5a81d59ed4bbeef1bf012a8281154436f464b9aabd4 KE01.Select
+f12872769d8cc7bb37667b40b727f67d982fb84848f9b5302956785e70e068f7 KE01.SelectorBits
+1bab416a9d51aa72cb54e3a9b8053765ca627ab4914831ccdaa2230c3edf9764 KE01.Spd
+659c7d556490e068daaf310269a622682a0f51a9335cce86bcd0441c6a93f94e KE01.Spectrum
+beac31c63b1906aa85b9d724ef52de91bcb63b60c7a8076280940aaa25f6c5f7 KE01.Stack
+57d4020b7a6506b0862e7d48239b822df160fa815687b8ad3eb908aff2b46afb KE01.StackApplications
+740c788ee5472a20d2cf89e55742530b839eb0632463a31152c7d2c0d01a8441 KE01.StackCount
+c71b94d1d076ce781be1dc43e5b5a4aff818d0137835b9912e8f34cbe2bca28a KE01.StackLeverage
+ea3d0aa2a926412f9a5211720cc027ab3f3f2e8b5207396f32c9b870707e4558 KE01.StackMoments
+c549d7819d325c7a86e2af689f40f0a0d2ef29052d6fae264759d506db8b286b KE01.StackProbe
+e88584fbf5cd42a5d1b0f56844583a04e455e9b78f5c2d4982c2e613382904dc KE01.StackSampler
+c2c1e8ecece5bfece74db40ea9f109155fffbabde0d5c0329f14fdf866f234b7 KE01.Switch
+0894778b6a87d702ca59ace405b87ab744d6d87a003a1cb84a8e85f909f89ad1 KE01.Tail
+fb9dec622c78956c16377365a491a1d0db3efc737f0a98438c2e737e0ef490d9 KE01.TerminalStep
+1168dbc8f348c4018f3fac71cced0e02978229d18d0bce9cc8b55977bbf4ff91 KE01.TracePower
+87b34dff2a007afe91316a161d3ba8460df9e966c2c8975637e9748701a47e8c KE01.Trim
+622f78b461a36672f7a78b652c9b0b850d0aa7765214ec7e815a73e5c9a9b52e KE01.Uniform
+86893efb35d72f9709be63d16412d533be4036923515fd299337a4ec85ecb4d6 KE01.Wedges
+e60e23f58fb5336d6553d90a115146727e56afa17014af0b8feaa7000aefb79e KE01.Woodbury
+'KE01.Cubic.sparse_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.deflated_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.last_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.MaskBarrier.block_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.estimate_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Rates.ridge_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Rates.unit_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.fair_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.scheduled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.expected_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Stack.final_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.ChainCost.chain_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Cubic.graph_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Peel.auto_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Peel.plan_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Cubic.layered_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.sample_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.probe_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.joint_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Rates.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Power.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Power.trial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Power.trial_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Power.final_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Power.success_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Switch.both_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Switch.switch_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Refine.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Refine.of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Refine.kernel_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Refine.kernel_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Recursive.descend_accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Recursive.Ladder.Good.raw_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Recursive.Ladder.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Recursive.Ladder.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Recursive.trial_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Recursive.answer_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Schedule.input_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Trial.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Trial.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Trial.Valid.raw_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Input.randomized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.sparse_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Input.all_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.sparse_metered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.sparse_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.sparse_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Schedule.probe_pair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Schedule.estimates_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Schedule.construct_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Schedule.globalWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Spd.spd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Spd.chain_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Spd.raised_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Spd.terminal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Spd.charge_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Spd.charge_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Spd.power_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Spd.input_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Spd.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Schedule.phase_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Schedule.envelope_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Wedges.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Wedges.assemble_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.FastEmbed.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.PowerCore.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.PowerApply.boosted_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.PowerApply.tape_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Early.Params.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Early.Params.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Input.filtered_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Input.filtered_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Baseline.holden_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Baseline.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.hybrid_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.cubicConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.sparse_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Coordinates.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Wedges.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Wedges.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 4976 declarations in 128 project modules.
+'KE01.Arithmetic.Example.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Fast.invert_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Radix.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.Packing.solve_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.PackedOuter.coordinate_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.packed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.sparse_outlier_deflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Implementation.trial_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Implementation.scaleInput_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.TracePower.PackedOuter.coordinate_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Quadratic.ideal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Quadratic.invert_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Quadratic.approx_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.Quadratic.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.uniformConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.quadratic_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.KE_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.normalize_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.cubic_client' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KE01.sparse_outlier_deflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+KE01.KE_01 {n k : ℕ} {κ ε ω : ℝ} (hω : 2 < ω) (c : Coordinates n n)
+  (hc : ∀ (i j : Fin n) (h : j ∈ c.slot i), c.value i j h ≠ 0) (b : Vec n) (hkn : k < n) (hA : IsUnit c.mat.det)
+  (hκ : 1 ≤ κ) (ht : sv c.mat k / sv c.mat (n - 1) ≤ κ) (he : 0 < ε) (he' : ε < 1 / 2) :
+  have r := sparseSolve c b hkn hA hκ ht he he';
+  have T :=
+    uniformConstant * (1 + Real.log (↑n * (sv c.mat 0 / sv c.mat (n - 1)) / ε)) ^ 26 * (↑c.entries * κ + ↑k ^ ω);
+  99 / 100 ≤ Run.mass (fun z => norm₂ (c.mat *ᵥ z.getD 0 - b) ≤ ε * norm₂ b) r.run.erase ∧
+    r.run.Within T ∧ r.BitsWithin T
+KE01.quadratic_solver {n k : ℕ} {κ ε : ℝ} (c : Coordinates n n)
+  (hc : ∀ (i j : Fin n) (h : j ∈ c.slot i), c.value i j h ≠ 0) (b : Vec n) (hkn : k < n) (hA : IsUnit c.mat.det)
+  (hκ : 1 ≤ κ) (ht : sv c.mat k / sv c.mat (n - 1) ≤ κ) (he : 0 < ε) (he' : ε < 1 / 2) :
+  have r := sparseSolve c b hkn hA hκ ht he he';
+  have P := fun x => norm₂ (c.mat *ᵥ x - b) ≤ ε * norm₂ b;
+  have T :=
+    uniformConstant * (1 + Real.log (↑n * (sv c.mat 0 / sv c.mat (n - 1)) / ε)) ^ 26 * (↑c.entries * κ + ↑k ^ 2);
+  Run.Safe P r.run.erase ∧
+    99 / 100 ≤ Run.mass (fun z => ∃ x, z = some x ∧ P x) r.run.erase ∧ r.run.Within T ∧ r.BitsWithin T
+'Audit.chain_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.positive_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.mask_nonuniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.residual_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.joint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build, dependency inventory, target and axiom checks passed.

@@ -1,0 +1,195 @@
+\subsection{Algorithm and the variant checked in Lean}
+\label{sec:doubling}
+Here is pseudocode for Theorem~\ref{thm:packed}. Each call to
+$\mathcal S$ means the polynomial recurrence above, using the
+packed action $\mathcal Q$ of the current trial. Products by $H$
+are always computed as two sparse products.
+\begin{quote}
+\small
+\begin{tabbing}
+\qquad\=\qquad\=\qquad\=\kill
+If $k\le\kappa$, return the residual-tested baseline from Section~1.\\
+Save $\alpha=\max|A_{ij}|,\ \gamma=\max|b_i|$. Set $A\gets A/\alpha,\ b\gets b/\gamma$.\\
+For $j=0,1,\ldots$ do\\
+\>Set $s=n^2/4^j,\ L=10+j+\lceil\log_2(n/\varepsilon)\rceil,\ h=64\kappa^2s,\ p=10^4 L^2$.\\
+\>Truncate $2^{j+2}A$ to integers $B$. Draw the signed and sampled Walsh map.\\
+\>If $r>10^{20}kL^{10}$, return failure. Set $\beta=2^{p+2}$.\\
+\>For $z=20L,20L+1$ do\\
+\>\>Apply $\Omega_0^\top(BB^\top)^z\Omega_0$ to $(\beta^i)_{i=0}^{r-1}$ in factored order.\\
+\>\>Decode all $r$ rows and scale by $(2^{-2j-4}/h)^z/(d\pi)$ to get $W_z$.\\
+\>Set $K=h(I+W_{20L}+W_{20L+1})$. Invert and pack its rounded inverse.\\
+\>For each of $1000L$ fresh independent sign vectors $y$ do\\
+\>\>Repeat $10L$ times $\ y\gets s\mathcal S_{H+sI}(y)$.\\
+\>\>If $0<\|y\|^2$ and $\|Ay\|^2\le4s\|y\|^2$, advance to the next $j$.\\
+\>Set $x\gets\mathcal S_H(A^\top b)$.\\
+\>If $\|Ax-b\|^2\le\varepsilon^2\|b\|^2$, return $(\gamma/\alpha)x$. Otherwise return failure.
+\end{tabbing}
+\end{quote}
+In Corollary~\ref{cor:quadratic} replace the inversion line by the
+rounded iteration. In the theorem one can take
+$q=26+10\lceil\omega_0\rceil$ and in the corollary $q=26$.
+Indeed per trial the quadratic construction costs $O(k^2 L^{24})$
+and fast inversion costs $O(k^{\omega_0}L^{10\omega_0})$.
+The other setup charges fit $O(NL^2+k^2L^{22})$ and at most
+$O(\kappa L^3)$ applications cost $O(N L^2)$ each. There is
+one further logarithm for the trials.
+
+\paragraph{Changes for formalization.}
+The formal solver uses the same two reductions, with some
+parameters changed. It divides both $A$ and $b$ by $\alpha$,
+so the solution requires no rescaling. It rounds to nearest
+with ties toward the larger value, and uses descending fractional
+radix places instead of ascending integer places. After each
+digit is removed, multiplication by the radix exposes the next one.
+This reverses the order of extraction and leaves the lower-tail
+bound unchanged. It pads to the least power of two $d\ge n$,
+uses unnormalized Walsh signs with inclusion target
+$10^6(k+1)L^2/d$, and pads the sampled map with zeros up to
+$\min(d,10^{20}(k+1)L^8)$ rows. On overflow it uses the zero
+map, counting the event as bad in the proof. The same Markov
+estimate with $L^{-6}$ instead of $L^{-8}$ suffices. The
+unnormalized map has the required lower bound since $d\pi\ge1$.
+The filter uses $F=(Z/16)^{10L}\Omega$, where now $\Omega$ is
+the transpose of the unnormalized map. Accordingly
+$K=h(I+F^\top F)+Y^\top Y$.
+The embedding proof can be applied above eigenvalue one of
+$Z/16$ to get $Z\preceq32(I+FF^\top)$.
+The formal interpolation argument allows the weaker constant
+$112$. Either estimate gives
+$P\preceq hI+A'^\top A'\preceq113P$.
+Together with the input perturbation bound this places
+the spectrum of $QG$ in $[l,u]=[1/(256\kappa^2),256]$.
+
+For each nonzero operand $v$ divide by $\|v\|_\infty$ before
+applying the packed correction and restore the factor afterward.
+Return zero at zero. The bound used for clipping dense inputs
+is $2^{120L^2}$, still above the bounds for the normalized
+operand. The proof of \eqref{eq:packed-error} thus gives the
+homogeneous estimate
+$\|\mathcal Q(v)-Qv\|\le2^{-1000L}\|v\|$ on every operand.
+This permits a different Chebyshev implementation.
+
+\paragraph{Doubling the polynomial degree.}
+Set $d_0=(u+l)/(u-l)$, $d_{i+1}=2d_i^2-1$ and
+$c_i=2d_i^2/d_{i+1}\in[1,2]$. Use
+\[
+ R_0(v)=\frac{2\mathcal Q(v)}{u+l},\qquad
+ R_{i+1}(v)=c_i\big(x+R_i(v-Gx)\big),\quad x=R_i(v).
+\]
+Stop at the least $i$ with
+$2^i\ge400L\,2^{\lceil\log_4(u/l)\rceil}$. This requires only
+successive multiplications and comparisons. We have
+$2^i\le409600 L\kappa$ and $i\le4L$.
+Writing $E_i(x)=x-R_i(Gx)$ gives
+$E_{i+1}=(1-c_i)I+c_i E_i\circ E_i$ even for a nonlinear action.
+The exact counterpart $J_i$, using $Q$, is the Chebyshev
+error polynomial of degree $2^i$ divided by $d_i$, evaluated
+at $d_0 I-2QG/(u-l)$ in the numerator. This follows by
+$T_{2m}=2T_m^2-1$. Since $QG$ is also self-adjoint in the
+$G$ inner product, $\|J_i\|_G\le1/d_i\le1$ and
+$\|J_i\|_G\le2^{-400L}$ at the last level by the hyperbolic
+formula above.
+
+The squared $G$-norm of $(E_0-J_0)x$ is bounded by
+$\delta\|x\|_G^2$, $\delta=2^{-1000L}$, by
+$\|G\|\le2^{3L}$ and $\|Gx\|^2\le\|G\|\|x\|_G^2$.
+If the squared bound at level $i$ has coefficient $a_i\le1$,
+then $\|E_i x\|_G\le2\|x\|_G$. Insert and subtract
+$J_i(E_i x)$ in the difference of the compositions. The two
+terms are bounded by $2\sqrt{a_i}\|x\|_G$ and
+$\sqrt{a_i}\|x\|_G$. Thus $a_{i+1}=64a_i$ suffices.
+Since $64^{4L}\delta\le2^{-976L}$, the last relative energy
+error in norm is at most $2^{-200L}$. For $G=H$ this is
+exactly the physical relative residual bound. For $G=H+sI$,
+using $G\succeq sI$ gives
+$\|sR_i(v)-sG^{-1}v\|\le2^{-200L}\|v\|$.
+The power test accumulates at most
+$\sqrt n((1+2^{-200L})^{10L}-1)\le2^{-190L}$ in norm,
+well inside the certificate slack proved above. Both the candidate
+and all tests are computed at each level of the scale search
+in the formal version. Their arithmetic bounds apply even when
+the candidate is discarded.
+
+\subsection{A quadratic implementation with a uniform budget}
+\label{sec:formal-quadratic}
+The formal version of Corollary~\ref{cor:quadratic} uses two
+rounded matrix products per step. Use the modifications in
+Section~\ref{sec:doubling}. For the two moments use digit bound
+$2^{10000L^2}$ and apply the sketch to a geometric vector with
+weights $\beta^{-i}$, $\beta=4\cdot2^{10000L^2}$. Writing
+$b_0=2^{-2j-4}$ and $\tau=(b_0/(16h))^{20L}$, the decoded
+moments yield exactly
+\[
+ K=h(I+\tau M_{20L})+b_0\tau M_{20L+1}.
+\]
+Here $\Omega_0$ denotes the unscaled sketch, with zero padding.
+
+For an integer parameter $v\ge1$, write $U=120v^2$,
+$B_*=10000v^2$, $w=2v+2(U+B_*+1)$. Define
+$\operatorname{Prod}_v(A_1,A_2)$ on matrices of order
+$r\le2^{2v}$ as follows. Clip both inputs entrywise to
+$[-2^U,2^U]$, scale by $2^{B_*}$, and round to nearest integers.
+Pack the columns of the first integer matrix at radix $4\cdot2^w$.
+Apply this packed array to each column of the second, decode
+and multiply by $2^{-2B_*}$. The digit bound $2^w$ follows from
+the sum of $r$ products. With input entries bounded by $2^U$,
+the entrywise product error is at most
+$r(2^{U+1}+1)2^{-B_*}\le2^{-9000v^2}$.
+
+Put $t=10^5 L^2$. We have $r\le 2^t$, $K\succeq 2^{-t}I$ and
+$\max_{a,b}|K_{ab}|\le2^t$ since
+$\|F\|,\|Y\|\le2^{50L^2}$ and $h\le 2^{6+4L}$.
+Keep the unrounded $K$ and use
+\[
+ X_0=2^{-4t}I,\qquad
+ X_{i+1}=2X_i-\operatorname{Prod}_t
+       (X_i,\operatorname{Prod}_t(K,X_i)),\quad 0\le i<8t .
+\]
+Let $V_i$ be its exact counterpart. The eigenvalues of
+$2^{-4t}K$ lie in $[2^{-5t},1]$ by the row sum bound.
+Thus $I-KV_i=(I-2^{-4t}K)^{2^i}$,
+$\|V_i\|\le 2^{2t}$ and
+$\|V_{8t}-K^{-1}\|\le2^t/(1+2^{3t})\le2^{-2t}$
+by Bernoulli's inequality.
+
+Write $e_i=2^{20ti-1000t^2}$. We claim
+$\max_{a,b}|(X_i-V_i)_{ab}|\le e_i$.
+This holds initially, and $2^{-9000t^2}\le e_i\le2^{-2t}$
+throughout. Suppose it holds at $i<8t$. The entries of $X_i$
+are bounded by $2^{3t}$. If two factors with entries bounded by
+$2^a$ differ from their ideal factors by at most $e$ per entry,
+and the ideal factors obey the same size bound, a rounded product
+has entrywise error at most $2^{t+a+2}e$, provided
+$2^{-9000t^2}\le e$ and $a\le120t^2$. This follows by subtracting
+the two exact products one factor at a time. For the inner product
+the error is at most $2^{6t}e_i$, and both its exact and computed
+entries are bounded by $2^{5t}$ since $2^{6t}e_i\le e_{i+1}$.
+For the outer product the error is at most $2^{14t}e_i$.
+Adding $2e_i$ proves the induction. In particular $D=X_{8t}$
+differs from $K^{-1}$ by at most $2^{-t}$ per entry.
+
+Use the packed column action with $v=2L$ on $D$ in the
+normalized correction. For an input of maximum magnitude one
+the intermediate vector $Y^\top x$ has entries bounded by
+$2^{120L^2}$. The error per entry due to replacing the exact
+inverse by $D$ is at most $r2^{120L^2-t}\le2^{-10000L^2}$.
+The rounded action contributes at most $2^{-36000L^2}$ more.
+The Euclidean error before the final multiplication is at most
+$2^{-9000L^2}$, so the homogeneous estimate and doubling proof
+apply without change.
+
+The product costs at most $500000v^2(1+r^2)$ slots in the
+formal ledger. The inversion thus costs at most
+$10^{10}t^3(1+r^2)$. The remaining setup for the correction
+costs at most $10^8L^2(N+r^2)$, and each correction at most
+$10^8L^2N$. Using $r\le10^{20}(k+1)L^8$ on the branch $k>\kappa$
+gives setup at most $10^{70}L^{22}(N+k^2)$.
+The full formal bound including sampling, power tests, all scale
+trials, and the baseline branch is
+\[
+ 10^{84}13^{26}
+ \bigl[1+\log(n\kappa_2(A)/\varepsilon)\bigr]^{26}
+ (N\kappa+k^2).
+\]
+These deliberately loose constants express uniformity.
+The comparison $k^2\le k^{\omega_0}$ includes $k=0$.

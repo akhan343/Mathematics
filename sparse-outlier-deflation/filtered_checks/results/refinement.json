@@ -1,0 +1,123 @@
+{
+  "case": {
+    "name": "chebyshev",
+    "source": [
+      [
+        "4",
+        "1/4"
+      ],
+      [
+        "0",
+        "1/2"
+      ]
+    ],
+    "shape": [
+      2,
+      2
+    ],
+    "k": 1,
+    "shift": "1",
+    "L": 10,
+    "mode": "normalized",
+    "sign_bits": "1011",
+    "words": [
+      "00",
+      "11",
+      "01",
+      "11"
+    ],
+    "depth": 1,
+    "quality": "good",
+    "coo": [
+      [
+        0,
+        0,
+        "4"
+      ],
+      [
+        0,
+        1,
+        "1/4"
+      ],
+      [
+        1,
+        1,
+        "1/2"
+      ]
+    ],
+    "rhs": [
+      "2",
+      "-3/2"
+    ],
+    "physical_rhs": [
+      "2",
+      "-3/2"
+    ]
+  },
+  "interval": [
+    1,
+    4
+  ],
+  "tests": [
+    {
+      "degree": 0,
+      "slots": 3263,
+      "counts": {
+        "add": 1216,
+        "sub": 13,
+        "mul": 1830,
+        "div": 204
+      },
+      "relative_energy_squared": "1",
+      "upper_squared": "1"
+    },
+    {
+      "degree": 1,
+      "slots": 6553,
+      "counts": {
+        "add": 2442,
+        "sub": 31,
+        "mul": 3673,
+        "div": 407
+      },
+      "relative_energy_squared": "0.2445224179",
+      "upper_squared": "9/25"
+    },
+    {
+      "degree": 2,
+      "slots": 9843,
+      "counts": {
+        "add": 3668,
+        "sub": 49,
+        "mul": 5516,
+        "div": 610
+      },
+      "relative_energy_squared": "0.006702757155",
+      "upper_squared": "81/1681"
+    },
+    {
+      "degree": 4,
+      "slots": 16423,
+      "counts": {
+        "add": 6120,
+        "sub": 85,
+        "mul": 9202,
+        "div": 1016
+      },
+      "relative_energy_squared": "0.0003221875006",
+      "upper_squared": "6561/10764961"
+    },
+    {
+      "degree": 8,
+      "slots": 29583,
+      "counts": {
+        "add": 11024,
+        "sub": 157,
+        "mul": 16574,
+        "div": 1828
+      },
+      "relative_energy_squared": "8.435741824e-09",
+      "upper_squared": "43046721/463255068736321"
+    }
+  ]
+}

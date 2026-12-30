@@ -1,0 +1,194 @@
+\subsection{A power filter at an earlier terminal level}
+\label{sec:filtered}
+
+We can end the recursion much earlier if we pay for a batch of
+roughly $k$ sparse products. The resulting bound answers the
+arithmetic question at the classical exponent for \emph{all} tail
+ratios. For smaller exponents it complements Theorem~\ref{thm:chain}.
+
+\begin{theorem}\label{thm:filtered}
+For the original inputs, for each fixed $0<\delta<1/2$, there is
+a randomized solver meeting the residual and probability requirements
+in worst-case arithmetic work
+\begin{equation}\label{eq:filtered}
+ \widetilde O_\delta\left(N\kappa+k^{\omega_0}
+           + k^{5/2+\delta}\kappa^{1/2-\delta}\right).
+\end{equation}
+In particular the target holds for every $\omega_0\ge3$.
+\end{theorem}
+
+\begin{proof}
+For $\kappa\ge k$ use Holden's baseline, including when $k=0$.
+Otherwise take $R$ to be the smallest power of four satisfying
+$R\kappa\ge k$. Use the trials and schedule of
+Theorem~\ref{thm:chain} with this $R$. There is no mask.
+All samples, including those in the terminal descent, use $A$.
+In particular $R<4n$, the scale bounds are unchanged, and the
+interior sampling, transition and size proofs still apply.
+The terminal matrix can now have many more than $k$ rows and
+columns. We describe its construction and solve at any of the
+terminal shifts $u\ge R\lambda_0$. A tilde on a cost or size
+hides fixed powers of $L$.
+
+\paragraph{Storage and batch multiplication.}
+Write $B_*=SA$ and $C_*=B_*\Pi^\top$, with the same two-stage
+ridge sampling at $v=4u$. The row and column counts are
+$\widetilde O(k+n/R)$ and $\nnz(C_*)=\widetilde O(k^2+N/R)$
+with high probability. These follow from the interior estimates
+with one block, both ratios constant, and $\sigma^2/u\le1/R$.
+At exponent three these counts alone suffice.
+
+We give the stronger storage assertion needed for fast arithmetic.
+Except for $\widetilde O(N/R)$ entries, $C_*$ is supported on a
+rectangle with both dimensions $\widetilde O(k)$. To prove this,
+split the inclusion of each row analytically into two types.
+Using \eqref{eq:stacked-row-cap}, assign mass
+$\min(p_r,C_3 h g\mu_r)$ to the first type and the remaining
+mass to the second. For columns use the corresponding first term
+$C_4hg\nu_c$ from \eqref{eq:stacked-column-cap}. Extra independent
+coins to make this distinction are needed only in the proof.
+The expected first-type counts are $O(hk)$, with $g=4$.
+Each second-type row contributes at most $O(h/R)$ times its
+original width in expectation. Each second-type column contributes
+at most $O(h/R)$ times its original height in expectation by
+\eqref{eq:stacked-tail-expectation}, dropping the row indicator.
+These statements use the same surviving-history convention.
+Every entry outside the first-type rectangle is accounted for.
+
+Use deterministic caps, for example $C_0 L^{10}k$ for each
+first-type dimension and $C_0 L^{10} N/R$ for the exceptions in
+the analysis. One need not recognize the types. Keep the rows of
+largest degree up to that dimension bound and independently do
+the same for columns. Count the entries outside the resulting
+rectangle, aborting above twice the exception cap. This works
+because the top rows minimize the number of entries in the other
+rows, and likewise for columns. Impose the preceding total dimension
+and storage caps too, with factors $C_0L^{10}$ in place of tildes
+and constants enlarged as needed. All counts can be tested by
+scanning and sorting before dense work. Markov's inequality gives
+failure $O(C_0^{-1}L^{-8})$ per cap, in addition to sampling errors.
+Thus $C_*$ and $C_*^\top$ can each multiply a batch of
+$\widetilde O(k)$ dense vectors in
+\begin{equation}\label{eq:batch}
+ \widetilde O(k^{\omega_0}+Nk/R)
+\end{equation}
+operations. Pad the rectangle for square multiplication and use
+sparse loops elsewhere, including the initialization of the output.
+
+
+\paragraph{Filter and its guarantee.}
+Let $m$ be the row count of $C_*$, put $Z=C_* C_*^\top$ and
+$T_0=Z/(16u)$. On simultaneous sampling success the spectral
+subspace $\mathcal U$ of $T_0$ for eigenvalues above one has
+dimension at most $k$. In fact on the original tail the first
+sampling comparison bounds $\|B_*x\|^2$ by $2u\|x\|^2$.
+Hence $B_*B_*^\top$ has at most $k$ eigenvalues above $2u$.
+The second comparison bounds $Z$ on the remaining subspace
+by $(7/2)uI$. This reasoning uses no eigenvector computations.
+
+Independently draw a fast map $\Omega^\top$ with $m$ columns
+and $\widetilde O(k)$ rows satisfying
+\[
+ \|\Omega^\top y\|^2\ge\tfrac12\|y\|^2\quad(y\in\mathcal U),
+ \qquad \|\Omega\|^2\le 2^{10L}.
+\]
+For completeness, pad to the least power of four $d\ge\max(1,m)$,
+flip independent signs and apply the normalized Walsh--Hadamard
+transform \cite{srht}. The recursion with pairs $(x+y,x-y)$
+and a final rational scaling takes $O(d\log(2d))$ operations.
+For each column of an orthonormal basis and each transformed
+coordinate, the probability that the square exceeds $C_1'L/d$
+is at most $2\exp(-C_1'L/2)$, by the sign moment generating
+function bound $\cosh t\le\exp(t^2/2)$ and exponential Markov.
+Thus the squared row norms on this subspace are at most
+$C_1' kL/d$ simultaneously with the required high probability.
+Retain coordinates independently at the rounded rate
+$\min(1,C_2'kL^2/d)$ rounded upward to powers of $1/4$, using
+inverse square-root weights. Take $C_2'\ge1000 C_1'$.
+The sampling proof of Section~\ref{sec:trace-proof} applies to
+the orthonormal frame with zero shift, whose Gram is already
+the identity. This gives the lower bound. The operator norm
+squared is at most $d\le 4n$, and a cap $C_3'kL^{10}$ on the
+count follows by Markov. A zero-dimensional subspace needs no
+test. These bounds hold conditionally on each fixed preceding
+history satisfying the comparisons. The constants can make
+each additional error at most $10^{-9}L^{-6}$.
+Both orientations of the fast map have the same application cost.
+
+With $\ell=10L$, define
+\[
+ F=T_0^\ell\Omega,\quad
+ P=uI+C_*^\top F(I+F^\top F)^{-1}F^\top C_* .
+\]
+Although $T_0^\ell$ may have enormous entries, it is never formed.
+Write $x=y+z$ along $\mathcal U$ and its orthogonal complement.
+Since $\|T_0^\ell z\|\le\|z\|$,
+\[
+ \|T_0^\ell y\|^2\le
+ 4\bigl(\|F^\top x\|^2+2^{10L}\|x\|^2\bigr).
+\]
+For unit $x$, Jensen's inequality on the spectrum gives
+\[
+ x^\top T_0 x\le \|T_0^\ell x\|^{1/\ell}
+ \le (5\cdot 2^{10L})^{1/(2\ell)}
+       (1+\|F^\top x\|^2)^{1/(2\ell)}
+ \le 2(1+\|F^\top x\|^2).
+\]
+Hence $Z\preceq32u(I+FF^\top)$. The identity
+\[
+ C_*^\top C_*+uI-P=C_*^\top(I+FF^\top)^{-1}C_*
+\]
+places this difference between zero and $32uI$, by taking the
+squared norm of $(I+FF^\top)^{-1/2} C_*$. Thus $P$ is a
+constant-factor preconditioner with no gap requirement.
+
+
+\paragraph{Construct once and apply repeatedly.}
+Compute and invert
+\[
+ K=u(I+F^\top F)+F^\top ZF.
+\]
+To construct it, start with the columns of $\Omega$, use repeated
+multiplication by $T_0$ through the two sparse factors, and apply
+$\Omega^\top$ on the left at powers $2\ell$ and $2\ell+1$.
+The latter product is scaled by $16u$. These are exactly the two
+required moments. This procedure avoids multiplying two tall dense
+blocks together. The transform, storage and dense inversion costs
+fit \eqref{eq:batch}, including the $O(L)$ products. Now use
+\[
+ P^{-1}=u^{-1}(I-C_*^\top F K^{-1}F^\top C_*).
+\]
+Every application of $F$ and $F^\top$ uses the fast transform
+and $\ell$ sparse pairs on a \emph{single} vector, for
+$\widetilde O(N/R+k^2)$ work. This also pays for $K^{-1}$.
+The same bound, with additional logarithms, gives the high
+accuracy terminal inverse by polynomial refinement. Both small
+shifted matrices are positive definite even on a failed sketch.
+All counts are capped before using the corresponding dimensions.
+The zero-row case is simply a scalar inverse.
+
+The terminal descent uses $O(L)$ such constructions. Its probes
+at raw dimension use the same switches and refinements as before,
+with the new terminal application bound. In \eqref{eq:stacked-sum}
+use $W_T=\widetilde O(N/R+k^2)$, which covers the final application
+and its adjacent dimension and nonzero counts. The extra $N/R$
+term at the endpoint costs at most
+$\widetilde O_\delta(N R^{-1/2+\delta})$ by the same depth bound.
+There is no batch setup inside this recurrence. Including the
+outer trials and summing the failure probabilities as before gives
+\[
+ \widetilde O_\delta\bigl(
+ N\kappa+k^{\omega_0}+Nk/R+\kappa k^2R^{1/2+\delta}\bigr).
+\]
+Take $k/\kappa\le R<4k/\kappa$ to obtain \eqref{eq:filtered}.
+For $\kappa\le k$ the final term of \eqref{eq:filtered} is at most
+$k^3$. This proves the classical-exponent assertion.
+\end{proof}
+
+For the cubic specialization the batch can be processed one column
+at a time, with no search for a dense rectangle. In the proof
+above the inverse kernel then costs $\widetilde O(N/R+k^2)$ and
+its construction costs $\widetilde O(kN/R+k^3)$.
+The power count depends logarithmically on $n$ even if the
+outliers are arbitrarily large. Exact field arithmetic is essential.
+

@@ -1,0 +1,400 @@
+\subsection{An unknown block structure in the large spectral part}
+\label{sec:hidden}
+
+The dense terminal inverse in Theorem~\ref{thm:chain} can be avoided
+under a structural condition on just one side of $A$. We use high
+powers to identify groups of coordinates. We then construct and
+invert a preconditioner using the original sparse rows in each group.
+The groups need not recover the unknown partition exactly.
+
+\begin{theorem}\label{thm:hidden}
+Fix an integer $d_0\ge1$. Put $b_0=\lceil\log_2(2n)\rceil$.
+Let $H$ be either $AA^\top$ or $A^\top A$, and let $H_*$ be its
+spectral part strictly above $\kappa^2\sigma_n^2$. Thus each
+eigenvalue at or below the threshold is replaced by zero.
+Suppose a simultaneous permutation of rows and columns makes $H_*$
+block diagonal with each block of rank at most $d$.
+
+For $d=d_0$ there is a randomized solver with worst-case work
+$\widetilde O_{d_0}(N\kappa+k^2)$ and the residual and probability
+guarantees of KE-01. More generally choose any integer $p\ge1$ with
+\[
+ (p+9)2^{-p}\le (\omega_0-2)/(2\omega_0).
+\]
+For $d=d_0+\lfloor 2^{-p} b_0\rfloor$ the same guarantees hold in
+$\widetilde O_{d_0,p}(N\kappa+k^{\omega_0})$ worst-case work.
+The algorithm needs no input specifying the successful orientation,
+the partition, the threshold or any spectral factors.
+\end{theorem}
+
+The block sizes are unrestricted. The condition also holds if the
+same block rank bound holds for the part strictly above
+$\sigma_{k+1}^2$, since a further spectral truncation preserves the
+blocks. The remaining part of $H$ may couple all the coordinates.
+There is no numerical separation requirement at the cutoff.
+The block rank hypothesis itself is additional to KE-01.
+
+\begin{proof}
+Use the baseline for $k=0$ or $\kappa\ge n$. Otherwise $n\ge2$.
+We describe one orientation, writing $H=XX^\top$ with $X=A$ or
+$X=A^\top$. Try both orientations if necessary, accepting only
+answers that pass the exact squared residual test. A failed run in
+either orientation will respect the work bound. Reduce $d$ to $n$
+if larger.
+
+\paragraph{Scales and two sketches.}
+Normalize $A,b$ as in Theorem~\ref{thm:chain}. Use the same trials
+$j\ge0$ with $s=n^2 4^{-j}$ and
+$L=10+j+\lceil\log_2(n/\varepsilon)\rceil$, advancing only on
+a nonzero $y$ satisfying $\|X^\top y\|^2\le4s\|y\|^2$. Write
+$\lambda=4\kappa n2^{-j}$. On every reached trial,
+\eqref{eq:stacked-scale} gives
+$\kappa^2\sigma_n^2\le\lambda^2$ and bounds $j$.
+Define
+\[
+ \ell=100b_0,\qquad T=2^{40b_0},\qquad K=2^{100b_0},
+ \qquad \gamma=2^{-20b_0},\qquad
+ \delta=\frac{1}{1000(d+1)^2}.
+\]
+Let $a$ be the least power of four at least
+$2^{40}(d+1)^4(\ell+d)$. Draw independent matrices
+$G\in\mathbb R^{n\times\ell}$ and $R\in\mathbb R^{n\times a}$,
+each with independent entries. An entry of $G$ is uniform on
+$\{-1+(2i+1)/K:0\le i<K,\ i\in\mathbb Z\}$.
+An entry of $R$ is a uniform sign divided by $\sqrt a$.
+Reuse both matrices for all scale trials of this orientation.
+Compute
+\[
+ F=(H/\lambda^2)^\ell,\qquad Y=FG,\qquad Z=FR
+\]
+in the sense of computing just $Y,Z$ by repeated products with
+$X^\top,X$ and scalings. In the proof put
+$B_*=(H_*/\lambda^2)^\ell$. Spectral truncation gives
+$\|F-B_*\|\le1$ and $\rank B_*\le k$.
+
+\paragraph{The initial partition.}
+A row is active if its largest absolute entry in $Y$ is at least
+$T$. Group active rows by their sign strings in $Y$ (assign a zero
+entry positive sign). If there are more than $kD$ such groups,
+abort this orientation, where
+\[
+ D=\sum_{i=0}^{\min(d,\ell)}\binom{\ell}{i}.
+\]
+Put the inactive rows in a separate group, omitted when empty.
+Only active groups participate in subsequent merges.
+
+Fix a witnessing partition for $H_*$. For a nonzero row $w$ of
+$B_*$ and column $g$ of $G$, conditioning on all but a coordinate
+where $|w_i|\ge\|w\|/\sqrt n$ gives
+\[
+ \Pr\{|wg|\le\gamma\|w\|\}\le\gamma\sqrt n+1/K.
+\]
+Indeed the permissible grid interval has length at most
+$2\gamma\sqrt n$ and the spacing is $2/K$. The event in this test
+is unchanged by positive rescaling of $w$, so the same margin holds
+simultaneously over all scales except with probability at most
+$n\ell(\gamma\sqrt n+1/K)<10^{-6}$.
+For two nonzero rows in different hidden blocks the two ideal
+inner products use disjoint coordinates of $g$. They are independent
+and symmetric. The probability that both are nonzero and have the
+same sign in every column is at most $2^{-\ell}$.
+A union bound costs at most $n^2 2^{-\ell}<10^{-6}$, again
+simultaneously for every scale.
+
+On the two good events an active row has
+$\|w\|\ge(T-\sqrt n)/\sqrt n$, since every column of $G$ has norm
+at most $\sqrt n$ and $\|F-B_*\|\le1$. In particular
+$\gamma\|w\|>\sqrt n$, so all its observed signs agree with the ideal
+ones. Each active group is contained in one hidden block. Within
+a block the rows of $B_*$ lie in a space of dimension at most $d$.
+The $\ell$ linear tests define at most $D$ strict sign strings
+there. Indeed adding a hyperplane can split at most as many regions
+as the old arrangement induces on that hyperplane, giving the
+binomial bound by induction from one region in dimension zero or
+with zero tests. A test vanishing on the whole space allows no
+strict string. There are at most $k$ nonzero hidden blocks by rank,
+so the cap is respected.
+
+Let $B$ be $B_*$ with inactive rows replaced by zero. Each such
+row before replacement has norm at most $(T+\sqrt n)/\gamma$,
+by the margin and the error bound for $Y$. Consequently
+\begin{equation}\label{eq:hidden-error}
+ \|F-B\|_F\le \sqrt n+\sqrt n(T+\sqrt n)/\gamma\le2^{63b_0}.
+\end{equation}
+We never form $B$.
+
+\paragraph{A simultaneous embedding.}
+Except with probability below $10^{-6}$ the map $R^\top$ preserves
+squared norms within $1\pm\delta$ on the sum of the row spaces
+of any two hidden blocks of $B_*$, regarded as subspaces of
+$\mathbb R^n$. Include each block alone. These spaces are fixed
+over all trials. To verify the probability, for a unit vector
+$u$ let $U$ be its inner product with a vector of independent
+uniform signs. Then $\mathbb E U^2=1$ and
+$\mathbb E\exp(tU)\le\exp(t^2/2)$ by multiplying
+$\cosh(tu_i)\le\exp(t^2u_i^2/2)$, the latter by the power series.
+Thus $\Pr\{|U|\ge x\}\le2\exp(-x^2/2)$ for $x\ge0$.
+Integrating $2r x^{2r-1}$ against this tail gives
+$\mathbb E|U|^{2r}\le2^{r+1}r!$ for integers $r\ge1$.
+It follows that
+$\mathbb E|U^2-1|^r\le2^{r-1}(2^{r+1}r!+1)\le8^r r!$.
+Since the linear term vanishes, the exponential series gives
+\[
+ \mathbb E\exp(t(U^2-1))\le
+ 1+\sum_{r\ge2}(8|t|)^r\le\exp(128t^2)
+ \qquad (|t|\le1/16).
+\]
+For $0<h\le1$, taking $t=\pm h/256$ for the $a$ independent
+copies bounds the two-sided failure at deviation $h$ of
+$\|R^\top u\|^2$ by $2\exp(-ah^2/512)$.
+
+On each nonzero sum space take a maximal $1/4$-separated set
+of unit vectors. Its size is at most $9^{2d}$ by disjoint balls
+of radius $1/8$ inside the ball of radius $9/8$ in that space.
+For a symmetric form on the space its norm is at most twice the
+maximum absolute quadratic form on this net, by moving a maximizing
+unit vector to a net point and bounding the change by half the norm.
+Apply the tail estimate with $h=\delta/2$. The total failure bound is
+\[
+  2n^2 9^{2d}\exp(-a\delta^2/2048)<10^{-6},
+\]
+since $a\delta^2/2048\ge500(\ell+d)$. We henceforth assume all
+three good events. No conditioning on the data-dependent groups
+is needed.
+
+\paragraph{Merging groups using regularized cross products.}
+Subscripts on rectangular matrices denote row restriction.
+For every active group $C$ maintain
+\[
+ T_C=I-K^2(Z_C^\top Z_C+K^2 I)^{-1}.
+\]
+While two distinct active groups $C,D'$ satisfy
+\[
+ \operatorname{tr}(T_C T_{D'})>1/(100d^2),
+\]
+merge them, recompute the matrix for their union by adding the
+two stored Grams $Z_C^\top Z_C,Z_{D'}^\top Z_{D'}$, and update all
+scores involving the new group. Leave all other scores unchanged.
+This recomputation allows for linear combinations inside a larger
+group that were invisible in the individual tests.
+
+To prove the validity of the rule define, only for analysis,
+\[
+ W_C=(Z_CZ_C^\top+K^2I)^{-1/2},\qquad
+ U_C=W_C Z_C,\qquad V_C=W_C B_C .
+\]
+Then $T_C=U_C^\top U_C$ by the singular value decomposition,
+$\|U_C\|\le1$, and the score is
+$\|U_C U_{D'}^\top\|_F^2$. Since $\|R\|\le\|R\|_F=\sqrt n$,
+\eqref{eq:hidden-error} implies
+\[
+  \|U_C-V_C R\|_F\le K^{-1}2^{63b_0}\sqrt n
+  \le e,\qquad e=2^{-36b_0}.
+\]
+If $C$ lies in one hidden block, the embedding gives
+$\|V_C\|\le(1+e)/\sqrt{1-\delta}\le2$.
+For any two such groups (including the same group twice),
+\begin{equation}\label{eq:hidden-cross}
+ \|U_C U_{D'}^\top-V_C V_{D'}^\top\|_F
+ \le 2e+e^2+4\sqrt d\,\delta <1/(100d).
+\end{equation}
+In fact replacing both $U$ factors by $VR$ costs at most
+$2e+e^2$ by expansion. The compression of $RR^\top-I$ to the sum
+space has norm at most $\delta$, so multiplying on the two sides
+by $V_C,V_{D'}^\top$ gives norm at most $4\delta$ and rank at most
+$d$. The final inequality uses $1\le d\le n\le2^{b_0}$.
+For groups in different hidden blocks $V_C V_{D'}^\top=0$.
+Thus every merge stays within a hidden block by induction.
+
+For each final active group put $J_C=B_CB_C^\top+K^2I$.
+Taking $D'=C$ in \eqref{eq:hidden-cross} proves
+\begin{equation}\label{eq:hidden-local}
+  0.99 W_C^{-2}\preceq J_C\preceq1.01 W_C^{-2}.
+\end{equation}
+Indeed the two regularizers cancel in the difference after
+congruence by $W_C$. For distinct final active groups,
+termination and \eqref{eq:hidden-cross} give
+$\|W_C B_C B_{D'}^\top W_{D'}\|\le0.11/d$.
+Since $\|J_C^{-1/2}W_C^{-1}\|\le1/\sqrt{0.99}$, we obtain
+\begin{equation}\label{eq:hidden-coherence}
+ \|J_C^{-1/2}B_C B_{D'}^\top J_{D'}^{-1/2}\|\le0.12/d.
+\end{equation}
+
+\paragraph{Why the final groups suffice.}
+Call an active group strong if $\|B_C\|>K$. There are at most $d$
+strong groups in any one hidden block. To see this, apply
+\eqref{eq:hidden-coherence} to top left singular vectors.
+The associated top right unit singular vectors then have absolute
+pairwise inner products below $0.24/d$, since each singular value
+$t>K$ gives $t/\sqrt{t^2+K^2}>1/\sqrt2$. Any $d+1$ such vectors
+would have positive definite Gram matrix by strict diagonal dominance,
+contradicting their common space of dimension at most $d$.
+
+Write $B_s$ for $B$ retaining only strong groups and zeroing other
+rows. Put $\widehat K=2\sqrt n K$. Since there are at most $n$
+weak groups, each of norm at most $K$, stacking the weak groups
+and using \eqref{eq:hidden-error} gives $\|F-B_s\|\le\widehat K$.
+For a square matrix $M$ let $\mathcal D(M)$ retain its principal
+blocks on the final groups, including the inactive group, and zero
+the off-block entries. Write $M\asymp_c M'$ for
+$c^{-1}M'\preceq M\preceq cM'$. Put
+\[
+ J=B_sB_s^\top+\widehat K^2 I,\qquad
+ F F^\top+\widehat K^2 I\asymp_3 J\asymp_2\mathcal D(J).
+\]
+The first comparison follows by the squared triangle inequality
+in both directions. For the second, normalizing by the diagonal
+blocks of $J$ can only reduce the cross norm in
+\eqref{eq:hidden-coherence}, since the shifts have increased.
+Each strong group interacts with at most $d-1$ others.
+Using $2uv\le u^2+v^2$ for their normalized vector norms bounds
+the off-block quadratic form in absolute value by
+$0.12(d-1)/d$ times the diagonal form. All other groups have
+zero cross terms. These strong and weak classifications are used
+only in the proof.
+
+Take the power $\alpha=1/(2\ell)$ in the comparison with factor
+six. This preserves order on positive definite matrices because
+\[
+ M^\alpha=c_\alpha\int_0^\infty t^{\alpha-1} M(M+tI)^{-1}\,dt
+\]
+for a positive constant $c_\alpha$. Diagonalization and substitution
+$t=xu$ at an eigenvalue $x$ give the formula with
+$c_\alpha^{-1}=\int_0^\infty u^{\alpha-1}/(1+u)\,du$.
+The integrand is order preserving by
+$M(M+tI)^{-1}=I-t(M+tI)^{-1}$ and order reversal under inversion
+(the latter follows by congruence and diagonalization).
+Now $6^\alpha<2$ and $1\le\widehat K^{1/\ell}\le4$, so for $x\ge0$,
+\[
+ (1+x)/2\le (x^{2\ell}+\widehat K^2)^\alpha
+             \le x+\widehat K^{1/\ell}\le4(1+x).
+\]
+Using $x$ an eigenvalue of $H/\lambda^2$ shows that
+$I+H/\lambda^2\asymp_8\mathcal D(J)^\alpha$.
+The right side is block diagonal. Applying $\mathcal D$ to this
+comparison preserves order and fixes the right side, proving
+\begin{equation}\label{eq:hidden-block}
+ H+\lambda^2 I\asymp_{64}\mathcal D(H+\lambda^2 I).
+\end{equation}
+
+\paragraph{Low rank within each group.}
+Let $\Pi_C$ be the orthogonal projection onto the column space of
+$Z_C$ for an active group, and zero on the inactive group.
+For a vector $v$ supported on $C$ with $\Pi_C v_C=0$,
+\eqref{eq:hidden-local} gives
+$\|B^\top v\|\le\sqrt2 K\|v\|$ for active $C$, since
+$Z_C^\top v_C=0$. For inactive $C$ the left side is zero.
+By \eqref{eq:hidden-error}, $\|F^\top v\|\le3K\|v\|$.
+For a unit such $v$, Jensen's inequality on the spectral weights
+of $v$ gives
+\[
+ (v^\top H v/\lambda^2)^{2\ell}
+ \le v^\top (H/\lambda^2)^{2\ell}v\le9K^2 .
+\]
+Since $(9K^2)^{1/(2\ell)}\le4$, this proves
+$\|X_C^\top(I-\Pi_C)\|\le2\lambda$.
+Define a block diagonal preconditioner $P$ with blocks
+\[
+ P_C=\lambda^2 I+\Pi_C X_C X_C^\top\Pi_C .
+\]
+The squared triangle inequality in each direction gives
+$P_C\asymp_9\lambda^2 I+X_C X_C^\top$.
+In conjunction with \eqref{eq:hidden-block} this gives
+$P\asymp_{1024}H+\lambda^2 I$.
+
+\paragraph{Construction and application costs.}
+No spectral operation is required. By elimination select a
+full-column-rank basis matrix $E_C$ from the columns of $Z_C$.
+For a nonempty basis put
+\[
+ G_C=E_C^\top E_C,\qquad
+ M_C=G_C^{-1}(E_C^\top X_C)(E_C^\top X_C)^\top G_C^{-1}.
+\]
+Since $X_C$ has independent rows, $M_C$ is positive definite.
+Using $\Pi_C=E_C G_C^{-1}E_C^\top$ gives the exact inverse
+\[
+ P_C^{-1}=\lambda^{-2}
+ \big[I-E_C(\lambda^2M_C^{-1}+G_C)^{-1}E_C^\top\big]
+\]
+by multiplication. For an empty basis or the inactive group
+use $\lambda^{-2}I$. The small Gram for $M_C$ is formed by
+summing outer products only for columns touching $C$. Specifically,
+sort input triples by final group and column, accumulate one vector
+of at most $a$ entries per such pair using its triples, and add its
+outer product. Thus this step costs $O(N\log(2n)+Na^2)$.
+Basis extraction, other small Grams and inversions take
+$O(na^3)$ overall. An application of $P^{-1}$ costs $O(na^2)$.
+All these operations are defined even on failed sketch events.
+
+The random bits and arithmetic for the sketches and products cost
+$O(n(\ell\log K+a)+N\ell(\ell+a))$ per trial or less.
+Sorting the initial strings takes $O(n\ell\log(2n))$.
+For $m$ initial active groups after the cap, there are $O(m^2)$
+pair tests, counting the initial pass and at most $m$ new tests
+at each merge. To avoid repeated searches, queue the pairs passing
+the threshold, assign fresh identifiers to new groups, and skip
+pairs involving obsolete identifiers. A surviving pair has unchanged
+score. Record the merge tree and propagate final labels once.
+Initial group Grams cost $O(na^2)$. All pair tests and updates
+then cost $O((1+m^2)a^3)$, including control and storage operations.
+The cap can be computed by the binomial recurrence in polynomial
+work in $\ell+d$. No pair tests precede the cap.
+
+\paragraph{Solves and overall guarantee.}
+Use the polynomial inverse construction of
+Theorem~\ref{thm:chain} with preconditioner $P^{-1}$, accuracy
+$\theta=2^{-200L}$ and interval
+\[
+ [\,1/(1024(1+16\kappa^2)),\ 1024\,].
+\]
+The interval holds for $H+sI$ since
+$H+sI\preceq H+\lambda^2 I\preceq(1+16\kappa^2)(H+sI)$.
+It also holds for $H$ whenever $\sigma_n^2\ge s$.
+Each approximate inverse application takes $O(\kappa L)$ products
+with the target and preconditioner. Use the power test of
+Theorem~\ref{thm:chain} with the approximate inverse $Q_s$ for
+$H+sI$. Try $1000L$ fresh sign vectors $z$ with
+$y=(sQ_s)^{10L}z$ before deciding to stop. Conditional on the two
+sketch matrices satisfying the good events and the history so far,
+the same proof bounds failure to advance when $\sigma_n^2\le s$
+by $10^{-8}L^{-6}$. The test uses $\|X^\top y\|^2$ in this
+orientation. Summing over trials and adding the three sketch failure
+bounds gives total failure below $0.01$ for a valid orientation.
+
+At a good stop use the resulting approximate inverse $Q$ of $H$.
+If $X=A^\top$, return $Q A^\top b$ by the energy argument of
+Theorem~\ref{thm:chain}. If $X=A$, return $A^\top Qb$.
+Indeed $\|H^{1/2}QH^{1/2}-I\|\le\theta$ implies
+$\|HQ-I\|\le\kappa_2(A)\theta\le2^j\theta\le\varepsilon$,
+since $\|A\|\le n$ and $\sigma_n\ge\sqrt s$ at a good stop.
+An incorrect orientation can return early only with a verified
+residual. Even on exceptional paths the degree counts are fixed,
+the cap is enforced, and \eqref{eq:stacked-scale} bounds the
+number of trials by $O(1+\log(n\kappa_2(A)))$.
+
+Finally $a,\ell,d$ are polynomial in $b_0$ for the stated choices.
+The total work is therefore
+$\widetilde O_{d_0,p}(N\kappa+k^2 D^2)$, with $D$ entering
+only in construction, independent of the number of inverse
+applications. For fixed $d_0$ and $d\le d_0$,
+$D\le(1+\ell)^{d_0}$. In the growing case write
+$c=2^{-p}$ and $r=\lfloor cb_0\rfloor$.
+Every subset of size at most $d_0+r$ is a union of two subsets
+of sizes at most $d_0,r$ respectively. Thus
+\[
+ D\le(1+\ell)^{d_0}\sum_{i=0}^r\binom{\ell}{i}
+ \le (1+\ell)^{d_0} 2^{(p+9)c b_0}.
+\]
+For $r>0$ the sum is at most
+$(\ell/r)^r(1+r/\ell)^\ell\le(\exp(1)\ell/r)^r$
+by the binomial theorem. The last expression increases up to
+$r=\ell$, and at $cb_0$ is at most $2^{(p+9)c b_0}$.
+For $r=0$ the sum is one. Since $2^{b_0}<4n$ and
+$2(p+9)c\le1-2/\omega_0$, the nonlogarithmic cost of the
+pair tests is bounded up to a constant by
+\[
+ k^2 n^{1-2/\omega_0}
+ \le (2/\omega_0)k^{\omega_0}+(1-2/\omega_0)n .
+\]
+This proves both work bounds.
+\end{proof}

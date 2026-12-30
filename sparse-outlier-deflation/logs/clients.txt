@@ -1,0 +1,8 @@
+'Audit.chain_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.positive_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.mask_nonuniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.residual_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.joint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

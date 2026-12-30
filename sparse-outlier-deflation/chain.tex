@@ -1,0 +1,725 @@
+\section{A sparse chain for arbitrary singular-value tails}
+\label{sec:stacked-chain}
+
+The following result combines the alternating primal and dual solves
+of Derezi\'nski and Sidford \cite[Section~5]{ds} with
+sampling actual rows at successive ridge parameters, as in Liu,
+Nguyen, Peng and Yang \cite[Sections~4--6]{lnpy}. The additional step is to
+sample columns from a \emph{stack of two adjacent row samples}.
+This makes the two changes of dimension compatible, while a weighted
+count of the surviving entries avoids a maximum row degree.
+At the final level we also discard a submatrix of controlled norm.
+This reduces the ridge parameter needed to reach a small dense inverse.
+We give the details because an embedding statement for either row
+sample separately would leave a comparison of two quadratic forms
+unjustified.
+
+\begin{theorem}[Two-sided sampling]\label{thm:chain}
+Fix $\delta>0$. For $1\le k<n$, on the original KE-01 inputs
+there is a randomized algorithm returning $x$ with
+$\|Ax-b\|_2\le\varepsilon\|b\|_2$ with probability at least $0.99$.
+Its worst-case arithmetic cost is
+\begin{equation}\label{eq:stacked-cost}
+ \widetilde O_{\delta}\!\left(
+      N\kappa+k^{\omega_0}
+      +\kappa k^2\min\{n/k,\sqrt{N/k}\}^{1/2+\delta}\right).
+\end{equation}
+The suppressed factor is a fixed power of
+$1+\log(n\kappa_2(A)/\varepsilon)$ for each fixed $\delta$.
+No bound on the degrees, coherence, bit lengths, or gaps is needed.
+\end{theorem}
+
+In particular, for every fixed $\eta>0$ there is a bound
+\begin{equation}\label{eq:stacked-uniform}
+  \widetilde O_{\eta}\big(N\kappa+k^{\omega_0}
+                       +\kappa k^{7/3+\eta}\big).
+\end{equation}
+Indeed set $t=1/4+\delta/2<1$. The last term of
+\eqref{eq:stacked-cost} is at most
+$(N\kappa)^t(\kappa k^{1+1/(1-t)})^{1-t}$.
+Choose $0<\delta\le9\eta/(8+6\eta)$, so that $1+1/(1-t)\le7/3+\eta$ and use
+the weighted arithmetic--geometric mean inequality.
+Thus the KE-01 bound holds for all sparsity patterns whenever
+$\kappa\le k^{\omega_0-7/3-\eta}$.
+In particular bounded $\kappa$ is covered for any admissible
+$\omega_0>7/3$, by choosing $0<\eta<\omega_0-7/3$.
+The dependence on $\kappa$ in~\eqref{eq:stacked-uniform}
+still leaves a range uncovered.
+
+\subsection{Model, scales and order of computation}
+
+\emph{Proof of Theorem~\ref{thm:chain}.}
+Write $X\asymp Y$ for two positive definite matrices related by
+$c^{-1}Y\preceq X\preceq cY$ with an absolute constant $c$.
+All vector and matrix norms without a subscript are Euclidean and
+spectral, respectively. We count field operations, comparisons,
+random fair bits and elementary operations on indices. Sparse
+coordinates can be organized by rows and columns in $O(N\log n)$
+operations. When $\kappa\ge n$, $n$ exact CGLS steps, stopping at
+a zero residual, suffice. Assume henceforth $\kappa<n$. Divide
+$A,b$ by the maximum absolute entry of $A$. This leaves the question
+unchanged and gives $1\le\|A\|\le n$. Put
+\[
+ H=A^\top A,\qquad M(u)=H+uI,\qquad a=\lambda_{\min}(H).
+\]
+We use $H$ only through products with $A$ and $A^\top$.
+
+The outer loop takes trials $j=0,1,\ldots$ at
+$s=n^2 4^{-j}$. It advances only on finding a nonzero vector $y$
+with $\|Ay\|^2\le 4s\|y\|^2$. Thus on \emph{every} path reaching
+trial $j$, including erroneous random paths,
+\begin{equation}\label{eq:stacked-scale}
+ a\le 16s,\quad \sigma_{k+1}^2\le 16\kappa^2s=:\lambda_0,
+ \quad j\le \log_4(16n^2\kappa_2(A)^2).
+\end{equation}
+Indeed $a\ge 1/\kappa_2(A)^2$, and at $j>0$ the preceding certificate
+uses $4s$ in place of $s$. Trial $0$ has $a\le n^2$.
+Define $L=10+j+\lceil\log_2(n/\varepsilon)\rceil$. Integer logarithms
+and dyadic upper bounds throughout can be obtained by doubling.
+
+Let $R$ be the least power of four at least
+$\min\{n/k,\sqrt{N/k}\}$, computed by comparing integers.
+Choose $B$ to be the least power of four at least $(C L)^2$.
+One can take $C=2\,000\,000$ for the field-operation kernels
+specified below. Increase $C$ by an absolute factor if charging
+additional control instructions per arithmetic step.
+Set
+\[
+ \begin{aligned}
+ \rho_i&=\min\{B^{i^2},R\}, & T&=\min\{i:\rho_i=R\},\\
+ \lambda_i&=\lambda_0\rho_i, & \gamma_i&=\rho_{i+1}/\rho_i\quad(0\le i<T).
+ \end{aligned}
+\]
+All positive shifts used below have known square roots, being
+products of known squares. Matrix square roots appearing in norm
+arguments require no computation.
+
+Here is the algorithm for a trial. All the inverse approximations
+mentioned in these instructions are fixed linear maps once the
+samples have been drawn. Their implementation and the size caps
+follow below. A cap violation terminates the algorithm with failure.
+\begin{enumerate}
+\item Construct the terminal matrix $A'$ by the row and column
+selection below. Build the last level at $\lambda_T$ by descending
+from a shift at least $n^2$ in factors of four. At each shift sample
+scaled rows $B_T=S_T A'$, then scaled columns $C_T=B_T\Pi_T^\top$,
+and invert $C_T^\top C_T+\lambda_T I$ by dense arithmetic, with the
+current shift in place of $\lambda_T$ during the descent. Retain
+only the last such level. An empty sample gives an empty
+linear map. Invert a pure shift on the other side by scaling.
+We charge all nonempty vector work even in these cases.
+\item For $i=T-1,\ldots,0$, use the already constructed solver for
+$M(\lambda_{i+1})$ to sample scaled rows $B_i=S_i A$ at
+$\lambda_i$. Use that same solver and the two row sets to sample
+scaled columns of
+\[
+ D_i=\begin{bmatrix} B_i\\ B_{i+1}\end{bmatrix}.
+\]
+Store
+$C_i=B_i\Pi_i^\top$ and $F_i=B_{i+1}\Pi_i^\top$ in sparse coordinates.
+The two compressed matrices and the suffix above them define the
+solver for $M(\lambda_i)$.
+\item Use the solver for $M(\lambda_0)$ to construct one for $M(s)$.
+Use the power test below to seek the Rayleigh certificate. If found,
+advance to trial $j+1$. Otherwise, solve $Hx=A^\top b$ using the
+solver for $M(\lambda_0)$ as preconditioner under the trial assumption
+$a\ge s$. Return the answer if the explicit squared residual test
+passes, and terminate with failure otherwise.
+\end{enumerate}
+
+\subsection{A smaller terminal matrix}
+
+If $R\ge n/k$ use $A'=A$. Otherwise $R^2\ge N/k$. Mark all
+columns with more than $R$ entries, and write $P$ for the diagonal
+projection onto them. There are at most $N/R\le kR$ such columns.
+In $Y=A(I-P)$ mark row $r$ if at most $2kR$ rows have squared
+norm at least its own. This keeps at most $2kR$ rows, dropping an
+entire tie group if it straddles the cutoff. With $Q$ the diagonal
+projection onto the marked rows, set
+\[
+  A'=A P+Q A(I-P),\qquad A-A'=(I-Q)Y.
+\]
+All operations here are scans and sorting in $O(N\log n)$ time.
+
+Write $A=U\Sigma V^\top+E$ for its leading $k$ singular terms and
+the remainder. Put $\sigma=\sigma_{k+1}(A)$, so $\|E\|=\sigma$.
+In $Y$ every row has distance at most $\sigma$ to the subspace
+$\mathcal V=\operatorname{range}((I-P)V)$, of dimension at most
+$k$. For each coordinate $c$ let $\ell_c$ be the squared norm of
+its projection onto $\mathcal V$. A row $y_r^\top$ with
+$\|y_r\|^2>2\sigma^2$ has more than half its squared norm in
+$\mathcal V$. Cauchy--Schwarz, applied on its support to the inner
+product with each vector of an orthonormal basis of $\mathcal V$,
+therefore gives
+\[
+  1/2<\sum_{c\in\operatorname{supp} y_r}\ell_c.
+\]
+The sum over all rows on the right is at most
+$R\sum_c\ell_c\le Rk$. Thus every unmarked row has squared norm at
+most $2\sigma^2$. A second application of Cauchy--Schwarz gives
+\[
+ \|(A-A')x\|^2\le
+    2\sigma^2\sum_r\sum_{c\in\operatorname{supp} y_r}|x_c|^2
+       \le 2R\sigma^2\|x\|^2.
+\]
+The same final inequality holds when $A'=A$. Since
+$\sigma^2\le\lambda_0$, for every $u\ge\lambda_T=R\lambda_0$,
+\begin{equation}\label{eq:stacked-mask}
+ \tfrac15 M(u)\preceq A'^\top A'+uI\preceq 5M(u).
+\end{equation}
+Indeed $\|A'x\|^2\le 2\|Ax\|^2+4u\|x\|^2$ and conversely.
+
+Writing $A'=L'+E'$ by applying the same mask to the two singular
+parts gives
+\begin{equation}\label{eq:stacked-mask-mass}
+ \operatorname{rank}(L')\le2k,\qquad
+ \|E'\|\le 2\sigma,\qquad \|E'\|_F^2\le3kR\sigma^2.
+\end{equation}
+Indeed the masked leading part is a sum of two rank-$k$ terms.
+The squared Frobenius norm of the masked tail is at most the sum of
+the energies of $kR$ columns and $2kR$ rows, each at most $\sigma^2$.
+When $A'=A$ without masking, $n\le kR$ and the same estimates hold.
+Neither the singular vectors nor the decomposition is computed.
+
+\subsection{Ridge sampling and computation of the probabilities}
+
+For any matrix $X$ with rows $x_r^\top$ define
+\[
+ \tau_r(X,u)=x_r^\top(X^\top X+uI)^{-1}x_r.
+\]
+To sample at shift $u$, we may use estimates at $v=gu$, $g\ge1$.
+For rows use $X=A$ at interior levels and $X=A'$ at the terminal
+descent. For columns use $X=D_i^\top$ with $D_T=B_T$.
+At a nonterminal step $g=\gamma_i$. At the terminal descent use
+$g=4$. We first justify a rule producing probabilities $p_r$ with
+\begin{equation}\label{eq:stacked-prob}
+ \min\{1,h\tau_r(X,u)\}\le p_r
+ \le C_1 h\big(g\tau_r(X,v)+n^{-8}\big),
+ \qquad p_r\ge n^{-10},
+\end{equation}
+where $h=C_2L$ for a sufficiently large absolute constant.
+Here $g\le4n$. Sample independently conditional on the probabilities,
+multiplying each selected row by $p_r^{-1/2}$. Rounding probabilities
+up to powers of $1/4$ and capping at one makes the weighting rational,
+and a bounded number $O(\log n)$ of fair bits per row suffices.
+
+For clarity, put $G=X^\top X+vI$ and $J=[X^\top\ \sqrt v I]$.
+The $r$th coordinate of $XG^{-1}Jz$ for a vector $z$ of independent
+random signs has second moment $\tau_r(X,v)$ and fourth moment at most
+$3\tau_r(X,v)^2$, by expansion and independence. In a block of $256$
+independent probes, the average square differs from its expectation
+by at most one quarter of that expectation except with probability
+at most $1/8$ by Chebyshev's inequality. If the expectation is zero
+the guarantee is automatic. Take the coordinatewise median of an
+odd number $m$ of block averages. The probability of a majority
+of bad blocks for any fixed coordinate is at most
+$2^m(1/8)^{m/2}$. Thus $m=100L+1$ suffices simultaneously for all
+coordinates with failure probability bounded by $10^{-8}L^{-6}$
+per sketch.
+
+An approximate inverse $Q$ with
+$(1-\theta)G^{-1}\preceq Q\preceq(1+\theta)G^{-1}$
+perturbs each probe coordinate by at most
+$\theta\sqrt{\tau_r(X,v)}\|z\|$. This follows by inserting
+$G^{1/2}QG^{1/2}-I$ between $XG^{-1/2}$ and $G^{-1/2}J$,
+the latter having orthonormal rows.
+Taking $\theta\sqrt{4n}\le 1/20$, the triangle inequality on each
+block of probes shows the median estimate $e_r$ lies between
+$\tau_r(X,v)/2$ and $2\tau_r(X,v)$ on the same event.
+Use the rounded and capped value of
+$2hg e_r+n^{-10}$. Since $\tau_r(X,u)\le g\tau_r(X,v)$,
+this gives~\eqref{eq:stacked-prob}.
+
+For the spectral guarantee set $w_r=(X^\top X+uI)^{-1/2}x_r$.
+With $\xi_r$ denoting the selection indicator, the centered
+summands $(\xi_r/p_r-1) w_rw_r^\top$ have norm at most $1/h$
+for $p_r<1$, vanish for $p_r=1$, and have total second moment
+bounded above in Loewner order by
+$\sum_r w_rw_r^\top/h\preceq I/h$.
+Conditional on the preceding history the summands are independent.
+For independent centered self-adjoint summands of order $D$ bounded
+in norm by $b_0$ with summed second moment of norm at most $s_0$,
+matrix Bernstein \cite[Theorem~1.4]{tropp}, applied with both signs,
+bounds the norm tail at $t$ by
+$2D\exp(-t^2/(2s_0+2b_0t/3))$. Here $D\le 2n$,
+$b_0=s_0=1/h$, so the failure probability is at most
+$4n\exp(-3h/28)$ for a norm deviation exceeding $1/2$.
+Taking $C_2=1000$ makes this at most $10^{-8}L^{-6}$.
+Writing $S$ for the weighted selection, we obtain
+\begin{equation}\label{eq:stacked-ridge}
+ \tfrac12(X^\top X+uI)\preceq X^\top S^\top S X+uI
+ \preceq\tfrac32(X^\top X+uI).
+\end{equation}
+The inequalities persist at every larger shift by adding a
+nonnegative scalar matrix to both forms.
+
+\input{concentration}
+\subsection{Common column sampling}
+
+On the successful sampling events,
+$B_i^\top B_i+\lambda_i I\asymp M(\lambda_i)$, by
+\eqref{eq:stacked-ridge} and, at the last level,
+\eqref{eq:stacked-mask}. Moreover, the column sample gives
+\[
+ D_i\Pi_i^\top\Pi_iD_i^\top +\lambda_i I
+ \asymp D_iD_i^\top+\lambda_i I.
+\]
+Each diagonal block inherits this comparison. We need one more
+fact before we can alternate solves. At $u=\lambda_{i+1}$,
+the two raw row samples have
+$B_i^\top B_i+uI\asymp B_{i+1}^\top B_{i+1}+uI$.
+Then
+\begin{equation}\label{eq:stacked-primal}
+ C_i^\top C_i+uI\asymp F_i^\top F_i+uI.
+\end{equation}
+Indeed, for any $x$, put $P=[D_i\ \sqrt u I]$. The upper bound of
+the column comparison gives
+$\|P^\top(PP^\top)^{-1}D_i\Pi_i^\top x\|\le\sqrt{3/2}\|x\|$.
+Writing this vector as $(y,z)$ gives
+$D_i\Pi_i^\top x=D_i y+\sqrt u z$. Consequently
+\[
+ \|C_i x\|\le \|B_i y\|+\sqrt u\|z\|
+ \le c\big(\|B_{i+1}y\|+\sqrt u\|y\|\big)+\sqrt u\|z\|
+ \le c'\big(\|F_i x\|+\sqrt u\|x\|\big).
+\]
+The same derivation with the two row sets exchanged proves the reverse
+inequality. In particular there is no factor $\|\Pi_i\|^2$ multiplying
+the regularizer. Combining the diagonal-block comparisons also gives
+\begin{equation}\label{eq:stacked-dual}
+ F_iF_i^\top+uI\asymp C_{i+1}C_{i+1}^\top+uI.
+\end{equation}
+All constants here are local. The raw comparisons always refer to
+$A$ itself, so their constants do not accumulate down the chain.
+
+\paragraph{Why the cross terms matter.}
+The two diagonal-block inequalities alone do not suffice for
+\eqref{eq:stacked-primal}. At shift one take
+\[
+ B=(t,1/4),\quad F=(t,-1/4),\qquad
+ A=2^{-1/2}\begin{bmatrix}B\\F\end{bmatrix},\qquad
+ \Pi=\operatorname{diag}(1,2t)
+\]
+for $t$ a power of two at least one. Relative to $A^\top A+I$ the
+shifted row Grams differ from the identity after normalization only
+in the two off-diagonal entries of magnitude
+$t/(4\sqrt{(1+t^2)(1+1/16)})<1/4$. Each dual shifted Gram
+changes by a factor $(1+5t^2/4)/(1+t^2+1/16)$ under sampling.
+But on $x=(1/2,1)^\top$ the ratio
+$(\|B\Pi^\top x\|^2+\|x\|^2)/(\|F\Pi^\top x\|^2+\|x\|^2)$
+equals $1+4t^2/5$. On subtracting the rows the joint upper bound
+fails for large $t$.
+
+\subsection{Counting entries}
+
+Let $U_*$ and $V_*$ have orthonormal columns spanning the combined
+column and row spaces, respectively, of $U\Sigma V^\top$ and $L'$.
+The dimensions are at most $3k$. Put
+$\mu_r=\|U_*^\top e_r\|^2$ and $\nu_c=\|V_*^\top e_c\|^2$,
+each summing to at most $3k$. Write $g_i=\gamma_i$ at an interior
+level and $g_T=4$ at the last level. For the terminal descent take
+$\rho=u/\lambda_0\ge R$ at its current shift in place of $\rho_T$.
+For $X=A$ or $A'$ and its associated remainder $E_X=E$ or $E'$,
+\[
+ X=U_*U_*^\top X+(I-U_*U_*^\top)E_X.
+\]
+Using $\|X(X^\top X+vI)^{-1/2}\|\le1$ on the first part and
+$\|E_X\|\le2\sigma$ on the second gives
+$\tau_r(X,v)\le2\mu_r+8\sigma^2/v$.
+Hence~\eqref{eq:stacked-prob} gives
+\begin{equation}\label{eq:stacked-row-cap}
+ p_{ir}\le C_3h(g_i\mu_r+1/\rho_i+n^{-8}).
+\end{equation}
+Let $D_{i,E}$ be the stack of scaled row samples of the associated
+remainders $E_X$, using the same row choices. Write
+$Z=I-V_*V_*^\top$. For $v=g_i\lambda_i$,
+\begin{equation}\label{eq:stacked-column-cap}
+ \tau_c(D_i^\top,v)
+ \le 2\nu_c +2\|D_{i,E}Ze_c\|^2/v.
+\end{equation}
+Indeed $D_i=D_iV_*V_*^\top+D_{i,E}Z$, and
+$\|(D_iD_i^\top+vI)^{-1/2}D_i\|\le 1$.
+The latter observation avoids treating the truncated singular vectors
+of $D_i$ as known. By~\eqref{eq:stacked-prob}, the conditional
+probability $q_{ic}$ of retaining column $c$ is at most
+\[
+ C_4 h\left(g_i\nu_c+
+      \frac{\|D_{i,E}Ze_c\|^2}{\lambda_i}+n^{-8}\right).
+\]
+
+The following expectations can be taken with the indicator that all
+earlier estimates, spectral comparisons and size tests were good.
+More precisely, in the analysis stop counting a run at its first bad
+event. Each fresh Bernoulli draw satisfies
+$\mathbb E[\xi_{ir}/p_{ir}\mid\text{history before the draw}]=1$.
+The expectation with an indicator of subsequent good events is at
+most one by nonnegativity. Hence, even for adaptive row sampling,
+\begin{equation}\label{eq:stacked-tail-expectation}
+ \mathbb E\|D_{i,E}Ze_c\|^2\le 8\sigma^2\|Ze_c\|^2\le 8\lambda_0.
+\end{equation}
+This convention does not condition a Bernoulli draw on its own
+success. All bounds are for the probability of exceeding a size cap
+before any earlier error.
+
+Let $\mathcal S=\{(r,c):A_{rc}\ne0\}$. For $t=i$ or $i+1$ in
+the stack, the expected number of entries retained from $B_t$ is
+bounded by $\sum_{(r,c)\in\mathcal S}\mathbb E[\xi_{tr}q_{ic}]$.
+For the first term in $q_{ic}$ use~\eqref{eq:stacked-row-cap} and
+\[
+ \sum_{(r,c)\in\mathcal S}\mu_r\nu_c\le 9k^2,
+ \qquad
+ \sum_{(r,c)\in\mathcal S}\nu_c\le N.
+\]
+For the tail term simply drop $\xi_{tr}\le1$ and
+use~\eqref{eq:stacked-tail-expectation}. This proves
+\begin{equation}\label{eq:stacked-nnz}
+ \mathbb E\,\operatorname{nnz}(B_t\Pi_i^\top)
+ \le C_5h^2\left[g_i g_t k^2+
+        (1+g_i)N/\rho_i+1\right].
+\end{equation}
+Here $g_i\le4n$, $N\le n^2$, and all floor contributions are
+bounded by an absolute constant inside the brackets.
+The estimate needs no independence between a row sample and the
+column probabilities computed from that sample. The expected row
+counts and column count are, by summing the same probability bounds,
+$O(h(g_t k+n/\rho_t+1))$ and $O(h(g_i k+n/\rho_i+1))$,
+respectively.
+
+For specificity one can take $C_1=16$, $C_3=128$, $C_4=32$
+and $C_5=4\cdot10^4$. In the product of the two leading bounds
+the coefficient of $g_i g_t k^2$ is at most $9C_3C_4$.
+The tail term contributes at most $8C_4hN/\rho_i$ and the
+two floor terms total at most
+$C_4 h N n^{-8}(1+C_3 h g_i)$.
+
+Let $W_i$ be one plus the sum of the row and column counts and
+nonzero counts of $C_i,F_i$, omitting $F_T$. For $W_T$ include
+also the square of the column count of $C_T$ to charge the full
+dense inverse at every application. At interior levels impose
+the caps
+\begin{equation}\label{eq:stacked-caps}
+ W_i\le C_6 L^{10} B^{4i+6}(N/\rho_i+k^2),\qquad 0\le i<T,
+\end{equation}
+using $g_i\le B^{2i+1}$ and $g_{i+1}\le B^{2i+3}$.
+At a terminal step the preceding dimension bound using $n/\rho_T$
+can be too large. For either orientation of $X$, a decomposition
+$X=L_X+E_X$ of leading rank at most $2k$ gives
+\[
+ \sum_r\tau_r(X,v)=\sum_a
+  \frac{\sigma_a(X)^2}{\sigma_a(X)^2+v}
+ \le 2k+\|E_X\|_F^2/v
+\]
+because projection onto the column space of $L_X$ leaves a
+residual of squared Frobenius norm at most $\|E_X\|_F^2$.
+Indeed a projection of rank at most $2k$ captures at most the sum
+of the largest $2k$ squared singular values, as seen by writing its
+diagonal in the left singular basis. Apply this to $A'$ and $(S_T A')^\top$.
+The expected squared Frobenius norm of $S_T E'$ is at most
+$\|E'\|_F^2$ by the same indicator argument.
+By~\eqref{eq:stacked-mask-mass} the expected row and column counts
+are thus $O(hk)$ since $v\ge R\lambda_0$ and $g_T=4$.
+At each terminal descent step cap the two counts separately by $C_6L^{10}k$, giving $W_T=O(L^{20}k^2)$.
+Markov's inequality and the expectation bounds give failure
+probability at most $10^{-8}L^{-6}$ per cap for $C_6=10^{30}$. Coordinate lists can be filtered by marking rows
+and columns and scanning the original input. Even a rejected draw
+takes $O(N)$ work to assemble and check before any expensive operation.
+The dense inversions use only the capped terminal dimensions.
+
+\subsection{Linear inverse approximations and their construction}
+
+Call a symmetric linear map $Q$ accurate to $\eta$ for $G\succ0$ if
+$(1-\eta)G^{-1}\preceq Q\preceq(1+\eta)G^{-1}$.
+Use $\theta=2^{-200 L}$ for high accuracy and $1/4$ for constant
+accuracy. We record the precise operations implementing each change
+of form.
+
+\begin{enumerate}
+\item If $Z$ is positive definite and
+$\alpha I\preceq Z^{1/2}GZ^{1/2}\preceq\beta I$,
+a fixed polynomial takes $O(\sqrt{\beta/\alpha}\log(2/\theta))$
+products with $Z$ and $G$ to approximate $G^{-1}$ to $\theta$.
+For $\beta>\alpha$ the residual polynomial is
+\[
+ p_m(t)=\frac{T_m((\beta+\alpha-2t)/(\beta-\alpha))}
+                   {T_m((\beta+\alpha)/(\beta-\alpha))},
+ \qquad f(t)=(1-p_m(t))/t,
+\]
+where $T_m$ is the Chebyshev polynomial of the first kind.
+The denominator is at least
+$\tfrac12((\sqrt\beta+\sqrt\alpha)/(\sqrt\beta-\sqrt\alpha))^m$,
+by the formula for $T_m$ outside $[-1,1]$, and the numerator has
+modulus at most one on the interval. This gives the asserted degree,
+taking, for instance, $m=200L$ times the least power of two
+at least $\sqrt{\beta/\alpha}$.
+The map $f(ZG)Z=Z^{1/2}f(Z^{1/2}GZ^{1/2})Z^{1/2}$
+therefore has the required accuracy. No dense vector of polynomial
+coefficients is needed. With $w(t)=(\beta+\alpha-2t)/(\beta-\alpha)$,
+compute $d_m=T_m(w(0))$ and
+$r_m(t)=(d_m-T_m(w(t)))/t$ by
+\[
+ r_0=0,\qquad r_1=2/(\beta-\alpha),\qquad
+ r_{m+1}=2w(t)r_m+4d_m/(\beta-\alpha)-r_{m-1}.
+\]
+Apply $r_m(ZG)$ to $Zb$ and divide by $d_m$. For equal endpoints
+use $Z/\alpha$. In the algorithm the interval bounds are conservative
+rational constants, multiplied where appropriate by known shift ratios.
+\item For $u>0$ and a rectangular matrix $J$, a high accuracy
+inverse $Q$ of $J^\top J+uI$ gives a constant accuracy inverse
+of $JJ^\top+uI$ by
+$u^{-1}(I-JQJ^\top)$, and conversely by transposition.
+For the exact inverse this is the Woodbury identity. For the
+approximation the absolute error is at most $\theta/u$ since
+$J(J^\top J+uI)^{-1}J^\top\preceq I$. In relative order
+the error is at most $\theta(1+\|J\|^2/u)$.
+Here $\|J\|\le 2 n^{11}$, as each row and column weight is at most
+$n^5$ and there are at most two stacked copies of $A$ or $A'$
+with entries of magnitude at most one before weighting. Every shift
+is at least $s=n^2 4^{-j}$, so this error is below $1/4$.
+\end{enumerate}
+
+These operations use fixed iteration counts. For instance, a
+comparison $c^{-1}G'\preceq G\preceq cG'$ with a constant accuracy
+inverse of $G'$ allows interval $[1/(2c),2c]$.
+For the choice $c=128$ in the implementation, note that the raw forms compared
+at a common shift are within a factor $15$ of one another.
+On the last edge, one form uses a direct sample of $A$ and one
+a sample of the masked matrix, giving $3\cdot5=15$.
+Set $a=\sqrt{15}$. In the lifting argument use
+$\|B_i y\|\le a(\|B_{i+1}y\|^2+u\|y\|^2)^{1/2}$.
+Then Minkowski bounds $\|C_i x\|$ by
+$a\|F_i x\|+(a+1)\sqrt{3u/2}\|x\|$.
+Consequently Cauchy--Schwarz gives a ridge factor of at most
+$15+3(a+1)^2/2+1<128$, and similarly in reverse. The raw
+sandwich factors, including the terminal mask, lie between $1/10$
+and $15/2$.
+For comparisons involving a larger shift a factor equal to the shift
+ratio is charged at the lower end of the interval only.
+No stopping criterion or measured spectrum is assumed by these
+polynomials.
+
+Write $K_i=C_i^\top C_i+\lambda_i I$.
+Given a high accuracy inverse of $K_{i+1}$,
+the Woodbury operation gives a constant accuracy inverse of
+$C_{i+1}C_{i+1}^\top+\lambda_{i+1}I$. By
+\eqref{eq:stacked-dual} and the polynomial operation one obtains
+a high accuracy inverse of $F_iF_i^\top+\lambda_{i+1}I$.
+Woodbury then gives a constant accuracy inverse of
+$F_i^\top F_i+\lambda_{i+1}I$.
+By~\eqref{eq:stacked-primal} this last matrix is comparable to
+$C_i^\top C_i+\lambda_{i+1}I$, lying between $K_i$ and
+$\gamma_i K_i$ up to the comparison constants.
+The polynomial operation gives a high accuracy inverse of $K_i$.
+
+To solve for $M(\lambda_i)$ itself, use the inverse of $K_i$ and
+Woodbury to get a constant accuracy dual inverse, then use the
+diagonal block comparison to refine for
+$B_i B_i^\top+\lambda_i I$. Apply Woodbury and refine again for
+$M(\lambda_i)$. These steps use only a polynomial in $L$ times
+the cost of an application of the $K_i$ solver plus $O(N)$ inside
+that factor. All shifts are explicit, and no raw $n$-dimensional
+operation occurs inside the recursion on $K_i$.
+
+To check that constructing the samples has no circular dependency,
+suppose the raw inverse for $M(v)$ is available at
+$v=\lambda_{i+1}$. Row probes use it directly. After sampling $B_i$,
+$D_i^\top D_i+vI\asymp M(v)$ by retaining one shifted block
+for the lower bound and adding the two shifted upper bounds.
+The same is true for a one-block terminal sample.
+For terminal row probes, use~\eqref{eq:stacked-mask} to refine
+the raw inverse for $A'^\top A'+vI$ before sampling.
+Refine with $M(v)$ as preconditioner, switch by Woodbury, and
+refine once more for $D_iD_i^\top+vI$ to run the column probes.
+The refinements have constant conditioning and use products with
+at most two raw sparse matrices. This implements all the probes
+with only a polynomial in $L$ as overhead, independent of the
+adjacent shift ratio.
+
+At the terminal level set $u_*=4^p\lambda_T$ for the smallest
+$p\ge0$ with $4^p\lambda_T\ge n^2$. At shifts
+$u=u_*,u_*/4,\ldots,\lambda_T$ use $v=4u$ for both sets of probes.
+The first inverse at $v=4u_*$ is computed by the polynomial
+operation with preconditioner $v^{-1}I$, since $H\preceq n^2I$.
+After each terminal sample form the dense compressed Gram matrix
+and its exact shifted inverse at $u$. This supplies the raw inverse
+at $v$ needed by the next step, by the preceding construction.
+The ascent parameter satisfies $p\le j$. The total cost of the
+terminal construction is
+$O(L^{O(1)}(N+k^{\omega_0}))$.
+For completeness, the shifted Gram matrix is positive definite.
+After padding to a power of two with an identity block, invert the
+leading block and then its positive definite Schur complement,
+using the block inverse formula. The recurrence
+$T(m)\le2T(m/2)+O(m^{\omega_0})$ gives the claimed cost
+under the stated square multiplication premise.
+
+\subsection{Power test, final residual and probability}
+
+The inverse for $M(\lambda_0)$ gives a high accuracy inverse $Q_s$
+for $M(s)$ by the polynomial operation in
+$O(\kappa L)$ iterations since $\lambda_0/s=16\kappa^2$.
+For $P=sQ_s$, draw independent sign vectors $z$ and try
+$y=P^{10L}z$. Only a nonzero $y$ passing the exact Rayleigh test
+allows continuation. If $a\le s$, then
+$\lambda_{\max}(P)\ge(1-\theta)/2\ge0.49$.
+For a fixed unit top eigenvector $w$, the probability of
+$|w^\top z|^2\ge1/2$ is at least $1/12$. In fact the second
+and fourth moments used above and Cauchy--Schwarz give
+$1\le1/2+\sqrt{3\Pr\{|w^\top z|^2\ge1/2\}}$.
+On this event, splitting the spectrum at $1/3$ and writing $m=10L$,
+\[
+ \frac{y^\top P^{-1}y}{\|y\|^2}
+ \le 3+6n\left(\frac{1}{3\cdot0.49}\right)^{2m}<3.5.
+\]
+Indeed the low eigenvalues contribute at most $n(1/3)^{2m-1}$
+to the numerator and the denominator is at least $0.49^{2m}/2$.
+As $M(s)\preceq(1+\theta)sP^{-1}$, the certificate holds.
+Using $1000L$ independent trials bounds the probability of missing
+all certificates when $a\le s$ by $10^{-8}L^{-6}$.
+A certificate when $a>s$ is harmless by~\eqref{eq:stacked-scale}.
+
+When the power test does not advance, on the good event $a\ge s$.
+Then $H\preceq M(\lambda_0)\preceq(1+16\kappa^2)H$.
+The fixed polynomial construction solves $Hx=A^\top b$ to relative
+energy error at most $\theta\le\varepsilon$ in $O(\kappa L)$
+iterations. Indeed the order guarantee for the linear approximate
+inverse implies its relative energy error by conjugating with
+$H^{1/2}$. As $x_* = A^{-1}b$,
+\[
+ \|Ax-b\|=\|x-x_*\|_H\le\varepsilon\|x_*\|_H
+              =\varepsilon\|b\|.
+\]
+All random estimates are fresh given the history used to construct
+their matrices. There are fewer than $100L$ events of the indicated
+types in a trial, including the cap events bounded with the
+preceding good history. A union bound over all $j\ge0$ costs at
+most $10^{-6}\sum_{j\ge0}(10+j)^{-5}<0.01$.
+An exceptional path still has bounded work. In particular, the
+test for continuation is deterministic once $y$ has been produced,
+and each inverse formula either uses predetermined positive scalar
+denominators or inverts an explicitly positive definite shifted Gram
+matrix. Any invalid arithmetic branch may also terminate with failure.
+
+\subsection{Unrolling the work}
+
+Let $t_i$ be the cost to apply the high accuracy inverse of $K_i$,
+including vector operations. The two polynomial operations and two
+Woodbury transformations on an edge give, for an absolute $C_7$,
+\[
+ t_i\le (C_7 L)^2\sqrt{\gamma_i}
+       (t_{i+1}+W_i+W_{i+1}),\qquad t_T=O(W_T).
+\]
+Only the compressed dimensions and nonzeros are used here.
+More explicitly, for an edge with matrices $A_0=C_i$, $F=F_i$,
+$C'=C_{i+1}$ of sizes $m\times n'$, $r\times n'$, $r\times t$,
+write $b(g)$ for the polynomial degree at
+$[1/(256g),256]$. Then $b(g)+1\le110000L\sqrt g$.
+A shifted Gram application for $J$ costs $4\nnz(J)$ plus twice
+the dimension of the argument. A Woodbury switch adds $4\nnz(J)$,
+twice the output dimension and one reciprocal to the inverse call.
+The polynomial recurrence of degree $b$ takes at most $b+1$
+pairs of operator calls plus $(b+1)(16p+32)$ field operations
+in dimension $p$. Adding these charges for the two switches and
+two recurrences bounds $t_i+W_i$ by
+\[
+ 128(b(1)+1)(b(\gamma_i)+1)(t_{i+1}+W_i+W_{i+1}),
+\]
+since $1+m+r+n'+\nnz(A_0)+\nnz(F)\le W_i$ and
+$\nnz(C')\le W_{i+1}$. This gives the stated choice of $C$
+for the arithmetic recurrence.
+Accounting for $W_i$ on the left by increasing the constant,
+the upper bound for \emph{every} suffix cost is
+\begin{equation}\label{eq:stacked-sum}
+ O\left(\sum_{i=0}^{T}(C_8 L)^{2(i+1)}
+     \sqrt{\rho_{\min\{i+1,T\}}}\, W_i\right).
+\end{equation}
+A suffix starts with no larger product of ratios or constants than
+the full sum. Constructing all nonterminal levels uses $O(L)$ calls
+to the sampling routine, hence a polynomial in $L$ times
+$N$ plus the bound~\eqref{eq:stacked-sum}, with that polynomial
+multiplying both terms. The power tests and the final solve multiply
+this last bound, including the $N$ term, by at most
+$\kappa L^{O(1)}$. Dense preprocessing is paid separately.
+
+Choose $C\ge C_8$, so
+$(C_8L)^{2(i+1)}\le B^{i+1}$.
+For $i<T$ the contribution from $N/\rho_i$ in
+\eqref{eq:stacked-caps}, apart from $O(L^{10})$, is at most
+\[
+ N B^{i+1+(i+1)^2/2+4i+6-i^2}
+    =N B^{-i^2/2+6i+15/2}.
+\]
+The exponent is bounded above by an absolute constant.
+The $k^2$ contributions, including the terminal term, total at most
+$O(L^{21}) k^2\sqrt R\,B^{5T+7}$.
+Since $T\le 1+\sqrt{\log R/\log B}$,
+\[
+ B^{5T+7}\le B^{12}\exp(5\sqrt{\log R\log B})
+            \le R^\delta B^{12+25/(4\delta)}.
+\]
+This uses $2uv\le u^2+v^2$. The rounding rule gives
+$R<4\min\{n/k,\sqrt{N/k}\}$. Also $B$ is polynomial in $L$,
+and both $L$ and the trial count are bounded using~\eqref{eq:stacked-scale}.
+This proves~\eqref{eq:stacked-cost} with a fixed logarithmic
+exponent for each fixed $\delta$. The repeated applications of
+a potentially dense terminal inverse are the source of the
+$k^2\sqrt R$ factor before the recursion overhead.
+\hfill$\square$
+
+\subsection{Adapting to a dense part of the support}
+\label{sec:adaptive}
+A refinement can be much smaller for irregular supports. Regard
+each nonzero as an edge of a bipartite graph with one vertex per row
+and one per column. For $k\ge1$ define $a_k$ as the least integer
+$d\ge1$ such that deleting at most $kd$ vertices leaves a graph in
+which every induced subgraph on $v$ vertices has at most $dv$ edges.
+Always $a_k\le\lceil\min\{n/k,\sqrt{N/k}\}\rceil$, by deleting all
+columns or just those of degree exceeding $d$.
+
+\begin{corollary}\label{cor:density}
+In Theorem~\ref{thm:chain} one may replace
+$\min\{n/k,\sqrt{N/k}\}$ by $a_k$. The solver needs no density
+bound or deletion set as input.
+\end{corollary}
+\begin{proof}
+Try $d=1,2,4,\ldots$ until the following procedure exhausts all edges
+in at most $p=4\lceil\log_2(2N)\rceil$ passes. A pass first removes
+columns of degree at most $8d$, then rows of current degree at most
+$8d$. Mark and remove up to $kd$ remaining vertices with the largest
+current degrees (all vertices if fewer). Record the low-degree
+removals as two rectangular restrictions, transposing the second
+one. Each restriction has column degree at most $8d$. Ignore
+isolated vertices.
+
+For $d\ge a_k$ write $e$ for the edge count before a pass and $f$
+for the count just before the largest-degree choice. At most
+$2e/(8d)$ vertices survive the two low-degree removals. The unknown
+deletion set would leave at most $e/4$ edges among these vertices.
+Thus the degree sum on the largest $kd$ vertices is at least
+$f-e/4$. Their removal deletes at least half this sum, leaving at most
+$f/2+e/8\le 5e/8$ edges. This proves exhaustion within the pass limit,
+and the successful $d$ is at most $2a_k$. Straight scans and sorting
+cost $O(N\log^3(2n))$ over all attempts.
+
+For each of the at most $2p$ low-degree rectangles also mark the
+rows meeting the squared-norm budget rule above with budget $16kd$,
+in their own orientation. Each rectangle has $(k+1)$st singular
+value at most $\sigma$, by restricting the leading rank-$k$
+approximation and its error. After its marked rows are zeroed its
+norm is at most $\sqrt{16d}\,\sigma$ by the same support argument.
+Retain in $A'$ the union of all globally marked rows and columns
+(including the largest-degree choices). All edges removed in the
+largest-degree steps are retained. On every other rectangle,
+further global deletions from the error amount to row and column
+restrictions and cannot increase its norm. Consequently
+\[
+ \|A-A'\|\le 8p\sqrt{d}\,\sigma,\qquad
+ \#\{\text{marked vertices}\}\le33pkd .
+\]
+Use $R$ the next power of four at least $64p^2d$, or use the original
+construction if its $R$ is smaller. For the new mask the error bound
+implies \eqref{eq:stacked-mask}, and \eqref{eq:stacked-mask-mass}
+holds since the union mask again splits into two disjoint rectangular
+pieces covering at most $kR$ full rows and columns in total.
+These are exactly the properties used by the remaining proof,
+together with support containment. Rounding and powers of $p$ cost
+only logarithmic factors. The chosen $R$ is still at most $4n$.
+\end{proof}

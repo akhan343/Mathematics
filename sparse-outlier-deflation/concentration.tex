@@ -1,0 +1,52 @@
+\subsection{A direct trace proof of the sampling inequality}
+\label{sec:trace-proof}
+
+For completeness we give the argument used in the formal proof
+of~\eqref{eq:stacked-ridge}. This is a special case of matrix
+concentration. The proof uses a coordinate flip and polynomial
+moments, related to the exchangeable-pair method of Mackey, Jordan,
+Chen, Farrell and Tropp \cite{mackey}.
+
+Use the whitened rows $w_i$ above and put
+$W_i=w_iw_i^\top$, $r_i=\xi_i/p_i$ and
+$Z=\sum_i(r_i-1)W_i$. Thus $\sum_i W_i\preceq I$ and, whenever
+$p_i<1$, $\|w_i\|^2/p_i\le a=1/h$.
+For $q_j(Y)=w_i^\top Y^jw_i$, condition on all draws except $i$,
+writing $Z_1,Z_0$ for the two values of $Z$ according to $\xi_i$.
+If $p_i<1$, telescoping $Z_1^{2t+1}-Z_0^{2t+1}$ gives
+\[
+ q_{2t+1}(Z_1)-q_{2t+1}(Z_0)
+ =\frac1{p_i}\sum_{j=0}^{2t}q_j(Z_1)q_{2t-j}(Z_0)
+ \le (2t+1)a\big(q_{2t}(Z_1)+q_{2t}(Z_0)\big).
+\]
+Indeed expand both terms in their respective orthonormal eigenbases.
+The scalar inequality
+$\alpha^j\beta^{2t-j}\le\alpha^{2t}+\beta^{2t}$ follows by
+comparing the absolute values. Each set of squared coordinates
+of $w_i$ sums to $\|w_i\|^2$.
+Multiplying by $1-p_i$ yields
+\[
+ \mathbb E[(r_i-1)q_{2t+1}(Z)]
+   \le (2t+1)a\,\mathbb E[(r_i+1)q_{2t}(Z)],
+\]
+since the conditional weights on the right are $1+p_i,1-p_i$
+and the even powers are nonnegative. This also holds for $p_i=1$.
+
+Write $M_t=\mathbb E\operatorname{tr}(Z^{2t})$.
+Summing over $i$, using $\sum_i(r_i+1)W_i\preceq Z+2I$ and
+$2z^{2t+1}\le z^{2t+2}+z^{2t}$, gives
+\[
+ M_{t+1}\le(2t+1)a\big(
+   \mathbb E\operatorname{tr}(Z^{2t+1})+2M_t\big)
+ \le(2t+1)a(M_{t+1}+3M_t).
+\]
+For $D=10L$ and $h=1000L$, $4Da\le1$. Absorbing the first term
+for $t<D$ gives $M_D\le d(12Da)^D$ where $d$ is the number of
+columns of $X$. Hence
+\[
+ \Pr\{\|Z\|>1/2\}\le4^D M_D\le d(48Da)^D
+ \le 2^L 2^{-10L}\le 10^{-8} L^{-6}.
+\]
+Here $d\le 2n\le2^L$, $L\ge10$ and $L\le2^L$.
+Conjugation by the square root of the ridge Gram gives
+\eqref{eq:stacked-ridge}.

@@ -1,0 +1,162 @@
+\section{Scope and checks}
+\label{sec:limits}
+\subsection{Precision and access}
+The packed operations can involve $\Theta(rL^2)$ bits even for
+small integer data. The proof relies on their unit arithmetic
+cost. A bit model would have to charge for this length in every
+propagation step. A black-box matrix-vector oracle also need
+not provide access to the individual entries needed to compute
+$B$. Proposition~\ref{prop:barrier} limits a specific strategy
+and gives no lower bound in either model.
+
+\subsection{Numerical checks}
+The archived tests include 84 scenarios varying dimension, support,
+tail spread, leading scales and gaps, coherence, nonnormality,
+right-hand-side alignment and tolerance. They include raw and
+shifted versions of BCSSTK01 and WEST0479 from Matrix Market
+\cite{nist}. We report physical residuals with an iteration cap
+of $n$ for the main binary64 Krylov tests. A two-level ridge
+comparator uses row-norm upper estimates and four Richardson steps,
+a range finder uses sign probes and a power step \cite{hmt}, and
+row-norm-squared Kaczmarz \cite{svk} receives 40 sweeps.
+These are finite-budget comparisons. The row sampling comparator
+has no claim to the complexity of \cite{lnpy}.
+
+\begin{table}[ht]
+\caption{Localized outliers, $n=384$, $N=768$, $\kappa=1.5$,
+$\kappa_2=2048$, $\varepsilon=10^{-7}$. Columns compare CGLS
+and layer deflation, with total classical field charges including
+setup. The last pair gives median milliseconds.}
+\label{tab:localized}
+\centering
+\begin{tabular}{r rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{Iterations} & \multicolumn{2}{c}{Operations}
+ &\multicolumn{2}{c}{Time (ms)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$k$ & CGLS & Layers & CGLS & Layers & CGLS & Layers\\
+\midrule
+4 &30&13&290750&164775&0.573&0.916\\
+8 &54&13&521198&282415&1.018&1.001\\
+16&109&12&1049308&1028349&2.034&0.994\\
+32&250&11&2403190&6434651&4.665&1.045\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:localized} illustrates the tradeoff. Deflation reduced
+the iteration count at $k=32$, but setup alone used $5\,587\,909$
+classical operations. This implementation uses pivoted LU on the
+core, incremental solution updates and repeated residual tests.
+Its ledger differs from the cubic Lean reference. Timings include
+instrumentation and use the median of three single-thread runs
+with identical seeds on Apple silicon. A classical operation count
+does not predict the relative throughput of sparse and dense kernels.
+
+Of the 84 scenarios, CGLS passed 78, layers 80, range finding 81,
+two-level ridge 80, and Kaczmarz 3. Failures of layer deflation
+include both raw benchmarks and cases with very large outliers.
+The small known-shift variants of Holden's flat-tail algorithms
+passed all five Gram and two positive definite cases tested.
+Separately, rational arithmetic gave zero residual in 56 small
+solves, including 12 with recovery of the common shift.
+In 168 joint-sampling tests with 56 trials per multiplier,
+the joint checks passed 0, 48 and 56 times at multipliers 1, 4 and 16.
+The experimental small multipliers and dense diagnostic scores
+differ from the theorem. These checks neither validate a uniform
+success probability nor measure an asymptotic exponent.
+
+A separate multi-level diagnostic materialized the small linear
+maps to check their errors. Nine full numerical paths passed at
+tolerance $10^{-6}$. An independent exact checker on the saved
+binary64 coordinates verified every accepted scale witness and
+residual, the largest relative residual being about $5.20\cdot10^{-9}$.
+Five stress paths triggered two sampling errors, a size cap and two
+floating-point failures. These runs used shortened ladders and
+reduced sampling constants. A hand-specified rational two-edge
+chain checked six Woodbury switches and seven Chebyshev refinements.
+
+The cubic reference was also translated independently into rational
+Python loops. Seven small fixtures reached exact solutions and
+exercised both branches. For a test ending before finite termination
+use $\operatorname{diag}(97,61,I+S/4)$ with $S$ the lower shift of
+order 289, $b$ the first coordinate vector in that last block,
+$d=k=\kappa=2$ and $\varepsilon=1/3$. The trailing singular values
+lie in $[3/4,5/4]$. The two spikes are retained. After 288 scheduled
+steps the relative residual was exactly $2^{-576}$, and the measured
+and predicted counts both gave $1\,848\,502$ field slots.
+
+A separate test of the unencoded filter compared binary64
+applications with exact rational results. Of 22 instances, six
+overflowed and ten more had relative error at least $10^{-6}$.
+This makes the precision qualification substantive even before
+packing. The accompanying packed-kernel tests instead use exact
+integer and rational arithmetic and compare decoded outputs with
+separate direct evaluations. One diagnostic gives a concrete
+instance of nonlinearity. Set $A=\left(\begin{smallmatrix}1&3\\0&-1\end{smallmatrix}\right)$,
+$F=I$ and $h=1$, supply the exact small inverse before packing
+and use eight fractional bits. Then the normalized correction on
+$(1,3)$ minus the sum of its values on $(1,0)$ and $(0,3)$ was
+exactly $(7/16384,7/8192)$. These reduced settings exercise
+individual kernels.
+
+Eight further exact-rational runs exercised adaptive scale selection
+with reduced parameters. Five returned verified answers after five
+to eight trials. For example, take
+\[
+ A=\begin{pmatrix}16&8\\0&-8\end{pmatrix}
+   \oplus\operatorname{diag}(3,-2),\qquad
+ b=(-22/7,4,9/4,-1/3)^\top .
+\]
+With $k=2,\kappa=3/2,\varepsilon=1/16$, the run with seed one
+advanced six times, then obtained relative residual $0.036732$
+to six decimals. It used $5\,753\,535$ field slots,
+$1\,776\,042$ comparison slots and 84 pseudorandom bits.
+Three deliberate failure cases exercised sketch overflow, a
+diagnostic trial cap, and rejection of a residual of about $0.862$.
+Dense reference calculations checked the computed actions and
+decisions and were excluded from the charges. The chosen seeds
+and reduced constants make these regression tests.
+
+\subsection{Machine-checked scope}
+The declarations \texttt{KE01.quadratic\_solver} and
+\texttt{KE01.KE\_01} prove the variant of
+Section~\ref{sec:formal-quadratic}. For a tree built from finite
+blocks of fair bits they bound every path's arithmetic charge and
+bit count. The residual guarantee has probability at least $99/100$.
+The formal operation model attaches an explicit charge to each
+specified kernel and composes the charges over the computation
+tree. The correspondence of these charges to primitive operations
+requires inspection of the implementations. A separate declaration,
+\texttt{KE01.sparse\_outlier\_deflation}, uses supplied square
+multiplication programs and has logarithmic exponent
+$22+8\lceil\omega_0\rceil$.
+The formalization uses Lean 4.37.0-rc1, Mathlib and Tau Ceti,
+with a port of the ATLAS conjugate-gradient development \cite{atlas}.
+In namespace \texttt{KE01}, \texttt{Cubic.sparse\_solver} proves
+Theorem~\ref{thm:cubic} in a costed mathematical specification.
+The kernels pair their values with explicit field charges. There is
+no claim of a verified compiler or a verified sparse data-structure
+implementation. The theorem \texttt{deflated\_solve} checks the
+layer argument from a valid plan with $r<n$, including Gram pair
+counts and iterative work. The separate
+\texttt{Cubic.graph\_solver} proves Theorem~\ref{thm:graph},
+including peeling, packing the factors, cubic inversion and the
+iterative solve, with density only in the analysis.
+Fast dense arithmetic in Theorem~\ref{thm:det} and the data-structure
+work are analyzed in the paper.
+
+The development also checks the basic terminal mask, the obstruction
+in Proposition~\ref{prop:barrier}, the comparison under a joint
+sketch, sign probe estimates, independent Bernoulli ridge concentration,
+fair-bit selection, several expected-size estimates,
+the power test, the polynomial and Woodbury kernels, the
+recursive inverse and its application cost from a supplied sequence
+of samples, and the unrolling of the work recurrence. The development includes a separate adaptive implementation
+at the cubic exponent, \texttt{KE01.Coordinates.filtered}.
+Some of the additional unpacked bounds are established only on paper.
+In particular neither Theorem~\ref{thm:chain} as a whole nor
+its extensions in Corollary~\ref{cor:density} and
+Theorem~\ref{thm:spd} are a Lean theorem here.
+The accompanying verification report gives theorem names,
+hypotheses, audits and commands.

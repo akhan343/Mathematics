@@ -1,0 +1,10 @@
+{
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "seed": 20261229,
+  "repeats": 3,
+  "thread_limits": 1,
+  "timing": "median wall time in milliseconds"
+}

@@ -1,0 +1,8 @@
+name,branch,n,N,d,k,kappa,epsilon,inverse_order,retained_nnz,gram_pairs,scheduled,iterations,active,guarded,relative_squared,counted,formula,total_bound,uniform_integer_bound
+direct_boundary,direct,4,6,2,1,1,1/4,4,,,72,0,0,0,0,584,584,11198,258048
+direct_zero_diagonal,direct,3,4,2,2,3/2,1/7,3,,,168,0,0,0,0,258,258,40064,688128
+empty_core,iterative,5,7,2,1,1,1/5,0,0,0,84,84,1,166,0,8440,8440,15156,344064
+two_tie_groups,iterative,8,16,2,1,1,1/4,2,4,8,84,84,3,162,0,17168,17168,23814,731136
+cutoff_tie,iterative,6,6,1,2,5/4,3/8,2,2,2,72,72,3,138,0,9208,9208,12614,92160
+full_budget,iterative,10,14,2,2,3/2,1/11,8,12,20,216,216,7,418,0,85326,85326,92310,1990656
+wide_rows,iterative,13,35,3,2,2,1/8,12,34,96,324,324,6,636,0,257284,257284,263826,14556672

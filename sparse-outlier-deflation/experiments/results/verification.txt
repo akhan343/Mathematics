@@ -1,0 +1,4 @@
+56 exact rational solves checked
+427 numeric records, 84 unique scenarios, 168 independently priced deterministic runs
+60 Woodbury checks, largest relative inverse defect 1.353e-11
+168 stack records checked

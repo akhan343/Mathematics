@@ -1,0 +1,175 @@
+direct_boundary 584 slots, squared relative residual 0
+direct_zero_diagonal 258 slots, squared relative residual 0
+empty_core 8440 slots, squared relative residual 0
+two_tie_groups 17168 slots, squared relative residual 0
+cutoff_tie 9208 slots, squared relative residual 0
+full_budget 85326 slots, squared relative residual 0
+wide_rows 257284 slots, squared relative residual 0
+7 cases passed, 1520 guarded divisions
+data/bcsstk01.mtx.gz: OK
+data/inputs.npz: OK
+data/west0479.mtx.gz: OK
+56 exact rational solves checked
+427 numeric records, 84 unique scenarios, 168 independently priced deterministic runs
+60 Woodbury checks, largest relative inverse defect 1.353e-11
+168 stack records checked
+56 exact rational solves checked
+size_64 1
+size_128 2
+size_256 3
+size_512 4
+size_1024 5
+width_1 6
+width_2 7
+width_4 8
+width_8 9
+width_16 10
+width_32 11
+width_64 12
+width_192 13
+outliers_0 14
+outliers_1 15
+outliers_2 16
+outliers_4 17
+outliers_16 18
+outliers_32 19
+outliers_64 20
+tail_1 21
+tail_1.01 22
+tail_1.25 23
+tail_3 24
+tail_8 25
+tail_16 26
+scale_2^4 27
+scale_2^10 28
+scale_2^14 29
+scale_2^20 30
+scale_2^30 31
+scale_2^40 32
+gap_1 33
+gap_1.000001 34
+gap_1.1 35
+gap_1.5 36
+gap_5 37
+gap_20 38
+gap_50 39
+cluster 40
+spd_packed_4 41
+general_spread_4 42
+spd_spread_4 43
+spd_packed_16 44
+general_spread_16 45
+spd_spread_16 46
+general_packed_24 47
+spd_packed_24 48
+general_spread_24 49
+spd_spread_24 50
+coherence_00 51
+coherence_01 52
+coherence_10 53
+coherence_11 54
+flat_general_4 55
+flat_spd_4 56
+flat_general_24 57
+flat_spd_24 58
+row_disjoint 59
+row_dense 60
+column_disjoint 61
+column_dense 62
+mixed_disjoint 63
+mixed_dense 64
+shear_0.05 65
+shear_1 66
+shear_4 67
+shear_16 68
+rhs_top 69
+rhs_outlier 70
+rhs_tail 71
+rhs_bottom 72
+eps_0.001 73
+eps_1e-05 74
+eps_1e-09 75
+eps_1e-11 76
+localized_4 77
+localized_8 78
+localized_16 79
+localized_32 80
+bcsstk01 81
+bcsstk01_shift 82
+west0479 83
+west0479_shift 84
+{'method': 'cgls', 'tests': 84, 'passed': 78, 'median_ops': 314778.0, 'median_ms': 0.7889995}
+{'method': 'peel', 'tests': 84, 'passed': 80, 'median_ops': 1149897.0, 'median_ms': 1.1862085}
+{'method': 'range', 'tests': 84, 'passed': 81, 'median_ops': 641931.5, 'median_ms': 1.134625}
+{'method': 'ridge', 'tests': 84, 'passed': 80, 'median_ops': 934282.0, 'median_ms': 3.5326459999999997}
+{'method': 'kaczmarz', 'tests': 84, 'passed': 3, 'median_ops': 234627.0, 'median_ms': 24.7478955}
+{'method': 'holden_gram', 'tests': 5, 'passed': 5, 'median_ops': 155231, 'median_ms': 0.7665}
+{'method': 'holden_spd', 'tests': 2, 'passed': 2, 'median_ops': 227711.0, 'median_ms': 0.67825}
+h=1  premises met 0/56  max distortion under premises None
+h=4  premises met 48/56  max distortion under premises 1.4960995606268115
+h=16  premises met 56/56  max distortion under premises 1.4074437485185918
+56 exact rational solves checked
+427 numeric records, 84 unique scenarios, 168 independently priced deterministic runs
+60 Woodbury checks, largest relative inverse defect 1.353e-11
+168 stack records checked
+diagonal-101 exact residual test passed, rounded ratio 7.026880885e-11
+star-102 exact residual test passed, rounded ratio 8.314664041e-11
+row-103 exact residual test passed, rounded ratio 8.750540911e-11
+mixed-104 exact residual test passed, rounded ratio 7.339628787e-11
+dense-105 exact residual test passed, rounded ratio 7.54631045e-11
+cluster-106 exact residual test passed, rounded ratio 6.53252522e-11
+twospikes-107 exact residual test passed, rounded ratio 7.019265542e-11
+scale2p10-110 exact residual test passed, rounded ratio 5.198051947e-09
+unequal-114 exact residual test passed, rounded ratio 7.546331578e-11
+14 input promises and masks, 9 accepted witnesses and traces verified
+exact chain passed. switches 6 polynomials 7 total degree 14 terminal inversions 1
+all-RHS energy error < 1/5. example relative residual (rounded) 0.117047550434
+Python 3.15.2 NumPy 2.5.5 SciPy 1.18.1
+rational checks passed: degrees 1..12, equal endpoints, both switches, 32 sign probes, 8 Bernoulli outcomes
+diagonal-101 pass final 7.026877392600215e-11
+star-102 pass final 8.314665262227426e-11
+row-103 pass final 8.750464819464124e-11
+mixed-104 pass final 7.339651781469282e-11
+dense-105 pass final 7.546307381109624e-11
+cluster-106 pass final 6.53252072256494e-11
+twospikes-107 pass final 7.019265749837171e-11
+tiny-h-108 row-sandwich terminal_3 None
+tiny-cap-109 row-cap terminal_2 None
+scale2p10-110 pass final 5.198052240520112e-09
+scale2p20-111 worst_poly terminal_5 None
+scale2p32-112 factorization mask None
+col-reject-113 col-sandwich edge_1 None
+unequal-114 pass final 7.546326560762489e-11
+1258 draws, 626 completed levels, 3.918 seconds
+diagonal-101 exact residual test passed, rounded ratio 7.026880885e-11
+star-102 exact residual test passed, rounded ratio 8.314664041e-11
+row-103 exact residual test passed, rounded ratio 8.750540911e-11
+mixed-104 exact residual test passed, rounded ratio 7.339628787e-11
+dense-105 exact residual test passed, rounded ratio 7.54631045e-11
+cluster-106 exact residual test passed, rounded ratio 6.53252522e-11
+twospikes-107 exact residual test passed, rounded ratio 7.019265542e-11
+scale2p10-110 exact residual test passed, rounded ratio 5.198051947e-09
+unequal-114 exact residual test passed, rounded ratio 7.546331578e-11
+14 input promises and masks, 9 accepted witnesses and traces verified
+Verified terminal identities, operation counts, refinement, Walsh laws, wedges and binary64 replay.
+10 exact terminals, 22 binary64 comparisons
+Verified terminal identities, operation counts, refinement, Walsh laws, wedges and binary64 replay.
+radix        4 cases   0.032229 s
+moments     10 cases   0.051526 s
+action       9 cases   0.977383 s
+newton      13 cases   6.238949 s
+physical    10 cases   2.507868 s
+coupling     1 cases   0.512790 s
+All deterministic results match.
+8 inverse cases, 18 doubling cases, 1.279929 seconds including reference checks
+All deterministic fields match.
+negative      accepted          5 trials    2383571 slots    1.296s
+nonnormal     accepted          5 trials    4007486 slots    2.527s
+mixed         accepted          5 trials    3146951 slots    2.807s
+strong        accepted          8 trials    8324137 slots    4.831s
+bounded_tail  accepted          7 trials    7529661 slots    4.330s
+negative      row_cap           1 trials         57 slots    0.000s
+negative      trial_limit       1 trials     432325 slots    0.319s
+negative      residual_failure  4 trials     734618 slots    0.171s
+All deterministic fields match.
+All numerical and rational checkers passed.
