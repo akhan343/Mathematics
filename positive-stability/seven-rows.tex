@@ -1,0 +1,25 @@
+\subsection{Five nonnegative rows}
+\begin{lemma}\label{lem:five-rows}
+Let $A$ be a real $P$-matrix with $\rk(A-rI)\le 4$ for some $r>0$.
+Suppose $J$ consists of five indices, the corresponding rows are
+entrywise nonnegative and each has a strictly positive entry in some
+column outside $J$. Then $\sum_{i\in J} A_{ii}\ge r$.
+\end{lemma}
+\begin{proof}
+The five indicated rows of $A-rI$ are linearly dependent. Thus there is
+a real left eigenvector $v^\mathsf{T}$ at $r$ supported on $J$.
+It has both signs. Indeed, if $v\ge0$ and $v_i>0$, choose $j\notin J$
+with $A_{ij}>0$. Then $0=rv_j=\sum_{k\in J}v_k A_{kj}>0$. The same
+argument applies to $-v$.
+
+Reverse the sign if necessary so that $S=\{i:v_i>0\}$ has at most two
+elements. For $j\in S$ we have
+\[
+ rv_j\le\sum_{i\in S}v_i A_{ij}.
+\]
+If $S$ is a singleton, its diagonal entry is at least $r$.
+Otherwise write $S=\{i,j\}$. If $A_{ii}+A_{jj}<r$, the two inequalities
+give $v_i A_{jj}<v_j A_{ji}$ and $v_j A_{ii}<v_i A_{ij}$.
+Multiplication contradicts positivity of the principal minor on $S$.
+The remaining diagonal entries are positive.
+\end{proof}

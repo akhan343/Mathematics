@@ -1,0 +1,43 @@
+Opposite directions, order four
+Minimum by size [27, 54, 1458, 78219]
+Coefficients of det(xI+M) [1, 109, 4464, 82575, 78219]
+Minimum by size [18, 2457, 15309, 6118211961]
+Coefficients of det(xI+M) [1, 2953, 2082384, 6120291393, 6118211961]
+Minimum by size [Fraction(27, 4), Fraction(981, 4), Fraction(36675, 4), Fraction(1955475, 4)]
+Coefficients of det(xI+M) [1, Fraction(3043, 4), Fraction(31761, 4), Fraction(308133, 4), Fraction(1955475, 4)]
+Last multiplier 25 tests at 0 and 1 705842122383/4 1598247375669/4
+Minimum by size [Fraction(27, 4), Fraction(981, 4), Fraction(77733, 4), Fraction(9777375, 4)]
+Coefficients of det(xI+M) [1, Fraction(14243, 4), Fraction(126261, 4), Fraction(1229733, 4), Fraction(9777375, 4)]
+Last multiplier 125 tests at 0 and 1 6936104312829/2 87461229011819/4
+Minimum by size [Fraction(27, 4), Fraction(981, 4), Fraction(77733, 4), Fraction(9777375, 2)]
+Coefficients of det(xI+M) [1, Fraction(28243, 4), Fraction(122193, 2), Fraction(2381733, 4), Fraction(9777375, 2)]
+Last multiplier 250 tests at 0 and 1 204578101581507/16 4858349625140427/32
+Minimum by size [Fraction(27, 4), Fraction(981, 4), Fraction(77733, 4), Fraction(9777375, 1)]
+Coefficients of det(xI+M) [1, Fraction(56243, 4), Fraction(120159, 1), Fraction(4685733, 4), Fraction(9777375, 1)]
+Last multiplier 500 tests at 0 and 1 716182067614257/16 36011351021013427/32
+Minimum by size [Fraction(27, 4), Fraction(981, 4), Fraction(77733, 4), Fraction(19554750, 1)]
+Coefficients of det(xI+M) [1, Fraction(112243, 4), Fraction(238284, 1), Fraction(9293733, 4), Fraction(19554750, 1)]
+Last multiplier 1000 tests at 0 and 1 2120780727179757/16 276869631801884427/32
+Minimum by size [Fraction(27, 4), Fraction(981, 4), Fraction(77733, 4), Fraction(39109500, 1)]
+Coefficients of det(xI+M) [1, Fraction(224243, 4), Fraction(474534, 1), Fraction(18509733, 4), Fraction(39109500, 1)]
+Last multiplier 2000 tests at 0 and 1 2677052956310757/16 2170471711320126427/32
+Minimum by size [Fraction(27, 4), Fraction(981, 4), Fraction(77733, 4), Fraction(78219000, 1)]
+Coefficients of det(xI+M) [1, Fraction(448243, 4), Fraction(947034, 1), Fraction(36941733, 4), Fraction(78219000, 1)]
+Last multiplier 4000 tests at 0 and 1 -35450006945427243/16 17186629190182610427/32
+Same direction, order five
+Minimum by size [3, 12, 216, 1104, 10074]
+Coefficients of det(xI+M) [1, 105, 3347, 21278, 39269, 10074]
+Minimum by size [18, 694, 834858, 3149460, 101485476]
+Coefficients of det(xI+M) [1, 4331, 6812567, 192002138, 1113345217, 101485476]
+Adjugate [[16202, 226560, 74, -2116, 81066], [552, 14490, -138, -138, 5106], [-684, -13794, 2142, 828, -4794], [-6168, -87450, 228, 1104, -31212], [1038, 14217, 726, 69, 5331]]
+Minimum by size [1104, 2175984, 1217825712, 3067094055672, 10299301838946576]
+Coefficients of det(xI+M) [1, 39269, 214354572, 339671888172, 107348291948520, 10299301838946576]
+Minimum by size [3149460, 84725961522408, 7147715476228923744, 18814131892677034870743168, 106075618369728322118109382123776]
+Coefficients of det(xI+M) [1, 1113345217, 19485428367947688, 70164683831046758420592, 4526889179288013223621592256, 106075618369728322118109382123776]
+Sign change 1294 78 79
+Sign change 1295 93 94
+Sign change 1296 113 114
+Real and imaginary coefficients in order 1,x,y,xy
+Real [-286467220766638080, -85522941875920896, -78541352545563648, 1094643859056912] imaginary [-374222736877289472, 37134501969703680, 13538999917622016, -274466175131520]
+Factor -1317551183793646771056740474277888 334412979239995940847392211124224 a,b endpoints 9950559652745699328 45153403527867408 10036082594621620224 46248047386924320
+Reciprocal multipliers give reflected root i times -1679/216

@@ -1,0 +1,144 @@
+\section{Necessary inequalities for stability}\label{cond-section}
+
+Put $e_k=e_k(A)$, $a=\tr A$, and
+$e_{k,i}=\sum_{|S|=k,\ i\in S}\det A[S]$.
+These inequalities distinguish the contributions of individual indices.
+
+\begin{theorem}\label{cond-thm}
+If $A$ is a positively stable $\PP$-matrix, then for $2\le k\le n$,
+\[
+ e_{k,i}< A_{ii}e_{k-1},\qquad k e_k<a e_{k-1}.
+\]
+For even $k\ge4$ one has the stronger
+$a e_{k,i}<e_{2,i}e_{k-1}$ and $k a e_k<2e_2 e_{k-1}$.
+In particular, for $n\ge3$,
+\[
+ (A^3)_{ii}<a(A^2)_{ii},\qquad \tr(A^3)<a\tr(A^2).
+\]
+Through order six the stability hypothesis follows from Theorem~\ref{main}.
+\end{theorem}
+
+\begin{proof}
+For a monic real Hurwitz polynomial let $c_0=1,c_1,c_2,\ldots$ be
+its coefficients in descending order, extended by zeros. We use
+\begin{equation}\label{cond-coeff}
+ c_{j+1}<c_1c_j \quad (j\ge2\text{ even},\ j+1\le\deg p),\qquad
+ c_1c_{j+1}\le c_2 c_j \quad(j\text{ odd}).
+\end{equation}
+Indeed the reversed polynomial is a product of factors $1+u x+v x^2$
+with $u>0$ and $v\ge0$. Every odd-degree term chooses at least one
+linear contribution. Removing one such contribution bounds its total
+by $c_1 c_j$, strictly since the latter product also allows reuse of
+a factor already selected at degree $j>0$. Removing a quadratic or
+two linear contributions similarly gives $c_{j+2}\le c_2c_j$ for every $j$.
+Write $F_j=c_2 c_j-c_1 c_{j+1}$. Adjoining a factor $1+u x+v x^2$
+changes $F_j$ for odd $j\ge3$ to
+\[
+ F_j+vF_{j-2}+u(c_2c_{j-1}-c_{j+1})+u^2(c_1c_{j-1}-c_j)
+ +c_1uvc_{j-2}+v c_j+v^2c_{j-2}.
+\]
+This proves the second inequality by induction, since $F_1=0$.
+
+Let $p=p_A$ and $r=p-xp_{A_{\hat\imath}}$, with coefficients $e_{k,i}$
+at $x^{n-k}$. By \eqref{cofactor} and its complementary sum,
+$\Re(r\overline p)>0$ on the imaginary axis, including zero.
+Split $p=E+O$ and $r=E_i+O_i$ according to even and odd $k$.
+On the axis the two parts lie on perpendicular lines. The monic segment
+from $p$ to $E+O_i$ avoids zero there, since any zero would require
+$E=0$, where $O_i$ has strictly positive inner product with $O$.
+Thus $E+O_i$ is Hurwitz exactly when $p$ is, by the root-count
+argument of Theorem~\ref{delete}. Apply the first part of
+\eqref{cond-coeff} to obtain the odd-order assertion.
+
+For even $k\ge4$, fix any $c\in\R$. For all sufficiently large $t>0$,
+the polynomial $p+t E_i+c x^{n-k}$ is Hurwitz.
+Indeed a zero on the axis along the monic segment from $p$ requires
+$O=0$. At each of these finitely many points $E_i$ has positive
+inner product with $E$. So does $t E_i+c x^{n-k}$ for sufficiently
+large $t$. The second part of \eqref{cond-coeff} now gives
+\[
+ a(e_k+t e_{k,i}+c)\le (e_2+t e_{2,i}) e_{k-1}.
+\]
+Choose $c$ with $a(e_k+c)>e_2 e_{k-1}$ to obtain the strict bound
+on $e_{k,i}$. Finally $e_{2,i}=a A_{ii}-(A^2)_{ii}<a A_{ii}$ and
+$e_{3,i}=e_2 A_{ii}-a(A^2)_{ii}+(A^3)_{ii}$. Both identities follow
+by taking coefficients in $I-(I+xA)^{-1}$ after multiplying by
+$\det(I+xA)$ and taking entry $ii$. Sum over $i$ and use
+$\sum_i e_{k,i}=k e_k$.
+\end{proof}
+
+\begin{corollary}\label{rank-one-pair}
+Let $A,B$ be real matrices of the same order with $B-A=uv^{\mathsf T}$
+and $\det(AB+tI)>0$ for every $t\ge0$. Then $N(A)=N(B)$.
+If $A$ is positively stable, then
+$e_k(B)<(\tr B)e_{k-1}(A)$ for every odd $k$ with $3\le k\le n$.
+In particular, for a positively stable $S$ of positive order,
+$C=S^2+uv^{\mathsf T}$ being $P$ implies $\tr(S^{-1} C)>0$.
+\end{corollary}
+\begin{proof}
+On multiplying the two shifted matrices we find
+\[
+ \Re\big(p_A(\ii y)\overline{p_B(\ii y)}\big)
+ =\Re\det(AB+y^2 I+\ii y uv^{\mathsf T})=\det(AB+y^2 I)>0.
+\]
+The determinant is affine in the coefficient of the rank-one term.
+Use the monic segment from $p_A$ to $p_B$ for the count, then
+the same argument as above with $p=p_A,r=p_B$ for the odd coefficients.
+For the last assertion set $A=S$ and $B=S^{-1}C$. This makes $B$
+positively stable, hence its trace is positive.
+\end{proof}
+The product condition also occurs in the common quadratic Lyapunov
+criterion of Shorten and Narendra for two stable matrices
+with rank-one difference, discussed by King and Nathanson
+(\href{https://arxiv.org/abs/math/0403467}{arXiv:math/0403467}).
+
+For an invertible $P$-matrix, Jacobi's complementary minor identity
+gives $e_k(A^{-1})=e_{n-k}/e_n$ and positivity of all principal minors
+of the inverse. Inverting also preserves positive stability. Thus
+Theorem~\ref{cond-thm} applies to the inverse of a positively stable
+$\PP$-matrix and gives $k e_{n-k} e_n< e_{n-1}e_{n-k+1}$ for $2\le k\le n$.
+
+\subsection{A single ratio in order seven}
+
+\begin{theorem}\label{seven-ratio}
+Write $(a,b,c,d,e,f,g)=(e_1,\ldots,e_7)$ for a real $\PP$-matrix $A$
+of order seven. Exactly one of the following holds.
+\begin{enumerate}
+\item $A$ is positively stable and $2ad<bc$.
+\item $A$ is unstable and $bc<ad$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the stable case apply the even bound of Theorem~\ref{cond-thm}
+at $k=4$. Otherwise Theorems~\ref{pair-count} and~\ref{four-div} give
+$N(A)=4$. For $y\in\R$ write
+\[
+ p_A(\ii y)=P(y^2)+\ii y Q(y^2),\qquad
+ P(t)=g-et+ct^2-at^3,\quad Q(t)=f-dt+bt^2-t^3.
+\]
+We first show there exist $0<s<t$ with
+\begin{equation}\label{seven-cross}
+ P(s)>g,\qquad Q(s)=0,\qquad P(t)=0,\qquad Q(t)<-t^3 .
+\end{equation}
+
+Indeed let $v_j$ be the roots of $p_A$ with multiplicity, and put
+$h_j=1$ for $\Re v_j<0$ and $h_j=-1$ for $\Re v_j>0$.
+The product of the $h_j$ equals one. Each $h_j(\ii y-v_j)$ lies in the
+open right half-plane, so the sum $\theta(y)$ of their principal
+arguments is a continuous argument of $p_A(\ii y)$. Conjugate pairing
+gives $\theta(0)=0$. The limit at $+\infty$ is $(3-4)\pi/2=-\pi/2$.
+For small positive $y$, $yQ(y^2)>0$, so $\theta(y)>0$.
+For large $y$, $P(y^2)<0$, so $\theta(y)<-\pi/2$. By continuity it takes
+the values $0$ and $-\pi/2$ in this order at two points $\sqrt s<\sqrt t$.
+For $u>0$ the identity
+\[
+ P(u)^2+u Q(u)^2=p_{A^2}(u)>g^2+u^7
+\]
+now gives~\eqref{seven-cross}.
+
+From $P(s)>g$ and $P(t)=0$ we obtain $ct-at^2<e<cs-as^2$,
+hence $c<a(t+s)$. From $Q(s)=0$ and $Q(t)<-t^3$ we get
+$ds-bs^2<f<dt-bt^2$, hence $b(t+s)<d$.
+Combining the strict inequalities yields $bc<ad$.
+\end{proof}

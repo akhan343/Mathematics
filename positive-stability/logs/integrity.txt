@@ -1,0 +1,7 @@
+122 source checksums agree
+No proof placeholders, native_decide or axiom declarations
+checks/arcs.py matches recorded transcript
+check_literature.py matches recorded transcript
+checks/exact.py matches recorded transcript
+checks/replay.py matches recorded transcript
+checks/twodelete.py matches recorded transcript

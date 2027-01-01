@@ -1,0 +1,9 @@
+HK, Lemma 6.7 1 1/2 1/16 15/16 9/16
+HK, Lemma 6.7 2 1/8 49/256 207/256 81/256
+EACA, p. 156 1 655/29 392/29 36720/29 43776
+EACA, p. 156 2 406289/841 25681696/841 353067264/841 1916338176
+Xie X^2, all-minor minima [1272, 48916, 58609, 243049]
+Kushel, order 4 minima in A and A^2 [2, 19, 383, 4500, 75, 5884, 252500, 20250000]
+Kushel, order 3 minima in A and A^2 [2, 19, 900, 105, 8561, 810000]
+Kushel, order 2 minima in A and A^2 [10, 900, 200, 810000]
+Kushel, order 1 minima in A and A^2 [100, 10000]

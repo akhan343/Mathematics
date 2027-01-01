@@ -1,0 +1,39 @@
+\subsection{A cubic annihilator suffices}
+\begin{theorem}\label{thm:seven-cubic}
+Let $A$ be a real $\PP$-matrix of order seven. If
+\[
+ A^3+aA^2+bA+cI=0
+\]
+for some $a,b,c\in\R$, then $A$ is positively stable.
+\end{theorem}
+\begin{proof}
+Otherwise $A$ has exactly four eigenvalues in the closed left
+half-plane, counted with algebraic multiplicity, by the divisibility
+and angular bounds. They have strictly negative real part and are
+nonreal, since neither $A$ nor $A^2$ has a nonpositive real eigenvalue.
+Write one of them as $-x+\ii y$, where $x>0$ and $y\ne0$, and put
+$t=\sqrt{x^2+y^2}$.
+
+Every eigenvalue is a root of the annihilating cubic, by applying the
+matrix identity to an eigenvector. Thus the conjugate pair exhausts
+its nonreal roots. The three eigenvalues in the right half-plane
+must all be the remaining root $r>0$, giving the factorization
+\[
+ X^3+aX^2+bX+c=(X-r)(X^2+2xX+t^2).
+\]
+Summing the real parts of the eigenvalues and of their squares gives
+\[
+ \tr A=3r-4x,\qquad \tr(A^2)=3r^2+4(x^2-y^2).
+\]
+The matrix $A/t$ is $\PP$ because the principal minors of each power
+are multiplied by positive scalars. Its cubic identity and traces
+satisfy Theorem~\ref{thm:seven-all-repeated} with parameters $r/t$
+and $2x/t\in(0,2)$. This is a contradiction.
+\end{proof}
+
+In particular the theorem covers every real $\PP$-matrix of order
+seven that is diagonalizable over $\mathbb C$ with at most three
+distinct eigenvalues. Indeed the product of the distinct linear
+factors is real by conjugation, and vanishes on the matrix by
+diagonalization. Multiply by a power of $X$ if necessary to reach
+degree three.

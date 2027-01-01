@@ -1,0 +1,45 @@
+\subsection{A rank-one correction of the square}
+
+\begin{theorem}\label{thm:rank-correction}
+Let $A$ be a real $P$-matrix. If $A^2+uv^\mathsf T$ is a $P$-matrix
+for some real column vectors $u,v$, then $A$ has no eigenvalue on
+the imaginary axis and its number of eigenvalues in the open left
+half-plane, counted with algebraic multiplicity, is divisible by four.
+\end{theorem}
+\begin{proof}
+For every nonzero $x\in\ker v^\mathsf T$ the sign test gives a coordinate
+where $x$ and $A^2x$ have the same strict sign.
+An imaginary eigenvalue $\ii y$ with $y\ne0$ would give a real plane
+on which $A^2=-y^2I$. This plane meets the hyperplane nontrivially,
+which is impossible. The $P$ condition on $A$ excludes zero and
+the negative real axis.
+
+Assume an odd number of unstable pairs. As in Theorem~\ref{four-div}
+put one such pair first by a real change of basis $S$, giving
+\[
+ S^{-1}AS=\begin{pmatrix}D&U\\0&B\end{pmatrix},
+ \qquad D=\begin{pmatrix}-a&-b\\ b&-a\end{pmatrix},
+ \qquad a>0,\quad b\ne0 .
+\]
+The quotient $B$ admits the same extension as before.
+Write $v^\mathsf TS=(c,d,r^\mathsf T)$. We may assume $d\ne0$ by
+perturbing $v$ slightly, since the finitely many strict principal
+inequalities persist. Replace $S$ by
+\[
+ S\begin{pmatrix}
+  1& c/d &0\\
+  -c/d&1 &-r^\mathsf T/d\\
+  0&0&I
+ \end{pmatrix}.
+\]
+The top left block of the second factor commutes with $D$, so
+the two diagonal blocks are unchanged. In this new basis the functional
+$v^\mathsf T$ is supported on the second coordinate alone.
+Every input to the median in the box construction has coordinates
+$((h,0),w)$ and therefore belongs to $\ker v^\mathsf T$.
+For these inputs all three sign tests hold. The first and second
+vectors $x,Ax$ agree somewhere by the $P$ condition on $A$, as do
+$Ax,A^2x$. The remaining test is precisely the one on the hyperplane.
+Thus the same cone is nonvanishing on all the required inputs,
+giving the same contradiction to Lemma~\ref{boxlemma}.
+\end{proof}

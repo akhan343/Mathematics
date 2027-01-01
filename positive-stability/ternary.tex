@@ -1,0 +1,142 @@
+\section{A cyclic obstruction modulo three}\label{ternary}
+
+The median admits a second application when cyclically permuting the three
+arguments can be realized by a linear map. We give a finite proof of the
+degree calculation, keeping track of signs this time.
+
+\begin{lemma}\label{permutation}
+Let $\tau\ne1$ be a permutation of $d$ coordinates with $\tau^3=1$.
+Suppose $H:[0,1]\times\R^d\to\R^d$ is continuous,
+$H(0,x)=x$ and $H(1,x\circ\tau)=H(1,x)$. Then $H(t,x)=0$ for some
+$t\in[0,1]$ and $x\ne0$.
+\end{lemma}
+\begin{proof}
+Use the cells of Lemma~\ref{boxlemma} with coefficient field $\mathbb F_3$.
+Here a subdivision leaves a point interval alone. A test $w$ assigns
+a field element to each finite list of axes. Call it alternating if
+swapping adjacent letters negates its value. Write
+$w_i(l)=w(i\,l)$ for prepending $i$. For a cell function linear in
+the test, put
+\[
+ Df(c,w)=\sum_i\big(f(c_i^+,w_i)-f(c_i^-,w_i)\big).
+\]
+Then $D^2f=0$ on alternating tests, since interchanging the cuts
+preserves their faces and negates their tests. Again $D$ commutes with
+subdivision sums $R_N$ by telescoping.
+
+For $F:\R^d\to\R^d$ put $s_j^F(c)=\mathbf 1\{F_j(\bar c)>0\}$,
+$f_0(c,w)=w(\varnothing)$ and $f_{j+1}=D(s_j^F f_j)$ for
+$0\le j<d$. All $Df_j$ vanish on alternating tests.
+Write $C=[-1,1]^d$ and $L=(d-1,\ldots,0)$. Define
+$D_N(F,w)=(R_N f_d)(C,w)$.
+For $F$ the identity,
+\[
+ D_N(F,w)=w(L).
+\]
+Indeed $f_j(c,w)$ on the grid equals $w(j-1,\ldots,0)$ if the
+first $j$ intervals straddle zero and vanishes otherwise. For the
+induction step, a cut in an earlier direction destroys a required
+crossing, a later cut makes no difference, and the two endpoint bits
+in direction $j$ differ exactly for a crossing. Grid endpoints are
+nonzero. Only the central cell contributes.
+
+Suppose $H$ never vanishes for $x\ne0$. For two maps $F,G$ with
+corresponding cochains $f_j,g_j$, put $h_0=0$ and
+\[
+ h_{j+1}=s_j^F f_j-s_j^G g_j-D(s_j^F h_j).
+\]
+On alternating tests $Dh_j=f_j-g_j$ by $D^2=0$. If the two maps have
+the same constant strict sign in coordinate $j$ on a cell, then
+$f_k,g_k,h_k$ vanish on that cell for $k>j$. At $j+1$ this follows by
+pulling out the common bit and using the displayed identities.
+For later steps use the same assertion on the cell and its faces.
+
+By compactness, $\|H(t,x)\|_\infty$ has a positive lower bound on
+$[0,1]\times\partial C$. Uniform continuity gives $N$ and $\delta>0$
+such that on each small boundary cell the maps $F=H(s,\cdot)$ and
+$G=H(t,\cdot)$ have such a common coordinate whenever $|s-t|<\delta$.
+Use a largest coordinate at the cell center at time $t$.
+Thus $D_N(F,w)-D_N(G,w)=D(R_N h_d)(C,w)=0$ on alternating tests.
+By connectedness, for $F=H(1,\cdot)$ we get $D_N(F,w)=w(L)$.
+
+For any test $v$, put $Tv(l)=v(\tau l)$, applying $\tau$ to every
+letter. The invariance of $F$ gives $D_N(F,Tv)=D_N(F,v)$, by relabelling
+the cuts and the grid together. We construct an alternating
+$w=v+Tv+T^2v$ with $w(L)\ne0$, contradicting characteristic three.
+Let $e(l)$ be the product over pairs of positions in order, with
+factor $1$ for increasing letters, $-1$ for decreasing letters and
+$0$ for equal letters. Then $E=e(Te)(T^2 e)$ is alternating and
+$T$-invariant. Choose a moved letter $a$ and put $v(l)=E(l)$ if
+the first letter in $l$ belonging to the orbit of $a$ equals $a$,
+and zero otherwise. The three translates sum to $E(l)$ on lists
+meeting the orbit and zero on other lists. This gives the required test.
+\end{proof}
+
+\begin{theorem}\label{cyclic}
+If a real matrix $R\ne I$ satisfies $R^3=I$, some $x\ne0$ has
+\[
+ x_i(Rx)_i\le0,\qquad x_i(R^2x)_i\le0\quad\text{for every }i.
+\]
+In particular the identity is the only real $P$-matrix with cube $I$.
+\end{theorem}
+\begin{proof}
+On the real space $V$ let $F(x)$ be the coordinatewise median of
+$x,Rx,R^2x$. It satisfies $F(Rx)=F(x)$. If the required $x$ does
+not exist, for every $x\ne0$ some nonzero $x_i$ agrees in strict
+sign with $(Rx)_i$ or $(R^2x)_i$, hence with $F_i(x)$.
+Thus $(1-t)x+tF(x)$ never vanishes for $x\ne0$, $0\le t\le1$.
+
+On $V^3$ take two copies of this deformation and the identity on the
+third factor. The last map is invariant under $(R,R^2,I)$. This
+action is conjugate to a nontrivial coordinate permutation. Indeed
+$P=(I+R+R^2)/3$ is a projection with image fixed by $R$.
+On three copies of $\ker P$ the change of variables
+\[
+ (x,y,z)\longmapsto
+ (x+R^2y+Rz,\ x+Ry+R^2z,\ x+y+z)
+\]
+intertwines $(x,y,z)\mapsto(y,z,x)$ with $(R,R^2,I)$.
+It is invertible since the sum of the outputs gives $3x$, and for
+zero outputs $z=-y$ and $R^2y=Ry$, forcing $y=0$ in $\ker P$.
+Use the identity on the fixed space. Conjugating the deformation
+by this change of basis contradicts Lemma~\ref{permutation}.
+The final assertion follows from the strict sign property.
+\end{proof}
+
+\begin{corollary}\label{cubiclaws}
+If $A$ is $P$, the cube map is injective on
+$\{aA+bI:a,b\ge0,\ a+b>0\}$.
+If $A$ is $\PP$ and for some real $c$
+\begin{equation}\label{law}
+ A^3-I+c(A^2-A)=0,
+\end{equation}
+then every eigenvalue has absolute argument less than $\pi/3$.
+In fact $A=I$ for $-2\le c\le1$.
+\end{corollary}
+\begin{proof}
+For any two matrices $B,C$ in the indicated cone, $C$ is invertible
+and $BC^{-1}$ is $P$. Indeed for $x\ne0$ some coordinate of $x,Ax$
+has matching strict signs, hence so does that coordinate of $Bx,Cx$.
+Use the sign characterization on $Cx$. Since $B,C$ commute,
+$B^3=C^3$ gives $(BC^{-1})^3=I$. Apply Theorem~\ref{cyclic}.
+
+If $0\le c<1$, choose $0\le t<1$ with $3t=c(1+t+t^2)$ by continuity.
+Then
+\[
+ (A+tI)^3-(tA+I)^3=(1-t^3)(A^3-I+c(A^2-A))=0.
+\]
+The first assertion forces $A=I$, using just the $P$ condition on $A$.
+For $c=1$ use $(A-I)(A+I)^2=0$.
+If $-2\le c\le0$, multiply \eqref{law} by $A^3+I-c(A^2+A)$ to obtain
+the same identity for $A^2$ with parameter $1-(c+1)^2\in[0,1]$.
+Hence $A^2=I$, so $A=I$ by invertibility of $A+I$.
+
+Real eigenvalues are positive. A nonreal eigenvalue $z$ must satisfy
+$z^2+(c+1)z+1=0$, so $|z|=1$ and $\Re z=-(c+1)/2$.
+Thus $c<1$ and the preceding result forces $c<-2$.
+This gives $\Re z>1/2$ and the claimed sector.
+\end{proof}
+The identity factors as $(A-I)(A^2+(c+1)A+I)=0$. It permits arbitrarily
+many identical rotation blocks, with no rank hypothesis. It does not
+cover arbitrary eigenvalue moduli or several distinct nonreal pairs.
+

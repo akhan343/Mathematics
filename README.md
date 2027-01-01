@@ -6,6 +6,7 @@ Some mathematical results I found with AI. Project pages explain which results a
 
 | Paper | Research and verification status | Materials |
 | --- | --- | --- |
+| Positive stability of P²-matrices through order six | Partial resolution of MF-31. Lean verifies positive stability through order six, exclusion of a single unstable pair, a single-deletion equivalence in every order, sharp sectors for scalar matrices perturbed by rank at most two, and exact examples limiting diagonal scaling and further deletion. The general problem remains open here from order seven. | [Project](positive-stability/README.md) · [PDF](positive-stability/stability.pdf) · [LaTeX](positive-stability/stability.tex) · [Lean](positive-stability/lean/MF31.lean) · [Audit](positive-stability/reviews/semantic.md) · [Axioms](positive-stability/logs/axioms.txt) |
 | Sparse outlier deflation in exact arithmetic | Proposed affirmative resolution of KE-01 with worst-case Õ(Nκ + k²) work. Lean checks the residual, fair-bit success probability and all-path cost in a metered model. Assumes unbounded exact registers and comparisons. Awaiting external review. | [Project](sparse-outlier-deflation/) · [Paper](sparse-outlier-deflation/deflation.pdf) · [Source](sparse-outlier-deflation/deflation.tex) · [Lean](sparse-outlier-deflation/lean/KE01/Main.lean) · [Verification](sparse-outlier-deflation/REPORT.md) |
 | Weighted products and local certificates for redundancy-two complex equiangular tight frames | Partial progress on FR-09. Lean proves product families and existence in 7,624 dimensions, including every dimension from 2 through 532. External integer certificates extend the interval through 8,192. The all-dimension conjecture remains open here. | [Project](weighted-frame-products/) · [PDF](weighted-frame-products/weighted-products.pdf) · [LaTeX](weighted-frame-products/weighted-products.tex) · [Lean](weighted-frame-products/FR09.lean) · [Audit](weighted-frame-products/REPORT.md) |
 | A finite arithmetic formula for uniform real low-rank matrix recovery | RA-17. Lean proves a finite graph formula for every minimum, including integral attainability and impossibility below it. The graph is impractically large. Lean also proves rank-one savings when d−1 is not a power of two, 19 explicit measurements at (6,1), and corank-three savings at every d ≥ 7 congruent to ±1 mod 8. Awaiting external review. | [Project](low-rank-recovery/) · [PDF](low-rank-recovery/recovery.pdf) · [LaTeX](low-rank-recovery/recovery.tex) · [Lean](low-rank-recovery/lean/RA17.lean) · [Audit](low-rank-recovery/REPORT.md) |
@@ -34,6 +35,8 @@ lake env lean Audit.lean
 The default build checks the libraries listed in the Lake configuration. The audit rejects project declarations that depend on axioms other than `propext`, `Classical.choice`, and `Quot.sound`. See [Audit.lean](Audit.lean).
 
 The [KE-01 project](sparse-outlier-deflation/) has a separate pinned Lake environment. Run its build and audit inside `sparse-outlier-deflation/`.
+
+The [MF-31 project](positive-stability/) has a separate pinned Lake environment. Run its build and audit inside `positive-stability/`.
 
 The [RA-17 project](low-rank-recovery/) has a separate pinned Lake environment. Run its build and audit inside `low-rank-recovery/`.
 

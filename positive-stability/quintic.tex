@@ -1,0 +1,65 @@
+\section{An algebraic gap in order five}\label{quintic}
+
+For a quintic $p_A=X^5+aX^4+bX^3+cX^2+dX+e$ the two $Q$ tests
+amount to positivity of $a,b,c,d,e$ and
+\begin{equation}\label{q5}
+ 2b<a^2,\qquad 2ac<b^2+2d,\qquad 2bd<c^2+2ae,\qquad 2ce<d^2
+\end{equation}
+by expanding $p_A(X)p_A(-X)=p_{A^2}(-X^2)$.
+
+\begin{theorem}\label{gap}
+Under these coefficient conditions, either $A$ is positively stable
+and $t=ad/(bc)<(3-\sqrt5)/2$, or it is unstable and $t>1$.
+In particular the smaller interval is compulsory for $\PP$.
+\end{theorem}
+\begin{proof}
+We give an independent reduction to one pair. If $p_A$ has a root
+$z$ in the closed right half-plane, it is nonreal and
+\[
+ p_A=(X^2-uX+r)(X^3+pX^2+qX+s),\qquad u=2\Re z\ge0,\quad r=|z|^2>0.
+\]
+Here $p>u$, $s>0$ and $rq>us$ by positivity of $a,e,d$. Thus $q>0$.
+If $pq\le s$, we have $r>u^2$. The first and last inequalities of
+\eqref{q5} give
+\[
+ p^2-2q>2r-u^2>0,\qquad
+ r^2(q^2-2ps)>(2r-u^2)s^2>0.
+\]
+But $q^2>2ps\ge2p^2q>4q^2$, a contradiction. Thus $pq>s$.
+A cubic with these positive coefficients is Hurwitz. Indeed any
+nonreal right-half-plane pair would give a factorization
+$(X^2-vX+w)(X+\ell)$ with $v\ge0$, $w,\ell>0$, forcing
+$pq-s=-v(w+\ell p)\le0$. A nonnegative real root is impossible.
+This proves the one-pair reduction without Theorem~\ref{pair-count}.
+
+Define $H=(ab-c)(cd-be)-(ad-e)^2$. In the unstable case, multiplying
+the two factors and using $z^2=uz-r$ gives
+\[
+ H=-u(pq-s)|-z^3+pz^2-qz+s|^2\le0.
+\]
+Conversely for a stable matrix we have $H>0$. To see this, $H=0$
+would give a common solution $v$ to
+$v^2-bv+d=0$ and $(ab-c)v=ad-e$, by substitution, or by taking either
+quadratic root if $ab=c$. Both square roots of $-v$ then annihilate
+$p_A$. Thus $H$ never vanishes when the roots have negative real parts.
+Move every root linearly to $-1$, keeping conjugates together.
+At $(X+1)^5$ the sign is positive. Finally,
+\[
+ bc(ad-e)^2=(ad+e)(ab-c)(cd-be)+de(ab-c)^2+a(cd-be)^2
+\]
+shows that $H>0$ requires $ad<bc$.
+
+Suppose $t\le1$. Substituting $2d<tac$ and $2ae<tbd$ in \eqref{q5}
+gives $(2-t)ac<b^2$ and $(2-t)bd<c^2$. Multiplication yields
+$t(2-t)^2<1$, hence $(1-t)(t^2-3t+1)>0$ and $t<(3-\sqrt5)/2<2/5$.
+Since $b<a^2/2$ and $e<d^2/(2c)$ the same bounds give
+$3c<ab$ and $3be<cd$. Thus $e<ad$ and
+\[
+ (ab-c)(cd-be)>\tfrac49 ad\,bc>(ad)^2>(ad-e)^2.
+\]
+Hence $H>0$, proving the claim by Theorem~\ref{main} for the final
+specialization.
+\end{proof}
+
+The next section gives a separate certificate in the circulant case.
+It uses no topological obstruction.

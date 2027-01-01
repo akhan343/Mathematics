@@ -1,0 +1,50 @@
+\begin{lemma}\label{lem:balance}
+Let $A$ be a real $P$-matrix of order seven with $a_i=A_{ii}>d>0$
+for all $i$ and $e_2(A)<5d^2$. There are signs $s_i\in\{-1,1\}$
+such that $s_i A_{ij}s_j>0$ whenever $A_{ij}A_{ji}>0$.
+\end{lemma}
+\begin{proof}
+Write $m_{ij}=a_i a_j-A_{ij}A_{ji}$, with $m_{ii}=0$.
+Call $ij$ an edge if $A_{ij}A_{ji}>0$ and write
+$\sigma_{ij}=\operatorname{sgn}(A_{ij})=\sigma_{ji}$ on edges.
+Every loop is an edge of sign one. Every missing pair has
+$m_{ij}\ge a_i a_j>d^2$.
+
+Suppose $ki,kj,ij$ are edges and $m_{ki}+m_{kj}\le d^2$.
+Then
+\begin{equation}\label{eq:balance-local}
+ \sigma_{ki}\sigma_{kj}=\sigma_{ij}.
+\end{equation}
+Indeed, failure would require distinct indices and make both directed
+triangle products negative. Expanding the three-index determinant
+and discarding these products and $-a_k A_{ij}A_{ji}$ gives
+\[
+ 0<\det A[\{i,j,k\}]
+   <-a_i a_j a_k+a_jm_{ki}+a_im_{kj}\le0.
+\]
+The last inequality follows by dividing by $a_i a_j a_k$ and bounding
+the two normalized costs by $m_{ki}/d^2$ and $m_{kj}/d^2$.
+
+For a set $S$ of $r=2,3$ or $4$ indices suppose that
+$\sum_{i<j,\ i,j\in S}m_{ij}\ge(r-2)d^2$. Some $x\notin S$ has
+$\sum_{i\in S}m_{xi}<d^2$. Otherwise the internal and crossing pairs
+would contribute at least $(r-2+7-r)d^2=5d^2$ to $e_2(A)$.
+Thus all $xi$ for $i\in S$ are edges, and by
+\eqref{eq:balance-local} the signs $\sigma_{xi}$ realize every edge
+sign on $S$ as the product of its endpoint signs.
+In particular \eqref{eq:balance-local} holds on \emph{every} triangle
+of edges. If the original bound on $m_{ki}+m_{kj}$ fails, use this
+observation with $r=3$. Similarly the product around a four-cycle of
+edges with both diagonals missing is positive, by taking $r=4$.
+
+Choose $k$ with $\sum_i m_{ki}<2d^2$, possible since
+$\sum_{i,j}m_{ij}<10d^2$. There is at most one missing pair at $k$.
+Set $s_i=\sigma_{ki}$ wherever defined. The triangle identity gives
+the required signs between these indices. If $k\ell$ is missing,
+take a common neighbor $x$ by the observation for $r=2$ and put
+$s_\ell=\sigma_{kx}\sigma_{\ell x}$. For every other common neighbor
+$i$ the same product is obtained. If $xi$ is an edge, apply the
+triangle identity at $k$ and $\ell$. Otherwise the four-cycle
+$k,x,\ell,i$ has both diagonals missing. Hence every edge incident to
+$\ell$ also has the required sign.
+\end{proof}

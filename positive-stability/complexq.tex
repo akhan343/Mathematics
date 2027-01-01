@@ -1,0 +1,72 @@
+\section{A diagonalizable \texorpdfstring{$Q$}{Q}-matrix with no similar \texorpdfstring{$P$}{P}-matrix}
+\label{complexq}
+Hershkowitz and Johnson \cite[Section~3]{HJ} singled out the spectrum
+$1,1,1,\omega,\overline\omega$, where $\omega=\exp(2\pi\ii/3)$.
+For a real diagonalizable matrix the obstruction of Theorem~\ref{cyclic}
+applies immediately. The similarity questions in
+\cite[Questions~4.4.8 and 4.4.10]{JST} allow complex changes of basis,
+so one needs a further argument. For complex matrices $P$ means that
+every nonempty principal minor is a strictly positive real number.
+
+\begin{theorem}\label{complexq-thm}
+The diagonalizable real $Q$-matrix
+\[
+ T=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}\oplus I_2
+\]
+admits no similarity, even over $\mathbb C$, to a $P$-matrix.
+\end{theorem}
+\begin{proof}
+We have $T^3=I$ and $p_T(x)=(x^3+1)(x+1)^2$, which has all
+coefficients strictly positive. Suppose a complex similarity gives
+a $P$-matrix $I+UV$, where $U$ has two columns and $V$ has two rows,
+with $VU=\operatorname{diag}(z,\bar z)$ and $z=\omega-1$.
+Such a factorization follows by diagonalizing and retaining the two
+nonzero entries of $T-I$.
+
+Write $B_i=V_{:,i}U_{i,:}=\left(\begin{smallmatrix}a_i&b_i\\c_i&d_i
+\end{smallmatrix}\right)$, and use the subscript $S$ to denote sums
+over an index set. Sylvester's determinant formula gives
+$\det(I+B_S)>0$ for every $S$. Since $\det B_i=0$, the trace
+$a_i+d_i$ is real. Applying the same positivity condition to the
+complement of $\{i\}$ shows that $\bar z a_i+z d_i$ is real.
+Since $z$ is nonreal, $d_i=\bar a_i$. Consequently $b_ic_i=|a_i|^2$.
+The condition for each pair of indices gives
+\[
+ \Im(b_ic_j+b_jc_i)=0.
+\]
+Choose $k$ with $a_k\ne0$, possible since $\sum_i a_i=z$. Multiplying
+all $b_i$ by one common scalar and all $c_i$ by its reciprocal, take
+$b_k=c_k=|a_k|$. Thus $\Im c_i=-\Im b_i$ for all $i$.
+If $\Im b_i\ne0$ for some $i$, the identity $b_ic_i=|a_i|^2$
+gives $\Re b_i=\Re c_i$, and the pair condition with this $i$ then
+gives $\Re b_j=\Re c_j$ for every $j$.
+
+First suppose all $b_i,c_i$ are real. Divide the indices into two sets
+according to the common weak sign of $b_i,c_i$, assigning double zeros
+arbitrarily. For each set $S$, Cauchy--Schwarz gives
+\[
+ |a_S|^2\le\left(\sum_{i\in S}\sqrt{|b_i c_i|}\right)^2
+ \le b_S c_S.
+\]
+Thus $0<\det(I+B_S)\le 1+2\Re a_S$. Adding over the two sets
+would give $0<2+2\Re z=-1$.
+
+In the remaining case $c_i=\bar b_i$ for every $i$. The matrices $B_i$
+preserve the real plane $\{(u,\bar u):u\in\mathbb C\}$. In its real
+basis $(1,1),(\ii,-\ii)$ their matrices are
+\[
+ W_i=\begin{pmatrix}
+ \Re(a_i+b_i)&\Im(b_i-a_i)\\
+ \Im(a_i+b_i)&\Re(a_i-b_i)
+ \end{pmatrix}.
+\]
+Each $W_i$ has determinant zero. Write $W_i=v_i u_i^{\mathsf T}$ with
+real two-vectors, allowing zero factors. Form $V'$ with columns $v_i$
+and $U'$ with rows $u_i^{\mathsf T}$. Then $I+U'V'$ is real $P$ by
+Sylvester's formula, since $\det(I+W_S)=\det(I+B_S)$.
+It differs from the identity by rank at most two and has eigenvalue
+$\omega$ because $\sum_i W_i$ represents multiplication by $z$.
+This contradicts Theorem~\ref{rank}.
+\end{proof}
+The conclusion concerns similarity. The characteristic polynomial alone
+does not prescribe the Jordan structure at the repeated eigenvalue one.

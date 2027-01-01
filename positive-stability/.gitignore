@@ -1,0 +1,12 @@
+.lake/
+.venv/
+__pycache__/
+*.so
+*.dylib
+*.pyc
+*.out
+*.aux
+*.log
+.DS_Store
+*.zip
+rerun/

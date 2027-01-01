@@ -1,0 +1,83 @@
+\section{An inequality for principal inverses}
+We next give a consequence of the box lemma with two arbitrary offsets.
+It tests whether one can perturb a cyclic permutation to produce a
+counterexample.
+
+\begin{theorem}\label{affine}
+Let $A$ be real $P$ and $B$ an arbitrary real matrix of the same order.
+For each $p,q$ there exists $x$ such that $x,y=Ax-p,z=By-q$
+satisfy
+\[
+ x_i y_i\le0,\qquad y_i z_i\le0,\qquad x_i z_i\le0\qquad\text{for all }i.
+\]
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{boxlemma} with $m$ the order of $A$.
+For $u\in[-1,1]^m,w\in[-1,1]^2$ put $h=1-\|u\|_\infty$,
+$t=\|w\|_\infty$ and let
+\[
+ M=\operatorname{med}(u,Au-hp,BAu-h(Bp+q))
+\]
+coordinatewise. The map $((1-t)M+tu,hw)$ has the required sides.
+On $h=0$ it is odd in $u$ and nonzero, since some $u_i,(Au)_i$
+agree in strict sign and $M_i$ shares that sign. Thus at a zero
+we have $h>0$, $w=0$ and $M=0$. Take $x=u/h$ and use the equivalence
+between a zero median and three nonpositive pair products.
+\end{proof}
+
+For a $P$-matrix $A$, a row $r$ and a column $p$ put
+\[
+ V_A(r,p;J)=r_J A[J]^{-1}p_J,\qquad L_A(r,p)=\max_J V_A(r,p;J),
+\]
+including the empty value zero.
+\begin{theorem}\label{support}
+If $A,B,BA$ are real $P$-matrices then
+\[
+ sp\le L_A(-r,p)+L_B(-s,q)+L_{BA}(r+sA,Bp+q)
+\]
+for all rows $r,s$ and columns $p,q$.
+\end{theorem}
+\begin{proof}
+Whenever $x_i(Ax-p)_i\le0$ for all $i$, one has $rx\le L_A(r,p)$.
+Otherwise $d=rx>L_A(r,p)\ge0$ and $A-pr/d$ is $P$, since each
+principal determinant is multiplied by $1-V_A(r,p;J)/d$ by the
+rank-one determinant identity. But $(A-pr/d)x=Ax-p$, contradicting
+the sign property. Now take $x,y,z$ from Theorem~\ref{affine} and
+apply the bound to the pairs $(x,y),(y,z),(x,z)$.
+The three left sides add to $-rx-sy+(r+sA)x=sp$.
+\end{proof}
+
+\begin{corollary}\label{cycle-ineq}
+For $H$ real $\PP$, if $a\le V_H(r,p;J)$ and $b\le V_H(s,q;J)$
+for every $J$, then for some $J$,
+\[
+ a+b+sp\le V_{H^2}(r+sH,Hp+q;J).
+\]
+\end{corollary}
+\begin{proof}
+Take $A=B=H$ in Theorem~\ref{support} and choose an index set
+attaining the last maximum.
+\end{proof}
+
+Here is the interpretation for perturbations. For a cyclic permutation
+$P$ with $P_{i,i+1}=1$ (indices taken cyclically) of odd order at
+least three, consider
+\[
+ \begin{pmatrix} P+t^2D&tU\\ tV&H\end{pmatrix}.
+\]
+Fix a cycle index $i$. Use rows $r=U_{i+1,:}$, $s=U_{i,:}$, columns
+$p=V_{:,i}$, $q=V_{:,i-1}$ and entries $a=D_{i+1,i}$, $b=D_{i,i-1}$.
+In a principal minor using a set $J$ from the $H$ block, eliminate
+$H[J]$ and divide out its determinant. For cycle indices
+$\{i,i+1\}$ and $\{i-1,i\}$ the resulting coefficients at $t^2$
+are respectively $V_H(r,p;J)-a$ and $V_H(s,q;J)-b$.
+For the ordinary square use cycle index $i$ alone and divide by
+$\det(H^2[J])$, where the square precedes restriction.
+The off-diagonal blocks at first order are $PU+UH$ and $VP+HV$,
+so the coefficient at $t^2$ is
+\[
+ a+b+sp-V_{H^2}(r+sH,Hp+q;J).
+\]
+All these tests have zero constant and linear terms. The corollary
+rules out passing all of them strictly at order two, regardless of
+the size of $H$. It leaves higher-order cancellations unresolved.

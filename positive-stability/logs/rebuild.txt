@@ -1,0 +1,5 @@
+✔ [7363/7367] Built MF31.Hessenberg (893ms)
+ℹ [7365/7367] Built MF31 (747ms)
+info: lean/MF31.lean:25:0: 'MF31.stability_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31.lean:26:0: 'MF31.stability_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7367 jobs).

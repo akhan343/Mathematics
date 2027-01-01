@@ -1,0 +1,3 @@
+[20, 1, 1, 4, 5, 16, 1]
+[431, 2, 1, 79, 104, 398, 1]
+Mixed determinant -24 resolvent entry -8/3111

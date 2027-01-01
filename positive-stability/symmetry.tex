@@ -1,0 +1,70 @@
+\section{Coordinate symmetries}\label{symmetry}
+
+A permutation $\tau$ is a symmetry of $A$ if
+$A_{\tau(i),\tau(j)}=A_{ij}$ for every $i,j$. Thus $A$ commutes with
+$x\mapsto x\circ\tau$. The key to restricting $A$ is a choice of basis
+that preserves both principal-minor conditions.
+
+\begin{lemma}\label{disjoint}
+Suppose $AU=UB$ over $\R$, where the columns of $U$ are nonzero and
+have pairwise disjoint supports. If $A$ is $P$, so is $B$. If $A$ is
+$\PP$, so is $B$.
+\end{lemma}
+\begin{proof}
+For $x\ne0$ we have $Ux\ne0$. The sign property of $A$ gives a row $i$
+with $(Ux)_i(UBx)_i>0$. The unique nonzero entry $U_{ij}$ of that row
+therefore satisfies $U_{ij}^2 x_j(Bx)_j>0$. This proves the sign property
+of $B$. To see directly that it implies $P$ \cite{FP}, extend vectors
+by zero to obtain the property for each principal submatrix $C$ of $B$.
+Then $(1-t)C+tI$ has trivial kernel for $0\le t\le1$, as is seen by
+testing the agreeing coordinate of any proposed nonzero kernel vector.
+Its determinant stays positive from $t=1$ to $t=0$. Finally apply the
+same argument to $A^2U=UB^2$.
+\end{proof}
+
+\begin{theorem}\label{syminv}
+Let $A$ be $\PP$ of order $n$. If an involutive symmetry has $f$ fixed
+points, $A$ is positively stable if and only if two $\PP$ restrictions
+of orders $(n+f)/2$ and $(n-f)/2$ are positively stable. In particular
+$n+f\le12$ suffices.
+\end{theorem}
+\begin{proof}
+For each two-element orbit $\{i,j\}$ take $e_i+e_j$ in the symmetric
+space and $e_i-e_j$ in the antisymmetric space. Each fixed point contributes
+$e_i$ to the first space. These two invariant spaces form a direct sum.
+Each basis separately has disjoint supports, so Lemma~\ref{disjoint}
+applies. The spectrum is the union of the two restricted spectra. Now
+use Theorem~\ref{main}.
+\end{proof}
+
+This proves stability through order twelve for centrosymmetric $\PP$
+matrices, by reversal, and for even-order circulant $\PP$ matrices,
+by translation through half a period. In every order a smallest
+counterexample would have a permutation symmetry group of odd order.
+Indeed a nonidentity involution would make both restrictions smaller,
+and in a group of even order pairing elements with their inverses
+leaves a nonidentity involution.
+
+\begin{theorem}\label{symfamily}
+Suppose a real $\PP$-matrix admits a finite family of pairwise commuting
+involutive symmetries whose generated group has at most six orbits on
+the coordinates. Then it is positively stable, with no bound on its order.
+\end{theorem}
+\begin{proof}
+Fix a complex eigenvalue and a corresponding nonzero eigenvector $x$.
+Process the involutions successively, replacing $x$ by $x+x\circ\tau$
+if this is nonzero. Otherwise $x\circ\tau=-x$ already. Commutativity
+preserves all earlier signs. The resulting eigenvector lies in a common
+invariant space defined by $x\circ\tau=\epsilon_\tau x$ for chosen signs
+$\epsilon_\tau\in\{-1,1\}$.
+
+On each orbit all coordinates are determined up to prescribed signs by
+one representative coordinate. Inconsistent signs around a closed walk
+force that whole orbit to vanish. On every remaining orbit the vector
+with representative entry $1$, propagated by the signs and extended
+by zero, is a real basis vector. These vectors span the common space
+over $\mathbb C$, have disjoint supports and number at most six.
+In this basis the restriction is real and $\PP$ by Lemma~\ref{disjoint}.
+The chosen eigenvalue therefore has positive real part by
+Theorem~\ref{main}.
+\end{proof}

@@ -1,0 +1,70 @@
+\subsection{A trace gap}
+We keep the notation of Theorem~\ref{seven-ratio}.
+\begin{theorem}\label{seven-trace}
+For a real $\PP$-matrix $A$ of order seven put
+$T=\tr(A)\tr(A^{-1})$. Exactly one of the following holds.
+\begin{enumerate}
+\item $A$ is positively stable, $3c<ab$ and $T>7$.
+\item $A$ is unstable, $c>ab$ and $T<\sec^2(\pi/7)$.
+\end{enumerate}
+Thus either the sign of the second Hurwitz determinant $ab-c$
+or the trace product alone determines stability under these hypotheses.
+\end{theorem}
+\begin{proof}
+In the stable case apply Theorem~\ref{cond-thm} with $k=3,7$,
+using $\tr(A^{-1})=f/g$. Now suppose $A$ is unstable.
+The first three coefficients after the leading one in
+$p_{A^2}$ give
+\begin{equation}\label{sq-three}
+  2b<a^2,\qquad 2ac<b^2+2d,\qquad 2bd+2f<c^2+2ae.
+\end{equation}
+Indeed $p_{A^2}(-x^2)=p_A(x)p_A(-x)$.
+By~\eqref{seven-cross} we have $e<cs-as^2\le c^2/(4a)$,
+so $4bd<3c^2$. Combining this with $bc<ad$ gives $4b^2<3ac$,
+hence $8d>5ac$ and $6c>5ab$. Also
+\[
+ 3c^2>4bd>4abc-2b^3>4abc-a^2b^2.
+\]
+Therefore $(c-ab)(3c-ab)>0$ and $c>ab$.
+
+Put $u=d/(ac)$. We have $u>3/4$ since $2d>2ac-b^2$
+and $2b^2<a^2b<ac$. Put primes on the coefficients and ratios
+for $A^{-1}$. Inversion preserves both hypotheses and instability.
+In particular $a'=f/g$, $b'=e/g$, $c'=d/g$,
+$v=u'=cg/(df)>3/4$ and $p=uv=1/T$.
+Swap $A,A^{-1}$ if needed so $u\le v$.
+Suppose for contradiction that $z=\sqrt p\le\cos(\pi/7)$.
+Then $3/4<u\le z<1$.
+
+The first two inequalities of~\eqref{sq-three} give
+\[
+ 4c(1-u)<ab,\qquad 8c(1-u)<a^3,\qquad 8c'(1-v)<(a')^3.
+\]
+The last bound uses the inverse. Multiplying the latter two
+(with $1-u>0$) and using $p aa'=1$, $uc=pfc'$ gives
+\[
+ 64p^2(u-p)(1-u)c^2<f.
+\]
+Since $2e<g(a')^2$, we have $2pae<f$. The last inequality
+of~\eqref{sq-three} now yields
+\[
+ 8u(1-u)c^2<2bd<c^2-(2-1/p)f.
+\]
+In particular $8u(1-u)<1$ and $u>17/20$. Substitution of the
+lower bound on $f$ gives
+\[
+ F(u):=8u(1-u)+64p(2p-1)(u-p)(1-u)<1.
+\]
+Here $F$ is concave in its argument. Since
+$1/2<p<(91/100)^2<83/100<u\le z$, we have $F(p)>1$.
+But
+\[
+ F(z)-1=(2z-1)(8z^3-8z^2-2z+1)(8z^3-4z^2-4z+1)\ge0.
+\]
+Indeed the middle factor is negative. The last factor is increasing
+on $[3/4,1]$ and vanishes at $\cos(\pi/7)$, as follows by expanding
+$\cos(4\pi/7)+\cos(3\pi/7)=0$ and removing the factor
+$1+\cos(\pi/7)$. Evaluation at $9/10$ and $91/100$ gives the
+bounds on this root used above, since $\cos(\pi/7)>\cos(\pi/6)>3/4$.
+This contradicts concavity and proves the theorem.
+\end{proof}

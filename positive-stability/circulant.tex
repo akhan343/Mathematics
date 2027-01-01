@@ -1,0 +1,140 @@
+\section{Circulants of order five}\label{sec:circ5}
+
+\begin{theorem}\label{thm:circ5}
+Every real circulant $\PP$-matrix of order five is positively stable.
+More precisely, it satisfies $e_1(A)e_4(A)<e_2(A)e_3(A)$.
+\end{theorem}
+
+\begin{proof}
+Use indices modulo five and write $A_{ij}=f(i-j)$, where
+$(f(0),\ldots,f(4))=(a,b,c,d,e)$. Define letters by the following
+principal determinants. The string $024$ denotes the set $\{0,2,4\}$.
+\[
+\begin{array}{c|ccccccc}
+ I&0&01&02&012&024&0123&01234\\ \hline
+ \det A[I]&a&p&q&D&E&g&h\\
+ \det(A^2)[I]&r&R&S&T&U&V&h^2
+\end{array}
+\]
+Translations preserve principal minors. In sizes two and three the
+displayed sets represent the two translation orbits, each of size five.
+Consequently
+\[
+ (e_1,e_2,e_3,e_4,e_5)=(5a,5(p+q),5(D+E),5g,h).
+\]
+Set $K=ag-(p+q)(D+E)$. Let $\sigma$ interchange $p,q$ and $D,E$ and
+$R,S$ and $T,U$, fixing all other letters including $K$. This is the
+action induced on the translation orbits by doubling the indices.
+
+Write a word $w$ for the product of its letters, with repetitions.
+The polynomial identity used here is
+\begin{equation}\label{eq:circ5cert}
+ F=\sum_{w} c_w\bigl(w+\sigma(w)\bigr)=0,
+\end{equation}
+with the coefficients of Table~\ref{tab:circ5cert}. The factor of two
+when $\sigma(w)=w$ is intentional. Verification of the identity is given
+below. If $K\ge0$, every summand is nonnegative by the two strict
+principal-minor hypotheses. The very first word $aaaDEh$ is strictly
+positive, a contradiction. Hence $K<0$, which proves the strict inequality.
+The quintic coefficient criterion now gives positive stability.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Coefficients in the order-five circulant identity.}\label{tab:circ5cert}
+\small
+\begin{tabular}{@{}lr@{\qquad}lr@{\qquad}lr@{}}
+\toprule
+$w$ & $c_w$ & $w$ & $c_w$ & $w$ & $c_w$\\
+\midrule
+$aaaDEh$ & 29158200 & $pppV$ & 2158304 & $pqhK$ & 406832 \\
+$aapqDh$ & 20232860 & $ppqqT$ & 10176950 & $prgT$ & 898376 \\
+$aapqV$ & 49057880 & $ppqV$ & 677336 & $pDDEE$ & 6164200 \\
+$aapgT$ & 20606290 & $pprDh$ & 4328432 & $pDDT$ & 5989892 \\
+$aaDET$ & 46358310 & $pprEh$ & 14307312 & $pDDU$ & 9318800 \\
+$aaTU$ & 8095179 & $pprV$ & 3411808 & $pDET$ & 2196092 \\
+$appDEE$ & 310733000 & $ppDDR$ & 25608420 & $pDRK$ & 29310760 \\
+$appEEE$ & 439987375 & $ppDDS$ & 28722320 & $pDSK$ & 103228560 \\
+$appET$ & 10220175 & $ppDER$ & 136505440 & $pEET$ & 10947112 \\
+$appEU$ & 8286220 & $ppDES$ & 18757720 & $pEEU$ & 20964622 \\
+$apqDT$ & 80688030 & $ppEER$ & 15282820 & $pESK$ & 19752380 \\
+$apqDU$ & 66096810 & $ppRU$ & 2536830 & $pgRS$ & 4259504 \\
+$apEEK$ & 159414500 & $ppSU$ & 163676 & $pTU$ & 166058 \\
+$apEgS$ & 80639980 & $pphK$ & 673760 & $rDDDE$ & 27401430 \\
+$apKT$ & 9074534 & $pqDDg$ & 10956940 & $rDDEE$ & 66354355 \\
+$apKU$ & 62100764 & $pqDDR$ & 19123880 & $rDDT$ & 2994946 \\
+$aDDDR$ & 7926785 & $pqDDS$ & 105056200 & $rDDU$ & 4991516 \\
+$aDDER$ & 48760260 & $pqDEg$ & 22019740 & $rDET$ & 6808796 \\
+$aDRU$ & 22836831 & $pqDER$ & 131231280 & $rDgK$ & 15666816 \\
+$aDST$ & 14974730 & $pqgT$ & 5046936 & $DDRS$ & 15381808 \\
+$pppEK$ & 269631500 & $pqRU$ & 337764 & $DERS$ & 1874688 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Exact verification of the identity}
+Every product has total degree fourteen in $a,b,c,d,e$. One way
+to verify~\eqref{eq:circ5cert} is to expand the determinants over
+$\mathbb Z[a,b,c,d,e]$ by ordinary polynomial arithmetic. This is the
+check in \texttt{checks/circulant.py}, which reads the coefficients
+from \texttt{checks/circulant.json} and compares both words in every
+row with the Lean source.
+
+Here is a second check using just one integer evaluation. Put $B=2^{160}$
+and form
+\[
+ G(x)=F(1,x,x^{15},x^{225},x^{3375}).
+\]
+The sum of absolute values of the coefficients of a minor of size $k$
+is at most $k!$ for $A$ and $k!5^k$ for $A^2$, by expansion in permutations.
+For $K$ it is at most $24+4\cdot12=72$. In particular each letter of
+degree $s$ has coefficient sum in absolute value at most $5^s$.
+Submultiplicativity and the table bound each coefficient of $G$ in
+absolute value by
+\[
+  126\cdot439987375\cdot5^{14}< B.
+\]
+Exact integer arithmetic gives $G(B)=0$. The complete calculation, using
+the table and the indicated index sets, is as follows.
+\begin{enumerate}
+\item Take $f=(1,B,B^{15},B^{225},B^{3375})$. Compute
+$u_i=\sum_{j=0}^4 f(j)f(i-j)$ for $0\le i<5$.
+\item For each displayed $I$ and each $v=f,u$, compute
+$\sum_{\pi\in\mathfrak S_I}\operatorname{sgn}(\pi)
+  \prod_{i\in I}v_{i-\pi(i)}$ to assign the corresponding letter.
+Compute $K=ag-(p+q)(D+E)$.
+\item Start with zero. For each table entry add its integer coefficient
+times the sum of the two products obtained by reading the word before
+and after the indicated exchanges. The final integer is zero.
+\end{enumerate}
+Reducing modulo $B$ annihilates the constant coefficient of $G$,
+since it is divisible by $B$ and its absolute value is smaller than $B$.
+Division by $x$ and repetition show $G=0$. The exponents of $b,c,d,e$
+are all at most fourteen, so their base-fifteen encoding is injective.
+Homogeneity recovers the exponent of $a$. This proves~\eqref{eq:circ5cert}.
+
+The Lean checker \texttt{MF31.CircCheck} uses the same integer evaluation
+with successive univariate coefficient bounds and interpolation.
+After setting $a=1$ it replaces $e,d,c,b$, in that order, by arbitrary
+integers from $0$ through $14$. At each step the substituted power of $B$
+exceeds the coefficient bound for the variable under consideration.
+The integer root argument just given therefore permits the replacement.
+Interpolation gives the identity for real inputs with $a=1$, and
+homogeneity then suffices for $a>0$. The final theorem is
+\texttt{MF31.Circ.stable\_circulant\_five}.
+
+\subsection*{Discovery}
+The search enumerated products of the letters of degree fourteen.
+To reduce the number of equations it grouped exponents under the
+permutations induced by multiplication by units modulo five.
+On each orbit, summing the coefficients of a word gives the orbit
+coefficient test for its symmetrization. Indeed, negating indices
+transposes both matrices and preserves every principal minor, so the
+full group sum is twice the sum of the two words used here.
+After duplicate removal the coefficient matrix had $164$ rows
+and $894$ columns. We sought a nonnegative null vector whose entries
+on words without $K$ sum to one. Linear programming selected candidate
+supports. Exact rational nullspace calculations and clearing denominators
+gave Table~\ref{tab:circ5cert}. Only the resulting identity and the signs
+of the coefficients enter the proof.
+

@@ -1,0 +1,3 @@
+'direct_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'direct_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'direct_through_six' depends on axioms: [propext, Classical.choice, Quot.sound]

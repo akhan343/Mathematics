@@ -1,0 +1,42 @@
+\subsection{A repeated conjugate pair}
+\begin{corollary}\label{cor:seven-repeated}
+Let $r>0$ and $1\le u<2$. No real $7\times7$ matrix $A$ satisfying
+\begin{align*}
+ (A-rI)(A^2+uA+I)&=0,\\
+ \tr A&=3r-2u, &
+ \tr(A^2)&=3r^2+2(u^2-2)
+\end{align*}
+is $\PP$.
+\end{corollary}
+These identities describe the diagonalizable case with $r$ of
+multiplicity three and each root of $z^2+uz+1$ of multiplicity two.
+Indeed, the cubic has distinct complex roots. The conjugate roots
+have equal multiplicities and the first trace fixes those multiplicities.
+Their modulus is one and their absolute argument is at least $2\pi/3$.
+Positive scalar multiplication preserves the $\PP$ property, so the
+unit modulus is a normalization. The cubic assumption excludes
+nontrivial Jordan blocks.
+\begin{proof}
+Suppose $A$ is $\PP$. Inversion preserves $P$ by the sign criterion,
+applied to $A^{-1}x$ for each $x\ne0$, and hence preserves $\PP$.
+The conjugate roots are reciprocal. By taking the inverse if necessary,
+assume $r\ge1$.
+
+Put $d=r-u$. The second coefficient satisfies
+\[
+ 0<2e_2(A)=(\tr A)^2-\tr(A^2)=6d^2+4(1-u^2)\le 6d^2.
+\]
+If $d\le0$, then $d^2\le (u-1)^2$ and the displayed expression
+is at most $2(u-1)(u-5)\le0$. Thus $d>0$.
+Multiplying the cubic identity by $A^{-2}$ gives
+\[
+ A=dI+(ru-1)A^{-1}+rA^{-2}.
+\]
+Both inverse powers have strictly positive diagonals, so $A_{ii}>d$
+for every $i$. Also $\tr A=r+2d$.
+
+Finally set $P=(A^2+uA+I)/(r^2+ur+1)$. Then $AP=rP$, hence $P^2=P$.
+The trace identities give $\tr P=3$. Its range therefore has dimension
+three and lies in $\ker(A-rI)$. This gives $\rk(A-rI)\le4$.
+All hypotheses of Theorem~\ref{thm:graph} now hold, a contradiction.
+\end{proof}

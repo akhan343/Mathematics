@@ -1,0 +1,206 @@
+\subsection{The inverse identity and missing pairs}
+We now extend Corollary~\ref{cor:seven-repeated} to the remaining
+unstable angles. Two refinements of the five-row argument are needed.
+
+\begin{lemma}\label{lem:five-weak}
+Let $A$ be a $P$-matrix of order seven with $\rk(A-rI)\le4$. Suppose
+$A_{ii}>z>0$ for every $i$ and $\tr A<r+5z$. There is no five-element
+set $J$ such that $A[J]$ is entrywise nonnegative and some column
+outside $J$, restricted to $J$, is nonnegative with at most one zero.
+\end{lemma}
+\begin{proof}
+Any two diagonal entries sum to less than $r$, by removing the other
+five from the trace. Take the left eigenvector supported on $J$ as in
+Lemma~\ref{lem:five-rows}. If it has one sign, its equation at the
+specified column forces its support to have size at most one. If it
+has both signs, the smaller sign class has size at most two. In either
+case reverse the sign if necessary to obtain a nonempty positive class
+of size at most two. The final inequalities in the proof of
+Lemma~\ref{lem:five-rows} are again impossible.
+\end{proof}
+
+\begin{theorem}\label{thm:inverse-graph}
+Let $A$ be a real $P$-matrix of order seven. Assume that $r,d>0$,
+$g\in\R$ and
+\[
+ A^2=dA+rA^{-1}+gI,\qquad
+ \tr A=r+2d,\qquad a_i=A_{ii}>d,\qquad e_2(A)<5d^2.
+\]
+Then $\rk(A-rI)>4$.
+\end{theorem}
+\begin{proof}
+Suppose the rank is at most four. Apply Lemma~\ref{lem:balance} by
+diagonal similarity. Thus both entries on every pair with positive
+product are positive. Call an unordered pair $st$ \emph{missing} if
+$A_{st}A_{ts}\le0$. Write $k$ for the number of missing pairs and put
+\[
+ E_{st}=\begin{cases}
+ m_{st}-d^2 & \text{if $st$ is missing},\\
+ m_{st} & \text{otherwise}.
+ \end{cases}
+ \qquad
+ m_{st}=a_s a_t-A_{st}A_{ts}.
+\]
+All $E_{st}$ with $s\ne t$ are positive and
+$\sum_{s<t} E_{st}<(5-k)d^2$. Thus $k\le4$. Each missing pair
+supports at most one negative entry, so at least three rows are
+nonnegative.
+
+Consider a column $j$ meeting no missing pair, or meeting just one
+missing pair $ij$ whose other endpoint $i$ meets no further missing
+pair and for which $A_{ij}\ge0$. The whole column is nonnegative.
+Some $s\ne j$ has $(A^{-1})_{sj}\le0$, since otherwise multiplication
+by a nonnegative row other than $j$ would contradict $AA^{-1}=I$.
+Here the diagonal of $A^{-1}$ is positive. Consequently
+\begin{equation}\label{eq:target-column}
+ (A^2)_{sj}\le d A_{sj}.
+\end{equation}
+The pair $sj$ cannot be missing. In that case row $s$ would be
+nonnegative and every intermediate index other than $s,j$ would give
+a strictly positive two-step product, while $a_s>d$.
+
+Put $T_s=\sum_{t:\,st\ {\rm missing}} E_{st}$. We claim that for some
+$t$ with $A_{st}<0$ one has
+\begin{equation}\label{eq:triangle-charge}
+ T_s+E_{sj}+E_{tj}>d^2.
+\end{equation}
+At least one such negative entry is necessary by
+\eqref{eq:target-column}. For every such $t$, the pair $tj$ has positive
+product by the condition on $j$. Define
+\[
+ a=a_s,\quad b=a_t,\quad c=a_j,\quad x=m_{sj},\quad y=m_{tj},\quad
+ W=-A_{st}A_{tj}/A_{sj}>0,\quad Z=-A_{st}A_{ts}\ge0 .
+\]
+Expanding a three-index determinant gives
+\[
+ 0<\det A[\{s,t,j\}]=(b+W)(x-ac+cZ/W)+y(a-Z/W).
+\]
+Divide by $(b+W)ac$ and use $Z<E_{st}$ to obtain
+\[
+ 1<\frac{x}{ac}+\frac{y}{bc}+\frac{Z}{aW}
+ \le \frac{x+y}{d^2}+\frac{E_{st}}{dW}.
+\]
+If \eqref{eq:triangle-charge} failed for every such $t$, then
+$W T_s<dE_{st}$ for each. Since $T_s>0$, the sum of these $W$ would
+be less than $d$. The two diagonal terms in $(A^2)_{sj}/A_{sj}$ sum
+to $a_s+a_j>2d$, contradicting \eqref{eq:target-column}.
+
+If $k=4$ there is a column of the required kind. Indeed, unless an
+index meets no missing pair, the eight incidences give one index
+meeting two missing pairs and six meeting one each. Some missing
+pair has both endpoints meeting no other missing pair, and at least
+one direction on it is nonnegative. Now \eqref{eq:triangle-charge}
+exceeds the total available sum of the $E_{st}$.
+
+If three disjoint pairs are missing, then $k=3$ and we can take the
+remaining index for $j$. Equation~\eqref{eq:triangle-charge} gives
+$E_{st}+E_{sj}+E_{tj}>d^2$. Since $A_{st}<0$ implies $A_{ts}\ge0$,
+column $s$ also meets the required condition. A second application
+gives $E_{pq}+E_{ps}+E_{qs}>d^2$ for a different missing pair $pq$.
+These six terms are distinct, contradicting the total bound $2d^2$.
+
+In the remaining cases choose an index $v$ meeting two missing pairs
+if possible, or any index meeting a missing pair if one exists, so that
+at most one missing pair avoids $v$. Omit $v$ and one end of that last
+pair (or any other index if there is no such pair), transposing $A$
+if necessary so that the column at the second omitted index has only
+nonnegative entries on the five retained indices. Its only possible
+zero there is at the other end of the last pair. Lemma~\ref{lem:five-weak}
+with $z=d$ applies and gives the contradiction.
+\end{proof}
+
+\subsection{All repeated unstable angles}
+\begin{theorem}\label{thm:seven-all-repeated}
+For $r>0$ and $0<u<2$, no real $7\times 7$ matrix $A$ satisfying
+\[
+ (A-rI)(A^2+uA+I)=0,\quad
+ \tr A=3r-2u,\quad \tr(A^2)=3r^2+2(u^2-2)
+\]
+is $\PP$.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{cor:seven-repeated} and inversion it remains to
+consider $0<u<1$ and $r\ge1$. Assume $A$ is $\PP$. As before
+$\rk(A-rI)\le4$. Set
+\[
+ d=r-u,\quad g=ru-1,\quad e=1-u^2,\qquad
+ B=A^2,\quad R=r^2,\quad v=2-u^2=1+e.
+\]
+The cubic identity gives
+\[
+ A^2=dA+rA^{-1}+gI,\qquad A=dI+gA^{-1}+rA^{-2}.
+\]
+Similarly $B^2=(R-v)B+RB^{-1}+(Rv-1)I$ since the squared conjugate
+roots sum to $-v$. Write $w=R-1$. The inverse-square trace
+$3/R-2v>0$ gives $Rv<3/2$, so $w,e<1/2$. Also
+\[
+ H=e_2(B)=3(R-v)^2+2(1-v^2)=3(w-e)^2-4e-2e^2>0 .
+\]
+Thus $w>2e$, since $0\le w\le2e$ would give $H\le e^2-4e<0$.
+Now $r^2u^2>(1+2e)(1-e)>1$, so $g>0$ and $A_{ii}>d$.
+If $e<d^2$ then $e_2(A)=3d^2+2e<5d^2$ and
+Theorem~\ref{thm:inverse-graph} applies.
+
+Assume therefore $e\ge d^2$. We will use $B$ in the five-row argument.
+Set
+\[
+ L=2R-v,\qquad G=Rv-1,\qquad
+ c_i=B_{ii},\qquad p_{ij}=c_i c_j-B_{ij}B_{ji}.
+\]
+The identity for $B^2$ gives a strict bound on each row sum,
+\begin{equation}\label{eq:row-pair-bound}
+ \sum_j p_{ij}=c_i\tr B-(B^2)_{ii}
+              =Lc_i-G-R(B^{-1})_{ii}<Lc_i-G .
+\end{equation}
+We first record two positive thresholds $z,b$ such that
+\begin{equation}\label{eq:two-thresholds}
+ \begin{gathered}
+ Lz<G,\qquad Lb-b^2<G,\qquad 2b<L,\\
+ 2H<7z^2,\qquad H<3b^2,\qquad 2(R-v)<5z .
+ \end{gathered}
+\end{equation}
+
+To verify these estimates, note that
+$(r-1)^2<d^2\le e<2(1-u)$ gives $w<2d$, so $e>w^2/4$.
+Put
+\[
+ \ell=1+2w-w^2/4,\qquad q=1+w/4+w^2/4,\qquad
+ \alpha=5/6-w/4,\qquad z=wq/\ell,\qquad b=w\alpha.
+\]
+Then $1<L<\ell$, $G>wq$, and by substituting $w^2/4$ for $e$
+in the decreasing expression for $H$,
+\[
+ H<w^2(2-3w/2+w^2/16)<w^2(2-23w/16).
+\]
+For $0<w<1/2$, one has $2\ell<5q$, $2w\alpha<1$,
+$2-23w/16<3\alpha^2$, and
+\[
+ q-\alpha\ell+w\alpha^2
+ =1/6-17w/36+13w^2/24>0 .
+\]
+Finally,
+\begin{align*}
+ 7q^2-2(2-23w/16)\ell^2
+ &>3-77w/8+23w^2/16+27w^3/2\\
+ &\ge 721/4000+11w/800>0.
+\end{align*}
+For the first inequality the terms of order at least three are
+$w^3(239/16-43w/16+23w^2/128)$. For the second use
+$w^3\ge3(9/20)^2w-2(9/20)^3$ and $w^2\ge w-1/4$.
+Together these give \eqref{eq:two-thresholds}.
+
+By \eqref{eq:row-pair-bound}, every $c_i>z$.
+If $B_{ij}B_{ji}\le0$, take $c=\min(c_i,c_j)$.
+Then $c^2\le p_{ij}<Lc-G$ by the row estimate at the smaller
+endpoint. Since $x\mapsto Lx-x^2$ increases on $[0,b]$ and
+$Lb-b^2<G$, it follows that $c>b$ and $p_{ij}>b^2$.
+
+Now $\sum_{i,j}p_{ij}=2H<7z^2$ gives an index with row sum
+less than $z^2$. The same sign change and three-index expansion as
+in Theorem~\ref{thm:graph}, with $z$ in place of $d$, ensure that
+every nonpositive entry belongs to a separate missing pair. Since
+$H<3b^2$, there are at most two such entries. Thus there are five
+positive rows. We have $\tr B=R+2(R-v)<R+5z$ and
+$\rk(B-RI)\le\rk(A-rI)\le4$ by factorization.
+Lemma~\ref{lem:five-weak} applied to $B$ finishes the proof.
+\end{proof}

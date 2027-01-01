@@ -1,0 +1,14 @@
+A
+Minimum by size [3, 12, 216, 1104, 10074]
+Coefficients of det(xI+M) [1, 105, 3347, 21278, 39269, 10074]
+A squared
+Minimum by size [18, 694, 834858, 3149460, 101485476]
+Coefficients of det(xI+M) [1, 4331, 6812567, 192002138, 1113345217, 101485476]
+Leading principal block
+Minimum by size [3, 12, 798]
+Coefficients of det(xI+M) [1, 13, 54, 798]
+Second Hurwitz determinant -96
+D times A
+Minimum by size [46, 2224, 2892000, 2142000000, 10074000000000]
+Coefficients of det(xI+M) [1, 13092, 55071224, 801265232000, 6467834000000, 10074000000000]
+Second Hurwitz determinant -80272767392

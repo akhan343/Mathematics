@@ -1,0 +1,12 @@
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+TauCeti e0e414ce57522ba17560057ad0d7f2edab91bf0c tracked files clean
+mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8 tracked files clean
+plausible 0d8633efc105d6b15b59a8103614ae0291ee8827 tracked files clean
+LeanSearchClient 146200e1ecbf7397e361475b5c0905adc5fe0670 tracked files clean
+importGraph cf947504529b8e2ee114e852133d13e4ac923e9b tracked files clean
+proofwidgets 197b8bdfd8bbfea6dff6ac04170a710b231c3aaa tracked files clean
+aesop 637fdbb8689a3387a82568b07355231f892144d7 tracked files clean
+Qq ad0c9f87cfe7b41b93446472004724a1646a22f4 tracked files clean
+batteries 87486d547af639cb39c01f0d2f8025aa47d7dde1 tracked files clean
+Cli c830de39b67d5d447d854a4e390fff9bb0a9c897 tracked files clean

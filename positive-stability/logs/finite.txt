@@ -1,0 +1,2 @@
+order 5 bound 12 masks 7 visited 4687500 nonstable 3426650 also P 438396 also P2 0 seconds 0.860414
+order 6 bound 6 masks 13 visited 2227758 nonstable 1627795 also P 211386 also P2 0 seconds 1.22292

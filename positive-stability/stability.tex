@@ -1,0 +1,471 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\adj}{adj}
+\newcommand{\PP}{P^2}
+\title[Positive stability of $P^2$-matrices]{Positive stability of $P^2$-matrices through order six}
+% Add approved authorship and contact details here before depositing.
+\date{December 31, 2026}
+\subjclass[2020]{15A18, 15A15, 15B48}
+\keywords{Positive stability, principal minor, $P$-matrix, spectral sector, diagonal scaling}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Hershkowitz and Keller asked whether a real square matrix $A$ is positively stable if every nonempty principal minor of both $A$ and $A^2$ is positive. We prove this through order six. In every order the two coefficient tests bound the number of eigenvalues in the closed left half-plane strictly below two thirds of the order. The individual principal-minor conditions force this number to be divisible by four. The latter proof combines the coordinatewise median of three vectors with a parity calculation on a subdivided box. We also show that deleting any one principal index preserves this count, prove stability for Hessenberg matrices and obtain sharp sector bounds for rank-two changes to a scalar matrix. Lean~4 verifies the main theorems. In order seven we reduce stability to the sign of the second Hurwitz determinant and exclude the diagonalizable case with only three distinct eigenvalues. The unrestricted question remains open here for orders seven and higher.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+Write $A[S]$ for the principal submatrix on $S$, and $A_{\hat\imath}$ for the result of deleting row and column $i$. A real matrix is $P$ if $\det A[S]>0$ for every nonempty $S$. It is $\PP$ if both $A$ and its ordinary square are $P$. In particular
+\[
+ (A^2)[S]=A[S]^2+A[S,S^c]A[S^c,S].
+\]
+Positive stability means $\Re z>0$ for every complex eigenvalue $z$. It concerns the spectrum, whereas positive definiteness concerns a quadratic form. For example an upper triangular shear with unit diagonal and upper entry $3$ is $\PP$ and has an indefinite quadratic form.
+
+Question 6.2 of Hershkowitz and Keller \cite{HK}, catalogued as MF-31 \cite{NLA}, asks whether $\PP$ implies positive stability. Put
+\[
+ p_A(x)=\det(xI+A)=\sum_{k=0}^n e_k(A)x^{n-k},\qquad
+ e_k(A)=\sum_{|S|=k}\det A[S].
+\]
+The formula follows by multilinearity, with empty determinant one. Thus a $P$-matrix has only positive real eigenvalues among its real spectrum. A $Q$-matrix requires only $e_k>0$. For $n\ge2$, the imaginary parts of the terms of $p_A(x)$ cannot sum to zero for $0<\arg x\le\pi/n$ since the linear term contributes strictly. Conjugation and positivity on $[0,\infty)$ give Kellogg's bound $|\arg z|<\pi-\pi/n$ \cite{Kellogg}. Applied also to the square it precludes instability through order three, as in \cite{HK}. Indeed, an unstable angle must satisfy
+\[
+ \pi/2+\pi/(2n)<|\arg z|<\pi-\pi/n.
+\]
+Order one is immediate. Already in order four the list $3/4,3/4,\exp(\pm 2\pi\ii/3)$ of \cite[Lemma 6.7]{HK} passes both $Q$ tests. The four coefficients after the leading one are $(8,1,15,9)/16$ and $(32,49,207,81)/256$, respectively. See also the discussion of $Q$ spectra in \cite{GV}.
+
+\begin{theorem}\label{main}
+Every real $\PP$-matrix of order at most six is positively stable.
+\end{theorem}
+In particular no real similarity, even with a defective repeated eigenvalue, realizes the preceding unstable list under both $P$ conditions. We use no sign symmetry. Such symmetry would constrain products of transposed minors individually, as in Carlson's theorem \cite{Carlson}. Here we use positivity of their sums for the square.
+
+\begin{theorem}\label{delete}
+For a real matrix $A$ write $N(A)$ for its number of eigenvalues with nonpositive real part, counted with algebraic multiplicity. If $A$ is $\PP$, then $N(A)=N(A_{\hat\imath})$ for every index $i$. In particular $A$ is positively stable if and only if $A_{\hat\imath}$ is positively stable.
+\end{theorem}
+Consequently a single chain of $\PP$ blocks obtained by deleting one index at each step suffices if it reaches order six, or indeed if the last deletion gives any stable matrix. The published nested $\PP$ condition of Kushel \cite[Theorem 14]{Kushel} follows. We distinguish it from the $Q^2$ chain in the preprint \cite[Theorem 6]{Kpre}. Our proof is independent of both versions.
+
+\begin{theorem}\label{rank}
+Suppose $\rk(A-rI)\le2$ for some real $r$. If $A$ is $P$, then every eigenvalue satisfies $|\arg z|<2\pi/3$. If $A$ is $\PP$, then $|\arg z|<\pi/3$. Both bounds are best possible, even in order three.
+\end{theorem}
+The stability assertion alone extends to rank three by Theorem~\ref{four-div}. The geometric multiplicity of $r$ is at least $n-3$. If $r$ occurs it is positive, so $N(A)\le3$, forcing $N(A)=0$. Theorem~\ref{rank} permits oblique eigenspaces. Its proof uses a balanced configuration for a quadratic form of signature $(2,2)$. Section~\ref{limits} tests stronger stability claims.
+
+\input{angular}
+\input{parity}
+\input{correction}
+\section{A single deletion}
+\begin{proof}[Proof of Theorem~\ref{delete}]
+Let $p=p_A$ and $q=p_{A_{\hat\imath}}$. For real $y$,
+\[
+ |p(\ii y)|^2=\det(A^2+y^2I)>0.
+\]
+Cramer's rule gives $q(\ii y)/p(\ii y)=((A+\ii yI)^{-1})_{ii}$. Multiplying the inverse by $\ii y$ and rationalizing gives $(y^2I+\ii y A)(A^2+y^2I)^{-1}$. In particular for $y\ne0$,
+\begin{equation}\label{cofactor}
+ \Re\big(\ii y q(\ii y)\overline{p(\ii y)}\big)
+ =y^2\det((A^2+y^2I)_{\hat\imath})>0.
+\end{equation}
+Consider the monic segment $(1-t)p+t(x+1)q$, $0\le t\le1$. Its constant term is positive. A zero at $\ii y$, $y\ne0$, would require $t>0$ and
+$\ii y q(\ii y)/p(\ii y)=-((1-t)/t)\ii y/(1+\ii y)$, whose real part is nonpositive. This contradicts \eqref{cofactor}. The number in the right half-plane is therefore constant. To see this without a continuous labelling of the roots, consider the space of parameters equipped with ordered lists of all roots, including multiplicity. This is compact since the monic coefficients are bounded, giving a common Cauchy root bound, and equality with the product of the linear factors is closed. Projection onto the parameter interval is a closed continuous surjection, hence a quotient map. The number of coordinates in the right half-plane is locally constant on the list space and independent of the ordering. It descends to a continuous integer-valued function on the interval. The extra root at the second endpoint is $-1$. The roots of $p$ are negatives of eigenvalues, giving the assertion.
+\end{proof}
+
+\begin{corollary}\label{mix}
+For any weights $w_i\ge0$ with $\sum_i w_i=1$, put $q_w=\sum_i w_i p_{A_{\hat\imath}}$. If $A$ is $\PP$, then $q_w$ has exactly $N(A)$ roots in the closed right half-plane, counted with algebraic multiplicity. In particular one can use $p_A'/n$ for $n\ge1$.
+\end{corollary}
+\begin{proof}
+The cofactor inequality \eqref{cofactor} is linear in $q$ over the reals. Its strict sign, the positive constant term and monicity persist under averaging. Use the same segment with $q_w$. For equal weights differentiate the determinant one column at a time to obtain $p_A'=\sum_i p_{A_{\hat\imath}}$.
+\end{proof}
+
+\begin{corollary}\label{single-row}
+Replace row $i$ of a $\PP$-matrix $A$ by $t A_{i,:}+u e_i^{\mathsf T}$ with
+$t>0$ and $u\ge0$. If $t\le1$ or $u=0$, this preserves $N(A)$.
+\end{corollary}
+\begin{proof}
+The new polynomial is $tp+((1-t)x+u)q$ by row linearity. Its constant term is positive. At $x=\ii y$, $y\ne0$, take real inner products with $xq$ if $t\le1$. Both polynomials have positive inner product by \eqref{cofactor}. When $u=0$ use the inner product with $p$ instead. Indeed
+\[
+ 0<\Re(xq\overline p)<|p|^2,
+\]
+since the middle expression sums the terms of $\det(A^2+y^2I)$ using the $i$th diagonal contribution from $y^2I$, leaving a strictly positive sum. Thus the polynomial segment again avoids the imaginary axis.
+\end{proof}
+
+In particular a minimal counterexample would have \emph{every} one-index deletion unstable, and none could be $\PP$. Inversion gives the same restriction on $A^{-1}$ by the complementary-minor identity $\det A^{-1}[S]=\det A[S^c]/\det A$ (apply block elimination also to $A^2$). One cannot automatically repeat the deletion, as Section~\ref{limits} shows.
+
+\begin{theorem}\label{hess}
+Let $A$ be a real $P$-matrix of order $n\ge1$. Suppose the restriction of $A^2$ to the first $n-1$ indices is $P$. If
+\begin{equation}\label{pattern}
+ A_{ik}A_{kj}=0\quad\text{whenever }i,j\le k-2,
+\end{equation}
+then $A$ is positively stable. In particular every $\PP$-matrix in upper or lower Hessenberg form is positively stable.
+\end{theorem}
+\begin{proof}
+First observe that the proof of Theorem~\ref{delete} at a fixed $i$ only requires $A$ to be $P$ and $(A^2)_{\hat\imath}$ to be $P$. Indeed \eqref{cofactor} is a polynomial identity in $y$ even without invertibility, since the derivation works for all sufficiently large $y$. Positivity of its right side forces $p(\ii y)\ne0$ for $y\ne0$, which suffices for the same segment argument.
+
+For $n=1$ use the positive diagonal. Otherwise take $B=A_{\hat n}$. The local equivalence reduces stability of $A$ to stability of $B$. For $i,j\le n-2$,
+\[
+ (B^2)_{ij}=(A^2)_{ij}-A_{in}A_{nj}=(A^2)_{ij}.
+\]
+Hence the first $n-2$ indices of $B^2$ give a $P$-matrix. The condition \eqref{pattern} is inherited by $B$, so induction applies.
+\end{proof}
+
+The distinction between the two square tests already matters for
+\[
+ A=\begin{pmatrix}2&1&3\\-2&1&2\\0&1&3\end{pmatrix}.
+\]
+Its principal minors in size and lexicographic order are $(2,1,3,4,6,1,2)$ and those of $A^2$ are $(2,1,11,38,56,3,4)$. The leading pair $B$ has
+$B^2=\left(\begin{smallmatrix}2&3\\-6&-1\end{smallmatrix}\right)$. Only its first diagonal entry is needed for the next step.
+
+For each $k$, the condition allows either row $k$ or column $k$ to vanish on indices $1,\ldots,k-2$. The choice may vary with $k$. Simultaneously permuting the axes preserves all the hypotheses concerning principal minors and the spectrum, so the result applies whenever such an ordering exists. In particular the unstable Toeplitz Hessenberg examples of Holtz \cite{Holtz} cannot satisfy both $P$ tests. A general Hessenberg reduction by similarity can change the principal minors, so this argument cannot be applied to an arbitrary matrix by reduction alone.
+
+\input{quintic}
+\input{circulant}
+\input{symmetry}
+\input{ternary}
+\input{affine}
+\input{conditional}
+\input{seven-trace}
+\input{seven}
+\input{complexq}
+\section{From an unstable quartic to four directed triangles}
+We give an independent proof in order four using only the single-deletion test and local inequalities.
+Suppose henceforth in this section and the next that $A$ is an unstable $\PP$-matrix of order four. Write
+\[
+ p=x^4+a x^3+b x^2+c x+d,\qquad q=x^3+u x^2+v x+w
+\]
+for $A$ and any deletion. All coefficients are positive. By Theorem~\ref{delete} the cubic has a root of nonnegative real part. Equation~\eqref{cofactor} excludes imaginary roots and positivity excludes nonnegative real roots. Factoring $q$ with roots $-h,\alpha\pm\ii\beta$ therefore gives
+\begin{equation}\label{bad}
+ uv-w=-2\alpha((h-\alpha)^2+\beta^2)<0.
+\end{equation}
+Here is a purely algebraic route, used in the formal order-four proof. A root of $p$ with nonnegative real part has nonzero imaginary part. Factoring off its conjugate pair yields
+$p=(x^2-Ux+R)(x^2+Px+Q)$ where $U\ge0$ and $P=a+U$. Expansion gives
+\[
+ H=abc-c^2-a^2d=-PU\big((R-Q)^2+ac\big)\le0.
+\]
+Dividing \eqref{cofactor} by $t=y^2$ gives
+$(t-v)(t^2-bt+d)+(w-ut)(c-at)>0$ for $t>0$. At $t=c/a$ the quadratic factor equals $-H/a^2\ge0$, so $c/a>v$. At $t=v$ we obtain \eqref{bad}.
+
+Reset notation. Write $x_{ij}=A_{ij}$, let $a,b,c,d$ be the four diagonal entries in label order, and set
+\[
+ p_{ij}=x_{ij}x_{ji},\qquad m_{ij}=x_{ii}x_{jj}-p_{ij}>0,\qquad s=a+b.
+\]
+In face $123$ choose the greater of the two directed products $x_{12}x_{23}x_{31}$ and $x_{13}x_{32}x_{21}$, writing the values as $U\ge V$. Expanding \eqref{bad} gives
+\begin{align}
+ U+V&>2abc+s m_{12}+(a+c)m_{13}+(b+c)m_{23},\label{triangle}\\
+ UV&=p_{12}p_{13}p_{23}.\nonumber
+\end{align}
+In particular $U>abc$. The same conventions apply on every face after relabelling.
+
+\begin{lemma}\label{negative}
+The greater product is unique. If $p_{13}=-u<0$, then
+\[
+ U>\max(au,cu),\qquad U>2abc+s m_{12}+ac(a+c).
+\]
+\end{lemma}
+\begin{proof}
+If $V\le0$ the assertions follow from \eqref{triangle}. If all three edge products are positive, $UV<(abc)^2<U^2$. Otherwise with $V>0$ exactly two are negative. Relabel so that one is $p_{13}=-u$. If $p_{23}=-w<0$, then $UV<abuw$ and $U+V>au+bw$. Hence $(U-au)(V-au)<0$, so $V<au<U$. Subtracting $V$ in \eqref{triangle} leaves even the additional term $cu$ beyond the second lower bound. If instead $p_{12}=-w<0$, use $UV<bcuw$ and $U+V>cu+bw$ to get $V<cu<U$. This time subtraction leaves the additional term $au$. These cases include every possibility since a zero edge product forces $V=0$.
+\end{proof}
+
+Orient each face by its greater product. Call an edge \emph{opposite} if the two incident faces traverse it in opposite directions.
+
+\begin{lemma}\label{opp}
+Every opposite edge has negative edge product.
+\end{lemma}
+\begin{proof}
+Let the two greater products be $U=x_{12}x_{23}x_{31}$ and $W=x_{21}x_{14}x_{42}$. Thus $p_{12}\ne0$. Suppose $p_{12}>0$. Put $X=\det A[12,34]\det A[34,12]$, with digits denoting ordered lists. Cauchy--Binet, grouping the terms meeting $12$ in one index by the outside index $k$, gives
+\[
+ \det((A^2)[12])=m_{12}^2+X+
+ \sum_{k=3,4}\big(m_{12}(m_{1k}+m_{2k})-s\det A[12k]\big).
+\]
+Indeed the two terms for $k$ are the products of transposed minors on $12,1k$ and $12,2k$, and expanding them yields the indicated summand. By \eqref{bad},
+$s\det A[12k]>s^2(m_{12}+m_{1k}+m_{2k})$.
+Since $s^2>ab>m_{12}$, each summand is below $-m_{12}^2$. Thus $X>m_{12}^2$.
+
+But $Z=UW/p_{12}>abcd$ and direct multiplication gives
+\[
+ ZX=-(Z-p_{13}p_{24})(Z-p_{14}p_{23}).
+\]
+Each product subtracted from $Z$ is smaller than $Z$. This is immediate for nonpositive products or two positive factors. For two negative factors use Lemma~\ref{negative} to obtain $U>a|p_{13}|$, $W>b|p_{24}|$ for the first product or $U>b|p_{23}|$, $W>a|p_{14}|$ for the second. In either case divide by $p_{12}<ab$. Hence $X<0$, a contradiction.
+\end{proof}
+
+\section{Compatibility at the shared edges}
+\begin{proof}[Conclusion in order four]
+Orient a tetrahedron by the face cycles $123$, $134$, $142$, $243$. Each face has a sign according to agreement with its reference cycle. An edge is opposite exactly when the incident signs agree.
+
+If all signs agree, multiplying the four greater products gives the product of all twelve directed entries. The four lesser products have the same product, impossible since $U>|V|$ on every face. In a three-to-one split, relabel so the cycles are $123,134,142,234$ (exchange two labels if needed). The products on the first three multiply to the product on the last times $p_{12}p_{13}p_{14}$. Each of these three edge products is negative by Lemma~\ref{opp}, also impossible.
+
+In the remaining two-to-two split, the two opposite edges form a perfect matching. Select the larger diagonal, breaking ties arbitrarily, in each matched pair. Their joining edge is traversed twice in the same direction. Label its tail $1$ and head $2$ and their partners $3,4$, respectively. Thus
+\[
+ a\ge c,\quad b\ge d,\quad p_{13}=-u<0,\quad p_{24}=-v<0.
+\]
+The greater products are $U=x_{12}x_{23}x_{31}$ and $W=x_{12}x_{24}x_{41}$. By Lemma~\ref{negative},
+\begin{align*}
+ U&>2abc+s m_{12}+ac(a+c)>ac(s+d),\\
+ W&>2abd+s m_{12}+bd(b+d)>bd(s+c).
+\end{align*}
+Set $D_i=(A^2)_{ii}$, $z_1=D_1/(a(s+d))$ and $z_2=D_2/(b(s+c))$. Since $0<D_1\le a(s+d)-u$ and $0<D_2\le b(s+c)-v$, both $z_i$ lie in $(0,1)$. The two off-diagonal entries satisfy
+\begin{align*}
+ X=\frac{(A^2)_{12}}{x_{12}}
+ &=s-\frac{u p_{23}}U-\frac{v p_{14}}W
+ >s-\frac{bu}{a(s+d)}-\frac{av}{b(s+c)}
+ \ge b z_1+a z_2\ge s z_1z_2,\\
+ Y=(A^2)_{21}x_{12}
+ &=s p_{12}+U+W>ab(s+2c+2d)>\frac{ab(s+c)(s+d)}s .
+\end{align*}
+For the first line use $p_{23}<bc$ and $p_{14}<ad$, also valid if either is negative. The second uses $s(c+d)>cd$. It follows that $XY>D_1D_2$, contrary to $\det((A^2)[12])>0$.
+\end{proof}
+
+\section{Reduction of the sector problem to a selection inequality}
+Let $q(X)=\det X$ on real two-by-two matrices, with polarization $[X,Y]=(q(X+Y)-q(X)-q(Y))/2$. We will prove the following finite selection lemma.
+
+\begin{lemma}\label{cut}
+Suppose $q(M_i)=0$, $\sum_i M_i=I_2$ and $\sum_i\ell_i=2a$ for finitely many matrices $M_i$ and real numbers $\ell_i$. If
+\begin{equation}\label{constraints}
+ 0<a\le1/2,\qquad a^2\le D\le a,\qquad D-a^2\le 3(a-D)^2,
+\end{equation}
+there exists a subset $S$ with
+\[
+ D-\sum_{i\in S}\ell_i+q\left(\sum_{i\in S}M_i\right)\le0.
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{rank} assuming Lemma~\ref{cut}]
+For the first bound orders at most two follow from trace and determinant. Otherwise $r$ is an eigenvalue, so $r>0$. Write $A=rI+UV$ with $U$ of size $n\times2$ and $V$ of size $2\times n$. Suppose a nonreal eigenvalue $z=x+\ii y$ has $x\le0$ and $y^2\le3x^2$. Put $W_i=V_{:,i}U_{i,:}$ and $C=\sum_i W_i=VU$. The eigenvalue $z-r\ne0$ of $UV$ is an eigenvalue of $VU$ by applying $V$ to an eigenvector. Conjugation then gives
+\[
+ \delta=\det C=(r-x)^2+y^2,\qquad \tr C=2(x-r).
+\]
+Take $M_i=C^{-1}W_i$, $\ell_i=-r\tr W_i/\delta$, $D=r^2/\delta$ and $a=r(r-x)/\delta$. By the identity $\det(I+XY)=\det(I+YX)$, obtained by eliminating either diagonal block in $\left(\begin{smallmatrix}I&X\\-Y&I\end{smallmatrix}\right)$,
+\begin{equation}\label{rankreduce}
+ 0<\frac{r^{2-|S|}}{\delta}\det A[S]
+ =D-\sum_{i\in S}\ell_i+q\left(\sum_{i\in S} M_i\right).
+\end{equation}
+This includes the empty set. We have $0<a<1$, $a-D=-rx/\delta\ge0$ and $D-a^2=r^2y^2/\delta^2$. If $a>1/2$, use \eqref{rankreduce} on complements, replacing $a,D,\ell_i$ by $1-a,D+1-2a,\tr M_i-\ell_i$. Both $D-a^2$ and $a-D$ are unchanged. Thus Lemma~\ref{cut} applies and gives a contradiction.
+
+For the second bound, $\rk(A^2-r^2I)\le2$ by factorization. Both $z$ and $z^2$ satisfy the first bound. For $\pi/3\le|\arg z|<2\pi/3$, the principal argument of $z^2$ has absolute value at least $2\pi/3$, which is impossible.
+
+For sharpness let $T$ be the three-cycle permutation matrix and $t>0$. Use
+\[
+ F_t=tI+T,\qquad G_t=(t+2)I+2T-T^2.
+\]
+Each differs from its row sum times $I$ by rank at most two. For $aI+bT+cT^2$ the proper nonempty principal minors are $a$ and $a^2-bc$, and the eigenvalues are $a+b+c$ and $a-(b+c)/2\pm\ii\sqrt3(b-c)/2$ by the cube roots of unity. Since $G_t^2=(t^2+4t)I+(9+4t)T-2tT^2$, these formulas give $F_t$ of class $P$ and $G_t$ of class $\PP$. The modes $t-1/2+\ii\sqrt3/2$ and $t+3/2+3\ii\sqrt3/2$ approach the two boundary rays as $t\downarrow0$.
+\end{proof}
+
+\section{Balancing and a random arc}
+Represent a real two-by-two matrix by two plane vectors $u,w$ via
+\[
+ M=\begin{pmatrix}u_1+w_1&w_2-u_2\\w_2+u_2&u_1-w_1\end{pmatrix},
+ \qquad q(M)=|u|^2-|w|^2.
+\]
+Start with the list in Lemma~\ref{cut}. Merge any two entries with negative pairing, adding their $\ell$ values as well. Each new entry has nonpositive determinant. The process stops with groups $X_i$ having nonnegative pairings for distinct indices. Selecting a group selects all its original indices.
+
+Among tuples $(u_i,w_i)$ realizing the pairings $[X_i,X_j]$, including the diagonal, minimize $L=\sum_i|w_i|$. A minimizer exists since this set is closed and $|u_i|\le|w_i|$ makes sublevel sets bounded. Also $1=q(\sum X_i)\le L^2$. Omit any zero vectors at the minimum, selecting the corresponding groups independently with probability $s$ below. They pair to zero with every group, so omitting them leaves all subset determinants unchanged.
+
+For any real two-by-two matrix $H$, the map generated by
+$\left(\begin{smallmatrix}0&H^T\\H&0\end{smallmatrix}\right)$ preserves the form, as differentiation along the exponential shows. Differentiating $L$ at zero gives $\sum_i w_i^T H u_i/|w_i|=0$. Therefore
+\[
+ p_i=|w_i|/L,\quad c_i=u_i/|w_i|,\quad d_i=w_i/|w_i|,\qquad
+ \sum_i p_i c_i d_i^T=0.
+\]
+Here $\sum p_i=1$, $|c_i|\le1$, $|d_i|=1$. Sample $i,j$ independently with probabilities $p_i,p_j$ and put
+\[
+ x=d_i\cdot d_j=\cos t,\qquad v=c_i\cdot c_j,\quad t\in[0,\pi],\qquad
+ T=\E(v-x)=1/L^2\in(0,1].
+\]
+We have $v\ge x$ except possibly when $i=j$, where $x=1$. The squared Frobenius norm of the vanishing cross moment gives $\E(vx)=0$. For every positive integer $k$, $\E\cos(kt)\ge0$ since it is the squared modulus of the mean of $\exp(\ii k\theta_i)$ for angles $\theta_i$ of $d_i$. Hence
+\begin{equation}\label{mom}
+ \E x\ge0,\quad \E x^2\ge1/2,\quad \E x^3\ge0,\quad
+ \E x^4\ge\tfrac34\E x^2,
+\end{equation}
+the last by $x^4-3x^2/4=(\cos(2t)+\cos(4t))/8$.
+
+Choose a uniformly located arc of length $2\pi s$, $0<s\le1/2$, and take the groups whose $d_i$ lie in the arc. Each index is included with probability $s$. The overlap of two arcs gives joint probability $g_s(x)=(s-t/(2\pi))_+$, where the positive part is used. Expanding the quadratic form over ordered pairs gives
+\[
+ \E_{\rm arc} q\left(\sum_{i\in S} M_i\right)=L^2\E[(v-x)g_s(x)].
+\]
+To prove Lemma~\ref{cut}, it suffices to find $s,B$ with
+\begin{equation}\label{target}
+ \E[(v-x)g_s(x)]\le BT,\qquad 2as-B\ge D.
+\end{equation}
+Indeed the expected left side of the subset inequality is then at most $D-2as+B\le0$, and there are only finitely many subsets.
+
+\section{The arc estimates}
+\begin{proof}[Completion of the proof of Lemma~\ref{cut}]
+The constraints \eqref{constraints} imply
+\[
+ D\le f(a)=a+\frac{1-\sqrt{1+12a(1-a)}}6,\qquad D\le4a^2.
+\]
+Indeed solve the quadratic with $D\le a$ and use $0\le a-D\le a$. The function $f$ is convex because the square root is increasing and concave. Use the following parameters, with every finite decimal denoting a rational number.
+\[
+\begin{array}{ccc}
+\toprule
+ a&s&B\\ \midrule
+ (0,.025]&\sqrt a/2&8\pi^2s^3/27\\
+ {}[.025,.07]&.14&.0045\\
+ {}[.07,.10]&.19&.0115\\
+ {}[.10,.28]&.32&.037\\
+ {}[.28,.50]&.44&.44-1/3\\ \bottomrule
+\end{array}
+\]
+The first row gives $2as-B=(1-\pi^2/27)a^{3/2}>4a^2$ using $\pi<22/7$. In the remaining rows check $R=2as-B\ge f(a)$ at each endpoint by $0<1+6(a-R)$ and $(1+6(a-R))^2\le1+12a(1-a)$. Convexity yields the second inequality of \eqref{target} throughout.
+
+\smallskip\noindent\emph{First three rows.}
+In each case $3B\le s$ and
+\begin{equation}\label{short}
+ (1-x)g_s(x)\le B(1+x).
+\end{equation}
+For the first row $g_s>0$ implies $x\ge0$. Use $1-\cos t\le t^2/2$ and maximize $t^2(s-t/(2\pi))/2$ at $4\pi s/3$. For rows two and three set $y=t/2$. On $[0,\pi s]$ we need $\tan^2 y(s-y/\pi)\le B$. The interior maximum satisfies $y+\sin(2y)/4=\pi s$ by differentiation. The left side increases strictly, and the root is below $r=.300,.414$, respectively. Since $r<\pi/4$ the maximum is bounded by $\tan^2 r\sin(2r)/(4\pi)<B$. Both strict comparisons follow using $3.14159<\pi<3.14160$ and the degree-nine Taylor polynomials for sine and cosine with error at most $1/10!$ on $[0,1]$. The rational calculations are recorded in \texttt{checks/arcs.py}.
+
+Put $Q=B+2Bx$. Then $(v-x)(g_s-Q)\le2Bx^2$. For $v\ge x$ and $g_s>Q$ use $v\le1$ and \eqref{short}. If $v\ge x$ and $g_s\le Q$ the sign suffices. If $v<x$ we have $x=1$ and $g_s(1)=s\ge3B$. On averaging, the extra $2B\E x^2$ cancels the negative term in $\E[(v-x)Q]$ since $\E(vx)=0$.
+
+\smallskip\noindent\emph{Fourth row.}
+The quadratic $Q=.071+.159x+.09x^2$ is positive by its discriminant. Its difference with $s-t/(2\pi)$ is
+\[
+ .001+.159x+.09x^2-\arcsin(x)/(2\pi).
+\]
+For $x\le0$ this is at least $.001$ since $1/(2\pi)>.159$. On $[0,.1]$ use $\arcsin(x)\le x/\sqrt{.99}$ and $1/(2\pi\sqrt{.99})<.169$. On $[.1,1)$ the derivative starts positive and the second derivative $.18-x/(2\pi(1-x^2)^{3/2})$ decreases through zero. Thus the continuous difference has its minimum at an endpoint, and its value at $1$ is zero. We have $Q\ge g_s$, with equality where $v<x$. Using \eqref{mom}, $\E(vx)=0$, $v\le1$ and $T\le1$,
+\[
+ \E[(v-x)g_s]\le\E[(v-x)Q]
+ \le .071T-(.159-.09)\E x^2\le .0365T.
+\]
+
+\smallskip\noindent\emph{Last row.}
+Put $a_0=2/\sqrt3$ and $b_0=4(2\pi/3-\sqrt3)/9$, so $0<b_0<1/5$. We claim
+\[
+ \arccos x\ge L_0(x)=2\pi/3-a_0(x+1/2)-b_0 x(x+1/2)^2.
+\]
+For $x=-y\le0$, the function $\arcsin y-y^3/6$ is convex on $[0,1]$ since $\arcsin'' y\ge y$ in the interior. Thus the remainder of $\arcsin y$ above its tangent at $1/2$ is at least $(1+y)(y-1/2)^2/6\ge y(y-1/2)^2/5$. For $x\ge0$ the difference $\arccos x-L_0(x)$ has second derivative $b_0(6x+2)-x/(1-x^2)^{3/2}$. Dividing by $x>0$ shows a single change from positive to negative. Its first derivative starts positive, so again it suffices to check endpoints. The difference vanishes at $1$. Also $L_0(x)\le 2\pi/3+1/\sqrt3+.05<.88\pi$ (separate the two signs of $x$). Hence $g_s\le s-L_0/(2\pi)$ with equality at $1$.
+
+We have
+\begin{align*}
+ \E[(v-x)(x+1/2)]&\le -(1-\E v)/2,\\
+ \E[(v-x)x(x+1/2)^2]&\le1-\E v+\tfrac34\E x^2-\E x^4\le1-\E v .
+\end{align*}
+The first follows from \eqref{mom} and $\E(vx)=0$. For the second expand, use $(v-1)x^3\le1-v$ and $vx^2\le x^2$, and apply \eqref{mom}. Since $b_0<a_0/2$, the two correction terms together have nonpositive expectation. This gives $\E[(v-x)g_s]\le(s-1/3)T$, completing \eqref{target}.
+\end{proof}
+
+\section{Limits of diagonal scaling and further deletion}\label{limits}
+Here $D$-stability means positive stability of $DA$ for \emph{every} positive diagonal matrix $D$.
+
+\begin{theorem}\label{d}
+Every real $\PP$-matrix through order three is $D$-stable. In order four the implication fails for
+\[
+ F=\begin{pmatrix}
+27&28&-27&-27\\-9&27&27&27\\26&-26&27&26\\-9&26&27&28
+\end{pmatrix},\qquad D=\operatorname{diag}(1,4,3,4000).
+\]
+\end{theorem}
+\begin{proof}
+Row scaling by positive factors preserves $P$, which suffices through order two. In order three put $a_i=A_{ii}$, $m_i=(\adj A)_{ii}$, $a=\sum a_i$, $b=\sum m_i$, $c=\det A$. Expansion gives
+\[
+ (A^2)_{ii}=aa_i-b+m_i,\qquad \tr(A^2)=a^2-2b.
+\]
+Comparing the two gives $b<a(a-a_i)$. Apply the first identity to $\adj A$ using $\adj(\adj A)=cA$ to get $0<(\adj(A^2))_{ii}=bm_i-c(a-a_i)$. Thus $am_i>c$, and weighting by $a_i/a$ yields $\sum a_i m_i>c$. This last inequality persists under positive row scaling since both sides acquire the determinant of the scaling. For the scaled coefficients it implies $ab>c$. A cubic with positive coefficients and $ab>c$ has no root with nonnegative real part by the factorization in \eqref{bad}, including $\alpha=0$.
+
+For $F$ the minimum principal minors in increasing orders are
+\[
+ \begin{array}{c|rrrr}
+ F&27&54&1458&78219\\
+ F^2&18&2457&15309&6118211961
+ \end{array}
+\]
+by enumeration. Hence $F$ is stable by Theorem~\ref{main}. On the other hand
+\[
+ p_{DF}(x)=x^4+112216x^3+3589389x^2+117392796x+3754512000.
+\]
+For $p_{DF}(x+t)$ take $H(t)=abc-c^2-a^2d$ in descending coefficient order after the leading one. Then
+\[
+ H(0)=-7935507109846512,\qquad H(1)=6209748109070070084.
+\]
+At a zero $0<t<1$ all coefficients are positive and $x=\ii\sqrt{c/a}$ solves the shifted polynomial by substitution. Thus $DF$ has an eigenvalue with real part $-t<0$.
+\end{proof}
+
+\begin{theorem}\label{two}
+A stable real $\PP$-matrix can have an unstable principal submatrix two orders smaller. The least possible ambient order is five. An example is
+\[
+ G=\begin{pmatrix}
+3&-20&1&3&-8\\0&4&6&-3&-16\\-6&1&6&-16&2\\
+18&7&-1&46&-12\\0&-7&-17&9&46
+\end{pmatrix}.
+\]
+\end{theorem}
+\begin{proof}
+Write $B=G_{\hat 3}$. The minima by size are
+\[
+\begin{array}{c|rrrrr}
+G&3&12&216&1104&10074\\
+G^2&18&694&834858&3149460&101485476\\
+B&3&12&216&2142&\\
+B^2&63&3339&1260468&4588164&
+\end{array}
+\]
+so Theorems~\ref{main} and~\ref{delete} give stability. The leading triple has polynomial $x^3+13x^2+54x+798$. For its translate by $t$, the value of $ab-c$ changes from $-96$ to $462$ between zero and one. At a zero the translated polynomial factors as $(x+a)(x^2+b)$, so the original block has an eigenvalue with strictly negative real part. In lower ambient orders the remaining block has order at most two and inherits $P$, which suffices.
+\end{proof}
+
+\input{limits-extra}
+\section{Verification and scope}
+The accompanying project uses Lean~4 with mathlib and Tau Ceti. The main declarations are listed here.
+\begin{center}\footnotesize\begin{tabular}{ll}\toprule Result & Declaration in \texttt{MF31}\\\midrule
+Theorem~\ref{main}&\texttt{stability\_through\_six}\\
+Theorem~\ref{pair-count}&\texttt{Angular.matrix\_Q\_count}\\
+Lemma~\ref{boxlemma}&\texttt{Cube.no\_witness}\\
+Theorem~\ref{four-div}&\texttt{Cube.four\_dvd\_badCount}\\
+Theorem~\ref{few}&\texttt{stable\_of\_few}\\
+Theorem~\ref{gap}&\texttt{Five.dichotomyQ}, \texttt{Five.dichotomy}\\
+Theorem~\ref{thm:circ5}&\texttt{Circ.stable\_circulant\_five}\\
+Theorem~\ref{delete}&\texttt{count\_delete}, \texttt{stable\_iff\_delete}\\
+Corollary~\ref{single-row}&\texttt{count\_row}, \texttt{stable\_iff\_row}\\
+Theorem~\ref{hess}&\texttt{stable\_stair\_aux}, \texttt{stable\_hessenberg}\\
+Corollary~\ref{mix}&\texttt{count\_mix}, \texttt{count\_derivative}\\
+Theorem~\ref{rank}&\texttt{sector\_single}, \texttt{sector\_double}\\
+Theorem~\ref{d}&\texttt{d\_small}, \texttt{Examples.failure\_D}\\
+Theorems~\ref{affine}, \ref{support}&\texttt{median\_path}, \texttt{Principal.triangle}\\
+Corollary~\ref{cycle-ineq}&\texttt{Principal.cycle}\\
+Theorem~\ref{cond-thm}&\texttt{Conditional.through\_all\_lt}\\
+Theorem~\ref{seven-ratio}&\texttt{Conditional.seven\_ratio}\\
+Theorem~\ref{seven-trace}&\texttt{Conditional.seven\_trace\_gap}\\
+Theorem~\ref{thm:seven-all-repeated}&\texttt{seven\_all\_repeated}\\
+Theorem~\ref{thm:seven-cubic}&\texttt{stable\_seven\_cubic}\\
+Theorem~\ref{thm:graph}&\texttt{SevenGraph.impossible}\\
+Corollary~\ref{cor:seven-repeated}&\texttt{seven\_repeated}\\
+Theorem~\ref{complexq-thm}&\texttt{ComplexQ.counterexample}\\
+Theorem~\ref{symfamily}&\texttt{stability\_commuting\_involutions}\\
+Theorem~\ref{cyclic}&\texttt{opposed\_cube}, \texttt{cube\_rigidity}\\
+Corollary~\ref{cubiclaws}&\texttt{blend\_cube\_injective}, \texttt{cubic\_sector}\\
+Theorem~\ref{two}&\texttt{Examples.two\_delete}\\\bottomrule
+\end{tabular}\end{center}
+Lean expresses sectors by inequalities on the real and imaginary parts. It checks sharpness via \texttt{MF31.Sharp} and the rank-three result via \texttt{stability\_rank\_three}. The polynomial segment proof adapts lemmas of Houlberg \cite{FOWT}. The arc proof uses certified scalar bounds and finite sums. In Theorems~\ref{d} and \ref{two}, Lean checks the general small-order scaling theorem and the explicit witnesses. Minimality in Theorem~\ref{two} is the immediate order-two observation above. For each of $F,G,B$ and its square the code checks every strict sign. Two separate programs recompute the tables by permutation expansion and Berkowitz determinants.
+
+Numerical searches over invariant planes, prescribed spectra and cyclic families supplied no counterexample to MF-31. For small dense matrices we differentiated a recursion by shifted Schur complements, following the principal-minor algorithm of Griffin and Tsatsomeros \cite{GT}. We used direct cofactor derivatives in a separate constrained search. The examples in Section~\ref{limits} came from optimizing a polynomial instability test together with the two sets of principal-minor constraints and then rounding. The exact checks dispense with any reliance on the quality of the numerical optima.
+
+The interpretation of Corollary~\ref{cycle-ineq} via leading coefficients is a hand calculation. Lean verifies the coefficient inequality itself.
+
+The remaining difficulty is to exclude an even positive number of unstable pairs or to realize them with all strict inequalities. In the box proof a second pair can make $W+sI$ singular. In order seven any counterexample would have exactly two such pairs, and all its one-index deletions would have exactly four unstable eigenvalues and fail the square test.
+
+\section*{Declaration of AI assistance}
+GPT-6, used through OpenAI Codex, generated the mathematical arguments, the manuscript, the Lean formalization and the computational experiments. Separate Codex agents reviewed the mathematics and the formal statements. The work has not undergone independent human peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Carlson} D. Carlson, A class of positive stable matrices, J. Res. Nat. Bur. Standards Sect. B \textbf{78B} (1974), 1--2.
+\bibitem{EF} A. Eremenko and A. Fryntov, Remarks on the Obrechkoff inequality, \href{https://arxiv.org/abs/1409.4849}{Proc. Amer. Math. Soc. \textbf{144} (2016), 703--707}.
+\bibitem{FP} M. Fiedler and V. Pt\'ak, On matrices with non-positive off-diagonal elements and positive principal minors, \href{https://dml.cz/handle/10338.dmlcz/100526}{Czechoslovak Math. J. \textbf{12} (1962), 382--400}.
+\bibitem{GV} L. Gonz\'alez-Vega, On the eigenvalues of $QM$-matrices and $Q^{1,2}$-matrices, \href{https://www.ugr.es/~eaca2026/EACA2026_proceedings.pdf\#page=151}{Proceedings of XIX EACA} (2026), 151--156.
+\bibitem{GT} K. Griffin and M. J. Tsatsomeros, Principal minors, Part I: A method for computing all the principal minors of a matrix, \href{https://doi.org/10.1016/j.laa.2006.04.008}{Linear Algebra Appl. \textbf{419} (2006), 107--124}.
+\bibitem{HK} D. Hershkowitz and N. Keller, Positivity of principal minors, sign symmetry and stability, \href{https://doi.org/10.1016/S0024-3795(02)00547-5}{Linear Algebra Appl. \textbf{364} (2003), 105--124}.
+\bibitem{Holtz} O. Holtz, Not all GKK $\tau$-matrices are stable, \href{https://arxiv.org/abs/math/0512586}{arXiv:math/0512586}, Section 2.
+\bibitem{FOWT} A. Houlberg, \href{https://github.com/joangorting/ainders-fowt-rosco-stability-cert/blob/dcc20315ecce6d564c86b578cd337bc444e93bef/lean/FOWTCert/HurwitzRouth.lean}{FOWTCert.HurwitzRouth}, Lean source, revision \texttt{dcc20315ecce}, 2026.
+\bibitem{HJ} D. Hershkowitz and C. R. Johnson, Spectra of matrices with $P$-matrix powers, \href{https://doi.org/10.1016/0024-3795(86)90283-1}{Linear Algebra Appl. \textbf{80} (1986), 159--171}.
+\bibitem{JST} C. R. Johnson, R. L. Smith and M. J. Tsatsomeros, \href{https://doi.org/10.1017/9781108778619.005}{Matrix Positivity}, Cambridge University Press, 2020, Chapter~4, 55--89.
+\bibitem{Kellogg} R. B. Kellogg, On complex eigenvalues of $M$ and $P$ matrices, Numer. Math. \textbf{19} (1972), 170--175.
+\bibitem{Kushel} O. Y. Kushel, On the positive stability of $P^2$-matrices, \href{https://doi.org/10.1016/j.laa.2016.04.002}{Linear Algebra Appl. \textbf{503} (2016), 190--214}.
+\bibitem{Kpre} O. Y. Kushel, On the positive stability of $P^2$-matrices, \href{https://arxiv.org/abs/1403.5099v2}{arXiv:1403.5099v2}.
+\bibitem{NLA} OpenProblemsInNLA, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-31/README.md}{MF-31, positive stability of $P^2$-matrices}, accessed December 31, 2026.
+\end{thebibliography}
+\end{document}
+

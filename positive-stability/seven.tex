@@ -1,0 +1,47 @@
+\section{A constraint from small second minors in order seven}
+Corollary~\ref{angular-seven} restricts the spectrum in the first order
+left open by Theorem~\ref{main}. The examples proving sharpness of the
+coefficient bound suggest testing two copies of a conjugate pair together
+with three copies of a positive scalar. We give an obstruction for this
+problem that uses information beyond the spectrum.
+
+\input{seven-rows}
+
+\subsection{Changing signs}
+\begin{theorem}\label{thm:graph}
+Let $A$ be a real $P$-matrix of order seven. Suppose that $r,d>0$,
+$\tr A\le r+2d$, $A_{ii}>d$ for all $i$, and $e_2(A)\le 3d^2$.
+Then $\rk(A-rI)>4$.
+\end{theorem}
+\begin{proof}
+Write $a_i=A_{ii}$ and $m_{ij}=a_i a_j-A_{ij}A_{ji}$, including
+$m_{ii}=0$. Since $\sum_{i,j}m_{ij}\le6d^2$, there is a $k$ with
+$\sum_j m_{kj}<d^2$. For each $i$ we have
+$A_{ki}A_{ik}=a_k a_i-m_{ki}>0$. Conjugate by the diagonal matrix
+with entries $\operatorname{sgn}(A_{ki})$. This preserves principal
+minors and the rank in question and makes row and column $k$ strictly
+positive. Retain the notation $A$.
+
+We claim that at least one of $A_{ij},A_{ji}$ is positive for every
+pair. Otherwise $i,j,k$ are distinct and expansion gives
+\begin{align*}
+ 0<\det A[\{i,j,k\}]={}&-a_i a_j a_k+a_j m_{ki}+a_i m_{kj}
+      -a_k A_{ij}A_{ji}\\
+ &+A_{ij}A_{jk}A_{ki}+A_{ji}A_{ik}A_{kj}.
+\end{align*}
+The product terms following the two minors are nonpositive. But
+\[
+ \frac{m_{ki}}{a_k a_i}+\frac{m_{kj}}{a_k a_j}
+ \le\frac{m_{ki}+m_{kj}}{d^2}<1,
+\]
+a contradiction. Each nonpositive entry now costs a distinct unordered
+pair with $m_{ij}\ge a_i a_j>d^2$. There can be at most two.
+Choose a set $J$ of five strictly positive rows. Its two omitted
+diagonal entries sum to more than $2d$, so $\sum_{i\in J}a_i<r$.
+Lemma~\ref{lem:five-rows} proves the claim.
+\end{proof}
+
+\input{seven-repeated}
+\input{seven-balance}
+\input{seven-all-pairs}
+\input{seven-cubic}

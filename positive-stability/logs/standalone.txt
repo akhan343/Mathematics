@@ -1,0 +1,211 @@
+✔ [7311/7367] Built MF31.Defs (910ms)
+✔ [7313/7367] Built MF31.Form (1.1s)
+✔ [7315/7367] Built MF31.Cycle (2.6s)
+✔ [7317/7367] Built MF31.Spectral (2.9s)
+✔ [7319/7367] Built MF31.ArcShort (3.4s)
+✔ [7320/7367] Built MF31.Balance (2.5s)
+✔ [7323/7367] Built MF31.Sharp (3.4s)
+✔ [7325/7367] Built MF31.ArcIntegral (3.4s)
+✔ [7327/7367] Built MF31.Homotopy (4.8s)
+✔ [7329/7367] Built MF31.Merge (1.8s)
+✔ [7331/7367] Built MF31.Edges (2.5s)
+✔ [7333/7367] Built MF31.Small (2.4s)
+✔ [7335/7367] Built MF31.Moments (2.2s)
+✔ [7337/7367] Built MF31.Rank (3.5s)
+✔ [7339/7367] Built MF31.Deletion (2.4s)
+✔ [7341/7367] Built MF31.Local (1.6s)
+✔ [7343/7367] Built MF31.Orient (1.1s)
+✔ [7345/7367] Built MF31.Hessenberg (1.4s)
+✔ [7347/7367] Built MF31.Mixtures (1.5s)
+✔ [7349/7367] Built MF31.ArcLong (5.0s)
+✔ [7351/7367] Built MF31.Four (955ms)
+✔ [7353/7367] Built MF31.ArcBounds (1.5s)
+✔ [7355/7367] Built MF31.Examples (10s)
+✔ [7357/7367] Built MF31.Obstruction (781ms)
+✔ [7359/7367] Built MF31.Scaling (912ms)
+✔ [7361/7367] Built MF31.Dsmall (955ms)
+✔ [7363/7367] Built MF31.TwoDelete (1.1s)
+ℹ [7365/7367] Built MF31 (767ms)
+info: lean/MF31.lean:25:0: 'MF31.stability_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31.lean:26:0: 'MF31.stability_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7367 jobs).
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+TauCeti e0e414ce57522ba17560057ad0d7f2edab91bf0c tracked files clean
+mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8 tracked files clean
+plausible 0d8633efc105d6b15b59a8103614ae0291ee8827 tracked files clean
+LeanSearchClient 146200e1ecbf7397e361475b5c0905adc5fe0670 tracked files clean
+importGraph cf947504529b8e2ee114e852133d13e4ac923e9b tracked files clean
+proofwidgets 197b8bdfd8bbfea6dff6ac04170a710b231c3aaa tracked files clean
+aesop 637fdbb8689a3387a82568b07355231f892144d7 tracked files clean
+Qq ad0c9f87cfe7b41b93446472004724a1646a22f4 tracked files clean
+batteries 87486d547af639cb39c01f0d2f8025aa47d7dde1 tracked files clean
+Cli c830de39b67d5d447d854a4e390fff9bb0a9c897 tracked files clean
+def MF31.Conjecture : Prop :=
+∀ (n : ℕ), 0 < n → ∀ (A : Matrix (Fin n) (Fin n) ℝ), MF31.IsP2 A → MF31.Stable A
+'MF31.stability_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.stability_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.stable_iff_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.stable_iff_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.stable_iff_delete_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.stable_stair_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.stable_stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.stable_hessenberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.sector_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.sector_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.stability_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.Arc.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.Sharp.sharp_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.Sharp.sharp_P2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.d_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.Examples.failure_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.Examples.scaled_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.Examples.two_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MF31.Examples.block_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 481 declarations in 28 project modules.
+'direct_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'direct_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+HK, Lemma 6.7 1 1/2 1/16 15/16 9/16
+HK, Lemma 6.7 2 1/8 49/256 207/256 81/256
+EACA, p. 156 1 655/29 392/29 36720/29 43776
+EACA, p. 156 2 406289/841 25681696/841 353067264/841 1916338176
+Xie X^2, all-minor minima [1272, 48916, 58609, 243049]
+Kushel, order 4 minima in A and A^2 [2, 19, 383, 4500, 75, 5884, 252500, 20250000]
+Kushel, order 3 minima in A and A^2 [2, 19, 900, 105, 8561, 810000]
+Kushel, order 2 minima in A and A^2 [10, 900, 200, 810000]
+Kushel, order 1 minima in A and A^2 [100, 10000]
+Small-arc estimate OK
+Maximum bound OK for arc fraction 7/50
+Maximum bound OK for arc fraction 19/100
+Endpoint OK for arc fraction .14 at 1/40
+Endpoint OK for arc fraction .14 at 7/100
+Endpoint OK for arc fraction .19 at 7/100
+Endpoint OK for arc fraction .19 at 1/10
+Endpoint OK for arc fraction .32 at 1/10
+Endpoint OK for arc fraction .32 at 7/25
+Endpoint OK for arc fraction .44 at 7/25
+Endpoint OK for arc fraction .44 at 1/2
+Polynomial and tangent endpoint checks OK
+F {'1': 27, '2': 27, '3': 27, '4': 28}
+F {'12': 981, '13': 1431, '14': 513, '23': 1431, '24': 54, '34': 54}
+F {'123': 77733, '124': 1467, '134': 1917, '234': 1458}
+F {'1234': 78219}
+F minima [27, 54, 1458, 78219] polynomial [1, 109, 4464, 82575, 78219]
+F^2 {'1': 18, '2': 477, '3': 27, '4': 2431}
+F^2 {'12': 49410, '13': 2009610, '14': 5121, '23': 12879, '24': 2907, '34': 2457}
+F^2 {'123': 6118206858, '124': 54513, '134': 2014713, '234': 15309}
+F^2 {'1234': 6118211961}
+F^2 minima [18, 2457, 15309, 6118211961] polynomial [1, 2953, 2082384, 6120291393, 6118211961]
+G {'1': 3, '2': 4, '3': 6, '4': 46, '5': 46}
+G {'12': 12, '13': 24, '14': 84, '15': 138, '23': 18, '24': 205, '25': 72, '34': 260, '35': 310, '45': 2224}
+G {'123': 798, '124': 1479, '125': 216, '134': 462, '135': 390, '145': 2892, '234': 221, '235': 480, '245': 3450, '345': 10890}
+G {'1234': 5331, '1235': 1104, '1245': 2142, '1345': 14490, '2345': 16202}
+G {'12345': 10074}
+G minima [3, 12, 216, 1104, 10074] polynomial [1, 105, 3347, 21278, 39269, 10074]
+G^2 {'1': 57, '2': 113, '3': 18, '4': 2057, '5': 2086}
+G^2 {'12': 861, '13': 8550, '14': 11577, '15': 146886, '23': 694, '24': 260911, '25': 7110, '34': 214046, '35': 344228, '45': 5817704}
+G^2 {'123': 7884750, '124': 12142941, '125': 1336158, '134': 834858, '135': 3829176, '145': 20434344, '234': 1192633, '235': 1396540, '245': 23525180, '345': 119425558}
+G^2 {'1234': 179523999, '1235': 24373560, '1245': 3149460, '1345': 421584894, '2345': 484713304}
+G^2 {'12345': 101485476}
+G^2 minima [18, 694, 834858, 3149460, 101485476] polynomial [1, 4331, 6812567, 192002138, 1113345217, 101485476]
+G-3 {'1': 3, '2': 4, '3': 46, '4': 46}
+G-3 {'12': 12, '13': 84, '14': 138, '23': 205, '24': 72, '34': 2224}
+G-3 {'123': 1479, '124': 216, '134': 2892, '234': 3450}
+G-3 {'1234': 2142}
+G-3 minima [3, 12, 216, 2142] polynomial [1, 99, 2735, 8037, 2142]
+G-3^2 {'1': 63, '2': 107, '3': 2041, '4': 2120}
+G-3^2 {'12': 3339, '13': 9513, '14': 151056, '23': 240143, '24': 7572, '34': 5481560}
+G-3^2 {'123': 11241981, '124': 1260468, '134': 18003672, '234': 22370508}
+G-3^2 {'1234': 4588164}
+G-3^2 minima [63, 3339, 1260468, 4588164] polynomial [1, 4331, 5893183, 52876629, 4588164]
+DF+0I {'1': 27, '2': 108, '3': 81, '4': 112000}
+DF+0I {'12': 3924, '13': 4293, '14': 2052000, '23': 17172, '24': 864000, '34': 648000}
+DF+0I {'123': 932796, '124': 23472000, '134': 23004000, '234': 69984000}
+DF+0I {'1234': 3754512000}
+DF+0I minima [27, 3924, 932796, 3754512000] polynomial [1, 112216, 3589389, 117392796, 3754512000]
+DF 0 H -7935507109846512
+DF+1I {'1': 28, '2': 109, '3': 82, '4': 112001}
+DF+1I {'12': 4060, '13': 4402, '14': 2164028, '23': 17362, '24': 976109, '34': 760082}
+DF+1I {'123': 958402, '124': 26504060, '134': 25820402, '234': 71625362}
+DF+1I {'1234': 3875606402}
+DF+1I minima [28, 4060, 958402, 3875606402] polynomial [1, 112220, 3926043, 124908226, 3875606402]
+DF 1 H 6209748109070070084
+G123+0I {'1': 3, '2': 4, '3': 6}
+G123+0I {'12': 12, '13': 24, '23': 18}
+G123+0I {'123': 798}
+G123+0I minima [3, 12, 798] polynomial [1, 13, 54, 798]
+G123 0 H -96
+G123+1I {'1': 4, '2': 5, '3': 7}
+G123+1I {'12': 20, '13': 34, '23': 29}
+G123+1I {'123': 866}
+G123+1I minima [4, 20, 866] polynomial [1, 16, 83, 866]
+G123 1 H 462
+Counter({(True, False): 10, (False, True): 6})
+7/50 1/40 57/160000
+7/50 7/100 115797/100000000
+19/100 7/100 115797/100000000
+19/100 1/10 1173/4000000
+8/25 1/10 1013/1000000
+8/25 7/25 170837/25000000
+11/25 7/25 902/390625
+11/25 1/2 0
+four [27, 54, 1458, 78219]
+four [18, 2457, 15309, 6118211961]
+p, Delta ([1, 109, 4464, 82575, 78219], [109, 404001, 32431062636, 2536725288325284])
+five [3, 12, 216, 1104, 10074]
+five [18, 694, 834858, 3149460, 101485476]
+p, Delta ([1, 105, 3347, 21278, 39269, 10074], [105, 330157, 6593197691, 247817588797087, 2496514389541854438])
+omitThird [3, 12, 216, 2142]
+omitThird [63, 3339, 1260468, 4588164]
+p, Delta ([1, 99, 2735, 8037, 2142], [99, 262728, 2090551194, 4477960657548])
+target ([1, 112216, 3589389, 117392796, 3754512000], [112216, 402669483228, -7935507109846512, -29793956670004047462144000])
+squared diagonal Matrix([[969615, 11234232, 8420031, 12564628000]])
+shifted 6209748109070070084
+target ([1, 13, 54, 798], [13, -96, -76608])
+squared diagonal Matrix([[3, 22, 36]])
+shifted 462
+0 [24, 7110, -4501505, 262504804]
+1 [12, 49248, -1132020, 209960100]
+2 [63, 3339, 1260468, 4588164]
+3 [2, -38244, 161856, 1218816]
+4 [1, -46203, -1920713, 28419561]
+Hessenberg illustration [2, 1, 3, 4, 6, 1, 2]
+Hessenberg illustration [2, 1, 11, 38, 56, 3, 4]
+unstable scaling found 1 3 3 4000
+unstable scaling found 1 3 3 5000
+unstable scaling found 1 4 3 4000
+scaling start
+minima 1.000968647437564085 0.104674293151853084387935 0.09821450179566305854405834 0.3134577100169146575232317
+minima 0.1720047357381446592284405 0.1000026101891470590582018 0.09449640947343090063620887 0.09825573596904815962561906
+leftmost (0.0191424995059041740502639485172196184153572127 + 2.87236369641974546021992260873358930773028809e-91j)
+leftmost (-0.0000613667606850409422970262628836560975064830055 + 0.0757694052223905786153346324069777803122228339j)
+F and DF
+minima 27.0 54.0 1458.0 78219.0
+minima 18.0 2457.0 15309.0 6118211961.0
+leftmost (1.0 + 1.55051403348660426079146711973702736994844341e-90j)
+leftmost (-0.0013576203115370472039926220725769119028689741 + 32.345312317738426247007890593296612000961273j)
+compression start
+minima 0.2633222780005096685940202 0.09575366227590588939133861 0.07491120069193205379337804 0.1188529093209129090600372 0.2092169385986405175702414
+minima 0.114917808440220738213891 0.05153315790335961640506062 0.05412161773541470110499314 0.05639205591015543678352841 0.04377172739658731645593267
+leftmost (0.137040744792612648646551190336753373042825318 + 0.105285870382546307418848016914091887706067361j)
+leftmost (-0.0147262250401191090249676929658947146715197273 - 0.629414959515679778760547563522452144554317218j)
+G and G123
+minima 3.0 12.0 216.0 1104.0 10074.0
+minima 18.0 694.0 834858.0 3149460.0 101485476.0
+leftmost (0.304349230290412905360147603161445291264553441 + 1.49294631338790150699072086176952397094411785e-90j)
+leftmost (-0.205266458979942739282928371932294209365973186 - 7.71124703864588978109148552856845475510878211j)
+A
+Minimum by size [3, 12, 216, 1104, 10074]
+Coefficients of det(xI+M) [1, 105, 3347, 21278, 39269, 10074]
+A squared
+Minimum by size [18, 694, 834858, 3149460, 101485476]
+Coefficients of det(xI+M) [1, 4331, 6812567, 192002138, 1113345217, 101485476]
+Leading principal block
+Minimum by size [3, 12, 798]
+Coefficients of det(xI+M) [1, 13, 54, 798]
+Second Hurwitz determinant -96
+D times A
+Minimum by size [46, 2224, 2892000, 2142000000, 10074000000000]
+Coefficients of det(xI+M) [1, 13092, 55071224, 801265232000, 6467834000000, 10074000000000]
+Second Hurwitz determinant -80272767392
+Build, direct statement, axiom checks and exact examples passed.

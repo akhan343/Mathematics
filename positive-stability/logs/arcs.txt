@@ -1,0 +1,12 @@
+Small-arc estimate OK
+Maximum bound OK for arc fraction 7/50
+Maximum bound OK for arc fraction 19/100
+Endpoint OK for arc fraction .14 at 1/40
+Endpoint OK for arc fraction .14 at 7/100
+Endpoint OK for arc fraction .19 at 7/100
+Endpoint OK for arc fraction .19 at 1/10
+Endpoint OK for arc fraction .32 at 1/10
+Endpoint OK for arc fraction .32 at 7/25
+Endpoint OK for arc fraction .44 at 7/25
+Endpoint OK for arc fraction .44 at 1/2
+Polynomial and tangent endpoint checks OK

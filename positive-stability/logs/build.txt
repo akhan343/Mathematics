@@ -1,0 +1,129 @@
+ℹ [7735/7891] Replayed MF31.ThroughSix
+info: lean/MF31/ThroughSix.lean:47:0: 'MF31.stable_of_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ThroughSix.lean:48:0: 'MF31.stability_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ThroughSix.lean:49:0: 'MF31.stability_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ThroughSix.lean:50:0: 'MF31.stability_through_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ThroughSix.lean:51:0: 'MF31.stability_seven_of_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7737/7891] Replayed MF31.AngleGap
+info: lean/MF31/AngleGap.lean:201:0: 'MF31.Angular.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7757/7891] Replayed MF31.PairPeel
+info: lean/MF31/PairPeel.lean:175:0: 'MF31.Cube.four_dvd_badCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/PairPeel.lean:176:0: 'MF31.Cube.four_dvd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7761/7891] Replayed MF31.CountDelete
+info: lean/MF31/CountDelete.lean:86:0: 'MF31.count_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/CountDelete.lean:87:0: 'MF31.count_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7763/7891] Replayed MF31.Derivative
+info: lean/MF31/Derivative.lean:57:0: 'MF31.count_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7765/7891] Replayed MF31.CountRow
+info: lean/MF31/CountRow.lean:54:0: 'MF31.count_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7769/7891] Replayed MF31.RankThree
+info: lean/MF31/RankThree.lean:72:0: 'MF31.badCount_le_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/RankThree.lean:73:0: 'MF31.stability_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7771/7891] Replayed MF31.Transform
+info: lean/MF31/Transform.lean:126:0: 'MF31.Examples.failure_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7773/7891] Replayed MF31.AngularSharp
+info: lean/MF31/AngularSharp.lean:213:0: 'MF31.Angular.Sharp.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7789/7891] Replayed MF31.Mixed
+info: lean/MF31/Mixed.lean:89:0: 'MF31.Examples.failure_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7799/7891] Replayed MF31.CircCert
+info: lean/MF31/CircCert.lean:53:0: 'MF31.Circ.stable_circulant_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7801/7891] Replayed MF31.Seven
+info: lean/MF31/Seven.lean:43:0: 'MF31.seven_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7817/7891] Replayed MF31.CubeRoot
+info: lean/MF31/CubeRoot.lean:96:0: 'MF31.cube_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/CubeRoot.lean:97:0: 'MF31.opposed_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7819/7891] Replayed MF31.Symmetry
+info: lean/MF31/Symmetry.lean:475:0: 'MF31.IsP2.of_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Symmetry.lean:476:0: 'MF31.Symmetry.block_isP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Symmetry.lean:477:0: 'MF31.Symmetry.stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Symmetry.lean:478:0: 'MF31.minimal_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Symmetry.lean:479:0: 'MF31.minimal_odd_permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Symmetry.lean:480:0: 'MF31.stability_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Symmetry.lean:481:0: 'MF31.stability_centrosymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Symmetry.lean:482:0: 'MF31.stability_circulant_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7821/7891] Replayed MF31.Cubic
+info: lean/MF31/Cubic.lean:134:0: 'MF31.blend_cube_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Cubic.lean:135:0: 'MF31.cubic_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Cubic.lean:136:0: 'MF31.cubic_rigidity_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7823/7891] Replayed MF31.CubicSector
+info: lean/MF31/CubicSector.lean:84:0: 'MF31.cubic_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/CubicSector.lean:85:0: 'MF31.stable_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7825/7891] Replayed MF31.SymmetryFamily
+info: lean/MF31/SymmetryFamily.lean:304:0: 'MF31.Symmetry.Family.block_isP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/SymmetryFamily.lean:305:0: 'MF31.stability_commuting_involutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7827/7891] Replayed MF31.ComplexQ
+info: lean/MF31/ComplexQ.lean:399:0: 'MF31.ComplexQ.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ComplexQ.lean:400:0: 'MF31.ComplexQ.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ComplexQ.lean:401:0: 'MF31.ComplexQ.no_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ComplexQ.lean:402:0: 'MF31.ComplexQ.diagonalizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ComplexQ.lean:403:0: 'MF31.ComplexQ.coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7831/7891] Replayed MF31.SevenGraph
+info: lean/MF31/SevenGraph.lean:185:0: 'MF31.SevenGraph.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7833/7891] Replayed MF31.SevenRepeated
+info: lean/MF31/SevenRepeated.lean:200:0: 'MF31.seven_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7837/7891] Replayed MF31.Conditional
+info: lean/MF31/Conditional.lean:231:0: 'MF31.Conditional.stable_iff_rowPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Conditional.lean:232:0: 'MF31.Conditional.through_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Conditional.lean:233:0: 'MF31.Conditional.odd_sum_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7839/7891] Replayed MF31.EvenCoeff
+info: lean/MF31/EvenCoeff.lean:93:0: 'MF31.Conditional.even_coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7841/7891] Replayed MF31.EvenConditional
+info: lean/MF31/EvenConditional.lean:201:0: 'MF31.Conditional.through_even_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/EvenConditional.lean:202:0: 'MF31.Conditional.even_sum_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7843/7891] Replayed MF31.ConditionalTrace
+info: lean/MF31/ConditionalTrace.lean:180:0: 'MF31.Conditional.diagonal_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ConditionalTrace.lean:181:0: 'MF31.Conditional.trace_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ConditionalTrace.lean:183:0: 'MF31.Conditional.through_lt_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ConditionalTrace.lean:184:0: 'MF31.Conditional.diagonal_lt_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ConditionalTrace.lean:186:0: 'MF31.Conditional.through_all_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/ConditionalTrace.lean:187:0: 'MF31.Conditional.all_sum_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7845/7891] Replayed MF31.RankOnePair
+info: lean/MF31/RankOnePair.lean:168:0: 'MF31.Conditional.rank_one_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/RankOnePair.lean:169:0: 'MF31.Conditional.rank_one_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/RankOnePair.lean:170:0: 'MF31.Conditional.rank_one_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/RankOnePair.lean:172:0: 'MF31.Conditional.mixed_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/RankOnePair.lean:173:0: 'MF31.Conditional.corrected_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7847/7891] Replayed MF31.Phase
+info: lean/MF31/Phase.lean:172:0: 'MF31.Conditional.real_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Phase.lean:173:0: 'MF31.Conditional.phase_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7849/7891] Replayed MF31.SevenRatio
+info: lean/MF31/SevenRatio.lean:181:0: 'MF31.Conditional.seven_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/SevenRatio.lean:182:0: 'MF31.Conditional.seven_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7851/7891] Replayed MF31.RouthStep
+info: lean/MF31/RouthStep.lean:87:0: 'MF31.Conditional.routh_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/RouthStep.lean:88:0: 'MF31.Conditional.all_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7853/7891] Replayed MF31.Septic
+info: lean/MF31/Septic.lean:217:0: 'MF31.Conditional.septic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7855/7891] Replayed MF31.SevenCriterion
+info: lean/MF31/SevenCriterion.lean:123:0: 'MF31.Conditional.dual_sum_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/SevenCriterion.lean:124:0: 'MF31.Conditional.seven_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/SevenCriterion.lean:125:0: 'MF31.Conditional.seven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7857/7891] Replayed MF31.SevenCoeffs
+info: lean/MF31/SevenCoeffs.lean:65:0: 'MF31.Conditional.square_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7859/7891] Replayed MF31.SevenTrace
+info: lean/MF31/SevenTrace.lean:331:0: 'MF31.Conditional.seven_hurwitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/SevenTrace.lean:332:0: 'MF31.Conditional.seven_trace_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/SevenTrace.lean:333:0: 'MF31.Conditional.seven_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7869/7891] Replayed MF31.SevenCover
+info: lean/MF31/SevenCover.lean:128:0: 'MF31.SevenGraph.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7875/7891] Replayed MF31.SevenBalance
+info: lean/MF31/SevenBalance.lean:266:0: 'MF31.SevenGraph.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7877/7891] Replayed MF31.SevenAllPairs
+info: lean/MF31/SevenAllPairs.lean:109:0: 'MF31.seven_all_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7879/7891] Replayed MF31.SevenCubic
+info: lean/MF31/SevenCubic.lean:201:0: 'MF31.stable_seven_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7881/7891] Replayed MF31.Correction
+info: lean/MF31/Correction.lean:362:0: 'MF31.Cube.four_dvd_badCount_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7883/7891] Replayed MF31.EightAlgebra
+info: lean/MF31/EightAlgebra.lean:88:0: 'MF31.Conditional.Octave.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7885/7891] Replayed MF31.AffineMedian
+info: lean/MF31/AffineMedian.lean:142:0: 'MF31.median_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7887/7891] Replayed MF31.Support
+info: lean/MF31/Support.lean:112:0: 'MF31.Principal.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31/Support.lean:113:0: 'MF31.Principal.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7889/7891] Built MF31 (5.5s)
+info: lean/MF31.lean:66:0: 'MF31.stability_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31.lean:67:0: 'MF31.stability_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31.lean:69:0: 'MF31.stability_through_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MF31.lean:70:0: 'MF31.five_by_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7891 jobs).

@@ -1,0 +1,277 @@
+\section{An obstruction on a box}\label{box}
+
+We give the topological step as a parity calculation. We need it also when
+the two-dimensional invariant plane has no invariant complement.
+Let $m\ge0$, $d=m+2$, $C=[-1,1]^d$ and write its points as $(u,z)$
+with $u\in\R^m$, $z\in\R^2$. Use $\|u\|_\infty=0$ for $m=0$.
+
+\begin{lemma}\label{boxlemma}
+Suppose $F:C\to\R^d$ is continuous and satisfies
+\begin{align*}
+ F(-u,z)&=-F(u,z) &&(\|u\|_\infty=1),\\
+ F(u,z)&=(u,(1-\|u\|_\infty)z) &&(\|z\|_\infty=1).
+\end{align*}
+Then $F$ vanishes somewhere in $C$.
+\end{lemma}
+
+\begin{proof}
+Suppose $F$ never vanishes. Number the axes from $0$ to $m+1$. For each
+nonzero vector $v$, let $\sigma_i(v)$ be $1$ for $v_i>0$ and $0$ for
+$v_i<0$. In a tie use the sign of the first nonzero coordinate of $v$.
+Thus $\sigma_i(-v)=1+\sigma_i(v)$ in $\mathbb F_2$. Any choice of a
+nonzero coordinate depending only on the support works.
+
+A cell $c$ is a product of closed intervals, some possibly points. Write
+$c_i^\pm$ for the cells obtained by setting coordinate $i$ to its upper
+or lower endpoint, respectively, and $\bar c$ for its center. On functions
+of cells with values in $\mathbb F_2$ put
+\[
+ Df(c)=\sum_i\bigl(f(c_i^-)+f(c_i^+)\bigr).
+\]
+A point interval contributes zero. Restrictions in distinct directions
+commute, so $D^2=0$. Starting with $f_0(c)=\sigma_0(F(\bar c))$, put
+\[
+ f_k(c)=\sigma_k(F(\bar c))\,D f_{k-1}(c),\qquad 1\le k\le m+1.
+\]
+For $N\ge0$, let $R_N f$ sum $f$ on the subcells resulting from $N$
+rounds of trisection in all directions. A point interval counts three
+times at each trisection, equivalently once. Interior faces cancel in
+pairs, so $R_N D=D R_N$. Indeed the identity holds for each single
+trisection, by telescoping in its own direction and commutation in
+the others. Reflection $\tau(u,z)=(-u,z)$ also commutes with subdivision
+and with $D$ acting by pullback.
+
+\smallskip\noindent\textit{The interior count.}
+If coordinate $j$ of $F$ has constant strict sign on $c$,
+then $D f_k(c)=0$ for $k\ge j$. At $k=j$ take the constant bit outside
+the sum and use $D^2=0$ (or $D$ of a constant for $j=0$). Induct on
+the faces for $k>j$. The minimum of $\|F\|_\infty$ on $C$ is positive.
+By uniform continuity, for large $N$ every small cell has such a
+coordinate, chosen at its center. Fix this $N$ and set $g_k=R_N f_k$.
+It follows that
+\begin{equation}\label{inside}
+ Dg_{m+1}(C)=0.
+\end{equation}
+
+\smallskip\noindent\textit{Reflection.}
+For a cell on $\|u\|_\infty=1$ we have $f_0(\tau c)+f_0(c)=1$, hence
+$D f_0(\tau c)=D f_0(c)$. Inductively, the complementary bit gives
+$f_{k+1}(\tau c)+f_{k+1}(c)=D f_k(c)$, and applying $D$ to this relation
+gives $D f_{k+1}(\tau c)=D f_{k+1}(c)$. All its subcells lie on the
+same boundary. Summing yields
+\begin{equation}\label{reflect}
+ g_{k+1}(\tau c)+g_{k+1}(c)=D g_k(c).
+\end{equation}
+
+\smallskip\noindent\textit{The prescribed sides.}
+On the cells obtained by trisections and face restrictions of $C$, every
+interval lies strictly on one side of zero or straddles zero with center
+zero. For $c$ on $\|z\|_\infty=1$ with at most $k$ nondegenerate
+intervals we claim
+\begin{equation}\label{profile}
+ f_k(c)=g_k(c)=
+ \mathbf 1\{\text{axes }0,\ldots,k-1\text{ all straddle zero and axis }k
+ \text{ is positive}\}.
+\end{equation}
+To see this first for $f_k$, denote by $P_k$ the indicator using the
+\emph{lower endpoint} of axis $k$ for positivity, defined in all dimensions.
+Then $D P_k$ is the indicator that axes $0,\dots,k$ all straddle zero.
+In earlier directions each face has a required crossing missing, in
+later directions the two values agree, and direction $k$ takes the
+difference of the endpoint bits. On cells of dimension at most $k$
+where the first $k$ intervals straddle zero, the $k$th is a point with
+nonzero coordinate. Its sign is unchanged by $F$ at the center, since
+for $k\ge m$ all $u$ coordinates there vanish. This proves the base
+case $k=0$ on vertices and the inductive step using $D P_{k-1}$
+on cells of dimension at most $k$. Only nondegenerate directions need
+to be considered, so their faces have dimension at most $k-1$.
+The right side of \eqref{profile} is preserved by subdivision. A required
+crossing can only persist on the central third, and no new crossing is
+created. A point in the tested positive direction repeats an odd number
+of times.
+
+\smallskip\noindent\textit{Cancellation on the remaining faces.}
+Write $D=D_u+D_z$ by groups of directions. On the four $z$-faces of
+$C$, exactly the face $z_2=1$ (the last coordinate) contributes one
+to $D_z g_{m+1}(C)$ by \eqref{profile}. If $r>0$ of the $u$ coordinates
+are set to endpoints and the others are unrestricted, write $c$ for
+that face and $k=m+1-r$. Then $D_z g_k(c)=0$. In each of these
+$z$-faces only $m-r=k-1$ of the first $m$ directions remain free, so
+the first $k$ cannot all straddle zero.
+
+Let $L_r^\pm(f)$ sum $f$ on codimension-$r$ faces with only $u$
+coordinates fixed and with their endpoint signs alternating, in order
+of increasing index, beginning with $\pm$. At $r=0$ either sum means
+$f(C)$, and at $r>m$ it is zero. We have
+\[
+ L_r^+(D_u f)=L_{r+1}^+(f)+L_{r+1}^-(f).
+\]
+Indeed, count the positions in a word of $r+1$ signs whose removal
+gives an alternating word beginning with $+$. For an alternating word
+of length at least two this is just the last or just the first position.
+For a nonalternating word any successful deletion must remove one of
+two adjacent equal signs, and deleting the other gives the same result.
+For length one the formula follows directly. In view of \eqref{reflect},
+\[
+ L_r^+(D_u g_{m+1-r})=L_{r+1}^+(D g_{m-r})
+                    =L_{r+1}^+(D_u g_{m-r})\quad (0\le r<m).
+\]
+The last sum at $r+1=m$ is zero since every $u$ direction is fixed.
+This also handles $m=0$ directly. Consequently $Dg_{m+1}(C)=1$,
+contradicting \eqref{inside}.
+\end{proof}
+
+\section{Excluding one unstable conjugate pair}\label{single}
+
+\begin{theorem}\label{few}
+If a real $\PP$-matrix has fewer than four eigenvalues in the closed
+left half-plane, counted with algebraic multiplicity, it is positively stable.
+\end{theorem}
+
+\begin{proof}
+A $P$-matrix $H$ has the sign property of Fiedler and Pt\'ak \cite{FP}.
+For $v\ne0$, some $v_i(Hv)_i$ is positive. Indeed otherwise a matrix
+formed by taking in each row a convex combination of the corresponding
+rows of $I,H$ would annihilate $v$. Its determinant is a convex combination
+of the strictly positive principal minors, including the empty one.
+Consequently each pair among $v,Av,A^2v$ agrees in strict sign somewhere.
+For the last pair use invertibility of $A$. The agreeing coordinate can
+depend on the pair. The coordinatewise median $M(v)$ shares each such sign,
+is odd and continuous, and satisfies
+\begin{equation}\label{median}
+ av+bAv+cA^2v+sM(v)\ne0
+\end{equation}
+whenever $v\ne0$, all four weights are nonnegative, at least one is
+positive and $abc=0$. Choose the agreeing coordinate for the two
+vectors remaining after dropping one zero weight.
+
+Suppose that stability fails. By the real and imaginary axis exclusions
+there is just one conjugate pair $-x\pm\ii y$, $x>0$, $y\ne0$. Taking
+real and imaginary parts of an eigenvector with an appropriate sign
+and extending to a real basis gives
+\[
+ S^{-1}AS=L=\begin{pmatrix}D&U\\0&B\end{pmatrix},\qquad
+ D=\begin{pmatrix}-x&-y\\y&-x\end{pmatrix}.
+\]
+The two real vectors are independent since the eigenvalue is nonreal.
+The remaining block $B$ of order $m$ is stable by factorization of the
+characteristic polynomial. The change of basis is used only to express
+the maps below. All sign arguments take place in the original coordinates.
+
+For $z=(z_1,z_2)$ in the square, set
+\[
+ v_1=z_2/y,\; v_0=z_1+x v_1,\;
+ c=\max\{0,-v_0/(x^2+y^2),-v_1/(2x)\},\;
+ a=v_0+c(x^2+y^2),\; b=v_1+2cx.
+\]
+These continuous coefficients are nonnegative and one vanishes. Since
+$D^2+2xD+(x^2+y^2)I=0$, we have
+\[
+ aI+bL+cL^2=
+ \begin{pmatrix}Z&V\\0&W\end{pmatrix},\qquad
+ Z=\begin{pmatrix}z_1&-z_2\\ z_2&z_1\end{pmatrix},\; W=aI+bB+cB^2.
+\]
+Put $s=1-\|z\|_\infty$. If $s=0$ then $Z\ne0$, so $a+b+c+s>0$
+throughout. Now $W+sI$ is invertible because no root of a nonzero
+polynomial of degree at most two with nonnegative coefficients lies in
+the open right half-plane. For a quadratic this follows by taking the
+imaginary part and then considering the real axis. Apply spectral mapping
+or triangularize $B$ over $\mathbb C$.
+
+For $(u,z)$ in the box of Lemma~\ref{boxlemma}, put $h=1-\|u\|_\infty$
+and $v=S((h,0),u)$, which is nonzero. Compute $(z',u')$ by
+\[
+ \binom{z'}{u'}=
+ \begin{pmatrix}I&V\\0&W+sI\end{pmatrix}^{-1}
+ S^{-1}\bigl(av+bAv+cA^2v+sM(v)\bigr).
+\]
+This gives a continuous nonvanishing $F(u,z)=(u',z')$ by \eqref{median}.
+On $\|u\|_\infty=1$ the input is odd in $u$, as is the output. On
+$\|z\|_\infty=1$ the formula gives $u'=u$ and $z'=h z$. This contradicts
+Lemma~\ref{boxlemma}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The empty spectrum is immediate. In positive orders Theorem~\ref{pair-count} gives fewer than four such eigenvalues for
+$n\le6$. Apply Theorem~\ref{few}.
+\end{proof}
+
+\section{Parity of the number of unstable pairs}
+
+\begin{theorem}\label{four-div}
+For every real $\PP$-matrix the number of eigenvalues in the closed left
+half-plane, counted with algebraic multiplicity, is divisible by four.
+\end{theorem}
+
+\begin{proof}
+Write $P_B(a,b,c)=aI+bB+cB^2$. Say that a real square matrix $B$
+admits an extension if there is a continuous matrix function
+$W_B(a,b,c,s)$ on $\R^4$ with $W_B(a,b,c,0)=P_B(a,b,c)$, invertible whenever
+\begin{equation}\label{extension-domain}
+ a,b,c,s\ge0,\qquad abc=0,\qquad a+b+c>0\ \text{or}\ s\ge1.
+\end{equation}
+Every stable $B$ admits the extension $P_B+sI$, as above.
+Conjugating an extension shows invariance under real similarity.
+For a block upper triangular matrix with diagonal blocks $B,C$ admitting
+extensions and upper right block $U$, put $W_B,W_C$ on the diagonal and
+$bU+c(BU+UC)$ in the upper right corner. The determinant factors,
+and at $s=0$ this is the required quadratic.
+
+We next treat two unstable pairs together, allowing arbitrary coupling.
+Write $D(x,y)=\left(\begin{smallmatrix}-x&-y\\ y&-x\end{smallmatrix}\right)$,
+and let
+\[
+ H=\begin{pmatrix}D&U\\0&D'\end{pmatrix},
+ \qquad D=D(x,y),\quad D'=D(x',y'),\quad x,x'>0,\quad yy'\ne0.
+\]
+Put $\epsilon=\operatorname{sign} y$, $\epsilon'=\operatorname{sign}y'$,
+$J=\operatorname{diag}(1,-\epsilon\epsilon')$,
+$t=\min(1,2s)$ and $w=\max(0,2s-1)$. Let
+$D_t=(1-t)D+tD(1,\epsilon)$, and define $D'_t$ analogously.
+Suppress the arguments $(a,b,c)$ of $P$. Set
+\[
+ W_H=
+ \begin{pmatrix}
+   P_{D_t} &(1-t)\bigl(bU+c(DU+UD')\bigr)+wJ\\
+   -wJ     &P_{D'_t}
+ \end{pmatrix}.
+\]
+This function is continuous and has the prescribed base. For
+$0\le s\le1/2$ it is block upper triangular. Under
+\eqref{extension-domain} we then have $a+b+c>0$. For $X>0$ and $Y\ne0$,
+\[
+ \det P_{D(X,Y)}
+ =\bigl(a-bX+c(X^2-Y^2)\bigr)^2+Y^2(b-2cX)^2.
+\]
+Vanishing would give $b=2cX$ and $a=c(X^2+Y^2)$, incompatible with
+$abc=0$ and $a+b+c>0$. Both diagonal blocks retain the required signs
+during interpolation. For $s>1/2$, $t=1$ and $w>0$. Now
+\[
+ W_H W_H^{\mathsf T}
+   =\bigl((a-b)^2+(b-2c)^2+w^2\bigr)I_4.
+\]
+Indeed the first diagonal block of $W_H$ has diagonal $a-b$ and lower
+left entry $\epsilon(b-2c)$, with the opposite upper right entry.
+The other has the same form with $\epsilon'$. The off-diagonal blocks
+of the product vanish since $P_{D_1}J=J P_{D'_1}^{\mathsf T}$.
+This proves invertibility in the second range as well.
+
+For any real matrix without imaginary or nonpositive real eigenvalues,
+each unstable pair can be put first by the real basis construction of
+Theorem~\ref{few}. The remaining characteristic polynomial loses exactly
+those two roots, even for a repeated pair. If the number of unstable
+pairs is even, repeat this operation twice at a time. The resulting first
+four-dimensional block has the form $H$ above, and the final quotient
+is stable, possibly of order zero. By the block construction and similarity
+invariance the whole matrix admits an extension.
+
+Finally suppose a $\PP$-matrix has an odd number of unstable pairs.
+Isolate the first one as in Theorem~\ref{few}. Its quotient $B$ inherits
+the axis exclusions and has an even number of unstable pairs. In the box
+construction replace $W+sI$ by $W_B(a,b,c,s)$. The chosen coefficients
+satisfy \eqref{extension-domain}, since $a=b=c=0$ implies $Z=0$, hence
+$z=0$ and $s=1$. On the prescribed sides $s=0$, and on the other faces
+the extension depends only on $z$. Thus the same continuous nonvanishing
+map satisfies both boundary conditions of Lemma~\ref{boxlemma}, a
+contradiction. Each unstable pair contributes two roots, as claimed.
+\end{proof}

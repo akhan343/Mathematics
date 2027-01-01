@@ -1,0 +1,118 @@
+\section{Counting unstable pairs from the two coefficient tests}\label{angular}
+
+A matrix is $Q^2$ if $p_A$ and $p_{A^2}$ have strictly positive coefficients.
+For each polynomial we use a strict form of the averaged angular inequality of
+Eremenko and Fryntov \cite[Theorem~1]{EF}, which strengthens Obrechkoff's
+sector count. We give the integral calculation to justify strictness.
+The choice of aperture and the combination of the two inequalities use
+the map $z\mapsto-z^2$ on reflected eigenvalues.
+
+\begin{theorem}\label{pair-count}
+If $A$ is a real $Q^2$-matrix of order $n\ge1$, the number $N$ of eigenvalues
+in the closed left half-plane, counted with algebraic multiplicity, satisfies
+$3N<2n$. In particular, through order six, failure of positive stability
+forces exactly one simple conjugate pair in the open left half-plane.
+\end{theorem}
+
+\begin{proof}
+Set $\alpha=2\pi/3$ and $(u)_+=\max(0,u)$. Let $p$ be a real polynomial of
+degree $n\ge1$ with all coefficients positive. Write its roots, with
+multiplicity, as $\exp(r_j+\ii\theta_j)$ with $|\theta_j|\le\pi$.
+The constant and linear terms give strictness in the triangle inequality
+at $\exp(x\pm\ii\alpha)$ for every real $x$. Hence
+\[
+ 2\log p(e^x)-\log|p(e^{x+\ii\alpha})|-\log|p(e^{x-\ii\alpha})|>0
+\]
+away from the finitely many root radii. To integrate this expression, put
+$K_t(u)=-\log|1-\exp(-|u|+\ii t)|$. For $|t|\le2\pi$,
+\[
+ E(t)=\int_{\R}K_t(u)\,du
+   =2\sum_{k=1}^{\infty}\frac{\cos(kt)}{k^2}
+   =\frac{\pi^2}{3}-\pi|t|+\frac{t^2}{2}.
+\]
+Indeed, for $u\ne0$ the logarithm series gives terms
+$e^{-k|u|}\cos(kt)/k$, whose absolute integrals sum to at most
+$2\sum_{k\ge1}k^{-2}$. The last equality is the Fourier series of the
+second Bernoulli polynomial at $|t|/(2\pi)$.
+
+The log modulus of the $j$th linear factor at $\exp(x+\ii b)$ equals
+$\max(x,r_j)-K_{\theta_j-b}(x-r_j)$ for $x\ne r_j$. The maximum terms
+cancel before integration. Translation by $r_j$ now gives
+\begin{align*}
+ 0&<\sum_{j=1}^n H(\theta_j),\\
+ H(t)&=E(t-\alpha)+E(t+\alpha)-2E(t)
+      =\alpha^2-2\pi(\alpha-|t|)_+,\qquad |t|\le\pi.
+\end{align*}
+
+Apply this result first to $p_A$ with roots $z_j$ and then to $p_{A^2}$
+with roots $-z_j^2$. The correspondence includes multiplicities since
+$p_{A^2}(-w^2)=p_A(w)p_A(-w)$ by multiplicativity of the determinant.
+Write $t_j=|\arg z_j|$ and $u_j=|\arg(-z_j^2)|$. For $\Re z_j\ge0$ we
+have $t_j\le\pi/2$ and $u_j=\pi-2t_j$, whence
+\[
+ 2(\alpha-t_j)_++(\alpha-u_j)_+\ge3\alpha-\pi=\pi.
+\]
+For the other roots the same left side is nonnegative. Thus
+\[
+ 0<\sum_{j=1}^n\bigl(2H(t_j)+H(u_j)\bigr)
+ \le 3n\alpha^2-2\pi^2N=\frac{\pi^2}{3}(4n-6N).
+\]
+Neither polynomial can vanish on $[0,\infty)$, so $A$ has no nonpositive
+real eigenvalue or purely imaginary eigenvalue. Its left half-plane
+eigenvalues occur in conjugate pairs, proving the last assertion.
+\end{proof}
+
+\begin{corollary}\label{angular-sharp}
+For every integer $m\ge1$ a real $Q^2$-matrix of order $3m+1$ can have
+$2m$ eigenvalues in the open left half-plane, counted with multiplicity.
+Thus the constant $2/3$ in the coefficient bound is sharp.
+\end{corollary}
+\begin{proof}
+Take $m$ copies of $\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$
+and $m+1$ copies of a scalar $r>1$ in direct sum. The two-dimensional
+block has the primitive cube roots of unity as eigenvalues. Put
+$Q(x)=x^2-x+1$. Then $p_A=P_r$ and $p_{A^2}=P_{r^2}$, where
+$P_r=Q(x)^m(x+r)^{m+1}$. Writing $r=1+\varepsilon$ gives
+\begin{align*}
+ P_r={}&(x^3+1)^m(x+1)+(m+1)\varepsilon(x^3+1)^m\\
+       &+\binom{m+1}{2}\varepsilon^2(x^3+1)^{m-1}Q(x)+O(\varepsilon^3)
+\end{align*}
+coefficientwise, since $(x+1)Q(x)=x^3+1$. The constant term in
+$\varepsilon$ gives positive coefficients in degrees $0,1$ modulo $3$.
+For $0\le k<m$ the coefficient of $x^{3k+2}$ first appears with
+$\varepsilon^2$, with positive multiplier
+$\binom{m+1}{2}\binom{m-1}{k}$. For $r$ sufficiently close to one from
+above, both $r$ and $r^2$ therefore give strictly positive coefficients
+through degree $3m+1$. These matrices fail the strict $P$ test already
+on the diagonal.
+\end{proof}
+
+\begin{corollary}\label{angular-seven}
+Suppose a real $Q^2$-matrix of order seven has two unstable conjugate
+pairs of absolute arguments $\theta_1,\theta_2$. Then
+\[
+ \frac{9\pi}{7}<\theta_1+\theta_2<\frac{10\pi}{7}.
+\]
+Every remaining eigenvalue has absolute argument
+$\phi<\theta_1+\theta_2-8\pi/7<2\pi/7$.
+\end{corollary}
+\begin{proof}
+In the proof of Theorem~\ref{pair-count} the inequality
+$\sum_j H(\theta_j)>0$ holds for every $0<\alpha<\pi$ by the same
+calculation. For any $k$ selected roots of a degree-$n$ polynomial with
+strictly positive coefficients, take $\alpha=\pi k/n$, $0<k<n$.
+Dropping the other nonnegative terms $(\alpha-|\theta_j|)_+$ and
+bounding each retained term below by $\alpha-|\theta_j|$ gives
+\[
+ \sum_{\mathrm{selected}}|\theta_j|>\frac{\pi k^2}{2n}.
+\]
+For the four reflected unstable roots this sum is
+$4\pi-2(\theta_1+\theta_2)$, and for their negative squares it is
+$4(\theta_1+\theta_2)-4\pi$. Both exceed $8\pi/7$, giving the first
+bounds. The count excludes more unstable roots. For a stable nonreal
+pair of absolute argument $\phi$, include the two corresponding
+roots of $p_{A^2}$ as well.
+The sum for these six roots is
+$4(\theta_1+\theta_2)-4\pi+2\pi-4\phi>18\pi/7$.
+This gives the stated bound for $\phi$, which also holds for $\phi=0$.
+\end{proof}
